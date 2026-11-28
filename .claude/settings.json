@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "defaultMode": "default",
+    "ask": [
+      "Bash",
+      "WebFetch",
+      "WebSearch"
+    ]
+  },
+  "outputStyle": "Research-Confirm"
+}
