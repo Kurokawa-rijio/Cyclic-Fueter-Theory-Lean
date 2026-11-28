@@ -8,5 +8,8 @@
       "WebSearch"
     ]
   },
-  "outputStyle": "Research-Confirm"
+  "outputStyle": "Research-Confirm",
+  "enabledMcpjsonServers": [
+    "lean-lsp"
+  ]
 }
