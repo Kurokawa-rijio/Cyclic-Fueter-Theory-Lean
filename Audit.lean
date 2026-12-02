@@ -30,7 +30,6 @@ import CFT.Foundations.CharacteristicGronwall
 import CFT.Foundations.CharacteristicUniqueness
 import CFT.Foundations.ClassicalMechanicsLaws
 import CFT.Foundations.CliffordDiracInputs
-import CFT.Foundations.ConstantFunctional
 import CFT.Foundations.ContinuumFieldLaws
 import CFT.Foundations.ContractedBianchiNormal
 import CFT.Foundations.CurvatureJetAlgebra
@@ -821,7 +820,6 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.Z28Input.local_min_of_quadratic
 #print axioms CFT.Z28Input.z28d_local_min
 #print axioms CFT.Z28Input.ellipsoid_tangent
-#print axioms CFT.constant_integral_zero
 #print axioms CFT.Continuum.d_half'
 #print axioms CFT.Continuum.navier_stokes
 #print axioms CFT.Continuum.bernoulli

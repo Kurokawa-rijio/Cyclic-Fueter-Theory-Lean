@@ -303,7 +303,6 @@
 'CFT.Z28Input.local_min_of_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CFT.Z28Input.z28d_local_min' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CFT.Z28Input.ellipsoid_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CFT.constant_integral_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CFT.Continuum.d_half'' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CFT.Continuum.navier_stokes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CFT.Continuum.bernoulli' depends on axioms: [propext, Classical.choice, Quot.sound]

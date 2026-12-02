@@ -472,7 +472,6 @@ import CFT.Unification.UnifiedEquationPhases
 import CFT.Unification.WZWLevelObstruction
 import CFT.Unification.WeakGravityWindow
 import CFT.Unification.YangMillsVariation
-import CFT.Foundations.ConstantFunctional
 import CFT.Junction.E2DiffREquation
 import CFT.Junction.E2DiffOmWEquation
 import CFT.Junction.E2DiffRayData
