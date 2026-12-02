@@ -4,7 +4,37 @@ Overview
 
 This archive writes physics in Lean 4, a language a machine can check. Each theorem is proved from its stated assumptions, so it is clear which steps of a calculation are proved and which still rest on inputs. The purpose is to make the algebraic identities, geometric correspondences and field-equation calculations auditable—not to present a completed physical unification.
 
-Version 1.3.0 contains 6328 audited theorem declarations in 518 modules. This counts declarations, not independent claims: it is the number of `#print axioms` lines in `Audit.lean`, minus the 556 aliases in the index module. They build without sorry and without project-specific axioms. The 195 modules added on GitHub after version 1.2.0 are listed below, one line each, with what each one closes. Short consecutive steps of one proof are grouped on one line. 109 of them are new to this Zenodo record. The other 86 were already in the archive file of version 1.2.0 on Zenodo but were not described in its text; they are named at the end of this list, and some of their headers now carry the corrections given below. The labels in the file names (G, Q, F, R, E2, QG, H) refer to the author's internal list of propositions.
+Version 1.3.0 contains 6328 audited theorem declarations in 518 modules. This counts declarations, not independent claims: it is the number of `#print axioms` lines in `Audit.lean`, minus the 556 aliases in the index module. They build without sorry and without project-specific axioms. Every module is listed below with what it closes. Consecutive steps of one proof are grouped on one line. The labels in some file names (G, Q, F, R, E2, QG, H) refer to the author's internal list of propositions.
+
+Quaternions, octonions and the quantum sphere
+
+- Basic — the common imports.
+- QuaternionBasics — quaternion conventions i² = j² = k² = ijk = −1, multiplicativity of the norm, the real form ℍ → M₂(ℂ) with det ρ(q) = |q|², and the Hopf map q ↦ q x q̄.
+- RealFormsQuantumMetric — the real form ρ is injective with ρ(q̄) = ρ(q)†; unit quaternions go to SU(2); the quantum metric of the mass shell.
+- QuaternionCommutantSO4 — the commutant of su(2)_L inside so(4) (left and right multiplication matrices).
+- QuaternionMechanics — Kepler motion through the Kustaanheimo–Stiefel map x = q i q̄, and geodesics written with quaternions.
+- FueterOperatorSquares — conventions for the quaternionic derivative operators and the formula for their squares.
+- FueterFamousEquations — Maxwell's equations as one biquaternionic equation, Vec² = −Δ, the mass shell and the Lorenz gauge in that language.
+- CyclicMatrixKernels, CyclicFamilyOperators, FactorizationClosure — the coefficient matrix of the cyclic family of operators: rank, left and right kernels, and its derivation from the operator family.
+- OctonionAlgebra — octonions by the Cayley–Dickson construction and their basic identities.
+- CayleyFormSplitting — the Cayley 4-form on ℝ⁸ splits 2-forms into eigenvalues 3 and −1, of dimensions 7 and 21.
+- SelfDualTwoForms — 2-forms on ℝ⁴ = ℍ split into self-dual and anti-self-dual parts.
+- NullFieldNilpotent — an electromagnetic (or Yang–Mills) field is null exactly when the associated 2 × 2 complex matrix is nilpotent.
+- LorentzPolarDecomposition — the Lorentz group as rotations times boosts (polar decomposition in SL(2, ℂ)).
+- SphereHyperboloidDuality — the quantum sphere and the relativistic hyperboloid are two real slices of one complex quadric, det M(z) = z₀² + z₁² + z₂² + z₃².
+- BerryWignerConnections — the Berry and Wigner connections are not gauge-equivalent for E > m.
+- OpenHemisphereBijection — Q(p) = (m/E, p/E) is a bijection from ℝ³ onto the open upper hemisphere of S³.
+- QuantumSphereHyperboloid — the quantum sphere and the mass-shell hyperboloid in momentum space, and how they meet.
+- HyperbolicCurvature — the metric (δ − pp/E²)/m² on momentum space has curvature −1.
+- HyperbolicBPSMonopole, HyperbolicBPSMonopoleClosed — the BPS monopole on H³ built from the Berry connection and a Higgs field; the BPS equations hold.
+- MonopoleLangevin — the BPS monopole profile and the Langevin function of a classical spin on the sphere.
+- GaussMapEmbedding, GaussMapMassAngle — the Gauss map of an embedded surface of revolution, and sin²χ = 2Gm/r derived from it.
+- S3ParallelizingTorsion — the parallelizing torsion of S³ = SU(2) from quaternion commutators, and flux quantization.
+- TangentBundleWinding — the tangent bundle of S² as the monopole bundle of charge 2: Euler characteristic and first Chern number.
+- DiagonalClassNonexistence — no solution in the diagonal class of three-dimensional metrics.
+- EllipsoidConformalEigenvalue — the ellipsoid and conformal families agree at second order.
+- StrictWindowFlatLimit — the strict window inequality and a nontrivial flat limit.
+- WignerRotationHolonomy — the Wigner rotation as the holonomy of a spin connection on the mass shell.
 
 Quantum mechanics from the quaternionic structure
 
@@ -48,6 +78,153 @@ The hydrogen atom on S³ (Fock's projection)
 - Q3SymCOperatorId, Q3SymCOperatorId12, Q3SymDiffNorm — the operator behind ⟨sym⟩ is identified, and the operator difference is bounded in L² norm on the packet.
 - Q3AprimaUniform — the limit ħ → 0 of ⟨A′⟩ is uniform over the packet family, with an O(ħ²) bound.
 
+Three-dimensional Cartan frames
+
+- MovingFrame — Cartan's moving frame in three dimensions, as algebra on a ring of smooth functions.
+- C2FirstStage, FirstStageSolution — first stage of the frame equations for the class with three distinct Ricci eigenvalues, a Codazzi Ricci tensor and constant σ₁, σ₂.
+- CoefSplitBj, CoefSplitK0, CoefSplitK1, CoefSplitK2, CoefSplitK3, CoefSplitRow3, CoefSplitRow6, TorsionLeftKernel, TorsionRow3, TorsionRow6, TorsionRows0To2, TorsionRows4To5, TorsionRows7To8, TorsionRows9To11 — the second-stage torsion equations hold on this class, row by row (coefficients split by computer algebra and proved in Lean).
+- SecondStageCompatibility, SecondStageRank12 — the second-stage compatibility condition and the rank 12 of its coefficient matrix.
+- BjVanishesOnC2 — the quantities B_j vanish on this class.
+- BochnerKappaSign — the pointwise consequence of the Bochner identity for κ.
+- AlignedNoGo — no solution of this class has eigenvalue gradients along e₀.
+
+Classical physics and general relativity
+
+- VariationMethod — the convention used for every first variation in the archive.
+- CurvatureJetAlgebra — Christoffel symbols and curvature from the jet of the metric, in coordinates.
+- BianchiSecond — the second Bianchi identity, in gauge-theory form and for the Riemann tensor.
+- ContractedBianchiNormal — ∇^a G_ad = 0 at a point in Riemann normal coordinates.
+- FrameCoordinateEinstein — frame and coordinate contractions of the Riemann tensor agree.
+- CartanEinstein — the nonlinear Einstein equations from the first-order (Cartan–Palatini) action at a point, with and without matter.
+- CartanTorsionLorentz — the connection variation vanishes iff the torsion vanishes; Lorentzian signature; correspondence with coordinates.
+- GeodesicEquation — the geodesic equation as an Euler–Lagrange equation.
+- LinearizedGravity — linearized gravity, gravitational waves and the Newtonian limit.
+- ClassicalMechanicsLaws — Kepler's laws, the oscillator and rigid-body energy, as algebra with a time derivation.
+- ContinuumFieldLaws — electrostatics and continuum laws, with commuting derivations.
+- SpecialRelativityLaws — the mass shell, boosts, velocity addition and the field invariants.
+- MaxwellFromAction — Maxwell's equations (Gauss, Ampère, Faraday, charge conservation) and analytical mechanics from an action.
+- MaxwellEquationsDerivation — Maxwell's equations from geometry, separating the Bianchi identity from the equations of motion.
+- YangMillsVariation — the first variation of the SU(2) Yang–Mills action, and its U(1) reduction.
+- GaugeCovariance — A′ = gAg⁻¹ + g d(g⁻¹) gives F′ = gFg⁻¹ in any noncommutative ring with a derivation.
+- RelativisticFluidMHD — relativistic fluids and magnetohydrodynamics from the action and the conservation laws.
+- ActionFromAxioms — the action is fixed by geometric axioms: uniqueness of the Maxwell term and of the Fierz–Pauli term, and the θ term is a total derivative.
+- PeriodicIntegrationByParts — integration by parts without boundary terms for periodic and Dirichlet functions.
+- ConstantFunctional — a functional with zero first variation in every direction is constant (helper for the variational modules).
+- RayleighSchrodingerPerturbation, PerturbationGeneralLevels — second-order Rayleigh–Schrödinger perturbation theory for nondegenerate levels.
+- LichnerowiczIndexZero — the index vanishes in odd dimensions and the round S⁹ has no Dirac zero modes (Lichnerowicz).
+- CliffordDiracInputs — the inputs D(fψ) = (n/2)fψ + df·ψ and their consequences, proved as theorems.
+
+- G2UnifiedAction — gravity, Yang–Mills and a finite-dimensional Dirac model in one action density: the total first variation vanishes iff each sector's does, giving 8G_{μa} = (T_YM + T_D)_{μa}, the Yang–Mills equations and Dm ψ = mψ. The continuum Dirac action is not varied.
+- G3ClassicalLimits — the chain of limits from that action to Newton's gravity, special relativity, Maxwell's equations and Kepler's laws, as one list of theorems.
+
+Characteristic initial-value problems
+
+- WaveCharacteristicData, WaveCharacteristicUniqueness, WaveDataContinuousDependence — the characteristic problem for the linear wave equation: existence, uniqueness and continuous dependence on the data.
+- CharacteristicGronwall, CharacteristicUniqueness, CharacteristicDependence — a two-variable characteristic Grönwall inequality, uniqueness and continuous dependence for semilinear systems.
+- GoursatExistence — existence for semilinear Goursat problems by a contraction in a weighted norm.
+- LinearCharacteristicStability — a stability estimate for the linearized system.
+- WaveCharacteristicIntegralEquation, WedgeIterationMap, WedgeRhsLipschitz, WedgeC1Norm, WedgeC1Metric, WedgeDerivContraction, WedgeC1Contraction — local existence for the quasilinear wedge system with r ≥ r₀ > 0 on small characteristic rectangles: integral equation, iteration map, Lipschitz bounds and a C¹ contraction.
+
+The spherically symmetric Einstein–Yang–Mills system
+
+- SphericalTheory — the entry point that imports the spherically symmetric modules.
+- SphericalCanonicalAction — the action reduced to two dimensions and its canonical form.
+- ReducedActionVariation, ELAlphaMatching — the field equations from the variation of the reduced action, and their match with the equations used elsewhere.
+- EinsteinTensorSphericalMetrics, FourDimensionalMatch — the Einstein tensor of spherically symmetric metrics from the Levi-Civita formula; all components of the four-dimensional equations agree with the reduced ones, without symmetric criticality.
+- EYMInitialData — the configuration is initial data for SU(2) Einstein–Yang–Mills, and W = r′ is the spin-connection condition.
+- UnifiedEquationPhases — the Hamiltonian constraint and its three phases.
+- ConstraintPropagation, GoursatEvolutionConstraints — the constraints are preserved by the evolution.
+- MinMassFromConstraints — the constraints give ℓ² = 4πG/g² and the minimal mass m ≥ √π M_Pl/g.
+- ConformalFrameOmega — the closed and the AdS₂ × S² regions as conformal multiples of the Einstein static universe ℝ × S³; □̂Ω = Ω.
+- DumbbellShapeBasics, DumbbellShapeCircle, DumbbellBogomolnyBound — time-symmetric conformally flat slices satisfy r′² ≤ W²; in the equality case r² + ℓ²r′² = ℓ² and the AdS₂ × S² solution is the envelope; the Weyl invariant equals mass minus magnetic self-energy.
+- ConstantAreaSlices — data of constant areal radius r₀ obey W′² = (1 − ℓ²(1 − W²)²/r₀²)/(2ℓ²).
+- ShapeFluctuationsAreaVolume, GeneralShapeModes — shape fluctuations of the cross-section, fixed volume and fixed area; the two graviton polarizations.
+- SliceGlobalPhases — spherically symmetric slices and their global phases.
+- CapNeckIntegrals — integrals over the closed and the AdS₂ × S² regions.
+- StaticDumbbellNonexistence, UltrastaticSphereNoGo — no static solution of this shape; the S³ phase is not static without a cosmological constant.
+- StaticSmoothnessMap — static solutions with a cosmological constant: no static minimum of r, cylinders with Λ ≤ 1/(4ℓ²), the Einstein static universe with Yang–Mills, and numerically reproduced closed static solutions.
+- ThroatIsometrySL2 — the three conformal Killing fields of the rigidity theorem are isometries of the AdS₂ part.
+- WavefrontEvolution — wavefronts, collapse and clocks in the double-null equations.
+- CapKretschmannBlowup — the collapse of the closed region shown by the Kretschmann invariant.
+- NeckThroatCollapse — finite-time collapse of the AdS₂ × S² region, without assuming a differential inequality.
+- NeckInstabilityThreshold — the instability time scale of the W mode (m²ℓ² = −1, below the BF bound) and a length threshold.
+- NeckDilatonEquation — the dilaton equation and the motion of the two regions.
+- HiggsSupportedNeck — the AdS₂ × S² region supported by a Higgs field (Einstein–Yang–Mills–Higgs).
+- AttractorNeckRadius — the attractor mechanism fixes the AdS₂ × S² radius.
+- NoKillingSpinorCap, NoKillingSpinorCollapse, NoKillingSpinorSymmetric — a collapsing configuration admits no Killing spinor, so it is not BPS; the external inputs are separated.
+- FlatLimit — the Schwarzschild field with M = 0 is flat.
+- SchwarzschildVacuumSolution, SchwarzschildAnalytic — Schwarzschild in double-null coordinates, verified with analytic derivatives.
+- ReissnerNordstromSolution, ReissnerNordstromAnalytic — Reissner–Nordström in double-null coordinates, verified with analytic derivatives.
+- BartnikMcKinnonOrigin — the formal origin data used for shooting the Bartnik–McKinnon solutions.
+- SphericalDiracThermoClose — consistency with a Dirac field, and thermodynamics, in the spherically symmetric system.
+- CompletionNeckDynamics, OmegaCloseItems, OmegaLastItems, OpenItemsSplit — remaining items restated and their provable cores closed (trapped regions, sphaleron direction, back-reacted perturbations).
+
+Junction conditions
+
+- SphericalJunction — the Gauss–Codazzi decomposition and the junction conditions for spherical slices.
+- CodazziMomentumConstraint — the Codazzi equation (momentum constraint) for spherical slices.
+- IsraelGeneral — the Israel conditions for a general non-null hypersurface.
+- IsraelJunctionFromCurvature — the junction conditions derived from the Levi-Civita curvature and the Yang–Mills stress.
+- NullShellJunction — the spherically symmetric null junction (Barrabès–Israel) from the distributional Einstein equations.
+- NullDiscontinuityStress — the jump of the stress at a null weak discontinuity.
+- DistributionalShellEquations — the equations as distributions, with the values on the two sides made explicit.
+- DumbbellJunctionNecessity, CapNeckGluing — the junction at the time-symmetric equator: the radius a = ℓ, and the AdS₂ × S² region cannot open to flat space.
+- JunctionUniqueness — the junction is unique for magnetic, time-symmetric data of spin-connection type.
+- RootJunctionJump — the junction is C¹ but never C²; the constraint allows exactly the two values r″ = 0 and −1/ℓ; the curvature and energy jumps.
+- RealFunctionJunction, RealFunctionClosings — the final junction theorems re-proved with real functions; the total energy as Misner–Sharp mass.
+
+The wedge between the two null fronts: existence, uniqueness, energy
+
+- WedgeEYMSystem — the double-null formulation of the spherically symmetric Einstein–Yang–Mills system in the wedge.
+- WedgeConstraintPropagation, WedgeTransportODE, WedgeTransportIntegratingFactor, WedgeTransportAnalytic — the constraints propagate by transport, ∂_v C_u = −(r_v/r)C_u, and C_u·r is constant along v.
+- WedgeCornerConditions — the corner conditions at the vertex of the wedge, derived from the equations.
+- WedgeExistence, WedgeLocalExistenceGeneral — local existence for C¹ characteristic data with r, Ω > 0 at the corner.
+- WedgeDifferenceSystem, WedgeDifferenceEnergy, WedgeDifferenceEnergyROm, WedgeDifferenceCoefficientsBounded, WedgeCompactBounds, WedgeUniqueness — uniqueness of C² solutions with r, Ω > 0, by an energy estimate for the difference.
+- WedgeDependence — continuous dependence on the C¹ data.
+- WedgeContinuation — the obstruction to global extension.
+- WedgeEnergyIdentity, WedgeEnergyAnalytic, WedgeEnergyBalance — the energy identity of the W equation and its flux balance on rectangles.
+- WedgeMisnerSharpMass, WedgeVacuumReduction — conservation of the Misner–Sharp mass in vacuum, and the vacuum reduction.
+
+Horizons in the wedge
+
+- WedgeGaugeFixing, WedgeCornerScale — gauge fixing and scaling of the characteristic data.
+- WedgeOmegaZeroOrder, WedgeLocalNoZero, WedgeContinuationNoZero — the order of the zeros of Ω, and Ω has no zero near the data.
+- WedgeCouplingDivergence, KruskalCouplingLimit, KruskalOmegaLimit — the gauge coupling A = Ω/(2r²) diverges where Ω does; the Kruskal-type limits.
+- WedgeHorizonClassification, WedgeHorizonCorrespondence — under the correspondence hypothesis, simple zero ⟺ finite temperature and finite proper length to the horizon, double zero ⟺ extremal, T = 0 and AdS₂ × S².
+- RNHorizons, RNLogDerivative, RNExtremalDoubleZero, RNExtremalNearHorizon — Reissner–Nordström horizons r± from M and Q, the double zero at extremality, and the near-horizon form.
+- WedgeHorizonFirstZero, WedgeHorizonFirstExit, WedgeHorizonRApproach, WedgeHorizonRatioODE, WedgeHorizonRatioLimit, WedgeHorizonRhoCandidate — the first zero of Ω, the approach of r to the horizon, and the candidate reparametrization ρ.
+- WedgeHorizonDefectSource, WedgeHorizonDefectSourceDeriv, WedgeHorizonDefectSourceDerivClosed, WedgeHorizonDefectTransport, WedgeHorizonDefectTransportU, WedgeHorizonDefectConstancy, WedgeHorizonDefectPropagation, WedgeHorizonDefectContinuity, WedgeHorizonDefectCorner, WedgeHorizonDefectRemainder, WedgeHorizonDefectRemainderExtremal — the defect of the correspondence satisfies a transport equation; with zero source it is constant along v.
+- WedgeHorizonDefectZeroPoint, WedgeHorizonDefectZeroPointData, WedgeHorizonDefectCoeffZeros, WedgeHorizonDefectC1Zero, WedgeHorizonDefectB1W0Zero, WedgeHorizonDefectB1W0Zeros, WedgeHorizonDefectB1W0Deriv, WedgeHorizonDefectB1W0Count, WedgeHorizonDefectB1W0CritSign, WedgeHorizonDefectB1W0CritSignRight, WedgeHorizonDefectB1W0Threshold — the zeros of the defect coefficients, including the quartic P of B₁ at W = 0 and the signs at its critical points.
+- WedgeHorizonOmegaTermBound, WedgeHorizonRProductData, WedgeHorizonRProductSign, WedgeHorizonRProductStrict, WedgeHorizonRProductUniform — r_u r_v is negative inside the wedge, with a uniform positive lower bound for its size away from the corner.
+- ExtremalLimit, ExtremalThroatLength, NonextremalThroatLength — the extremal limit T → 0; the proper length to the horizon is infinite at extremality and finite otherwise.
+
+- R1ConstraintRegularity — with the constraint C_u transported along the evolution, ∂_u²r is given by an explicit formula; the transport for actual solutions is still taken as a hypothesis.
+- R2HorizonCorrespondence — the correspondence hypothesis Ω(u, v) = c·f(ρ(u)): a counterexample to the slice-wise form, a proof that one anchor point fixes c, and the interval version with ρ = r for Reissner–Nordström.
+- WedgeHorizonRProductQuant — an explicit lower bound r_u r_v ≥ (4cc′/M²)(u₀v₀)ω² from bounds on the derivatives of W, on rΩ and on Ω.
+- WedgeHorizonRProductDataBounds — the constants c′, M and ω computed from the characteristic data.
+- WedgeHorizonRProductStrip — the bounds extended to thin strips next to the data surfaces (uniform continuity).
+- WedgeHorizonDvWGrowth — ∂_v W on the ray v = 0 in explicit form, with a lower bound.
+
+The wedge with data W ≠ r′
+
+These modules treat junction data for which W = r′ does not hold. D̃ := √2√Ω W − (∂_v r − ∂_u r) is the diagnostic; D̃ = 0 ⟺ W = r′.
+
+- E2GeneralConstraint — for such data the Hamiltonian constraint is linear in r″.
+- E2TimeEvolution — at the junction point the breakdown of W = r′ is quantified, and it is confined to the Tolman side.
+- E2LightCone — the double-null set-up for the diagnostic D̃, with D̃ = 0 at the corner.
+- E2RayODE, E2RayUniqueness — D̃ = 0 on the characteristic ray v = 0 (an ODE and its uniqueness).
+- E2RayNeck — D̃ = 0 on the other ray u = 0.
+- E2MixedPartials — the symmetry of mixed partial derivatives, reduced to the C² regularity of r.
+- E2DiffREquation, E2DiffOmWEquation — the first derivatives (∂_u r, ∂_u W, ∂_u Ω) satisfy a linear Goursat system.
+- E2DiffRayData, E2DiffRayDataC1, E2NeckDataUniqueness — the characteristic data of that system, their C¹ regularity, and the explicit form s(v) = −√2 Ω(v) tanh(v/√2) on u = 0.
+- E2DiffSystemUniqueness, E2DiffSystemIdentify, E2DiffSystemIdentifyUniq — uniqueness for the differentiated system, and identification of its solution with the actual derivatives.
+- E2GoursatUV, E2DiffSystemLipschitz, E2DiffSystemEffBound, E2DiffSystemCoeffCont, E2DiffSystemEffContA, E2DiffSystemEffContAAsm, E2DiffSystemEffContB, E2DiffSystemEffContC, E2DiffSystemApply, E2DiffSystemRect, E2DiffCoeffLipschitz, E2DiffCoeffLipschitzRows12 — existence for the differentiated system: a Goursat existence theorem with (u, v)-dependent right-hand side, Lipschitz and continuity estimates, and localization to rectangles.
+- E2DiffRaySolution — existence and uniqueness for the differentiated system with the actual ray data.
+- E2DiffIntCand, E2DiffPropagate, E2DiffPropagateR, E2DiffPropagateW, E2DiffPropagateOm, E2DiffVolterra, E2DiffVolterraB1, E2DiffVolterraB23, E2DiffVolterraB23Lip, E2DiffVolterraB4, E2DiffVolterraB4Lip, E2DiffVolterraAsm — the candidate built by integration satisfies the original nonlinear equations (a Volterra system closed by Grönwall).
+- E2Uniqueness16c, E2Uniqueness16c2, E2Uniqueness16c3, E2Uniqueness16c4, E2Uniqueness16c5 — uniqueness for the original system, assembled from the steps above.
+- E2DtildeDeriv, E2DtildeMonoBridge, E2DtildeNumerator — explicit first derivatives of D̃; the sign D̃ < 0 inside (seen numerically) is reduced to ∂_u D̃ < 0, which remains open.
+- E2ZGeR, E2Q1Gronwall — the inequality z ≥ r, and Q₁ = r² + W² − 1 ≤ 0 by Grönwall under stated conditions.
+
 Quantum fields on ℝ × S³
 
 - F1ScalarQuantization — the conformally coupled scalar on ℝ × S³: mode decomposition and the Fock space of a finite mode truncation.
@@ -66,7 +243,43 @@ Quantum fields on ℝ × S³
 - F7RunningCoupling — one-loop running of the SU(2) coupling, b₀ = (11/3)C₂, as coefficient arithmetic, and the running of ℓ² = 4πG/g². (WGC: ℓ²g² = 4πG at every scale holds by definition here; it is not a prediction.)
 - F7MeronOneLoop — b₀ = 22/3 from the fluctuation spectrum on the meron background on S³: eigenvalues 2l(l + 1) + 2J(J + 1) − 2, ΔRes = −11/4, b₀ = −(8/3)ΔRes. Inputs are listed below.
 
-Symmetric (minisuperspace) quantum gravity
+Quantum fields on curved backgrounds and black-hole thermodynamics
+
+- FoldyWouthuysenExact, FoldyWouthuysenExpansion, FoldyWouthuysenSecond — the exact Foldy–Wouthuysen transformation of the free Dirac operator, and the expansion to the Pauli equation with its order made explicit.
+- S3DiracReduction — the Dirac operator on S³ reduced to the levels 3/2 − 3λ and 3/2 + λ.
+- SpinCurvatureS3, SpinCurvatureProduct, SpinCurvatureS2 — spinor curvature identities on S³, S³ × ℝ and S² × ℝ.
+- FermionDiracSpectrum — the Dirac spectrum on S³ and the zero modes on the closed region.
+- DiracEndpointAsymptotics — endpoint asymptotics of the radial Dirac equation.
+- HemisphereDiracHeatKernel — the quantum hemisphere and H³ are conformal; Dirac and heat-kernel results.
+- HeatKernelA4Derivation — the heat-kernel coefficient a₄ from Gilkey's formula and finite-dimensional algebra.
+- S9DiracPerturbation — second-order perturbation of the Dirac operator on S⁹.
+- MonopoleZeroModes, ZeroModeL2Condition — monopole zero modes on S² and the condition for them to be square integrable.
+- FRWQuantumStress, QuantumStressBackreaction, TraceAnomalyFRWDensity — the quantum stress of conformal fields on a closed FRW universe from the trace anomaly and conservation, and its back-reaction.
+- NeckQuantumStress — the quantum stress on AdS₂ × S² and its back-reaction.
+- ModeTimeEvolution — time evolution of a single stable mode.
+- BlackHoleThermodynamics — Hawking temperature from the near-horizon form, and the laws of black-hole thermodynamics.
+- SchwarzschildTemperature, ReissnerNordstromTemperature — T = 1/(8πM) and T = (r₊ − r₋)/(4πr₊²).
+- MagneticChargeThermo — thermodynamics of the magnetically charged configuration.
+- KMSFluctuationDissipation — the KMS condition, fluctuation–dissipation for finite systems, and the Planck integral.
+- SecondLawPhaseTransitions — Raychaudhuri focusing, the second law, phase transitions, topological defects and trapped surfaces.
+- JTFromReduction — the spherical reduction to Jackiw–Teitelboim gravity: ground-state entropy, Schwarzian and one loop.
+- SchwarzianDensityEnsembles — the exact Schwarzian density of states, and agreement of microcanonical and canonical ensembles.
+- SechFourthIntegral — ∫ 2 sech⁴ x dx = 8/3.
+
+Minisuperspace quantum gravity and the Wheeler–DeWitt equation
+
+- MinisuperspaceNeckAction, MinisuperspaceVariation, MinisuperspaceEulerLagrange, MinisuperspaceBoundaryTerms — the Kantowski–Sachs minisuperspace action from the four-dimensional action: variations, Euler–Lagrange equations, boundary terms and the supermetric.
+- CanonicalFormalism — the Lagrangian and canonical forms of the minisuperspace system.
+- KantowskiSachsWDW, QuantumSphericalWDW — the Wheeler–DeWitt equation for the spherically symmetric sector.
+- NeckWDWReducedPhase — the reduced phase space of the minisuperspace model.
+- WDWExactWKB, WDWTwoBranches — Ψ = e^{iaσ/ħ}/σ is an exact solution under both orderings: the WKB series stops at first order.
+- WDWSymmetry, WDWComplexSymmetry, WDWAffineVariable, WDWMixedTerm, WDWMixedTermComplex, WDWMixedTermNonSymmetry — symmetry of the Wheeler–DeWitt operator; the mixed term is shown non-symmetric for the weight 1/a by explicit test functions.
+- AffineQuantizationInnerProduct, PhysicalBranchAffine, PhysicalInnerProductStates, PhysicalInnerProductIntegral — the physical inner product from the reality conditions; it is a strictly positive explicit integral.
+- WDWInternalClock — the scale factor as internal clock: a first-order Schrödinger equation for the exact branches.
+- WDWBoundaryConditions, WDWBranchCombination, WDWOutgoingCorrespondence — at the singular boundary Ψ₊(0, b) = 1/σ(b) ≠ 0 with constant flux: tunneling type, not DeWitt or Hartle–Hawking.
+- WDWSemiclassical, StationaryPhaseConditions — the semiclassical limit and the conditions for stationary phase.
+- WDWWavePacketNonvanishing, WDWWavePacketClosedForm, WDWWavePacketPhase, WDWWavePacketSymmetry, WDWWavePacketDecay, WDWWavePacketDecayExplicit, WDWWavePacketZero, WDWWavePacketZeros, WDWWavePacketZeroUnique, WDWWavePacketZeroSpacing, WDWWavePacketGeneral, WDWWavePacketZerosGeneral, WDWWavePacketZeroSpacingGeneral, WDWWavePacketIntervalMono, WDWWavePacketSineZero, WDWWavePacketSymmetricWeight, WDWWavePacketAsymmetricWeight, WDWWavePacketPolyWeight, WDWWavePacketC1Weight — zeros of Wheeler–DeWitt wave packets: closed forms, decay, location and spacing of zeros, for several weight families and general intervals.
+- OmegaQuantumGeometry — the quantum geometry of the conformal factor Ω.
 
 - QG5bBouncePhase — half a period acts as Ω ↦ −Ω times e^{−iπc₀}; requiring the full period to act as the identity gives c₀ ∈ ℤ.
 - QG5bCouplingChoice — c₀ = βE; for the Tolman universe (E = 1) the two cases become β ∈ ℤ or β ∈ ℤ + 1/2. The choice is left open.
@@ -97,43 +310,30 @@ Symmetric (minisuperspace) quantum gravity
 - H3CondensationEndpoint — the double-well potential V(W) = (1 − W²)²/4, the constant solutions, and the kink W = cos χ joining W = ±1.
 - QG11LinearWaveEnergy — energy conservation for finitely many modes of the linear wave equation on 𝕋³, the first step toward the general four-dimensional case.
 
-General relativity: one action and its limits
+Gauge theory, monopoles and unification
 
-- G2UnifiedAction — gravity, Yang–Mills and a finite-dimensional Dirac model in one action density: the total first variation vanishes iff each sector's does, giving 8G_{μa} = (T_YM + T_D)_{μa}, the Yang–Mills equations and Dm ψ = mψ. The continuum Dirac action is not varied.
-- G3ClassicalLimits — the chain of limits from that action to Newton's gravity, special relativity, Maxwell's equations and Kepler's laws, as one list of theorems.
+- SelfDualConnection — the self-dual connection A = Γ + iK; its dynamics dc/dη = i(c² − 2c).
+- ActionSpinConnection — the gauge group is the quantum sphere SU(2), and the action follows; Λ = 0 and ℓ² = 4πG/g².
+- MonopoleBundleChern — Dirac quantization, Chern numbers and the uniform Yang–Mills field on S³.
+- AbelianProjection, THooftTensor — Abelian projection by a direction field and the 't Hooft tensor.
+- MonopoleDiracGenerations — Dirac zero modes of a monopole on S² and generation counting.
+- DomainWallZeroModes — chirality and domain-wall zero modes (Jackiw–Rebbi).
+- N1ObstructionBreaking — the representation-theoretic obstruction to electroweak mixing and its resolution.
+- S9ToPatiSalam, SO10ChargeUniqueness, BMinusLDirection — from the internal S⁹ to Pati–Salam; the charges of one generation are fixed; the B − L direction.
+- GaugeStandardEmbedding, StandardEmbeddingBianchi, StandardEmbeddingEOM — in the standard embedding the right-hand side of the Green–Schwarz Bianchi identity and the α′ terms vanish.
+- WZWLevelObstruction — the relation between ℓ² and α′ and the level obstruction for SU(2)_k WZW.
+- BFBoundLinearModes — linear modes in AdS₂ and the Breitenlohner–Freedman bound.
+- BPSPositivityNoGo — positivity of the supersymmetric Hamiltonian H = Q†Q + QQ†.
+- EntropyFunctionAttractor, StringAttractorDilaton — Sen's entropy-function attractor, also with a dilaton.
+- WeakGravityWindow — with an adjoint Higgs field the electric and magnetic weak gravity conditions coincide (4πGv² ≤ 1), giving 3/4 ≤ (m_W ℓ)² ≤ 1.
+- BridgeCommonClock, BridgeNeckTemperature, BridgeTwistDirac — tests of three proposed bridges: a common clock is refuted; the curvature and temperature of the AdS₂ × S² region; W = r′ as a twist.
+- NoetherWkbNeck, UnificationConsistencyChecks — Noether's theorem and consistency checks of the reduced theory.
+- FamousEquationsCheck — Birkhoff's theorem, Schwarzschild and other known equations recovered from the system.
+- IdeaChecks — the provable parts of several proposed ideas (for example the monopole as orientation statistics, Z = sinh x / x).
 
-The spherically symmetric Einstein–Yang–Mills wedge: data with W ≠ r′
+Index
 
-These modules treat junction data for which W = r′ does not hold. D̃ := √2√Ω W − (∂_v r − ∂_u r) is the diagnostic; D̃ = 0 ⟺ W = r′.
-
-- E2GeneralConstraint — for such data the Hamiltonian constraint is linear in r″.
-- E2TimeEvolution — at the junction point the breakdown of W = r′ is quantified, and it is confined to the Tolman side.
-- E2LightCone — the double-null set-up for the diagnostic D̃, with D̃ = 0 at the corner.
-- E2RayODE, E2RayUniqueness — D̃ = 0 on the characteristic ray v = 0 (an ODE and its uniqueness).
-- E2RayNeck — D̃ = 0 on the other ray u = 0.
-- E2MixedPartials — the symmetry of mixed partial derivatives, reduced to the C² regularity of r.
-- E2DiffREquation, E2DiffOmWEquation — the first derivatives (∂_u r, ∂_u W, ∂_u Ω) satisfy a linear Goursat system.
-- E2DiffRayData, E2DiffRayDataC1, E2NeckDataUniqueness — the characteristic data of that system, their C¹ regularity, and the explicit form s(v) = −√2 Ω(v) tanh(v/√2) on u = 0.
-- E2DiffSystemUniqueness, E2DiffSystemIdentify, E2DiffSystemIdentifyUniq — uniqueness for the differentiated system, and identification of its solution with the actual derivatives.
-- E2GoursatUV, E2DiffSystemLipschitz, E2DiffSystemEffBound, E2DiffSystemCoeffCont, E2DiffSystemEffContA, E2DiffSystemEffContAAsm, E2DiffSystemEffContB, E2DiffSystemEffContC, E2DiffSystemApply, E2DiffSystemRect, E2DiffCoeffLipschitz, E2DiffCoeffLipschitzRows12 — existence for the differentiated system: a Goursat existence theorem with (u, v)-dependent right-hand side, Lipschitz and continuity estimates, and localization to rectangles.
-- E2DiffRaySolution — existence and uniqueness for the differentiated system with the actual ray data.
-- E2DiffIntCand, E2DiffPropagate, E2DiffPropagateR, E2DiffPropagateW, E2DiffPropagateOm, E2DiffVolterra, E2DiffVolterraB1, E2DiffVolterraB23, E2DiffVolterraB23Lip, E2DiffVolterraB4, E2DiffVolterraB4Lip, E2DiffVolterraAsm — the candidate built by integration satisfies the original nonlinear equations (a Volterra system closed by Grönwall).
-- E2Uniqueness16c, E2Uniqueness16c2, E2Uniqueness16c3, E2Uniqueness16c4, E2Uniqueness16c5 — uniqueness for the original system, assembled from the steps above.
-- E2DtildeDeriv, E2DtildeMonoBridge, E2DtildeNumerator — explicit first derivatives of D̃; the sign D̃ < 0 inside (seen numerically) is reduced to ∂_u D̃ < 0, which remains open.
-- E2ZGeR, E2Q1Gronwall — the inequality z ≥ r, and Q₁ = r² + W² − 1 ≤ 0 by Grönwall under stated conditions.
-
-Horizons and constraints in the wedge
-
-- R1ConstraintRegularity — with the constraint C_u transported along the evolution, ∂_u²r is given by an explicit formula; the transport for actual solutions is still taken as a hypothesis.
-- R2HorizonCorrespondence — the correspondence hypothesis Ω(u, v) = c·f(ρ(u)): a counterexample to the slice-wise form, a proof that one anchor point fixes c, and the interval version with ρ = r for Reissner–Nordström.
-- WedgeHorizonRProductQuant — an explicit lower bound r_u r_v ≥ (4cc′/M²)(u₀v₀)ω² from bounds on the derivatives of W, on rΩ and on Ω.
-- WedgeHorizonRProductDataBounds — the constants c′, M and ω computed from the characteristic data.
-- WedgeHorizonRProductStrip — the bounds extended to thin strips next to the data surfaces (uniform continuity).
-- WedgeHorizonDvWGrowth — ∂_v W on the ray v = 0 in explicit form, with a lower bound.
-
-Already in the version 1.2.0 archive on Zenodo (86 of the modules above)
-
-E2DiffIntCand, E2DiffOmWEquation, E2DiffPropagate, E2DiffPropagateR, E2DiffPropagateW, E2DiffREquation, E2DiffRayData, E2DiffRayDataC1, E2DiffRaySolution, E2DiffSystemApply, E2DiffSystemCoeffCont, E2DiffSystemEffBound, E2DiffSystemEffContA, E2DiffSystemEffContAAsm, E2DiffSystemEffContB, E2DiffSystemEffContC, E2DiffSystemIdentify, E2DiffSystemIdentifyUniq, E2DiffSystemLipschitz, E2DiffSystemRect, E2DiffSystemUniqueness, E2GeneralConstraint, E2GoursatUV, E2LightCone, E2MixedPartials, E2RayNeck, E2RayODE, E2RayUniqueness, E2TimeEvolution, H1BilocalAction, H1MatterCoupling, H1SchwarzianMatch, H2WormholeThroat, H3CondensationEndpoint, H3WModeCondensation, QG10JunctionSmoothing, QG10WavePacketWeight, QG12BilinForm, QG12BoundaryInvariance, QG12ConformalFactor, QG12DisjointBumps, QG12IntegralOrthogonality, QG12Lichnerowicz, QG12NegativeModeCount, QG12RicciBridge, QG12SmoothBump, QG12TTModes, QG5bBouncePhase, QG5bCouplingChoice, QG5bF4ZeroPoint, QG5bL2Review, QG5cGravityZeroPoint, QG5cOmegaParity, QG7bBetaLimits, QG7bChainPoisson, QG7bChainSum, QG7bHarmonicProfiles, QG7bMultivarLog, QG7bPartialFractions, QG7bPartialFractionsDeriv, QG7bPartialFractionsIntSum, QG7bPartialFractionsLimit, QG7bPartialFractionsUniform, QG7bPartialFractionsUniformExp, QG7bPartialFractionsUniformLog, QG7bPoissonFourier, QG7bTHooftIdentity, QG7bTHooftQuadratic, QG7cBoundaryFlux, QG7cChainClosedForm, QG7cChainSumLap, QG7cMultivarBR, QG7cMultivarHarmonic, QG7cRadialLap, QG7cRadialOperator, QG7cScalarFlat, QG7cUBetaBridge, QG8ClassicalLimit, QG8Expectation, QG8WavePacket, QG8YMEnergy, R3GravitonExcitedLevels, WedgeHorizonDvWGrowth, WedgeHorizonRProductDataBounds, WedgeHorizonRProductQuant, WedgeHorizonRProductStrip.
+- Index — aliases that point to the representative theorems.
 
 Inputs that are not proved in Lean
 
