@@ -1,7 +1,7 @@
 # Cyclic Fueter Theory: Lean 4 Formalization of Selected Results
 
 **Author:** Ryojiro Kurokawa  
-**Version:** v1.2.0 (2026-11-18)  
+**Version:** v1.3.0 (2026-12-02)  
 **Lean toolchain:** `leanprover/lean4:v4.15.0`  
 **Mathlib dependency:** `v4.15.0`
 
@@ -11,7 +11,43 @@
 
 This repository contains Lean 4 formalizations associated with the research program *Cyclic Fueter Theory* (CFT) and the author's claim ledger α-I–α-XV. The code covers quaternionic algebra, matrix and spinor constructions, quantum-geometric identities, Cartan-frame calculations, the reduced Einstein–Yang–Mills (EYM) action and its field equations, curvature and stress tensors computed from metric and connection data, distributional junction conditions, characteristic evolution and constraint propagation, zero-mode calculations, and selected links to WZW and related geometric formulas.
 
-The current snapshot contains **3339 declarations** (3336 theorems and 3 private lemmas) in 323 Lean modules (v1.1.1 at its last update: 2471 in 232; v1.6.1: 1857 in 169; v0.6.0: 1873 in 171; v0.5.0: 1641 in 150; v0.4.0: 1544 in 141; v0.3.0: 1216 in 118; v0.2.0: 1074 in 101), plus 556 aliases in the index module `CFT/Index.lean`, which restate existing theorems under ledger names without adding hypotheses. This count includes 109 auxiliary polynomial identities used in the α-II.5 calculations and many component-by-component tensor identities; it is a count of declarations, **not** of independent research claims.
+The current snapshot contains **6328 audited theorems** (plus a few private helper lemmas; counted as the 6884 `#print axioms` lines of `Audit.lean` minus the 556 index aliases) in 518 Lean modules (v1.2.0: 2740 in 261; v1.1.1 at its last update: 2471 in 232; v1.6.1: 1857 in 169; v0.6.0: 1873 in 171; v0.5.0: 1641 in 150; v0.4.0: 1544 in 141; v0.3.0: 1216 in 118; v0.2.0: 1074 in 101), plus 556 aliases in the index module `CFT/Index.lean`, which restate existing theorems under ledger names without adding hypotheses. This count includes 109 auxiliary polynomial identities used in the α-II.5 calculations and many component-by-component tensor identities; it is a count of declarations, **not** of independent research claims.
+
+## What changed in v1.3.0
+
+**Quantum mechanics and quantum fields on the three-sphere, horizon lemmas for the wedge, and symmetric quantum gravity.** 257 modules were added relative to v1.2.0. The full description, with the inputs that remain and the corrections to earlier records, is `docs/ZENODO_DESCRIPTION_v1.3.0.md`; each module header states what is proved and which inputs remain.
+
+- **Quantum mechanics** (G1–G3, Q1–Q6):
+  - two real structures on M₂(ℂ) giving the Euclidean and Lorentzian reality conditions;
+  - the hydrogen atom through Fock's projection, including the kernel eigenvalue 2π²/(k+1) and E_n = −1/(2n²) (`Quantum/Q3FockKernel.lean`; the Funk–Hecke reduction is an input);
+  - the quantum geometric tensor on the projective space of any complex inner product space (`Foundations/Q4QGTGeneral.lean`);
+  - Born-rule ingredients (Gleason's theorem not formalized) and composition of small spins.
+- **Quantum fields on ℝ × S³** (F1–F8):
+  - a multi-mode Fock space (`Quantum/F1MultiModeFock.lean`) and N-mode Jordan–Wigner (`Quantum/F2JordanWignerGeneral.lean`);
+  - ζ(−1), ζ(−3) from Mathlib, and spectral zeta functions equal to Riemann-zeta combinations (`Quantum/ZetaSpectralValues.lean`);
+  - zero-point energies 1/240, 11/120, 11/40, 401/120 and 17/960 (`Quantum/F2DiracZeta.lean`);
+  - the Casimir energy's scheme dependence as a finite R² counterterm (`Quantum/F4Closure.lean`);
+  - vector harmonics from the left-invariant frame (`Quantum/F3VectorSpectrum.lean`);
+  - the Hawking ratio from analyticity (`Quantum/F6AnalyticContinuation.lean`);
+  - b₀ = 22/3 from the fluctuation spectrum on the meron background (`Quantum/F7MeronOneLoop.lean`; three inputs listed in the header).
+- **General relativity and the wedge** (R1–R3, E2, `Spherical/WedgeHorizon*`):
+  - assembly of constraint transport;
+  - a conditional horizon correspondence with a counterexample to the unconditional form, and a classification table and lemmas under that hypothesis;
+  - graviton modes on the Tolman universe;
+  - partial results on the differentiated characteristic system;
+  - Reissner–Nordström horizons from M and Q.
+- **Symmetric quantum gravity** (QG1–QG17, H1–H3):
+  - self-dual connection dynamics and the reality condition Re CS = 1/2;
+  - inner product and time in the uniform case, and comparison with JT gravity;
+  - harmonic-profile families, the classical limit at the level of expectation values, and the Schwarzian dictionary.
+
+  The conformally flat family U_β²δ is not an Einstein–Yang–Mills solution, so the items that use it as a saddle are on hold.
+- **Other:** Wheeler–DeWitt wave-packet zeros, and finite-mode linear wave energy on 𝕋³ (QG11).
+- **Corrections:**
+  - the SU(2) Yang–Mills zero point is 11/40, not 33/40;
+  - the minisuperspace E₀ normalization uses [f, π] = i/(2β).
+
+  Corrected theorems sit alongside the old ones, which are marked. Not independently reviewed.
 
 ## What changed in v1.2.0
 
