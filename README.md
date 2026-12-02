@@ -1,4 +1,4 @@
-# Cyclic Fueter Theory: Lean 4 Formalization of Selected Results
+# Depicting Physics in Lean 4
 
 **Author:** Ryojiro Kurokawa  
 **Version:** v1.3.0 (2026-12-02)  

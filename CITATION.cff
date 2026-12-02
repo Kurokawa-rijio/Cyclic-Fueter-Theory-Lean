@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software in academic work, cite the version archived by Zenodo and the relevant research documents."
-title: "Cyclic Fueter Theory: Lean 4 Formalization of Selected Results"
+title: "Depicting Physics in Lean 4"
 version: "1.3.0"
 date-released: "2026-12-02"
 license: MIT
