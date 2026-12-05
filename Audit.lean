@@ -36,6 +36,7 @@ import CFT.Foundations.CurvatureJetAlgebra
 import CFT.Foundations.CyclicFamilyOperators
 import CFT.Foundations.CyclicMatrixKernels
 import CFT.Foundations.FactorizationClosure
+import CFT.Foundations.FoundationFiniteSums
 import CFT.Foundations.FrameCoordinateEinstein
 import CFT.Foundations.FueterFamousEquations
 import CFT.Foundations.FueterOperatorSquares
@@ -98,9 +99,13 @@ import CFT.Junction.CapNeckGluing
 import CFT.Junction.CodazziMomentumConstraint
 import CFT.Junction.DistributionalShellEquations
 import CFT.Junction.DumbbellJunctionNecessity
+import CFT.Junction.E2ActualSolutionClosure
+import CFT.Junction.E2AssembleLocalize
+import CFT.Junction.E2CornerValues
 import CFT.Junction.E2DiffCoeffLipschitz
 import CFT.Junction.E2DiffCoeffLipschitzRows12
 import CFT.Junction.E2DiffIntCand
+import CFT.Junction.E2DiffLocalize
 import CFT.Junction.E2DiffOmWEquation
 import CFT.Junction.E2DiffPropagate
 import CFT.Junction.E2DiffPropagateOm
@@ -132,12 +137,17 @@ import CFT.Junction.E2DiffVolterraB4Lip
 import CFT.Junction.E2DtildeDeriv
 import CFT.Junction.E2DtildeMonoBridge
 import CFT.Junction.E2DtildeNumerator
+import CFT.Junction.E2DuEqLocalize
+import CFT.Junction.E2ExistenceC2
 import CFT.Junction.E2GeneralConstraint
+import CFT.Junction.E2GoursatRect
 import CFT.Junction.E2GoursatUV
 import CFT.Junction.E2LightCone
 import CFT.Junction.E2MixedPartials
 import CFT.Junction.E2NeckDataUniqueness
+import CFT.Junction.E2NeckResidualLocalize
 import CFT.Junction.E2Q1Gronwall
+import CFT.Junction.E2RayDataRect
 import CFT.Junction.E2RayNeck
 import CFT.Junction.E2RayODE
 import CFT.Junction.E2RayUniqueness
@@ -147,6 +157,7 @@ import CFT.Junction.E2Uniqueness16c2
 import CFT.Junction.E2Uniqueness16c3
 import CFT.Junction.E2Uniqueness16c4
 import CFT.Junction.E2Uniqueness16c5
+import CFT.Junction.E2VolterraLocalize
 import CFT.Junction.E2ZGeR
 import CFT.Junction.IsraelGeneral
 import CFT.Junction.IsraelJunctionFromCurvature
@@ -224,6 +235,7 @@ import CFT.Quantum.Q3LRLTimeDerivative
 import CFT.Quantum.Q3LRLVectorC
 import CFT.Quantum.Q3LRLVectorProperty
 import CFT.Quantum.Q3LSymCommutator
+import CFT.Quantum.Q3OpNormUnbounded
 import CFT.Quantum.Q3OperatorCommutators
 import CFT.Quantum.Q3RadialMean
 import CFT.Quantum.Q3RotGenDeriv
@@ -395,7 +407,12 @@ import CFT.Spherical.OmegaCloseItems
 import CFT.Spherical.OmegaLastItems
 import CFT.Spherical.OpenItemsSplit
 import CFT.Spherical.R1ConstraintRegularity
+import CFT.Spherical.R1ConstraintTransport
+import CFT.Spherical.R1HatConstraint
+import CFT.Spherical.R1InteriorAssembly
 import CFT.Spherical.R2HorizonCorrespondence
+import CFT.Spherical.R2NoStationaryRegion
+import CFT.Spherical.R2PointAnchor
 import CFT.Spherical.ReducedActionVariation
 import CFT.Spherical.ReissnerNordstromAnalytic
 import CFT.Spherical.ReissnerNordstromSolution
@@ -869,6 +886,11 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.S1C.ym_coupling
 #print axioms CFT.S1C.ym_coupling_forced
 #print axioms CFT.S1C.ghy_spherical
+#print axioms CFT.Foundation.foundation_sum_sq
+#print axioms CFT.Foundation.foundation_sum_cube
+#print axioms CFT.Foundation.foundation_sum_choose
+#print axioms CFT.Foundation.foundation_telescoping_inv
+#print axioms CFT.Foundation.foundation_telescoping_prod
 #print axioms CFT.FrameCoord.sum3
 #print axioms CFT.FrameCoord.sum4
 #print axioms CFT.FrameCoord.sum5
@@ -2233,6 +2255,65 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.AlphaIII.cap_newton
 #print axioms CFT.AlphaIII.flat_mass_rate
 #print axioms CFT.AlphaIII.min_mass
+#print axioms CFT.E2.e2Blend_contDiff
+#print axioms CFT.E2.e2Blend_continuous
+#print axioms CFT.E2.e2Blend_id_of_ge
+#print axioms CFT.E2.e2Blend_ge
+#print axioms CFT.E2.e2Blend_hasDerivAt
+#print axioms CFT.E2.e2Blend₁_hasDerivAt
+#print axioms CFT.E2.e2Blend₁_continuous
+#print axioms CFT.E2.e2Blend₂_continuous
+#print axioms CFT.E2.e2_globalC2_comp_blend
+#print axioms CFT.E2.e2BlendFields_r
+#print axioms CFT.E2.e2BlendFields_Om
+#print axioms CFT.E2.e2BlendFields_W
+#print axioms CFT.E2.e2_blend_globalC2
+#print axioms CFT.E2.e2BlendFields_r_ne
+#print axioms CFT.E2.e2BlendFields_Om_ne
+#print axioms CFT.E2.e2BlendOpen_isOpen
+#print axioms CFT.E2.e2BlendFields_apply_eq
+#print axioms CFT.E2.e2BlendFields_du_eq
+#print axioms CFT.E2.e2BlendFields_dv_eq
+#print axioms CFT.E2.e2BlendFields_duv_eq
+#print axioms CFT.E2.e2_exists_small_square
+#print axioms CFT.E2.e2BlendFields_val_r_eq
+#print axioms CFT.E2.e2BlendFields_val_Om_eq
+#print axioms CFT.E2.e2BlendFields_val_W_eq
+#print axioms CFT.E2.e2BlendFields_du_r_eq
+#print axioms CFT.E2.e2BlendFields_du_Om_eq
+#print axioms CFT.E2.e2BlendFields_du_W_eq
+#print axioms CFT.E2.e2BlendFields_dv_r_eq
+#print axioms CFT.E2.e2BlendFields_dv_Om_eq
+#print axioms CFT.E2.e2BlendFields_dv_W_eq
+#print axioms CFT.E2.e2BlendFields_duv_r_eq
+#print axioms CFT.E2.e2BlendFields_duv_Om_eq
+#print axioms CFT.E2.e2BlendFields_duv_W_eq
+#print axioms CFT.E2.e2_identification_actual
+#print axioms CFT.E2.cuA_hasDerivAt_interior_on
+#print axioms CFT.E2.cuA_transport_interior_on
+#print axioms CFT.E2.cuA_eq_zero_interior_on
+#print axioms CFT.E2.duu_eq_candidate_interior_on
+#print axioms CFT.E2.e2_actual_solution_duu_eq_candidate
+#print axioms CFT.E2.e2_cap_data_du_on
+#print axioms CFT.E2.e2_cap_data_du_corner
+#print axioms CFT.E2.e2_volterra_deltaU_cap_on
+#print axioms CFT.E2.e2_volterra_deltaV_neck_on
+#print axioms CFT.E2.e2_volterra_delta_neck_on
+#print axioms CFT.E2.e2_volterra_delta_b1_on
+#print axioms CFT.E2.e2_volterra_b2_data_on
+#print axioms CFT.E2.e2_volterra_b3_data_on
+#print axioms CFT.E2.e2_volterra_assemble_on
+#print axioms CFT.E2.e2_du_corner_of_data
+#print axioms CFT.E2.e2_dv_corner_of_data
+#print axioms CFT.E2.e2_corner_du_values
+#print axioms CFT.E2.e2_corner_dv_values
+#print axioms CFT.E2.e2_corner_field_values
+#print axioms CFT.E2.e2_corner_duv_r
+#print axioms CFT.E2.e2_corner_duv_Om
+#print axioms CFT.E2.e2_neckData'_two_zero
+#print axioms CFT.E2.e2_corner_hDeriv0
+#print axioms CFT.E2.e2_corner_hSo
+#print axioms CFT.E2.e2_actual_solution_corner_package
 #print axioms CFT.E2.e2_abs_pow_sub_le
 #print axioms CFT.E2.e2_abs_mul_sub_le
 #print axioms CFT.E2.e2_abs_div_sub_le
@@ -2312,6 +2393,14 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.E2.e2_int_cand_ray_neck
 #print axioms CFT.E2.e2_int_cand_ray_cap
 #print axioms CFT.E2.e2_int_cand_summary
+#print axioms CFT.E2.e2_diff_r_eq_on
+#print axioms CFT.E2.e2_diff_W_eq_on
+#print axioms CFT.E2.e2_diff_Om_eq_on
+#print axioms CFT.E2.e2_diff_triple_row0_on
+#print axioms CFT.E2.e2_diff_triple_row1_on
+#print axioms CFT.E2.e2_diff_triple_row2_on
+#print axioms CFT.E2.e2_diff_triple_system_on
+#print axioms CFT.E2.e2_volterra_duv_eq_rhsF_on
 #print axioms CFT.E2.e2_rhsW_partial_Om
 #print axioms CFT.E2.e2_rhsW_partial_W
 #print axioms CFT.E2.e2_rhsW_partial_r
@@ -2638,6 +2727,21 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.E2.e2_dtilde_Du_neg_of_estimates
 #print axioms CFT.E2.e2_num_E_decomp
 #print axioms CFT.E2.e2_num_E_pieces
+#print axioms CFT.E2.e2_uv_zero_neck_loc
+#print axioms CFT.E2.e2_uv_one_neck_loc
+#print axioms CFT.E2.e2_uv_two_neck_loc
+#print axioms CFT.E2.e2_res_neck_r_loc
+#print axioms CFT.E2.e2_res_neck_W_loc
+#print axioms CFT.E2.e2_res_neck_Om_loc
+#print axioms CFT.E2.e2_res_neck_on_loc
+#print axioms CFT.E2.e2_volterra_res_neck_family_loc
+#print axioms CFT.E2.e2_volterra_b4_loc
+#print axioms CFT.E2.e2_volterra_deltaU_cap_loc
+#print axioms CFT.E2.e2_volterra_b2_data_loc
+#print axioms CFT.E2.e2_volterra_assemble_loc
+#print axioms CFT.E2.e2_du_eq_of_globalC2_on
+#print axioms CFT.E2.wedge_local_existence_globalC2
+#print axioms CFT.E2.wedge_local_existence_globalC2_package
 #print axioms CFT.E2.e2_hamC_linear
 #print axioms CFT.E2.e2_hamC_unique
 #print axioms CFT.E2.e2_junction_value
@@ -2649,6 +2753,11 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.E2.e2_spin_connection
 #print axioms CFT.E2.e2_spin_junction_two_values
 #print axioms CFT.E2.e2_summary
+#print axioms CFT.Goursat.c1Ext_derivFn_cont
+#print axioms CFT.Goursat.c1Ext_hasDerivAt
+#print axioms CFT.Goursat.c1Ext_eq_of_mem
+#print axioms CFT.E2.goursat_exists_uv_rect
+#print axioms CFT.E2.e2_diff_system_exists_rect_data
 #print axioms CFT.E2.GofUV_cont
 #print axioms CFT.E2.goursat_exists_uv
 #print axioms CFT.E2.e2_dtilde_eq
@@ -2689,6 +2798,15 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.E2.e2_neckOm_integral
 #print axioms CFT.E2.e2_neckS_eq_integral
 #print axioms CFT.E2.e2_neck_ray_data_determined
+#print axioms CFT.E2.e2_int_cand_ray_neck_on
+#print axioms CFT.E2.e2_res_neck_r_on
+#print axioms CFT.E2.e2_res_neck_W_on
+#print axioms CFT.E2.e2_neck_data_hasDerivAt_two_of_mem_Ioo
+#print axioms CFT.E2.e2_uv_two_neck_on
+#print axioms CFT.E2.e2_res_neck_Om_on
+#print axioms CFT.E2.e2_res_neck_on
+#print axioms CFT.E2.e2_volterra_res_neck_family_on
+#print axioms CFT.E2.e2_volterra_b4_on
 #print axioms CFT.E2.e2_D_eq_neg_Q1
 #print axioms CFT.E2.e2_cos_sq_sin_sq_le_quarter
 #print axioms CFT.E2.e2_Q1_cap
@@ -2705,6 +2823,20 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.E2.e2_D_Dv
 #print axioms CFT.E2.e2_Q1_Dv_hasDerivAt_u
 #print axioms CFT.E2.e2_Q1_nonpos_of_balance
+#print axioms CFT.E2.dv_r_neck_eq_zero_of_mem_Ioo
+#print axioms CFT.E2.dv_Om_neck_eq_deriv_of_mem_Ioo
+#print axioms CFT.E2.e2_neck_rhsR_eq_zero_of_ru_zero
+#print axioms CFT.E2.e2_neck_duv_eq_zero_on
+#print axioms CFT.E2.e2_neck_ru_eq_zero_on
+#print axioms CFT.E2.e2_neck_duv_W_eq_zero_on
+#print axioms CFT.E2.e2_neck_du_W_eq_on
+#print axioms CFT.E2.e2_neck_duv_Om_eq_on
+#print axioms CFT.E2.e2_neck_data_du_on
+#print axioms CFT.E2.e2_neck_data_hasDerivWithinAt_on
+#print axioms CFT.E2.e2_neck_data'_continuousOn
+#print axioms CFT.E2.e2_cap_neck_data_corner_on
+#print axioms CFT.E2.e2_diff_ray_data_c1_on
+#print axioms CFT.E2.e2_diff_system_exists_ray_data_on
 #print axioms CFT.E2.e2_neck_rhsR_eq_zero
 #print axioms CFT.E2.e2_neck_dv_r_eq_zero
 #print axioms CFT.E2.e2_neck_duv_eq_zero
@@ -2780,6 +2912,16 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.E2.e2_actual_triple_of_globalC2_interior
 #print axioms CFT.E2.e2_two_solution_bounds
 #print axioms CFT.E2.e2_uniqueness_original
+#print axioms CFT.E2.e2_ruv_diff_le_on
+#print axioms CFT.E2.e2_rhsR_cand_le_on
+#print axioms CFT.E2.e2_rhsW_cand_le_on
+#print axioms CFT.E2.e2_rhsOm_cand_le_on
+#print axioms CFT.E2.e2_rhs_cand_le_on
+#print axioms CFT.E2.e2_volterra_duv_sub_le_on
+#print axioms CFT.E2.e2_volterra_b2_on
+#print axioms CFT.E2.e2_volterra_b3_on
+#print axioms CFT.E2.e2_resOm_deriv_abs_le_on
+#print axioms CFT.E2.e2_volterra_b4_Om_on
 #print axioms CFT.E2.e2_z_hasDerivAt_v
 #print axioms CFT.E2.e2_z_Dv
 #print axioms CFT.E2.e2_z_Dv_nonneg
@@ -3961,6 +4103,10 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.Q3.differentiableAt_cross3C_apply
 #print axioms CFT.Q3.differentiableAt_LGenC_slice
 #print axioms CFT.Q3.comm_LGenC_pOpC_LGenC
+#print axioms CFT.Q3.q3_symC_diff_normSq_tendsto_atTop
+#print axioms CFT.Q3.q3_symC_diff_normSq_unbounded
+#print axioms CFT.Q3.q3_symC_diff_no_finite_bound
+#print axioms CFT.Q3.q3_opNorm_diff_unbounded
 #print axioms CFT.Q3.pderiv_pderiv_comm
 #print axioms CFT.Q3.pderiv_X_fin3
 #print axioms CFT.Q3.J₁_zero
@@ -6195,6 +6341,28 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.R1.crossDeriv_linear
 #print axioms CFT.R1.ruu_recovered_from_crossDeriv
 #print axioms CFT.R1.crossDeriv_injective_ruu
+#print axioms CFT.R1.r1_uuv_eq_diffDuv
+#print axioms CFT.R1.cuA_transport_interior
+#print axioms CFT.R1.two_div_sqrt_two
+#print axioms CFT.R1.capW_deriv
+#print axioms CFT.R1.capR_deriv
+#print axioms CFT.R1.capR_deriv2
+#print axioms CFT.R1.capOm_deriv
+#print axioms CFT.R1.capOm_eq_capR
+#print axioms CFT.R1.capCu_eq_zero
+#print axioms CFT.R1.mem_Ioo_of_ball
+#print axioms CFT.R1.Du_r_hat
+#print axioms CFT.R1.Du_Om_hat
+#print axioms CFT.R1.Du_W_hat
+#print axioms CFT.R1.Duu_r_hat
+#print axioms CFT.R1.cuA_hat_eq_zero
+#print axioms CFT.R1.actual_hat_cu_zero
+#print axioms CFT.R1.capR_pos_of_lt
+#print axioms CFT.R1.const_of_deriv_eq_zero_Icc
+#print axioms CFT.R1.duu_eq_Uu_of_mem_Icc
+#print axioms CFT.R1.cuA_hasDerivAt_interior
+#print axioms CFT.R1.cuA_eq_zero_interior
+#print axioms CFT.R1.duu_eq_candidate_interior
 #print axioms CFT.R2.c_unique_of_corr
 #print axioms CFT.R2.c_eq_ratio_of_corr
 #print axioms CFT.R2.corr_v_indep_of_same
@@ -6213,6 +6381,32 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.R2.correspondence_on_Icc_of_source_zero_rn
 #print axioms CFT.R2.correspondence_on_Icc_of_source_zero_rn_pos
 #print axioms CFT.R2.source_zero_impossible_at_corner
+#print axioms CFT.R2NoStationary.du_sub_const
+#print axioms CFT.R2NoStationary.dv_sub_const
+#print axioms CFT.R2NoStationary.duv_sub_const
+#print axioms CFT.R2NoStationary.stationary_value_restriction
+#print axioms CFT.R2NoStationary.stationary_value_restriction_of_eqsOn
+#print axioms CFT.R2NoStationary.linearised_identity
+#print axioms CFT.R2NoStationary.linearised_identity_on
+#print axioms CFT.R2NoStationary.linCoeff_continuousOn
+#print axioms CFT.R2NoStationary.C2Data_const
+#print axioms CFT.R2NoStationary.C2On_sub_const
+#print axioms CFT.R2NoStationary.goursat_propagation
+#print axioms CFT.R2NoStationary.psi_eq_zero_of_edge_vanishing
+#print axioms CFT.R2NoStationary.capW_strictMonoOn
+#print axioms CFT.R2NoStationary.capW_not_constant
+#print axioms CFT.R2NoStationary.no_constant_on_cap_edge
+#print axioms CFT.R2NoStationary.no_stationary_square
+#print axioms CFT.R2PointAnchor.ratio_deriv_zero_iff_defect_zero
+#print axioms CFT.R2PointAnchor.ratio_hasDerivAt_zero_iff_defect_zero
+#print axioms CFT.R2PointAnchor.rn_ratio_deriv_zero_iff_defect_zero
+#print axioms CFT.R2PointAnchor.tolman_ratio_deriv_zero_iff_defect_zero
+#print axioms CFT.R2PointAnchor.defect_hasDerivAt_zero_of_source_zero_point
+#print axioms CFT.R2PointAnchor.defect_hasDerivAt_zero_of_source_zero_point_of_C2
+#print axioms CFT.R2PointAnchor.source_zero_of_defect_zero_on_Ioo
+#print axioms CFT.R2PointAnchor.pointwise_anchor_insufficient
+#print axioms CFT.R2PointAnchor.pointwise_anchor_insufficient_nhds
+#print axioms CFT.R2PointAnchor.defect_tolman_zero_on_cap
 #print axioms CFT.S2.first_variation
 #print axioms CFT.ReissnerNordstromAnalytic.rn_Om_mul_analytic
 #print axioms CFT.ReissnerNordstromAnalytic.rn_du_Om_analytic
