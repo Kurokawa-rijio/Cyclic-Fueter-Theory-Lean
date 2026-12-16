@@ -2751,6 +2751,7 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.Index.II_9_br_lapse_d1
 #print axioms CFT.Index.II_9_flow_E0
 #print axioms CFT.Index.II_9_E0_eq
+#print axioms CFT.Index.II_9_static_classification
 #print axioms CFT.Index.III_1_israel_jump
 #print axioms CFT.Index.III_1_gauss_tube
 #print axioms CFT.Index.III_1_rj_tube_mismatch
