@@ -2377,6 +2377,10 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.SmoothBridge.pd_comm
 #print axioms CFT.SmoothBridge.dust_lorentz_smooth
 #print axioms CFT.SmoothBridge.particle_el_smooth
+#print axioms CFT.SmoothBridge.kelvin_smooth
+#print axioms CFT.SmoothBridge.flux_freezing_smooth
+#print axioms CFT.SmoothBridge.helicity_balance_smooth
+#print axioms CFT.SmoothBridge.abelian_gauge_invariance_smooth
 #print axioms CFT.SpecialRel.mass_shell
 #print axioms CFT.SpecialRel.boost_interval
 #print axioms CFT.SpecialRel.velocity_addition

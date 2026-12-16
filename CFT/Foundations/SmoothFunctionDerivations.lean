@@ -10,17 +10,21 @@
   * `smoothSubring n`：C^∞ 関数 ℝⁿ → ℝ の部分環（点 x での値をそのまま取れる）。
   * `pd n i`：偏微分 ∂/∂xⁱ。値は x ↦ fderiv f x (eᵢ)。
   * `pd_comm`：∂ᵢ∂ⱼ f = ∂ⱼ∂ᵢ f（二階微分の対称性、Mathlib の `second_derivative_symmetric`）。
-  * 応用：可換環の上で書かれていた IX.7（荷電した塵の Lorentz 力）と IX.8（粒子の
-    Euler–Lagrange 方程式）を、実際の C^∞ 関数の上の定理として述べ直す。
+  * 応用：可換環の上の定理 IX.7（荷電した塵の Lorentz 力）、IX.8（粒子の Euler–Lagrange 方程式）、
+    IX.18（Kelvin）、IX.19（磁束凍結）、IX.20（ヘリシティ）、X.3（U(1) のゲージ不変性）を、
+    実際の C^∞ 関数の上の定理として述べ直す。
 
-  体（Field）を仮定している定理（IX.1・IX.6・IX.16 ほか）は、このままでは下ろせない
+  体（Field）を仮定している定理（IX.1・IX.6 ほか）は、このままでは下ろせない
   （C^∞ 関数の環は体ではない）。それらは仮定を可換環に弱めてから、同じ土台で下ろす。
+  IX.16（完全流体）は「2 で割る」段に有理数の作用 `Algebra ℚ S` が要るので、その実現は次の段。
 -/
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.RingTheory.Derivation.Basic
 import CFT.Unification.MaxwellFromAction
+import CFT.Unification.RelativisticFluidMHD
+import CFT.Unification.UnificationConsistencyChecks
 
 namespace CFT.SmoothBridge
 
@@ -158,5 +162,45 @@ theorem particle_el_smooth (m q : Sm 1) (η u : Fin 4 → Sm 1) (Aw : Fin 4 → 
     pd 1 0 (m * η μ * u μ + q * Aw μ) - q * ∑ ν, u ν * dA ν μ
       = m * η μ * pd 1 0 (u μ) - q * ∑ ν, (dA ν μ - dA μ ν) * u ν :=
   CFT.Classical.particle_el (pd 1 0) m q η u Aw dA hm hq hη hchain μ
+
+/-! ## (5) 応用：IX.18・IX.19・IX.20・X.3 を実際の C^∞ 関数の上で
+
+  これらの定理は仮定を「体」から「可換環」に弱めた（2026-12-16）ので、C^∞ 関数の環に
+  そのまま下ろせる。二階微分の可換性の仮定は `pd_comm` で供給する。 -/
+
+/-- IX.18 Kelvin の循環定理（局所形）を ℝⁿ の上の C^∞ 関数で：
+    ω = dw、i_u ω = 0 なら Lie 微分 L_u ω = 0。
+    種類: 定理 ／ 強さ: 橋から実関数へ ／ 仮定: i_u ω = 0 -/
+theorem kelvin_smooth (w u : Fin n → Sm n) (h : ∀ ν, CFT.Fluid.iuOm (pd n) w u ν = 0)
+    (μ ν : Fin n) : CFT.Fluid.lieOm (pd n) w u μ ν = 0 :=
+  CFT.Fluid.kelvin (pd n) (pd_comm n) w u h μ ν
+
+/-- IX.19 理想 MHD の磁束凍結を ℝⁿ の上の C^∞ 関数で：F = dA、i_u F = 0 なら L_u F = 0。
+    種類: 系 ／ 強さ: 橋から実関数へ ／ 仮定: 理想 MHD の条件 i_u F = 0 -/
+theorem flux_freezing_smooth (A u : Fin n → Sm n) (h : ∀ ν, CFT.Fluid.iuOm (pd n) A u ν = 0)
+    (μ ν : Fin n) : CFT.Fluid.lieOm (pd n) A u μ ν = 0 :=
+  CFT.Fluid.flux_freezing (pd n) (pd_comm n) A u h μ ν
+
+/-- IX.20 ヘリシティの釣り合いを ℝ⁴ の上の C^∞ 関数で：
+    ∂_t(A·B) + ∇·(φB + E×A) + 2E·B = 0（B = ∇×A、E = −∇φ − ∂_t A）。
+    種類: 定理（恒等式）／ 強さ: 橋から実関数へ ／ 仮定: なし -/
+theorem helicity_balance_smooth (A : Fin 3 → Sm 4) (φ : Sm 4) :
+    let B := CFT.Fluid.Bf (pd 4) A
+    let E := CFT.Fluid.Ef (pd 4) A φ
+    pd 4 0 (A 0 * B 0 + A 1 * B 1 + A 2 * B 2)
+      + (CFT.Fluid.ds (pd 4) 0 (φ * B 0 + (E 1 * A 2 - E 2 * A 1))
+        + CFT.Fluid.ds (pd 4) 1 (φ * B 1 + (E 2 * A 0 - E 0 * A 2))
+        + CFT.Fluid.ds (pd 4) 2 (φ * B 2 + (E 0 * A 1 - E 1 * A 0)))
+      + 2 * (E 0 * B 0 + E 1 * B 1 + E 2 * B 2) = 0 :=
+  CFT.Fluid.helicity_balance (pd 4) A φ (fun f => pd_comm 4 1 0 f) (fun f => pd_comm 4 2 0 f)
+    (fun f => pd_comm 4 3 0 f) (fun f => pd_comm 4 2 1 f) (fun f => pd_comm 4 3 1 f)
+    (fun f => pd_comm 4 3 2 f)
+
+/-- X.3 U(1) のゲージ変換 A ↦ A + dλ で F_μν = ∂_μA_ν − ∂_νA_μ が不変であることを、
+    ℝ⁴ の上の C^∞ 関数で。
+    種類: 定理 ／ 強さ: 橋から実関数へ ／ 仮定: なし -/
+theorem abelian_gauge_invariance_smooth (A : Fin 4 → Sm 4) (lam : Sm 4) (μ ν : Fin 4) :
+    pd 4 μ (A ν + pd 4 ν lam) - pd 4 ν (A μ + pd 4 μ lam) = pd 4 μ (A ν) - pd 4 ν (A μ) :=
+  CFT.Unify.abelian_gauge_invariance (pd 4) A lam (pd_comm 4) μ ν
 
 end CFT.SmoothBridge

@@ -94,7 +94,7 @@ end WKB
 
 section Gauge
 
-variable {S : Type*} [Field S] (d : Fin 4 → Derivation ℤ S S)
+variable {S : Type*} [CommRing S] (d : Fin 4 → Derivation ℤ S S)
 
 /-- 【α-X.3】U(1):A ↦ A + dλ で F_{μν} = ∂_μA_ν − ∂_νA_μ は不変 -/
 theorem abelian_gauge_invariance (A : Fin 4 → S) (lam : S) (hcomm : ∀ i k f, d i (d k f) = d k (d i f))

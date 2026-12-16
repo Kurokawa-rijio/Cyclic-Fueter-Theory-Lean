@@ -23,7 +23,7 @@ import Mathlib.Algebra.Quaternion
 
 namespace CFT.Fluid
 
-variable {S : Type*} [Field S] [CharZero S] (d : Fin 4 → Derivation ℤ S S)
+variable {S : Type*} [CommRing S] (d : Fin 4 → Derivation ℤ S S)
 
 /-! ### IX.16 完全流体 -/
 
@@ -54,6 +54,11 @@ theorem divT_expand (ρ p : S) (u : Fin 4 → S) (ν : Fin 4) :
   · intro b _ hb; simp [eta, hb]
   · intro h; exact absurd (Finset.mem_univ ν) h
 
+section FluidQ
+
+/-! 2 で割る段（規格化の微分）にだけ、有理数の作用（2 が可逆であること）を仮定する。体で標数 0 なら自動的に入る。 -/
+variable [Algebra ℚ S]
+
 /-- 規格化の微分:u·u = −1 なら u_ν∂_μu^ν = 0 -/
 theorem norm_deriv (u : Fin 4 → S) (hn : -(u 0) ^ 2 + u 1 ^ 2 + u 2 ^ 2 + u 3 ^ 2 = -1) (μ : Fin 4) :
     -(u 0) * d μ (u 0) + u 1 * d μ (u 1) + u 2 * d μ (u 2) + u 3 * d μ (u 3) = 0 := by
@@ -62,7 +67,15 @@ theorem norm_deriv (u : Fin 4 → S) (hn : -(u 0) ^ 2 + u 1 ^ 2 + u 2 ^ 2 + u 3 
     neg_zero, Nat.cast_ofNat, show (2 : ℕ) - 1 = 1 from rfl, pow_one] at h
   have h2 : (2 : S) * (-(u 0) * d μ (u 0) + u 1 * d μ (u 1) + u 2 * d μ (u 2) + u 3 * d μ (u 3)) = 0 := by
     linear_combination h
-  exact (mul_eq_zero.mp h2).resolve_left two_ne_zero
+  have key : ∀ x : S, (2 : S) * x = 0 → x = 0 := by
+    intro x hx
+    have h12 : algebraMap ℚ S (1 / 2) * (2 : S) = 1 := by
+      rw [show (2 : S) = algebraMap ℚ S 2 by simp, ← map_mul]
+      norm_num
+    calc x = (algebraMap ℚ S (1 / 2) * (2 : S)) * x := by rw [h12, one_mul]
+      _ = algebraMap ℚ S (1 / 2) * ((2 : S) * x) := by ring
+      _ = 0 := by rw [hx, mul_zero]
+  exact key _ h2
 
 /-- 【α-IX.16】連続の式:Σ_μ ∂_μ((ρ + p)u^μ) = u^μ∂_μ p -/
 theorem fluid_energy (ρ p : S) (u : Fin 4 → S) (h : ∀ ν, divT d ρ p u ν = 0)
@@ -92,6 +105,8 @@ theorem fluid_euler (ρ p : S) (u : Fin 4 → S) (h : ∀ ν, divT d ρ p u ν =
   have e := (divT_expand d ρ p u ν).symm.trans (h ν)
   have en := fluid_energy d ρ p u h hn
   linear_combination e - u ν * en
+
+end FluidQ
 
 /-! ### IX.17 帽子は輻射の宇宙 -/
 
