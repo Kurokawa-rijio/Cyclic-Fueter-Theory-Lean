@@ -592,6 +592,7 @@ import CFT.Spherical.ShapeFluctuationsAreaVolume
 import CFT.Spherical.SliceGlobalPhases
 import CFT.Spherical.SphericalCanonicalAction
 import CFT.Spherical.SphericalDiracThermoClose
+import CFT.Spherical.SphericalReducedLagrangianEL
 import CFT.Spherical.Stage1FieldsStability
 import CFT.Spherical.StaticDumbbellNonexistence
 import CFT.Spherical.StaticSmoothnessMap

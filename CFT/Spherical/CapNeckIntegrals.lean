@@ -37,7 +37,7 @@ theorem neck_constraint (l : ℝ) (hl : l ≠ 0) :
   field_simp
   ring
 
-/-- キャップの r と r′ の導関数 -/
+/-- キャップの r(s) = ℓ sin(s/ℓ) の導関数は cos(s/ℓ)（任意の s、計算・軽）。仮定：ℓ ≠ 0 -/
 theorem cap_r_deriv (l s : ℝ) (hl : l ≠ 0) :
     HasDerivAt (fun s => l * sin (s / l)) (cos (s / l)) s := by
   have h := ((hasDerivAt_sin (s / l)).comp s ((hasDerivAt_id s).div_const l)).const_mul l

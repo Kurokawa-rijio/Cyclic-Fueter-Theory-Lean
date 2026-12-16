@@ -595,6 +595,7 @@ import CFT.Spherical.ShapeFluctuationsAreaVolume
 import CFT.Spherical.SliceGlobalPhases
 import CFT.Spherical.SphericalCanonicalAction
 import CFT.Spherical.SphericalDiracThermoClose
+import CFT.Spherical.SphericalReducedLagrangianEL
 import CFT.Spherical.Stage1FieldsStability
 import CFT.Spherical.StaticDumbbellNonexistence
 import CFT.Spherical.StaticSmoothnessMap
@@ -9103,6 +9104,21 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.SC.sc_cone_flat
 #print axioms CFT.SC.sc_temperature
 #print axioms CFT.SC.sc_second_law
+#print axioms CFT.CANEL.deriv_linear
+#print axioms CFT.CANEL.deriv_quartic
+#print axioms CFT.CANEL.deriv_inv_sq
+#print axioms CFT.CANEL.deriv_sq_invsq
+#print axioms CFT.CANEL.lag_dW
+#print axioms CFT.CANEL.lag_dWu
+#print axioms CFT.CANEL.lag_dWv
+#print axioms CFT.CANEL.lag_dru
+#print axioms CFT.CANEL.lag_drv
+#print axioms CFT.CANEL.lag_dwuv
+#print axioms CFT.CANEL.lag_dr
+#print axioms CFT.CANEL.lag_domega
+#print axioms CFT.CANEL.el_W_from_lag
+#print axioms CFT.CANEL.el_r_from_lag
+#print axioms CFT.CANEL.el_omega_from_lag
 #print axioms CFT.Stage1Fields.dirac_degeneracy
 #print axioms CFT.Stage1Fields.curl_factor
 #print axioms CFT.Stage1Fields.curl_multiplicities
