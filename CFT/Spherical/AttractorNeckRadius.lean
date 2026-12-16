@@ -27,7 +27,7 @@ noncomputable def fLag (G g p v1 v2 : ℝ) : ℝ :=
 /-- 台帳のエントロピー関数 -/
 noncomputable def E (G g p v1 v2 : ℝ) : ℝ := π / G * (v2 - v1) + 4 * π ^ 2 * p ^ 2 / g ^ 2 * (v1 / v2)
 
-/-- 作用からの導出:ℰ = 2π(0·e − f) が台帳の式 -/
+/-- 作用 f との恒等式:ℰ = 2π(0·e − f) が台帳の式に一致する(Legendre 変換の形の代数的な照合) -/
 theorem entropy_from_action (G g p v1 v2 : ℝ) (hG : G ≠ 0) (hg : g ≠ 0) (h1 : v1 ≠ 0) (h2 : v2 ≠ 0) :
     2 * π * (0 - fLag G g p v1 v2) = E G g p v1 v2 := by
   have hπ : π ≠ 0 := pi_ne_zero

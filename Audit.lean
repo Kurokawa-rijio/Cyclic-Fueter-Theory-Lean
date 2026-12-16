@@ -2902,8 +2902,11 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.Index.IX_17_cap_rho
 #print axioms CFT.Index.IX_17_cap_friedmann_l
 #print axioms CFT.Index.IX_18_kelvin
+#print axioms CFT.Index.IX_18_kelvin_smooth
 #print axioms CFT.Index.IX_19_flux_freezing
+#print axioms CFT.Index.IX_19_flux_freezing_smooth
 #print axioms CFT.Index.IX_20_helicity_balance
+#print axioms CFT.Index.IX_20_helicity_balance_smooth
 #print axioms CFT.Index.IX_21_conical_period
 #print axioms CFT.Index.IX_21_rn_slope
 #print axioms CFT.Index.IX_22_euclid_neck_curvature

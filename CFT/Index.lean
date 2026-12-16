@@ -730,14 +730,23 @@ alias IX_17_cap_rho := CFT.FixGeo.cap_rho
 /-- IX.17(ダンベル、部品完、旧:完（単一）/完):帽子は輻射の宇宙(p = ρ/3)、最大の半径は首の半径 ℓ。運動学:帽子 a = ℓ cos η。作用:YM(Friedmann)。力学:閉じた輻射 FRW、a′² + a² = (8πG/3)ρa⁴ = ℓ² -/
 alias IX_17_cap_friedmann_l := CFT.FixGeo.cap_friedmann_l
 
-/-- IX.18(一般、部（推論欠落、橋）、2026-12-16 突き合わせで再判定、旧:完(橋)):Kelvin の循環定理の局所形。運動学:流体。作用:流体。力学:L_uω = 0 -/
+/-- IX.18(一般、完（単一）、2026-12-16 突き合わせで再判定、旧:完(橋)):Kelvin の循環定理の局所形。運動学:流体。作用:流体。力学:L_uω = 0 -/
 alias IX_18_kelvin := CFT.Fluid.kelvin
 
-/-- IX.19(一般、部（推論欠落、橋）、2026-12-16 突き合わせで再判定、旧:完(橋)):理想 MHD の磁束凍結。運動学:流体。作用:MHD。力学:L_uF = 0 -/
+/-- IX.18(一般、完（単一）)：Kelvin の循環定理（局所形）。この定理が述べること：ℝⁿ の C^∞ 関数で ω = dw、i_u ω = 0 なら L_u ω = 0（2026-12-16 追加）。種類：定理。残る仮定：i_u ω = 0 -/
+alias IX_18_kelvin_smooth := CFT.SmoothBridge.kelvin_smooth
+
+/-- IX.19(一般、完（単一）、2026-12-16 突き合わせで再判定、旧:完(橋)):理想 MHD の磁束凍結。運動学:流体。作用:MHD。力学:L_uF = 0 -/
 alias IX_19_flux_freezing := CFT.Fluid.flux_freezing
 
-/-- IX.20(一般、部（推論欠落、橋）、2026-12-16 突き合わせで再判定、旧:完(橋)):ヘリシティの釣り合い。運動学:Minkowski。作用:Maxwell。力学:ヘリシティの式 -/
+/-- IX.19(一般、完（単一）)：理想 MHD の磁束凍結。この定理が述べること：ℝⁿ の C^∞ 関数で F = dA、i_u F = 0 なら L_u F = 0（2026-12-16 追加）。種類：系。残る仮定：理想 MHD の条件 -/
+alias IX_19_flux_freezing_smooth := CFT.SmoothBridge.flux_freezing_smooth
+
+/-- IX.20(一般、完（単一）、2026-12-16 突き合わせで再判定、旧:完(橋)):ヘリシティの釣り合い。運動学:Minkowski。作用:Maxwell。力学:ヘリシティの式 -/
 alias IX_20_helicity_balance := CFT.Fluid.helicity_balance
+
+/-- IX.20(一般、完（単一）)：ヘリシティの釣り合い。この定理が述べること：ℝ⁴ の C^∞ 関数で ∂_t(A·B) + ∇·(φB + E×A) + 2E·B = 0（2026-12-16 追加）。種類：定理。残る仮定：なし -/
+alias IX_20_helicity_balance_smooth := CFT.SmoothBridge.helicity_balance_smooth
 
 /-- IX.21(一般、部（推論欠落）、旧:完(外)):Hawking 温度、RN の T。運動学:地平線。作用:Euclid の EH。力学:T = κ/2π -/
 alias IX_21_conical_period := CFT.Thermo.conical_period
