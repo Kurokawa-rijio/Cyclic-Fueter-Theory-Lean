@@ -5,7 +5,7 @@
   使うのは真空の r 方程式 r_uv = -Ω/(2r) - r_u r_v/r（`WedgeVacuumReduction.vacRhsR`
   の式そのもの）と拘束 r_uu = (Ω_u/Ω) r_u、r_vv = (Ω_v/Ω) r_v のみ
   （Ω 方程式は使わない。m の微分に現れる Ω_u は拘束経由で相殺されるため）。
-  恒等式は sympy による展開計算（`/tmp/check91mass.py`）でも照合済み。
+  恒等式は sympy による展開計算（検証スクリプト）でも照合済み。
   解析的な `deriv` 版への移行と、シュワルツシルト解そのものの明示は別葉。
 -/
 import CFT.Spherical.WedgeConstraintPropagation

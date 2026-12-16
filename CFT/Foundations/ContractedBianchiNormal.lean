@@ -1,5 +1,5 @@
 /-
-  段階 1・6:縮約した Bianchi 恒等式 ∇^a G_ad = 0(Riemann 正規座標の点で、2026-11-18)
+  段階 1・6:縮約した Bianchi 恒等式 ∇^a G_ad = 0(Riemann 正規座標の点で)
 
   点 p で Riemann 正規座標を取る(Γ(p) = 0、したがって ∂g(p) = 0、∂g⁻¹(p) = 0)。このとき p で
     ∂_b∂_c Γ_eda = ½(∂_d g_ea + ∂_a g_ed − ∂_e g_da)_{,bc}、 ∂_b∂_c Γ^x_da = g^xe ∂_b∂_c Γ_eda、

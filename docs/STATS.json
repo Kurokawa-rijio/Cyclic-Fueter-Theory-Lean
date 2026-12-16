@@ -1,0 +1,16 @@
+{
+  "modules": 731,
+  "theorems": 9370,
+  "aliases": 569,
+  "audit_lines": 9939,
+  "audit": {
+    "distribution": {
+      "propext, Classical.choice, Quot.sound": 9694,
+      "propext, Quot.sound": 118,
+      "propext": 76,
+      "(なし)": 20
+    },
+    "total": 9908,
+    "sorryAx": 0
+  }
+}

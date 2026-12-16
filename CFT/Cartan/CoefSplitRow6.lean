@@ -1,4 +1,4 @@
-/- α-II.5:row6 の係数の分割(Λ = (λ, α, β, γ, η) の多項式の係数と、Λ だけの恒等式)。aux/cartan/gen_split.py が生成 -/
+/- α-II.5:row6 の係数の分割(Λ = (λ, α, β, γ, η) の多項式の係数と、Λ だけの恒等式)。検証スクリプト が生成 -/
 import CFT.Cartan.C2FirstStage
 
 namespace CFT.Cartan

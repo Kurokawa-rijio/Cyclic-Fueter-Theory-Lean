@@ -1,7 +1,7 @@
 /-
   命題集 `LEAN_GAP_TREES.md` 12-8 (b) 対応仮説の証明への一段：
 
-  **r_u·r_v の正の下界（第一段：データ面での基線）**。
+  **r_u·r_v の正の下界（一段：データ面での基線）**。
   `WedgeHorizonDefectZeroPoint` の発散補題は、地平線の近くで
   r_u·r_v ≥ m > 0（と Ω 項の下界）を仮定として使う。ここではその検証の
   第一段として、r_u·r_v が特性データの両面の上ではちょうど 0 であること
@@ -23,7 +23,7 @@
 
   残りは、地平線の近くでの r_u·r_v の符号と正の下界の、実際のくさび解
   からの検証（内部での成長）と、Ω 項の下界、ρ そのものの構成である。
-  恒等式の定数は sympy による明示計算（`/tmp/check_rprod.py`）でも照合済み。
+  恒等式の定数は sympy による明示計算（検証スクリプト）でも照合済み。
 -/
 import CFT.Spherical.WedgeCornerConditions
 import CFT.Spherical.WedgeUniqueness

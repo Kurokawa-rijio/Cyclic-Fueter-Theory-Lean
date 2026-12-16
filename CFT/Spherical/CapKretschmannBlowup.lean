@@ -1,11 +1,11 @@
 /-
-  段階 5 の補い(2026-10-21 の外部レビュー):帽子の崩壊を曲率の不変量で直接示す、波面の軌道を導く
+  段階 5 の補い:帽子の崩壊を曲率の不変量で直接示す、波面の軌道を導く
 
   * Riem:Riemann テンソル R^a_bce = ∂_c Γ^a_eb − ∂_e Γ^a_cb + Γ^a_cf Γ^f_eb − Γ^a_ef Γ^f_cb
   * KretD:対角な計量での全縮約 K = R_abce R^abce = Σ g_aa g^bb g^cc g^ee (R^a_bce)²(gD_diag で計量は対角)
   * kretD:一般の球対称な計量 −N²dt² + A²dx² + R²dΩ² の K を計算(Christoffel の表 GD から)
   * kret_cap:帽子(閉じた放射 FRW)で、場の方程式 a′² + a² = ℓ²、a″ = −a(cap_00、cap_22、cap_accel)のもとで
-    K = 24ℓ⁴/a⁸(外部レビューの値と一致。共形時間で計算、固有時 τ = ℓ sin η で a² = ℓ² − τ²)
+    K = 24ℓ⁴/a⁸(独立な計算値と一致。共形時間で計算、固有時 τ = ℓ sin η で a² = ℓ² − τ²)
   * kret_blowup:a = ℓ cos η で η → π/2⁻ のとき K → ∞(密度の発散 cap_crunch とは別に、曲率の不変量の発散)
   * kret_center、density_center:K と ρ̂ は χ によらない(一様)ので、極座標の中心 χ → 0 でも同じ値
   * front_null、front_sign、front_inward、front_hits_center:共形計量 a²(−dη² + dχ²) のヌル曲線は χ′² = 1、

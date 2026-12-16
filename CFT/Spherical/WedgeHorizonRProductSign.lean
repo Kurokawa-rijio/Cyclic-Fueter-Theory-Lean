@@ -1,7 +1,7 @@
 /-
   命題集 `LEAN_GAP_TREES.md` 12-8 (b) 対応仮説の証明への一段：
 
-  **r_u·r_v の内部での符号（第二段：拘束からの非正性）**。前段
+  **r_u·r_v の内部での符号（二段：拘束からの非正性）**。前段
   （`WedgeHorizonRProductData`）では r_u·r_v が特性データの両面の上では
   ちょうど 0 であること（帽子では r_v ≡ 0、首では r_u ≡ 0）と、帽子の内部
   では r_u < 0 であることを示した。ここでは拘束方程式から、内部でも
@@ -20,7 +20,7 @@
   の存在は他モジュールと同様に `HasDerivAt` の仮定として渡す。
   残りは、正の下界 r_u·r_v ≥ m > 0（`WedgeHorizonDefectZeroPoint` の
   仮定そのもの）と、Ω 項の下界、ρ そのものの構成である。
-  恒等式の定数は sympy による明示計算（`/tmp/check_rprod_sign.py`）でも照合済み。
+  恒等式の定数は sympy による明示計算（検証スクリプト）でも照合済み。
 -/
 import CFT.Spherical.WedgeHorizonRProductData
 

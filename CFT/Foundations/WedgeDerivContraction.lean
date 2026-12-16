@@ -7,12 +7,12 @@ import CFT.Foundations.WedgeC1Norm
 
   微分の部分の縮小の要点：反復写像の像の v 微分はデータの微分と凍結右辺の
   u 方向の単積分、u 微分はデータの微分と凍結右辺の v 方向の単積分で表される
-  （第2層 (b) の微分公式の、閉矩形の境界を含む版 — 順序なしのフビニ交換と
+  （2層 (b) の微分公式の、閉矩形の境界を含む版 — 順序なしのフビニ交換と
   境界での FTC による）。2つの凍結場に対する像の偏微分の差は、データが相殺して
   単積分の差に等しく、凍結右辺の差は第1段のリプシッツ評価でジェット距離 D で
   抑えられるので、v 微分の差は u 方向の辺の長さ (s - u₀) × (定数 × D)、
   u 微分の差は v 方向の辺の長さ (t - v₀) × (定数 × D) で抑えられる。
-  値の部分（第2段）は面積因子 (s - u₀)(t - v₀) で抑えられた。
+  値の部分（2段）は面積因子 (s - u₀)(t - v₀) で抑えられた。
   残り（4-17 の第3層 (c) の組み立て）：9 成分を束ねた C¹ ノルム全体での縮小と、
   矩形を小さく取れば縮小定数 < 1 になることの証明。
   キャップ（r = 0）を含む版は 4-16 に残る。
@@ -196,7 +196,7 @@ theorem single_integral_sub_le_gen {f g : ℝ → ℝ} {a b M : ℝ}
   rw [Real.norm_eq_abs, abs_of_nonneg (sub_nonneg.mpr hab)] at h
   rwa [mul_comm] at h
 
-/-- 単積分の差の評価（第1変数版）：区間上で右辺の差が M で抑えられれば、
+/-- 単積分の差の評価（1変数版）：区間上で右辺の差が M で抑えられれば、
     単積分の差は区間の長さ × M で抑えられる。 -/
 theorem single_integral_sub_le {F G : ℝ → ℝ → ℝ} {u₀ u M : ℝ}
     (hu : u₀ ≤ u)
@@ -208,7 +208,7 @@ theorem single_integral_sub_le {F G : ℝ → ℝ → ℝ} {u₀ u M : ℝ}
     ((hG_c.comp (continuous_id.prod_mk continuous_const)).intervalIntegrable u₀ u)
     hFG
 
-/-- 単積分の差の評価（第2変数版）：区間上で右辺の差が M で抑えられれば、
+/-- 単積分の差の評価（2変数版）：区間上で右辺の差が M で抑えられれば、
     単積分の差は区間の長さ × M で抑えられる。 -/
 theorem single_integral_sub_le_symm {F G : ℝ → ℝ → ℝ} {v₀ v M : ℝ}
     (hv : v₀ ≤ v)

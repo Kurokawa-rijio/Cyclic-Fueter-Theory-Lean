@@ -2,7 +2,7 @@
   α-V.7(Z31):a₄ の閉じた導出(Gilkey の公式 + 有限次元の代数)
 
   演算子:単位 S³ 上、スピノル C² ⊗ ゲージ C²(SU(2) 二重項)に働く
-    D_λ = Σ_a 2σ_a ⊗ (L_a + λ s_a) + 3/2   (z31_heat.py の spectrum と同じ)
+    D_λ = Σ_a 2σ_a ⊗ (L_a + λ s_a) + 3/2   (検証スクリプト の spectrum と同じ)
   左不変正規直交枠 X_a = 2iL_a は [X_a, X_b] = −2ε_abc X_c を満たす。
   ゲージ接続(枠成分、定数)A_a = 2iλ s_a、s_a = σ_a/2。
   左不変な A に対して曲率は F_ab = [A_a, A_b] − A([X_a, X_b]) = [A_a, A_b] + 2ε_abc A_c。
@@ -22,7 +22,7 @@
   D_λ は S³ 上の真のねじれ Dirac 演算子である(定数 3/2 は左不変枠でのスピン接続の寄与。
   λ = 0 で固有値 ±(n + 3/2) を再現する)。
   外部定理:Gilkey の熱核係数の公式と Lichnerowicz の公式 D² = ∇*∇ + R/4 + ½γ^aγ^bF_ab。
-  独立な確認:z31_heat.py の熱核の数値フィット(a₄(λ) − a₄(0) ≈ 4√π λ²(1−λ)²)と一致。
+  独立な確認:検証スクリプト の熱核の数値フィット(a₄(λ) − a₄(0) ≈ 4√π λ²(1−λ)²)と一致。
 -/
 import CFT.Foundations.Basic
 import Mathlib.Data.Matrix.Kronecker

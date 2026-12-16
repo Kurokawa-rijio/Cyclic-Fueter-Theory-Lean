@@ -1,8 +1,18 @@
-# 命題群 α — 現行判定(運動学・作用・力学の台帳、182 項目)
+# 命題群 α — 判定台帳(運動学・作用・力学、182 項目、基準日 2026-11-12 時点)
 
-**基準日:2026-11-12**(公開版 v0.6.0。前の公開版 v0.5.0 は 134 項目、2026-11-06 時点)
+**基準日:2026-11-12**(公開版 v0.6.0。前の公開版 v0.5.0 は 134 項目、2026-11-06 時点)。項目の一覧と内容は基準日時点のもの。判定列は、2026-12-15 の格下げと 2026-12-16 の突き合わせによる再判定を反映している（下の追記と集計を参照）。基準日より後に増えた命題（QG・F・Q 系など）はこの台帳には載せていない。
 
-この一覧は研究の進捗管理用であり、第三者による査読済み判定ではない。Lean で形式化された定理の仮定・結論と、物理的な主張全体の強さは区別する。
+**2026-12-15 追記(判定の格下げと数え直し)**:下の182項目の判定列を、組立て判定(a)連言で済む/(b)推論欠落/(c)主張が強いと数値項目の区別に基づいて格下げした。旧判定(完101/完(外)69/完(橋)9、計179)は各行に「旧:」として残し、履歴としてのみ読む。新しい判定の定義は次のとおりである。
+
+- **完（単一）**:項目の主張そのものを述べる代表定理が一つある(数値項目を除く)。
+- **完（連言）**:主張そのものが有限個の式の列挙であり、部品定理がその列挙に一対一に対応する項目。組立て定理を書いても連言の言い換えにしかならないため書かない。維持の根拠は各行の「一つの定理」列に書く。
+- **部品完**:部品定理は揃っているが、主張は主題的な単一の文であり、単一の組立て定理はない（部分合成がある場合はその範囲を各行に書く）。「完」には数えない。
+- **部（推論欠落）**:外部入力・橋渡し・分類・同定など、部品の連言では供給されない推論の段が残る。旧判定が完/完(外)/完(橋)でも「完」には数えない。X.11(すべてゲージは未形式化)を含む。
+- **部（主張が強い）**:台帳文が形式化された内容より強い。
+- **数値**:数値計算を含む項目。数値確認の範囲であり、定理による証明と同列には数えない。X.11-Dを含む。
+- **未着手**:まだ計算していない。
+
+種類の列は字面分類による目安であり、判定の根拠にはしない(系・仮定の言い換えの分類は信頼できないため廃止し、補題へ統合した)。
 
 ## 読み方
 
@@ -18,30 +28,44 @@
 - **ダンベル**:ダンベルの量に作用を入れて力学を出したもの
 - **一般**:一般の物理(平坦時空・一般の RN・有限系など)を Lean で確かめたもの。正しいが、ダンベルに固有の結果ではない
 
-**判定**
+**判定**(2026-12-15格下げ後。旧判定は各行の「旧:」と履歴表を参照)
 
-- **完**:Lean の定理が命題どおりのことを示す
-- **完(外)**:明示した確立済みの外部定理を、その条件を確かめたうえで使う範囲で完全
-- **完(橋)**:微分を抽象的な微分(Derivation)の体で計算した定理。代数は完全で、実数の関数への読み替えは RealLine の橋渡し(III.1 などと同じ最後の課題)を待つ
-- **部**:形式化が主張より弱い
-- **条**:核心の仮定または外部入力が残る(新しい原理・計算が要る)
-- **未**:未形式化
+- **完（単一）**:代表定理が一つある
+- **完（連言）**:主張が式の列挙そのもので、部品が一対一に対応する
+- **部品完**:部品は揃っているが組立て定理はなく、「完」に数えない
+- **部（推論欠落）/ 部（主張が強い）**:推論の段が残る、または主張が形式化より強い
+- **数値**:数値確認の範囲
 - **未着手**:まだ計算していない
+
 
 Lean の索引 `CFT/Index.lean` は、各項目の代表の定理に別名を置き、運動学・作用・力学を docstring に書いたもの(主張は元の定理と同じ)。
 
-## 集計
+## 集計(2026-12-15格下げ後)
 
-**完 179(うち 完 101 / 完(外) 69 / 完(橋) 9)/ 部 0 / 条 0 / 未 0 / 未着手 3 = 182**
+**完（単一）13 / 完（連言）7 / 部品完23 / 部（推論欠落）106 / 部（主張が強い）20 / 数値10 / 未着手3 = 182**（2026-12-16 突き合わせ後）
 
-| 区分 | 完 | 部 | 条 | 未着手 | 計 |
-|---|---:|---:|---:|---:|---:|
-| 運動学 | 15 | 0 | 0 | 0 | 15 |
-| ダンベル | 137 | 0 | 0 | 3 | 140 |
-| 一般 | 26 | 0 | 0 | 0 | 26 |
-| —(X.6 非空性) | 1 | 0 | 0 | 0 | 1 |
+2026-12-16 突き合わせ前（2026-12-15 格下げ後）：完（単一）35 / 完（連言）6 / 部品完23 / 部（推論欠落）90 / 部（主張が強い）15 / 数値10 / 未着手3 = 182
+
+**2026-12-16 突き合わせ（完（単一）35 件）**：見出しの主な対象が代表定理の**主張の型**に出てくるかを一件ずつ確かめ、次のとおり再判定した。基準は上の判定の定義のまま（外部入力・橋渡しが残れば部）。
+
+- 完（単一）のまま 13 件：II.6（代表を `diagonal_class_degenerate` に付け替え）、III.3（仮定の証人を追加）、III.7、IV.3、IV.4、IX.26、IX.28、IX.30、XII.1、XII.2、XIII.4-G、XIV.1、XIV.3（微分を HasDerivAt で確かめた `esu_ym_on_functions` を代表に追加）
+- 完（連言）へ 1 件：VI.4（二つの順序 × 二つの枝の 4 式）
+- 部（推論欠落）へ 16 件：
+  - 抽象的な微分体の上（橋）9 件：VI.3、IX.1、IX.6、IX.7、IX.8、IX.16、IX.18、IX.19、IX.20（IX.10・X.1・X.2 と扱いをそろえた）
+  - 外部入力が残る 7 件：III.5（曲率成分の値）、VII.6（ディラック作用素の対称性）、IX.13（S = A/4G）、IX.22（K = −f″/f）、IX.31（Raychaudhuri）、XIII.4-E（Gauss–Bonnet）、XV.18（分配関数の式）
+- 部（主張が強い）へ 5 件：II.4（一般解）、IX.5（電荷と磁荷の区別）、X.3（接続と曲率）、XV.1（√g R）、XV.6（共形 Killing の交換子）
+- 補強の定理（`CFT.Reinforce`、19 本）を足した項目：XV.18（一意存在と前後の大小）、VII.6（有限次元の指数）、IX.6（保存則）、XIV.3（任意の点での場の式）、III.3（仮定の証人）、ほかに L1 の CS = ½ の解の全体、BF 限界の一般形、位相的な電荷の一般形。部に下げた項目も、補強で中身は強くなっている（残るのは外部入力か橋）。
+
+完（連言）46件は、意味のある合成（仮定の解消・中間変数の消去・存在と一意性からの ∃!・等号の場合の同定・和へのスケーリングの合成）が書けるものに組立て定理 `CFT.Assembly` の20件を書き（うち13件は主張全体を述べて完（単一）へ、7件は部分合成で部品完のまま）、代表定理が既にある2件を完（単一）へ、主張が式の列挙そのものである4件を完（連言）として維持し、残りを部品完10件と部（主張が強い）10件へ格下げした。連言の量産はしていない。
+その後、見出しと代表定理の宣言文を突き合わせて再判定した:I.2・IX.17・XV.4・XV.9-I・XV.23・XV.29 は組立て定理が見出しの一部しか述べていないため部品完へ、VII.9・IX.23 は主張が式の列挙そのもので組立て定理が連言の包装にすぎないため完（連言）へ、X.10・XV.22 は外部入力（表現の分解・指数）が残り Lean 側は次元・指数の算術のみのため部（推論欠落）へ移した。IV.4 は代表定理 energy_deriv が見出しを述べ、組立て定理は対付けであることを行に明記した。
+旧集計(履歴、2026-11-12基準):完179(うち完101/完(外)69/完(橋)9)/未着手3。旧集計は(b)推論欠落・(c)主張が強い・数値項目も「完」に含めていたため、現在の判定としては使わない。数値10件の内訳は単一の代表定理あり3件(X.10-C・X.11-D・XIII.5)と(c)主張が強い7件である。
+
+
+数値項目:X.10-C・X.11-D など10件は判定列でも「数値」とし、「完」には数えない。
 
 残り:未着手 3 は X.10-D(フラックスを含む還元)、XV.14(W を含む Wheeler–DeWitt 方程式の一般の解と正則化)、XV.10(重力波とゲージ場の混合、線形を超えた量子化)。
+
+以下の「段階」の記録は当時の旧判定による歴史記録であり、現在の判定は上の集計と各行の判定列が正本である。
 
 ## 段階 35(2026-11-12):WGC
 
@@ -318,257 +342,257 @@ WGC に関わる項目:XI.4(首の安定の条件 m_W ≳ 0.24 g M_Pl は磁気�
 
 ## α-I — 四元数と量子球面 Q(8 項目)
 
-| 項目 | 内容 | 運動学(部品・量) | 作用 | 力学(導いたもの) | 区分 | 判定 | 代表の Lean 定理 |
-|---|---|---|---|---|---|---|---|
-| I.1 (Y1) | 四元数の規約とノルムの乗法性 | 四元数 ℍ、ノルム |pq| = |p||q| | — | — | 運動学 | 完 | `i_sq` `ijk` `conj_product` |
-| I.2 (Y2) | 巡回 Fueter 係数とその核 | 係数行列 C(階数 3)、核 (1, −k, −1, k) | — | — | 運動学 | 完 | `right_kernel` `rank_three` `singular` |
-| I.3 (Y1, Y2) | ρ: ℍ → SU(2)、SL(2,ℂ) の Lorentz 不変量 | ℍ_ℂ = M₂(ℂ) の二つの実構造 | — | — | 運動学 | 完 | `det_rho` `rho_mul` `det_lorentz` |
-| I.4 (Y3) | H² = E²、射影 P、量子計量 | 質量殻、正エネルギーの射影 | — | — | 運動学 | 完 | `dirac_sq` `proj_idem` `quantum_metric` |
-| I.5 (Y4) | Q(p) の開いた上半球への全単射、半径 1/√2 | 量子半球(帽子のもと) | — | — | 運動学 | 完 | `qD_unit` `qD_upper` `Qm_unit` |
-| I.6 (Y5) | Berry 曲率と Wigner 曲率の非ゲージ同値性 | 半球と H³ の二つの接続 | — | — | 運動学 | 完 | `curv_formula` `ratio` |
-| I.7 (Y6) | H³ 上の Berry 接続と BPS 単極子 | 双曲面 H³ と単極子 | — | BPS 方程式 | 運動学 | 完(外) | `bps_k` `bps_f` `starF_closed` |
-| I.8 | 量子半球と相対双曲面は一つのものの二つの顔:M(z) = z₀ + i z·σ の行列式 z₀² + z·z の実の切り口(SU(2)、S³)と虚の切り口(Hermite、Minkowski、H³)、回転 c = e^{−iθ} で滑らかにつながる(Cartan の双対)。量子半球は双曲面の半球模型で、赤道は双曲面の無限遠 | ℍ_ℂ = M₂(ℂ)、量子半球 Q = (m/E, p/E)、質量殻 H³ | — | — | 運動学 | 完 | `det_M` `real_slice_unitary` `imag_slice_hermitian` `wick_path` `curvature_flip` `hemisphere_on_sphere` `hemisphere_deriv` `hemisphere_conformal` `equator_at_infinity` |
+| 項目 | 内容 | 運動学(部品・量) | 作用 | 力学(導いたもの) | 区分 | 判定 | 代表の Lean 定理 | 一つの定理 | 種類 |
+|---|---|---|---|---|---|---|---|---|---:|
+| I.1 (Y1) | 四元数の規約とノルムの乗法性 | 四元数 ℍ、ノルム \|pq\| = \|p\|\|q\| | — | — | 運動学 | 部（主張が強い） | `i_sq` `ijk` `conj_product` | ノルムの乗法性は部品にない（i²=ijk=−1 と共役作用素の積のみ） | 定理3 |
+| I.2 (Y2) | 巡回 Fueter 係数とその核 | 係数行列 C(階数 3)、核 (1, −k, −1, k) | — | — | 運動学 | 部品完（旧:完（単一）） | `fueterC_kernel_unique` `right_kernel` `rank_three` `singular` | 部分合成あり（右核の ∃! parametrize）。階数3・特異性は別部品で、見出し全体を述べる単一の定理はない | 定理3 |
+| I.3 (Y1, Y2) | ρ: ℍ → SU(2)、SL(2,ℂ) の Lorentz 不変量 | ℍ_ℂ = M₂(ℂ) の二つの実構造 | — | — | 運動学 | 部品完 | `rho_unit_det_mul` `det_rho` `rho_mul` `det_lorentz` | 部分合成あり（単位四元数の det=1 と積の保存）。Lorentz 不変量は別部品 | 定理3 |
+| I.4 (Y3) | H² = E²、射影 P、量子計量 | 質量殻、正エネルギーの射影 | — | — | 運動学 | 部品完 | `dirac_projector_idem` `dirac_sq` `proj_idem` `quantum_metric` | 部分合成あり（H²=E² が射影の冪等性の仮定を解消）。量子計量は別部品 | 定理3 |
+| I.5 (Y4) | Q(p) の開いた上半球への全単射、半径 1/√2 | 量子半球(帽子のもと) | — | — | 運動学 | 部（推論欠落、旧:完） | `qD_unit` `qD_upper` `Qm_unit` | 組立ては文章（部品3件、(b)推論欠落） | 定理3 |
+| I.6 (Y5) | Berry 曲率と Wigner 曲率の非ゲージ同値性 | 半球と H³ の二つの接続 | — | — | 運動学 | 部（推論欠落、旧:完） | `curv_formula` `ratio` | 組立ては文章（部品2件、(b)推論欠落） | 定理1・公式1 |
+| I.7 (Y6) | H³ 上の Berry 接続と BPS 単極子 | 双曲面 H³ と単極子 | — | BPS 方程式 | 運動学 | 部（推論欠落、旧:完(外)） | `bps_k` `bps_f` `starF_closed` | 組立ては文章（部品3件、(b)推論欠落） | 定理2・公式1 |
+| I.8 | 量子半球と相対双曲面は一つのものの二つの顔:M(z) = z₀ + i z·σ の行列式 z₀² + z·z の実の切り口(SU(2)、S³)と虚の切り口(Hermite、Minkowski、H³)、回転 c = e^{−iθ} で滑らかにつながる(Cartan の双対)。量子半球は双曲面の半球模型で、赤道は双曲面の無限遠 | ℍ_ℂ = M₂(ℂ)、量子半球 Q = (m/E, p/E)、質量殻 H³ | — | — | 運動学 | 部（推論欠落、旧:完） | `det_M` `real_slice_unitary` `imag_slice_hermitian` `wick_path` `curvature_flip` `hemisphere_on_sphere` `hemisphere_deriv` `hemisphere_conformal` `equator_at_infinity` | 組立ては文章（部品9件、(b)推論欠落） | 定理9 |
 
 ## α-II — 作用・相の分類・Cartan 幾何(7 項目)
 
-| 項目 | 内容 | 運動学(部品・量) | 作用 | 力学(導いたもの) | 区分 | 判定 | 代表の Lean 定理 |
-|---|---|---|---|---|---|---|---|
-| II.1 (Z2) | EYM + GHY 作用、W = r′ とスピン接続の関係 | 初期データ(W = r′) | EYM + GHY | W = r′ が保たれるのは三つの相だけ | ダンベル | 完(外) | `ym_stress` `sector_geodesic` `phase_form` |
-| II.2 (Z3) | 平坦・S³(ℓ)・S²×ℝ 相の分類(CIS Theorem A) | 球対称な空間の相 | ハミルトン拘束 | 三つの相と半径 ℓ | ダンベル | 完(外) | `three_phases` `phase_neck` |
-| II.3 (Z3) | 大域的分類:球対称な断面は S³(ℓ) の一部・平坦・首(半径 ℓ)の三つだけ(一般の場合は CIS Theorem B) | 球対称な空間の断面 ds² + r(s)²dΩ² | ハミルトン拘束(II.2 の三つの相) | S³ 相は r = r(0)cos(s/ℓ) + ℓr′(0)sin(s/ℓ)(振幅 ℓ、極で滑らか)、平坦相は直線、首は r = ℓ | ダンベル | 完 | `s3_global` `s3_amplitude` `s3_pole_regular` `flat_global` `phase_neck` |
-| II.4 (Z4-1, 2) | Codazzi 一般解、構造式、第一段階の両立条件 | Cartan 幾何 | — | — | 運動学 | 完 | `codazzi_to_flow` |
-| II.5 (Z4-3) | 第二段階の両立条件、階数 12 | Cartan 幾何(C2 枠) | — | — | 運動学 | 完(外) | `Bj_frame` `Bj_star` `rank12_star` |
-| II.6 (Z4-D, E) | 対角型・整列型の非存在 | Cartan 幾何 | — | — | 運動学 | 完 | `flow_s1` |
-| II.9 (Z5) | 静的解は首(W ≡ 0)か平坦(W ≡ ±1)のみ | 静的な球対称 | EYM | 静的解の分類 | ダンベル | 完 | `br_lapse_d1` `flow_E0` `E0_eq` |
+| 項目 | 内容 | 運動学(部品・量) | 作用 | 力学(導いたもの) | 区分 | 判定 | 代表の Lean 定理 | 一つの定理 | 種類 |
+|---|---|---|---|---|---|---|---|---|---:|
+| II.1 (Z2) | EYM + GHY 作用、W = r′ とスピン接続の関係 | 初期データ(W = r′) | EYM + GHY | W = r′ が保たれるのは三つの相だけ | ダンベル | 部（推論欠落、旧:完(外)） | `ym_stress` `sector_geodesic` `phase_form` | 組立ては文章（部品3件、(b)推論欠落） | 定理3 |
+| II.2 (Z3) | 平坦・S³(ℓ)・S²×ℝ 相の分類(CIS Theorem A) | 球対称な空間の相 | ハミルトン拘束 | 三つの相と半径 ℓ | ダンベル | 部（推論欠落、旧:完(外)） | `three_phases` `phase_neck` | 組立ては文章（部品2件、(b)推論欠落） | 定理2 |
+| II.3 (Z3) | 大域的分類:球対称な断面は S³(ℓ) の一部・平坦・首(半径 ℓ)の三つだけ(一般の場合は CIS Theorem B) | 球対称な空間の断面 ds² + r(s)²dΩ² | ハミルトン拘束(II.2 の三つの相) | S³ 相は r = r(0)cos(s/ℓ) + ℓr′(0)sin(s/ℓ)(振幅 ℓ、極で滑らか)、平坦相は直線、首は r = ℓ | ダンベル | 部（推論欠落、旧:完） | `s3_global` `s3_amplitude` `s3_pole_regular` `flat_global` `phase_neck` | 組立ては文章（部品5件、(b)推論欠落） | 定理5 |
+| II.4 (Z4-1, 2) | Codazzi 一般解、構造式、第一段階の両立条件 | Cartan 幾何 | — | — | 運動学 | 部（主張が強い、旧:完（単一）） | `codazzi_to_flow` | `codazzi_to_flow` は Codazzi ⇒ 流れの式。「一般解」は型にない（2026-12-16 突き合わせ） | 定理1 |
+| II.5 (Z4-3) | 第二段階の両立条件、階数 12 | Cartan 幾何(C2 枠) | — | — | 運動学 | 部（推論欠落、旧:完(外)） | `Bj_frame` `Bj_star` `rank12_star` | 組立ては文章（部品3件、(b)推論欠落） | 定理2・計算1 |
+| II.6 (Z4-D, E) | 対角型・整列型の非存在 | Cartan 幾何 | — | — | 運動学 | 完（単一） | `diagonal_class_degenerate` `flow_s1` | `CFT.Diagonal.diagonal_class_degenerate`：Codazzi と σ₂ 一定から区間上で Δ = 0（2026-12-16 突き合わせで付け替え。旧代表 flow_s1 は保存量の部品） | 定理1 |
+| II.9 (Z5) | 静的解は首(W ≡ 0)か平坦(W ≡ ±1)のみ | 静的な球対称 | EYM | 静的解の分類 | ダンベル | 部（推論欠落、旧:完） | `br_lapse_d1` `flow_E0` `E0_eq` | 組立ては文章（部品3件、(b)推論欠落） | 定理2・公式1 |
 
 ## α-III — ダンベルの形と接合(8 項目)
 
-| 項目 | 内容 | 運動学(部品・量) | 作用 | 力学(導いたもの) | 区分 | 判定 | 代表の Lean 定理 |
-|---|---|---|---|---|---|---|---|
-| III.1 (Z6) | Israel 接合と法線応力の跳び:瞬間での [T_nn] = −1/(4πGℓ²) ≠ 0、時間的な管は面積半径が帽子 √(ℓ² − τ²)・首 ℓ で τ ≠ 0 で一致せず接合面になれない、表面の色の流れ j = s/ℓ ≠ 0(実関数と弱い形で、RealLine なし) | 接合面 | EYM の Einstein 方程式と YM 方程式(弱い形) | 時間的な接合は不可能、接合はヌルの波面へ | ダンベル | 完 | `israel_jump` `gauss_tube` `rj_tube_mismatch` `rj_color_dumbbell` |
-| III.2 (Z7) | 波面での k^μ[T_μν] = 0:各 v の弱い形の uu 方程式と混合成分の式、角での [r_u] = 0 から面密度 μ = 0。W の連続から [T_vv] = 0、YM の表面流 0(実関数、RealLine なし) | ヌルの波面 | EYM(二重ヌル、弱い形) | 殻も表面流もない | ダンベル | 完 | `null_front` `jump_mixed` `rj_null_real` `rj_front_tangential` |
-| III.3 (Z0) | 質量の下限 M₂ ≥ r₀ | 帽子と首の形 | 拘束方程式 | 質量の下限 | ダンベル | 完 | `penrose_from_constraints` `integrand_nonneg` |
-| III.4 (Z0′) | a = ℓ、首は平坦に開けない | 帽子・赤道・首 | 拘束方程式 | a = ℓ | ダンベル | 完 | `a_eq_l` `M2_neck` |
-| III.5 (Z0′) | Schwarzschild は条件 (I) を満たさない | 外部の候補 | Einstein 方程式 | 条件 (I) の否定 | ダンベル | 完 | `schw_not_I` |
-| III.6 (Z0-f) | 平坦極限との整合 | 平坦極限 | Einstein 方程式 | Newton 極限の質量 | ダンベル | 完 | `cap_newton` `flat_mass_rate` |
-| III.7 (Z0-m) | ℓ*/(2G) = √π M_Pl/g | 首の半径 ℓ | ハミルトン拘束 | ℓ² = 4πG/g² | ダンベル | 完 | `min_mass` `ell_cap` |
-| III.9 (Z23) | Gauss–Codazzi、時間的・空間的・ヌルの接合:空間的(時間対称な切り口)は [R′] = 0 で殻なし、³R は 6/ℓ² → 2/ℓ² と跳ぶ。時間的は不可能(III.1)、ヌルは殻なしの弱い不連続(III.2、IV.2) | 接合面 | Einstein 方程式(弱い形) | 接合条件の分類 | ダンベル | 完 | `no_shell_iff` `constraint_form` `rj_slice_dumbbell` |
+| 項目 | 内容 | 運動学(部品・量) | 作用 | 力学(導いたもの) | 区分 | 判定 | 代表の Lean 定理 | 一つの定理 | 種類 |
+|---|---|---|---|---|---|---|---|---|---:|
+| III.1 (Z6) | Israel 接合と法線応力の跳び:瞬間での [T_nn] = −1/(4πGℓ²) ≠ 0、時間的な管は面積半径が帽子 √(ℓ² − τ²)・首 ℓ で τ ≠ 0 で一致せず接合面になれない、表面の色の流れ j = s/ℓ ≠ 0(実関数と弱い形で、RealLine なし) | 接合面 | EYM の Einstein 方程式と YM 方程式(弱い形) | 時間的な接合は不可能、接合はヌルの波面へ | ダンベル | 部（推論欠落、旧:完） | `israel_jump` `gauss_tube` `rj_tube_mismatch` `rj_color_dumbbell` | 組立ては文章（部品4件、(b)推論欠落） | 定理4 |
+| III.2 (Z7) | 波面での k^μ[T_μν] = 0:各 v の弱い形の uu 方程式と混合成分の式、角での [r_u] = 0 から面密度 μ = 0。W の連続から [T_vv] = 0、YM の表面流 0(実関数、RealLine なし) | ヌルの波面 | EYM(二重ヌル、弱い形) | 殻も表面流もない | ダンベル | 部品完 | `null_front` `jump_mixed` `rj_null_real` `rj_front_tangential` | 波面の条件は部品の列挙（殻なし・表面流なし・接線成分）。単一の主張への組立てなし | 定理3・公式1 |
+| III.3 (Z0) | 質量の下限 M₂ ≥ r₀ | 帽子と首の形 | 拘束方程式 | 質量の下限 | ダンベル | 完（単一） | `penrose_from_constraints` `integrand_nonneg` | 代表定理 penrose_from_constraints が r₀ ≤ M を述べる（integrand_nonneg は補助）。仮定の証人 `CFT.Reinforce.penrose_hypotheses_satisfiable`（円柱 r = c で等号、2026-12-16 突き合わせ） | 定理2 |
+| III.4 (Z0′) | a = ℓ、首は平坦に開けない | 帽子・赤道・首 | 拘束方程式 | a = ℓ | ダンベル | 部（主張が強い） | `a_eq_l` `M2_neck` | a=ℓ は部品にあるが「首は平坦に開けない」は部品にない | 定理1・公式1 |
+| III.5 (Z0′) | Schwarzschild は条件 (I) を満たさない | 外部の候補 | Einstein 方程式 | 条件 (I) の否定 | ダンベル | 部（推論欠落、旧:完（単一）） | `schw_not_I` | Schwarzschild の曲率成分の値（−2μ, μ, μ）を代入した不等式。値の同定は入力（2026-12-16 突き合わせ） | 定理1 |
+| III.6 (Z0-f) | 平坦極限との整合 | 平坦極限 | Einstein 方程式 | Newton 極限の質量 | ダンベル | 部品完 | `cap_newton` `flat_mass_rate` | 平坦極限の質量の二つの公式の列挙。極限そのものの組立てなし | 定理1・公式1 |
+| III.7 (Z0-m) | ℓ*/(2G) = √π M_Pl/g | 首の半径 ℓ | ハミルトン拘束 | ℓ² = 4πG/g² | ダンベル | 完（単一） | `ell_min_mass_of_einstein` `min_mass` `ell_cap` | 組立て定理あり（Einstein 方程式から ℓ² を消去） | 定理2 |
+| III.9 (Z23) | Gauss–Codazzi、時間的・空間的・ヌルの接合:空間的(時間対称な切り口)は [R′] = 0 で殻なし、³R は 6/ℓ² → 2/ℓ² と跳ぶ。時間的は不可能(III.1)、ヌルは殻なしの弱い不連続(III.2、IV.2) | 接合面 | Einstein 方程式(弱い形) | 接合条件の分類 | ダンベル | 部（推論欠落、旧:完） | `no_shell_iff` `constraint_form` `rj_slice_dumbbell` | 組立ては文章（部品3件、(b)推論欠落） | 定理3 |
 
 ## α-IV — 時間発展と崩壊(9 項目)
 
-| 項目 | 内容 | 運動学(部品・量) | 作用 | 力学(導いたもの) | 区分 | 判定 | 代表の Lean 定理 |
-|---|---|---|---|---|---|---|---|
-| IV.1 (Z1) | 初期データと適切性 | 帽子・首の初期データ | EYM | 拘束と適切性 | ダンベル | 完(外) | `cap_constraint` `neck_constraint` `junction_jumps` |
-| IV.2 (Z8) | 波面での跳びの輸送:W_uv が両側で共通の値なら [W_u] は波面に沿って一定(角の値 1/(√2ℓ))、[r_u] = 0、角での [r_uu] = −1/ℓ(帽子の r = ℓcos²(u/(√2ℓ)) と一致) | 波面 | EYM(二重ヌル) | 跳びは減衰も増幅もせず光速で運ばれる | ダンベル | 完 | `jump_const` `ruu_jump` `goursat_W` `rj_Wu_transport` `rj_ruu_corner` |
-| IV.3 (Z9-a) | 二重ヌル方程式から中心の式を導出 | 帽子の中心 | EYM | 中心の ODE | ダンベル | 完 | `center_ode` |
-| IV.4 | 中心の質量 dE/dτ = −2W²r′ | 帽子の中心 | EYM | 質量の変化 | ダンベル | 完 | `energy_deriv` `energy_nondecreasing` |
-| IV.5 (Z9-c) | 有限時間崩壊、t < πr₁/2 | 帽子 a(η) | EYM | 有限時間の崩壊 | ダンベル | 完 | `acc_le` `r_lt` |
-| IV.7 (Z10) | gd と首のヌル波面 | 首 −dt² + cos²(t/ℓ)dz²、Gudermann 関数 | EYM(首は厳密解) | ヌルの波面 | ダンベル | 完 | `front_deriv` `front_gd_inv` `neck_mercator` |
-| IV.8 (Z10′) | 波面到着時間、キャップ寿命 | 波面と帽子 | EYM | 到着時間と寿命 | ダンベル | 完 | `fronts_meet_before` `cap_lifetime` |
-| IV.9 (Z0-f) | 平坦極限 | 平坦極限 | EYM | 平坦極限の時計と波面 | ダンベル | 完 | `flat_clock` `flat_front` |
-| IV.12 (Z13) | HJ 厳密解と WKB 波動関数の WDW 解 | ミニ超空間 | EH の縮約 | HJ と WKB | ダンベル | 完(外) | `hj_exact` `wdw_exact` |
+| 項目 | 内容 | 運動学(部品・量) | 作用 | 力学(導いたもの) | 区分 | 判定 | 代表の Lean 定理 | 一つの定理 | 種類 |
+|---|---|---|---|---|---|---|---|---|---:|
+| IV.1 (Z1) | 初期データと適切性 | 帽子・首の初期データ | EYM | 拘束と適切性 | ダンベル | 部（推論欠落、旧:完(外)） | `cap_constraint` `neck_constraint` `junction_jumps` | 組立ては文章（部品3件、(b)推論欠落） | 定理2・公式1 |
+| IV.2 (Z8) | 波面での跳びの輸送:W_uv が両側で共通の値なら [W_u] は波面に沿って一定(角の値 1/(√2ℓ))、[r_u] = 0、角での [r_uu] = −1/ℓ(帽子の r = ℓcos²(u/(√2ℓ)) と一致) | 波面 | EYM(二重ヌル) | 跳びは減衰も増幅もせず光速で運ばれる | ダンベル | 部品完 | `jump_const` `ruu_jump` `goursat_W` `rj_Wu_transport` `rj_ruu_corner` | 跳びの輸送と角の値の列挙（輸送の重複部品を含む）。単一の主張への組立てなし | 定理5 |
+| IV.3 (Z9-a) | 二重ヌル方程式から中心の式を導出 | 帽子の中心 | EYM | 中心の ODE | ダンベル | 完（単一） | `center_ode` | `CFT.AlphaCompleteA.center_ode` | 定理1 |
+| IV.4 | 中心の質量 dE/dτ = −2W²r′ | 帽子の中心 | EYM | 質量の変化 | ダンベル | 完（単一） | `energy_deriv_nonneg` `energy_deriv` `energy_nondecreasing` | 代表定理 energy_deriv が見出し dE/dτ=−2W²r′ を述べる。組立て定理 energy_deriv_nonneg は微分の値と崩壊側での非負性の対付けであり、推論の段はない | 定理2 |
+| IV.5 (Z9-c) | 有限時間崩壊、t < πr₁/2 | 帽子 a(η) | EYM | 有限時間の崩壊 | ダンベル | 部（主張が強い） | `acc_le` `r_lt` | r が減ることは部品にあるが t < πr₁/2 の上限は部品にない | 定理2 |
+| IV.7 (Z10) | gd と首のヌル波面 | 首 −dt² + cos²(t/ℓ)dz²、Gudermann 関数 | EYM(首は厳密解) | ヌルの波面 | ダンベル | 部品完 | `front_deriv` `front_gd_inv` `neck_mercator` | gd の微分・逆関数・首の座標の列挙。単一の主張への組立てなし | 定理3 |
+| IV.8 (Z10′) | 波面到着時間、キャップ寿命 | 波面と帽子 | EYM | 到着時間と寿命 | ダンベル | 部品完 | `fronts_meet_before` `cap_lifetime` | 波面到着の不等式とキャップ寿命の値の列挙。到着時刻の式そのものは部品にない | 定理1・公式1 |
+| IV.9 (Z0-f) | 平坦極限 | 平坦極限 | EYM | 平坦極限の時計と波面 | ダンベル | 完（連言） | `flat_clock` `flat_front` | 維持：主張は平坦極限の二つの極限（時計と波面）の列挙そのもので、部品が一対一に対応する | 定理2 |
+| IV.12 (Z13) | HJ 厳密解と WKB 波動関数の WDW 解 | ミニ超空間 | EH の縮約 | HJ と WKB | ダンベル | 部（推論欠落、旧:完(外)） | `hj_exact` `wdw_exact` | 組立ては文章（部品2件、(b)推論欠落） | 定理2 |
 
 ## α-V — 量子力学とスピン(7 項目)
 
-| 項目 | 内容 | 運動学(部品・量) | 作用 | 力学(導いたもの) | 区分 | 判定 | 代表の Lean 定理 |
-|---|---|---|---|---|---|---|---|
-| V.1 (Z14〜17) | 共形対応、FW 生成子、スピン接続、FW 変換(静的な外場) | 質量殻 H³ と運動量の半球(Z14) | Dirac の作用 | Wigner 回転の輸送、FW の 1/m² まで、Darwin とスピン軌道の形 | 一般 | 完(外) | `metric_pullback` `transport` `berry_fueter_gauge` `fw_order2` `second_fw` `double_comm_pi` |
-| V.2 (Z18-a) | 準位 3/2 − 3λ、3/2 + λ(左不変な 4 次元の部分空間) | 帽子 S³ | Dirac の作用 | 準位 | ダンベル | 完(外) | `SS_singlet` `level_shift` `level_triplet` |
-| V.4 (Z19) | Gauss 写像から sin²χ = 2Gm/r | 帽子 | Einstein 方程式 | sin²χ = 2Gm/r | ダンベル | 完 | `gauss_compactness` `gauss_vacuum` |
-| V.5 (Z29) | 端点 Dirac 方程式の limit-point 性 | 帽子の端点 | Dirac の作用 | limit-point 性 | ダンベル | 完(外) | `endpoint_F` `xy_system` |
-| V.7 (Z31) | 量子応力と反作用(共形場、共形真空、背景 SU(2) に結合しない場) | 帽子 | 共形場の有効作用(アノマリー) | 反作用 | ダンベル | 完(外) | `a4_meron` `curvature_traceless` |
-| V.7′ (Z31) | 背景 SU(2) 場の量子揺らぎと反作用(β 関数の項 ∝ F²) | 帽子 a(t)、X = ℓ²/a⁴ | 1 ループの YM の有効作用 | 結合定数が帽子の尺度で走る、反作用全体が保存、古典との比 −2g²β_gℓ⁴/a⁴ | ダンベル | 完(外) | `rho_beta_unique` `running_coupling` `total_conserved` `cap_X` `cap_backreaction_ratio` `backreaction_grows` |
-| V.7-N (Z31) | 首 AdS₂ × S² の上の共形場の量子応力 | 首 | 共形場の有効作用(アノマリー) | 負の宇宙定数の働き、半径が縮む | ダンベル | 完(橋) | `neck_ricci` `neck_H3` `neck_backreaction` |
+| 項目 | 内容 | 運動学(部品・量) | 作用 | 力学(導いたもの) | 区分 | 判定 | 代表の Lean 定理 | 一つの定理 | 種類 |
+|---|---|---|---|---|---|---|---|---|---:|
+| V.1 (Z14〜17) | 共形対応、FW 生成子、スピン接続、FW 変換(静的な外場) | 質量殻 H³ と運動量の半球(Z14) | Dirac の作用 | Wigner 回転の輸送、FW の 1/m² まで、Darwin とスピン軌道の形 | 一般 | 部（推論欠落、旧:完(外)） | `metric_pullback` `transport` `berry_fueter_gauge` `fw_order2` `second_fw` `double_comm_pi` | 組立ては文章（部品6件、(b)推論欠落） | 定理6 |
+| V.2 (Z18-a) | 準位 3/2 − 3λ、3/2 + λ(左不変な 4 次元の部分空間) | 帽子 S³ | Dirac の作用 | 準位 | ダンベル | 部（推論欠落、旧:完(外)） | `SS_singlet` `level_shift` `level_triplet` | 組立ては文章（部品3件、(b)推論欠落） | 定理3 |
+| V.4 (Z19) | Gauss 写像から sin²χ = 2Gm/r | 帽子 | Einstein 方程式 | sin²χ = 2Gm/r | ダンベル | 部（主張が強い） | `gauss_compactness` `gauss_vacuum` | sin²χ=2Gm/r の G と χ は部品に現れず、真空の部品は別の比の計算 | 定理2 |
+| V.5 (Z29) | 端点 Dirac 方程式の limit-point 性 | 帽子の端点 | Dirac の作用 | limit-point 性 | ダンベル | 部（推論欠落、旧:完(外)） | `endpoint_F` `xy_system` | 組立ては文章（部品2件、(b)推論欠落） | 定理2 |
+| V.7 (Z31) | 量子応力と反作用(共形場、共形真空、背景 SU(2) に結合しない場) | 帽子 | 共形場の有効作用(アノマリー) | 反作用 | ダンベル | 部（推論欠落、旧:完(外)） | `a4_meron` `curvature_traceless` | 組立ては文章（部品2件、(b)推論欠落） | 定理2 |
+| V.7′ (Z31) | 背景 SU(2) 場の量子揺らぎと反作用(β 関数の項 ∝ F²) | 帽子 a(t)、X = ℓ²/a⁴ | 1 ループの YM の有効作用 | 結合定数が帽子の尺度で走る、反作用全体が保存、古典との比 −2g²β_gℓ⁴/a⁴ | ダンベル | 部（推論欠落、旧:完(外)） | `rho_beta_unique` `running_coupling` `total_conserved` `cap_X` `cap_backreaction_ratio` `backreaction_grows` | 組立ては文章（部品6件、(b)推論欠落） | 定理6 |
+| V.7-N (Z31) | 首 AdS₂ × S² の上の共形場の量子応力 | 首 | 共形場の有効作用(アノマリー) | 負の宇宙定数の働き、半径が縮む | ダンベル | 部（推論欠落、旧:完(橋)） | `neck_ricci` `neck_H3` `neck_backreaction` | 組立ては文章（部品3件、(b)推論欠落） | 定理3 |
 
 ## α-VI — 量子重力(4 項目)
 
-| 項目 | 内容 | 運動学(部品・量) | 作用 | 力学(導いたもの) | 区分 | 判定 | 代表の Lean 定理 |
-|---|---|---|---|---|---|---|---|
-| VI.3 (U21′) | S³ 相は宇宙定数なしでは静的でない | S³ 相 | EH | 静的でない | ダンベル | 完 | `s3_not_ultrastatic` |
-| VI.4 (Z33) | WDW 方程式の厳密解(二つの順序、二つの枝) | ミニ超空間 | EH の縮約 | WDW の解 | ダンベル | 完 | `wdw_exact_LB` |
-| VI.6 (Z35) | 物理的内積(P1〜P3 のもとで一意) | ミニ超空間 | EH の縮約 | 内積 | ダンベル | 完(外) | `bracket_TK` `H_a` |
-| VI.8 (Z37) | 半古典極限 | ミニ超空間 | EH の縮約 | 半古典極限 | ダンベル | 完(外) | `constraint_conserved` `instanton_action` |
+| 項目 | 内容 | 運動学(部品・量) | 作用 | 力学(導いたもの) | 区分 | 判定 | 代表の Lean 定理 | 一つの定理 | 種類 |
+|---|---|---|---|---|---|---|---|---|---:|
+| VI.3 (U21′) | S³ 相は宇宙定数なしでは静的でない | S³ 相 | EH | 静的でない | ダンベル | 部（推論欠落、橋、旧:完（単一）） | `static_S3_YM_impossible` `s3_not_ultrastatic` | `CFT.VIStatic.static_S3_YM_impossible`：Einstein テンソルと YM 応力から矛盾を出す（抽象的な微分体の上、橋）。旧代表 s3_not_ultrastatic は数値の不等式だけ（2026-12-16 突き合わせ） | 定理1 |
+| VI.4 (Z33) | WDW 方程式の厳密解(二つの順序、二つの枝) | ミニ超空間 | EH の縮約 | WDW の解 | ダンベル | 完（連言、旧:完（単一）） | `wdw_exact_of` `wdw_exact_neg` `wdw_exact_LB` `wdw_exact_LB_neg` | 二つの順序（通常・Laplace–Beltrami）× 二つの枝（±√Q）の 4 式に一対一（2026-12-16 突き合わせ。旧代表 wdw_exact_LB は一つの順序だけ） | 定理1 |
+| VI.6 (Z35) | 物理的内積(P1〜P3 のもとで一意) | ミニ超空間 | EH の縮約 | 内積 | ダンベル | 部（推論欠落、旧:完(外)） | `bracket_TK` `H_a` | 組立ては文章（部品2件、(b)推論欠落） | 公式1・定理1 |
+| VI.8 (Z37) | 半古典極限 | ミニ超空間 | EH の縮約 | 半古典極限 | ダンベル | 部（推論欠落、旧:完(外)） | `constraint_conserved` `instanton_action` | 組立ては文章（部品2件、(b)推論欠落） | 定理2 |
 
 ## α-VII — ゲージ場・物質・指数(8 項目)
 
-| 項目 | 内容 | 運動学(部品・量) | 作用 | 力学(導いたもの) | 区分 | 判定 | 代表の Lean 定理 |
-|---|---|---|---|---|---|---|---|
-| VII.1 (Z24〜26) | 磁荷の量子化、YM 一様場、'tHooft 分解 | 帽子・首の S² と単極子 | YM | 磁荷の量子化 | ダンベル | 完(外) | `dirac_quantization` `chern_eq_two_q` |
-| VII.3 (Z28) | SU(2) 単独で独立な超電荷 Y を作れない障害 | 四元数の左の作用 | — | — | 運動学 | 完 | `center_pure_trivial` `no_mixing` |
-| VII.4 (Z28-d) | S⁹ 楕円体変形、99/250、ρ = 1 の局所最小 | 内部空間 S⁹ と楕円体の族(1 次では微分同相 + 共形) | 内部の Dirac の作用 | 規格化した最低固有値の 2 次の係数 99/250 > 0 | ダンベル | 完(外) | `ellipsoid_first_order` `killing_stress` `normalized_first_variation` `z28d_values` `ellipsoid_local_min` |
-| VII.6 (Z28-f) | 奇数次元の指数は 0 | 奇数次元の内部空間 | Dirac | 指数 0 | 一般 | 完(外) | `index_zero` |
-| VII.7 (Z28-f) | ゼロモード厳密解、2|q| 個、カイラリティ sign(q) | S² の単極子 | Dirac | ゼロモード | ダンベル | 完 | `zero_mode` `monopole_zero_modes` `zero_mode_L2` |
-| VII.8 (Z28-f) | SO(10) → Pati–Salam、一世代の電荷 | S⁹ の等長群と楕円体の破れ | — | 電荷の表 | ダンベル | 完(外) | `ellipsoid_breaks` `spinor16_charges` `charges_leptons` |
-| VII.8-C (Z28-f) | 質量ゼロのカイラルなモード(内部 Dirac 作用素の核) | 楕円体 S⁹(凸) | 内部の Dirac の作用 | 核は 0:内部の核からは出ない(否定的) | ダンベル | 完(外) | `scal_pos_of_convex` `ellipsoid_II_pos` `no_massless_internal` |
-| VII.9 (Z28-f) | ひねりの電荷 q = 1/2 でゼロモード 1 個 | 単位 S² の枠とスピン接続 | Dirac(U(1)_F = ½ω でひねる) | q = 1/2、ゼロモードはちょうど 1 個 | ダンベル | 完 | `spin_curvature` `twist_charge` `twist_zero_mode` |
+| 項目 | 内容 | 運動学(部品・量) | 作用 | 力学(導いたもの) | 区分 | 判定 | 代表の Lean 定理 | 一つの定理 | 種類 |
+|---|---|---|---|---|---|---|---|---|---:|
+| VII.1 (Z24〜26) | 磁荷の量子化、YM 一様場、'tHooft 分解 | 帽子・首の S² と単極子 | YM | 磁荷の量子化 | ダンベル | 部（推論欠落、旧:完(外)） | `dirac_quantization` `chern_eq_two_q` | 組立ては文章（部品2件、(b)推論欠落） | 定理2 |
+| VII.3 (Z28) | SU(2) 単独で独立な超電荷 Y を作れない障害 | 四元数の左の作用 | — | — | 運動学 | 部（推論欠落、旧:完） | `center_pure_trivial` `no_mixing` | 組立ては文章（部品2件、(b)推論欠落） | 定理2 |
+| VII.4 (Z28-d) | S⁹ 楕円体変形、99/250、ρ = 1 の局所最小 | 内部空間 S⁹ と楕円体の族(1 次では微分同相 + 共形) | 内部の Dirac の作用 | 規格化した最低固有値の 2 次の係数 99/250 > 0 | ダンベル | 部（推論欠落、旧:完(外)） | `ellipsoid_first_order` `killing_stress` `normalized_first_variation` `z28d_values` `ellipsoid_local_min` | 組立ては文章（部品5件、(b)推論欠落） | 定理3・公式1・計算1 |
+| VII.6 (Z28-f) | 奇数次元の指数は 0 | 奇数次元の内部空間 | Dirac | 指数 0 | 一般 | 部（推論欠落、旧:完（単一）、旧々:完(外)） | `index_eq_zero_finrank` `index_zero` | `CFT.Reinforce.index_eq_zero_finrank`：有限次元で対称な作用素の指数 dim ker − dim coker = 0（2026-12-16 突き合わせで補強）。奇数次元のディラック作用素が対称になることは入力 | 定理1 |
+| VII.7 (Z28-f) | ゼロモード厳密解、2\|q\| 個、カイラリティ sign(q) | S² の単極子 | Dirac | ゼロモード | ダンベル | 部（推論欠落、旧:完） | `zero_mode` `monopole_zero_modes` `zero_mode_L2` | 組立ては文章（部品3件、(b)推論欠落） | 定理3 |
+| VII.8 (Z28-f) | SO(10) → Pati–Salam、一世代の電荷 | S⁹ の等長群と楕円体の破れ | — | 電荷の表 | ダンベル | 部（推論欠落、旧:完(外)） | `ellipsoid_breaks` `spinor16_charges` `charges_leptons` | 組立ては文章（部品3件、(b)推論欠落） | 計算2・定理1 |
+| VII.8-C (Z28-f) | 質量ゼロのカイラルなモード(内部 Dirac 作用素の核) | 楕円体 S⁹(凸) | 内部の Dirac の作用 | 核は 0:内部の核からは出ない(否定的) | ダンベル | 部（推論欠落、旧:完(外)） | `scal_pos_of_convex` `ellipsoid_II_pos` `no_massless_internal` | 組立ては文章（部品3件、(b)推論欠落） | 定理2・公式1 |
+| VII.9 (Z28-f) | ひねりの電荷 q = 1/2 でゼロモード 1 個 | 単位 S² の枠とスピン接続 | Dirac(U(1)_F = ½ω でひねる) | q = 1/2、ゼロモードはちょうど 1 個 | ダンベル | 完（連言、旧:完（単一）） | `twist_charge_unique_zero_mode` `spin_curvature` `twist_charge` `twist_zero_mode` | 維持：主張は電荷 q=1/2 とゼロモードちょうど1個の列挙そのもので、部品が一対一に対応する。組立て定理はその連言の包装であり、推論の段はない | 定理3 |
 
 ## α-VIII — 弦理論との接点(4 項目)
 
-| 項目 | 内容 | 運動学(部品・量) | 作用 | 力学(導いたもの) | 区分 | 判定 | 代表の Lean 定理 |
-|---|---|---|---|---|---|---|---|
-| VIII.2 (Z39, 40) | 標準埋め込み、α′ 項の消失(Euclid の断面、Ω ∈ so(4)) | Euclid 化したダンベルのスピン接続 | ヘテロティックの O(α′) の作用 | 4 つの場の方程式で α′ 項が消える | 一般 | 完(外) | `all_alpha_terms_vanish` `ymH_embed_iff` `iota_antisymm` |
-| VIII.3 (Z41) | アトラクターとエントロピー | 首(磁荷) | Einstein–ディラトン–Maxwell(a = 1) | 磁荷だけではディラトンが逃げる | ダンベル | 完(外) | `string_attractor` `no_attractor_magnetic` `veff_min` |
-| VIII.5 (Z38, 42) | ℓ*² = α′/4、WZW 準位 k = 1/4 | 首の半径 | 弦の有効作用 | ℓ*² = α′/4 | ダンベル | 完(外) | `ell_witten` `wzw_level` |
-| VIII.7 (Z44) | Killing スピノル不存在(超対称性の障害)、帽子の領域だけの仮定で | 帽子 a = ℓ cos η(0 ≤ η < π/2) | EYM | Killing スピノルはない | ダンベル | 完(外) | `cap_unique` `no_killing_spinor_cap` `cap_unique_local` `no_killing_spinor_local` |
+| 項目 | 内容 | 運動学(部品・量) | 作用 | 力学(導いたもの) | 区分 | 判定 | 代表の Lean 定理 | 一つの定理 | 種類 |
+|---|---|---|---|---|---|---|---|---|---:|
+| VIII.2 (Z39, 40) | 標準埋め込み、α′ 項の消失(Euclid の断面、Ω ∈ so(4)) | Euclid 化したダンベルのスピン接続 | ヘテロティックの O(α′) の作用 | 4 つの場の方程式で α′ 項が消える | 一般 | 部（推論欠落、旧:完(外)） | `all_alpha_terms_vanish` `ymH_embed_iff` `iota_antisymm` | 組立ては文章（部品3件、(b)推論欠落） | 定理3 |
+| VIII.3 (Z41) | アトラクターとエントロピー | 首(磁荷) | Einstein–ディラトン–Maxwell(a = 1) | 磁荷だけではディラトンが逃げる | ダンベル | 部（推論欠落、旧:完(外)） | `string_attractor` `no_attractor_magnetic` `veff_min` | 組立ては文章（部品3件、(b)推論欠落） | 定理3 |
+| VIII.5 (Z38, 42) | ℓ*² = α′/4、WZW 準位 k = 1/4 | 首の半径 | 弦の有効作用 | ℓ*² = α′/4 | ダンベル | 部（推論欠落、旧:完(外)） | `ell_witten` `wzw_level` | 組立ては文章（部品2件、(b)推論欠落） | 定理2 |
+| VIII.7 (Z44) | Killing スピノル不存在(超対称性の障害)、帽子の領域だけの仮定で | 帽子 a = ℓ cos η(0 ≤ η < π/2) | EYM | Killing スピノルはない | ダンベル | 部（推論欠落、旧:完(外)） | `cap_unique` `no_killing_spinor_cap` `cap_unique_local` `no_killing_spinor_local` | 組立ては文章（部品4件、(b)推論欠落） | 定理4 |
 
 ## α-IX — 作用原理からの帰結(35 項目)
 
-| 項目 | 内容 | 運動学(部品・量) | 作用 | 力学(導いたもの) | 区分 | 判定 | 代表の Lean 定理 |
-|---|---|---|---|---|---|---|---|
-| IX.0 | 縮約した作用の第一変分 ⇔ α の五つの方程式(4 次元の全成分と照合) | ダンベルの ansatz | EYM + GHY(縮約) | α の方程式 | ダンベル | 完 | `el_iff_alpha` `full_4d_iff_alpha` `palais_free` |
-| IX.1 | 電磁気学の第一変分 | Minkowski | Maxwell | Maxwell の方程式 | 一般 | 完 | `first_variation` |
-| IX.2 | ∇·E = ρ、∇×B = J + ∂_tE | Minkowski | Maxwell | Gauss・Ampère | 一般 | 完 | `gauss` `ampere` |
-| IX.3 | Bianchi、Faraday、電荷の保存 | Minkowski | Maxwell | Faraday | 一般 | 完 | `bianchi_div` `faraday` |
-| IX.4 | SU(2) = Q の Yang–Mills の第一変分 | SU(2) | YM | YM 方程式 | 一般 | 完 | `ym_first_variation` `u1_projection` |
-| IX.5 | 電荷と磁荷の区別 | Minkowski | Maxwell | Gauss の積分 | 一般 | 完 | `gauss_integral` |
-| IX.6 | 応力テンソルの保存 | Minkowski | Maxwell | ∂T = −FJ | 一般 | 完 | `stress_divergence` |
-| IX.7 | 荷電した塵の Lorentz 力 | Minkowski | Maxwell + 塵 | Lorentz 力 | 一般 | 完 | `dust_lorentz` |
-| IX.8 | 粒子の Euler–Lagrange 方程式 | Minkowski | 粒子の作用 | 運動方程式 | 一般 | 完 | `particle_el` |
-| IX.9 | Hamilton 形式と質量殻 | 質量殻 | 粒子の作用 | Hamilton の式 | 一般 | 完 | `hamilton` `mass_shell` |
-| IX.10 | 球対称の縮約 S₂、U = 2 − 2ℓ²/Φ | 首(球対称) | EYM | 2 次元のディラトン重力 | ダンベル | 完(橋) | `reduction_identity` `potential_from_YM` |
-| IX.11 | 首 Φ = ℓ² は厳密な解(AdS₂)、4 次元の Einstein 方程式でも | 首 AdS₂ × S²(Ricci の固有値 (−1, −1, 1, 1)/ℓ²) | IX.10 の作用、EYM | U = 0、R = −2/ℓ²、G = 8πG T の 4 成分 ⇔ ℓ² = 4πG/g² | ダンベル | 完 | `neck_exact` `neck_metric_curvature` `neck_einstein` |
-| IX.12 | JT への展開(余りまで厳密) | 首 | IX.10 の作用 | JT | ダンベル | 完 | `jt_expansion` `jt_kinetic` |
-| IX.13 | 基底のエントロピー S₀ = πℓ²/G = 4π²/g²(ディラトンのない EYM) | 首 | EYM | S₀ | ダンベル | 完(外) | `ground_entropy` |
-| IX.14 | Schwarzian の熱力学(長い首、L/ℓ ≫ 1) | 首の JT dilaton と接合 | JT | 対称な dilaton = 永遠のブラックホール、E(β)、S(T) | ダンベル | 完(外) | `jt_neck_solution` `no_static_dilaton` `junction_near_boundary` `schwarzian_energy` |
-| IX.15 | 1 ループ:m²ℓ² = −1 < −1/4、Δ = ½ ± i√3/2 | 首 | W の 2 次の作用 | BF 限界を下回る | ダンベル | 完(外) | `delta_roots` `neck_mode_below_BF` |
-| IX.16 | 完全流体:連続の式と相対論的 Euler | Minkowski | 流体 | Euler 方程式 | 一般 | 完(橋) | `fluid_euler` |
-| IX.17 | 帽子は輻射の宇宙(p = ρ/3)、最大の半径は首の半径 ℓ | 帽子 a = ℓ cos η | YM(Friedmann) | 閉じた輻射 FRW、a′² + a² = (8πG/3)ρa⁴ = ℓ² | ダンベル | 完 | `cap_radiation` `cap_stress` `cap_rho` `cap_friedmann_l` |
-| IX.18 | Kelvin の循環定理の局所形 | 流体 | 流体 | L_uω = 0 | 一般 | 完(橋) | `kelvin` |
-| IX.19 | 理想 MHD の磁束凍結 | 流体 | MHD | L_uF = 0 | 一般 | 完(橋) | `flux_freezing` |
-| IX.20 | ヘリシティの釣り合い | Minkowski | Maxwell | ヘリシティの式 | 一般 | 完(橋) | `helicity_balance` |
-| IX.21 | Hawking 温度、RN の T | 地平線 | Euclid の EH | T = κ/2π | 一般 | 完(外) | `conical_period` `rn_slope` |
-| IX.22 | Euclid の首は H²(曲率 −1/ℓ²) | 首 | — | — | ダンベル | 完 | `euclid_neck_curvature` |
-| IX.23 | 第一法則と Smarr、極限で T = 0 | 磁荷の RN | EYM | 第一法則 | 一般 | 完 | `first_law` `smarr` |
-| IX.24 | Euclid 作用(磁荷):I = β(M − TS)(正準集団)、S = A/4 | 首の磁荷 | Euclid の EH + GHY + Maxwell | 磁荷を固定した正準集団 | ダンベル | 完(外) | `maxwell_magnetic` `magnetic_action` |
-| IX.25 | Tolman–Ehrenfest:∇_μT^μ_x = 0 から、首では T = T₀/cosh(x/ℓ) | 首の静的な計量 −cosh²(x/ℓ)dt² + dx² + ℓ²dΩ² | 輻射 | p′ = −(ρ + p)N′/N、TN が一定 | ダンベル | 完 | `christoffel_static` `static_euler` `tolman` `neck_tolman` |
-| IX.26 | KMS 条件(有限次元) | 有限系 | — | KMS | 一般 | 完 | `kms` |
-| IX.27 | Jüttner 分布の非相対論の極限、Q の座標 m/E | 質量殻 | — | Jüttner → Maxwell | 一般 | 完(外) | `juttner_to_maxwell` `nr_monotone` `q_coordinate` |
-| IX.28 | Planck の積分 π⁴/15、Stefan–Boltzmann | 輻射 | — | π⁴/15 | 一般 | 完 | `bose_integral` `stefan_boltzmann` |
-| IX.29 | Schwarzian の状態密度と熱力学の整合(厳密な ρ ∝ sinh(2π√(2CE))) | 首の JT | JT | 1/T = 4π²C coth x/x、主要項との差は指数関数的に小さい、正準集団との差 3/(4π²CT) | ダンベル | 完(外) | `laplace_exponent` `micro_temperature` `micro_exact_deriv` `coth_eq` `micro_exact_bound` `canonical_vs_micro` |
-| IX.30 | 揺動散逸の関係(有限系、KMS から) | 有限系 | — | S(ω) = coth(βω/2)χ″(ω) | 一般 | 完 | `kms_weights` `fdt_spectral` |
-| IX.31 | 焦点を結ぶ定理 | ヌルの測地線 | Einstein(NEC) | θ → −∞ | 一般 | 完(外) | `focusing` |
-| IX.32 | Euclid の首の測地線の偏差:Lyapunov 指数 1/ℓ(コンパクトな H²/Γ ではないのでエルゴード性は主張しない) | Euclid の首(曲率 −1/ℓ²、IX.22) | — | J = cosh(s/ℓ) ≥ e^{s/ℓ}/2 | 運動学 | 完 | `jacobi_neck` `lyapunov_neck` |
-| IX.33 | 相の比較(磁荷の正準集団)と W の凝縮 | 首につながる RN の枝 | IX.24 の Euclid 作用 | 首につながる小さい枝が選ばれる | ダンベル | 完 | `small_branch_preferred` `heat_capacity_sign` `landau` |
-| IX.34 | はりねずみの次数 = 1、π₂(S²) = ℤ | 帽子の単極子 n̂ = x̂ | YM | 次数 = 磁荷 | ダンベル | 完(外) | `hedgehog_jacobian` `hedgehog_degree` |
+| 項目 | 内容 | 運動学(部品・量) | 作用 | 力学(導いたもの) | 区分 | 判定 | 代表の Lean 定理 | 一つの定理 | 種類 |
+|---|---|---|---|---|---|---|---|---|---:|
+| IX.0 | 縮約した作用の第一変分 ⇔ α の五つの方程式(4 次元の全成分と照合) | ダンベルの ansatz | EYM + GHY(縮約) | α の方程式 | ダンベル | 部（推論欠落、旧:完） | `el_iff_alpha` `full_4d_iff_alpha` `palais_free` | 組立ては文章（部品3件、(b)推論欠落） | 定理3 |
+| IX.1 | 電磁気学の第一変分 | Minkowski | Maxwell | Maxwell の方程式 | 一般 | 部（推論欠落、橋、旧:完（単一）） | `first_variation` | `CFT.Classical.first_variation`（同じ短い名前の `CFT.Cartan…first_variation` とは別）。抽象的な微分体の上（橋）（2026-12-16 突き合わせ） | 定理1 |
+| IX.2 | ∇·E = ρ、∇×B = J + ∂_tE | Minkowski | Maxwell | Gauss・Ampère | 一般 | 部（主張が強い） | `gauss` `ampere` | 部品は EL の第0・第1成分のみで、ベクトル形の Gauss・Ampère 全体ではない | 計算2 |
+| IX.3 | Bianchi、Faraday、電荷の保存 | Minkowski | Maxwell | Faraday | 一般 | 部（主張が強い） | `bianchi_div` `faraday` | 電荷の保存は部品にない（Bianchi の発散と Faraday の一成分のみ） | 定理2 |
+| IX.4 | SU(2) = Q の Yang–Mills の第一変分 | SU(2) | YM | YM 方程式 | 一般 | 部品完 | `ym_first_variation` `u1_projection` | 第一変分の公式と U(1) への射影の列挙。YM 方程式そのものは力学の読み | 定理1・公式1 |
+| IX.5 | 電荷と磁荷の区別 | Minkowski | Maxwell | Gauss の積分 | 一般 | 部（主張が強い、旧:完（単一）） | `gauss_integral` | ガウスの法則の積分形。電荷と磁荷の区別は型にない（2026-12-16 突き合わせ） | 定理1 |
+| IX.6 | 応力テンソルの保存 | Minkowski | Maxwell | ∂T = −FJ | 一般 | 部（推論欠落、橋、旧:完（単一）） | `stress_conserved` `stress_divergence` | `CFT.Reinforce.stress_conserved`：源のない Maxwell の式のもとで ∂^μT_μν = 0（2026-12-16 突き合わせで補強）。抽象的な微分体の上（橋） | 定理1 |
+| IX.7 | 荷電した塵の Lorentz 力 | Minkowski | Maxwell + 塵 | Lorentz 力 | 一般 | 部（推論欠落、橋、旧:完（単一）） | `dust_lorentz` | 抽象的な微分体の上（橋）（2026-12-16 突き合わせ） | 定理1 |
+| IX.8 | 粒子の Euler–Lagrange 方程式 | Minkowski | 粒子の作用 | 運動方程式 | 一般 | 部（推論欠落、橋、旧:完（単一）） | `particle_el` | 抽象的な微分体の上（橋）（2026-12-16 突き合わせ） | 公式1 |
+| IX.9 | Hamilton 形式と質量殻 | 質量殻 | 粒子の作用 | Hamilton の式 | 一般 | 完（連言） | `hamilton` `mass_shell` | 維持：主張は Hamilton 形式の同値と質量殻の二式の列挙そのもので、部品が一対一に対応する | 定理2 |
+| IX.10 | 球対称の縮約 S₂、U = 2 − 2ℓ²/Φ | 首(球対称) | EYM | 2 次元のディラトン重力 | ダンベル | 部（推論欠落、旧:完(橋)） | `reduction_identity` `potential_from_YM` | 組立ては文章（部品2件、(b)推論欠落） | 定理2 |
+| IX.11 | 首 Φ = ℓ² は厳密な解(AdS₂)、4 次元の Einstein 方程式でも | 首 AdS₂ × S²(Ricci の固有値 (−1, −1, 1, 1)/ℓ²) | IX.10 の作用、EYM | U = 0、R = −2/ℓ²、G = 8πG T の 4 成分 ⇔ ℓ² = 4πG/g² | ダンベル | 部（推論欠落、旧:完） | `neck_exact` `neck_metric_curvature` `neck_einstein` | 組立ては文章（部品3件、(b)推論欠落） | 定理3 |
+| IX.12 | JT への展開(余りまで厳密) | 首 | IX.10 の作用 | JT | ダンベル | 完（連言） | `jt_expansion` `jt_kinetic` | 維持：主張は JT 展開の二項（ポテンシャル展開と運動項）の列挙そのもので、部品が一対一に対応する | 公式2 |
+| IX.13 | 基底のエントロピー S₀ = πℓ²/G = 4π²/g²(ディラトンのない EYM) | 首 | EYM | S₀ | ダンベル | 部（推論欠落、旧:完（単一）、旧々:完(外)） | `ground_entropy` | 算術だけ。S = A/4G は入力（2026-12-16 突き合わせ） | 定理1 |
+| IX.14 | Schwarzian の熱力学(長い首、L/ℓ ≫ 1) | 首の JT dilaton と接合 | JT | 対称な dilaton = 永遠のブラックホール、E(β)、S(T) | ダンベル | 部（推論欠落、旧:完(外)） | `jt_neck_solution` `no_static_dilaton` `junction_near_boundary` `schwarzian_energy` | 組立ては文章（部品4件、(b)推論欠落） | 定理4 |
+| IX.15 | 1 ループ:m²ℓ² = −1 < −1/4、Δ = ½ ± i√3/2 | 首 | W の 2 次の作用 | BF 限界を下回る | ダンベル | 部（推論欠落、旧:完(外)） | `delta_roots` `neck_mode_below_BF` | 組立ては文章（部品2件、(b)推論欠落） | 計算1・定理1 |
+| IX.16 | 完全流体:連続の式と相対論的 Euler | Minkowski | 流体 | Euler 方程式 | 一般 | 部（推論欠落、橋、旧:完（単一）、旧々:完(橋)） | `fluid_euler` | 抽象的な微分体の上（橋）。IX.10・X.1・X.2 と扱いをそろえた（2026-12-16 突き合わせ） | 定理1 |
+| IX.17 | 帽子は輻射の宇宙(p = ρ/3)、最大の半径は首の半径 ℓ | 帽子 a = ℓ cos η | YM(Friedmann) | 閉じた輻射 FRW、a′² + a² = (8πG/3)ρa⁴ = ℓ² | ダンベル | 部品完（旧:完（単一）） | `cap_radiation_friedmann` `cap_radiation` `cap_stress` `cap_rho` `cap_friedmann_l` | 部分合成あり（p_r=ρ/3、Friedmann式への ρ の代入、a²≤ℓ²）。接線圧力と a′²+a²=ℓ² の字面形は別部品で、見出し全体を述べる単一の定理はない | 定理4 |
+| IX.18 | Kelvin の循環定理の局所形 | 流体 | 流体 | L_uω = 0 | 一般 | 部（推論欠落、橋、旧:完（単一）、旧々:完(橋)） | `kelvin` | 抽象的な微分体の上（橋）（2026-12-16 突き合わせ） | 公式1 |
+| IX.19 | 理想 MHD の磁束凍結 | 流体 | MHD | L_uF = 0 | 一般 | 部（推論欠落、橋、旧:完（単一）、旧々:完(橋)） | `flux_freezing` | `kelvin` に同じ引数を渡す系。抽象的な微分体の上（橋）（2026-12-16 突き合わせ） | 定理1 |
+| IX.20 | ヘリシティの釣り合い | Minkowski | Maxwell | ヘリシティの式 | 一般 | 部（推論欠落、橋、旧:完（単一）、旧々:完(橋)） | `helicity_balance` | 抽象的な微分体の上の恒等式（橋）（2026-12-16 突き合わせ） | 計算1 |
+| IX.21 | Hawking 温度、RN の T | 地平線 | Euclid の EH | T = κ/2π | 一般 | 部（推論欠落、旧:完(外)） | `conical_period` `rn_slope` | 組立ては文章（部品2件、(b)推論欠落） | 定理2 |
+| IX.22 | Euclid の首は H²(曲率 −1/ℓ²) | 首 | — | — | ダンベル | 部（推論欠落、旧:完（単一）） | `euclid_neck_curvature` | cosh の微分と比の値。曲率の公式 K = −f″/f は入力（2026-12-16 突き合わせ） | 定理1 |
+| IX.23 | 第一法則と Smarr、極限で T = 0 | 磁荷の RN | EYM | 第一法則 | 一般 | 完（連言、旧:完（単一）） | `rn_first_law_smarr_extremal` `first_law` `smarr` | 維持：主張は第一法則・Smarr・極限 T=0（Q²=r₊² と同値）の列挙そのもので、部品が一対一に対応する。組立て定理はその連言の包装である | 定理2 |
+| IX.24 | Euclid 作用(磁荷):I = β(M − TS)(正準集団)、S = A/4 | 首の磁荷 | Euclid の EH + GHY + Maxwell | 磁荷を固定した正準集団 | ダンベル | 部（推論欠落、旧:完(外)） | `maxwell_magnetic` `magnetic_action` | 組立ては文章（部品2件、(b)推論欠落） | 定理2 |
+| IX.25 | Tolman–Ehrenfest:∇_μT^μ_x = 0 から、首では T = T₀/cosh(x/ℓ) | 首の静的な計量 −cosh²(x/ℓ)dt² + dx² + ℓ²dΩ² | 輻射 | p′ = −(ρ + p)N′/N、TN が一定 | ダンベル | 部（主張が強い） | `christoffel_static` `static_euler` `tolman` `neck_tolman` | T=T₀/cosh(x/ℓ) は ansatz として検証されており、保存則から導かれてはいない | 定理3・公式1 |
+| IX.26 | KMS 条件(有限次元) | 有限系 | — | KMS | 一般 | 完（単一） | `kms` | `CFT.Stat.kms` | 定理1 |
+| IX.27 | Jüttner 分布の非相対論の極限、Q の座標 m/E | 質量殻 | — | Jüttner → Maxwell | 一般 | 部（推論欠落、旧:完(外)） | `juttner_to_maxwell` `nr_monotone` `q_coordinate` | 組立ては文章（部品3件、(b)推論欠落） | 定理3 |
+| IX.28 | Planck の積分 π⁴/15、Stefan–Boltzmann | 輻射 | — | π⁴/15 | 一般 | 完（単一） | `stefan_boltzmann_integral` `bose_integral` `stefan_boltzmann` | 組立て定理あり（Planck 積分を代入して係数を得る） | 計算1・定理1 |
+| IX.29 | Schwarzian の状態密度と熱力学の整合(厳密な ρ ∝ sinh(2π√(2CE))) | 首の JT | JT | 1/T = 4π²C coth x/x、主要項との差は指数関数的に小さい、正準集団との差 3/(4π²CT) | ダンベル | 部（推論欠落、旧:完(外)） | `laplace_exponent` `micro_temperature` `micro_exact_deriv` `coth_eq` `micro_exact_bound` `canonical_vs_micro` | 組立ては文章（部品6件、(b)推論欠落） | 定理6 |
+| IX.30 | 揺動散逸の関係(有限系、KMS から) | 有限系 | — | S(ω) = coth(βω/2)χ″(ω) | 一般 | 完（単一） | `fdt_coth` `kms_weights` `fdt_spectral` | 組立て定理あり（KMS の重みとスペクトル恒等式から coth の表示） | 定理2 |
+| IX.31 | 焦点を結ぶ定理 | ヌルの測地線 | Einstein(NEC) | θ → −∞ | 一般 | 部（推論欠落、旧:完（単一）、旧々:完(外)） | `focusing` | Raychaudhuri の不等式を仮定に Λ < −2/θ(0)。Raychaudhuri の式そのものは入力（2026-12-16 突き合わせ） | 定理1 |
+| IX.32 | Euclid の首の測地線の偏差:Lyapunov 指数 1/ℓ(コンパクトな H²/Γ ではないのでエルゴード性は主張しない) | Euclid の首(曲率 −1/ℓ²、IX.22) | — | J = cosh(s/ℓ) ≥ e^{s/ℓ}/2 | 運動学 | 完（連言） | `jacobi_neck` `lyapunov_neck` | 維持：主張は偏差の ODE と指数下界 J ≥ e^{s/ℓ}/2 の列挙そのもので、部品が一対一に対応する | 定理2 |
+| IX.33 | 相の比較(磁荷の正準集団)と W の凝縮 | 首につながる RN の枝 | IX.24 の Euclid 作用 | 首につながる小さい枝が選ばれる | ダンベル | 部（推論欠落、旧:完） | `small_branch_preferred` `heat_capacity_sign` `landau` | 組立ては文章（部品3件、(b)推論欠落） | 定理2・計算1 |
+| IX.34 | はりねずみの次数 = 1、π₂(S²) = ℤ | 帽子の単極子 n̂ = x̂ | YM | 次数 = 磁荷 | ダンベル | 部（推論欠落、旧:完(外)） | `hedgehog_jacobian` `hedgehog_degree` | 組立ては文章（部品2件、(b)推論欠落） | 定理2 |
 
 ## α-X — 統一と整合性(21 項目)
 
-| 項目 | 内容 | 運動学(部品・量) | 作用 | 力学(導いたもの) | 区分 | 判定 | 代表の Lean 定理 |
-|---|---|---|---|---|---|---|---|
-| X.1 | Noether の定理を作用から一般に | 有限自由度 | L(q, q̇) | Σ p_iK_i の保存 | 一般 | 完(橋) | `noether` `cyclic_from_noether` `charge_conservation` |
-| X.2 | 幾何光学 = HJ = WKB(首の波面) | 首 −dt² + cos²(t/ℓ)dz² | 波動の作用 | アイコナール = 質量ゼロの HJ | ダンベル | 完(橋) | `wkb_2d` `neck_eikonal` |
-| X.3 | ゲージ場 = 接続、力 = 曲率 | U(1)、SU(2)、重力 | — | — | 一般 | 完(橋) | `abelian_gauge_invariance` |
-| X.4 | 質量(閉じたダンベルでは Misner–Sharp、ADM は定義されない) | 帽子・首 | EYM(Friedmann) | m = (4π/3)ρR³、dm = −p dV | ダンベル | 完 | `cap_ms_mass` `cap_first_law` `weak_discontinuity_no_mass` |
-| X.5 | 色電荷 Q^a の接合面での保存 | Witten の ansatz | YM | F_tr の交換子が消え Q = 0 | ダンベル | 完(外) | `witten_Ftr` `color_charge_vanishes` |
-| X.6 | すべての最終定理に非空性(実関数版の最終定理は部分積分で仮定が満たせることを示す。RealLine 版は仮定が満たせないので置き換えた) | — | — | — | — | 完 | `nonempty_cap` `nonempty_magnetic` `nonempty_window` `rj_color_nonempty` `rj_slice_nonempty` `rj_null_witness` |
-| X.7 | くさび(二つの波面のあいだ)の大域的な発展:拘束から (r_u/Ω)_u = −2W_u²/(rΩ) ≤ 0、波面では r_u = 0(首)、r_v = 0(帽子)なので、くさび全体で r_u ≤ 0、r_v ≤ 0(捕捉領域、定理)。数値(numerics/WedgeEvolution.py、2 次収束):[W_u] = 1/√2 は一定、r → 0 に崩壊、特異面は空間的、接合球の寿命は固有時間で約 1.271ℓ、W は 1 を越えて約 1.05 | 帽子・首・接合 | EYM(二重ヌル) | くさびは捕捉領域で、首は帽子の崩壊に飲み込まれる | ダンベル | 完 | `oc_raychaudhuri` `oc_raychaudhuri_sign` `oc_trapped` |
-| X.8 | 閉じたダンベルの全エネルギーは 0:Misner–Sharp 質量 m = R(1 − R′²)/(2G) は m′ = 4πR²ρR′、両端の極で m = 0 なので ∫m′ = 0。帽子の m = ℓ sin³y/(2G) は赤道で首の ℓ/(2G) と一致 | ダンベル全体(閉じた空間) | EYM(ハミルトン拘束) | 全エネルギー 0 | ダンベル | 完 | `rr_ms_constraint` `rr_closed_total_zero` `rr_cap_mass` |
-| X.9 | 共通の時計:初期の断面からのガウス正規時間(帽子 τ_c = ℓ sin η、首 t)。帽子の崩壊 ℓ と首の焦点 πℓ/2 は別の出来事 | 首の AdS₂ の埋め込み(同期・静的の座標)、帽子 a = ℓ cos η | EYM(帽子と首の解) | g_tt = −1、sin τ = sin(t/ℓ) sin u、首の中心の静的な時計 = ガウス時間 | ダンベル | 完 | `on_hyperboloid` `neck_gaussian` `cap_gaussian` `two_events` `same_point` `static_clock` `neck_centre_clock` |
-| X.10 | 随伴 Higgs の出どころ(候補の同定):S⁹ の楕円体の変形は SO(10) の対称トレースレス表現 54 にあたり、Pati–Salam の部分群のもとで 54 = (1,1) + (3,3) + (1,20′) + (4,6)。(3,3) = 1 + 3 + 5 は対角の SU(2) の随伴 3 を含む。随伴 Higgs は内部空間の形の揺らぎの中にある(表現の分解は外部、Lean は次元の数え方) | 内部空間 S⁹ の形の揺らぎ | — | 随伴 3 は 54 の中にある | ダンベル | 完(外) | `ol_rep_count` |
-| X.10-B | 形の揺らぎの二次の項:球面 Sⁿ を法線の方向に k 次の調和関数で変形すると、一次では計量の共形な変化になる。共形の方向の第二変分の係数は λ_k − n = (k − 1)(k + n)。k = 0 は −n(半径そのもの、4 次元の Ω と同じ種類)、k = 1 は 0(共形変換、形は変わらない)、k = 2(楕円体)は n + 2、S⁹ では 11。54 個の成分はすべて同じ係数をもつ(SO(10) の対称性)ので、二次の項は方向を選ばない(第二変分の式は外部:山辺の汎関数) | 内部空間 S⁹ | EH(内部空間の曲率) | 54 は二次では縮退、係数 11 | ダンベル | 完(外) | `os_yamabe_factor` `os_yamabe_l1` `os_yamabe_l2` `os_shape_S9` `id_yamabe_k0` |
-| X.10-C | 曲率だけでは方向も真空も選ばれない(数値、numerics/EllipsoidCurvature.py):S⁹ の楕円体(k 本と 10 − k 本の軸)の、体積で規格化した全スカラー曲率は E/E₀ = 1 + 0.14259 tr φ² − 0.02037 tr φ³ + …。二次の係数は k = 1,…,9 のすべてで一致(54 の縮退を確認)、三次の係数も一致(三次の不変量は一つ)。調べた範囲(|ε| ≤ 3)で丸い球のほかに停留点はなく、E は両側で増える。三次の項が最も効くのは k = 1、9 で、Pati–Salam(6 + 4)は曲率だけでは選ばれない | 内部空間 S⁹ | EH(内部空間の曲率) | 丸い球だけが停留点 | ダンベル | 完 | `os_yamabe_factor` |
-| X.10-D | フラックス(ゲージ場)と 4 次元の重力との混合を含む還元で、形の揺らぎの質量の符号と XI.4 のポテンシャルが出るか | 内部空間 S⁹ と首 | — | — | ダンベル | 未着手 | — |
-| X.11 | 帽子の線形摂動(共形平坦・球対称・磁気的な部分):三つの共形 Killing の摂動が解、η 方向の可積分性から L[f] = 0、χ 方向は f_χ/sin χ が定数、η 方向は q″ = −q と p″ = −4p の一意性、振幅の変化 cos η は除かれる。摂動はすべてゲージ(GRG 投稿論文の定理 1) | 帽子 | EYM(線形化) | 共形平坦な摂動はすべてゲージ | ダンベル | 完 | `rr_mode1` `rr_eta_integrability` `rr_cos_mode_excluded` `oq_osc_unique` `oq_osc_solution` `oq_fc_over_sin` |
-| X.11-W | 帽子の上の YM の試験場(磁気的な実の W、背景の計量は固定):δW = sin²χ·C_n^{(2)}(cos χ)·g(η) で g″ = −(n² + 4n + 1)g。すべて振動し、n = 0(振動数 1)は共形 Killing のゲージモード。帽子の上のポテンシャルは真空の上のもの + 3 なので ω² = (n + 2)² − 3。数値でも n = 0, 1, 2 を確認 | 帽子(静的宇宙の上の W) | YM(線形化) | ω² = (n + 2)² − 3 > 0:この ansatz の中に不安定なモードはない | ダンベル | 完 | `oq_testfield` `oq_spectrum` `oq_potential_shift` |
-| X.11-B | 一様な YM の方向(スファレロンの方向、磁気的な実の W の ansatz の外):一様等方な部分は Ω(η) と f(η)。f″ = 2f(1 − f²) で f′² + (1 − f²)² は保存、帽子は障壁の頂上 f = 0 にあり δf″ = 2δf(不安定、成長率 √2、帽子の寿命のあいだに e^{√2π} ≈ 85 倍)。一方 Ω″ = −Ω は f によらず、Ω′² + Ω² は保存:場は不安定でも幾何は Tolman 宇宙のまま | 帽子(一様等方な部分) | EYM | 場は不安定、幾何は不変 | ダンベル | 完 | `ol_ym_energy` `ol_sphaleron_rate` `ol_geometry_rigid` |
-| X.11-C | 反作用を含む球対称な摂動の方程式の構造:面積 R = r² は R_uv = (Ω/r²)(ℓ²(1 − W²)² − R) をみたし、Weyl の変換で不変な Q = ln(Ω/r²) は Q_uv = 6 r_u r_v/r² − 3Ωℓ²(1 − W²)²/r⁴ + 2Ω/r²。YM の方程式は Q と W だけで閉じる。Q の源の W についての微分は 12Ωℓ²W(1 − W²)/r⁴ ≠ 0:W の摂動は一次で共形平坦からのずれを作る(線形の剛性 X.11 の裏側)。重力に独立な自由度はなく、動くのは W だけ | 帽子とその近く(球対称) | EYM | 反作用は一次で避けられない | ダンベル | 完 | `os_area_linear` `os_Q_eq` `os_backreaction` `os_backreaction_ne` |
-| X.11-D | 反作用を含む摂動は崩壊に向かって成長する(数値):帽子の特性初期値で W に大きさ ε の波束を加え、拘束を解いて非線形の方程式を発展させると(numerics/WeylGrowthPerturbedWedge.py、格子 200・400・800 で収束、ε について線形)、W の摂動は ε の程度のままだが、Weyl の不変量 D = N/r² は η = 0.2 で 0.36ε、η = 1.4 で 118ε、およそ 1/cos²η で成長する。N 自身は 1〜10 ε の程度。等方的な特異点は保たれない(Weyl 曲率仮説の意味で帽子の崩壊は不安定)。厳密な式は XIII.4-C、成長率の証明はしていない | 帽子 | EYM(非線形の数値) | Weyl 曲率は 1/cos²η で成長 | ダンベル | 完 | `ds_N_u` |
-| X.12 | W = r′ はねじれ:スピンとアイソスピンの一重項の上でスピン接続とゲージ場が打ち消し合う。湯川を入れたゼロモードは exp(∓∫m) で、二つの帽子に一つずつ局在(VII.8-C の否定的な結果が指した先)。外部:Dirac 作用素の共形共変性(Hitchin)、Callias の指数、4 次元の Dirac–湯川系を f′ = −img、g′ = imf へ縮約する部分(この縮約は形式化していない) | 断面 dρ² + r²dΩ²、W = r′、極 2 の純粋ゲージ | Dirac + 随伴 Higgs の湯川 | 係数 (r′ − W)/r = 0、f = exp(∓∫m)、g = ±if、首で |f|² ≤ e^{−2m₀x} | ダンベル | 完(外) | `gauge_singlet` `eps_xsT` `xs_sq` `pole_singlet` `chi_deriv` `conformal_transfer` `twist_cancel` `system_reduce` `zero_mode` `localization` |
-| X.13 | 首の温度の幾何:JT の dilaton が選ぶ Killing ベクトル、不変量 I による三つの類、a² − 1/ℓ² = (2πT_loc)²(IX.32 の否定的な結果が指した先) | 首 −dt² + cos²(t/ℓ)dz²、dilaton φ | JT(+ T = κ/2π は外部) | I = (A² + B² − C²)/ℓ²、1/ℓ は温度が生じる臨界の加速度(Deser–Levin の形) | ダンベル | 完(外) | `dilaton_invariant` `dilaton_grad` `xi_norm` `accel_formula` `accel_identity` `deser_levin` `three_classes` `rindler_lapse` `unit_observer` `junction_tan` |
-| X.14 | 接合での跳びの診断:形は C¹ でつながるが、曲率 ³R は 6/ℓ² → 2/ℓ²、密度は 3 分の 1、半径方向の圧力は符号が変わる。ハミルトン拘束は r″ の 2 次式で、接合では r″ = 0 と −1/ℓ の二つだけなので、帽子と首の厳密解(W = r′)を接合で貼り合わせる限り C² にはできない(一般の C² 解についての主張には ODE の一意性が要り、形式化していない) | 帽子と首の接合 (r, r′) = (ℓ, 0) | EYM + ハミルトン拘束 | C² の接合は不可能(つなぎ方か作用を変える必要) | ダンベル | 完 | `curvature_jump` `stress_jump` `hamC_quadratic` `junction_two_values` `no_C2_junction` |
+| 項目 | 内容 | 運動学(部品・量) | 作用 | 力学(導いたもの) | 区分 | 判定 | 代表の Lean 定理 | 一つの定理 | 種類 |
+|---|---|---|---|---|---|---|---|---|---:|
+| X.1 | Noether の定理を作用から一般に | 有限自由度 | L(q, q̇) | Σ p_iK_i の保存 | 一般 | 部（推論欠落、旧:完(橋)） | `noether` `cyclic_from_noether` `charge_conservation` | 組立ては文章（部品3件、(b)推論欠落） | 定理3 |
+| X.2 | 幾何光学 = HJ = WKB(首の波面) | 首 −dt² + cos²(t/ℓ)dz² | 波動の作用 | アイコナール = 質量ゼロの HJ | ダンベル | 部（推論欠落、旧:完(橋)） | `wkb_2d` `neck_eikonal` | 組立ては文章（部品2件、(b)推論欠落） | 公式1・定理1 |
+| X.3 | ゲージ場 = 接続、力 = 曲率 | U(1)、SU(2)、重力 | — | — | 一般 | 部（主張が強い、旧:完（単一）、旧々:完(橋)） | `abelian_gauge_invariance` | 可換の場合の F のゲージ不変性だけ。「接続」「曲率」は型にない（2026-12-16 突き合わせ） | 定理1 |
+| X.4 | 質量(閉じたダンベルでは Misner–Sharp、ADM は定義されない) | 帽子・首 | EYM(Friedmann) | m = (4π/3)ρR³、dm = −p dV | ダンベル | 部品完 | `cap_first_law_pressure` `cap_ms_mass` `cap_first_law` `weak_discontinuity_no_mass` | 部分合成あり（dm/dt=−p dV/dt の形）。弱い不連続で質量が跳ばないことは別部品 | 定理2・公式1 |
+| X.5 | 色電荷 Q^a の接合面での保存 | Witten の ansatz | YM | F_tr の交換子が消え Q = 0 | ダンベル | 部（推論欠落、旧:完(外)） | `witten_Ftr` `color_charge_vanishes` | 組立ては文章（部品2件、(b)推論欠落） | 定理1・公式1 |
+| X.6 | すべての最終定理に非空性(実関数版の最終定理は部分積分で仮定が満たせることを示す。RealLine 版は仮定が満たせないので置き換えた) | — | — | — | — | 部（推論欠落、旧:完） | `nonempty_cap` `nonempty_magnetic` `nonempty_window` `rj_color_nonempty` `rj_slice_nonempty` `rj_null_witness` | 組立ては文章（部品6件、(b)推論欠落） | 定理3・計算2・公式1 |
+| X.7 | くさび(二つの波面のあいだ)の大域的な発展:拘束から (r_u/Ω)_u = −2W_u²/(rΩ) ≤ 0、波面では r_u = 0(首)、r_v = 0(帽子)なので、くさび全体で r_u ≤ 0、r_v ≤ 0(捕捉領域、定理)。数値(numerics/WedgeEvolution.py、2 次収束):[W_u] = 1/√2 は一定、r → 0 に崩壊、特異面は空間的、接合球の寿命は固有時間で約 1.271ℓ、W は 1 を越えて約 1.05 | 帽子・首・接合 | EYM(二重ヌル) | くさびは捕捉領域で、首は帽子の崩壊に飲み込まれる | ダンベル | 数値（旧:完） | `oc_raychaudhuri` `oc_raychaudhuri_sign` `oc_trapped` | 組立ては文章（部品3件、(c)主張が強い）【数値項目】 | 定理3 |
+| X.8 | 閉じたダンベルの全エネルギーは 0:Misner–Sharp 質量 m = R(1 − R′²)/(2G) は m′ = 4πR²ρR′、両端の極で m = 0 なので ∫m′ = 0。帽子の m = ℓ sin³y/(2G) は赤道で首の ℓ/(2G) と一致 | ダンベル全体(閉じた空間) | EYM(ハミルトン拘束) | 全エネルギー 0 | ダンベル | 部（推論欠落、旧:完） | `rr_ms_constraint` `rr_closed_total_zero` `rr_cap_mass` | 組立ては文章（部品3件、(b)推論欠落） | 定理3 |
+| X.9 | 共通の時計:初期の断面からのガウス正規時間(帽子 τ_c = ℓ sin η、首 t)。帽子の崩壊 ℓ と首の焦点 πℓ/2 は別の出来事 | 首の AdS₂ の埋め込み(同期・静的の座標)、帽子 a = ℓ cos η | EYM(帽子と首の解) | g_tt = −1、sin τ = sin(t/ℓ) sin u、首の中心の静的な時計 = ガウス時間 | ダンベル | 部品完 | `on_hyperboloid` `neck_gaussian` `cap_gaussian` `two_events` `same_point` `static_clock` `neck_centre_clock` | 共通の時計の部品7件の列挙。単一の主張への組立てなし | 定理7 |
+| X.10 | 随伴 Higgs の出どころ(候補の同定):S⁹ の楕円体の変形は SO(10) の対称トレースレス表現 54 にあたり、Pati–Salam の部分群のもとで 54 = (1,1) + (3,3) + (1,20′) + (4,6)。(3,3) = 1 + 3 + 5 は対角の SU(2) の随伴 3 を含む。随伴 Higgs は内部空間の形の揺らぎの中にある(表現の分解は外部、Lean は次元の数え方) | 内部空間 S⁹ の形の揺らぎ | — | 随伴 3 は 54 の中にある | ダンベル | 部（推論欠落、旧:完（単一）/完(外)） | `ol_rep_count` | 次元の数え方のみ（54=1+9+20+24 等）。表現の分解そのものは外部入力で、随伴 Higgs の同定は部品の連言では供給されない | 計算1 |
+| X.10-B | 形の揺らぎの二次の項:球面 Sⁿ を法線の方向に k 次の調和関数で変形すると、一次では計量の共形な変化になる。共形の方向の第二変分の係数は λ_k − n = (k − 1)(k + n)。k = 0 は −n(半径そのもの、4 次元の Ω と同じ種類)、k = 1 は 0(共形変換、形は変わらない)、k = 2(楕円体)は n + 2、S⁹ では 11。54 個の成分はすべて同じ係数をもつ(SO(10) の対称性)ので、二次の項は方向を選ばない(第二変分の式は外部:山辺の汎関数) | 内部空間 S⁹ | EH(内部空間の曲率) | 54 は二次では縮退、係数 11 | ダンベル | 部（推論欠落、旧:完(外)） | `os_yamabe_factor` `os_yamabe_l1` `os_yamabe_l2` `os_shape_S9` `id_yamabe_k0` | 組立ては文章（部品5件、(b)推論欠落） | 公式4・計算1 |
+| X.10-C | 曲率だけでは方向も真空も選ばれない(数値、numerics/EllipsoidCurvature.py):S⁹ の楕円体(k 本と 10 − k 本の軸)の、体積で規格化した全スカラー曲率は E/E₀ = 1 + 0.14259 tr φ² − 0.02037 tr φ³ + …。二次の係数は k = 1,…,9 のすべてで一致(54 の縮退を確認)、三次の係数も一致(三次の不変量は一つ)。調べた範囲(\|ε\| ≤ 3)で丸い球のほかに停留点はなく、E は両側で増える。三次の項が最も効くのは k = 1、9 で、Pati–Salam(6 + 4)は曲率だけでは選ばれない | 内部空間 S⁹ | EH(内部空間の曲率) | 丸い球だけが停留点 | ダンベル | 数値（旧:完） | `os_yamabe_factor` | `CFT.OS.os_yamabe_factor`【数値項目】 | 公式1 |
+| X.10-D | フラックス(ゲージ場)と 4 次元の重力との混合を含む還元で、形の揺らぎの質量の符号と XI.4 のポテンシャルが出るか | 内部空間 S⁹ と首 | — | — | ダンベル | 未着手 | — | なし（未着手） | ― |
+| X.11 | 帽子の線形摂動(共形平坦・球対称・磁気的な部分):三つの共形 Killing の摂動が解、η 方向の可積分性から L[f] = 0、χ 方向は f_χ/sin χ が定数、η 方向は q″ = −q と p″ = −4p の一意性、振幅の変化 cos η は除かれる。摂動はすべてゲージ(GRG 投稿論文の定理 1) | 帽子 | EYM(線形化) | 共形平坦な摂動はすべてゲージ | ダンベル | 部（推論欠落、旧:完） | `rr_mode1` `rr_eta_integrability` `rr_cos_mode_excluded` `oq_osc_unique` `oq_osc_solution` `oq_fc_over_sin` | 組立ては文章（部品6件、(b)推論欠落）【格下げ表示：すべてゲージは未形式化】 | 定理5・公式1 |
+| X.11-W | 帽子の上の YM の試験場(磁気的な実の W、背景の計量は固定):δW = sin²χ·C_n^{(2)}(cos χ)·g(η) で g″ = −(n² + 4n + 1)g。すべて振動し、n = 0(振動数 1)は共形 Killing のゲージモード。帽子の上のポテンシャルは真空の上のもの + 3 なので ω² = (n + 2)² − 3。数値でも n = 0, 1, 2 を確認 | 帽子(静的宇宙の上の W) | YM(線形化) | ω² = (n + 2)² − 3 > 0:この ansatz の中に不安定なモードはない | ダンベル | 数値（旧:完） | `oq_testfield` `oq_spectrum` `oq_potential_shift` | 組立ては文章（部品3件、(c)主張が強い）【数値項目】 | 定理2・公式1 |
+| X.11-B | 一様な YM の方向(スファレロンの方向、磁気的な実の W の ansatz の外):一様等方な部分は Ω(η) と f(η)。f″ = 2f(1 − f²) で f′² + (1 − f²)² は保存、帽子は障壁の頂上 f = 0 にあり δf″ = 2δf(不安定、成長率 √2、帽子の寿命のあいだに e^{√2π} ≈ 85 倍)。一方 Ω″ = −Ω は f によらず、Ω′² + Ω² は保存:場は不安定でも幾何は Tolman 宇宙のまま | 帽子(一様等方な部分) | EYM | 場は不安定、幾何は不変 | ダンベル | 部（主張が強い） | `ol_ym_energy` `ol_sphaleron_rate` `ol_geometry_rigid` | 成長率 e^{√2π} と δf″=2δf は部品にない（エネルギー保存と恒等式のみ） | 定理2・公式1 |
+| X.11-C | 反作用を含む球対称な摂動の方程式の構造:面積 R = r² は R_uv = (Ω/r²)(ℓ²(1 − W²)² − R) をみたし、Weyl の変換で不変な Q = ln(Ω/r²) は Q_uv = 6 r_u r_v/r² − 3Ωℓ²(1 − W²)²/r⁴ + 2Ω/r²。YM の方程式は Q と W だけで閉じる。Q の源の W についての微分は 12Ωℓ²W(1 − W²)/r⁴ ≠ 0:W の摂動は一次で共形平坦からのずれを作る(線形の剛性 X.11 の裏側)。重力に独立な自由度はなく、動くのは W だけ | 帽子とその近く(球対称) | EYM | 反作用は一次で避けられない | ダンベル | 部品完 | `os_backreaction_deriv_ne` `os_area_linear` `os_Q_eq` `os_backreaction` `os_backreaction_ne` | 部分合成あり（Q の源の W 微分が非零）。面積と Q の方程式は別部品 | 定理4 |
+| X.11-D | 反作用を含む摂動は崩壊に向かって成長する(数値):帽子の特性初期値で W に大きさ ε の波束を加え、拘束を解いて非線形の方程式を発展させると(numerics/WeylGrowthPerturbedWedge.py、格子 200・400・800 で収束、ε について線形)、W の摂動は ε の程度のままだが、Weyl の不変量 D = N/r² は η = 0.2 で 0.36ε、η = 1.4 で 118ε、およそ 1/cos²η で成長する。N 自身は 1〜10 ε の程度。等方的な特異点は保たれない(Weyl 曲率仮説の意味で帽子の崩壊は不安定)。厳密な式は XIII.4-C、成長率の証明はしていない | 帽子 | EYM(非線形の数値) | Weyl 曲率は 1/cos²η で成長 | ダンベル | 数値（旧:完） | `ds_N_u` | `CFT.DS.ds_N_u`【数値項目】 | 定理1 |
+| X.12 | W = r′ はねじれ:スピンとアイソスピンの一重項の上でスピン接続とゲージ場が打ち消し合う。湯川を入れたゼロモードは exp(∓∫m) で、二つの帽子に一つずつ局在(VII.8-C の否定的な結果が指した先)。外部:Dirac 作用素の共形共変性(Hitchin)、Callias の指数、4 次元の Dirac–湯川系を f′ = −img、g′ = imf へ縮約する部分(この縮約は形式化していない) | 断面 dρ² + r²dΩ²、W = r′、極 2 の純粋ゲージ | Dirac + 随伴 Higgs の湯川 | 係数 (r′ − W)/r = 0、f = exp(∓∫m)、g = ±if、首で \|f\|² ≤ e^{−2m₀x} | ダンベル | 部（推論欠落、旧:完(外)） | `gauge_singlet` `eps_xsT` `xs_sq` `pole_singlet` `chi_deriv` `conformal_transfer` `twist_cancel` `system_reduce` `zero_mode` `localization` | 組立ては文章（部品10件、(b)推論欠落） | 定理9・公式1 |
+| X.13 | 首の温度の幾何:JT の dilaton が選ぶ Killing ベクトル、不変量 I による三つの類、a² − 1/ℓ² = (2πT_loc)²(IX.32 の否定的な結果が指した先) | 首 −dt² + cos²(t/ℓ)dz²、dilaton φ | JT(+ T = κ/2π は外部) | I = (A² + B² − C²)/ℓ²、1/ℓ は温度が生じる臨界の加速度(Deser–Levin の形) | ダンベル | 部（推論欠落、旧:完(外)） | `dilaton_invariant` `dilaton_grad` `xi_norm` `accel_formula` `accel_identity` `deser_levin` `three_classes` `rindler_lapse` `unit_observer` `junction_tan` | 組立ては文章（部品10件、(b)推論欠落） | 定理7・公式2・計算1 |
+| X.14 | 接合での跳びの診断:形は C¹ でつながるが、曲率 ³R は 6/ℓ² → 2/ℓ²、密度は 3 分の 1、半径方向の圧力は符号が変わる。ハミルトン拘束は r″ の 2 次式で、接合では r″ = 0 と −1/ℓ の二つだけなので、帽子と首の厳密解(W = r′)を接合で貼り合わせる限り C² にはできない(一般の C² 解についての主張には ODE の一意性が要り、形式化していない) | 帽子と首の接合 (r, r′) = (ℓ, 0) | EYM + ハミルトン拘束 | C² の接合は不可能(つなぎ方か作用を変える必要) | ダンベル | 部（主張が強い、旧:完） | `curvature_jump` `stress_jump` `hamC_quadratic` `junction_two_values` `no_C2_junction` | 組立ては文章（部品5件、(c)主張が強い） | 定理5 |
 
 ## α-XI — 弱い重力予想と首の安定性(10 項目)
 
-| 項目 | 内容 | 運動学(部品・量) | 作用 | 力学(導いたもの) | 区分 | 判定 | 代表の Lean 定理 |
-|---|---|---|---|---|---|---|---|
-| XI.1 | 首の不安定性の時間スケール(崩壊前の e 倍は首の中心の時計 = 共通のガウス時間で。接合のそばで測ると L によらず約 0.4 回(探索段階の暫定の数値、X.7 で確認予定)) | 首(大域 AdS₂)と接合 u_c | W の 2 次の作用 | λ² ≥ (3/4 − π²/16)e^{2(L/ℓ−4)}/π²、L/ℓ ≥ 7 で崩壊前に e 倍 | ダンベル | 完(外) | `liouville_actual` `actual_form_neg` `growth_rate_bound` `one_efold_before_collapse` |
-| XI.2 | 高階補正(F⁴)の符号と穏やかな WGC(アトラクターの形:極限 = M(r) の臨界点) | 首 = 極限の地平線(磁荷の RN) | L = −F²/4 + α(F²)² | p² = r² + 5k/r⁴、M = r + 2k/r⁵ < p、首は細くなる | ダンベル | 完(外) | `mass_function` `lighter_extremal` `extremal_iff_critical` `critical_radius` `extremal_mass` `extremal_lighter` `neck_shrinks` |
-| XI.3 | 宇宙検閲:帽子の崩壊の前に捕捉面ができるか | 帽子の波面、首 | EYM | 崩壊の前に波面の上に周辺的な捕捉面 | ダンベル | 完 | `no_trapped_in_cap` `front_marginally_trapped` `neck_marginal` |
-| XI.4 | 首を Higgs 場で支える(EYM–Higgs):首は厳密な解のまま、W の質量 m²ℓ² = −1 + m_W²ℓ²、安定の条件 | 首(そのまま) | EYM + 随伴 Higgs | m_W²ℓ² ≥ 3/4(v ≳ 0.244 M_Pl)ならどの長さの首も安定 | ダンベル | 完(外) | `neck_rho` `force_W_zero` `force_H_zero` `quad_expansion` `w_mass_neck` `planck_condition` `hardy_neck` `no_growing_mode` |
-| XI.5 | dyon の首:有効ポテンシャル p²/x + q²x(x = e^{2φ})は x = p/q で最小値 2pq(アトラクター)。電場による有効質量の負のずれ(外部の公式)を入れても W の BF 限界の破れは残る。E·B ∝ pq/r⁴ ≠ 0 で、カイラルアノマリーの源は 0 でない(アノマリーの式は外部) | 首(磁荷 p と電荷 q) | EYM + ディラトン | アトラクター 2pq、不安定性は残る、E·B ≠ 0 | ダンベル | 完(外) | `rr_dyon_bf` `oc_attractor` `oc_EB` |
-| XI.6 | 実効的な負の宇宙定数(半径 L、V.7-N)での Hawking–Page 型の比較:自由エネルギーの差 F = (r/4G)(1 − r²/L²) は地平線の半径 r > L で負(ブラックホールの相)、転移の温度は 1/(πL)(F と T の式は外部:Hawking–Page 1983) | 首(実効的な AdS の半径 L) | 量子応力を含む有効作用 | r > L で相が入れ替わる | 一般 | 完(外) | `ol_hp_sign` `ol_hp_temperature` |
-| XI.7 | Higgs を入れたときの帽子と首:W = cos χ は Higgs の質量項があると解でない(残差 −Ω²m²h² cos χ)。Higgs が真空の値 h = v にとどまる一様な解は W = 0 を要求する(首は h = v のまま厳密解)。帽子が残るのは対称な相 h ≡ 0 のときで、ポテンシャル λv⁴/4 が宇宙定数として加わる | 帽子・首 | EYM + 随伴 Higgs | 首は残り、帽子は対称な相でだけ残る | ダンベル | 完 | `rr_higgs_cap_residual` `rr_higgs_cap_nonzero` `oc_higgs_vev` `oc_higgs_sym` |
-| XI.7-B | Higgs が一様でない帽子 = 単極子の芯:平坦な極限の厳密解(Prasad–Sommerfield)W = x/sinh x、h = coth x − 1/x は Bogomolny の方程式 W′ = −Wh、h′ = (1 − W²)/x² をみたす。中心で W = 1、h = 0(帽子の極、対称な相)、遠方で W = 0、h = 1(首の値):帽子の値と首の値を滑らかにつなぐ。重力を入れた解の存在と、臨界で極限 RN の喉になることは外部(Breitenlohner–Forgács–Maison 1992) | 帽子・首 | EYM + 随伴 Higgs | 滑らかなつなぎ方の実例(単極子) | ダンベル | 完(外) | `ol_ps_W` `ol_ps_h` |
-| XI.7-C | 単極子 = 球面の上の向きの統計力学:Z = sinh x / x は分配関数 ½∫_{−1}^{1} e^{xu} du。Prasad–Sommerfield 解は W = 1/Z、h = (ln Z)′(Langevin 関数 = 向きの平均)。Bogomolny の方程式の一本 W′ = −W h は恒等式になり、もう一本は Z Z″ − Z′² = (Z² − 1)/x² と同値 | 単極子の芯 | YM + Higgs(BPS) | W は分配関数の逆数、Higgs は向きの平均 | ダンベル | 完 | `id_Z_integral` `id_bog1` `id_bog1_form` `id_bog2` `id_Z_sinh` |
-| XI.8 | WGC のまわりで閉じる部分:ℓ² = 4πG/g² で、電荷 gq の粒子の WGC は m ≤ q/ℓ(外部の予想)。W ボソン(m_W = gv)では (m_W ℓ)² = 4πGv² で g によらず、BPS 単極子の(質量/極限の質量)² も同じ 4πGv²:電気的な WGC と磁気的な WGC は同じ条件 4πGv² ≤ 1。首の安定(XI.4、(m_W ℓ)² ≥ 3/4)と合わせた窓は 3/(16πG) ≤ v² ≤ 1/(4πG)。首が存在する宇宙定数の上限は Λ ≤ 1/(4ℓ²) = g²/(16πG)(等号は R² = 2ℓ²)。首が存在して安定なら、Festina Lente の下限 (m_W ℓ)² ≥ √(Λℓ²)(外部の予想、係数は要確認)は自動的に成り立つ | 首、W ボソン、単極子 | EYM + 随伴 Higgs(+Λ) | 安定と WGC の窓は 3/4 ≤ (m_W ℓ)² ≤ 1 | ダンベル | 完(外) | `wgc_W` `wgc_monopole` `wgc_window` `wgc_window_nonempty` `wgc_lambda_id` `wgc_lambda` `wgc_lambda_eq` `wgc_lambda_g` `wgc_fl` |
+| 項目 | 内容 | 運動学(部品・量) | 作用 | 力学(導いたもの) | 区分 | 判定 | 代表の Lean 定理 | 一つの定理 | 種類 |
+|---|---|---|---|---|---|---|---|---|---:|
+| XI.1 | 首の不安定性の時間スケール(崩壊前の e 倍は首の中心の時計 = 共通のガウス時間で。接合のそばで測ると L によらず約 0.4 回(探索段階の暫定の数値、X.7 で確認予定)) | 首(大域 AdS₂)と接合 u_c | W の 2 次の作用 | λ² ≥ (3/4 − π²/16)e^{2(L/ℓ−4)}/π²、L/ℓ ≥ 7 で崩壊前に e 倍 | ダンベル | 数値（旧:完(外)） | `liouville_actual` `actual_form_neg` `growth_rate_bound` `one_efold_before_collapse` | 組立ては文章（部品4件、(c)主張が強い）【数値項目】 | 定理4 |
+| XI.2 | 高階補正(F⁴)の符号と穏やかな WGC(アトラクターの形:極限 = M(r) の臨界点) | 首 = 極限の地平線(磁荷の RN) | L = −F²/4 + α(F²)² | p² = r² + 5k/r⁴、M = r + 2k/r⁵ < p、首は細くなる | ダンベル | 部（推論欠落、旧:完(外)） | `mass_function` `lighter_extremal` `extremal_iff_critical` `critical_radius` `extremal_mass` `extremal_lighter` `neck_shrinks` | 組立ては文章（部品7件、(b)推論欠落） | 定理7 |
+| XI.3 | 宇宙検閲:帽子の崩壊の前に捕捉面ができるか | 帽子の波面、首 | EYM | 崩壊の前に波面の上に周辺的な捕捉面 | ダンベル | 部（推論欠落、旧:完） | `no_trapped_in_cap` `front_marginally_trapped` `neck_marginal` | 組立ては文章（部品3件、(b)推論欠落） | 定理3 |
+| XI.4 | 首を Higgs 場で支える(EYM–Higgs):首は厳密な解のまま、W の質量 m²ℓ² = −1 + m_W²ℓ²、安定の条件 | 首(そのまま) | EYM + 随伴 Higgs | m_W²ℓ² ≥ 3/4(v ≳ 0.244 M_Pl)ならどの長さの首も安定 | ダンベル | 部（推論欠落、旧:完(外)） | `neck_rho` `force_W_zero` `force_H_zero` `quad_expansion` `w_mass_neck` `planck_condition` `hardy_neck` `no_growing_mode` | 組立ては文章（部品8件、(b)推論欠落） | 定理8 |
+| XI.5 | dyon の首:有効ポテンシャル p²/x + q²x(x = e^{2φ})は x = p/q で最小値 2pq(アトラクター)。電場による有効質量の負のずれ(外部の公式)を入れても W の BF 限界の破れは残る。E·B ∝ pq/r⁴ ≠ 0 で、カイラルアノマリーの源は 0 でない(アノマリーの式は外部) | 首(磁荷 p と電荷 q) | EYM + ディラトン | アトラクター 2pq、不安定性は残る、E·B ≠ 0 | ダンベル | 部（推論欠落、旧:完(外)） | `rr_dyon_bf` `oc_attractor` `oc_EB` | 組立ては文章（部品3件、(b)推論欠落） | 定理3 |
+| XI.6 | 実効的な負の宇宙定数(半径 L、V.7-N)での Hawking–Page 型の比較:自由エネルギーの差 F = (r/4G)(1 − r²/L²) は地平線の半径 r > L で負(ブラックホールの相)、転移の温度は 1/(πL)(F と T の式は外部:Hawking–Page 1983) | 首(実効的な AdS の半径 L) | 量子応力を含む有効作用 | r > L で相が入れ替わる | 一般 | 部（推論欠落、旧:完(外)） | `ol_hp_sign` `ol_hp_temperature` | 組立ては文章（部品2件、(b)推論欠落） | 定理2 |
+| XI.7 | Higgs を入れたときの帽子と首:W = cos χ は Higgs の質量項があると解でない(残差 −Ω²m²h² cos χ)。Higgs が真空の値 h = v にとどまる一様な解は W = 0 を要求する(首は h = v のまま厳密解)。帽子が残るのは対称な相 h ≡ 0 のときで、ポテンシャル λv⁴/4 が宇宙定数として加わる | 帽子・首 | EYM + 随伴 Higgs | 首は残り、帽子は対称な相でだけ残る | ダンベル | 部（推論欠落、旧:完） | `rr_higgs_cap_residual` `rr_higgs_cap_nonzero` `oc_higgs_vev` `oc_higgs_sym` | 組立ては文章（部品4件、(b)推論欠落） | 定理3・公式1 |
+| XI.7-B | Higgs が一様でない帽子 = 単極子の芯:平坦な極限の厳密解(Prasad–Sommerfield)W = x/sinh x、h = coth x − 1/x は Bogomolny の方程式 W′ = −Wh、h′ = (1 − W²)/x² をみたす。中心で W = 1、h = 0(帽子の極、対称な相)、遠方で W = 0、h = 1(首の値):帽子の値と首の値を滑らかにつなぐ。重力を入れた解の存在と、臨界で極限 RN の喉になることは外部(Breitenlohner–Forgács–Maison 1992) | 帽子・首 | EYM + 随伴 Higgs | 滑らかなつなぎ方の実例(単極子) | ダンベル | 部（推論欠落、旧:完(外)） | `ol_ps_W` `ol_ps_h` | 組立ては文章（部品2件、(b)推論欠落） | 定理2 |
+| XI.7-C | 単極子 = 球面の上の向きの統計力学:Z = sinh x / x は分配関数 ½∫_{−1}^{1} e^{xu} du。Prasad–Sommerfield 解は W = 1/Z、h = (ln Z)′(Langevin 関数 = 向きの平均)。Bogomolny の方程式の一本 W′ = −W h は恒等式になり、もう一本は Z Z″ − Z′² = (Z² − 1)/x² と同値 | 単極子の芯 | YM + Higgs(BPS) | W は分配関数の逆数、Higgs は向きの平均 | ダンベル | 部品完 | `id_bogomolny_first` `id_Z_integral` `id_bog1` `id_bog1_form` `id_bog2` `id_Z_sinh` | 部分合成あり（W=1/Z で Bogomolny の一本目が恒等式）。Z の表示と二本目は別部品 | 公式3・定理2 |
+| XI.8 | WGC のまわりで閉じる部分:ℓ² = 4πG/g² で、電荷 gq の粒子の WGC は m ≤ q/ℓ(外部の予想)。W ボソン(m_W = gv)では (m_W ℓ)² = 4πGv² で g によらず、BPS 単極子の(質量/極限の質量)² も同じ 4πGv²:電気的な WGC と磁気的な WGC は同じ条件 4πGv² ≤ 1。首の安定(XI.4、(m_W ℓ)² ≥ 3/4)と合わせた窓は 3/(16πG) ≤ v² ≤ 1/(4πG)。首が存在する宇宙定数の上限は Λ ≤ 1/(4ℓ²) = g²/(16πG)(等号は R² = 2ℓ²)。首が存在して安定なら、Festina Lente の下限 (m_W ℓ)² ≥ √(Λℓ²)(外部の予想、係数は要確認)は自動的に成り立つ | 首、W ボソン、単極子 | EYM + 随伴 Higgs(+Λ) | 安定と WGC の窓は 3/4 ≤ (m_W ℓ)² ≤ 1 | ダンベル | 部（推論欠落、旧:完(外)） | `wgc_W` `wgc_monopole` `wgc_window` `wgc_window_nonempty` `wgc_lambda_id` `wgc_lambda` `wgc_lambda_eq` `wgc_lambda_g` `wgc_fl` | 組立ては文章（部品9件、(b)推論欠落） | 定理7・計算1・公式1 |
 
 ## α-XII — 新しい柱:ローレンツ群 = 回転 × ブーストと自己双対接続(8 項目)
 
-| 項目 | 内容 | 運動学(部品・量) | 作用 | 力学(導いたもの) | 区分 | 判定 | 代表の Lean 定理 |
-|---|---|---|---|---|---|---|---|
-| XII.1 | 極分解:SL(2,ℂ) の元はただ一通りに 回転(SU(2) = 球面)× ブースト(正の Hermite = 双曲面)に分かれる | ℍ_ℂ = M₂(ℂ)、I.8 の複素の球面 | — | — | 運動学 | 完 | `ch2` `polar_exists` `polar_unique` `boost_from_square` |
-| XII.2 | 球面と双曲面は頂点(恒等変換 = 静止)だけで交わる | SU(2) と正の Hermite 行列 | — | — | 運動学 | 完 | `sphere_meets_hyperboloid` `det_M` |
-| XII.3 | 自己双対接続 A = Γ + iK で帽子を書く:c = 1 + iȧ、曲率の係数 c² − 2c = −|c|² は実数、Friedmann ⇒ |c|² = (8πG/3)ρa²(Lean は一方向)、位相 = 共形時間 η(c·cos η = e^{−iη}) | 帽子 a = ℓ cos η(Γ = 回転、K = ȧ = ブースト) | EH(Ashtekar の自己双対の変数、外部:拘束の同値)+ YM | |c| = ℓ/a、arg c = −η | ダンベル | 完(外) | `curvature_real` `norm_c` `friedmann_selfdual` `phase_lemma` `cap_hubble` `cap_modulus` `cap_rhs` |
-| XII.4 | 首は「回転(S²)× ブースト(AdS₂)」:S² の向きは単極子 cos θ dφ(回転だけ)、AdS₂ の向きは K^z_z = −tan(t/ℓ)/ℓ(ブーストだけ)、拘束は ³R = 16πGρ(K と Γ の比を位相 t/ℓ と読むのは解釈で、Lean の範囲外) | 首(同期の座標) | EH(自己双対の変数)+ YM | 極分解が首の幾何として現れる | ダンベル | 完(外) | `neck_extrinsic` `neck_constraint` `spin_is_witten` `neck_einstein` |
-| XII.5 | 共通の時計は共形時間 η:首 AdS₂ の同期座標の焦点(t = πℓ/2)は大域座標で η = π/2、χ = π/2 の一点で、帽子の崩壊 Ω = ℓ cos η = 0 と同じ共形時間。固有時間では帽子 ℓ、首 πℓ/2 で異なる(X.9)。位相 0 → π/2 の読みは η そのもの | 帽子と首 | EH + YM | 帽子の崩壊と首の焦点は同じ共形時間 η = π/2 | ダンベル | 完 | `end_phase` `phase_lemma` `oc_ads_global` `oc_ads_sync` `oc_focus` |
-| XII.6 | テスト B(範囲を帽子と首の厳密解に限定):そこでは U21′(YM 場 = スピン接続、W = r′)は YM 場 = 自己双対接続の実部(回転の部分)と一致し、すべての時刻で成り立つ。一般の時間発展で YM = Re A が保たれるかは未(新しい原理として仮定) | 帽子(W = cos χ は半径 a によらない)、首(W = 0) | EYM | 厳密な領域で力学と矛盾しない | ダンベル | 完 | `real_part` `cap_real_part` `spin_is_witten` `frw_exact` |
-| XII.7 | v6 の再現:帽子の自己双対接続の大きさと位相は v6 の質量殻と量子半球の式と同じ形になる(a/ℓ = cos η = 1/cosh ζ などは定理)。Γ = 質量、K = 運動量、|A| = エネルギー、帽子の一生 = 量子半球を頂点(静止)から赤道(光速)へ、という読みは解釈 | 量子半球 Q、質量殻、帽子 | EH + YM(自己双対の変数) | a/ℓ = cos η = 1/cosh ζ = m/E、ȧ = −sinh ζ | ダンベル | 完 | `mass_shell` `gudermann_phase` `cap_modulus` |
-| XII.8 | テスト C(新しい数を出す)の結論:候補 α = 3π/(4n + 2) は、YM のエネルギーを障壁の頂上の値 K = 3π²/g² とおいた半古典の式。一様な YM のハミルトニアン p²/(4K) + K(1 − f²)² の固有値の条件としては、弱結合で準位が 2m + 1(井戸の振動数 2)になり、Ω の準位 n + ½ と決して一致しない(数値でも K = 5, 20, 80 で確認)。この切り詰めからは信頼できる新しい数は出ない(否定的) | 一様なモード | EH + YM(ミニ超空間) | 否定的:切り詰めに依存し、弱結合で解なし | ダンベル | 完 | `quantized` `oc_well` `oc_parity` |
+| 項目 | 内容 | 運動学(部品・量) | 作用 | 力学(導いたもの) | 区分 | 判定 | 代表の Lean 定理 | 一つの定理 | 種類 |
+|---|---|---|---|---|---|---|---|---|---:|
+| XII.1 | 極分解:SL(2,ℂ) の元はただ一通りに 回転(SU(2) = 球面)× ブースト(正の Hermite = 双曲面)に分かれる | ℍ_ℂ = M₂(ℂ)、I.8 の複素の球面 | — | — | 運動学 | 完（単一） | `polar_exists_unique` `ch2` `polar_exists` `polar_unique` `boost_from_square` | 組立て定理あり（存在と一意性から ∃!） | 定理4 |
+| XII.2 | 球面と双曲面は頂点(恒等変換 = 静止)だけで交わる | SU(2) と正の Hermite 行列 | — | — | 運動学 | 完（単一） | `sphere_meets_hyperboloid` `det_M` | 代表定理 sphere_meets_hyperboloid が交わりは恒等変換のみを述べる（det_M は補助） | 定理2 |
+| XII.3 | 自己双対接続 A = Γ + iK で帽子を書く:c = 1 + iȧ、曲率の係数 c² − 2c = −\|c\|² は実数、Friedmann ⇒ \|c\|² = (8πG/3)ρa²(Lean は一方向)、位相 = 共形時間 η(c·cos η = e^{−iη}) | 帽子 a = ℓ cos η(Γ = 回転、K = ȧ = ブースト) | EH(Ashtekar の自己双対の変数、外部:拘束の同値)+ YM | \|c\| = ℓ/a、arg c = −η | ダンベル | 部（推論欠落、旧:完(外)） | `curvature_real` `norm_c` `friedmann_selfdual` `phase_lemma` `cap_hubble` `cap_modulus` `cap_rhs` | 組立ては文章（部品7件、(b)推論欠落） | 定理6・公式1 |
+| XII.4 | 首は「回転(S²)× ブースト(AdS₂)」:S² の向きは単極子 cos θ dφ(回転だけ)、AdS₂ の向きは K^z_z = −tan(t/ℓ)/ℓ(ブーストだけ)、拘束は ³R = 16πGρ(K と Γ の比を位相 t/ℓ と読むのは解釈で、Lean の範囲外) | 首(同期の座標) | EH(自己双対の変数)+ YM | 極分解が首の幾何として現れる | ダンベル | 部（推論欠落、旧:完(外)） | `neck_extrinsic` `neck_constraint` `spin_is_witten` `neck_einstein` | 組立ては文章（部品4件、(b)推論欠落） | 定理4 |
+| XII.5 | 共通の時計は共形時間 η:首 AdS₂ の同期座標の焦点(t = πℓ/2)は大域座標で η = π/2、χ = π/2 の一点で、帽子の崩壊 Ω = ℓ cos η = 0 と同じ共形時間。固有時間では帽子 ℓ、首 πℓ/2 で異なる(X.9)。位相 0 → π/2 の読みは η そのもの | 帽子と首 | EH + YM | 帽子の崩壊と首の焦点は同じ共形時間 η = π/2 | ダンベル | 部品完 | `end_phase` `phase_lemma` `oc_ads_global` `oc_ads_sync` `oc_focus` | 焦点と崩壊が同じ共形時間であることは oc_focus が述べるが、位相の読みは部品の列挙 | 定理3・公式2 |
+| XII.6 | テスト B(範囲を帽子と首の厳密解に限定):そこでは U21′(YM 場 = スピン接続、W = r′)は YM 場 = 自己双対接続の実部(回転の部分)と一致し、すべての時刻で成り立つ。一般の時間発展で YM = Re A が保たれるかは未(新しい原理として仮定) | 帽子(W = cos χ は半径 a によらない)、首(W = 0) | EYM | 厳密な領域で力学と矛盾しない | ダンベル | 部（推論欠落、旧:完） | `real_part` `cap_real_part` `spin_is_witten` `frw_exact` | 組立ては文章（部品4件、(b)推論欠落） | 定理3・公式1 |
+| XII.7 | v6 の再現:帽子の自己双対接続の大きさと位相は v6 の質量殻と量子半球の式と同じ形になる(a/ℓ = cos η = 1/cosh ζ などは定理)。Γ = 質量、K = 運動量、\|A\| = エネルギー、帽子の一生 = 量子半球を頂点(静止)から赤道(光速)へ、という読みは解釈 | 量子半球 Q、質量殻、帽子 | EH + YM(自己双対の変数) | a/ℓ = cos η = 1/cosh ζ = m/E、ȧ = −sinh ζ | ダンベル | 部（主張が強い、旧:完） | `mass_shell` `gudermann_phase` `cap_modulus` | 組立ては文章（部品3件、(c)主張が強い） | 定理3 |
+| XII.8 | テスト C(新しい数を出す)の結論:候補 α = 3π/(4n + 2) は、YM のエネルギーを障壁の頂上の値 K = 3π²/g² とおいた半古典の式。一様な YM のハミルトニアン p²/(4K) + K(1 − f²)² の固有値の条件としては、弱結合で準位が 2m + 1(井戸の振動数 2)になり、Ω の準位 n + ½ と決して一致しない(数値でも K = 5, 20, 80 で確認)。この切り詰めからは信頼できる新しい数は出ない(否定的) | 一様なモード | EH + YM(ミニ超空間) | 否定的:切り詰めに依存し、弱結合で解なし | ダンベル | 数値（旧:完） | `quantized` `oc_well` `oc_parity` | 組立ては文章（部品3件、(c)主張が強い）【数値項目】 | 定理3 |
 
 ## α-XIII — 共形の枠:物理の時空 = Ω² × 量子の球(静的宇宙 ℝ × S³)と滑らかさ(13 項目)
 
-| 項目 | 内容 | 運動学(部品・量) | 作用 | 力学(導いたもの) | 区分 | 判定 | 代表の Lean 定理 |
-|---|---|---|---|---|---|---|---|
-| XIII.1 | 帽子と首は同じ静的宇宙の共形倍(帽子 Ω = ℓ cos η、首 Ω = ℓ/sin u)で、どちらも同じ線形な方程式 □Ω = Ω をみたす(YM の共形不変性)。(A + Bu)/sin u は静的な解(Lean はこれが方程式をみたすことを示す)。首の両端の無限遠は S³ の極 | 静的宇宙(滑らかに閉じた S³)、倍率 Ω | EYM(トレース R = 0、共形変換の公式は外部) | □̂Ω = Ω | ダンベル | 完(外) | `cap_box` `neck_derivs` `neck_box` `neck_coordinate` `static_general` `static_general_deriv` |
-| XIII.2 | 接合の跳び(X.14)は倍率の 2 階微分の縫い目:u = π/2 で Ω、Ω′ は一致、Ω″ は 0 と ℓ。物理の W = r′ は cos u + (Ω′/Ω) sin u | 接合 | — | 跳び = Ω″ の跳び | ダンベル | 完 | `junction_seam` `r_prime_conformal` |
-| XIII.3 | Einstein の ηη 成分を共形の枠で再現:首 Ω² + Ω′² = ℓ²/sin⁴u、帽子 3(Ω² + Ω̇²) = 3ℓ²、どちらも ℓ² = 4πG/g² | 帽子と首 | EYM(共形変換の公式は外部) | IX.11・IX.17 と一致 | ダンベル | 完(外) | `eta_neck` `eta_cap` |
-| XIII.4 | 共形平坦(一つの Ω)のままでは跳びは消えない:静的な場合は数値、時間に依存する場合も W = r′ 型の時間対称な切り口では極値球面で r″ = Ω_ηη/Ω² ∈ {0, −1/ℓ}(二つの根)（2026-11-19：主行の格付けを副行の最弱 XIII.4-E に合わせて完(外)に整えた。命題集 10-1） | 共形の枠の時間対称な切り口 | EYM(トレースとハミルトン拘束) | 否定的(定理) | ダンベル | 完(外) | `rr_hessian_char` `rr_two_roots` `rr_conformal_two_values` |
-| XIII.4-G | 一般の W では二つの根は消える:極値球面で r″ = (W² − W⁴/2 − ℓ²W′²)/ℓ、W = 0 なら任意の r″ ≤ 0 が W′ で実現できる。離散的な跳びは W = r′(スピン接続型)に固有 | 極値球面の初期データ | EYM(ハミルトン拘束) | 跳びの離散性は W = r′ による | ダンベル | 完 | `rr_general_W_rpp` `rr_general_W_any` |
-| XIII.4-A | 定理 A(つなぎ方の一意性):球対称・磁気的で W = r′ の類の中では、帽子と首のつなぎ方に選択の余地がない。面積半径が連続になる場所は赤道 x = πℓ/2 だけ、そこで r′ は自動的に一致(C¹)、r″ は −1/ℓ と 0 で拘束の根はこの二つだけ(C² にできない)、時間的な管ではつなげず、ヌルの前線の上で [W_u] = 1/(√2ℓ) のまま。「なぜつなぐのか」(定理 B)は含まない | 帽子・首(赤道の球面) | EYM(拘束) | つなぐならこの形しかない | ダンベル | 完 | `ju_location` `ju_C1_auto` `ju_cap_second` `ju_jump_fixed` `ju_theorem_A` |
-| XIII.4-B | ダンベルの形の定理:時間対称・W = r′・共形平坦な切り口は(W² ≠ 1 なら)1 階の方程式 r² + ℓ²r′² = ℓ² をみたす。(r, ℓW) の平面で帽子は円を一周し、首は円の上の一点 (ℓ, 0)、帽子の時空の全体は円板の中。この方程式の解は各点で r″ = −r/ℓ²(帽子、正則な解)か r′ = 0(首、特異解 = 帽子の族の包絡線)。ダンベルは正則な解と特異解を C¹ でつないだもので、C¹ で C² でないこと(定理 A)は包絡線に接することの言いかえ。共形平坦な解のヌル方向の傾き dW/dr は二次方程式の根で、実の根があるのは円板の中だけ、円の上で重なる(C¹ の解すべての分類は未形式化) | 帽子・首 | EYM(拘束)と共形平坦 | 首は帽子の包絡線 | ダンベル | 完 | `ds_circle_of_flat` `ds_cap_on_circle` `ds_neck_on_circle` `ds_cap_disc` `ds_slope_disc` `ds_slope_real` `ds_branch` |
-| XIII.4-C | Weyl 曲率 = 質量 − 磁気の自己エネルギー:球対称な EYM で Weyl の不変量は 3(2m/r − ℓ²(1 − W²)²/r²)(m は Misner–Sharp の質量)。共形平坦 ⇔ 2mr = ℓ²(1 − W²)²(各球面で極限 RN と同じ関係)。N = 2mr − ℓ²(1 − W²)² は輸送の式 N_u − (r_u/r)N = Σ_u に従う。Weyl 曲率と Misner–Sharp の質量とエネルギー密度の一般の関係は既知で、これはその EYM の場合 | 球対称な EYM の全体 | EYM | 共形平坦 = 質量がすべて磁気の自己エネルギー | ダンベル | 完 | `ds_weyl_mass` `ds_mass_u` `ds_N_u` |
-| XIII.4-D | W = r′ は仮定ではなく等号の場合:時間対称な切り口で、拘束は質量の形 m′ = r′ℓ²(W′² + (1 − W²)²/(2r²)) に書ける。共形平坦(2mr = ℓ²(1 − W²)²)と合わせると平方の完成ができて、W² ≠ 1 なら r′² ≤ W²。等号 W² = r′²(スピン接続型)は不等式がちょうど成り立つ端で、そのとき 1 階の方程式 r r′W′ = −W(1 − W²) になる。時間の方向の拘束 Ω² + Ω_η² = ℓ² は空間の方向の r² + ℓ²r′² = ℓ² と同じ形 | 時間対称な切り口 | EYM(拘束)と共形平坦 | スピン接続型は不等式の等号 | ダンベル | 完 | `ds2_mass_prime` `ds2_bogomolny` `ds2_num` `ds2_W_ge` `ds2_saturated` `ds2_friedmann` |
-| XIII.4-E | 首の作用は角で決まる:首(R = 0、磁場だけ)のユークリッド作用の体積の項は A/(2G)(A は 2 次元の部分の面積)。Gauss–Bonnet(外部)で A = ℓ²(∮k ds + Σ(π − θ_i) − 2πχ) なので、測地線で囲んだ領域では辺の長さによらず、角の角度と位相だけで決まる。位相の項 −πℓ²/G は極限ブラックホールのエントロピーと同じ大きさ。首の長さは体積の項では決まらない(境界の GHY の項は未計算)。先行研究:面積と電荷の不等式 A ≥ 4πQ² の等号は積 [0, L] × S²(長さ L は自由)に限る(Dain–Jaramillo–Reiris 2012、Cruz–Mendes 2025、Einstein–Maxwell の場合)。首はその等号の場合にあたる | 首 | EH + YM(ユークリッド) | 首の長さは体積の作用の平坦な方向 | ダンベル | 完(外) | `ds2_neck_action` |
-| XIII.5 | 滑らかな解は Weyl 曲率を許すと存在する:Bartnik–McKinnon 解の列(n 個の節)は n → ∞ で、滑らかな芯 + 半径ちょうど ℓ の無限に長い喉(W ≈ 0、N → 0、質量 → 極限の値)に近づく。接合も殻もない(数値で b_n = 0.4537、0.6517、0.6970、0.7048、0.7062 を再現。前回報告の 0.6973、0.7055 は積分の打ち切りによる誤りで、ここで訂正) | 芯(帽子の代わり)と首 | EYM(磁場だけ、Higgs なし) | 跳びのないダンベルの半分(極限で) | ダンベル | 完(外) | `extremal_limit` |
-| XIII.6 | ミニ超空間:一様な Ω の作用 (3π/4G)∫(Ω² − Ω̇²)、解は周期 2π(巡回)、エネルギーは負で YM のエネルギー 3π²/g² と打ち消し合う ⇔ ℓ² = 4πG/g² | 帽子(静的宇宙の上の一様な Ω) | EH(共形の枠、外部)+ YM | Hamilton 拘束 = エネルギーの釣り合い | ダンベル | 完(外) | `periodic` `cap_energy` `energy_balance` |
-| XIII.7 | 量子化(半古典):Ω は振動数 1 の負のエネルギーの振動子(基底状態の固有値 ½)。YM を帽子の古典の値に固定すると拘束 3π²/g² = n + ½ から ℓ²/ℓ_P² = 4(n + ½)/(3π)、α = 3π/(4n + 2) | 帽子 | 量子化した Ω + 古典の YM | ℓ と g のとびとびの値(候補) | ダンベル | 完(外) | `ground_state` `quantized` |
+| 項目 | 内容 | 運動学(部品・量) | 作用 | 力学(導いたもの) | 区分 | 判定 | 代表の Lean 定理 | 一つの定理 | 種類 |
+|---|---|---|---|---|---|---|---|---|---:|
+| XIII.1 | 帽子と首は同じ静的宇宙の共形倍(帽子 Ω = ℓ cos η、首 Ω = ℓ/sin u)で、どちらも同じ線形な方程式 □Ω = Ω をみたす(YM の共形不変性)。(A + Bu)/sin u は静的な解(Lean はこれが方程式をみたすことを示す)。首の両端の無限遠は S³ の極 | 静的宇宙(滑らかに閉じた S³)、倍率 Ω | EYM(トレース R = 0、共形変換の公式は外部) | □̂Ω = Ω | ダンベル | 部（推論欠落、旧:完(外)） | `cap_box` `neck_derivs` `neck_box` `neck_coordinate` `static_general` `static_general_deriv` | 組立ては文章（部品6件、(b)推論欠落） | 定理5・公式1 |
+| XIII.2 | 接合の跳び(X.14)は倍率の 2 階微分の縫い目:u = π/2 で Ω、Ω′ は一致、Ω″ は 0 と ℓ。物理の W = r′ は cos u + (Ω′/Ω) sin u | 接合 | — | 跳び = Ω″ の跳び | ダンベル | 部品完 | `junction_seam` `r_prime_conformal` | 接合の値と W の特殊化の列挙。一般形 W=cos u+(Ω′/Ω)sin u そのものは部品にない | 公式1・定理1 |
+| XIII.3 | Einstein の ηη 成分を共形の枠で再現:首 Ω² + Ω′² = ℓ²/sin⁴u、帽子 3(Ω² + Ω̇²) = 3ℓ²、どちらも ℓ² = 4πG/g² | 帽子と首 | EYM(共形変換の公式は外部) | IX.11・IX.17 と一致 | ダンベル | 部（推論欠落、旧:完(外)） | `eta_neck` `eta_cap` | 組立ては文章（部品2件、(b)推論欠落） | 定理2 |
+| XIII.4 | 共形平坦(一つの Ω)のままでは跳びは消えない:静的な場合は数値、時間に依存する場合も W = r′ 型の時間対称な切り口では極値球面で r″ = Ω_ηη/Ω² ∈ {0, −1/ℓ}(二つの根)（2026-11-19：主行の格付けを副行の最弱 XIII.4-E に合わせて完(外)に整えた。命題集 10-1） | 共形の枠の時間対称な切り口 | EYM(トレースとハミルトン拘束) | 否定的(定理) | ダンベル | 数値（旧:完(外)） | `rr_hessian_char` `rr_two_roots` `rr_conformal_two_values` | 組立ては文章（部品3件、(c)主張が強い）【数値項目】 | 定理3 |
+| XIII.4-G | 一般の W では二つの根は消える:極値球面で r″ = (W² − W⁴/2 − ℓ²W′²)/ℓ、W = 0 なら任意の r″ ≤ 0 が W′ で実現できる。離散的な跳びは W = r′(スピン接続型)に固有 | 極値球面の初期データ | EYM(ハミルトン拘束) | 跳びの離散性は W = r′ による | ダンベル | 完（単一） | `rr_general_W_realizable` `rr_general_W_rpp` `rr_general_W_any` | 組立て定理あり（r″ の公式と W=0 での任意の r″≤0 の実現） | 定理2 |
+| XIII.4-A | 定理 A(つなぎ方の一意性):球対称・磁気的で W = r′ の類の中では、帽子と首のつなぎ方に選択の余地がない。面積半径が連続になる場所は赤道 x = πℓ/2 だけ、そこで r′ は自動的に一致(C¹)、r″ は −1/ℓ と 0 で拘束の根はこの二つだけ(C² にできない)、時間的な管ではつなげず、ヌルの前線の上で [W_u] = 1/(√2ℓ) のまま。「なぜつなぐのか」(定理 B)は含まない | 帽子・首(赤道の球面) | EYM(拘束) | つなぐならこの形しかない | ダンベル | 部（推論欠落、旧:完） | `ju_location` `ju_C1_auto` `ju_cap_second` `ju_jump_fixed` `ju_theorem_A` | 組立ては文章（部品5件、(b)推論欠落） | 定理4・公式1 |
+| XIII.4-B | ダンベルの形の定理:時間対称・W = r′・共形平坦な切り口は(W² ≠ 1 なら)1 階の方程式 r² + ℓ²r′² = ℓ² をみたす。(r, ℓW) の平面で帽子は円を一周し、首は円の上の一点 (ℓ, 0)、帽子の時空の全体は円板の中。この方程式の解は各点で r″ = −r/ℓ²(帽子、正則な解)か r′ = 0(首、特異解 = 帽子の族の包絡線)。ダンベルは正則な解と特異解を C¹ でつないだもので、C¹ で C² でないこと(定理 A)は包絡線に接することの言いかえ。共形平坦な解のヌル方向の傾き dW/dr は二次方程式の根で、実の根があるのは円板の中だけ、円の上で重なる(C¹ の解すべての分類は未形式化) | 帽子・首 | EYM(拘束)と共形平坦 | 首は帽子の包絡線 | ダンベル | 部（主張が強い、旧:完） | `ds_circle_of_flat` `ds_cap_on_circle` `ds_neck_on_circle` `ds_cap_disc` `ds_slope_disc` `ds_slope_real` `ds_branch` | 組立ては文章（部品7件、(c)主張が強い） | 公式4・定理3 |
+| XIII.4-C | Weyl 曲率 = 質量 − 磁気の自己エネルギー:球対称な EYM で Weyl の不変量は 3(2m/r − ℓ²(1 − W²)²/r²)(m は Misner–Sharp の質量)。共形平坦 ⇔ 2mr = ℓ²(1 − W²)²(各球面で極限 RN と同じ関係)。N = 2mr − ℓ²(1 − W²)² は輸送の式 N_u − (r_u/r)N = Σ_u に従う。Weyl 曲率と Misner–Sharp の質量とエネルギー密度の一般の関係は既知で、これはその EYM の場合 | 球対称な EYM の全体 | EYM | 共形平坦 = 質量がすべて磁気の自己エネルギー | ダンベル | 部（主張が強い） | `ds_weyl_mass` `ds_mass_u` `ds_N_u` | 共形平坦 ⇔ 2mr=ℓ²(1−W²)² の同値は部品にない（Weyl の式と輸送の式のみ） | 定理2・公式1 |
+| XIII.4-D | W = r′ は仮定ではなく等号の場合:時間対称な切り口で、拘束は質量の形 m′ = r′ℓ²(W′² + (1 − W²)²/(2r²)) に書ける。共形平坦(2mr = ℓ²(1 − W²)²)と合わせると平方の完成ができて、W² ≠ 1 なら r′² ≤ W²。等号 W² = r′²(スピン接続型)は不等式がちょうど成り立つ端で、そのとき 1 階の方程式 r r′W′ = −W(1 − W²) になる。時間の方向の拘束 Ω² + Ω_η² = ℓ² は空間の方向の r² + ℓ²r′² = ℓ² と同じ形 | 時間対称な切り口 | EYM(拘束)と共形平坦 | スピン接続型は不等式の等号 | ダンベル | 部品完 | `ds2_bound_saturated` `ds2_mass_prime` `ds2_bogomolny` `ds2_num` `ds2_W_ge` `ds2_saturated` `ds2_friedmann` | 部分合成あり（r′²≤W² と等号の場合の一階方程式）。質量の形の拘束は別部品 | 公式3・定理3 |
+| XIII.4-E | 首の作用は角で決まる:首(R = 0、磁場だけ)のユークリッド作用の体積の項は A/(2G)(A は 2 次元の部分の面積)。Gauss–Bonnet(外部)で A = ℓ²(∮k ds + Σ(π − θ_i) − 2πχ) なので、測地線で囲んだ領域では辺の長さによらず、角の角度と位相だけで決まる。位相の項 −πℓ²/G は極限ブラックホールのエントロピーと同じ大きさ。首の長さは体積の項では決まらない(境界の GHY の項は未計算)。先行研究:面積と電荷の不等式 A ≥ 4πQ² の等号は積 [0, L] × S²(長さ L は自由)に限る(Dain–Jaramillo–Reiris 2012、Cruz–Mendes 2025、Einstein–Maxwell の場合)。首はその等号の場合にあたる | 首 | EH + YM(ユークリッド) | 首の長さは体積の作用の平坦な方向 | ダンベル | 部（推論欠落、旧:完（単一）、旧々:完(外)） | `ds2_neck_action` | 算術だけ。Gauss–Bonnet は外部（2026-12-16 突き合わせ） | 定理1 |
+| XIII.5 | 滑らかな解は Weyl 曲率を許すと存在する:Bartnik–McKinnon 解の列(n 個の節)は n → ∞ で、滑らかな芯 + 半径ちょうど ℓ の無限に長い喉(W ≈ 0、N → 0、質量 → 極限の値)に近づく。接合も殻もない(数値で b_n = 0.4537、0.6517、0.6970、0.7048、0.7062 を再現。前回報告の 0.6973、0.7055 は積分の打ち切りによる誤りで、ここで訂正) | 芯(帽子の代わり)と首 | EYM(磁場だけ、Higgs なし) | 跳びのないダンベルの半分(極限で) | ダンベル | 数値（旧:完(外)） | `extremal_limit` | `CFT.Conformal.extremal_limit`【数値項目】 | 定理1 |
+| XIII.6 | ミニ超空間:一様な Ω の作用 (3π/4G)∫(Ω² − Ω̇²)、解は周期 2π(巡回)、エネルギーは負で YM のエネルギー 3π²/g² と打ち消し合う ⇔ ℓ² = 4πG/g² | 帽子(静的宇宙の上の一様な Ω) | EH(共形の枠、外部)+ YM | Hamilton 拘束 = エネルギーの釣り合い | ダンベル | 部（推論欠落、旧:完(外)） | `periodic` `cap_energy` `energy_balance` | 組立ては文章（部品3件、(b)推論欠落） | 定理3 |
+| XIII.7 | 量子化(半古典):Ω は振動数 1 の負のエネルギーの振動子(基底状態の固有値 ½)。YM を帽子の古典の値に固定すると拘束 3π²/g² = n + ½ から ℓ²/ℓ_P² = 4(n + ½)/(3π)、α = 3π/(4n + 2) | 帽子 | 量子化した Ω + 古典の YM | ℓ と g のとびとびの値(候補) | ダンベル | 部（推論欠落、旧:完(外)） | `ground_state` `quantized` | 組立ては文章（部品2件、(b)推論欠落） | 定理2 |
 
 ## α-XIV — 滑らかさの地図:静的な形の分類と、閉じた滑らかな形(葉巻)(8 項目)
 
-| 項目 | 内容 | 運動学(部品・量) | 作用 | 力学(導いたもの) | 区分 | 判定 | 代表の Lean 定理 |
-|---|---|---|---|---|---|---|---|
-| XIV.1 | 静的な喉はない:r′ = 0 の点では r″ = −2W′²/r ≤ 0。静的な形はくびれをもてず、くびれの極限は r″ = 0 の円柱だけ(ヌルエネルギー条件) | 断面 r(s) | EYM + Λ(静的) | ダンベルの首は静的には作れない。首は円柱(境界の場合) | ダンベル | 完 | `no_static_throat` |
-| XIV.2 | 首(円柱)の族:W = 0、半径 R の円柱は Λ = 1/R² − 1/R⁴、時間の向き k² = (2 − R²)/R⁴(AdS₂ × S²、平坦 × S²、dS₂ × S²)。Λ ≤ 1/(4ℓ²)、等号は R = √2ℓ(磁荷 1 の RN–de Sitter の超冷極限、Plebański–Hacyan の Minkowski₂ × S²)。Λ = 0 では R = ℓ(新しい柱の首 = ブースト × 回転)。dS₂ × S²(k² < 0)は ν′ が定数の形では表せず、Lean の範囲外 | 首 | EYM + Λ | 首の三つの顔 | ダンベル | 完 | `cylinder_family` `cylinder_max` |
-| XIV.3 | 静的宇宙 + YM は厳密解:r = √2ℓ sin(s/√2ℓ)、W = cos(s/√2ℓ)、Λ = 3/(4ℓ²)。帽子(量子の球)をそのまま閉じた静的な世界 | 帽子(S³ 全体) | EYM + Λ | 閉じた滑らかな形の n = 1 | ダンベル | 完 | `esu_ym` |
-| XIV.4 | 閉じた滑らかな形の列(葉巻):EYM + Λ には極から極まで縫い目のない静的な解が Λ_n = 3/4、0.364244、0.293218、0.270328、0.260895、… → 1/4 で並ぶ(数値で 10 段まで、文献と 6 桁一致)。n が増えると中央は半径 √2ℓ の円柱(超冷)に近づき(長さの 53% → 71%)、1 段ごとの長さの伸びは漸近的に π√2ℓ(静的宇宙 1 個分)に近づく(n = 10 で 4.34ℓ)。中央の YM は cos(s/√2ℓ)(静的宇宙と同じ関数) | 帽子 + 首 + 帽子(縫い目なし) | EYM + Λ(外部:Volkov ほか 1996、hep-th/9605089) | 滑らかなダンベル(太さのそろった葉巻) | ダンベル | 完(外) | `cylinder_mode` `esu_ym` `cylinder_max` |
-| XIV.5 | 喉(AdS₂ × S²)の中の YM は BF 下限を破る:有効質量 −1 < −1/4、解 e^{−s/2}cos(√3 s/2)。これが BM の節が無限に続く理由 | 首 | YM(喉の上の線形化) | 首の不安定性(XI と整合) | ダンベル | 完 | `throat_mode` `bf_violation` |
-| XIV.6 | BM 列の量子化:1 − M_n ∝ e^{−πn/√3}(比 6.13、n = 8 まで)、喉の長さは 1 段ごとに π/√3 ℓ ずつ伸び、喉の中の節の間隔は 2π/√3 ℓ(数値と XIV.5 の線形解析が一致) | 首 | EYM | 首の長さが n で量子化される | ダンベル | 完(外) | `throat_mode` `bf_violation` |
-| XIV.7 | 二つの n は別物:量子の n は sl(2,ℝ) の離散系列(実のウェイト h、Casimir h(h − 1) ≥ −1/4)の準位。古典の n(YM の節の数)は首の W の Casimir −1(主系列、Δ = ½ ± i√3/2)の対数周期の節で、間隔は 2π/√3。Casimir −1 は離散系列に現れない | 首 | — | 二つの n は別の種類の表現に属する | ダンベル | 完 | `oc_discrete_casimir` `oc_principal` `oc_node_spacing` |
-| XIV.8 | 帽子と首の倍率の足し算 Ω = A cos η + B/sin u(AB ≠ 0)は、どの時間帯でも EYM の解にならない:kl 成分から (1 − W²)² = A²S⁴ + 2ABcS + B²、これを微分した式と N₊ − N₋ を合わせると √D の 3 次式になり、開集合の上では成り立たない(定理)。AB cos η > 0 の極の近くではヌルエネルギー条件も破る | 静的宇宙の上の Ω の重ね合わせ | EYM | 否定的(定理):Ω の方程式は線形でも、拘束が重ね合わせを禁じる | ダンベル | 完 | `superpos_null` `oq_M_superpos` `oq_product` `oq_no_superposition` |
+| 項目 | 内容 | 運動学(部品・量) | 作用 | 力学(導いたもの) | 区分 | 判定 | 代表の Lean 定理 | 一つの定理 | 種類 |
+|---|---|---|---|---|---|---|---|---|---:|
+| XIV.1 | 静的な喉はない:r′ = 0 の点では r″ = −2W′²/r ≤ 0。静的な形はくびれをもてず、くびれの極限は r″ = 0 の円柱だけ(ヌルエネルギー条件) | 断面 r(s) | EYM + Λ(静的) | ダンベルの首は静的には作れない。首は円柱(境界の場合) | ダンベル | 完（単一） | `no_static_throat` | `CFT.Smooth.no_static_throat` | 定理1 |
+| XIV.2 | 首(円柱)の族:W = 0、半径 R の円柱は Λ = 1/R² − 1/R⁴、時間の向き k² = (2 − R²)/R⁴(AdS₂ × S²、平坦 × S²、dS₂ × S²)。Λ ≤ 1/(4ℓ²)、等号は R = √2ℓ(磁荷 1 の RN–de Sitter の超冷極限、Plebański–Hacyan の Minkowski₂ × S²)。Λ = 0 では R = ℓ(新しい柱の首 = ブースト × 回転)。dS₂ × S²(k² < 0)は ν′ が定数の形では表せず、Lean の範囲外 | 首 | EYM + Λ | 首の三つの顔 | ダンベル | 部品完 | `cylinder_family_max` `cylinder_family` `cylinder_max` | 部分合成あり（ℓ=1 規格化で Λ の上限・等号・Λ=0 の場合）。一般の ℓ の形は部品にない | 定理2 |
+| XIV.3 | 静的宇宙 + YM は厳密解:r = √2ℓ sin(s/√2ℓ)、W = cos(s/√2ℓ)、Λ = 3/(4ℓ²)。帽子(量子の球)をそのまま閉じた静的な世界 | 帽子(S³ 全体) | EYM + Λ | 閉じた滑らかな形の n = 1 | ダンベル | 完（単一） | `esu_ym_on_functions` `esu_ym` | `CFT.Reinforce.esu_ym_on_functions`：r = a sin(s/a)、W = cos(s/a) の微分を HasDerivAt で確かめ、sin(s/a) ≠ 0 の任意の点で場の式（2026-12-16 突き合わせで補強） | 定理1 |
+| XIV.4 | 閉じた滑らかな形の列(葉巻):EYM + Λ には極から極まで縫い目のない静的な解が Λ_n = 3/4、0.364244、0.293218、0.270328、0.260895、… → 1/4 で並ぶ(数値で 10 段まで、文献と 6 桁一致)。n が増えると中央は半径 √2ℓ の円柱(超冷)に近づき(長さの 53% → 71%)、1 段ごとの長さの伸びは漸近的に π√2ℓ(静的宇宙 1 個分)に近づく(n = 10 で 4.34ℓ)。中央の YM は cos(s/√2ℓ)(静的宇宙と同じ関数) | 帽子 + 首 + 帽子(縫い目なし) | EYM + Λ(外部:Volkov ほか 1996、hep-th/9605089) | 滑らかなダンベル(太さのそろった葉巻) | ダンベル | 数値（旧:完(外)） | `cylinder_mode` `esu_ym` `cylinder_max` | 組立ては文章（部品3件、(c)主張が強い）【数値項目】 | 定理3 |
+| XIV.5 | 喉(AdS₂ × S²)の中の YM は BF 下限を破る:有効質量 −1 < −1/4、解 e^{−s/2}cos(√3 s/2)。これが BM の節が無限に続く理由 | 首 | YM(喉の上の線形化) | 首の不安定性(XI と整合) | ダンベル | 部（推論欠落、旧:完） | `throat_mode` `bf_violation` | 組立ては文章（部品2件、(b)推論欠落） | 定理1・計算1 |
+| XIV.6 | BM 列の量子化:1 − M_n ∝ e^{−πn/√3}(比 6.13、n = 8 まで)、喉の長さは 1 段ごとに π/√3 ℓ ずつ伸び、喉の中の節の間隔は 2π/√3 ℓ(数値と XIV.5 の線形解析が一致) | 首 | EYM | 首の長さが n で量子化される | ダンベル | 数値（旧:完(外)） | `throat_mode` `bf_violation` | 組立ては文章（部品2件、(c)主張が強い）【数値項目】 | 定理1・計算1 |
+| XIV.7 | 二つの n は別物:量子の n は sl(2,ℝ) の離散系列(実のウェイト h、Casimir h(h − 1) ≥ −1/4)の準位。古典の n(YM の節の数)は首の W の Casimir −1(主系列、Δ = ½ ± i√3/2)の対数周期の節で、間隔は 2π/√3。Casimir −1 は離散系列に現れない | 首 | — | 二つの n は別の種類の表現に属する | ダンベル | 部（推論欠落、旧:完） | `oc_discrete_casimir` `oc_principal` `oc_node_spacing` | 組立ては文章（部品3件、(b)推論欠落） | 定理2・計算1 |
+| XIV.8 | 帽子と首の倍率の足し算 Ω = A cos η + B/sin u(AB ≠ 0)は、どの時間帯でも EYM の解にならない:kl 成分から (1 − W²)² = A²S⁴ + 2ABcS + B²、これを微分した式と N₊ − N₋ を合わせると √D の 3 次式になり、開集合の上では成り立たない(定理)。AB cos η > 0 の極の近くではヌルエネルギー条件も破る | 静的宇宙の上の Ω の重ね合わせ | EYM | 否定的(定理):Ω の方程式は線形でも、拘束が重ね合わせを禁じる | ダンベル | 部（推論欠落、旧:完） | `superpos_null` `oq_M_superpos` `oq_product` `oq_no_superposition` | 組立ては文章（部品4件、(b)推論欠落） | 定理3・公式1 |
 
 ## α-XV — Ω の量子幾何学:負の符号の自由場 Ω と YM、拘束でつながる(32 項目)
 
-| 項目 | 内容 | 運動学(部品・量) | 作用 | 力学(導いたもの) | 区分 | 判定 | 代表の Lean 定理 |
-|---|---|---|---|---|---|---|---|
-| XV.1 | 共形の枠の Einstein–Hilbert の密度は √g R = 6Ω² − 6Ω□̂Ω で Ω の 2 次式。共形平坦な部分では、重力は静的宇宙の上の自由場 Ω(運動項の符号は負)で、YM は共形不変なので Ω と直接は結合しない。両者をつなぐのは拘束(N±、M:全体の応力が 0)だけ | 静的宇宙 ℝ × S³ の上の Ω と W | EH + YM(共形の枠) | □̂Ω = Ω(線形)、拘束 = 全応力 0 | ダンベル | 完(外) | `oq_action_quadratic` |
-| XV.2 | 面積半径 r = Ω sin χ は平らな 2 次元の波動方程式 r_ηη = r_χχ の解(トレースの方程式と同値)。r = F(η + χ) − F(η − χ)、帽子は F = (ℓ/2) sin、首は r = ℓ(定数) | 面積半径 r(η, χ) | EH(トレース) | ダランベールの解 | ダンベル | 完 | `oq_radius_wave` `oq_cap_dalembert` |
-| XV.3 | 両方の極で正則なら F は周期 2π。対蹠の写像 (η, χ) ↦ (η + π, π − χ) で Ω ↦ −Ω、計量 Ω²ĝ は不変:Ω = 0 の面(始まりと終わり)を越えると宇宙は対蹠の像として繰り返す(共形の時間で周期 π) | 静的宇宙の対蹠の写像 | EH(トレース) | 共形的に周期的な宇宙 | ダンベル | 完 | `oq_periodic` `oq_antipodal` |
-| XV.4 | 一様なモードの量子化(仮定を明示した形):Ω は質量 M = 3π/(2G)、振動数 1 の振動子(符号は負)で、エネルギー (M/2)ℓ² = n + ½ ⇔ ℓ² = (2n + 1)/M、つまり ℓ²/G = 4(n + ½)/(3π)。古典の拘束は ℓ² = 4πG/g²。YM 側を障壁の頂上の値 K とおけば g²/(4π) = 3π/(4n + 2)(半古典。固有値としての扱いは XII.8) | 一様なモード(振動数 1) | EH + YM(ミニ超空間) | ℓ² の量子化(Ω の振動子) | ダンベル | 完 | `oq_energy_coeff` `oq_classical_scale` `oq_quantized_scale` `oc_omega_level` |
-| XV.5 | 状態と境界条件:sl(2,ℝ) で不変な配位は r = Ω sin χ が定数(首)。極で r = 0(正則)なら恒等的に 0。正則な宇宙(帽子)は対称性で不変になれず、必ず軌道の上を動く。首は極が無限遠にある不変な配位 | 帽子と首 | EH + YM | 正則な宇宙は対称性を破る | ダンベル | 完 | `oq_neck_unique` `oc_invariant_not_regular` |
-| XV.6 | 残るゲージの対称性:共形平坦・球対称な部分で、座標の取り直しとして残るのは三つの共形 Killing ベクトルで、交換関係は so(2,1) ≅ sl(2,ℝ)([∂_η, ξ₁] = ξ₂、[∂_η, ξ₂] = −ξ₁、[ξ₁, ξ₂] = −∂_η)。sl(2,ℝ) は中心拡大をもたない(半単純、外部の定理)。局所的な拘束 N±、M は W を Ω から決めてしまい、線形の剛性(X.11)により局所の自由度を残さない | 三つの共形 Killing ベクトル | EH + YM(共形平坦な部分) | 残る対称性は sl(2,ℝ) | ダンベル | 完(外) | `oq_sl2_bracket` |
-| XV.7 | 首は sl(2,ℝ) で不変なただ一つの配位:Ω = ℓ/sin χ、W = 0 は三つの生成子すべてで δΩ = 0、δW = 0。逆に、静的で ξ₁ で不変な Ω は定数/sin χ だけ。帽子のゲージの対称性(静的宇宙の共形 Killing)は、ちょうど首 AdS₂ の等長変換。帽子は不変でなく、sl(2,ℝ) の軌道の上を動く | 首と帽子 | EH + YM | 首 = 不変な配位(真空にあたる)、帽子 = その上の軌道 | ダンベル | 完 | `oq_neck_invariant` `oq_neck_unique` |
-| XV.8 | すべてのモードの量子化の結論:球対称に縮約した重力の作用は r の自由な波動(符号は負)。共形平坦・球対称・磁気的な部分では、ゲージが Ω の k = 1、k = 2 と W の n = 0 の 3 つの振動子(位相空間の 6 次元 = 生成子 3 × 2)を除き、残りは拘束が禁じる(線形の剛性):局所の自由度はなく、この部分の量子論は自明(状態は一つ)。一様等方な部分(Ω と f)では Wheeler–DeWitt 方程式が厳密で、解は YM の固有関数と Ω の放物柱関数の積(Ω が時計、既知の構造)。結合定数は量子化されない | Ω と W のすべてのモード | EH + YM | 共形平坦な部分は量子論でも剛い。新しい数には共形平坦の外が要る | ダンベル | 完(外) | `ol_reduced_action` `ol_gauge_k2` `ol_gauge_count` |
-| XV.9 | 共形平坦の外の線形の量子化(重力波):帽子の幾何(a″ = −a)の上で、非等方な応力の摂動がないとき、テンソルの摂動 h″ + 2(a′/a)h′ + (n² − 1)h = 0 は μ = a h で μ″ = −n²μ。共形時間で整数の振動数 n ≥ 3 の調和振動子(縮退度 2(n² − 4))で、Fock 空間による量子化ができる。Ω(振動数 1、符号は負)、YM(√((n+2)² − 3))と並ぶ三つ目の系列(テンソルの調和関数の固有値は外部) | 帽子の上のテンソルのモード | EH(二次まで) | 重力波は整数の振動数の振動子 | ダンベル | 完(外) | `os_graviton` `os_graviton_count` |
-| XV.9-K | 首の側の量子重力の方程式(Kantowski–Sachs 型のミニ超空間 a(t)、r(t)、W(t)):拘束は −p_a p_r/(2r) + a p_a²/(4r²) + p_W²/(8ℓ²a) = c² a(1 − ℓ²(1 − W²)²/r²) で、p_r について 1 次(r が時計)。W = 0 の部分は σ = a²r/2、θ = −(r + ℓ²/r)/2 で ∂_σ∂_θΨ = −4c²Ψ(平坦な 2 次元の Klein–Gordon、厳密に解ける。演算子の順序を一つ選んだ場合)。反転 r → ℓ²/r、a → a r/ℓ は対称性で、θ ≤ −ℓ、等号は r = ℓ だけ:首はミニ超空間の折り目にあり、波動関数は反転について偶か奇かの境界条件を要する。W の方向は W = 0 で逆さの振動子(首の不安定性 XI.1 の量子版)。RN の内部の KS 型の WDW は先行研究がある(要確認) | 首と RN の内部 | EH + YM(ミニ超空間) | 首はミニ超空間の折り目 | ダンベル | 完 | `ks_hamiltonian` `ks_rn` `ks_hj` `ks_hj_solves` `ks_inversion_theta` `ks_inversion_sigma` `ks_fold_id` `ks_fold_le` `ks_fold_eq` `ks_inverted` |
-| XV.9-I | 反転 r → ℓ²/r、a → a r/ℓ の古典的な作用:KS の運動項は −(ℓ³/r³) 倍、ポテンシャルは −(r³/ℓ³) 倍。ラプスを N → Nℓ³/r³ と取り直すと作用は符号だけ変わるので、解は解に写る(RN の内部では二つの地平線の入れ替え)。W ≠ 0 では成り立たず、W = 0 の部分だけの対称性。sl(2,ℝ) との関係は KS の切り方では問いとして立たない | 首と RN の内部 | EH + YM(ミニ超空間) | 反転は作用の符号を変える対称性 | ダンベル | 完 | `id_inv_kinetic` `id_inv_potential` |
-| XV.10-T | 重力波とゲージ場の混合の選択則:S³ = SU(2) の上で TT テンソルは SU(2)_L × SU(2)_R の表現 (j ± 1, j ∓ 1)(個数 2(n² − 4)、n = 2j + 1)。背景の YM は SU(2)_L と、SU(2)_R とゲージの対角の部分で不変で、ゲージ場の摂動は同じ量子数の多重項をちょうど一つずつ含む:混合はヘリシティごとに 2 × 2。パリティは f → −f にあたり、帽子 f = 0 はパリティで不変なので、帽子の上では左右のヘリシティに差は出ない(f ≠ 0 に転がると差が出る)。結合の強さは未計算(表現の分解は外部) | 帽子の上のテンソルのモード | EH + YM(二次まで) | 混合は一対一、帽子では左右対称 | ダンベル | 完(外) | `id_tt_count` `id_parity` `id_even` |
-| XV.11 | 理論の完成・段階 1(作用 → 運動方程式):球対称な EYM の縮約した作用 S = (1/4G)∫d²x √−h { r²R_h + 2(∇r)² + 2 − 4ℓ²(∇W)² − 2ℓ²(1 − W²)²/r² }。共形ゲージで ω、W、r について変分した三つの Euler–Lagrange の式は、Goursat の形の三つの運動方程式で 0 になる。拘束は h_uu、h_vv の変分で、運動方程式で保たれる(既存の constraint_prop_u)。変分の計算そのものは手計算(標準) | 球対称な EYM の全体 | EH + YM(縮約) | 一つの作用から運動方程式が出る | ダンベル | 完(外) | `can_el_Om_of` `can_el_W_of` `can_el_r_of` |
-| XV.12 | 理論の完成・段階 2(正準形式と拘束の質量の形、G = 1):h = −N²dt² + Λ²(dx + N^x dt)² で H = −P_r P_Λ/r + ΛP_Λ²/(2r²) + r r″/Λ − r r′Λ′/Λ² + r′²/(2Λ) − Λ/2 + H_m、H_x = P_r r′ − ΛP_Λ′ + P_W W′、H_m = P_W²/(4ℓ²Λ) + ℓ²W′²/Λ + ℓ²Λ(1 − W²)²/(2r²)。質量 M = P_Λ²/(2r) + (r/2)(1 − r′²/Λ²) は恒等的に M′ = −(r′/Λ)H_g − (P_Λ/(rΛ))H_x,g。したがって拘束は M′ = (r′/Λ)H_m + (P_Λ/(rΛ))P_W W′ と同値な形に書ける(物質の中身によらない)。x によらない場合は首の側の拘束(XV.9-K)に一致。正準形式の導出と拘束の代数が閉じることは外部(Kuchař 1994 ほか) | 球対称な EYM の全体 | EH + YM(正準形式) | 拘束は質量の式一本にまとまる | ダンベル | 完(外) | `can_mass_identity` `can_mass_constraint` `can_F` `can_ks_match` |
-| XV.13 | 理論の完成・段階 3(量子の方程式):球対称な部分の全体の Wheeler–DeWitt 方程式は Ĥ(x)Ψ[Λ, r, W] = 0、Ĥ_x(x)Ψ = 0(形式的。順序と正則化は未定)。この一組の拘束は、帽子の形を入れると H = −(3 sin²χ/2Ω)(Ω_η² + Ω² − ℓ²)(Friedmann の拘束、Ω の振動子)、x によらない場合は首の側の Klein–Gordon 方程式になる:帽子と首は一つの方程式の二つの断面。質量の変数では M′ = [r′(P_W²/(4ℓ²) + ℓ²W′²) + F P_M P_W W′]/(r′²/F − F P_M²) + r′ℓ²(1 − W²)²/(2r²)(F = 1 − 2M/r ≠ 0 のところ。首では F = 0 で使えない)。首の長さ L の共役は −r ṙ で、ΔL·Δ(r ṙ) ≥ ħ/2(G = 1):首の長さは不確定性原理に従う量子的な変数(不確定性関係そのものは外部) | 球対称な EYM の全体 | EH + YM(量子) | 帽子と首は一つの拘束の二つの断面 | ダンベル | 完(外) | `qs_kuchar_Lambda` `qs_kuchar_cross` `qs_neck_F` `qs_cap_H` `qs_cap_Hx` `qs_dtheta` `qs_dsigma` `qs_planewave_flat` `qs_length_pair` `qs_length_momentum` |
-| XV.14 | W を含む Wheeler–DeWitt 方程式の一般の解と、演算子の順序・正則化 | 球対称な EYM の全体 | EH + YM(量子) | — | ダンベル | 未着手 | — |
-| XV.15 | 有名な方程式の点検(1)Birkhoff、Schwarzschild、Reissner–Nordström:W² = 1 で場が消えると m_u = 0、切り口の上でも M′ = 0(質量は定数、|∇r|² = 1 − 2M/r)。W = 0 では M = m + ℓ²/(2r) が定数で F = 1 − 2M/r + ℓ²/r² | 球対称な EYM の全体 | EH + YM | 真空と電荷のある解は極限として出る | ダンベル | 完 | `fam_birkhoff_u` `fam_birkhoff_slice` `fam_rn_mass` |
-| XV.16 | 有名な方程式の点検(2)JT 重力:Φ = r²、W = 0 でポテンシャル U(Φ) = 2 − 2ℓ²/Φ。首 Φ = ℓ² で U = 0、U′ℓ² = 2 なので、Φ = ℓ²(1 + φ) の一次で作用は (ℓ²/4G)∫√−h R + (ℓ²/4G)∫√−h φ(R + 2/ℓ²)。位相の項の係数は πℓ²/G(極限ブラックホールのエントロピー、XIII.4-E と一致)。W は m²ℓ² = −1 の場で、Δ(Δ − 1) = −1 に実の解はない(首の不安定性) | 首の近く | EH + YM(縮約) | 首の近くは JT 重力 + 不安定な場 W | ダンベル | 完 | `fam_jt_U0` `fam_jt_slope` `fam_jt_coeff` `fam_jt_S0` `fam_jt_Wmass` `fam_no_real_dim` |
-| XV.17 | 有名な方程式の点検(3)熱力学:F = (r − r₊)(r − r₋)/r² の地平線での傾きは (r₊ − r₋)/r₊²。T = F′(r₊)/4π(周期の規則は外部)とすると Schwarzschild で 1/(8πM)、極限(首)で 0。M = (r₊ + ℓ²/r₊)/2 について第一法則 dM = T dS が S = πr₊² = A/4 で成り立つ。温度の規則をこの理論の中で導くことはしていない | RN の地平線 | EH + YM | 温度の規則を借りれば面積則とつながる | ダンベル | 完(外) | `fam_hawking_slope` `fam_schw_T` `fam_extremal_T` `fam_first_law` |
-| XV.18 | 有名な方程式の点検(4)S³ の上の YM の Hagedorn 温度:1 粒子の分配関数 (6x² − 2x³)/(1 − x)³ が 1 になるのは x = 2 − √3(分配関数の式は外部:Sundborg、Aharony ほか 2003)。帽子は ℝ × S³ の上の YM なので同じ式が当てはまる。転移の次数には触れない | 帽子(ℝ × S³) | YM(自由場) | x = 2 − √3 | ダンベル | 完(外) | `fam_hagedorn` |
-| XV.19 | 体積一定の条件:時間対称な切り口で体積 V = ∫A(s) ds(断面積の積分)。帽子二つで 2π²ℓ³、長さ L の首で 4πℓ²L なので V = 2π²ℓ³ + 4πℓ²L:体積を決めると首の長さが決まる(形の定理 XIII.4-B で残った唯一の自由度)。接合の断面積 4πℓ² は理論がすでに固定している。一方、体積は時間発展では保たれない(帽子の体積は cos³η に比例)。乗数で時間的に固定すると宇宙定数と同じ形の項になり、静的な帽子は Λ = 3/(4ℓ²)、Ω² = 2ℓ² で存在するが、その Λ では首の式 1/r² = Λ + ℓ²/r⁴ に実の解がない:体積一定は初期データの条件としては自然、力学の法則としては首と両立しない | ダンベルの全体 | EYM + 大域的な条件 | 体積が首の長さを決める | ダンベル | 完 | `vol_cap` `vol_total` `vol_neck_length` `vol_static_cap` `vol_no_neck` |
-| XV.20 | Dirac 場(1)帽子の上の方程式:質量のない Dirac 場は共形不変で、ℝ × S³ の上の問題になる。S³ = SU(2) の左不変な枠で D_λ = 2σ·(K + λT) + 3/2(等スピン 1/2、λ = 1/2 が帽子)。λ = 0 で自由なスペクトル ±(n + 3/2)。K = 0 の一重項(ヘッジホッグ)の固有値は 3/2 − 3λ = −(3/2)f で、帽子 f = 0 でちょうど 0:帽子はスファレロンで、フェルミオンのゼロモードをもつ。j = 1/2 では ±√3(演算子の形の導出は標準、外部) | 帽子(ℝ × S³) | Dirac + YM の背景 | 帽子にゼロモードが一つ | ダンベル | 完(外) | `fer_free_plus` `fer_free_minus` `fer_hedgehog` `fer_hedgehog_zero` `fer_triplet` `fer_j_half` |
-| XV.21 | Dirac 場(2)作用への追加と 2 次元への縮約:球対称な部分では、W に依存する質量 m = W/r をもつ 2 次元の Dirac 場になる(縮約の形は外部、規格化は要確認)。共形の枠で帽子は m = cot χ、首は m = 0。(−∂ + m)(∂ + m) = −∂² + m² − m′ で、m = cot χ のとき相方は −∂² − 1(自由):E² = k² − 1、k = 1 がゼロモード ψ = sin χ、k = 2 が ±√3(XV.20 の j = 1/2 と一致)。質量 W/r は赤道で符号を変えるので、ゼロモードは接合の球面に山をもつ(Jackiw–Rebbi 型)。首の上では定数 | 帽子・首 | Dirac + EYM(縮約) | E² = k² − 1、ゼロモードは接合に局在 | ダンベル | 完(外) | `fer_susy_factor` `fer_cap_partner` `fer_tower_d1` `fer_tower_d2` `fer_tower` `fer_zero_mode_cap` `fer_zero_mode_neck` |
-| XV.22 | Dirac 場(3)首の上のゼロモードと指数:首では W = 0 で、ゲージ場は等スピンの一方向の単極子。等スピン 1/2 の成分は電荷 q = ±1/2 をもち、S² の上の最低の準位は j = q − 1/2 = 0、縮退度 2q = 1(指数 1、Atiyah–Singer、外部)。各成分が AdS₂ の上の質量のない 2 次元のフェルミオンを一つ与え、XV.21 の m = 0 と合う | 首(AdS₂ × S²) | Dirac + YM の背景 | 指数 1、質量のない 2 次元のフェルミオン | ダンベル | 完(外) | `fer_monopole_index` |
-| XV.23 | Dirac 場(4)反作用を含む整合性:物質の源を A(r r_uv + r_u r_v + Ω/2 = A)、B(拘束 r_uu − ω_u r_u + B = 0)、D(ω_uv = −2r_uv/r − D)と置くと、保存則 r B_v + B r_v + A_u − ω_u A + r D r_u = 0 が成り立てば拘束は時間発展で保たれる。物質の中身によらない定理で、YM の源はこの保存則をみたす。フェルミオンの源が保存則をみたすことは運動方程式からの一般論(外部)で、成分での確認はしていない | 球対称な EYM + 物質 | EH + 物質 | 保存則があれば拘束は保たれる | ダンベル | 完 | `fer_constraint_prop` `fer_ym_conservation` |
-| XV.24 | 対称性を仮定しない定式化と、断面の形:2+2 分解 ds² = −2e^f du dv + r² q_AB(…)、det q = det γ。面積を変えない断面の形 q は楕円率 β と向き θ で書け(重力波の二つの偏極)、det q = 1、形の変化率の 2 乗は β̇² + sinh²(2β)θ̇²(形の空間は双曲平面)。拘束には r(β_u² + sinh²(2β)θ_u²) が W_u² と同じ符号で入る(ずれのない場合、Raychaudhuri の式は外部)。丸くない断面で軸に沿って面積が一定の首は回転する場合に存在し(極限 Kerr–Newman、面積 4π(Q² + 2a²) ≥ 4πQ²、等号は a = 0)、軸対称でない断面は剛性の定理で禁じられる(外部) | 一般の計量、回転する首 | EH + YM(2+2 分解) | 形 (β, θ) は重力波の偏極。丸くない首は回転する首 | ダンベル | 完(外) | `gen_unimodular` `gen_trace_free` `gen_shear` `gen_focusing` `gen_kn_area` `gen_kn_area_ge` `gen_kn_round_iff` |
-| XV.25 | 形の変動と体積一定・面積一定:体積の密度の変化率は Λ̇r² + 2Λrṙ = −N(rP_r + ΛP_Λ)(伸縮の生成子 D)。{Λr², D} = 3Λr²、{r², D} = 2r²:体積は D と、面積は P_r/(2r) と対になる。形 (β, θ) は体積にも面積にも現れない。光の方向に面積が一定なら拘束から β_u = 0、sinh(2β)θ_u = 0、W_u = 0:古典的には面積一定は何も動かさない。形の変化率の 2 乗の期待値が正なら面積は縮む向き(零点振動があるかぎり面積は厳密には一定でない) | ダンベルの全体 | EH + YM(正準形式、2+2 分解) | 面積一定 = 何も動かない。量子的には保てない | ダンベル | 完 | `sf_volume_rate` `sf_weight_volume` `sf_weight_area` `sf_area_const_rigid` `sf_quantum_focus` |
-| XV.26 | 垂直に切った断面積がどこでも一定(r = r₀)の時間対称な初期データ:拘束は W′² = (1 − ℓ²(1 − W²)²/r₀²)/(2ℓ²)。半径 r₀ は ℓ でなくてもよく、W の折り返しは W² = 1 + r₀/ℓ。r₀ = ℓ では W = 0(首)が不動点で、ほかに孤立した山 W = √2/cosh(x/ℓ) がある。r の時間の 2 階微分の符号を決める量は −2ℓ²W′² ≤ 0:W が軸に沿って変わるところでは面積は縮み始め、一定のままでいられるのは首だけ(周期解の存在は未形式化) | 半径一定の筒 | EYM(拘束) | 面積一定を保てるのは首だけ | ダンベル | 完 | `ca_constraint` `ca_turning` `ca_neck_fixed` `ca_soliton_deriv` `ca_soliton` `ca_collapse` |
-| XV.27 | 球対称な EYM–Dirac 系の整合性(成分での確認):共形ゲージで、フェルミオン a(右向き)、b(左向き)、質量 μ = Wν、ν ∝ e^{ω/2}/r。運動方程式 a_v = −iμb、b_u = −iμa。W、r、ω の式に B = 2Re(āb) の項が加わり、拘束に τ/r(τ = ½(a₂a₁_u − a₁a₂_u))が加わる。フェルミオン数の保存 ∂_v|a|² + ∂_u|b|² = 0、τ_v = (μ_uB − μB_u)/4、そしてこの系の源が XV.23 の保存則をみたすこと:Dirac 場を含めても拘束は保たれる。τ の係数はこの整合性から決まる(4 次元からこの 2 次元の作用への縮約は外部) | 球対称な EYM + Dirac | EH + YM + Dirac(縮約) | Dirac 場を入れても拘束は保たれる | ダンベル | 完 | `sc_number` `sc_B_u` `sc_tau_v` `sc_conservation` |
-| XV.28 | 熱力学(球対称):地平線の近くで r − r₊ = κρ²/2(κ = F′(r₊)/2)と置くと、ユークリッド化した計量 F dτ² + dr²/F は ρ²(κ dτ)² + dρ²。原点で滑らかである条件 κβ = 2π から β = 4π/F′、T = F′/(4π):温度の規則は幾何の条件になる(滑らかさを要請すること自体は外部の原理)。第二法則:見かけの地平線 r_v = 0 の上で、エネルギーの流入 B ≥ 0、r_uv < 0、r_u < 0 なら地平線に沿った半径の変化 (B/r_uv)r_u ≥ 0。第一法則と面積則は XV.17、第三法則(極限で T = 0)は首 | 地平線 | EH + 物質(球対称) | 温度は滑らかさの条件、面積は減らない | ダンベル | 完(外) | `sc_cone` `sc_cone_flat` `sc_temperature` `sc_second_law` |
-| XV.29 | 球対称な理論の入口のモジュール CFT.SphericalTheory:作用、正準形式、量子の方程式、有名な方程式、Dirac 場、熱力学、ダンベルの形と接合に関するモジュールを一つにまとめて読み込む。三つの運動方程式を一つの定理に束ねた | 球対称な EYM–Dirac の全体 | — | 一つの入口から読める | ダンベル | 完 | `spherical_field_equations` |
-| XV.10 | 量子重力の本体:YM の背景ではテンソルのモードがゲージ場のテンソルのモードと混ざる(非等方な応力)。その結合と、線形を超えた量子化 | 一般の計量 | EH + YM | — | ダンベル | 未着手 | — |
+| 項目 | 内容 | 運動学(部品・量) | 作用 | 力学(導いたもの) | 区分 | 判定 | 代表の Lean 定理 | 一つの定理 | 種類 |
+|---|---|---|---|---|---|---|---|---|---:|
+| XV.1 | 共形の枠の Einstein–Hilbert の密度は √g R = 6Ω² − 6Ω□̂Ω で Ω の 2 次式。共形平坦な部分では、重力は静的宇宙の上の自由場 Ω(運動項の符号は負)で、YM は共形不変なので Ω と直接は結合しない。両者をつなぐのは拘束(N±、M:全体の応力が 0)だけ | 静的宇宙 ℝ × S³ の上の Ω と W | EH + YM(共形の枠) | □̂Ω = Ω(線形)、拘束 = 全応力 0 | ダンベル | 部（主張が強い、旧:完（単一）、旧々:完(外)） | `oq_action_quadratic` | 有理式の恒等式。√g も R も型にない（2026-12-16 突き合わせ） | 公式1 |
+| XV.2 | 面積半径 r = Ω sin χ は平らな 2 次元の波動方程式 r_ηη = r_χχ の解(トレースの方程式と同値)。r = F(η + χ) − F(η − χ)、帽子は F = (ℓ/2) sin、首は r = ℓ(定数) | 面積半径 r(η, χ) | EH(トレース) | ダランベールの解 | ダンベル | 部（主張が強い） | `oq_radius_wave` `oq_cap_dalembert` | 波動方程式 r_ηη=r_χχ と首で r=ℓ 定数は部品にない（帽子の d’Alembert 形のみ） | 公式1・定理1 |
+| XV.3 | 両方の極で正則なら F は周期 2π。対蹠の写像 (η, χ) ↦ (η + π, π − χ) で Ω ↦ −Ω、計量 Ω²ĝ は不変:Ω = 0 の面(始まりと終わり)を越えると宇宙は対蹠の像として繰り返す(共形の時間で周期 π) | 静的宇宙の対蹠の写像 | EH(トレース) | 共形的に周期的な宇宙 | ダンベル | 部（推論欠落、旧:完） | `oq_periodic` `oq_antipodal` | 組立ては文章（部品2件、(b)推論欠落） | 定理2 |
+| XV.4 | 一様なモードの量子化(仮定を明示した形):Ω は質量 M = 3π/(2G)、振動数 1 の振動子(符号は負)で、エネルギー (M/2)ℓ² = n + ½ ⇔ ℓ² = (2n + 1)/M、つまり ℓ²/G = 4(n + ½)/(3π)。古典の拘束は ℓ² = 4πG/g²。YM 側を障壁の頂上の値 K とおけば g²/(4π) = 3π/(4n + 2)(半古典。固有値としての扱いは XII.8) | 一様なモード(振動数 1) | EH + YM(ミニ超空間) | ℓ² の量子化(Ω の振動子) | ダンベル | 部品完（旧:完（単一）） | `oq_quantized_of_coeff` `oq_energy_coeff` `oq_classical_scale` `oq_quantized_scale` `oc_omega_level` | 部分合成あり（エネルギー係数を量子化条件に代入して ℓ²/G と g²/(4π) を得る）。振動子の質量・振動数・符号、古典の拘束 ℓ²=4πG/g² は別部品で、見出し全体を述べる単一の定理はない | 定理4 |
+| XV.5 | 状態と境界条件:sl(2,ℝ) で不変な配位は r = Ω sin χ が定数(首)。極で r = 0(正則)なら恒等的に 0。正則な宇宙(帽子)は対称性で不変になれず、必ず軌道の上を動く。首は極が無限遠にある不変な配位 | 帽子と首 | EH + YM | 正則な宇宙は対称性を破る | ダンベル | 部（推論欠落、旧:完） | `oq_neck_unique` `oc_invariant_not_regular` | 組立ては文章（部品2件、(b)推論欠落） | 定理2 |
+| XV.6 | 残るゲージの対称性:共形平坦・球対称な部分で、座標の取り直しとして残るのは三つの共形 Killing ベクトルで、交換関係は so(2,1) ≅ sl(2,ℝ)([∂_η, ξ₁] = ξ₂、[∂_η, ξ₂] = −ξ₁、[ξ₁, ξ₂] = −∂_η)。sl(2,ℝ) は中心拡大をもたない(半単純、外部の定理)。局所的な拘束 N±、M は W を Ω から決めてしまい、線形の剛性(X.11)により局所の自由度を残さない | 三つの共形 Killing ベクトル | EH + YM(共形平坦な部分) | 残る対称性は sl(2,ℝ) | ダンベル | 部（主張が強い、旧:完（単一）、旧々:完(外)） | `oq_sl2_bracket` | 偏微分を手で入れた三角恒等式。ベクトル場の交換子は型にない（2026-12-16 突き合わせ） | 定理1 |
+| XV.7 | 首は sl(2,ℝ) で不変なただ一つの配位:Ω = ℓ/sin χ、W = 0 は三つの生成子すべてで δΩ = 0、δW = 0。逆に、静的で ξ₁ で不変な Ω は定数/sin χ だけ。帽子のゲージの対称性(静的宇宙の共形 Killing)は、ちょうど首 AdS₂ の等長変換。帽子は不変でなく、sl(2,ℝ) の軌道の上を動く | 首と帽子 | EH + YM | 首 = 不変な配位(真空にあたる)、帽子 = その上の軌道 | ダンベル | 部（推論欠落、旧:完） | `oq_neck_invariant` `oq_neck_unique` | 組立ては文章（部品2件、(b)推論欠落） | 定理2 |
+| XV.8 | すべてのモードの量子化の結論:球対称に縮約した重力の作用は r の自由な波動(符号は負)。共形平坦・球対称・磁気的な部分では、ゲージが Ω の k = 1、k = 2 と W の n = 0 の 3 つの振動子(位相空間の 6 次元 = 生成子 3 × 2)を除き、残りは拘束が禁じる(線形の剛性):局所の自由度はなく、この部分の量子論は自明(状態は一つ)。一様等方な部分(Ω と f)では Wheeler–DeWitt 方程式が厳密で、解は YM の固有関数と Ω の放物柱関数の積(Ω が時計、既知の構造)。結合定数は量子化されない | Ω と W のすべてのモード | EH + YM | 共形平坦な部分は量子論でも剛い。新しい数には共形平坦の外が要る | ダンベル | 部（推論欠落、旧:完(外)） | `ol_reduced_action` `ol_gauge_k2` `ol_gauge_count` | 組立ては文章（部品3件、(b)推論欠落） | 定理2・計算1 |
+| XV.9 | 共形平坦の外の線形の量子化(重力波):帽子の幾何(a″ = −a)の上で、非等方な応力の摂動がないとき、テンソルの摂動 h″ + 2(a′/a)h′ + (n² − 1)h = 0 は μ = a h で μ″ = −n²μ。共形時間で整数の振動数 n ≥ 3 の調和振動子(縮退度 2(n² − 4))で、Fock 空間による量子化ができる。Ω(振動数 1、符号は負)、YM(√((n+2)² − 3))と並ぶ三つ目の系列(テンソルの調和関数の固有値は外部) | 帽子の上のテンソルのモード | EH(二次まで) | 重力波は整数の振動数の振動子 | ダンベル | 部（推論欠落、旧:完(外)） | `os_graviton` `os_graviton_count` | 組立ては文章（部品2件、(b)推論欠落） | 定理1・計算1 |
+| XV.9-K | 首の側の量子重力の方程式(Kantowski–Sachs 型のミニ超空間 a(t)、r(t)、W(t)):拘束は −p_a p_r/(2r) + a p_a²/(4r²) + p_W²/(8ℓ²a) = c² a(1 − ℓ²(1 − W²)²/r²) で、p_r について 1 次(r が時計)。W = 0 の部分は σ = a²r/2、θ = −(r + ℓ²/r)/2 で ∂_σ∂_θΨ = −4c²Ψ(平坦な 2 次元の Klein–Gordon、厳密に解ける。演算子の順序を一つ選んだ場合)。反転 r → ℓ²/r、a → a r/ℓ は対称性で、θ ≤ −ℓ、等号は r = ℓ だけ:首はミニ超空間の折り目にあり、波動関数は反転について偶か奇かの境界条件を要する。W の方向は W = 0 で逆さの振動子(首の不安定性 XI.1 の量子版)。RN の内部の KS 型の WDW は先行研究がある(要確認) | 首と RN の内部 | EH + YM(ミニ超空間) | 首はミニ超空間の折り目 | ダンベル | 部品完 | `ks_hamiltonian` `ks_rn` `ks_hj` `ks_hj_solves` `ks_inversion_theta` `ks_inversion_sigma` `ks_fold_id` `ks_fold_le` `ks_fold_eq` `ks_inverted` | KS ミニ超空間の部品10件の列挙。単一の主張への組立てなし | 公式7・定理3 |
+| XV.9-I | 反転 r → ℓ²/r、a → a r/ℓ の古典的な作用:KS の運動項は −(ℓ³/r³) 倍、ポテンシャルは −(r³/ℓ³) 倍。ラプスを N → Nℓ³/r³ と取り直すと作用は符号だけ変わるので、解は解に写る(RN の内部では二つの地平線の入れ替え)。W ≠ 0 では成り立たず、W = 0 の部分だけの対称性。sl(2,ℝ) との関係は KS の切り方では問いとして立たない | 首と RN の内部 | EH + YM(ミニ超空間) | 反転は作用の符号を変える対称性 | ダンベル | 部品完（旧:完（単一）） | `id_inversion_action_sign` `id_inv_kinetic` `id_inv_potential` | 部分合成あり（運動項とポテンシャルのスケーリングをラプスの取り直しで合成し、作用の符号反転を得る）。解が解に写ること、地平線の入れ替え、W≠0 で成り立たないことはこの定理には含まれない | 公式2 |
+| XV.10-T | 重力波とゲージ場の混合の選択則:S³ = SU(2) の上で TT テンソルは SU(2)_L × SU(2)_R の表現 (j ± 1, j ∓ 1)(個数 2(n² − 4)、n = 2j + 1)。背景の YM は SU(2)_L と、SU(2)_R とゲージの対角の部分で不変で、ゲージ場の摂動は同じ量子数の多重項をちょうど一つずつ含む:混合はヘリシティごとに 2 × 2。パリティは f → −f にあたり、帽子 f = 0 はパリティで不変なので、帽子の上では左右のヘリシティに差は出ない(f ≠ 0 に転がると差が出る)。結合の強さは未計算(表現の分解は外部) | 帽子の上のテンソルのモード | EH + YM(二次まで) | 混合は一対一、帽子では左右対称 | ダンベル | 部（推論欠落、旧:完(外)） | `id_tt_count` `id_parity` `id_even` | 組立ては文章（部品3件、(b)推論欠落） | 公式3 |
+| XV.11 | 理論の完成・段階 1(作用 → 運動方程式):球対称な EYM の縮約した作用 S = (1/4G)∫d²x √−h { r²R_h + 2(∇r)² + 2 − 4ℓ²(∇W)² − 2ℓ²(1 − W²)²/r² }。共形ゲージで ω、W、r について変分した三つの Euler–Lagrange の式は、Goursat の形の三つの運動方程式で 0 になる。拘束は h_uu、h_vv の変分で、運動方程式で保たれる(既存の constraint_prop_u)。変分の計算そのものは手計算(標準) | 球対称な EYM の全体 | EH + YM(縮約) | 一つの作用から運動方程式が出る | ダンベル | 部（推論欠落、旧:完(外)） | `can_el_Om_of` `can_el_W_of` `can_el_r_of` | 組立ては文章（部品3件、(b)推論欠落） | 定理3 |
+| XV.12 | 理論の完成・段階 2(正準形式と拘束の質量の形、G = 1):h = −N²dt² + Λ²(dx + N^x dt)² で H = −P_r P_Λ/r + ΛP_Λ²/(2r²) + r r″/Λ − r r′Λ′/Λ² + r′²/(2Λ) − Λ/2 + H_m、H_x = P_r r′ − ΛP_Λ′ + P_W W′、H_m = P_W²/(4ℓ²Λ) + ℓ²W′²/Λ + ℓ²Λ(1 − W²)²/(2r²)。質量 M = P_Λ²/(2r) + (r/2)(1 − r′²/Λ²) は恒等的に M′ = −(r′/Λ)H_g − (P_Λ/(rΛ))H_x,g。したがって拘束は M′ = (r′/Λ)H_m + (P_Λ/(rΛ))P_W W′ と同値な形に書ける(物質の中身によらない)。x によらない場合は首の側の拘束(XV.9-K)に一致。正準形式の導出と拘束の代数が閉じることは外部(Kuchař 1994 ほか) | 球対称な EYM の全体 | EH + YM(正準形式) | 拘束は質量の式一本にまとまる | ダンベル | 部（推論欠落、旧:完(外)） | `can_mass_identity` `can_mass_constraint` `can_F` `can_ks_match` | 組立ては文章（部品4件、(b)推論欠落） | 公式3・定理1 |
+| XV.13 | 理論の完成・段階 3(量子の方程式):球対称な部分の全体の Wheeler–DeWitt 方程式は Ĥ(x)Ψ[Λ, r, W] = 0、Ĥ_x(x)Ψ = 0(形式的。順序と正則化は未定)。この一組の拘束は、帽子の形を入れると H = −(3 sin²χ/2Ω)(Ω_η² + Ω² − ℓ²)(Friedmann の拘束、Ω の振動子)、x によらない場合は首の側の Klein–Gordon 方程式になる:帽子と首は一つの方程式の二つの断面。質量の変数では M′ = [r′(P_W²/(4ℓ²) + ℓ²W′²) + F P_M P_W W′]/(r′²/F − F P_M²) + r′ℓ²(1 − W²)²/(2r²)(F = 1 − 2M/r ≠ 0 のところ。首では F = 0 で使えない)。首の長さ L の共役は −r ṙ で、ΔL·Δ(r ṙ) ≥ ħ/2(G = 1):首の長さは不確定性原理に従う量子的な変数(不確定性関係そのものは外部) | 球対称な EYM の全体 | EH + YM(量子) | 帽子と首は一つの拘束の二つの断面 | ダンベル | 部（推論欠落、旧:完(外)） | `qs_kuchar_Lambda` `qs_kuchar_cross` `qs_neck_F` `qs_cap_H` `qs_cap_Hx` `qs_dtheta` `qs_dsigma` `qs_planewave_flat` `qs_length_pair` `qs_length_momentum` | 組立ては文章（部品10件、(b)推論欠落） | 定理5・公式5 |
+| XV.14 | W を含む Wheeler–DeWitt 方程式の一般の解と、演算子の順序・正則化 | 球対称な EYM の全体 | EH + YM(量子) | — | ダンベル | 未着手 | — | なし（未着手） | ― |
+| XV.15 | 有名な方程式の点検(1)Birkhoff、Schwarzschild、Reissner–Nordström:W² = 1 で場が消えると m_u = 0、切り口の上でも M′ = 0(質量は定数、\|∇r\|² = 1 − 2M/r)。W = 0 では M = m + ℓ²/(2r) が定数で F = 1 − 2M/r + ℓ²/r² | 球対称な EYM の全体 | EH + YM | 真空と電荷のある解は極限として出る | ダンベル | 部（推論欠落、旧:完） | `fam_birkhoff_u` `fam_birkhoff_slice` `fam_rn_mass` | 組立ては文章（部品3件、(b)推論欠落） | 定理2・公式1 |
+| XV.16 | 有名な方程式の点検(2)JT 重力:Φ = r²、W = 0 でポテンシャル U(Φ) = 2 − 2ℓ²/Φ。首 Φ = ℓ² で U = 0、U′ℓ² = 2 なので、Φ = ℓ²(1 + φ) の一次で作用は (ℓ²/4G)∫√−h R + (ℓ²/4G)∫√−h φ(R + 2/ℓ²)。位相の項の係数は πℓ²/G(極限ブラックホールのエントロピー、XIII.4-E と一致)。W は m²ℓ² = −1 の場で、Δ(Δ − 1) = −1 に実の解はない(首の不安定性) | 首の近く | EH + YM(縮約) | 首の近くは JT 重力 + 不安定な場 W | ダンベル | 部（推論欠落、旧:完） | `fam_jt_U0` `fam_jt_slope` `fam_jt_coeff` `fam_jt_S0` `fam_jt_Wmass` `fam_no_real_dim` | 組立ては文章（部品6件、(b)推論欠落） | 定理3・公式3 |
+| XV.17 | 有名な方程式の点検(3)熱力学:F = (r − r₊)(r − r₋)/r² の地平線での傾きは (r₊ − r₋)/r₊²。T = F′(r₊)/4π(周期の規則は外部)とすると Schwarzschild で 1/(8πM)、極限(首)で 0。M = (r₊ + ℓ²/r₊)/2 について第一法則 dM = T dS が S = πr₊² = A/4 で成り立つ。温度の規則をこの理論の中で導くことはしていない | RN の地平線 | EH + YM | 温度の規則を借りれば面積則とつながる | ダンベル | 部（推論欠落、旧:完(外)） | `fam_hawking_slope` `fam_schw_T` `fam_extremal_T` `fam_first_law` | 組立ては文章（部品4件、(b)推論欠落） | 定理3・公式1 |
+| XV.18 | 有名な方程式の点検(4)S³ の上の YM の Hagedorn 温度:1 粒子の分配関数 (6x² − 2x³)/(1 − x)³ が 1 になるのは x = 2 − √3(分配関数の式は外部:Sundborg、Aharony ほか 2003)。帽子は ℝ × S³ の上の YM なので同じ式が当てはまる。転移の次数には触れない | 帽子(ℝ × S³) | YM(自由場) | x = 2 − √3 | ダンベル | 部（推論欠落、旧:完（単一）、旧々:完(外)） | `hagedorn_unique` `hagedorn_below` `hagedorn_above` `fam_hagedorn` | `CFT.Reinforce.hagedorn_unique`：(0,1) で z = 1 となる x は 2 − √3 ただ一つ、前後で z < 1・z > 1（2026-12-16 突き合わせで補強）。分配関数の式は入力 | 計算1 |
+| XV.19 | 体積一定の条件:時間対称な切り口で体積 V = ∫A(s) ds(断面積の積分)。帽子二つで 2π²ℓ³、長さ L の首で 4πℓ²L なので V = 2π²ℓ³ + 4πℓ²L:体積を決めると首の長さが決まる(形の定理 XIII.4-B で残った唯一の自由度)。接合の断面積 4πℓ² は理論がすでに固定している。一方、体積は時間発展では保たれない(帽子の体積は cos³η に比例)。乗数で時間的に固定すると宇宙定数と同じ形の項になり、静的な帽子は Λ = 3/(4ℓ²)、Ω² = 2ℓ² で存在するが、その Λ では首の式 1/r² = Λ + ℓ²/r⁴ に実の解がない:体積一定は初期データの条件としては自然、力学の法則としては首と両立しない | ダンベルの全体 | EYM + 大域的な条件 | 体積が首の長さを決める | ダンベル | 部（推論欠落、旧:完） | `vol_cap` `vol_total` `vol_neck_length` `vol_static_cap` `vol_no_neck` | 組立ては文章（部品5件、(b)推論欠落） | 定理4・公式1 |
+| XV.20 | Dirac 場(1)帽子の上の方程式:質量のない Dirac 場は共形不変で、ℝ × S³ の上の問題になる。S³ = SU(2) の左不変な枠で D_λ = 2σ·(K + λT) + 3/2(等スピン 1/2、λ = 1/2 が帽子)。λ = 0 で自由なスペクトル ±(n + 3/2)。K = 0 の一重項(ヘッジホッグ)の固有値は 3/2 − 3λ = −(3/2)f で、帽子 f = 0 でちょうど 0:帽子はスファレロンで、フェルミオンのゼロモードをもつ。j = 1/2 では ±√3(演算子の形の導出は標準、外部) | 帽子(ℝ × S³) | Dirac + YM の背景 | 帽子にゼロモードが一つ | ダンベル | 部（推論欠落、旧:完(外)） | `fer_free_plus` `fer_free_minus` `fer_hedgehog` `fer_hedgehog_zero` `fer_triplet` `fer_j_half` | 組立ては文章（部品6件、(b)推論欠落） | 公式4・計算1・定理1 |
+| XV.21 | Dirac 場(2)作用への追加と 2 次元への縮約:球対称な部分では、W に依存する質量 m = W/r をもつ 2 次元の Dirac 場になる(縮約の形は外部、規格化は要確認)。共形の枠で帽子は m = cot χ、首は m = 0。(−∂ + m)(∂ + m) = −∂² + m² − m′ で、m = cot χ のとき相方は −∂² − 1(自由):E² = k² − 1、k = 1 がゼロモード ψ = sin χ、k = 2 が ±√3(XV.20 の j = 1/2 と一致)。質量 W/r は赤道で符号を変えるので、ゼロモードは接合の球面に山をもつ(Jackiw–Rebbi 型)。首の上では定数 | 帽子・首 | Dirac + EYM(縮約) | E² = k² − 1、ゼロモードは接合に局在 | ダンベル | 部（推論欠落、旧:完(外)） | `fer_susy_factor` `fer_cap_partner` `fer_tower_d1` `fer_tower_d2` `fer_tower` `fer_zero_mode_cap` `fer_zero_mode_neck` | 組立ては文章（部品7件、(b)推論欠落） | 定理5・公式2 |
+| XV.22 | Dirac 場(3)首の上のゼロモードと指数:首では W = 0 で、ゲージ場は等スピンの一方向の単極子。等スピン 1/2 の成分は電荷 q = ±1/2 をもち、S² の上の最低の準位は j = q − 1/2 = 0、縮退度 2q = 1(指数 1、Atiyah–Singer、外部)。各成分が AdS₂ の上の質量のない 2 次元のフェルミオンを一つ与え、XV.21 の m = 0 と合う | 首(AdS₂ × S²) | Dirac + YM の背景 | 指数 1、質量のない 2 次元のフェルミオン | ダンベル | 部（推論欠落、旧:完（単一）/完(外)） | `fer_monopole_index` | 算術のみ（j=q−1/2=0、2q=1）。指数そのものは外部入力（Atiyah–Singer）で、ゼロモードの存在は部品の連言では供給されない | 計算1 |
+| XV.23 | Dirac 場(4)反作用を含む整合性:物質の源を A(r r_uv + r_u r_v + Ω/2 = A)、B(拘束 r_uu − ω_u r_u + B = 0)、D(ω_uv = −2r_uv/r − D)と置くと、保存則 r B_v + B r_v + A_u − ω_u A + r D r_u = 0 が成り立てば拘束は時間発展で保たれる。物質の中身によらない定理で、YM の源はこの保存則をみたす。フェルミオンの源が保存則をみたすことは運動方程式からの一般論(外部)で、成分での確認はしていない | 球対称な EYM + 物質 | EH + 物質 | 保存則があれば拘束は保たれる | ダンベル | 部品完（旧:完（単一）） | `fer_ym_constraint_prop` `fer_constraint_prop` `fer_ym_conservation` | 部分合成あり（YM の源の保存則を拘束伝播に代入）。フェルミオンの源が保存則をみたすことは含まれず、見出し全体を述べる単一の定理はない | 定理2 |
+| XV.24 | 対称性を仮定しない定式化と、断面の形:2+2 分解 ds² = −2e^f du dv + r² q_AB(…)、det q = det γ。面積を変えない断面の形 q は楕円率 β と向き θ で書け(重力波の二つの偏極)、det q = 1、形の変化率の 2 乗は β̇² + sinh²(2β)θ̇²(形の空間は双曲平面)。拘束には r(β_u² + sinh²(2β)θ_u²) が W_u² と同じ符号で入る(ずれのない場合、Raychaudhuri の式は外部)。丸くない断面で軸に沿って面積が一定の首は回転する場合に存在し(極限 Kerr–Newman、面積 4π(Q² + 2a²) ≥ 4πQ²、等号は a = 0)、軸対称でない断面は剛性の定理で禁じられる(外部) | 一般の計量、回転する首 | EH + YM(2+2 分解) | 形 (β, θ) は重力波の偏極。丸くない首は回転する首 | ダンベル | 部（推論欠落、旧:完(外)） | `gen_unimodular` `gen_trace_free` `gen_shear` `gen_focusing` `gen_kn_area` `gen_kn_area_ge` `gen_kn_round_iff` | 組立ては文章（部品7件、(b)推論欠落） | 公式4・定理3 |
+| XV.25 | 形の変動と体積一定・面積一定:体積の密度の変化率は Λ̇r² + 2Λrṙ = −N(rP_r + ΛP_Λ)(伸縮の生成子 D)。{Λr², D} = 3Λr²、{r², D} = 2r²:体積は D と、面積は P_r/(2r) と対になる。形 (β, θ) は体積にも面積にも現れない。光の方向に面積が一定なら拘束から β_u = 0、sinh(2β)θ_u = 0、W_u = 0:古典的には面積一定は何も動かさない。形の変化率の 2 乗の期待値が正なら面積は縮む向き(零点振動があるかぎり面積は厳密には一定でない) | ダンベルの全体 | EH + YM(正準形式、2+2 分解) | 面積一定 = 何も動かない。量子的には保てない | ダンベル | 部（主張が強い、旧:完） | `sf_volume_rate` `sf_weight_volume` `sf_weight_area` `sf_area_const_rigid` `sf_quantum_focus` | 組立ては文章（部品5件、(c)主張が強い） | 公式3・定理2 |
+| XV.26 | 垂直に切った断面積がどこでも一定(r = r₀)の時間対称な初期データ:拘束は W′² = (1 − ℓ²(1 − W²)²/r₀²)/(2ℓ²)。半径 r₀ は ℓ でなくてもよく、W の折り返しは W² = 1 + r₀/ℓ。r₀ = ℓ では W = 0(首)が不動点で、ほかに孤立した山 W = √2/cosh(x/ℓ) がある。r の時間の 2 階微分の符号を決める量は −2ℓ²W′² ≤ 0:W が軸に沿って変わるところでは面積は縮み始め、一定のままでいられるのは首だけ(周期解の存在は未形式化) | 半径一定の筒 | EYM(拘束) | 面積一定を保てるのは首だけ | ダンベル | 部（主張が強い、旧:完） | `ca_constraint` `ca_turning` `ca_neck_fixed` `ca_soliton_deriv` `ca_soliton` `ca_collapse` | 組立ては文章（部品6件、(c)主張が強い） | 定理4・公式2 |
+| XV.27 | 球対称な EYM–Dirac 系の整合性(成分での確認):共形ゲージで、フェルミオン a(右向き)、b(左向き)、質量 μ = Wν、ν ∝ e^{ω/2}/r。運動方程式 a_v = −iμb、b_u = −iμa。W、r、ω の式に B = 2Re(āb) の項が加わり、拘束に τ/r(τ = ½(a₂a₁_u − a₁a₂_u))が加わる。フェルミオン数の保存 ∂_v\|a\|² + ∂_u\|b\|² = 0、τ_v = (μ_uB − μB_u)/4、そしてこの系の源が XV.23 の保存則をみたすこと:Dirac 場を含めても拘束は保たれる。τ の係数はこの整合性から決まる(4 次元からこの 2 次元の作用への縮約は外部) | 球対称な EYM + Dirac | EH + YM + Dirac(縮約) | Dirac 場を入れても拘束は保たれる | ダンベル | 部（推論欠落、旧:完） | `sc_number` `sc_B_u` `sc_tau_v` `sc_conservation` | 組立ては文章（部品4件、(b)推論欠落） | 定理3・公式1 |
+| XV.28 | 熱力学(球対称):地平線の近くで r − r₊ = κρ²/2(κ = F′(r₊)/2)と置くと、ユークリッド化した計量 F dτ² + dr²/F は ρ²(κ dτ)² + dρ²。原点で滑らかである条件 κβ = 2π から β = 4π/F′、T = F′/(4π):温度の規則は幾何の条件になる(滑らかさを要請すること自体は外部の原理)。第二法則:見かけの地平線 r_v = 0 の上で、エネルギーの流入 B ≥ 0、r_uv < 0、r_u < 0 なら地平線に沿った半径の変化 (B/r_uv)r_u ≥ 0。第一法則と面積則は XV.17、第三法則(極限で T = 0)は首 | 地平線 | EH + 物質(球対称) | 温度は滑らかさの条件、面積は減らない | ダンベル | 部（推論欠落、旧:完(外)） | `sc_cone` `sc_cone_flat` `sc_temperature` `sc_second_law` | 組立ては文章（部品4件、(b)推論欠落） | 公式2・定理2 |
+| XV.29 | 球対称な理論の入口のモジュール CFT.SphericalTheory:作用、正準形式、量子の方程式、有名な方程式、Dirac 場、熱力学、ダンベルの形と接合に関するモジュールを一つにまとめて読み込む。三つの運動方程式を一つの定理に束ねた | 球対称な EYM–Dirac の全体 | — | 一つの入口から読める | ダンベル | 部品完（旧:完（単一）） | `spherical_field_equations` | 入口モジュールと三つの運動方程式の束ね。見出しはモジュールの構成であり、それを述べる単一の定理はない | 定理1 |
+| XV.10 | 量子重力の本体:YM の背景ではテンソルのモードがゲージ場のテンソルのモードと混ざる(非等方な応力)。その結合と、線形を超えた量子化 | 一般の計量 | EH + YM | — | ダンベル | 未着手 | — | なし（未着手） | ― |

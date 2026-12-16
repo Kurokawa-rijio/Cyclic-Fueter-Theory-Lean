@@ -27,7 +27,7 @@
   角から離して取らなければならない。角は対応仮説にとって特異な点であり、
   対応は角の外側の領域の問題であることが、明示計算で固定された。
 
-  恒等式の定数は sympy による明示計算（`/tmp/check_corner_S.py`）でも照合済み。
+  恒等式の定数は sympy による明示計算（検証スクリプト）でも照合済み。
 -/
 import CFT.Spherical.WedgeHorizonDefectSource
 import CFT.Spherical.WedgeCornerConditions

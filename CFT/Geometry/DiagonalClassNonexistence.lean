@@ -16,8 +16,8 @@
     3. σ₂ 一定から e1 = e2 = e3 = e4 = 0
     4. 代数的証明書 Δ² = c1·e1 + c2·e2 + c3·e3 + c4·e4(cert)
   証明書の求め方:系は重み (α,β,A,B) = (1,1,2,2) で斉次なので、重み 14 の成分だけで
-  195 未知数の線形方程式を解いた(aux/diag/mac.py)。sympy の Gröbner 基底 {1} の
-  判定(Z14/z4_diag3.py、4 階で {1})の Lean で検証可能な形。
+  195 未知数の線形方程式を解いた(検証スクリプト)。sympy の Gröbner 基底 {1} の
+  判定(検証スクリプト、4 階で {1})の Lean で検証可能な形。
 -/
 import CFT.Foundations.Basic
 
@@ -40,7 +40,7 @@ def sig2 (a b A B : ℝ) : ℝ :=
 def Delta (a b A B : ℝ) : ℝ :=
   a * (lt a b A B - lx a b A B) * (lt a b A B - ly a b A B) * (lx a b A B - ly a b A B)
 
--- 自動生成:aux/diag/gen_lean.py(証明書は aux/diag/mac.py の重み付き Macaulay 行列で求めた)
+-- 自動生成:検証スクリプト(証明書は 検証スクリプト の重み付き Macaulay 行列で求めた)
 /-- e1 = D^1 σ₂(流れに沿った 1 階微分) -/
 def e1 (a b A B : ℝ) : ℝ := (1)*a^4*b + (-1)*a^3*b^2 + (-1)*a^2*b^3 + (2)*a^2*b*A + (-2)*a^2*b*B + (1)*a*b^4 + (-2)*a*b^2*A + (2)*a*b^2*B + (1)*a*B^2 + (1)*b*A^2
 

@@ -1,5 +1,5 @@
 /-
-  Cartan–Einstein の残り:捩れ、Lorentz 符号、座標との対応(2026-11-18)
+  Cartan–Einstein の残り:捩れ、Lorentz 符号、座標との対応
 
   A. 接続の変分と捩れ(正規直交枠 e = δ の点、4 次元)
     * `torsion_contraction`:K^μ_cd = Σ_{aνρb} ε_{μνρb} ε_{abcd} T^a_νρ(接続 ω^{cd} の Euler–Lagrange の式を

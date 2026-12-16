@@ -2,7 +2,7 @@
   命題集 `LEAN_GAP_TREES.md` 12-8（Ω のゼロの位数と結合 A の発散による
   くさび解の分類）の (b) 対応仮説の証明への一段：
 
-  **残余 R = 0 の判定（第一段）と角での ∂_v S の明示計算**。前段
+  **残余 R = 0 の判定（一段）と角での ∂_v S の明示計算**。前段
   （`WedgeHorizonDefectSourceDerivClosed`）では ∂_v S の閉形
     ∂_v S = (Ω_v/Ω)·S + R
   が証明され、S = 0 の点では ∂_v S = R になることが示された。ここでは
@@ -22,12 +22,12 @@
   （`defectSource_deriv_v_eq_zero_of_source_zero_and_remainder_zero`）
   も証明する。S = 0 の v 方向への伝播の第一歩である。
 
-  RN への特殊化の係数（`/tmp/check_R_coeffs.py` で確認）：非極端では
+  RN への特殊化の係数（検証スクリプト で確認）：非極端では
   C1・C2・C3・B1|_{W=0} は (r−r₊)・(r−r₋) を分母に持つ巨大な有理式に
   なり、きれいな因数分解はない。極端（r₊ = r₋）では
   C3 = 2(2r−r₊)/(r−r₊)、C2 = −2(r² + r·r₊ − r₊²)/(r−r₊)²、
   C1 = 2(3r³ + 3r²r₊ − 7r·r₊² + 3r₊³)/(r−r₊)³ と簡潔になる。
-  RN 版の係数解析は重い段として次回以降に残す。
+  RN 版の係数解析は重い段として残りとする。
 -/
 import CFT.Spherical.WedgeHorizonDefectSourceDerivClosed
 import CFT.Spherical.WedgeHorizonDefectCorner

@@ -1,5 +1,5 @@
 /-
-  BPS 単極子(Prasad–Sommerfield 解)と Langevin の常磁性体(2026-11-14、命題 Q9)
+  BPS 単極子(Prasad–Sommerfield 解)と Langevin の常磁性体(命題 Q9)
 
   球面上で向きを変える一本の古典スピン(磁場 x)の分配関数は Z(x) = ½∫_{-1}^{1} e^{xu} du = sinh x / x。
   Prasad–Sommerfield 解は W = x / sinh x、h = coth x − 1/x。

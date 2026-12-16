@@ -2,7 +2,7 @@ import Mathlib
 import CFT.Quantum.MinisuperspaceVariation
 
 /-!
-  命題集 `LEAN_GAP_TREES.md` 1-1（2026-11-16）：変分の方法の固定。
+  命題集 `LEAN_GAP_TREES.md` 1-1：変分の方法の固定。
 
   以後の葉はすべてこの流儀で書く：一般の変分計算は作らず、1 パラメータ族
   `F : ℝ → ℝ`（`ε` が変分パラメータ）に対する `ε = 0` での微分

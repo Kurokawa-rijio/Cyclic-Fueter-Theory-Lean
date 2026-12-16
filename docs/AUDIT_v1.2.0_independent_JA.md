@@ -132,7 +132,7 @@ Cartan–Palatini・枠と座標・線形化重力・Bianchi の係数(−4、�
 - 場所:README(190 行)、CI のステップ名「Axiom audit (every theorem)」(`.github/workflows/lean.yml` 42 行)。
 - 何が問題か:`CFT.lean` が取り込むのに `Audit.lean` が取り込まないモジュールが 56 本あった。
   - 1 本は Basic で、定理は 0 件。
-  - 残りは主に v1.1.1 の light closures(WDW、RN、Schwarzschild、4-13 の角条件、Muse 側の
+  - 残りは主に v1.1.1 の light closures(WDW、RN、Schwarzschild、4-13 の角条件、別系統の
     WedgeIterationMap・WedgeRhsLipschitz・WedgeC1Norm・WedgeDerivContraction など)と、
     今回の WedgeC1Contraction。
   - 合計 537 件の公開定理に `#print axioms` の行が無かった。
@@ -358,5 +358,5 @@ Cartan–Palatini・枠と座標・線形化重力・Bianchi の係数(−4、�
 どれもコメント・文書・スクリプトの変更だけです。定理の文・定義・証明は変えていません。
 push・PR・CI の起動・main への取り込み・ブランチの削除はしていません。
 
-- worktree:`/home/claude/cyclic-fueter-theory-lean/.claude/worktrees/agent-a9af225393a08b909`
+- worktree:（当時の作業用 worktree。絶対パスは除去した）
 - ブランチ:`audit-v1.2.0`(`release-v1.2.0` の f1167e7 から分岐)

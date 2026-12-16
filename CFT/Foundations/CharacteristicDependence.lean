@@ -1,5 +1,5 @@
 /-
-  命題集 `LEAN_GAP_TREES.md` 4-8(データへの連続依存性)の本体:半線形の特性初期値問題(2026-11-18)
+  命題集 `LEAN_GAP_TREES.md` 4-8(データへの連続依存性)の本体:半線形の特性初期値問題
 
   4-7 の一意性(`CharacteristicUniqueness.char_uniqueness`)を、辺の上の値が 0 でない場合に広げる。
   * `char_gronwall_inhom`:f ≤ D + K(∫_0^v f + ∫_0^u f) なら f(u,v) ≤ 2D e^{4K′(u+v)}(K′ = max K 1)。

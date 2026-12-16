@@ -6,12 +6,12 @@
   そのような Y は 0 しかない(SU(2) に U(1) 部分群(最大トーラス)はあるが、それは SU(2) と可換ではない)。
     * center_pure_trivial:純虚四元数 x が i と j と可換なら x = 0(su(2) の中心は 0)
     * no_mixing:Y = 0 なら Q = T₃ で、sin²θ_W = Tr T₃²/Tr Q² = 1(混合なし)
-  N1-break(解消の代数的な部分、n1_break.py):
+  N1-break(解消の代数的な部分、検証スクリプト):
     * U(p) = (m − iσ·p)/E は SU(2) の元(U_unitary, U_det)で、U(−p) = U(p)⁻¹(U_parity)
     * 反転 X ↦ X⁻¹ は左右の作用を交換する(inversion_swaps)
     * 左乗法と右乗法は可換(left_right_commute)→ SU(2)_L × SU(2)_R
     * 電荷 Q = T₃L + T₃R + X、Y = T₃R + X、X = (B−L)/2(X の値は入力:
-      レプトン −1/2、クォーク 1/6。Spin(10) の 16 の複素構造からの導出は n1h.py の数値計算のみ)
+      レプトン −1/2、クォーク 1/6。Spin(10) の 16 の複素構造からの導出は 検証スクリプト の数値計算のみ)
     * 一世代の電荷は標準模型と一致(charges_*)
     * sin²θ_W = Tr T₃L² / Tr Q² = 3/8(一世代全体)、1/4(レプトンだけ)
     * 標準模型の一世代(左手 Weyl)でゲージ anomaly が相殺(anomaly_*)、SU(2) 二重項は 4 個(偶数)

@@ -7,7 +7,7 @@
 
   Ψ(a, b) = A(b) e^{i a σ(b)/ħ}(S = aσ は Hamilton–Jacobi の解の形)について、
   実際の偏微分(HasDerivAt)を使って
-    Ĥ Ψ = e^{iaσ/ħ} · ( A · HJ(a, b) + (iħ b/2c)(σ A′ + σ′ A) )        (`wkb_identity`)
+    Ĥ Ψ = e^{iaσ/ħ} · (A · HJ(a, b) + (iħ b/2c)(σ A′ + σ′ A))        (`wkb_identity`)
   HJ(a, b) = (aσ² − 2abσσ′)/(4c) − c a (b² − ℓ²) = b² Hfun(a, b, σ, aσ′)。
   * ħ⁰:Hamilton–Jacobi 方程式、ħ¹:輸送方程式 σA′ + σ′A = 0(A = 1/σ)。ħ² 以上の項はない。
     したがって WKB の級数は 1 次で終わり、Ψ = e^{iaσ/ħ}/σ は誤差のない厳密解(`wdw_exact_sqrt`)。

@@ -1,6 +1,6 @@
 /-
   命題集 `LEAN_GAP_TREES.md` 5-8（波動関数の境界条件）の残り：波束版 Ψ_f の非消滅、
-  一般の重み g への拡張（第十六段）。
+  一般の重み g への拡張（十六段）。
 
   第十五段で、一般の重みの波束が 0 になる条件は二つの実数の方程式
   （対称部分のコサイン積分 = 0 かつ反対称部分のサイン積分 = 0）に帰着した。
@@ -200,7 +200,7 @@ theorem integral_sin_antiPart_neg {C₁ C₂ θ : ℝ} (hlt : C₁ < C₂) (hθ0
   rw [hneg]
   exact neg_neg_of_pos hpos
 
-/-- サイン積分が 0 でなければ、位相つき波束は 0 にならない（第十五段の iff の片側）。-/
+/-- サイン積分が 0 でなければ、位相つき波束は 0 にならない（十五段の iff の片側）。-/
 theorem packetPhase_ne_of_sin_integral_ne {C₁ C₂ T₀ hbar : ℝ} (hhbar : hbar ≠ 0)
     (hC₁ : 8 * c ^ 2 * l < C₁) (hlt : C₁ < C₂) (hl : 0 < l)
     {w : ℝ → ℝ} (hw_cont : ContinuousOn w (Set.uIcc C₁ C₂))

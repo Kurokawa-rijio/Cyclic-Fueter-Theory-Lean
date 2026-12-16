@@ -8,7 +8,7 @@ import CFT.Spherical.CompletionNeckDynamics
   さらに Hamilton 方程式との等価性（1-2d）：N·∂Hfun/∂q = −∂L/∂q（運動量に沿って）と
   Legendre 逆写像 N·∂Hfun/∂p_a = ȧ、N·∂Hfun/∂p_b = ḃ を代数恒等式として示し、
   EL = 0 ⟺ ṗ = −N ∂Hfun/∂q を得る。解いた形（b̈、ä の明示式）も系として含む。
-  恒等式は sympy でも検証済み（`lean/demos/Gap12a_check.py`）。
+  恒等式は sympy でも検証済み（`lean/demos/Gap12a_検証スクリプト`）。
 -/
 
 namespace CFT.Mini

@@ -3,7 +3,7 @@ import CFT.Quantum.WDWWavePacketZerosGeneral
 
 /-
   命題集 `LEAN_GAP_TREES.md` 5-8（波動関数の境界条件）の残り：波束版 Ψ_f の非消滅、
-  大きな |T₀| に対する評価（第十三段：零点の間隔の一般区間版）。
+  大きな |T₀| に対する評価（十三段：零点の間隔の一般区間版）。
 
   第十二段で、一般区間 [C₁, C₂]（L = C₂ − C₁）の bump 波束の零点は
   T₀,n = ħ·phaseZero n / L（n ≠ 0）に並ぶことが示された。ここでは第十一段の

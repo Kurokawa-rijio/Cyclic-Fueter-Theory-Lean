@@ -1,5 +1,5 @@
 /-
-  接合の最終定理を実関数で証明し直す(2026-11-11、RealLine を使わない版)
+  接合の最終定理を実関数で証明し直す(RealLine を使わない版)
 
   AlphaS4_Final の最終定理(timelike_final、color_final、slice_final、null_final)は、微分体 S の元を
   線の上の関数に送る環準同型の族 RealLine を仮定にしていた。体からの環準同型は単射なので、

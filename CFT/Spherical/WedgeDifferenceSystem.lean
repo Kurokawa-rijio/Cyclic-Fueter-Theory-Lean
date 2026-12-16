@@ -15,8 +15,7 @@ import Mathlib.Tactic.LinearCombination
   その差がこの線形系を満たすことを示す。残り：差の線形系へのエネルギー評価
   と特性方向のグロンウォール（4-7 の本体）、解析的な `deriv` 版への移行、
   拘束の差の線形系。
-  恒等式は sympy による展開計算（`~/workspace/tmp_scratch/check47.py`・
-  `check47b.py`）でも照合済み。
+  恒等式は sympy による展開計算（検証スクリプト）でも照合済み。
 -/
 
 namespace CFT.WedgeDifference

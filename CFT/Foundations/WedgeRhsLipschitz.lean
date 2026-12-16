@@ -679,7 +679,7 @@ theorem wedgeRhsOm_sub_le {F G : WedgeFields} {s t M_Om M_Ou M_Ov M_uv M_W M_r r
 /-- 二重積分の差の評価：矩形上で右辺の差が M で抑えられれば、
     二重積分の差は矩形の面積 × M で抑えられる。
     第1層 (a) の積分表示と合わせると、反復写像の像の差が矩形の
-    大きさで制御できることになる（第3層 (c) の組み立ての部品）。 -/
+    大きさで制御できることになる（3層 (c) の組み立ての部品）。 -/
 theorem double_integral_sub_le {F G : ℝ → ℝ → ℝ} {u₀ u v₀ v M : ℝ}
     (hu : u₀ ≤ u) (hv : v₀ ≤ v)
     (hFG : ∀ s ∈ Set.Icc u₀ u, ∀ t ∈ Set.Icc v₀ v, |F s t - G s t| ≤ M) :

@@ -1,5 +1,5 @@
 /-
-  Weak Gravity Conjecture(WGC)のまわりで、この理論の中で閉じる部分(2026-11-12)
+  Weak Gravity Conjecture(WGC)のまわりで、この理論の中で閉じる部分
 
   ℓ² = 4πG/g²。電荷 g q、質量 m の粒子に対する WGC は m ≤ g q/√(4πG) = q/ℓ(極限 RN の質量と電荷の比、外部の予想)。
   随伴 Higgs の真空の値 v で W ボソンは m_W = g v、電荷 1。BPS 単極子は質量 4πv/g、磁荷 4π/g。

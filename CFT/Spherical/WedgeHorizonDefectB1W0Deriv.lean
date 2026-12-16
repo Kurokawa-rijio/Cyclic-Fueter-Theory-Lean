@@ -16,7 +16,7 @@
   材料になる。g(r*) = 0 の閾値は r₊ ≈ 0.9912（方程式
   2(r₊²+9)³ = 2025r₊² の解）で、きれいな数ではないため、この段では
   臨界点の値の公式までとし、閾値の確定は次の段に残す。式の確認は
-  sympy による明示計算でも照合済み（`/tmp/check_b1deriv.py`）。
+  sympy による明示計算でも照合済み（検証スクリプト）。
 -/
 import CFT.Spherical.WedgeHorizonDefectB1W0Zero
 

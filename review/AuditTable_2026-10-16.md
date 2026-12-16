@@ -1,7 +1,7 @@
 # 命題群 α の Lean 形式化 独立監査表
 
 監査日:2026-10-16
-対象:`/home/claude/lean/CFT/CFT/`(および `CFT/Cartan/`)の Lean ソース、`SnapshotReadme_2026-10-16.md` の「項目ごとの対応」、`PropositionGroupZ_Ledger.md`、`PropositionGroupY_Ledger.md`
+対象:`CFT/`(および `CFT/Cartan/`)の Lean ソース、`SnapshotReadme_2026-10-16.md` の「項目ごとの対応」、`PropositionGroupZ_Ledger.md`、`PropositionGroupY_Ledger.md`
 方法:README が挙げる定理を一つずつ grep で探し、仮定と結論を直接読んだ(docstring は参考にとどめた)。Lean ソースには一切手を加えていない。ビルドもやり直していない(`.lake` に書き込みが生じるため)。
 
 ## 0. 前提として確認したこと

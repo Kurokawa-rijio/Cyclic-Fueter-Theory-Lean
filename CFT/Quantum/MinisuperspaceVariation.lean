@@ -1,7 +1,7 @@
 import CFT.Quantum.MinisuperspaceNeckAction
 
 /-!
-  命題集 `LEAN_GAP_TREES.md` 1-2a（2026-11-16、demos/Gap12a.lean から取り込み）：
+  命題集 `LEAN_GAP_TREES.md` 1-2a（demos/Gap12a.lean から取り込み）：
   ミニスーパースペース Lagrangian `CFT.Mini.Lfun` の残り2つの偏微分 ∂L/∂a、∂L/∂b。
   ツリー内には既に `L_ad`（∂L/∂ȧ）、`L_bd`（∂L/∂ḃ）、`L_N`（∂L/∂N = −Hfun）があり、
   本モジュールで a・b 方向が揃う。Euler–Lagrange 方程式の組み立ては

@@ -1,5 +1,5 @@
 /-
-  有名方程式を Fueter 作用素で書き直す橋渡し(2026-11-18)
+  有名方程式を Fueter 作用素で書き直す橋渡し
 
   `FueterOperatorSquares`(α-I.1)の作用素 Vec = i∂₁ + j∂₂ + k∂₃(空間の Fueter 作用素)、
   Box = ∂₀² − Σ∂ᵢ²、双四元数の D = ∂₀ + I·Vec(D̄D = □)を使い、今日示した有名方程式の仮定や結論が
@@ -11,7 +11,7 @@
     `ns_viscous_fueter`:Navier–Stokes の粘性項 μΔu は −μ Vec(Vec u) の虚部。
   * 静電場:`coulomb_fueter`:Coulomb ポテンシャル φ = q/r について、Vec φ = ∇φ(電場 E = −∇φ の符号を変えたもの)は
     Fueter 正則(Vec(Vec φ) = 0)。仮定 `hx`、`hri` は空間の添字 j ≠ 0 だけで置く
-    (2026-11-19 修正。`ContinuumFieldLaws` の `coulomb_harmonic` の注意を参照)。
+    (修正。`ContinuumFieldLaws` の `coulomb_harmonic` の注意を参照)。
   * 電磁場:`maxwell_biquaternion`:F = E + I B(純虚の双四元数)について
       D F = (div B − I div E) + (∂₀E − curl B) + I(∂₀B + curl E)。
     系 `maxwell_single_equation`:Maxwell 方程式(源 ρ, j)⇒ D F = −(Iρ + j)(1 本の双四元数の式)。

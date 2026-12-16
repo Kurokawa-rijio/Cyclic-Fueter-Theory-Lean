@@ -12,7 +12,7 @@
   * α-I.5 (Y4) Q = (m, p)/E の引き戻し計量 Σ_μ ∂_iQ_μ ∂_jQ_μ = δ_ij/E² − p_i p_j/E⁴。
            したがって g^Q = ½ × (単位 S³ の計量) で、量子球面の半径は 1/√2
   1/E は変数 iE と関係式 (m² + |p|²) iE² = 1 で扱う(E² = m² + |p|²、E > 0 と同値)。
-  各成分の等式は sympy(aux/gen_B.py)で求めた係数で Lean が検算する。
+  各成分の等式は sympy(検証スクリプト)で求めた係数で Lean が検算する。
 -/
 import CFT.Foundations.QuaternionBasics
 import CFT.Foundations.BerryWignerConnections

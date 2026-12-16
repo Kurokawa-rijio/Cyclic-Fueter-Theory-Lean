@@ -1,7 +1,7 @@
 /-
   α-I.5(Y4)の残り:Q(p) = (m/E, p/E)(AlphaI の qD と同じ向き)は R³ から開いた上半球
       S³₊ = {(w, x) : w > 0、w² + |x|² = 1}
-  への全単射(監査で欠けていると指摘された部分)。逆写像は p = m x/w。
+  への全単射。逆写像は p = m x/w。
   局所的な等長(pullback_metric、radial_metric)と合わせると、(R³, g^Q) は開半球と等長同型。
     * qmap_maps:像は開半球に入る
     * qmap_inj:単射

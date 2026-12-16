@@ -17,7 +17,7 @@
     db/dr = −2/r³ + g′/(2r) − g/(2r²),
     dc/dr = −4/r³ − g″ + g′/r − g/r²
   であり、恒等式の定数は sympy による明示計算
-  （`/tmp/check_dSdv4.py`、構造化した明示形と直接微分の差 0）でも
+  （検証スクリプト、構造化した明示形と直接微分の差 0）でも
   照合済み。RN への特殊化（`defectSource_hasDerivAt_v_rn`）では
   g = `rnLogDeriv`、g′ = `rnLogDeriv'`、g″ = `rnLogDeriv''` を使う。
 -/

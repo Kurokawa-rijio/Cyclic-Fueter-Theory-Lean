@@ -7,14 +7,14 @@
     ∂_v C_u = -(r_v/r) C_u,   ∂_u C_v = -(r_u/r) C_v
   が成り立つ。つまり C_u は v 方向に、C_v は u 方向に純粋な輸送を受け、
   他方の拘束とも Ω, W の項とも結合しない。初期面で C_u = 0 なら領域全体で C_u = 0。
-  （sympy による jet 空間での厳密な有理恒等式チェック済み：`cft/wedge42_check.py`。
+  （sympy による jet 空間での厳密な有理恒等式チェック済み：`cft/wedge42_検証スクリプト`。
   Ω_uv の式を摂動させると恒等式は壊れるので、3本の発展方程式すべてが本質的に使われる。）
 
   証明は `CFT/Spherical/ConstraintPropagation.lean`（ADM 版）と同じ導分代数の流儀：
   場を体 S の元、∂_u, ∂_v を可換な導分として扱い、発展方程式を仮定として
   微分恒等式を展開する。解析的な `deriv` 版への移行は別葉。
   代数核 `wedge_cu_algebraic` の `linear_combination` 係数は sympy の
-  Groebner reduction（`cft/wedge42_groebner.py`）で得たもので、
+  Groebner reduction（`検証スクリプト`）で得たもので、
   残差は (Ω * Ω⁻¹ - 1) の倍数のみ。
 -/
 import Mathlib.RingTheory.Derivation.Basic

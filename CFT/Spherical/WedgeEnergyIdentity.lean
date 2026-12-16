@@ -10,7 +10,7 @@
   したがってフラックス F^u = W_v²/2 - A V, F^v = W_u²/2 - A V に対し
     ∂_u F^u + ∂_v F^v = -V (∂_u A + ∂_v A)。
   V(W) = W²(2-W²)/4 ≥ 0 ⟺ |W| ≤ √2（データは |W| ≤ 1）。
-  sympy による jet 空間での厳密チェック：`cft/wedge45_check.py`（再実行クリーン、
+  sympy による jet 空間での厳密チェック：`cft/wedge45_検証スクリプト`（再実行クリーン、
   W_uv の係数を摂動させると恒等式は壊れる）。
 -/
 import Mathlib.RingTheory.Derivation.Basic

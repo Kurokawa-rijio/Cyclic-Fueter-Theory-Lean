@@ -21,7 +21,7 @@
   個数の判定が g(r*) の符号の問題に帰着した。残りは、外側・内側の
   零点の一意性・個数の確定と、それによる S = 0 の角から離れた領域
   での導出である。式の確認は sympy による明示計算でも照合済み
-  （`/tmp/check_threshold.py`）。
+  （検証スクリプト）。
 -/
 import CFT.Spherical.WedgeHorizonDefectB1W0Deriv
 import CFT.Spherical.WedgeHorizonFirstZero

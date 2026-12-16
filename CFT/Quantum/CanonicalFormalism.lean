@@ -1,7 +1,7 @@
 import CFT.Quantum.MinisuperspaceEulerLagrange
 
 /-!
-  命題集 `LEAN_GAP_TREES.md` 1-7（正準形式への移行、2026-11-16）：
+  命題集 `LEAN_GAP_TREES.md` 1-7（正準形式への移行）：
   ミニスーパースペース系のラグランジュ形式と正準形式の等価性を内部で固定する。
   運動量 `momA`/`momB`、EL 方程式と Hamilton 方程式の等価、Legendre 逆写像は
   `MinisuperspaceEulerLagrange.lean`（1-2）で既に証明済み。本モジュールで追加する残りは：

@@ -1,5 +1,5 @@
 /-
-  剛性定理の 3 つの共形キリング場は、喉(Bertotti–Robinson の AdS₂ 部分)の等長変換である(2026-11-14、命題 Q11)
+  剛性定理の 3 つの共形キリング場は、喉(Bertotti–Robinson の AdS₂ 部分)の等長変換である(命題 Q11)
 
   Einstein 静的宇宙の (η, χ) 平面で
     ξ₀ = ∂_η、 ξ₁ = sin η cos χ ∂_η + cos η sin χ ∂_χ、 ξ₂ = cos η cos χ ∂_η − sin η sin χ ∂_χ。

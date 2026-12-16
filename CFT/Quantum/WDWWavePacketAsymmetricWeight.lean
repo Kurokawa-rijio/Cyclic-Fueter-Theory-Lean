@@ -1,6 +1,6 @@
 /-
   命題集 `LEAN_GAP_TREES.md` 5-8（波動関数の境界条件）の残り：波束版 Ψ_f の非消滅、
-  一般の重み g への拡張（第十五段）。
+  一般の重み g への拡張（十五段）。
 
   第十四段では対称な重みについて、位相つき波束が e^{−imθ} ×（実数のコサイン積分）
   に分離することを示した。ここでは重みに対称性を仮定せず、重みを中点
@@ -115,7 +115,7 @@ theorem integral_cos_antiPart_eq_zero {C₁ C₂ θ : ℝ} (w : ℝ → ℝ) :
   rw [hsub] at hneg
   linarith
 
-/-- 対称部分のサイン積分は消える（第十四段の補題を対称部分に適用）。-/
+/-- 対称部分のサイン積分は消える（十四段の補題を対称部分に適用）。-/
 theorem integral_sin_symPart_eq_zero {C₁ C₂ θ : ℝ} (w : ℝ → ℝ) :
     ∫ C in C₁..C₂, symPart w C₁ C₂ C * Real.sin ((C - (C₁ + C₂) / 2) * θ) = 0 :=
   integral_sin_symm_eq_zero (symPart w C₁ C₂) (symPart_symm w C₁ C₂)

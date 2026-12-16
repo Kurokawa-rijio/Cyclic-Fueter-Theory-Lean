@@ -1,5 +1,5 @@
 /-
-  α-II.5(Z4-3):2 段目の係数行列の階数 12 を Lean で(以前は aux/cartan/stage2r.py の sympy の計算)
+  α-II.5(Z4-3):2 段目の係数行列の階数 12 を Lean で(以前は 検証スクリプト の sympy の計算)
 
   2 段目の未知数 E_kj = e_k f_j(12 個)に対する 21 本の一次方程式の係数行列 A:
     * 行 0〜11:捩れの式の分子 n0〜n11(SSJet)の E の係数
@@ -7,11 +7,11 @@
       E の部分は L_k(f := E_m·) − L_k(f := 0)。L_0 は SSJet の L0j、L_1、L_2 はここで定義(同じ生成器)
   rank12_star:Bochner 多項式の零点 x* = (λ₀, λ₁, λ₂, α, β, γ, η) = (0, −4, −2, −1/32, −1/32, −1/16, 3/32)
   (Bj_star:Bj(x*) = 0)で、21 本の斉次の式がすべて 0 なら E = 0。つまり A(x*) は単射で、階数 12。
-  証明は明示的な左逆行列(12 行を選んだ小行列の逆行列、aux/cartan/genrank.py が出す)による linear_combination。
+  証明は明示的な左逆行列(12 行を選んだ小行列の逆行列、検証スクリプト が出す)による linear_combination。
   階数は下半連続なので、x* を含む B = 0 の既約成分の Zariski 開集合(稠密)の上で階数 12(標準の事実)。
   したがって左核は 21 − 12 = 9 次元で、SSK の K0〜K3 と Hessian の捩れ 3 本(合わせて 7 本、自動的に消える)
   を除くと独立な両立条件は高々 2 本:rank C ≤ 2(SecondStage の結論の前提を Lean で閉じた)。
-  注意:L1j、L2j は sympy の e_k B(stage2q.py)の多項式をそのまま写したもの。L0j と同じく、
+  注意:L1j、L2j は sympy の e_k B(検証スクリプト)の多項式をそのまま写したもの。L0j と同じく、
   枠の導分から e_k B を展開した式であることは生成器の段で、Lean の枠の公理からは導いていない。
 -/
 import CFT.Cartan.SecondStageCompatibility

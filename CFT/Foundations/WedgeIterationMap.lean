@@ -26,7 +26,7 @@ open CFT.Wedge
 
 noncomputable section
 
-/-- パラメータ積分の連続性（第1変数側）：F が連続なら、
+/-- パラメータ積分の連続性（1変数側）：F が連続なら、
     s ↦ ∫ t in v₀..v, F s t は連続。第1層の `continuousAt_param_integral` を
     変数を入れ替えた関数に適用して得る。 -/
 theorem continuousAt_param_integral_symm {F : ℝ → ℝ → ℝ} {v₀ v u : ℝ}
@@ -42,7 +42,7 @@ theorem continuousAt_param_integral_symm {F : ℝ → ℝ → ℝ} {v₀ v u : �
   exact continuousAt_param_integral (F := fun a b => F b a)
     (u₀ := v₀) (u := v) (v := u) hF'
 
-/-- 二重積分の内側の積分は、区間上可積分である（第1変数側の版）。 -/
+/-- 二重積分の内側の積分は、区間上可積分である（1変数側の版）。 -/
 theorem intervalIntegrable_param_integral_symm {F : ℝ → ℝ → ℝ} {u₀ u v₀ v : ℝ}
     (hu : u₀ ≤ u) (hv : v₀ ≤ v)
     (hF_c : Continuous (Function.uncurry F)) :

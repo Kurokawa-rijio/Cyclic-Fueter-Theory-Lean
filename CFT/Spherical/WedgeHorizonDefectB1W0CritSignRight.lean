@@ -1,7 +1,7 @@
 /-
   命題集 `LEAN_GAP_TREES.md` 12-8 (b) 対応仮説の証明への一段：
 
-  **P(r₂) の符号の確定（第二段）と P の零点の個数の確定**。前段
+  **P(r₂) の符号の確定（二段）と P の零点の個数の確定**。前段
   （`WedgeHorizonDefectB1W0CritSign`）で P(r₁) > 0 が閉じ、P の
   (0, ∞) での零点の個数は P(r₂) の符号だけに帰着した。ここでは
   g(r₂) = 0 から P(r₂) = Q₂(r₂)/2 を得て、Q₂(r₂) > 0 を示す：
@@ -16,7 +16,7 @@
   まとめとして P(r₂) > 0。Count モジュールの組み立てと合わせると、
   P は (0, ∞) でちょうど一個の零点を持ち、それは (r₂, 2) にある。
   式の確認は sympy による明示計算でも照合済み
-  （`/tmp/check_critsign_r2.py`・`/tmp/check_critsign_r2b.py`：
+  （検証スクリプト・検証スクリプト：
   Q₂(r*) の形・A²−B² の四次式・判別式・r₊ = 0.1〜0.99 での
   Q₂(r*) > 0 と g(r*) < 0 の数値確認）。
 -/
@@ -91,7 +91,7 @@ theorem defectQuadQ2_sub_at_critPoint {rp r : ℝ} :
   unfold defectQuadQ2
   ring
 
-/-- r₂ > r* なら Q₂(r₂) > Q₂(r*)（第二因子は Q₂′(r*) = −3g(r*) > 0 から正）。 -/
+/-- r₂ > r* なら Q₂(r₂) > Q₂(r*)（二因子は Q₂′(r*) = −3g(r*) > 0 から正）。 -/
 theorem defectQuadQ2_gt_at_critPoint_of_gt {rp r₂ : ℝ}
     (hrp : 0 < rp) (hle : rp ≤ 99 / 100)
     (h2 : defectQuarticCritPoint rp < r₂) :

@@ -7,7 +7,7 @@
   p が実数なら V = U†(βα·p は反エルミート)なので、規格化した
   Û = U/√(2E(E+m)) はユニタリで、Û H Û† = βE(対角化)。
   各成分の等式は、関係式 E² = m² + |p|² と I² = −1 の多項式結合として Lean が検算する
-  (係数は sympy の aux/gen_fw.py で求めた)。
+  (係数は sympy の 検証スクリプト で求めた)。
 -/
 import CFT.Foundations.Basic
 

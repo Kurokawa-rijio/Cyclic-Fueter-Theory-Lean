@@ -6,7 +6,7 @@
     (∇_k Ric)_ij = (∇_i Ric)_kj(Codazzi。Cotton = 0 かつ R 一定と同値、II_iff_cotton)、
     λ_i − λ_j は単元(固有値が U 上で相異なる)。
   記号:a = Γ 0 2 2、b = Γ 1 2 2、c = Γ 1 2 1、h = Γ 0 1 2、inv01 = (λ₀ − λ₁)⁻¹ など。
-  結論:e_k λ_i と残りの Γ はすべて (λ, a, b, c, h) で決まる(c2_lib.py の dd, Gs と同じ式)。
+  結論:e_k λ_i と残りの Γ はすべて (λ, a, b, c, h) で決まる(検証スクリプト の dd, Gs と同じ式)。
 -/
 import CFT.Cartan.MovingFrame
 

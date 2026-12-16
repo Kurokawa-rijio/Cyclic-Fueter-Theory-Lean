@@ -17,8 +17,8 @@ import Mathlib
     W 方程式は s⁴、r 方程式は s⁸、ν 方程式は s⁶、拘束は s⁶ のオーダーで
     あること（`W_residual`・`r_residual`・`nu_residual`・`constraint_residual`）。
     すなわち `init` の級数は方程式系の形式的解として正しい次数まで一致する。
-    残差の明示多項式は sympy による展開計算（`/tmp/check1111c.py`・
-    `/tmp/check1111d.py`）でも照合済み。
+    残差の明示多項式は sympy による展開計算（検証スクリプト・
+    検証スクリプト）でも照合済み。
   * ESU テスト（`StaticEYMProperDistance.py` の `__main__`、b = 1/4、L = 3/4）
     のパラメータ：r3 = −1/12、c = 0（`r3_esu`・`cc_esu` と級数の特殊化）。
 

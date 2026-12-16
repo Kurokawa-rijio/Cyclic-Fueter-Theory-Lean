@@ -1,4 +1,6 @@
-# Zenodo metadata recommendation / Zenodoメタデータ案
+# Zenodo metadata recommendation / Zenodoメタデータ案（歴史記録）
+
+**歴史記録**:この文書は v0.2.0〜v0.6.0 当時のメタデータ案の記録であり、現在の版・件数を表さない。現在の状態は README が正本である。
 
 ## Recommended title
 

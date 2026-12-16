@@ -24,7 +24,7 @@
   となる。S = 0 の RN 版も同様に定式化する
   （`defectSource_rn_eq_zero_iff`）。
 
-  恒等式の定数は sympy による明示計算（`/tmp/check_source.py`）でも照合済み。
+  恒等式の定数は sympy による明示計算（検証スクリプト）でも照合済み。
 -/
 import CFT.Spherical.WedgeHorizonDefectTransport
 

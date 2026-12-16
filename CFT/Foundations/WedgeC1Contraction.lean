@@ -7,7 +7,7 @@ import CFT.Foundations.WedgeDerivContraction
   縮小定数 < 1 になることを証明する。
 
   束ねの要点：値の部分は面積因子 (s - u₀)(t - v₀)、微分の部分は辺の長さ
-  (s - u₀)・(t - v₀) で抑えられた（第2・第3段）。辺の長さの最大を δ とし
+  (s - u₀)・(t - v₀) で抑えられた（2・第3段）。辺の長さの最大を δ とし
   δ ≤ 1 とすれば、面積も δ² ≤ δ で抑えられるので、9 成分はすべて
   δ × (3 つのリプシッツ定数の最大) × D で抑えられる。δ を小さく取れば
   縮小定数 δ × LipMax < 1 になる。
@@ -15,7 +15,7 @@ import CFT.Foundations.WedgeDerivContraction
   これで第3層 (c)(縮小の評価)は閉じた。このモジュールが示すのは評価までで、反復写像が閉球を
   自分に移すこと(自己写像性)や Banach の不動点定理の適用は含まない。存在の証明としては引用しないこと。
   4-17 の局所解の存在そのものは、別の道(切り落としと `GoursatExistence.goursat_exists`)で
-  `Spherical/WedgeLocalExistenceGeneral` が閉じた(2026-11-18)。キャップ（r = 0）を含む版は 4-16 に残る。
+  `Spherical/WedgeLocalExistenceGeneral` が閉じた。キャップ（r = 0）を含む版は 4-16 に残る。
 -/
 
 namespace CFT.WedgeC1Contract
@@ -63,7 +63,7 @@ theorem wedgeLipW_le_wedgeLipMax {M_Om M_Ou M_Ov M_uv M_W M_u M_v M_r r₀ Om₀
       ≤ wedgeLipMax M_Om M_Ou M_Ov M_uv M_W M_u M_v M_r r₀ Om₀ :=
   le_trans (le_max_right _ _) (le_max_right _ _)
 
-/-- C¹ ノルム全体での縮小（第3層 (c) の最終組み立て）：反復写像の像の C¹ 距離は
+/-- C¹ ノルム全体での縮小（3層 (c) の最終組み立て）：反復写像の像の C¹ 距離は
     (辺の長さの最大 δ) × (リプシッツ定数の最大) × (ジェット距離 D) で抑えられる。
     δ ≤ 1 のもとで、値の部分の面積因子も δ で抑えられる。 -/
 theorem wedgeC1Dist_iterate_le {F G : WedgeFields}
