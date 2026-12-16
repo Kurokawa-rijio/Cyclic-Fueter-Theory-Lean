@@ -44,7 +44,7 @@ jobs:
         run: |
           # Run the audit in chunks of 500 theorems (one Lean process each), so
           # memory is released between chunks; a single run of ~10k lines aborted (exit 134).
-          hdr=$(grep -n '^#print axioms' Audit.lean | head -n1 | cut -d: -f1)
+          hdr=$(awk '/^#print axioms/{print NR; exit}' Audit.lean)
           head -n $((hdr - 1)) Audit.lean > /tmp/audit_header.lean
           tail -n +"$hdr" Audit.lean | grep '^#print axioms' > /tmp/audit_body.txt
           split -l 500 -d -a 3 /tmp/audit_body.txt /tmp/audit_part_
