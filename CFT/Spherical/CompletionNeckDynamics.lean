@@ -163,8 +163,9 @@ theorem energy_ineq_alg (r r1 rp κ l : ℝ) (hr : 0 < r) (hr1 : r < r1) (hκ : 
     nlinarith [h3]
   linarith
 
-/-- E − 2κ/r は、崩壊中(r′ ≤ 0)かつ W²r² ≥ κ なら減らない(エネルギー不等式の単調性部分):
-    (E − 2κ/r)′ = −2W²r′ + 2κr′/r² = −2r′(W² − κ/r²) ≥ 0 -/
+/-- 各点の不等式（計算・軽）：r > 0、r′ ≤ 0、W²r² ≥ κ なら −2W²r′ + 2κr′/r² ≥ 0。
+    （解説：これは (E − 2κ/r)′ の式で、エネルギー不等式の単調性部分に当たる。
+    区間で E − 2κ/r が減らないことは、この定理の型には入っていない） -/
 theorem energy_monotone_integrand (W rp r κ : ℝ) (hr : 0 < r) (hrp : rp ≤ 0) (hW : κ ≤ W ^ 2 * r ^ 2) :
     0 ≤ -2 * W ^ 2 * rp + 2 * κ * rp / r ^ 2 := by
   have hr2 : 0 < r ^ 2 := by positivity

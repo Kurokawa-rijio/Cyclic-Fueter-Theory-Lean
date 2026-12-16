@@ -200,6 +200,7 @@ import CFT.Junction.E2ZGeR
 import CFT.Junction.IsraelGeneral
 import CFT.Junction.IsraelJunctionFromCurvature
 import CFT.Junction.JunctionUniqueness
+import CFT.Junction.NeckNoFlatAssembly
 import CFT.Junction.NullDiscontinuityStress
 import CFT.Junction.NullShellJunction
 import CFT.Junction.RealFunctionClosings

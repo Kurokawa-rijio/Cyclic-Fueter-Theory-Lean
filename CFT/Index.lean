@@ -29,6 +29,7 @@ import CFT.Spherical.GeneralShapeModes
 import CFT.Foundations.QuaternionBasics
 import CFT.Unification.UnifiedEquationPhases
 import CFT.Junction.DumbbellJunctionNecessity
+import CFT.Junction.NeckNoFlatAssembly
 import CFT.Junction.SphericalJunction
 import CFT.Junction.NullDiscontinuityStress
 import CFT.Spherical.DumbbellShapeBasics
@@ -301,6 +302,9 @@ alias III_3_penrose_hypotheses_satisfiable := CFT.Reinforce.penrose_hypotheses_s
 
 /-- III.4(ダンベル、部（主張が強い）、旧:完):a = ℓ、首は平坦に開けない。運動学:帽子・赤道・首。作用:拘束方程式。力学:a = ℓ -/
 alias III_4_a_eq_l := CFT.AlphaIII.a_eq_l
+
+/-- III.4（組立て定理）：a = ℓ、かつ拘束方程式・|rK_T| ≤ r′・|J| ≤ ρ・s₀ で境界的のもとで区間のどの点でも平坦（r′ = 1、K_T = 0）にならない -/
+alias III_4_neck_radius_and_no_flat := CFT.NeckNoFlat.neck_radius_and_no_flat
 
 /-- III.4(ダンベル、部（主張が強い）、旧:完):a = ℓ、首は平坦に開けない。運動学:帽子・赤道・首。作用:拘束方程式。力学:a = ℓ -/
 alias III_4_M2_neck := CFT.AlphaIII.M2_neck

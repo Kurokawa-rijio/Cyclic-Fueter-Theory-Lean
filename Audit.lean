@@ -203,6 +203,7 @@ import CFT.Junction.E2ZGeR
 import CFT.Junction.IsraelGeneral
 import CFT.Junction.IsraelJunctionFromCurvature
 import CFT.Junction.JunctionUniqueness
+import CFT.Junction.NeckNoFlatAssembly
 import CFT.Junction.NullDiscontinuityStress
 import CFT.Junction.NullShellJunction
 import CFT.Junction.RealFunctionClosings
@@ -2765,6 +2766,7 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.Index.III_3_integrand_nonneg
 #print axioms CFT.Index.III_3_penrose_hypotheses_satisfiable
 #print axioms CFT.Index.III_4_a_eq_l
+#print axioms CFT.Index.III_4_neck_radius_and_no_flat
 #print axioms CFT.Index.III_4_M2_neck
 #print axioms CFT.Index.III_5_schw_not_I
 #print axioms CFT.Index.III_6_cap_newton
@@ -4075,6 +4077,7 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.JU.ju_cap_second
 #print axioms CFT.JU.ju_jump_fixed
 #print axioms CFT.JU.ju_theorem_A
+#print axioms CFT.NeckNoFlat.neck_radius_and_no_flat
 #print axioms CFT.AlphaIII.null_front
 #print axioms CFT.Null.tent_deriv
 #print axioms CFT.Null.null_shell_from_weak
