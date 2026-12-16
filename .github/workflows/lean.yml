@@ -42,7 +42,22 @@ jobs:
       - name: Axiom audit (every theorem)
         shell: bash
         run: |
-          lake env lean Audit.lean > audit.txt 2>&1
+          # Run the audit in chunks of 500 theorems (one Lean process each), so
+          # memory is released between chunks; a single run of ~10k lines aborted (exit 134).
+          hdr=$(grep -n '^#print axioms' Audit.lean | head -n1 | cut -d: -f1)
+          head -n $((hdr - 1)) Audit.lean > /tmp/audit_header.lean
+          tail -n +"$hdr" Audit.lean | grep '^#print axioms' > /tmp/audit_body.txt
+          split -l 500 -d -a 3 /tmp/audit_body.txt /tmp/audit_part_
+          : > audit.txt
+          failed=0
+          for part in /tmp/audit_part_*; do
+            cat /tmp/audit_header.lean "$part" > AuditChunk.lean
+            if ! lake env lean AuditChunk.lean >> audit.txt 2>&1; then
+              echo "AUDIT_CHUNK_FAILED $part"; failed=1
+            fi
+          done
+          rm -f AuditChunk.lean
+          echo "AUDIT_CHUNKS $(ls /tmp/audit_part_* | wc -l) failed=$failed"
           total=$(grep -c "depends on axioms\|does not depend on any axioms" audit.txt || true)
           sorry=$(grep -c "sorryAx" audit.txt || true)
           std=$(grep -c "depends on axioms: \[propext, Classical.choice, Quot.sound\]" audit.txt || true)
@@ -59,6 +74,8 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
           test "$sorry" = "0"
+          test "$failed" = "0"
+          test "$total" = "$(wc -l < /tmp/audit_body.txt)"
 
       - name: Upload audit output
         if: always()
