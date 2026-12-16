@@ -102,9 +102,9 @@ theorem residual_chi_integral_zero :
     intervalIntegral.integral_const, sub_zero, smul_eq_mul, mul_one]
   ring
 
-/-- 純ゲージ C0 モードでも Q₀^full は一般に非ゼロ：
-    a₁ = 0、a₂ = 1 で Q₀^full = −5π/64 ≠ 0。
-    W-flux 由来の Q_i は Taub 量そのものではないことの算術核。 -/
+/-- 数 −(5π/64)(1² − 0²) は非零（数値・軽）。
+    （解説：a₁ = 0、a₂ = 1 で Q₀^full がこの値になることは、この定理では示していない。
+    W-flux 由来の Q_i が Taub 量そのものではないことの算術核） -/
 theorem c0_q0_gauge_nonzero :
     - (5 * π / 64) * ((1 : ℝ) ^ 2 - 0 ^ 2) ≠ 0 := by
   have hpi : (5 * π / 64 : ℝ) ≠ 0 :=

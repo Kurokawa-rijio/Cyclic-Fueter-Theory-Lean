@@ -42,7 +42,7 @@ namespace CFT.BridgeLapse
 open CFT.E2 CFT.BridgeQ
 
 /-- 経過関数つき停留の方程式：W″ = −W(1−W²)/r² − aW′（a = N′/N）は
-    W″ + aW′ + W(1−W²)/r² = 0 と同値 -/
+    W″ + aW′ + W(1−W²)/r² = 0 に代入すると 0 になる（代数の恒等式。同値の一方向の核） -/
 theorem lapse_stationarity (r W w1 a : ℝ) :
     (-W * (1 - W ^ 2) / r ^ 2 - a * w1) + a * w1 + W * (1 - W ^ 2) / r ^ 2 = 0 := by
   ring
@@ -69,7 +69,9 @@ theorem bridgeQ_deriv_lapse_K2 (r r1 W w1 a : ℝ) (hr : r ≠ 0) :
   have h := bridgeQ_deriv_lapse 2 r r1 W w1 a hr
   linarith [h]
 
-/-- a ≤ 0 なら dQ/ds ≥ 0（K, r > 0）：Q は減らない -/
+/-- a ≤ 0、K, r > 0 なら −2K r w₁² a ≥ 0（不等式・軽）。
+    （解説：これが dQ/ds であることは上の bridgeQ_deriv_lapse による。
+    「Q は減らない」という区間での単調性はこの定理の型には入っていない） -/
 theorem deriv_nonneg_of_a_nonpos (K r w1 a : ℝ) (hK : 0 < K) (hr : 0 < r)
     (ha : a ≤ 0) : 0 ≤ -2 * K * r * w1 ^ 2 * a := by
   have h1 : 0 ≤ 2 * K * r * w1 ^ 2 := by positivity
@@ -238,7 +240,7 @@ theorem cap_deviation_residual (l s c d e : ℝ) (hl : l ≠ 0) (hs : s ≠ 0)
   rw [h1]
   field_simp <;> ring
 
-/-- ずれの拘束：(d + e)² = (s/ℓ)(2d + e) と同値 -/
+/-- ずれの拘束：ハミルトン拘束が成り立てば (d + e)² = (s/ℓ)(2d + e)（一方向） -/
 theorem cap_deviation_eq (l s c d e : ℝ) (hl : l ≠ 0) (hs : s ≠ 0)
     (h : s ^ 2 + c ^ 2 = 1)
     (hC : e2HamC (2 * l ^ 2) (l * s) c (-s / l + e) c (-s / l + e + d)) :

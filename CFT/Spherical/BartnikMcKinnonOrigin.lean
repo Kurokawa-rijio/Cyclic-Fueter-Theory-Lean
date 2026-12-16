@@ -62,6 +62,7 @@ noncomputable def nuppFun (b L : ℝ) : ℝ := cc b L
 
 /-! ### 級数関数とその導関数 -/
 
+/-- 級数関数 rFun はすべての s で微分でき、導関数は rpFun（補題・軽） -/
 theorem rFun_hasDerivAt (b L s : ℝ) :
     HasDerivAt (rFun b L) (rpFun b L s) s := by
   have hp3 : HasDerivAt (fun t : ℝ => t ^ 3) (3 * s ^ 2) s := by

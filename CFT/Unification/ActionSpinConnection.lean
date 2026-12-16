@@ -120,7 +120,8 @@ theorem coupling_size (G g l lP α : ℝ) (hg : g ≠ 0) (hl : l ^ 2 = 4 * Real.
   rw [hα, hl, hP]; field_simp; ring
 
 /-- 強い結合(α ≥ α₀ > 0)なら ℓ² ≤ ℓ_P²/α₀(Planck 長さ程度)、
-    古典的に大きい(ℓ² ≥ L² > 0)なら α ≤ ℓ_P²/L²(弱い結合):二つは同時に成り立たない -/
+    古典的に大きい(ℓ² ≥ L² > 0)なら α ≤ ℓ_P²/L²(弱い結合)。
+    （この定理は二つの含意だけ。両立しないことは型に入っていない） -/
 theorem strong_or_classical (α l lP α0 L : ℝ) (h : α * l ^ 2 = lP ^ 2) (hα0 : 0 < α0) (hL : 0 < L) :
     (α0 ≤ α → l ^ 2 ≤ lP ^ 2 / α0) ∧ (L ^ 2 ≤ l ^ 2 → 0 ≤ α → α ≤ lP ^ 2 / L ^ 2) := by
   constructor

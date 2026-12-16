@@ -233,7 +233,7 @@ theorem spinSign_sq (m: ℕ): (spinSign m) ^ 2 = 1:= by
 rw [spinSign, ← pow_mul, mul_comm m 2, pow_mul]
 simp
 
-/-- 中心荷電による二分: すべての表現は σ = +1 か σ = −1 のどちらか -/
+/-- すべての m で spinSign m は +1 か −1 のどちらか（解説：中心荷電による二分） -/
 theorem spinSign_eq_one_or_neg_one (m: ℕ):
 spinSign m = 1 ∨ spinSign m = -1:= by
 rcases Nat.even_or_odd m with h | h
