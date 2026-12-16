@@ -99,6 +99,7 @@ import CFT.Quantum.ZeroModeL2Condition
 import Batteries.Tactic.Alias
 import CFT.Spherical.UltrastaticSphereNoGo
 import CFT.Foundations.ClaimReinforcement
+import CFT.Foundations.SmoothFunctionDerivations
 import CFT.Geometry.OpenHemisphereBijection
 
 namespace CFT.Index
@@ -654,11 +655,17 @@ alias IX_6_stress_divergence := CFT.Classical.stress_divergence
 /-- IX.6(一般、部（推論欠落、橋）)：応力テンソルの保存。この定理が述べること：源のない Maxwell の式のもとで Σ_μ η^μ ∂_μ T_μν = 0（2026-12-16 突き合わせで追加）。種類：系。残る仮定：抽象的な微分体の上（橋） -/
 alias IX_6_stress_conserved := CFT.Reinforce.stress_conserved
 
-/-- IX.7(一般、部（推論欠落、橋）、2026-12-16 突き合わせで再判定、旧:完):荷電した塵の Lorentz 力。運動学:Minkowski。作用:Maxwell + 塵。力学:Lorentz 力 -/
+/-- IX.7(一般、完（単一）、2026-12-16 突き合わせで再判定、旧:完):荷電した塵の Lorentz 力。運動学:Minkowski。作用:Maxwell + 塵。力学:Lorentz 力 -/
 alias IX_7_dust_lorentz := CFT.Classical.dust_lorentz
 
-/-- IX.8(一般、部（推論欠落、橋）、2026-12-16 突き合わせで再判定、旧:完):粒子の Euler–Lagrange 方程式。運動学:Minkowski。作用:粒子の作用。力学:運動方程式 -/
+/-- IX.7(一般、完（単一）)：荷電した塵の Lorentz 力。この定理が述べること：ℝ⁴ の上の C^∞ 関数と実際の偏微分で、連続の式と全体の保存から ρu^μ∂_μu^ν = ρₑF^ν_k u^k（2026-12-16 追加）。種類：定理。残る仮定：連続の式、全体の保存 -/
+alias IX_7_dust_lorentz_smooth := CFT.SmoothBridge.dust_lorentz_smooth
+
+/-- IX.8(一般、完（単一）、2026-12-16 突き合わせで再判定、旧:完):粒子の Euler–Lagrange 方程式。運動学:Minkowski。作用:粒子の作用。力学:運動方程式 -/
 alias IX_8_particle_el := CFT.Classical.particle_el
+
+/-- IX.8(一般、完（単一）)：粒子の Euler–Lagrange 方程式。この定理が述べること：固有時の C^∞ 関数と実際の d/dτ で、荷電粒子の Euler–Lagrange 方程式（2026-12-16 追加）。種類：定理。残る仮定：m・q・η が定数、A_μ の連鎖律 -/
+alias IX_8_particle_el_smooth := CFT.SmoothBridge.particle_el_smooth
 
 /-- IX.9(一般、完（連言）、旧:完):Hamilton 形式と質量殻。運動学:質量殻。作用:粒子の作用。力学:Hamilton の式 -/
 alias IX_9_hamilton := CFT.Classical.hamilton

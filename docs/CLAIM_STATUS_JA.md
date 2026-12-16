@@ -42,7 +42,7 @@ Lean の索引 `CFT/Index.lean` は、各項目の代表の定理に別名を置
 
 ## 集計(2026-12-15格下げ後)
 
-**完（単一）14 / 完（連言）7 / 部品完23 / 部（推論欠落）105 / 部（主張が強い）20 / 数値10 / 未着手3 = 182**（2026-12-16 突き合わせ後）
+**完（単一）16 / 完（連言）7 / 部品完23 / 部（推論欠落）103 / 部（主張が強い）20 / 数値10 / 未着手3 = 182**（2026-12-16 突き合わせ後）
 
 2026-12-16 突き合わせ前（2026-12-15 格下げ後）：完（単一）35 / 完（連言）6 / 部品完23 / 部（推論欠落）90 / 部（主張が強い）15 / 数値10 / 未着手3 = 182
 
@@ -446,8 +446,8 @@ WGC に関わる項目:XI.4(首の安定の条件 m_W ≳ 0.24 g M_Pl は磁気�
 | IX.4 | SU(2) = Q の Yang–Mills の第一変分 | SU(2) | YM | YM 方程式 | 一般 | 部品完 | `ym_first_variation` `u1_projection` | 第一変分の公式と U(1) への射影の列挙。YM 方程式そのものは力学の読み | 定理1・公式1 |
 | IX.5 | 電荷と磁荷の区別 | Minkowski | Maxwell | Gauss の積分 | 一般 | 部（主張が強い、旧:完（単一）） | `gauss_integral` | ガウスの法則の積分形。電荷と磁荷の区別は型にない（2026-12-16 突き合わせ） | 定理1 |
 | IX.6 | 応力テンソルの保存 | Minkowski | Maxwell | ∂T = −FJ | 一般 | 部（推論欠落、橋、旧:完（単一）） | `stress_conserved` `stress_divergence` | `CFT.Reinforce.stress_conserved`：源のない Maxwell の式のもとで ∂^μT_μν = 0（2026-12-16 突き合わせで補強）。抽象的な微分体の上（橋） | 定理1 |
-| IX.7 | 荷電した塵の Lorentz 力 | Minkowski | Maxwell + 塵 | Lorentz 力 | 一般 | 部（推論欠落、橋、旧:完（単一）） | `dust_lorentz` | 抽象的な微分体の上（橋）（2026-12-16 突き合わせ） | 定理1 |
-| IX.8 | 粒子の Euler–Lagrange 方程式 | Minkowski | 粒子の作用 | 運動方程式 | 一般 | 部（推論欠落、橋、旧:完（単一）） | `particle_el` | 抽象的な微分体の上（橋）（2026-12-16 突き合わせ） | 公式1 |
+| IX.7 | 荷電した塵の Lorentz 力 | Minkowski | Maxwell + 塵 | Lorentz 力 | 一般 | 完（単一、旧:部（推論欠落、橋）） | `dust_lorentz_smooth` `dust_lorentz` | `CFT.SmoothBridge.dust_lorentz_smooth`：ℝ⁴ の上の C^∞ 関数（ρ、ρₑ、u、F）と実際の偏微分で ρu^μ∂_μu^ν = ρₑF^ν_k u^k（2026-12-16、CI 通過）。橋は解消 | 定理1 |
+| IX.8 | 粒子の Euler–Lagrange 方程式 | Minkowski | 粒子の作用 | 運動方程式 | 一般 | 完（単一、旧:部（推論欠落、橋）） | `particle_el_smooth` `particle_el` | `CFT.SmoothBridge.particle_el_smooth`：固有時 τ の C^∞ 関数と実際の d/dτ で荷電粒子の Euler–Lagrange 方程式（2026-12-16、CI 通過）。橋は解消 | 公式1 |
 | IX.9 | Hamilton 形式と質量殻 | 質量殻 | 粒子の作用 | Hamilton の式 | 一般 | 完（連言） | `hamilton` `mass_shell` | 維持：主張は Hamilton 形式の同値と質量殻の二式の列挙そのもので、部品が一対一に対応する | 定理2 |
 | IX.10 | 球対称の縮約 S₂、U = 2 − 2ℓ²/Φ | 首(球対称) | EYM | 2 次元のディラトン重力 | ダンベル | 部（推論欠落、旧:完(橋)） | `reduction_identity` `potential_from_YM` | 組立ては文章（部品2件、(b)推論欠落） | 定理2 |
 | IX.11 | 首 Φ = ℓ² は厳密な解(AdS₂)、4 次元の Einstein 方程式でも | 首 AdS₂ × S²(Ricci の固有値 (−1, −1, 1, 1)/ℓ²) | IX.10 の作用、EYM | U = 0、R = −2/ℓ²、G = 8πG T の 4 成分 ⇔ ℓ² = 4πG/g² | ダンベル | 部（推論欠落、旧:完） | `neck_exact` `neck_metric_curvature` `neck_einstein` | 組立ては文章（部品3件、(b)推論欠落） | 定理3 |

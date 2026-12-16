@@ -2877,7 +2877,9 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.Index.IX_6_stress_divergence
 #print axioms CFT.Index.IX_6_stress_conserved
 #print axioms CFT.Index.IX_7_dust_lorentz
+#print axioms CFT.Index.IX_7_dust_lorentz_smooth
 #print axioms CFT.Index.IX_8_particle_el
+#print axioms CFT.Index.IX_8_particle_el_smooth
 #print axioms CFT.Index.IX_9_hamilton
 #print axioms CFT.Index.IX_9_mass_shell
 #print axioms CFT.Index.IX_10_reduction_identity
