@@ -70,7 +70,7 @@ theorem norm_deriv (u : Fin 4 → S) (hn : -(u 0) ^ 2 + u 1 ^ 2 + u 2 ^ 2 + u 3 
   have key : ∀ x : S, (2 : S) * x = 0 → x = 0 := by
     intro x hx
     have h12 : algebraMap ℚ S (1 / 2) * (2 : S) = 1 := by
-      rw [show (2 : S) = algebraMap ℚ S 2 by simp, ← map_mul]
+      rw [← map_ofNat (algebraMap ℚ S) 2, ← map_mul]
       norm_num
     calc x = (algebraMap ℚ S (1 / 2) * (2 : S)) * x := by rw [h12, one_mul]
       _ = algebraMap ℚ S (1 / 2) * ((2 : S) * x) := by ring

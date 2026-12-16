@@ -150,11 +150,11 @@ theorem esu_ym_derivatives (a s : ℝ) (ha0 : a ≠ 0) :
   have hl : HasDerivAt (fun t : ℝ => t / a) (1 / a) s := (hasDerivAt_id' s).div_const a
   refine ⟨?_, ?_, ?_⟩
   · refine (hl.sin.const_mul a).congr_deriv ?_
-    first | ring | (field_simp; ring) | field_simp
+    rw [one_div, ← mul_assoc, mul_comm a, mul_assoc, mul_inv_cancel₀ ha0, mul_one]
   · refine hl.cos.congr_deriv ?_
-    first | ring | (field_simp; ring) | field_simp
+    first | ring1 | (field_simp; done) | (field_simp; ring1)
   · refine (hl.sin.neg.div_const a).congr_deriv ?_
-    first | ring | (field_simp; ring) | field_simp
+    first | ring1 | (field_simp; done) | (field_simp; ring1)
 
 /-- XIV.3 の補強：a² = 2 のとき、sin(s/a) ≠ 0 となる任意の点 s で、
     実際の関数 r(s) = a sin(s/a)、W(s) = cos(s/a) の微分の値（HasDerivAt で確かめたもの）を入れた
@@ -277,7 +277,8 @@ theorem bf_complex_root (μ : ℝ) (hμ : μ < -(1 / 4)) :
   intro Δ
   have hs : Real.sqrt (-(1 / 4) - μ) ^ 2 = -(1 / 4) - μ := Real.sq_sqrt (by linarith)
   have hsC : ((Real.sqrt (-(1 / 4) - μ) : ℝ) : ℂ) ^ 2 = -(1 / 4) - (μ : ℂ) := by
-    exact_mod_cast hs
+    rw [← Complex.ofReal_pow, hs]
+    norm_num
   constructor
   · simp only [Δ]
     push_cast
