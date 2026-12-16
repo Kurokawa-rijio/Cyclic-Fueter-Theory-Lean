@@ -84,6 +84,7 @@ import CFT.Foundations.LinearizedGravity
 import CFT.Foundations.LorentzPolarDecomposition
 import CFT.Foundations.NullFieldNilpotent
 import CFT.Foundations.OctonionAlgebra
+import CFT.Foundations.PartAssembly
 import CFT.Foundations.PeriodicIntegrationByParts
 import CFT.Foundations.PerturbationGeneralLevels
 import CFT.Foundations.Q4BlochSphere
@@ -2027,6 +2028,11 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.Oct8.inner_mul_right
 #print axioms CFT.Oct8.not_assoc
 #print axioms CFT.Oct8.null_example
+#print axioms CFT.PartAssembly.energy_pos
+#print axioms CFT.PartAssembly.energy_sq
+#print axioms CFT.PartAssembly.energy_eq
+#print axioms CFT.PartAssembly.p_eq
+#print axioms CFT.PartAssembly.qD_bijOn
 #print axioms CFT.PeriodicIBP.integral_deriv_mul_periodic
 #print axioms CFT.PeriodicIBP.integral_secondDeriv_symm_dirichlet
 #print axioms CFT.RS.rs_first
