@@ -2724,6 +2724,7 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.Index.I_5_Qm_unit
 #print axioms CFT.Index.I_6_curv_formula
 #print axioms CFT.Index.I_6_ratio
+#print axioms CFT.Index.I_6_berry_not_gauge_wigner
 #print axioms CFT.Index.I_7_bps_k
 #print axioms CFT.Index.I_7_bps_f
 #print axioms CFT.Index.I_7_starF_closed

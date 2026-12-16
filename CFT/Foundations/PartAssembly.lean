@@ -6,7 +6,6 @@
     開いた上半球 {q : |q| = 1, Re q > 0} への全単射（`qD_bijOn`）。
     部品（`qD_unit`：単位四元数、`qD_upper`：実部が正）に、単射と全射の段を足す。
     逆写像は q ↦ p = m·(Im q)/Re q。
-    注：台帳の見出しにある「半径 1/√2」は、このファイルの形式化には現れない（単位四元数、半径 1）。
 -/
 import CFT.Foundations.QuaternionBasics
 import Mathlib.Analysis.SpecialFunctions.Sqrt

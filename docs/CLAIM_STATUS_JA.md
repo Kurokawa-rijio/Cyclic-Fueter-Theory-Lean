@@ -348,8 +348,8 @@ WGC に関わる項目:XI.4(首の安定の条件 m_W ≳ 0.24 g M_Pl は磁気�
 | I.2 (Y2) | 巡回 Fueter 係数とその核 | 係数行列 C(階数 3)、核 (1, −k, −1, k) | — | — | 運動学 | 部品完（旧:完（単一）） | `fueterC_kernel_unique` `right_kernel` `rank_three` `singular` | 部分合成あり（右核の ∃! parametrize）。階数3・特異性は別部品で、見出し全体を述べる単一の定理はない | 定理3 |
 | I.3 (Y1, Y2) | ρ: ℍ → SU(2)、SL(2,ℂ) の Lorentz 不変量 | ℍ_ℂ = M₂(ℂ) の二つの実構造 | — | — | 運動学 | 部品完 | `rho_unit_det_mul` `det_rho` `rho_mul` `det_lorentz` | 部分合成あり（単位四元数の det=1 と積の保存）。Lorentz 不変量は別部品 | 定理3 |
 | I.4 (Y3) | H² = E²、射影 P、量子計量 | 質量殻、正エネルギーの射影 | — | — | 運動学 | 部品完 | `dirac_projector_idem` `dirac_sq` `proj_idem` `quantum_metric` | 部分合成あり（H²=E² が射影の冪等性の仮定を解消）。量子計量は別部品 | 定理3 |
-| I.5 (Y4) | Q(p) の開いた上半球への全単射、半径 1/√2 | 量子半球(帽子のもと) | — | — | 運動学 | 部（推論欠落、旧:完） | `qD_unit` `qD_upper` `Qm_unit` | 組立ては文章（部品3件、(b)推論欠落） | 定理3 |
-| I.6 (Y5) | Berry 曲率と Wigner 曲率の非ゲージ同値性 | 半球と H³ の二つの接続 | — | — | 運動学 | 部（推論欠落、旧:完） | `curv_formula` `ratio` | 組立ては文章（部品2件、(b)推論欠落） | 定理1・公式1 |
+| I.5 (Y4) | Q(p) の開いた上半球への全単射（単位四元数、半径 1） | 量子半球(帽子のもと) | — | — | 運動学 | 部（推論欠落、旧:完） | `qD_unit` `qD_upper` `Qm_unit` | 組立ては文章（部品3件、(b)推論欠落） | 定理3 |
+| I.6 (Y5) | Berry 曲率と Wigner 曲率の非ゲージ同値性 | 半球と H³ の二つの接続 | — | — | 運動学 | 部（推論欠落、旧:完） | `berry_not_gauge_wigner` `curv_formula` `ratio` | `CFT.AlphaI_AW.berry_not_gauge_wigner`：p ≠ 0（E > m > 0）の各点で、F_B = gF_Wg⁻¹ となる可逆な g は存在しない（Gram 不変量 trG がゲージで不変、trG_B < trG_W）。台帳の旧版はこの組立て定理を部品に数えていなかった（2026-12-16）。残る段：ゲージ同値 A′ = gAg⁻¹ + g dg⁻¹ から F′ = gFg⁻¹ を導く段は入力 | 定理1・公式1 |
 | I.7 (Y6) | H³ 上の Berry 接続と BPS 単極子 | 双曲面 H³ と単極子 | — | BPS 方程式 | 運動学 | 部（推論欠落、旧:完(外)） | `bps_k` `bps_f` `starF_closed` | 組立ては文章（部品3件、(b)推論欠落） | 定理2・公式1 |
 | I.8 | 量子半球と相対双曲面は一つのものの二つの顔:M(z) = z₀ + i z·σ の行列式 z₀² + z·z の実の切り口(SU(2)、S³)と虚の切り口(Hermite、Minkowski、H³)、回転 c = e^{−iθ} で滑らかにつながる(Cartan の双対)。量子半球は双曲面の半球模型で、赤道は双曲面の無限遠 | ℍ_ℂ = M₂(ℂ)、量子半球 Q = (m/E, p/E)、質量殻 H³ | — | — | 運動学 | 部（推論欠落、旧:完） | `det_M` `real_slice_unitary` `imag_slice_hermitian` `wick_path` `curvature_flip` `hemisphere_on_sphere` `hemisphere_deriv` `hemisphere_conformal` `equator_at_infinity` | 組立ては文章（部品9件、(b)推論欠落） | 定理9 |
 
