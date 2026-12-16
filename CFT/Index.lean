@@ -99,6 +99,7 @@ import CFT.Quantum.ZeroModeL2Condition
 import Batteries.Tactic.Alias
 import CFT.Spherical.UltrastaticSphereNoGo
 import CFT.Foundations.ClaimReinforcement
+import CFT.Geometry.OpenHemisphereBijection
 
 namespace CFT.Index
 
@@ -140,14 +141,17 @@ alias I_4_proj_idem := CFT.AlphaI.proj_idem
 /-- I.4(運動学、部品完、旧:完):H² = E²、射影 P、量子計量。運動学:質量殻、正エネルギーの射影。作用:—。力学:— -/
 alias I_4_quantum_metric := CFT.AlphaCompleteB.quantum_metric
 
-/-- I.5(運動学、部（推論欠落）、旧:完):Q(p) の開いた上半球への全単射（単位四元数、半径 1）。運動学:量子半球(帽子のもと)。作用:—。力学:— -/
+/-- I.5(運動学、完（単一）、2026-12-16 点検で再判定、旧:完):Q(p) の開いた上半球への全単射（単位四元数、半径 1）。運動学:量子半球(帽子のもと)。作用:—。力学:— -/
 alias I_5_qD_unit := CFT.AlphaI.qD_unit
 
-/-- I.5(運動学、部（推論欠落）、旧:完):Q(p) の開いた上半球への全単射（単位四元数、半径 1）。運動学:量子半球(帽子のもと)。作用:—。力学:— -/
+/-- I.5(運動学、完（単一）、2026-12-16 点検で再判定、旧:完):Q(p) の開いた上半球への全単射（単位四元数、半径 1）。運動学:量子半球(帽子のもと)。作用:—。力学:— -/
 alias I_5_qD_upper := CFT.AlphaI.qD_upper
 
-/-- I.5(運動学、部（推論欠落）、旧:完):Q(p) の開いた上半球への全単射（単位四元数、半径 1）。運動学:量子半球(帽子のもと)。作用:—。力学:— -/
+/-- I.5(運動学、完（単一）、2026-12-16 点検で再判定、旧:完):Q(p) の開いた上半球への全単射（単位四元数、半径 1）。運動学:量子半球(帽子のもと)。作用:—。力学:— -/
 alias I_5_Qm_unit := CFT.AlphaI.Qm_unit
+
+/-- I.5(運動学、完（単一）)：Q(p) の開いた上半球への全単射。この定理が述べること：m > 0 のとき Q(p) = (m/E, p/E) は ℝ³ から開いた上半球 {(w, x) : w > 0, w² + |x|² = 1} への全単射（2026-12-16 点検で追加）。種類：定理。残る仮定：m > 0 -/
+alias I_5_qmap_bij := CFT.QBij.qmap_bij
 
 /-- I.6(運動学、部（推論欠落）、旧:完):Berry 曲率と Wigner 曲率の非ゲージ同値性。運動学:半球と H³ の二つの接続。作用:—。力学:— -/
 alias I_6_curv_formula := CFT.AlphaI_AW.curv_formula
