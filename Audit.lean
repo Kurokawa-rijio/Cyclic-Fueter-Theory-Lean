@@ -125,6 +125,7 @@ import CFT.Geometry.EllipsoidConformalEigenvalue
 import CFT.Geometry.F8SpinStatistics
 import CFT.Geometry.GaussMapEmbedding
 import CFT.Geometry.GaussMapMassAngle
+import CFT.Geometry.HyperbolicBPSDerivatives
 import CFT.Geometry.HyperbolicBPSMonopole
 import CFT.Geometry.HyperbolicBPSMonopoleClosed
 import CFT.Geometry.HyperbolicCurvature
@@ -2623,6 +2624,9 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.Gauss.gauss_marginal
 #print axioms CFT.Gauss.gauss_cap
 #print axioms CFT.Gauss.gauss_neck
+#print axioms CFT.BPSDeriv.inv_E_deriv
+#print axioms CFT.BPSDeriv.p_over_E_deriv
+#print axioms CFT.BPSDeriv.pj_over_E_deriv
 #print axioms CFT.AlphaCompleteC.F_diag
 #print axioms CFT.AlphaCompleteC.F_anti
 #print axioms CFT.AlphaCompleteC.F_eps
