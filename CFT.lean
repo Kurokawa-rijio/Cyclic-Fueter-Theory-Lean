@@ -122,6 +122,7 @@ import CFT.Geometry.EllipsoidConformalEigenvalue
 import CFT.Geometry.F8SpinStatistics
 import CFT.Geometry.GaussMapEmbedding
 import CFT.Geometry.GaussMapMassAngle
+import CFT.Geometry.HyperbolicBPSDPhiExpand
 import CFT.Geometry.HyperbolicBPSDerivatives
 import CFT.Geometry.HyperbolicBPSMonopole
 import CFT.Geometry.HyperbolicBPSMonopoleClosed
