@@ -16,6 +16,22 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Decide what to check (full / partial / none)
+        id: sel
+        shell: bash
+        env:
+          BEFORE: ${{ github.event.before }}
+          SHA: ${{ github.sha }}
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+          MSG: ${{ github.event.head_commit.message }}
+        run: |
+          python3 scripts/ci_select.py | tee -a "$GITHUB_OUTPUT"
+          echo "CI_TARGETS $(cat /tmp/ci_targets)"
+          echo "AUDIT_SELECTED $(grep -c . /tmp/audit_body.txt || true)"
 
       - name: Install Elan
         shell: bash
@@ -26,27 +42,35 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
       - name: Resolve dependencies
+        if: steps.sel.outputs.mode != 'none'
         shell: bash
         run: |
           lake --version
           lake update
 
       - name: Get Mathlib cache
+        if: steps.sel.outputs.mode != 'none'
         shell: bash
         run: lake exe cache get
 
       - name: Build Lean project
+        if: steps.sel.outputs.mode != 'none'
         shell: bash
-        run: lake build
+        run: |
+          if [ "${{ steps.sel.outputs.mode }}" = "full" ]; then
+            lake build
+          else
+            lake build $(cat /tmp/ci_targets)
+          fi
 
-      - name: Axiom audit (every theorem)
+      - name: Axiom audit (every theorem in full mode, changed modules in partial mode)
+        if: steps.sel.outputs.mode != 'none'
         shell: bash
         run: |
           # Run the audit in chunks of 500 theorems (one Lean process each), so
           # memory is released between chunks; a single run of ~10k lines aborted (exit 134).
-          hdr=$(awk '/^#print axioms/{print NR; exit}' Audit.lean)
-          head -n $((hdr - 1)) Audit.lean > /tmp/audit_header.lean
-          tail -n +"$hdr" Audit.lean | grep '^#print axioms' > /tmp/audit_body.txt
+          # /tmp/audit_header.lean and /tmp/audit_body.txt are prepared by scripts/ci_select.py.
+          if [ ! -s /tmp/audit_body.txt ]; then echo "AUDIT_COUNTS total=0 (no theorems selected)"; exit 0; fi
           split -l 500 -d -a 3 /tmp/audit_body.txt /tmp/audit_part_
           : > audit.txt
           failed=0
@@ -78,7 +102,7 @@ jobs:
           test "$total" = "$(wc -l < /tmp/audit_body.txt)"
 
       - name: Upload audit output
-        if: always()
+        if: always() && steps.sel.outputs.mode != 'none'
         uses: actions/upload-artifact@v4
         with:
           name: audit
