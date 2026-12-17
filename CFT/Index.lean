@@ -300,13 +300,13 @@ alias III_3_integrand_nonneg := CFT.AlphaIII.integrand_nonneg
 /-- III.3(ダンベル、完（単一）)：質量の下限 M₂ ≥ r₀。この定理が述べること：penrose_from_constraints の 11 個の仮定は同時にみたされ（円柱 r = c）、そこで下限は等号（2026-12-16 突き合わせで追加）。種類：定理（仮定の証人）。残る仮定：c > 0 -/
 alias III_3_penrose_hypotheses_satisfiable := CFT.Reinforce.penrose_hypotheses_satisfiable
 
-/-- III.4(ダンベル、部（主張が強い）、旧:完):a = ℓ、首は平坦に開けない。運動学:帽子・赤道・首。作用:拘束方程式。力学:a = ℓ -/
+/-- III.4(ダンベル、完（連言）の部品):a = ℓ、首は平坦に開けない。運動学:帽子・赤道・首。作用:拘束方程式。力学:a = ℓ -/
 alias III_4_a_eq_l := CFT.AlphaIII.a_eq_l
 
 /-- III.4（組立て定理）：a = ℓ、かつ拘束方程式・|rK_T| ≤ r′・|J| ≤ ρ・s₀ で境界的のもとで区間のどの点でも平坦（r′ = 1、K_T = 0）にならない -/
 alias III_4_neck_radius_and_no_flat := CFT.NeckNoFlat.neck_radius_and_no_flat
 
-/-- III.4(ダンベル、部（主張が強い）、旧:完):a = ℓ、首は平坦に開けない。運動学:帽子・赤道・首。作用:拘束方程式。力学:a = ℓ -/
+/-- III.4(ダンベル、完（連言）の部品):a = ℓ、首は平坦に開けない。運動学:帽子・赤道・首。作用:拘束方程式。力学:a = ℓ -/
 alias III_4_M2_neck := CFT.AlphaIII.M2_neck
 
 /-- III.5(ダンベル、部（推論欠落）、2026-12-16 突き合わせで再判定、旧:完):Schwarzschild は条件 (I) を満たさない。運動学:外部の候補。作用:Einstein 方程式。力学:条件 (I) の否定 -/

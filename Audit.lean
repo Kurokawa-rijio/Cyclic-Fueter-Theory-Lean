@@ -9122,6 +9122,7 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.CANEL.el_W_from_lag
 #print axioms CFT.CANEL.el_r_from_lag
 #print axioms CFT.CANEL.el_omega_from_lag
+#print axioms CFT.CANEL.cov_density_eq_lag
 #print axioms CFT.Stage1Fields.dirac_degeneracy
 #print axioms CFT.Stage1Fields.curl_factor
 #print axioms CFT.Stage1Fields.curl_multiplicities

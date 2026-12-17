@@ -17,6 +17,7 @@
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Tactic
 
 namespace CFT.CANEL
@@ -194,5 +195,32 @@ theorem el_omega_from_lag (r ru rv ruv W Wu Wv l wuv ω : ℝ) :
           = 2 * (2 * r * ruv + 2 * ru * rv) + 2 * Real.exp ω
             - 2 * l ^ 2 * Real.exp ω * (1 - W ^ 2) ^ 2 / r ^ 2 :=
   ⟨lag_domega r ru rv W Wu Wv l wuv ω, lag_dwuv r ru rv (Real.exp ω) W Wu Wv l wuv, by ring1⟩
+
+/-! ### 小命題 (a)：共変な作用から共形ゲージの 𝓛 への縮約（曲率の段を除く） -/
+
+/-- XV.11 (a1)(a2)(a4)（計算・中）：2 次元の計量 h = −2Ω du dv（成分 h_uu = h_vv = 0、h_uv = h_vu = −Ω、Ω > 0）では
+    逆計量の成分は h^{uv} = −1/Ω（h_uv h^{uv} = 1）、√(−det h) = Ω であり、
+    (∇f)² = 2h^{uv} f_u f_v を使うと、共変な作用の密度
+    ¼√−h {r²R_h + 2(∇r)² + 2 − 4ℓ²(∇W)² − 2ℓ²(1 − W²)²/r²}
+    は、√−h R_h = 2ω_uv のもとで縮約ラグランジアン `lag` に一致する。
+    仮定：Ω > 0、Ω R = 2ω_uv（2 次元の曲率の式。小命題 (a3) として未証明のまま仮定に置く） -/
+theorem cov_density_eq_lag (r ru rv Om W Wu Wv l wuv R : ℝ) (hO : 0 < Om)
+    (hR : Om * R = 2 * wuv) :
+    (-Om) * (-1 / Om) = 1
+      ∧ Real.sqrt (-((0 : ℝ) * 0 - (-Om) * (-Om))) = Om
+      ∧ (1 / 4) * Real.sqrt (-((0 : ℝ) * 0 - (-Om) * (-Om)))
+          * (r ^ 2 * R + 2 * (2 * (-1 / Om) * ru * rv) + 2
+            - 4 * l ^ 2 * (2 * (-1 / Om) * Wu * Wv) - 2 * l ^ 2 * (1 - W ^ 2) ^ 2 / r ^ 2)
+        = lag r ru rv Om W Wu Wv l wuv := by
+  have hO0 : Om ≠ 0 := hO.ne'
+  have hsq : Real.sqrt (-((0 : ℝ) * 0 - (-Om) * (-Om))) = Om := by
+    rw [show -((0 : ℝ) * 0 - (-Om) * (-Om)) = Om ^ 2 by ring1]
+    exact Real.sqrt_sq hO.le
+  have hinv : Om * (-1 / Om) = -1 := by
+    first | (field_simp; done) | (field_simp; ring1)
+  refine ⟨by linear_combination -hinv, hsq, ?_⟩
+  rw [hsq]
+  simp only [lag]
+  linear_combination (1 / 4) * r ^ 2 * hR + (ru * rv - 2 * l ^ 2 * Wu * Wv) * hinv
 
 end CFT.CANEL
