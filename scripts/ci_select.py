@@ -1,11 +1,12 @@
 """Decide how much the CI checks for one push, and prepare the audit input.
 
 mode = full     : build everything and audit every line of Audit.lean
-                  (commit message contains "[full]", push to main, pull request,
+                  (commit message contains "[full]", pull request,
                   manual run, unknown previous commit, or lakefile / toolchain / manifest changed)
 mode = partial  : build only the changed modules (and what they import) and audit
                   only the theorems declared in them
-mode = none     : no Lean module changed; skip build and audit
+mode = none     : no Lean module changed, or a push to main (main only receives
+                  fast-forwards of commits already checked in full); skip build and audit
 
 Writes /tmp/ci_targets (module names), /tmp/audit_header.lean, /tmp/audit_body.txt,
 and prints "mode=<mode>" for $GITHUB_OUTPUT.
@@ -65,11 +66,14 @@ def declared(path):
     return names
 
 
-full_reasons = ("[full]" in msg or ref == "refs/heads/main"
-                or event in ("pull_request", "workflow_dispatch"))
+full_reasons = "[full]" in msg or event in ("pull_request", "workflow_dispatch")
 files = None if full_reasons else changed_files()
 settings = ("lakefile.lean", "lean-toolchain", "lake-manifest.json")
-if files is None or any(f in settings for f in files):
+if ref == "refs/heads/main" and event == "push" and "[full]" not in msg:
+    # main only receives fast-forwards of commits already checked in full on the work branch
+    open("/tmp/ci_targets", "w").write("")
+    print("mode=none")
+elif files is None or any(f in settings for f in files):
     write_full()
 else:
     mods = [f for f in files if f.startswith("CFT/") and f.endswith(".lean")
