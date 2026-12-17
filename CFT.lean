@@ -24,6 +24,7 @@ import CFT.Cartan.TorsionRows9To11
 import CFT.Foundations.AnalysisUpgradeApplications
 import CFT.Foundations.AnalysisUpgradeCommon
 import CFT.Foundations.BerryWignerConnections
+import CFT.Foundations.BerryWignerNotGauge
 import CFT.Foundations.BianchiSecond
 import CFT.Foundations.CartanEinstein
 import CFT.Foundations.CartanTorsionLorentz

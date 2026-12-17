@@ -31,7 +31,7 @@ theorem dMat_apply (i : Fin n) (M : Matrix (Fin m) (Fin m) (Sm n)) (a b : Fin m)
     ∂ᵢ(MN) = (∂ᵢM)N + M(∂ᵢN)。仮定なし -/
 theorem dMat_mul (i : Fin n) (M N : Matrix (Fin m) (Fin m) (Sm n)) :
     dMat n m i (M * N) = dMat n m i M * N + M * dMat n m i N := by
-  ext a b
+  refine Matrix.ext fun a b => ?_
   simp only [dMat_apply, Matrix.add_apply, Matrix.mul_apply, map_sum]
   rw [← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl (fun k _ => ?_)
@@ -41,7 +41,7 @@ theorem dMat_mul (i : Fin n) (M N : Matrix (Fin m) (Fin m) (Sm n)) :
 /-- I.6 (b2)（補題・中）：二つの成分ごとの偏微分は可換。∂ᵢ∂ⱼM = ∂ⱼ∂ᵢM。仮定なし（`pd_comm`） -/
 theorem dMat_comm (i j : Fin n) (M : Matrix (Fin m) (Fin m) (Sm n)) :
     dMat n m i (dMat n m j M) = dMat n m j (dMat n m i M) := by
-  ext a b
+  refine Matrix.ext fun a b => ?_
   simp only [dMat_apply]
   exact pd_comm n i j (M a b)
 

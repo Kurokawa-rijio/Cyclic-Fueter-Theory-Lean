@@ -27,6 +27,7 @@ import CFT.Foundations.AnalysisUpgradeApplications
 import CFT.Foundations.AnalysisUpgradeCommon
 import CFT.Foundations.Basic
 import CFT.Foundations.BerryWignerConnections
+import CFT.Foundations.BerryWignerNotGauge
 import CFT.Foundations.BianchiSecond
 import CFT.Foundations.CartanEinstein
 import CFT.Foundations.CartanTorsionLorentz
@@ -998,6 +999,8 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.AlphaI_AW.wigner_deriv
 #print axioms CFT.AlphaI_AW.berry_deriv
 #print axioms CFT.AlphaI_AW.berry_not_gauge_wigner
+#print axioms CFT.BerryWignerGauge.curv_gauge
+#print axioms CFT.BerryWignerGauge.berry_wigner_not_gauge_equivalent
 #print axioms CFT.Classical.gauge_bianchi
 #print axioms CFT.Classical.curv_apply
 #print axioms CFT.Classical.nablaR_explicit
