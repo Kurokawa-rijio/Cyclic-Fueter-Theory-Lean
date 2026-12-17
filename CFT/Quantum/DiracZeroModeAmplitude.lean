@@ -126,8 +126,9 @@ theorem vanishing_of_positive_curvature
   · linarith
   · exact h'
 
-/-- 曲率項が働かないカイラリティでは、スカラー曲率 R > 0 の
-    もとで零モードは存在しない。係数は R/4 である。 -/
+/-- 代数の核（補題・軽）：d = g + (R/4) r、g ≥ 0、r ≥ 0、R > 0、d = 0 なら r = 0。
+    （解説：Lichnerowicz の式 ‖Dψ‖² = ‖∇ψ‖² + (R/4)‖ψ‖² を仮定 h として置き、r = ‖ψ‖² と読むと、
+    曲率項が働くカイラリティで R > 0 なら零モードはない、という主張の算術部分に当たる。式そのものは示していない） -/
 theorem no_zero_mode_on_curvature_free_side
     {d g r R : ℝ} (h : d = g + (R / 4) * r) (hg : 0 ≤ g) (hr : 0 ≤ r)
     (hR : 0 < R) (hd : d = 0) : r = 0 :=

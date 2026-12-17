@@ -302,4 +302,30 @@ theorem cov_density_eq_lag_computed (r ru rv Om Ou Ov A B W Wu Wv l wuv : ℝ) (
       = lag r ru rv Om W Wu Wv l wuv :=
   (cov_density_eq_lag r ru rv Om W Wu Wv l wuv _ hO (scal_conformal Ou Ov Om A B wuv hO.ne')).2.2
 
+/-! ### 小命題 (e)：全微分を実関数で確かめる（切り口 u ↦ f(u, v₀)、v ↦ f(u₀, v) の 1 変数の微分） -/
+
+/-- XV.11 (e1)（計算・軽）：W の EL の全微分。切り口 u ↦ W_v(u, v₀) が u₀ で W_uv を微分に持てば、
+    u ↦ 2ℓ²W_v(u, v₀) の微分は 2ℓ²W_uv（`el_W_from_lag` の D_u(2ℓ²W_v) = 2ℓ²W_uv）。仮定：その微分可能性 -/
+theorem total_deriv_W (l : ℝ) (Wv : ℝ → ℝ) (Wuv u0 : ℝ) (h : HasDerivAt Wv Wuv u0) :
+    HasDerivAt (fun u => 2 * l ^ 2 * Wv u) (2 * l ^ 2 * Wuv) u0 :=
+  h.const_mul _
+
+/-- XV.11 (e2)（計算・軽）：r の EL の全微分。u ↦ −r_v(u, v₀) の微分は −r_uv（`el_r_from_lag` の D_u(−r_v)）。
+    仮定：切り口 u ↦ r_v(u, v₀) の微分可能性 -/
+theorem total_deriv_r (rv : ℝ → ℝ) (ruv u0 : ℝ) (h : HasDerivAt rv ruv u0) :
+    HasDerivAt (fun u => -rv u) (-ruv) u0 :=
+  h.neg
+
+/-- XV.11 (e3)（計算・軽）：ω の EL の 2 階の全微分 D_uD_v(r²/2) = r_u r_v + r r_uv。
+    v の切り口で ∂_v(r²/2) = r r_v、u の切り口で ∂_u(r r_v) = r_u r_v + r r_uv（積の微分）。
+    仮定：r(u₀, ·) が v₀ で、r(·, v₀) と r_v(·, v₀) が u₀ で微分可能 -/
+theorem total_deriv_omega (r : ℝ → ℝ → ℝ) (rv : ℝ → ℝ) (ru ruv rv0 u0 v0 : ℝ)
+    (hv : HasDerivAt (fun v => r u0 v) rv0 v0)
+    (hu : HasDerivAt (fun u => r u v0) ru u0)
+    (huv : HasDerivAt rv ruv u0) :
+    HasDerivAt (fun v => (1 / 2) * r u0 v ^ 2) (r u0 v0 * rv0) v0
+      ∧ HasDerivAt (fun u => r u v0 * rv u) (ru * rv u0 + r u0 v0 * ruv) u0 := by
+  refine ⟨((hv.pow 2).const_mul (1 / 2)).congr_deriv ?_, hu.mul huv⟩
+  first | ring1 | (norm_num; done) | (norm_num; ring1)
+
 end CFT.CANEL

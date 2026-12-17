@@ -9128,6 +9128,9 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.CANEL.scal_conformal
 #print axioms CFT.CANEL.dchr_quotient
 #print axioms CFT.CANEL.cov_density_eq_lag_computed
+#print axioms CFT.CANEL.total_deriv_W
+#print axioms CFT.CANEL.total_deriv_r
+#print axioms CFT.CANEL.total_deriv_omega
 #print axioms CFT.Stage1Fields.dirac_degeneracy
 #print axioms CFT.Stage1Fields.curl_factor
 #print axioms CFT.Stage1Fields.curl_multiplicities
