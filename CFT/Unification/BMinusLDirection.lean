@@ -54,10 +54,12 @@ def blWeyl16 : List (ℚ × ℚ) :=
   -- (多重度, B−L):Q_L(6)、u_Rᶜ(3)、d_Rᶜ(3)、L(2)、e_Rᶜ(1)、ν_Rᶜ(1)
   [(6, 1/3), (3, -1/3), (3, -1/3), (2, -1), (1, 1), (1, 1)]
 
+/-- 数値の照合（数値・軽）：16 個の Weyl 場の (多重度 × B−L) の和は 0（B−L の 1 次の異常の相殺） -/
 theorem bl_anomaly_linear : (blWeyl16.map fun f => f.1 * f.2).sum = 0 := by norm_num [blWeyl16]
+/-- 数値の照合（数値・軽）：(多重度 × (B−L)³) の和は 0（B−L の 3 次の異常の相殺） -/
 theorem bl_anomaly_cubic : (blWeyl16.map fun f => f.1 * f.2 ^ 3).sum = 0 := by norm_num [blWeyl16]
 
-/-- 右手のニュートリノを除くと相殺しない -/
+/-- 数値の照合（数値・軽）：右手のニュートリノ ν_Rᶜ を除いた 5 種では (多重度 × (B−L)³) の和は 0 でない -/
 theorem bl_anomaly_needs_nuR :
     ((blWeyl16.take 5).map fun f => f.1 * f.2 ^ 3).sum ≠ 0 := by norm_num [blWeyl16]
 

@@ -63,6 +63,7 @@ import CFT.Foundations.FrameCoordinateEinstein
 import CFT.Foundations.FueterFamousEquations
 import CFT.Foundations.FueterOperatorSquares
 import CFT.Foundations.G1RealStructures
+import CFT.Foundations.GaugeCovarianceSmooth
 import CFT.Foundations.GaugeCurvatureCovariance
 import CFT.Foundations.GeneralCGClosedForm
 import CFT.Foundations.GeneralCGHighestWeight

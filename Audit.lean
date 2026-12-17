@@ -66,6 +66,7 @@ import CFT.Foundations.FrameCoordinateEinstein
 import CFT.Foundations.FueterFamousEquations
 import CFT.Foundations.FueterOperatorSquares
 import CFT.Foundations.G1RealStructures
+import CFT.Foundations.GaugeCovarianceSmooth
 import CFT.Foundations.GaugeCurvatureCovariance
 import CFT.Foundations.GeneralCGClosedForm
 import CFT.Foundations.GeneralCGHighestWeight
@@ -1696,6 +1697,10 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.G1.g1_tau1_fixed_det
 #print axioms CFT.G1.g1_tau2_fixed_iff
 #print axioms CFT.G1.g1_tau2_fixed_lorentz
+#print axioms CFT.GaugeCovSmooth.dMat_apply
+#print axioms CFT.GaugeCovSmooth.dMat_mul
+#print axioms CFT.GaugeCovSmooth.dMat_comm
+#print axioms CFT.GaugeCovSmooth.curvature_gauge_covariant_smooth
 #print axioms CFT.GaugeCov.map_one_eq_zero
 #print axioms CFT.GaugeCov.map_inv_eq
 #print axioms CFT.GaugeCov.curvature_gauge_covariant
