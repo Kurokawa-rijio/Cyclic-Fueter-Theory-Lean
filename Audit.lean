@@ -66,6 +66,7 @@ import CFT.Foundations.FrameCoordinateEinstein
 import CFT.Foundations.FueterFamousEquations
 import CFT.Foundations.FueterOperatorSquares
 import CFT.Foundations.G1RealStructures
+import CFT.Foundations.GaugeCurvatureCovariance
 import CFT.Foundations.GeneralCGClosedForm
 import CFT.Foundations.GeneralCGHighestWeight
 import CFT.Foundations.GeneralCGSecondHighestWeight
@@ -1695,6 +1696,9 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.G1.g1_tau1_fixed_det
 #print axioms CFT.G1.g1_tau2_fixed_iff
 #print axioms CFT.G1.g1_tau2_fixed_lorentz
+#print axioms CFT.GaugeCov.map_one_eq_zero
+#print axioms CFT.GaugeCov.map_inv_eq
+#print axioms CFT.GaugeCov.curvature_gauge_covariant
 #print axioms CFT.GeneralCGClosed.w_zero
 #print axioms CFT.GeneralCGClosed.w_pos
 #print axioms CFT.GeneralCGClosed.w_nonneg
@@ -3199,6 +3203,7 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.Index.XV_10T_id_parity
 #print axioms CFT.Index.XV_10T_id_even
 #print axioms CFT.Index.XV_11_can_el_Om_of
+#print axioms CFT.Index.XV_11_cov_density_eq_lag_computed
 #print axioms CFT.Index.XV_11_can_el_W_of
 #print axioms CFT.Index.XV_11_can_el_r_of
 #print axioms CFT.Index.XV_12_can_mass_identity

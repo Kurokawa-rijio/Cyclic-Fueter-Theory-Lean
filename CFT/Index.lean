@@ -30,6 +30,7 @@ import CFT.Foundations.QuaternionBasics
 import CFT.Unification.UnifiedEquationPhases
 import CFT.Junction.DumbbellJunctionNecessity
 import CFT.Junction.NeckNoFlatAssembly
+import CFT.Spherical.SphericalReducedLagrangianEL
 import CFT.Junction.SphericalJunction
 import CFT.Junction.NullDiscontinuityStress
 import CFT.Spherical.DumbbellShapeBasics
@@ -1637,13 +1638,17 @@ alias XV_10T_id_parity := CFT.ID.id_parity
 /-- XV.10-T(ダンベル、部（推論欠落）、旧:完(外)):重力波とゲージ場の混合の選択則:S³ = SU(2) の上で TT テンソルは SU(2)_L × SU(2)_R の表現 (j ± 1, j ∓ 1)(個数 2(n² − 4)、n = 2j + 1)。背景の YM は SU(2)_L と、SU(2)_R とゲージの対角の部分で不変で、ゲージ場の摂動は同じ量子数の多重項をちょうど一つずつ含む:混合はヘリシティごとに 2 × 2。パリティは f → −f にあたり、帽子 f = 0 はパリティで不変なので、帽子の上では左右のヘリシティに差は出ない(f ≠ 0 に転がると差が出る)。結合の強さは未計算(表現の分解は外部)。運動学:帽子の上のテンソルのモード。作用:EH + YM(二次まで)。力学:混合は一対一、帽子では左右対称 -/
 alias XV_10T_id_even := CFT.ID.id_even
 
-/-- XV.11(ダンベル、部（推論欠落）、旧:完(外)):理論の完成・段階 1(作用 → 運動方程式):球対称な EYM の縮約した作用 S = (1/4G)∫d²x √−h { r²R_h + 2(∇r)² + 2 − 4ℓ²(∇W)² − 2ℓ²(1 − W²)²/r² }。共形ゲージで ω、W、r について変分した三つの Euler–Lagrange の式は、Goursat の形の三つの運動方程式で 0 になる。拘束は h_uu、h_vv の変分で、運動方程式で保たれる(既存の constraint_prop_u)。変分の計算そのものは手計算(標準)。運動学:球対称な EYM の全体。作用:EH + YM(縮約)。力学:一つの作用から運動方程式が出る -/
+/-- XV.11(ダンベル、完（連言）の部品):理論の完成・段階 1(作用 → 運動方程式):球対称な EYM の縮約した作用 S = (1/4G)∫d²x √−h { r²R_h + 2(∇r)² + 2 − 4ℓ²(∇W)² − 2ℓ²(1 − W²)²/r² }。共形ゲージで ω、W、r について変分した三つの Euler–Lagrange の式は、Goursat の形の三つの運動方程式で 0 になる。拘束は h_uu、h_vv の変分で、運動方程式で保たれる(既存の constraint_prop_u)。変分の計算そのものは手計算(標準)。運動学:球対称な EYM の全体。作用:EH + YM(縮約)。力学:一つの作用から運動方程式が出る -/
 alias XV_11_can_el_Om_of := CFT.CAN.can_el_Om_of
 
-/-- XV.11(ダンベル、部（推論欠落）、旧:完(外)):理論の完成・段階 1(作用 → 運動方程式):球対称な EYM の縮約した作用 S = (1/4G)∫d²x √−h { r²R_h + 2(∇r)² + 2 − 4ℓ²(∇W)² − 2ℓ²(1 − W²)²/r² }。共形ゲージで ω、W、r について変分した三つの Euler–Lagrange の式は、Goursat の形の三つの運動方程式で 0 になる。拘束は h_uu、h_vv の変分で、運動方程式で保たれる(既存の constraint_prop_u)。変分の計算そのものは手計算(標準)。運動学:球対称な EYM の全体。作用:EH + YM(縮約)。力学:一つの作用から運動方程式が出る -/
+/-- XV.11（完（連言））：共変な作用の密度は、Christoffel 記号から計算した曲率を入れると縮約ラグランジアンに一致する（Ω > 0） -/
+alias XV_11_cov_density_eq_lag_computed := CFT.CANEL.cov_density_eq_lag_computed
+
+
+/-- XV.11(ダンベル、完（連言）の部品):理論の完成・段階 1(作用 → 運動方程式):球対称な EYM の縮約した作用 S = (1/4G)∫d²x √−h { r²R_h + 2(∇r)² + 2 − 4ℓ²(∇W)² − 2ℓ²(1 − W²)²/r² }。共形ゲージで ω、W、r について変分した三つの Euler–Lagrange の式は、Goursat の形の三つの運動方程式で 0 になる。拘束は h_uu、h_vv の変分で、運動方程式で保たれる(既存の constraint_prop_u)。変分の計算そのものは手計算(標準)。運動学:球対称な EYM の全体。作用:EH + YM(縮約)。力学:一つの作用から運動方程式が出る -/
 alias XV_11_can_el_W_of := CFT.CAN.can_el_W_of
 
-/-- XV.11(ダンベル、部（推論欠落）、旧:完(外)):理論の完成・段階 1(作用 → 運動方程式):球対称な EYM の縮約した作用 S = (1/4G)∫d²x √−h { r²R_h + 2(∇r)² + 2 − 4ℓ²(∇W)² − 2ℓ²(1 − W²)²/r² }。共形ゲージで ω、W、r について変分した三つの Euler–Lagrange の式は、Goursat の形の三つの運動方程式で 0 になる。拘束は h_uu、h_vv の変分で、運動方程式で保たれる(既存の constraint_prop_u)。変分の計算そのものは手計算(標準)。運動学:球対称な EYM の全体。作用:EH + YM(縮約)。力学:一つの作用から運動方程式が出る -/
+/-- XV.11(ダンベル、完（連言）の部品):理論の完成・段階 1(作用 → 運動方程式):球対称な EYM の縮約した作用 S = (1/4G)∫d²x √−h { r²R_h + 2(∇r)² + 2 − 4ℓ²(∇W)² − 2ℓ²(1 − W²)²/r² }。共形ゲージで ω、W、r について変分した三つの Euler–Lagrange の式は、Goursat の形の三つの運動方程式で 0 になる。拘束は h_uu、h_vv の変分で、運動方程式で保たれる(既存の constraint_prop_u)。変分の計算そのものは手計算(標準)。運動学:球対称な EYM の全体。作用:EH + YM(縮約)。力学:一つの作用から運動方程式が出る -/
 alias XV_11_can_el_r_of := CFT.CAN.can_el_r_of
 
 /-- XV.12(ダンベル、部（推論欠落）、旧:完(外)):理論の完成・段階 2(正準形式と拘束の質量の形、G = 1):h = −N²dt² + Λ²(dx + N^x dt)² で H = −P_r P_Λ/r + ΛP_Λ²/(2r²) + r r″/Λ − r r′Λ′/Λ² + r′²/(2Λ) − Λ/2 + H_m、H_x = P_r r′ − ΛP_Λ′ + P_W W′、H_m = P_W²/(4ℓ²Λ) + ℓ²W′²/Λ + ℓ²Λ(1 − W²)²/(2r²)。質量 M = P_Λ²/(2r) + (r/2)(1 − r′²/Λ²) は恒等的に M′ = −(r′/Λ)H_g − (P_Λ/(rΛ))H_x,g。したがって拘束は M′ = (r′/Λ)H_m + (P_Λ/(rΛ))P_W W′ と同値な形に書ける(物質の中身によらない)。x によらない場合は首の側の拘束(XV.9-K)に一致。正準形式の導出と拘束の代数が閉じることは外部(Kuchař 1994 ほか)。運動学:球対称な EYM の全体。作用:EH + YM(正準形式)。力学:拘束は質量の式一本にまとまる -/
