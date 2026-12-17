@@ -315,8 +315,8 @@ theorem theta_eliminable_of_mass_zero (θ : ℝ) :
       Complex.exp (2 * α * Complex.I) * (0 : ℂ) = 0 := by
   exact ⟨θ / 2, by ring, by simp⟩
 
-/-- 質量が非零なら、カイラル回転では質量の位相が残り、
-    θ_YM だけを消しても組の位相は消えない。 -/
+/-- 質量 z が非零なら、組の位相 thetaPhase θ z は 0 でない（すべての θ で）。
+    （解説：カイラル回転で θ_YM だけを消しても組の位相は残る、という読みに当たる） -/
 theorem thetaPhase_ne_zero_of_mass_ne_zero {θ : ℝ} {z : ℂ} (hz : z ≠ 0) :
     thetaPhase θ z ≠ 0 := by
   simp [thetaPhase, hz, Complex.exp_ne_zero]
@@ -352,8 +352,9 @@ theorem genFund_casimir :
       Fin.sum_univ_three, Matrix.mul_apply, Fin.sum_univ_two] <;>
     norm_num [Complex.ext_iff]
 
-/-- b₀ のフェルミオン寄与は Dynkin 指数のトレースで決まる。
-    基本表現ディラック 1 味で b₀ = 20/3。 -/
+/-- 算術の照合（数値・軽）：(11/3)·2 − (4/3)·(1/2)·1 = 20/3。
+    （解説：SU(2)、基本表現のディラック 1 味での b₀ の値。Dynkin 指数 T(F) = 1/2 と
+    係数の公式は入力で、この定理は算術だけ） -/
 theorem b0_dirac_one_flavour :
     (11 / 3 : ℚ) * 2 - 4 / 3 * (1 / 2) * 1 = 20 / 3 := by norm_num
 

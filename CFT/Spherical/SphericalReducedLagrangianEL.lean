@@ -223,4 +223,83 @@ theorem cov_density_eq_lag (r ru rv Om W Wu Wv l wuv R : ℝ) (hO : 0 < Om)
   simp only [lag]
   linear_combination (1 / 4) * r ^ 2 * hR + (ru * rv - 2 * l ^ 2 * Wu * Wv) * hinv
 
+/-! ### 小命題 (a3)：2 次元の曲率 Ω R_h = 2ω_uv（h = −2Ω du dv、座標 0 = u、1 = v） -/
+
+/-- 共形ゲージの逆計量の成分（定義）：h^{uu} = h^{vv} = 0、h^{uv} = h^{vu} = −1/Ω -/
+noncomputable def ginvC (Om : ℝ) (i j : Fin 2) : ℝ := if i = j then 0 else -1 / Om
+
+/-- 計量の成分の微分 ∂_e h_ij（定義）：h_uv = h_vu = −Ω なので ∂_u h_uv = −Ω_u、∂_v h_uv = −Ω_v、対角は 0 -/
+def dgC (Ou Ov : ℝ) (e i j : Fin 2) : ℝ := if i = j then 0 else -(if e = 0 then Ou else Ov)
+
+/-- Christoffel 記号（定義）：Γ^a_bc = ½ Σ_d h^{ad}(∂_b h_dc + ∂_c h_db − ∂_d h_bc) -/
+noncomputable def chr (ginv : Fin 2 → Fin 2 → ℝ) (dg : Fin 2 → Fin 2 → Fin 2 → ℝ)
+    (a b c : Fin 2) : ℝ :=
+  (1 / 2) * ∑ d, ginv a d * (dg b d c + dg c d b - dg d b c)
+
+/-- 共形ゲージの Christoffel 記号の閉じた形（定義）：Γ^u_uu = Ω_u/Ω、Γ^v_vv = Ω_v/Ω、ほかは 0 -/
+noncomputable def chrC (Ou Ov Om : ℝ) (a b c : Fin 2) : ℝ :=
+  if a = 0 ∧ b = 0 ∧ c = 0 then Ou / Om else if a = 1 ∧ b = 1 ∧ c = 1 then Ov / Om else 0
+
+/-- XV.11 (a3-1)（計算・中）：一般の公式で計算した Christoffel 記号は閉じた形 `chrC` に一致する。
+    仮定：Ω ≠ 0 -/
+theorem chr_conformal (Ou Ov Om : ℝ) (hO : Om ≠ 0) :
+    chr (ginvC Om) (dgC Ou Ov) = chrC Ou Ov Om := by
+  funext a b c
+  fin_cases a <;> fin_cases b <;> fin_cases c <;>
+    simp [chr, chrC, ginvC, dgC, Fin.sum_univ_two] <;>
+    first | (field_simp; done) | (field_simp; ring1) | ring1
+
+/-- Christoffel 記号の微分 ∂_e Γ^a_bc（ジェットの変数、定義）：
+    ∂_u Γ^u_uu = A、∂_v Γ^u_uu = ω_uv、∂_u Γ^v_vv = ω_uv、∂_v Γ^v_vv = B、ほかは 0。
+    ∂_v(Ω_u/Ω) = ∂_u(Ω_v/Ω) = ω_uv であることは `dchr_quotient` で示す -/
+def dchrC (A B wuv : ℝ) (e a b c : Fin 2) : ℝ :=
+  if a = 0 ∧ b = 0 ∧ c = 0 then (if e = 0 then A else wuv)
+  else if a = 1 ∧ b = 1 ∧ c = 1 then (if e = 0 then wuv else B) else 0
+
+/-- Ricci テンソル（定義）：R_bd = Σ_a ∂_aΓ^a_bd − Σ_a ∂_dΓ^a_ba + Σ_{a,e} Γ^a_ae Γ^e_bd − Σ_{a,e} Γ^a_de Γ^e_ba -/
+def ric (Γ : Fin 2 → Fin 2 → Fin 2 → ℝ) (dΓ : Fin 2 → Fin 2 → Fin 2 → Fin 2 → ℝ) (b d : Fin 2) : ℝ :=
+  ∑ a, dΓ a a b d - ∑ a, dΓ d a b a + ∑ a, ∑ e, Γ a a e * Γ e b d - ∑ a, ∑ e, Γ a d e * Γ e b a
+
+/-- スカラー曲率（定義）：R = Σ_{b,d} h^{bd} R_bd -/
+def scal (ginv : Fin 2 → Fin 2 → ℝ) (Ric : Fin 2 → Fin 2 → ℝ) : ℝ := ∑ b, ∑ d, ginv b d * Ric b d
+
+/-- XV.11 (a3-2)（計算・中）：共形ゲージの Ricci テンソルは R_uu = R_vv = 0、R_uv = R_vu = −ω_uv。
+    仮定なし（A, B は ∂_uΓ^u_uu, ∂_vΓ^v_vv で、打ち消し合う） -/
+theorem ric_conformal (Ou Ov Om A B wuv : ℝ) :
+    ric (chrC Ou Ov Om) (dchrC A B wuv) 0 0 = 0
+      ∧ ric (chrC Ou Ov Om) (dchrC A B wuv) 1 1 = 0
+      ∧ ric (chrC Ou Ov Om) (dchrC A B wuv) 0 1 = -wuv
+      ∧ ric (chrC Ou Ov Om) (dchrC A B wuv) 1 0 = -wuv := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;>
+    simp [ric, chrC, dchrC, Fin.sum_univ_two] <;>
+    first | ring1 | (field_simp; done) | (field_simp; ring1)
+
+/-- XV.11 (a3)（組立て定理・中）：h = −2Ω du dv のスカラー曲率は Ω R_h = 2ω_uv。
+    Christoffel 記号を一般の公式から計算し（`chr_conformal`）、Ricci テンソル（`ric_conformal`）を経て縮約する。
+    仮定：Ω ≠ 0（Christoffel 記号の微分はジェットの変数 `dchrC` で与える） -/
+theorem scal_conformal (Ou Ov Om A B wuv : ℝ) (hO : Om ≠ 0) :
+    Om * scal (ginvC Om) (ric (chr (ginvC Om) (dgC Ou Ov)) (dchrC A B wuv)) = 2 * wuv := by
+  rw [chr_conformal Ou Ov Om hO]
+  obtain ⟨h00, h11, h01, h10⟩ := ric_conformal Ou Ov Om A B wuv
+  simp only [scal, Fin.sum_univ_two, h00, h11, h01, h10, ginvC]
+  all_goals try simp
+  all_goals first | (field_simp; done) | (field_simp; ring1) | ring1
+
+/-- XV.11 (a3-3)（計算・軽）：Γ^u_uu = Ω_u/Ω の v 微分は Ω_uv/Ω − Ω_uΩ_v/Ω²（= ω_uv、商の微分）。
+    実関数 v ↦ Ω_u(v)/Ω(v) について示す。仮定：Ω(v) ≠ 0、Ω_u と Ω が v で微分可能 -/
+theorem dchr_quotient (Ou Om : ℝ → ℝ) (Ouv Ov v : ℝ) (h1 : HasDerivAt Ou Ouv v)
+    (h2 : HasDerivAt Om Ov v) (h0 : Om v ≠ 0) :
+    HasDerivAt (fun v => Ou v / Om v) (Ouv / Om v - Ou v * Ov / Om v ^ 2) v :=
+  (h1.div h2 h0).congr_deriv (by first | (field_simp; ring1) | (field_simp; done) | ring1)
+
+/-- XV.11 (a)（組立て定理・中）：共変な作用の密度 ¼√−h{r²R_h + …} は、一般の公式で計算したスカラー曲率
+    R_h（`scal_conformal`）を入れると、仮定なしに縮約ラグランジアン `lag` に一致する。仮定：Ω > 0 -/
+theorem cov_density_eq_lag_computed (r ru rv Om Ou Ov A B W Wu Wv l wuv : ℝ) (hO : 0 < Om) :
+    (1 / 4) * Real.sqrt (-((0 : ℝ) * 0 - (-Om) * (-Om)))
+        * (r ^ 2 * scal (ginvC Om) (ric (chr (ginvC Om) (dgC Ou Ov)) (dchrC A B wuv))
+          + 2 * (2 * (-1 / Om) * ru * rv) + 2
+          - 4 * l ^ 2 * (2 * (-1 / Om) * Wu * Wv) - 2 * l ^ 2 * (1 - W ^ 2) ^ 2 / r ^ 2)
+      = lag r ru rv Om W Wu Wv l wuv :=
+  (cov_density_eq_lag r ru rv Om W Wu Wv l wuv _ hO (scal_conformal Ou Ov Om A B wuv hO.ne')).2.2
+
 end CFT.CANEL
