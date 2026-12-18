@@ -43,8 +43,8 @@ theorem slope_eq_zero_of_compat {Ou Ov s' : ℝ}
   have : s' * Ov = 0 := by linarith [hgraph]
   exact (mul_eq_zero.mp this).resolve_right htrans
 
-/-- 逆向き：傾きが消えればグラフ上で Ω_u = 0。水平性は両立条件と
-    横断性のもとで同値な言い換えである。 -/
+/-- 逆向き：Ω_u = −s′Ω_v かつ s′ = 0 なら Ω_u = 0（この定理はこの一方向だけ）。
+    （解説：両立条件と横断性のもとで、水平性は傾きが 0 であることの言い換えになる） -/
 theorem compat_of_slope_eq_zero {Ou Ov s' : ℝ}
     (hgraph : Ou = -s' * Ov) (hs : s' = 0) : Ou = 0 := by
   rw [hgraph, hs]; ring
@@ -147,7 +147,7 @@ theorem averaging_gain_three (v : ℝ) :
     ∫ t in (0 : ℝ)..v, t ^ 3 = v ^ 4 / 4 := by
   rw [integral_pow]; ring
 
-/-- 上限ノルムでは利得がない：定数関数の平均は定数そのものである。 -/
+/-- ∫₀^v 1 dt = v（計算・軽）。（解説：定数関数の平均は定数そのもので、上限ノルムでは平均による利得がない） -/
 theorem averaging_no_gain_const (v : ℝ) :
     ∫ _t in (0 : ℝ)..v, (1 : ℝ) = v := by
   simp

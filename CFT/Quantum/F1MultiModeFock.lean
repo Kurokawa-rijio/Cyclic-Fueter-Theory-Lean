@@ -157,7 +157,7 @@ variable {σ : Type*} [DecidableEq σ]
 
 /-- 【F1M-13】無限個のモード：正規順序のエネルギー Σ_i ω_i s_i は、s の台を含む
     任意の有限集合 T で計算しても同じ（台の外では s_i = 0）。
-    したがって正規順序の H は全モードの Fock 空間の上で定義できる -/
+    （解説：これにより正規順序の H を全モードの Fock 空間の上で定義できる。定義そのものはこの定理の外） -/
 theorem normal_energy_indep (ω : σ → ℝ) (s : σ →₀ ℕ) (T : Finset σ) (hT : s.support ⊆ T) :
     ∑ i ∈ T, ω i * (s i : ℝ) = ∑ i ∈ s.support, ω i * (s i : ℝ) := by
   symm
