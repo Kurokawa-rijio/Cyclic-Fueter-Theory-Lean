@@ -734,6 +734,7 @@ import CFT.Unification.SelfDualConnection
 import CFT.Unification.SelfDualFormulasL1
 import CFT.Unification.SphericalSpinConnection
 import CFT.Unification.SpinConnectionUnique
+import CFT.Unification.SpinFrameDerivatives
 import CFT.Unification.StandardEmbeddingBianchi
 import CFT.Unification.StandardEmbeddingEOM
 import CFT.Unification.StringAttractorDilaton
@@ -10663,6 +10664,7 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.SphSpin.spin_antisymm
 #print axioms CFT.ActionUniq.anti_sym_zero
 #print axioms CFT.ActionUniq.spin_unique
+#print axioms CFT.SpinFrameDeriv.frame_derivatives
 #print axioms CFT.Embedding.iota_mul
 #print axioms CFT.Embedding.iota_sub
 #print axioms CFT.Embedding.iota_add
