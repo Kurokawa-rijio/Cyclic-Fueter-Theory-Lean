@@ -120,6 +120,7 @@ import CFT.Foundations.WedgeDerivContraction
 import CFT.Foundations.WedgeIterationMap
 import CFT.Foundations.WedgeRhsLipschitz
 import CFT.Foundations.WeightBasisLadderOperators
+import CFT.Geometry.BerryConnectionChainRule
 import CFT.Geometry.DiagonalClassNonexistence
 import CFT.Geometry.EllipsoidConformalEigenvalue
 import CFT.Geometry.F8SpinStatistics
@@ -2553,6 +2554,9 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.WeightBasis.JzTot_highestVec
 #print axioms CFT.WeightBasis.JplusTot_highestVec
 #print axioms CFT.WeightBasis.highestVec_norm_sq
+#print axioms CFT.BerryChain.a_comp_deriv
+#print axioms CFT.BerryChain.a_times_linear_deriv
+#print axioms CFT.BerryChain.berry_a_times_linear_deriv
 #print axioms CFT.Diagonal.deriv_zero_of_const
 #print axioms CFT.Diagonal.cert
 #print axioms CFT.Diagonal.codazzi_to_flow

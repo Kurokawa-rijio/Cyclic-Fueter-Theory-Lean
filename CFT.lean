@@ -117,6 +117,7 @@ import CFT.Foundations.WedgeDerivContraction
 import CFT.Foundations.WedgeIterationMap
 import CFT.Foundations.WedgeRhsLipschitz
 import CFT.Foundations.WeightBasisLadderOperators
+import CFT.Geometry.BerryConnectionChainRule
 import CFT.Geometry.DiagonalClassNonexistence
 import CFT.Geometry.EllipsoidConformalEigenvalue
 import CFT.Geometry.F8SpinStatistics
