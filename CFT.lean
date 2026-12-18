@@ -84,6 +84,7 @@ import CFT.Foundations.LinearizedGravity
 import CFT.Foundations.LorentzPolarDecomposition
 import CFT.Foundations.NullFieldNilpotent
 import CFT.Foundations.OctonionAlgebra
+import CFT.Foundations.OneThingTwoFaces
 import CFT.Foundations.PeriodicIntegrationByParts
 import CFT.Foundations.PerturbationGeneralLevels
 import CFT.Foundations.Q4BlochSphere

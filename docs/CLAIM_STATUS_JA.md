@@ -42,13 +42,15 @@ Lean の索引 `CFT/Index.lean` は、各項目の代表の定理に別名を置
 
 ## 集計(2026-12-15格下げ後)
 
-**完（単一）20 / 完（連言）9 / 部品完23 / 部（推論欠落）98 / 部（主張が強い）19 / 数値10 / 未着手3 = 182**（2026-12-17 更新）
+**完（単一）20 / 完（連言）10 / 部品完23 / 部（推論欠落）97 / 部（主張が強い）19 / 数値10 / 未着手3 = 182**（2026-12-18 更新）
 
 2026-12-17：II.9 を 部（推論欠落）→ 完（単一）。区間全体の分類 `CFT.Z5.static_classification` がすでにあり（CI でビルド済み）、台帳が見落としていた。
 
 2026-12-17：III.4 を 部（主張が強い）→ 完（連言）。`a_eq_l` と見落としていた `no_flat_from_constraints` を `CFT.NeckNoFlat.neck_radius_and_no_flat` にまとめた（CI でビルド済み）。
 
 2026-12-17：XV.11 を 部（推論欠落）→ 完（連言）。共変な作用 → 共形ゲージの縮約ラグランジアン（曲率は Christoffel 記号から計算）→ 三つの EL の式、を `CFT.CANEL` で示した（CI でビルド済み）。混合偏微分の対称性（C² の Schwarz）は注記。
+
+2026-12-18：I.7 を 部（推論欠落）→ 完（連言）。見落としていた組立て `CFT.AlphaCompleteC2.bps`（D_AΦ = −*F）に、dΦ・dA が実際の偏微分であること（`CFT.BPSDeriv`・`CFT.BPSDPhi.dPhi_expand`・`CFT.BerryChain`）を足した（CI でビルド済み）。
 
 2026-12-16 突き合わせ前（2026-12-15 格下げ後）：完（単一）35 / 完（連言）6 / 部品完23 / 部（推論欠落）90 / 部（主張が強い）15 / 数値10 / 未着手3 = 182
 
@@ -356,8 +358,8 @@ WGC に関わる項目:XI.4(首の安定の条件 m_W ≳ 0.24 g M_Pl は磁気�
 | I.4 (Y3) | H² = E²、射影 P、量子計量 | 質量殻、正エネルギーの射影 | — | — | 運動学 | 部品完 | `dirac_projector_idem` `dirac_sq` `proj_idem` `quantum_metric` | 部分合成あり（H²=E² が射影の冪等性の仮定を解消）。量子計量は別部品 | 定理3 |
 | I.5 (Y4) | Q(p) の開いた上半球への全単射（単位四元数、半径 1） | 量子半球(帽子のもと) | — | — | 運動学 | 完（単一、旧:部（推論欠落）） | `qmap_bij` `qD_unit` `qD_upper` `Qm_unit` | `CFT.QBij.qmap_bij`：m > 0 のとき Q(p) = (m/E, p/E) は ℝ³ から開いた上半球 {(w, x) : w > 0, w² + |x|² = 1} への全単射（逆写像 p = m x/w、`qinv_left`・`qinv_right`）。台帳の旧版はこの定理を数えていなかった（2026-12-16 の一行ずつの点検で発見） | 定理3 |
 | I.6 (Y5) | Berry 曲率と Wigner 曲率の非ゲージ同値性 | 半球と H³ の二つの接続 | — | — | 運動学 | 部（推論欠落、旧:完） | `berry_not_gauge_wigner` `curv_formula` `ratio` | `CFT.AlphaI_AW.berry_not_gauge_wigner`：p ≠ 0（E > m > 0）の各点で、F_B = gF_Wg⁻¹ となる可逆な g は存在しない（Gram 不変量 trG がゲージで不変、trG_B < trG_W）。台帳の旧版はこの組立て定理を部品に数えていなかった（2026-12-16）。残る段：(a) ゲージ則 F′ = gFg⁻¹ を一般の非可換環と可換な微分で `CFT.GaugeCov.curvature_gauge_covariant` に（2026-12-17、ビルド済み）。(b) 行列値の滑らかな関数の環への当てはめを `CFT.GaugeCovSmooth.curvature_gauge_covariant_smooth` に（ビルド済み）。(c) 組立て `CFT.BerryWignerGauge.berry_wigner_not_gauge_equivalent`（評価の環準同型 ev のもとで、ゲージ同値なら berry_not_gauge_wigner に反する、ビルド済み）。残り (c3)：接続を関数として与え、曲率の点 p での値が閉じた形 F_W(p), F_B(p) になること（今は仮定 hW・hB） | 定理1・公式1 |
-| I.7 (Y6) | H³ 上の Berry 接続と BPS 単極子 | 双曲面 H³ と単極子 | — | BPS 方程式 | 運動学 | 部（推論欠落、旧:完(外)） | `bps` `bps_closed` `starF_closed` `aB_eq` `apB_eq` `bps_k` `bps_f` | 組立て `CFT.AlphaCompleteC2.bps`（すべての p で BPS 方程式 m²D_kΦ + m²(*F)_k = 0、すなわち D_AΦ = −*F。a、a′ は `aB_eq`・`apB_eq` で Berry 接続の値と照合）がすでにあった（2026-12-17 発見）。ただし dΦ・dA はジェットの式で、実際の偏微分であることの確かめが残る：(b) dΦ の 1 変数の核を `CFT.BPSDeriv.inv_E_deriv`・`p_over_E_deriv`・`pj_over_E_deriv` で（ビルド済み）、(b3) dΦ の Pauli 展開 `CFT.BPSDPhi.dPhi_expand`（ビルド済み）、(c) dA の連鎖律 `CFT.BerryChain.a_times_linear_deriv`・`berry_a_times_linear_deriv`（CI 待ち） | 定理2・公式1 |
-| I.8 | 量子半球と相対双曲面は一つのものの二つの顔:M(z) = z₀ + i z·σ の行列式 z₀² + z·z の実の切り口(SU(2)、S³)と虚の切り口(Hermite、Minkowski、H³)、回転 c = e^{−iθ} で滑らかにつながる(Cartan の双対)。量子半球は双曲面の半球模型で、赤道は双曲面の無限遠 | ℍ_ℂ = M₂(ℂ)、量子半球 Q = (m/E, p/E)、質量殻 H³ | — | — | 運動学 | 部（推論欠落、旧:完） | `det_M` `real_slice_unitary` `imag_slice_hermitian` `wick_path` `curvature_flip` `hemisphere_on_sphere` `hemisphere_deriv` `hemisphere_conformal` `equator_at_infinity` | 組立ては文章（部品9件、(b)推論欠落） | 定理9 |
+| I.7 (Y6) | H³ 上の Berry 接続と BPS 単極子 | 双曲面 H³ と単極子 | — | BPS 方程式 | 運動学 | 完（連言、旧:部（推論欠落）） | `bps` `bps_closed` `starF_closed` `aB_eq` `apB_eq` `bps_k` `bps_f` | 組立て `CFT.AlphaCompleteC2.bps`（すべての p で BPS 方程式 m²D_kΦ + m²(*F)_k = 0、すなわち D_AΦ = −*F。a、a′ は `aB_eq`・`apB_eq` で Berry 接続の値と照合）がすでにあった（2026-12-17 発見）。ただし dΦ・dA はジェットの式で、実際の偏微分であることの確かめが残る：(b) dΦ の 1 変数の核を `CFT.BPSDeriv.inv_E_deriv`・`p_over_E_deriv`・`pj_over_E_deriv` で（ビルド済み）、(b3) dΦ の Pauli 展開 `CFT.BPSDPhi.dPhi_expand`（ビルド済み）、(c) dA の連鎖律 `CFT.BerryChain.a_times_linear_deriv`・`berry_a_times_linear_deriv`（ビルド済み） | 定理2・公式1 |
+| I.8 | 量子半球と相対双曲面は一つのものの二つの顔:M(z) = z₀ + i z·σ の行列式 z₀² + z·z の実の切り口(SU(2)、S³)と虚の切り口(Hermite、Minkowski、H³)、回転 c = e^{−iθ} で滑らかにつながる(Cartan の双対)。量子半球は双曲面の半球模型で、赤道は双曲面の無限遠 | ℍ_ℂ = M₂(ℂ)、量子半球 Q = (m/E, p/E)、質量殻 H³ | — | — | 運動学 | 部（推論欠落、旧:完） | `det_M` `real_slice_unitary` `imag_slice_hermitian` `wick_path` `curvature_flip` `hemisphere_on_sphere` `hemisphere_deriv` `hemisphere_conformal` `equator_at_infinity` | 「一つのものの二つの顔」の要の段（同じ M₂(ℂ) の二つの実構造 τ₁, τ₂ の固定点集合がユークリッドの面と Minkowski の面）は、台帳が挙げていなかった `CFT.G1`（G1RealStructures：g1_tau1_fixed_det・g1_tau2_fixed_lorentz・g1_kappa_eq_tau1_tau2）にあった（2026-12-18 発見）。まとめの連言 `CFT.TwoFaces.two_faces` を足した（CI 待ち。通れば 完（連言）へ） | 定理9 |
 
 ## α-II — 作用・相の分類・Cartan 幾何(7 項目)
 
