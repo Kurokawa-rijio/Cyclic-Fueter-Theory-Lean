@@ -64,7 +64,7 @@ theorem neck_vacuum (lam v r : ℝ) : lam / 4 * (v ^ 2 - v ^ 2) ^ 2 = 0 ∧ (0 :
 noncomputable def U (g lam v W H r : ℝ) : ℝ :=
   1 / (2 * g ^ 2 * r ^ 4) * (1 - W ^ 2) ^ 2 + H ^ 2 / r ^ 2 * W ^ 2 + lam / 4 * (H ^ 2 - v ^ 2) ^ 2
 
-/-- U は ρ の微分を含まない部分 -/
+/-- U は ρ で微分の値 W′ = H′ = 0 とおいたもの（U = ρ(W, 0, H, 0)、計算・軽） -/
 theorem U_eq_rho (g lam v W H r : ℝ) (hg : g ≠ 0) (hr : r ≠ 0) :
     U g lam v W H r = rhoH g lam v W 0 H 0 r := by
   unfold U rhoH

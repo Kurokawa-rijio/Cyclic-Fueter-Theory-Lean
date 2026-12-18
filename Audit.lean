@@ -601,6 +601,7 @@ import CFT.Spherical.SchwarzschildAnalytic
 import CFT.Spherical.SchwarzschildVacuumSolution
 import CFT.Spherical.ShapeFluctuationsAreaVolume
 import CFT.Spherical.SliceGlobalPhases
+import CFT.Spherical.SlicePhaseConstant
 import CFT.Spherical.SphericalCanonicalAction
 import CFT.Spherical.SphericalDiracThermoClose
 import CFT.Spherical.SphericalReducedLagrangianEL
@@ -9120,6 +9121,7 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.FixGeo.lyapunov_neck
 #print axioms CFT.FixGeo.cap_unique_local
 #print axioms CFT.FixGeo.no_killing_spinor_local
+#print axioms CFT.SlicePhase.phase_constant
 #print axioms CFT.CAN.can_el_Om_of
 #print axioms CFT.CAN.can_el_W_of
 #print axioms CFT.CAN.can_el_r_of
