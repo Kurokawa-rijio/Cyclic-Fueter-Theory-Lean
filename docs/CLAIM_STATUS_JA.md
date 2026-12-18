@@ -42,7 +42,7 @@ Lean の索引 `CFT/Index.lean` は、各項目の代表の定理に別名を置
 
 ## 集計(2026-12-15格下げ後)
 
-**完（単一）20 / 完（連言）11 / 部品完23 / 部（推論欠落）96 / 部（主張が強い）19 / 数値10 / 未着手3 = 182**（2026-12-18 更新）
+**完（単一）20 / 完（連言）12 / 部品完23 / 部（推論欠落）95 / 部（主張が強い）19 / 数値10 / 未着手3 = 182**（2026-12-19 更新）
 
 2026-12-17：II.9 を 部（推論欠落）→ 完（単一）。区間全体の分類 `CFT.Z5.static_classification` がすでにあり（CI でビルド済み）、台帳が見落としていた。
 
@@ -53,6 +53,8 @@ Lean の索引 `CFT/Index.lean` は、各項目の代表の定理に別名を置
 2026-12-18：I.7 を 部（推論欠落）→ 完（連言）。見落としていた組立て `CFT.AlphaCompleteC2.bps`（D_AΦ = −*F）に、dΦ・dA が実際の偏微分であること（`CFT.BPSDeriv`・`CFT.BPSDPhi.dPhi_expand`・`CFT.BerryChain`）を足した（CI でビルド済み）。
 
 2026-12-18：I.8 を 部（推論欠落）→ 完（連言）。台帳が挙げていなかった `CFT.G1`（二つの実構造 τ₁, τ₂ の固定点集合）をまとめた `CFT.TwoFaces.two_faces` と、既存の wick_path・hemisphere_*・equator_at_infinity の連言（CI でビルド済み）。
+
+2026-12-19：II.1 を 部（推論欠落）→ 完（連言）。見落としていた `CFT.Action`（spin_torsion_free・spin_is_witten・lambda_zero・junction_ghy）に、一意性 `CFT.ActionUniq.spin_unique` と枠の微分 `CFT.SpinFrameDeriv.frame_derivatives` を足した（CI でビルド済み）。
 
 2026-12-16 突き合わせ前（2026-12-15 格下げ後）：完（単一）35 / 完（連言）6 / 部品完23 / 部（推論欠落）90 / 部（主張が強い）15 / 数値10 / 未着手3 = 182
 
@@ -367,8 +369,8 @@ WGC に関わる項目:XI.4(首の安定の条件 m_W ≳ 0.24 g M_Pl は磁気�
 
 | 項目 | 内容 | 運動学(部品・量) | 作用 | 力学(導いたもの) | 区分 | 判定 | 代表の Lean 定理 | 一つの定理 | 種類 |
 |---|---|---|---|---|---|---|---|---|---:|
-| II.1 (Z2) | EYM + GHY 作用、W = r′ とスピン接続の関係 | 初期データ(W = r′) | EYM + GHY | W = r′ が保たれるのは三つの相だけ | ダンベル | 部（推論欠落、旧:完(外)） | `spin_torsion_free` `spin_is_witten` `spin_unique` `lambda_zero` `junction_ghy` `ym_stress` `sector_geodesic` `phase_form` | 台帳が挙げていなかった `CFT.Action`（ActionSpinConnection：spin_torsion_free・spin_antisymmetric・spin_is_witten・lambda_zero・junction_ghy）に、スピン接続 ω^θ_s = r′dθ ほかがねじれなしで、Witten の形の W = r′ に当たることがあった（2026-12-18 発見）。一意性（ねじれなしの反対称な接続はこれだけ）を `CFT.ActionUniq.spin_unique` に（ビルド済み）。作用の一意性は Lovelock（`CFT.LovelockFourD.lovelock_4d_unique`）。(a2) 枠の外微分 de の値が実際の微分であることを `CFT.SpinFrameDeriv.frame_derivatives` に（CI 待ち） | 定理3 |
-| II.2 (Z3) | 平坦・S³(ℓ)・S²×ℝ 相の分類(CIS Theorem A) | 球対称な空間の相 | ハミルトン拘束 | 三つの相と半径 ℓ | ダンベル | 部（推論欠落、旧:完(外)） | `three_phases` `phase_neck` | 組立ては文章（部品2件、(b)推論欠落） | 定理2 |
+| II.1 (Z2) | EYM + GHY 作用、W = r′ とスピン接続の関係 | 初期データ(W = r′) | EYM + GHY | W = r′ が保たれるのは三つの相だけ | ダンベル | 完（連言、旧:部（推論欠落）） | `spin_torsion_free` `spin_is_witten` `spin_unique` `lambda_zero` `junction_ghy` `ym_stress` `sector_geodesic` `phase_form` | 台帳が挙げていなかった `CFT.Action`（ActionSpinConnection：spin_torsion_free・spin_antisymmetric・spin_is_witten・lambda_zero・junction_ghy）に、スピン接続 ω^θ_s = r′dθ ほかがねじれなしで、Witten の形の W = r′ に当たることがあった（2026-12-18 発見）。一意性（ねじれなしの反対称な接続はこれだけ）を `CFT.ActionUniq.spin_unique` に（ビルド済み）。作用の一意性は Lovelock（`CFT.LovelockFourD.lovelock_4d_unique`）。(a2) 枠の外微分 de の値が実際の微分であることを `CFT.SpinFrameDeriv.frame_derivatives` に（ビルド済み） | 定理3 |
+| II.2 (Z3) | 平坦・S³(ℓ)・S²×ℝ 相の分類(CIS Theorem A) | 球対称な空間の相 | ハミルトン拘束 | 三つの相と半径 ℓ | ダンベル | 部（推論欠落、旧:完(外)） | `three_phases` `phase_neck` | 組立て `three_phases`（Model の 5 候補のうち (I) を満たすのは平坦・S³(ℓ)・S²(ℓ)×ℝ だけ）は Lean にある。残るのは、計量がこの 5 候補のどれかであること＝Cheng–Ishikawa–Shiohama（1999）の分類 Theorem A で、これは外部の定理（3 次元多様体の微分幾何の大域的な分類、Mathlib に道具がない）。🔒 2026-12-19：この入力が残る限り 部 のまま（文献の巻・頁は README に未記載、未確認） | 定理2 |
 | II.3 (Z3) | 大域的分類:球対称な断面は S³(ℓ) の一部・平坦・首(半径 ℓ)の三つだけ(一般の場合は CIS Theorem B) | 球対称な空間の断面 ds² + r(s)²dΩ² | ハミルトン拘束(II.2 の三つの相) | S³ 相は r = r(0)cos(s/ℓ) + ℓr′(0)sin(s/ℓ)(振幅 ℓ、極で滑らか)、平坦相は直線、首は r = ℓ | ダンベル | 部（推論欠落、旧:完） | `s3_global` `s3_amplitude` `s3_pole_regular` `flat_global` `phase_neck` | 組立ては文章（部品5件、(b)推論欠落） | 定理5 |
 | II.4 (Z4-1, 2) | Codazzi 一般解、構造式、第一段階の両立条件 | Cartan 幾何 | — | — | 運動学 | 部（主張が強い、旧:完（単一）） | `codazzi_to_flow` | `codazzi_to_flow` は Codazzi ⇒ 流れの式。「一般解」は型にない（2026-12-16 突き合わせ） | 定理1 |
 | II.5 (Z4-3) | 第二段階の両立条件、階数 12 | Cartan 幾何(C2 枠) | — | — | 運動学 | 部（推論欠落、旧:完(外)） | `Bj_frame` `Bj_star` `rank12_star` | 組立ては文章（部品3件、(b)推論欠落） | 定理2・計算1 |
