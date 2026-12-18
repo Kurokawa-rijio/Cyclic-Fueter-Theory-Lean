@@ -729,6 +729,7 @@ import CFT.Unification.S9ToPatiSalam
 import CFT.Unification.SO10ChargeUniqueness
 import CFT.Unification.SelfDualConnection
 import CFT.Unification.SelfDualFormulasL1
+import CFT.Unification.SphericalSpinConnection
 import CFT.Unification.StandardEmbeddingBianchi
 import CFT.Unification.StandardEmbeddingEOM
 import CFT.Unification.StringAttractorDilaton
