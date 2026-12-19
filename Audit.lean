@@ -230,6 +230,7 @@ import CFT.Quantum.DiracEndpointAsymptotics
 import CFT.Quantum.DiracFundamentalDecision
 import CFT.Quantum.DiracZeroModeAmplitude
 import CFT.Quantum.EffectiveCouplingMatching
+import CFT.Quantum.EuclideanActionBoundary
 import CFT.Quantum.EulerPontryaginCanonical
 import CFT.Quantum.EulerPontryaginCoefficients
 import CFT.Quantum.EulerPontryaginReading
@@ -4414,6 +4415,8 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.EffectiveCouplingMatching.betaTilde_candidate_drifts
 #print axioms CFT.EffectiveCouplingMatching.betaTilde_shift_iff
 #print axioms CFT.EffectiveCouplingMatching.matching_assembly
+#print axioms CFT.GHY.extrinsic_curvature
+#print axioms CFT.GHY.boundary_integrand
 #print axioms CFT.QG23Canonical.lagTopo_sub
 #print axioms CFT.QG23Canonical.momTopo_sub
 #print axioms CFT.QG23Canonical.energy_unchanged
