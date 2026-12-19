@@ -389,7 +389,7 @@ WGC に関わる項目:XI.4(首の安定の条件 m_W ≳ 0.24 g M_Pl は磁気�
 | III.4 (Z0′) | a = ℓ、首は平坦に開けない | 帽子・赤道・首 | 拘束方程式 | a = ℓ | ダンベル | 完（連言、旧:部（主張が強い）） | `neck_radius_and_no_flat` `a_eq_l` `no_flat_from_constraints` `M2_neck` | a=ℓ は部品にある。「首は平坦に開けない」は `CFT.Glue.no_flat_from_constraints`（区間 [s₀, s₁] で拘束方程式・閉じ込められていない |rK_T| ≤ r′・優勢エネルギー |J| ≤ ρ・s₀ で境界的・r(s₀) > 0 を仮定すると、区間のすべての点で質量 M ≠ 0）にあった（2026-12-17 点検で発見）。2026-12-17：二つと「平坦（r′ = 1、K_T = 0）なら M = 0」を `CFT.NeckNoFlat.neck_radius_and_no_flat` にまとめた（CI でビルド済み） | 定理1・公式1 |
 | III.5 (Z0′) | Schwarzschild は条件 (I) を満たさない | 外部の候補 | Einstein 方程式 | 条件 (I) の否定 | ダンベル | 部（推論欠落、旧:完（単一）） | `schw_not_I` | Schwarzschild の曲率成分の値（−2μ, μ, μ）を代入した不等式。値の同定は入力（2026-12-16 突き合わせ） | 定理1 |
 | III.6 (Z0-f) | 平坦極限との整合 | 平坦極限 | Einstein 方程式 | Newton 極限の質量 | ダンベル | 部品完 | `cap_newton` `flat_mass_rate` | 平坦極限の質量の二つの公式の列挙。極限そのものの組立てなし | 定理1・公式1 |
-| III.7 (Z0-m) | ℓ*/(2G) = √π M_Pl/g | 首の半径 ℓ | ハミルトン拘束 | ℓ² = 4πG/g² | ダンベル | 完（単一） | `ell_min_mass_of_einstein` `min_mass` `ell_cap` | 組立て定理あり（Einstein 方程式から ℓ² を消去） | 定理2 |
+| III.7 (Z0-m) | ℓ*/(2G) = √π M_Pl/g | 首の半径 ℓ | ハミルトン拘束 | ℓ² = 4πG/g² | ダンベル | 完（単一） | `ell_min_mass_of_einstein` `min_mass` `ell_cap` | 組立て定理あり（Einstein 方程式から ℓ² を消去） | 定理2。拘束・未捕捉・優勢エネルギー条件から外側の全点で m ≥ √π M_Pl/g を導く版は `CFT.S3M.min_mass_from_constraints` |
 | III.9 (Z23) | Gauss–Codazzi、時間的・空間的・ヌルの接合:空間的(時間対称な切り口)は [R′] = 0 で殻なし、³R は 6/ℓ² → 2/ℓ² と跳ぶ。時間的は不可能(III.1)、ヌルは殻なしの弱い不連続(III.2、IV.2) | 接合面 | Einstein 方程式(弱い形) | 接合条件の分類 | ダンベル | 部（推論欠落、旧:完） | `no_shell_iff` `constraint_form` `rj_slice_dumbbell` | 組立ては文章（部品3件、(b)推論欠落） | 定理3 |
 
 ## α-IV — 時間発展と崩壊(9 項目)
