@@ -734,7 +734,6 @@ import CFT.Unification.S9ToPatiSalam
 import CFT.Unification.SO10ChargeUniqueness
 import CFT.Unification.SelfDualConnection
 import CFT.Unification.SelfDualFormulasL1
-import CFT.Unification.SphericalSpinConnection
 import CFT.Unification.SpinConnectionUnique
 import CFT.Unification.SpinFrameDerivatives
 import CFT.Unification.StandardEmbeddingBianchi
@@ -10666,8 +10665,6 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.L1.selfDualProj_bracket
 #print axioms CFT.L1.selfDualProj_comm
 #print axioms CFT.L1.selfDualProj_curvature
-#print axioms CFT.SphSpin.torsion_free
-#print axioms CFT.SphSpin.spin_antisymm
 #print axioms CFT.ActionUniq.anti_sym_zero
 #print axioms CFT.ActionUniq.spin_unique
 #print axioms CFT.SpinFrameDeriv.frame_derivatives
