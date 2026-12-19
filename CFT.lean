@@ -509,6 +509,7 @@ import CFT.Spherical.NoKillingSpinorSymmetric
 import CFT.Spherical.OmegaCloseItems
 import CFT.Spherical.OmegaLastItems
 import CFT.Spherical.OpenItemsSplit
+import CFT.Spherical.PoleNoPhaseSwitch
 import CFT.Spherical.R1ConstraintRegularity
 import CFT.Spherical.R1ConstraintTransport
 import CFT.Spherical.R1HatConstraint

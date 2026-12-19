@@ -512,6 +512,7 @@ import CFT.Spherical.NoKillingSpinorSymmetric
 import CFT.Spherical.OmegaCloseItems
 import CFT.Spherical.OmegaLastItems
 import CFT.Spherical.OpenItemsSplit
+import CFT.Spherical.PoleNoPhaseSwitch
 import CFT.Spherical.R1ConstraintRegularity
 import CFT.Spherical.R1ConstraintTransport
 import CFT.Spherical.R1HatConstraint
@@ -8402,6 +8403,7 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.OS.os_yamabe_l1
 #print axioms CFT.OS.os_yamabe_l2
 #print axioms CFT.OS.os_shape_S9
+#print axioms CFT.PolePhase.no_phase_switch_at_pole
 #print axioms CFT.R1.cuA_eq
 #print axioms CFT.R1.cvA_eq
 #print axioms CFT.R1.cuA_eq_zero_iff

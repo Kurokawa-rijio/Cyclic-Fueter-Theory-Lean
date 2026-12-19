@@ -37,10 +37,10 @@ theorem boundary_integrand (fR f' R : ℝ) (hpos : 0 < fR) (hR : R ≠ 0) :
       = 2 * R * fR + R ^ 2 * f' / 2 - 2 * R * Real.sqrt fR := by
   have hs : Real.sqrt fR ≠ 0 := (Real.sqrt_pos.mpr hpos).ne'
   have hsq : Real.sqrt fR ^ 2 = fR := Real.sq_sqrt hpos.le
-  have h : Real.sqrt fR * R ^ 2 * ((2 * Real.sqrt fR / R + f' / (2 * Real.sqrt fR)) - 2 / R)
-      = 2 * R * Real.sqrt fR ^ 2 + R ^ 2 * f' / 2 - 2 * R * Real.sqrt fR := by
+  have key : ∀ t : ℝ, t ≠ 0 →
+      t * R ^ 2 * ((2 * t / R + f' / (2 * t)) - 2 / R) = 2 * R * t ^ 2 + R ^ 2 * f' / 2 - 2 * R * t := by
+    intro t ht
     first | (field_simp; ring1) | (field_simp; done)
-  rw [hsq] at h
-  exact h
+  rw [key _ hs, hsq]
 
 end CFT.GHY
