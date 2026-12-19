@@ -23,12 +23,12 @@ theorem staticScalar_deSitter (R L : ℝ) (hR : R ≠ 0) (hL : L ≠ 0) :
 /-- S2c-1（計算・軽）：f = 1 − 2M/R の一階微分は 2M/R²。仮定：R ≠ 0 -/
 theorem schwarzschild_f_deriv (M R : ℝ) (hR : R ≠ 0) :
     HasDerivAt (fun x : ℝ => 1 - 2 * M / x) (2 * M / R ^ 2) R := by
-  have h := ((hasDerivAt_id R).inv hR).const_mul (2 * M)
-  have h2 := (hasDerivAt_const R (1 : ℝ)).sub h
-  convert h2 using 1
-  · funext x; simp [div_eq_mul_inv]
-  · first | (simp only [id_eq]; field_simp; done) | (simp only [id_eq]; field_simp; ring1)
-      | (field_simp; done) | (field_simp; ring1) | (simp; field_simp; ring1)
+  have h := ((hasDerivAt_inv hR).const_mul (2 * M)).const_sub 1
+  have hf : (fun x : ℝ => 1 - 2 * M / x) = fun x => 1 - 2 * M * x⁻¹ := by
+    funext x; rw [div_eq_mul_inv]
+  rw [hf]
+  refine h.congr_deriv ?_
+  first | ring1 | (field_simp; done) | (field_simp; ring1)
 
 /-- S2c-2（計算・軽）：f′ = 2M/R² の微分は −4M/R³。仮定：R ≠ 0 -/
 theorem schwarzschild_f'_deriv (M R : ℝ) (hR : R ≠ 0) :
@@ -36,9 +36,11 @@ theorem schwarzschild_f'_deriv (M R : ℝ) (hR : R ≠ 0) :
   have hp : HasDerivAt (fun x : ℝ => x ^ 2) (2 * R) R := by
     simpa using hasDerivAt_pow 2 R
   have h := (hp.inv (pow_ne_zero 2 hR)).const_mul (2 * M)
-  convert h using 1
-  · funext x; simp [div_eq_mul_inv]
-  · first | (field_simp; ring1) | (field_simp; done) | (simp; field_simp; ring1)
+  have hf : (fun x : ℝ => 2 * M / x ^ 2) = fun x => 2 * M * (x ^ 2)⁻¹ := by
+    funext x; rw [div_eq_mul_inv]
+  rw [hf]
+  refine h.congr_deriv ?_
+  first | (field_simp; ring1) | (field_simp; done)
 
 /-- S2c（計算・中）：f = 1 − 2M/R の実際の一階・二階微分を入れると、スカラー曲率の式は 0（真空）。
     仮定：R ≠ 0。スカラー曲率の f による式は入力 -/
