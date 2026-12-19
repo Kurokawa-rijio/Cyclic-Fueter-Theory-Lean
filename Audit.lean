@@ -424,6 +424,7 @@ import CFT.Quantum.S3DiracReduction
 import CFT.Quantum.S9DiracPerturbation
 import CFT.Quantum.SchwarzianDensityEnsembles
 import CFT.Quantum.SchwarzschildEuclideanAction
+import CFT.Quantum.SchwarzschildScalarFlat
 import CFT.Quantum.SchwarzschildTemperature
 import CFT.Quantum.SechFourthIntegral
 import CFT.Quantum.SecondLawPhaseTransitions
@@ -7229,6 +7230,10 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.GHY.schwarzschild_integrand_is_ghy
 #print axioms CFT.GHY.schwarzschild_integrand_limit
 #print axioms CFT.GHY.schwarzschild_boundary_action
+#print axioms CFT.GHY.staticScalar_deSitter
+#print axioms CFT.GHY.schwarzschild_f_deriv
+#print axioms CFT.GHY.schwarzschild_f'_deriv
+#print axioms CFT.GHY.schwarzschild_scalar_flat
 #print axioms CFT.Thermo.schwarzschild_slope
 #print axioms CFT.Thermo.schwarzschild_period
 #print axioms CFT.Thermo.schwarzschild_temperature

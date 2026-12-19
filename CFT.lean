@@ -421,6 +421,7 @@ import CFT.Quantum.S3DiracReduction
 import CFT.Quantum.S9DiracPerturbation
 import CFT.Quantum.SchwarzianDensityEnsembles
 import CFT.Quantum.SchwarzschildEuclideanAction
+import CFT.Quantum.SchwarzschildScalarFlat
 import CFT.Quantum.SchwarzschildTemperature
 import CFT.Quantum.SechFourthIntegral
 import CFT.Quantum.SecondLawPhaseTransitions
