@@ -17,10 +17,21 @@ open Set Real
 /-- 補題（定理・軽）：開区間で微分が 0 なら一定。仮定：各点で微分 0 -/
 theorem const_on_Ioo (p q : ℝ) (f : ℝ → ℝ) (hf : ∀ s ∈ Ioo p q, HasDerivAt f 0 s) :
     ∀ x ∈ Ioo p q, ∀ y ∈ Ioo p q, f x = f y := by
+  have key : ∀ x ∈ Ioo p q, ∀ y ∈ Ioo p q, x < y → f x = f y := by
+    intro x hx y hy hxy
+    have hsub : Icc x y ⊆ Ioo p q := fun t ht => ⟨lt_of_lt_of_le hx.1 ht.1, lt_of_le_of_lt ht.2 hy.2⟩
+    obtain ⟨c, _, hc⟩ := exists_hasDerivAt_eq_slope f (fun _ => (0 : ℝ)) hxy
+      (fun t ht => (hf t (hsub ht)).continuousAt.continuousWithinAt)
+      (fun t ht => hf t (hsub (Ioo_subset_Icc_self ht)))
+    have h0 : (f y - f x) / (y - x) = 0 := hc.symm
+    rcases div_eq_zero_iff.mp h0 with h1 | h1
+    · linarith
+    · exact absurd h1 (sub_ne_zero.mpr (ne_of_gt hxy))
   intro x hx y hy
-  exact IsOpen.is_const_of_deriv_eq_zero isOpen_Ioo isPreconnected_Ioo
-    (fun s hs => (hf s hs).differentiableAt.differentiableWithinAt)
-    (fun s hs => (hf s hs).deriv) hx hy
+  rcases lt_trichotomy x y with h | h | h
+  · exact key x hx y hy h
+  · rw [h]
+  · exact (key y hy x hx h).symm
 
 /-- II.3 (c1)（定理・中）：S³ 相の区間の版。区間 (p, q) で r′ = r_d、r_d′ = −r/ℓ² なら、区間内の任意の s₀ について
     r(s) = (r(s₀)cos(s₀/ℓ) − ℓ r′(s₀) sin(s₀/ℓ)) cos(s/ℓ) + (r(s₀) sin(s₀/ℓ) + ℓ r′(s₀) cos(s₀/ℓ)) sin(s/ℓ)。
