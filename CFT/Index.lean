@@ -42,6 +42,7 @@ import CFT.Spherical.WavefrontEvolution
 import CFT.Quantum.WDWTwoBranches
 import CFT.Spherical.NeckThroatCollapse
 import CFT.Unification.MaxwellFromAction
+import CFT.Unification.MaxwellGaussAmpereSmooth
 import CFT.Unification.RelativisticFluidMHD
 import CFT.Quantum.JTFromReduction
 import CFT.Quantum.SecondLawPhaseTransitions
@@ -103,18 +104,45 @@ import CFT.Spherical.UltrastaticSphereNoGo
 import CFT.Foundations.ClaimReinforcement
 import CFT.Foundations.SmoothFunctionDerivations
 import CFT.Geometry.OpenHemisphereBijection
+import CFT.Foundations.GaugeConnectionCurvature
+import CFT.Foundations.QuaternionConventionsNorm
+import CFT.Geometry.EuclideanNeckHyperbolicCurvature
+import CFT.Geometry.GaussMapSinSqMass
+import CFT.Geometry.SchwarzschildSectionalCurvature
+import CFT.Quantum.AreaRadiusWaveEquation
+import CFT.Quantum.ClaimAssemblyXV5To9
+import CFT.Quantum.EntropyTemperatureMagneticAction
+import CFT.Quantum.S3YangMillsPartitionFunction
+import CFT.Quantum.TolmanEhrenfestDerivation
+import CFT.Spherical.CapNeckConformalAssembly
+import CFT.Spherical.ConformalFrameEHDensity
+import CFT.Spherical.SemiclassicalThroatAssembly
+import CFT.Spherical.UltrastaticSphereSmooth
+import CFT.Spherical.UniformYangMillsLinearization
+import CFT.Spherical.WeylMassMagneticSelfEnergy
+import CFT.Unification.BianchiFaradayChargeConservation
+import CFT.Unification.ClaimAssemblyX
+import CFT.Unification.MaxwellFirstVariationSmooth
+import CFT.Unification.MaxwellStressConservationSmooth
+import CFT.Unification.PerfectFluidSmooth
+import CFT.Quantum.XI6HawkingPageLambda
+import CFT.Unification.JTNeckAssembly
+import CFT.Unification.SelfDualCapAssembly
+import CFT.Unification.XII4NeckRotationBoostAssembly
+import CFT.Unification.XV12CanonicalMassAssembly
+import CFT.Unification.XV15BirkhoffRNAssembly
 
 namespace CFT.Index
 
 /-! ## α-I 四元数と量子球面 Q -/
 
-/-- I.1(運動学、部（主張が強い）、旧:完):四元数の規約とノルムの乗法性。運動学:四元数 ℍ、ノルム |pq| = |p||q|。作用:—。力学:— -/
+/-- I.1(運動学、完（連言）、旧:完):四元数の規約とノルムの乗法性。運動学:四元数 ℍ、ノルム |pq| = |p||q|。作用:—。力学:— -/
 alias I_1_i_sq := CFT.AlphaI.i_sq
 
-/-- I.1(運動学、部（主張が強い）、旧:完):四元数の規約とノルムの乗法性。運動学:四元数 ℍ、ノルム |pq| = |p||q|。作用:—。力学:— -/
+/-- I.1(運動学、完（連言）、旧:完):四元数の規約とノルムの乗法性。運動学:四元数 ℍ、ノルム |pq| = |p||q|。作用:—。力学:— -/
 alias I_1_ijk := CFT.AlphaI.ijk
 
-/-- I.1(運動学、部（主張が強い）、旧:完):四元数の規約とノルムの乗法性。運動学:四元数 ℍ、ノルム |pq| = |p||q|。作用:—。力学:— -/
+/-- I.1(運動学、完（連言）、旧:完):四元数の規約とノルムの乗法性。運動学:四元数 ℍ、ノルム |pq| = |p||q|。作用:—。力学:— -/
 alias I_1_conj_product := CFT.Operators.conj_product
 
 /-- I.2(運動学、部品完、旧:完（単一）/完):巡回 Fueter 係数とその核。運動学:係数行列 C(階数 3)、核 (1, −k, −1, k)。作用:—。力学:— -/
@@ -165,40 +193,40 @@ alias I_6_ratio := CFT.AlphaI_AW.ratio
 /-- I.6(運動学、部（推論欠落）)：Berry 曲率と Wigner 曲率の非ゲージ同値性。この定理が述べること：E > m > 0 の各点で、F_B = gF_Wg⁻¹ となる可逆な g は存在しない（2026-12-16 突き合わせで追加）。種類：定理。残る仮定：ゲージ同値から曲率の共役 F′ = gFg⁻¹ が従うことは入力 -/
 alias I_6_berry_not_gauge_wigner := CFT.AlphaI_AW.berry_not_gauge_wigner
 
-/-- I.7(運動学、部（推論欠落）、旧:完(外)):H³ 上の Berry 接続と BPS 単極子。運動学:双曲面 H³ と単極子。作用:—。力学:BPS 方程式 -/
+/-- I.7(運動学、完（連言）、旧:部（推論欠落）):H³ 上の Berry 接続と BPS 単極子。運動学:双曲面 H³ と単極子。作用:—。力学:BPS 方程式 -/
 alias I_7_bps_k := CFT.AlphaI.bps_k
 
-/-- I.7(運動学、部（推論欠落）、旧:完(外)):H³ 上の Berry 接続と BPS 単極子。運動学:双曲面 H³ と単極子。作用:—。力学:BPS 方程式 -/
+/-- I.7(運動学、完（連言）、旧:部（推論欠落）):H³ 上の Berry 接続と BPS 単極子。運動学:双曲面 H³ と単極子。作用:—。力学:BPS 方程式 -/
 alias I_7_bps_f := CFT.AlphaI.bps_f
 
-/-- I.7(運動学、部（推論欠落）、旧:完(外)):H³ 上の Berry 接続と BPS 単極子。運動学:双曲面 H³ と単極子。作用:—。力学:BPS 方程式 -/
+/-- I.7(運動学、完（連言）、旧:部（推論欠落）):H³ 上の Berry 接続と BPS 単極子。運動学:双曲面 H³ と単極子。作用:—。力学:BPS 方程式 -/
 alias I_7_starF_closed := CFT.AlphaCompleteC.starF_closed
 
-/-- I.8(運動学、部（推論欠落）、旧:完):量子半球と相対双曲面は一つのものの二つの顔:M(z) = z₀ + i z·σ の行列式 z₀² + z·z の実の切り口(SU(2)、S³)と虚の切り口(Hermite、Minkowski、H³)、回転 c = e^{−iθ} で滑らかにつながる(Cartan の双対)。量子半球は双曲面の半球模型で、赤道は双曲面の無限遠。運動学:ℍ_ℂ = M₂(ℂ)、量子半球 Q = (m/E, p/E)、質量殻 H³。作用:—。力学:— -/
+/-- I.8(運動学、完（連言）、旧:部（推論欠落）):量子半球と相対双曲面は一つのものの二つの顔:M(z) = z₀ + i z·σ の行列式 z₀² + z·z の実の切り口(SU(2)、S³)と虚の切り口(Hermite、Minkowski、H³)、回転 c = e^{−iθ} で滑らかにつながる(Cartan の双対)。量子半球は双曲面の半球模型で、赤道は双曲面の無限遠。運動学:ℍ_ℂ = M₂(ℂ)、量子半球 Q = (m/E, p/E)、質量殻 H³。作用:—。力学:— -/
 alias I_8_det_M := CFT.RootDuality.det_M
 
-/-- I.8(運動学、部（推論欠落）、旧:完):量子半球と相対双曲面は一つのものの二つの顔:M(z) = z₀ + i z·σ の行列式 z₀² + z·z の実の切り口(SU(2)、S³)と虚の切り口(Hermite、Minkowski、H³)、回転 c = e^{−iθ} で滑らかにつながる(Cartan の双対)。量子半球は双曲面の半球模型で、赤道は双曲面の無限遠。運動学:ℍ_ℂ = M₂(ℂ)、量子半球 Q = (m/E, p/E)、質量殻 H³。作用:—。力学:— -/
+/-- I.8(運動学、完（連言）、旧:部（推論欠落）):量子半球と相対双曲面は一つのものの二つの顔:M(z) = z₀ + i z·σ の行列式 z₀² + z·z の実の切り口(SU(2)、S³)と虚の切り口(Hermite、Minkowski、H³)、回転 c = e^{−iθ} で滑らかにつながる(Cartan の双対)。量子半球は双曲面の半球模型で、赤道は双曲面の無限遠。運動学:ℍ_ℂ = M₂(ℂ)、量子半球 Q = (m/E, p/E)、質量殻 H³。作用:—。力学:— -/
 alias I_8_real_slice_unitary := CFT.RootDuality.real_slice_unitary
 
-/-- I.8(運動学、部（推論欠落）、旧:完):量子半球と相対双曲面は一つのものの二つの顔:M(z) = z₀ + i z·σ の行列式 z₀² + z·z の実の切り口(SU(2)、S³)と虚の切り口(Hermite、Minkowski、H³)、回転 c = e^{−iθ} で滑らかにつながる(Cartan の双対)。量子半球は双曲面の半球模型で、赤道は双曲面の無限遠。運動学:ℍ_ℂ = M₂(ℂ)、量子半球 Q = (m/E, p/E)、質量殻 H³。作用:—。力学:— -/
+/-- I.8(運動学、完（連言）、旧:部（推論欠落）):量子半球と相対双曲面は一つのものの二つの顔:M(z) = z₀ + i z·σ の行列式 z₀² + z·z の実の切り口(SU(2)、S³)と虚の切り口(Hermite、Minkowski、H³)、回転 c = e^{−iθ} で滑らかにつながる(Cartan の双対)。量子半球は双曲面の半球模型で、赤道は双曲面の無限遠。運動学:ℍ_ℂ = M₂(ℂ)、量子半球 Q = (m/E, p/E)、質量殻 H³。作用:—。力学:— -/
 alias I_8_imag_slice_hermitian := CFT.RootDuality.imag_slice_hermitian
 
-/-- I.8(運動学、部（推論欠落）、旧:完):量子半球と相対双曲面は一つのものの二つの顔:M(z) = z₀ + i z·σ の行列式 z₀² + z·z の実の切り口(SU(2)、S³)と虚の切り口(Hermite、Minkowski、H³)、回転 c = e^{−iθ} で滑らかにつながる(Cartan の双対)。量子半球は双曲面の半球模型で、赤道は双曲面の無限遠。運動学:ℍ_ℂ = M₂(ℂ)、量子半球 Q = (m/E, p/E)、質量殻 H³。作用:—。力学:— -/
+/-- I.8(運動学、完（連言）、旧:部（推論欠落）):量子半球と相対双曲面は一つのものの二つの顔:M(z) = z₀ + i z·σ の行列式 z₀² + z·z の実の切り口(SU(2)、S³)と虚の切り口(Hermite、Minkowski、H³)、回転 c = e^{−iθ} で滑らかにつながる(Cartan の双対)。量子半球は双曲面の半球模型で、赤道は双曲面の無限遠。運動学:ℍ_ℂ = M₂(ℂ)、量子半球 Q = (m/E, p/E)、質量殻 H³。作用:—。力学:— -/
 alias I_8_wick_path := CFT.RootDuality.wick_path
 
-/-- I.8(運動学、部（推論欠落）、旧:完):量子半球と相対双曲面は一つのものの二つの顔:M(z) = z₀ + i z·σ の行列式 z₀² + z·z の実の切り口(SU(2)、S³)と虚の切り口(Hermite、Minkowski、H³)、回転 c = e^{−iθ} で滑らかにつながる(Cartan の双対)。量子半球は双曲面の半球模型で、赤道は双曲面の無限遠。運動学:ℍ_ℂ = M₂(ℂ)、量子半球 Q = (m/E, p/E)、質量殻 H³。作用:—。力学:— -/
+/-- I.8(運動学、完（連言）、旧:部（推論欠落）):量子半球と相対双曲面は一つのものの二つの顔:M(z) = z₀ + i z·σ の行列式 z₀² + z·z の実の切り口(SU(2)、S³)と虚の切り口(Hermite、Minkowski、H³)、回転 c = e^{−iθ} で滑らかにつながる(Cartan の双対)。量子半球は双曲面の半球模型で、赤道は双曲面の無限遠。運動学:ℍ_ℂ = M₂(ℂ)、量子半球 Q = (m/E, p/E)、質量殻 H³。作用:—。力学:— -/
 alias I_8_curvature_flip := CFT.RootDuality.curvature_flip
 
-/-- I.8(運動学、部（推論欠落）、旧:完):量子半球と相対双曲面は一つのものの二つの顔:M(z) = z₀ + i z·σ の行列式 z₀² + z·z の実の切り口(SU(2)、S³)と虚の切り口(Hermite、Minkowski、H³)、回転 c = e^{−iθ} で滑らかにつながる(Cartan の双対)。量子半球は双曲面の半球模型で、赤道は双曲面の無限遠。運動学:ℍ_ℂ = M₂(ℂ)、量子半球 Q = (m/E, p/E)、質量殻 H³。作用:—。力学:— -/
+/-- I.8(運動学、完（連言）、旧:部（推論欠落）):量子半球と相対双曲面は一つのものの二つの顔:M(z) = z₀ + i z·σ の行列式 z₀² + z·z の実の切り口(SU(2)、S³)と虚の切り口(Hermite、Minkowski、H³)、回転 c = e^{−iθ} で滑らかにつながる(Cartan の双対)。量子半球は双曲面の半球模型で、赤道は双曲面の無限遠。運動学:ℍ_ℂ = M₂(ℂ)、量子半球 Q = (m/E, p/E)、質量殻 H³。作用:—。力学:— -/
 alias I_8_hemisphere_on_sphere := CFT.RootDuality.hemisphere_on_sphere
 
-/-- I.8(運動学、部（推論欠落）、旧:完):量子半球と相対双曲面は一つのものの二つの顔:M(z) = z₀ + i z·σ の行列式 z₀² + z·z の実の切り口(SU(2)、S³)と虚の切り口(Hermite、Minkowski、H³)、回転 c = e^{−iθ} で滑らかにつながる(Cartan の双対)。量子半球は双曲面の半球模型で、赤道は双曲面の無限遠。運動学:ℍ_ℂ = M₂(ℂ)、量子半球 Q = (m/E, p/E)、質量殻 H³。作用:—。力学:— -/
+/-- I.8(運動学、完（連言）、旧:部（推論欠落）):量子半球と相対双曲面は一つのものの二つの顔:M(z) = z₀ + i z·σ の行列式 z₀² + z·z の実の切り口(SU(2)、S³)と虚の切り口(Hermite、Minkowski、H³)、回転 c = e^{−iθ} で滑らかにつながる(Cartan の双対)。量子半球は双曲面の半球模型で、赤道は双曲面の無限遠。運動学:ℍ_ℂ = M₂(ℂ)、量子半球 Q = (m/E, p/E)、質量殻 H³。作用:—。力学:— -/
 alias I_8_hemisphere_deriv := CFT.RootDuality.hemisphere_deriv
 
-/-- I.8(運動学、部（推論欠落）、旧:完):量子半球と相対双曲面は一つのものの二つの顔:M(z) = z₀ + i z·σ の行列式 z₀² + z·z の実の切り口(SU(2)、S³)と虚の切り口(Hermite、Minkowski、H³)、回転 c = e^{−iθ} で滑らかにつながる(Cartan の双対)。量子半球は双曲面の半球模型で、赤道は双曲面の無限遠。運動学:ℍ_ℂ = M₂(ℂ)、量子半球 Q = (m/E, p/E)、質量殻 H³。作用:—。力学:— -/
+/-- I.8(運動学、完（連言）、旧:部（推論欠落）):量子半球と相対双曲面は一つのものの二つの顔:M(z) = z₀ + i z·σ の行列式 z₀² + z·z の実の切り口(SU(2)、S³)と虚の切り口(Hermite、Minkowski、H³)、回転 c = e^{−iθ} で滑らかにつながる(Cartan の双対)。量子半球は双曲面の半球模型で、赤道は双曲面の無限遠。運動学:ℍ_ℂ = M₂(ℂ)、量子半球 Q = (m/E, p/E)、質量殻 H³。作用:—。力学:— -/
 alias I_8_hemisphere_conformal := CFT.RootDuality.hemisphere_conformal
 
-/-- I.8(運動学、部（推論欠落）、旧:完):量子半球と相対双曲面は一つのものの二つの顔:M(z) = z₀ + i z·σ の行列式 z₀² + z·z の実の切り口(SU(2)、S³)と虚の切り口(Hermite、Minkowski、H³)、回転 c = e^{−iθ} で滑らかにつながる(Cartan の双対)。量子半球は双曲面の半球模型で、赤道は双曲面の無限遠。運動学:ℍ_ℂ = M₂(ℂ)、量子半球 Q = (m/E, p/E)、質量殻 H³。作用:—。力学:— -/
+/-- I.8(運動学、完（連言）、旧:部（推論欠落）):量子半球と相対双曲面は一つのものの二つの顔:M(z) = z₀ + i z·σ の行列式 z₀² + z·z の実の切り口(SU(2)、S³)と虚の切り口(Hermite、Minkowski、H³)、回転 c = e^{−iθ} で滑らかにつながる(Cartan の双対)。量子半球は双曲面の半球模型で、赤道は双曲面の無限遠。運動学:ℍ_ℂ = M₂(ℂ)、量子半球 Q = (m/E, p/E)、質量殻 H³。作用:—。力学:— -/
 alias I_8_equator_at_infinity := CFT.RootDuality.equator_at_infinity
 
 
@@ -219,19 +247,19 @@ alias II_2_three_phases := CFT.AlphaII.three_phases
 /-- II.2(ダンベル、部（推論欠落）、旧:完(外)):平坦・S³(ℓ)・S²×ℝ 相の分類(CIS Theorem A)。運動学:球対称な空間の相。作用:ハミルトン拘束。力学:三つの相と半径 ℓ -/
 alias II_2_phase_neck := CFT.EYM.phase_neck
 
-/-- II.3(ダンベル、部（推論欠落）、旧:完):大域的分類:球対称な断面は S³(ℓ) の一部・平坦・首(半径 ℓ)の三つだけ(一般の場合は CIS Theorem B)。運動学:球対称な空間の断面 ds² + r(s)²dΩ²。作用:ハミルトン拘束(II.2 の三つの相)。力学:S³ 相は r = r(0)cos(s/ℓ) + ℓr′(0)sin(s/ℓ)(振幅 ℓ、極で滑らか)、平坦相は直線、首は r = ℓ -/
+/-- II.3(ダンベル、完（連言）、旧:部（推論欠落）):大域的分類:球対称な断面は S³(ℓ) の一部・平坦・首(半径 ℓ)の三つだけ(一般の場合は CIS Theorem B)。運動学:球対称な空間の断面 ds² + r(s)²dΩ²。作用:ハミルトン拘束(II.2 の三つの相)。力学:S³ 相は r = r(0)cos(s/ℓ) + ℓr′(0)sin(s/ℓ)(振幅 ℓ、極で滑らか)、平坦相は直線、首は r = ℓ -/
 alias II_3_s3_global := CFT.FixGeo.s3_global
 
-/-- II.3(ダンベル、部（推論欠落）、旧:完):大域的分類:球対称な断面は S³(ℓ) の一部・平坦・首(半径 ℓ)の三つだけ(一般の場合は CIS Theorem B)。運動学:球対称な空間の断面 ds² + r(s)²dΩ²。作用:ハミルトン拘束(II.2 の三つの相)。力学:S³ 相は r = r(0)cos(s/ℓ) + ℓr′(0)sin(s/ℓ)(振幅 ℓ、極で滑らか)、平坦相は直線、首は r = ℓ -/
+/-- II.3(ダンベル、完（連言）、旧:部（推論欠落）):大域的分類:球対称な断面は S³(ℓ) の一部・平坦・首(半径 ℓ)の三つだけ(一般の場合は CIS Theorem B)。運動学:球対称な空間の断面 ds² + r(s)²dΩ²。作用:ハミルトン拘束(II.2 の三つの相)。力学:S³ 相は r = r(0)cos(s/ℓ) + ℓr′(0)sin(s/ℓ)(振幅 ℓ、極で滑らか)、平坦相は直線、首は r = ℓ -/
 alias II_3_s3_amplitude := CFT.FixGeo.s3_amplitude
 
-/-- II.3(ダンベル、部（推論欠落）、旧:完):大域的分類:球対称な断面は S³(ℓ) の一部・平坦・首(半径 ℓ)の三つだけ(一般の場合は CIS Theorem B)。運動学:球対称な空間の断面 ds² + r(s)²dΩ²。作用:ハミルトン拘束(II.2 の三つの相)。力学:S³ 相は r = r(0)cos(s/ℓ) + ℓr′(0)sin(s/ℓ)(振幅 ℓ、極で滑らか)、平坦相は直線、首は r = ℓ -/
+/-- II.3(ダンベル、完（連言）、旧:部（推論欠落）):大域的分類:球対称な断面は S³(ℓ) の一部・平坦・首(半径 ℓ)の三つだけ(一般の場合は CIS Theorem B)。運動学:球対称な空間の断面 ds² + r(s)²dΩ²。作用:ハミルトン拘束(II.2 の三つの相)。力学:S³ 相は r = r(0)cos(s/ℓ) + ℓr′(0)sin(s/ℓ)(振幅 ℓ、極で滑らか)、平坦相は直線、首は r = ℓ -/
 alias II_3_s3_pole_regular := CFT.FixGeo.s3_pole_regular
 
-/-- II.3(ダンベル、部（推論欠落）、旧:完):大域的分類:球対称な断面は S³(ℓ) の一部・平坦・首(半径 ℓ)の三つだけ(一般の場合は CIS Theorem B)。運動学:球対称な空間の断面 ds² + r(s)²dΩ²。作用:ハミルトン拘束(II.2 の三つの相)。力学:S³ 相は r = r(0)cos(s/ℓ) + ℓr′(0)sin(s/ℓ)(振幅 ℓ、極で滑らか)、平坦相は直線、首は r = ℓ -/
+/-- II.3(ダンベル、完（連言）、旧:部（推論欠落）):大域的分類:球対称な断面は S³(ℓ) の一部・平坦・首(半径 ℓ)の三つだけ(一般の場合は CIS Theorem B)。運動学:球対称な空間の断面 ds² + r(s)²dΩ²。作用:ハミルトン拘束(II.2 の三つの相)。力学:S³ 相は r = r(0)cos(s/ℓ) + ℓr′(0)sin(s/ℓ)(振幅 ℓ、極で滑らか)、平坦相は直線、首は r = ℓ -/
 alias II_3_flat_global := CFT.FixGeo.flat_global
 
-/-- II.3(ダンベル、部（推論欠落）、旧:完):大域的分類:球対称な断面は S³(ℓ) の一部・平坦・首(半径 ℓ)の三つだけ(一般の場合は CIS Theorem B)。運動学:球対称な空間の断面 ds² + r(s)²dΩ²。作用:ハミルトン拘束(II.2 の三つの相)。力学:S³ 相は r = r(0)cos(s/ℓ) + ℓr′(0)sin(s/ℓ)(振幅 ℓ、極で滑らか)、平坦相は直線、首は r = ℓ -/
+/-- II.3(ダンベル、完（連言）、旧:部（推論欠落）):大域的分類:球対称な断面は S³(ℓ) の一部・平坦・首(半径 ℓ)の三つだけ(一般の場合は CIS Theorem B)。運動学:球対称な空間の断面 ds² + r(s)²dΩ²。作用:ハミルトン拘束(II.2 の三つの相)。力学:S³ 相は r = r(0)cos(s/ℓ) + ℓr′(0)sin(s/ℓ)(振幅 ℓ、極で滑らか)、平坦相は直線、首は r = ℓ -/
 alias II_3_phase_neck := CFT.EYM.phase_neck
 
 /-- II.4(運動学、部（主張が強い）、2026-12-16 突き合わせで再判定、旧:完):Codazzi 一般解、構造式、第一段階の両立条件。運動学:Cartan 幾何。作用:—。力学:— -/
@@ -310,7 +338,7 @@ alias III_4_neck_radius_and_no_flat := CFT.NeckNoFlat.neck_radius_and_no_flat
 /-- III.4(ダンベル、完（連言）の部品):a = ℓ、首は平坦に開けない。運動学:帽子・赤道・首。作用:拘束方程式。力学:a = ℓ -/
 alias III_4_M2_neck := CFT.AlphaIII.M2_neck
 
-/-- III.5(ダンベル、部（推論欠落）、2026-12-16 突き合わせで再判定、旧:完):Schwarzschild は条件 (I) を満たさない。運動学:外部の候補。作用:Einstein 方程式。力学:条件 (I) の否定 -/
+/-- III.5(ダンベル、部品完、旧:完):Schwarzschild は条件 (I) を満たさない。運動学:外部の候補。作用:Einstein 方程式。力学:条件 (I) の否定 -/
 alias III_5_schw_not_I := CFT.AlphaIII.schw_not_I
 
 /-- III.6(ダンベル、部品完、旧:完):平坦極限との整合。運動学:平坦極限。作用:Einstein 方程式。力学:Newton 極限の質量 -/
@@ -433,10 +461,10 @@ alias V_2_level_shift := CFT.AlphaV.level_shift
 /-- V.2(ダンベル、部（推論欠落）、旧:完(外)):準位 3/2 − 3λ、3/2 + λ(左不変な 4 次元の部分空間)。運動学:帽子 S³。作用:Dirac の作用。力学:準位 -/
 alias V_2_level_triplet := CFT.AlphaV.level_triplet
 
-/-- V.4(ダンベル、部（主張が強い）、旧:完):Gauss 写像から sin²χ = 2Gm/r。運動学:帽子。作用:Einstein 方程式。力学:sin²χ = 2Gm/r -/
+/-- V.4(ダンベル、部品完、旧:完):Gauss 写像から sin²χ = 2Gm/r。運動学:帽子。作用:Einstein 方程式。力学:sin²χ = 2Gm/r -/
 alias V_4_gauss_compactness := CFT.AlphaV.gauss_compactness
 
-/-- V.4(ダンベル、部（主張が強い）、旧:完):Gauss 写像から sin²χ = 2Gm/r。運動学:帽子。作用:Einstein 方程式。力学:sin²χ = 2Gm/r -/
+/-- V.4(ダンベル、部品完、旧:完):Gauss 写像から sin²χ = 2Gm/r。運動学:帽子。作用:Einstein 方程式。力学:sin²χ = 2Gm/r -/
 alias V_4_gauss_vacuum := CFT.AlphaV.gauss_vacuum
 
 /-- V.5(ダンベル、部（推論欠落）、旧:完(外)):端点 Dirac 方程式の limit-point 性。運動学:帽子の端点。作用:Dirac の作用。力学:limit-point 性 -/
@@ -481,10 +509,10 @@ alias V_7N_neck_backreaction := CFT.NeckQuantum.neck_backreaction
 
 /-! ## α-VI 量子重力 -/
 
-/-- VI.3(ダンベル、部（推論欠落、橋）、2026-12-16 突き合わせで再判定、旧:完):S³ 相は宇宙定数なしでは静的でない。運動学:S³ 相。作用:EH。力学:静的でない -/
+/-- VI.3(ダンベル、完（単一）、旧:完):S³ 相は宇宙定数なしでは静的でない。運動学:S³ 相。作用:EH。力学:静的でない -/
 alias VI_3_s3_not_ultrastatic := CFT.AlphaVI.s3_not_ultrastatic
 
-/-- VI.3(ダンベル、部（推論欠落、橋）)：S³ 相は宇宙定数なしでは静的でない。この定理が述べること：超静的な S³ の計量で、Einstein テンソルの対角成分と YM の応力が等しいとすると矛盾（2026-12-16 突き合わせで追加）。種類：定理。残る仮定：抽象的な微分体の上（橋） -/
+/-- VI.3(ダンベル、完（単一）)：S³ 相は宇宙定数なしでは静的でない。この定理が述べること：超静的な S³ の計量で、Einstein テンソルの対角成分と YM の応力が等しいとすると矛盾（2026-12-16 突き合わせで追加）。種類：定理。実関数の版は下の組立て定理の alias を参照 -/
 alias VI_3_static_S3_YM_impossible := CFT.VIStatic.static_S3_YM_impossible
 
 /-- VI.4(ダンベル、完（連言）、2026-12-16 突き合わせで再判定、旧:完):WDW 方程式の厳密解(二つの順序、二つの枝)。運動学:ミニ超空間。作用:EH の縮約。力学:WDW の解 -/
@@ -514,10 +542,10 @@ alias VI_8_instanton_action := CFT.AlphaVI.instanton_action
 
 /-! ## α-VII ゲージ場・物質・指数 -/
 
-/-- VII.1(完（連言）の部品):磁荷の量子化、YM 一様場、'tHooft 分解。運動学:帽子・首の S² と単極子。作用:YM。力学:磁荷の量子化 -/
+/-- VII.1(ダンベル、部（推論欠落）、旧:完（連言）の部品):磁荷の量子化、YM 一様場、'tHooft 分解。運動学:帽子・首の S² と単極子。作用:YM。力学:磁荷の量子化 -/
 alias VII_1_dirac_quantization := CFT.Bundle.dirac_quantization
 
-/-- VII.1(完（連言）の部品):磁荷の量子化、YM 一様場、'tHooft 分解。運動学:帽子・首の S² と単極子。作用:YM。力学:磁荷の量子化 -/
+/-- VII.1(ダンベル、部（推論欠落）、旧:完（連言）の部品):磁荷の量子化、YM 一様場、'tHooft 分解。運動学:帽子・首の S² と単極子。作用:YM。力学:磁荷の量子化 -/
 alias VII_1_chern_eq_two_q := CFT.Bundle.chern_eq_two_q
 
 /-- VII.3(運動学、部（推論欠落）、旧:完):SU(2) 単独で独立な超電荷 Y を作れない障害。運動学:四元数の左の作用。作用:—。力学:— -/
@@ -610,16 +638,16 @@ alias VIII_5_ell_witten := CFT.Z38.ell_witten
 /-- VIII.5(ダンベル、部（推論欠落）、旧:完(外)):ℓ*² = α′/4、WZW 準位 k = 1/4。運動学:首の半径。作用:弦の有効作用。力学:ℓ*² = α′/4 -/
 alias VIII_5_wzw_level := CFT.Z38.wzw_level
 
-/-- VIII.7(完（連言）の部品):Killing スピノル不存在(超対称性の障害)、帽子の領域だけの仮定で。運動学:帽子 a = ℓ cos η(0 ≤ η < π/2)。作用:EYM。力学:Killing スピノルはない -/
+/-- VIII.7(ダンベル、部（推論欠落）、旧:完（連言）の部品):Killing スピノル不存在(超対称性の障害)、帽子の領域だけの仮定で。運動学:帽子 a = ℓ cos η(0 ≤ η < π/2)。作用:EYM。力学:Killing スピノルはない -/
 alias VIII_7_cap_unique := CFT.Z44Cap.cap_unique
 
-/-- VIII.7(完（連言）の部品):Killing スピノル不存在(超対称性の障害)、帽子の領域だけの仮定で。運動学:帽子 a = ℓ cos η(0 ≤ η < π/2)。作用:EYM。力学:Killing スピノルはない -/
+/-- VIII.7(ダンベル、部（推論欠落）、旧:完（連言）の部品):Killing スピノル不存在(超対称性の障害)、帽子の領域だけの仮定で。運動学:帽子 a = ℓ cos η(0 ≤ η < π/2)。作用:EYM。力学:Killing スピノルはない -/
 alias VIII_7_no_killing_spinor_cap := CFT.Z44Cap.no_killing_spinor_cap
 
-/-- VIII.7(完（連言）の部品):Killing スピノル不存在(超対称性の障害)、帽子の領域だけの仮定で。運動学:帽子 a = ℓ cos η(0 ≤ η < π/2)。作用:EYM。力学:Killing スピノルはない -/
+/-- VIII.7(ダンベル、部（推論欠落）、旧:完（連言）の部品):Killing スピノル不存在(超対称性の障害)、帽子の領域だけの仮定で。運動学:帽子 a = ℓ cos η(0 ≤ η < π/2)。作用:EYM。力学:Killing スピノルはない -/
 alias VIII_7_cap_unique_local := CFT.FixGeo.cap_unique_local
 
-/-- VIII.7(完（連言）の部品):Killing スピノル不存在(超対称性の障害)、帽子の領域だけの仮定で。運動学:帽子 a = ℓ cos η(0 ≤ η < π/2)。作用:EYM。力学:Killing スピノルはない -/
+/-- VIII.7(ダンベル、部（推論欠落）、旧:完（連言）の部品):Killing スピノル不存在(超対称性の障害)、帽子の領域だけの仮定で。運動学:帽子 a = ℓ cos η(0 ≤ η < π/2)。作用:EYM。力学:Killing スピノルはない -/
 alias VIII_7_no_killing_spinor_local := CFT.FixGeo.no_killing_spinor_local
 
 
@@ -634,19 +662,22 @@ alias IX_0_full_4d_iff_alpha := CFT.S2M.full_4d_iff_alpha
 /-- IX.0(ダンベル、部（推論欠落）、旧:完):縮約した作用の第一変分 ⇔ α の五つの方程式(4 次元の全成分と照合)。運動学:ダンベルの ansatz。作用:EYM + GHY(縮約)。力学:α の方程式 -/
 alias IX_0_palais_free := CFT.S2M.palais_free
 
-/-- IX.1(一般、部（推論欠落、橋）、2026-12-16 突き合わせで再判定、旧:完):電磁気学の第一変分。運動学:Minkowski。作用:Maxwell。力学:Maxwell の方程式 -/
+/-- IX.1(一般、完（単一）、旧:完):電磁気学の第一変分。運動学:Minkowski。作用:Maxwell。力学:Maxwell の方程式 -/
 alias IX_1_first_variation := CFT.Classical.first_variation
 
-/-- IX.2(一般、部（主張が強い）、旧:完):∇·E = ρ、∇×B = J + ∂_tE。運動学:Minkowski。作用:Maxwell。力学:Gauss・Ampère -/
+/-- IX.2(一般、完（連言）、旧:部（主張が強い）):∇·E = ρ、∇×B = J + ∂_tE。運動学:Minkowski。作用:Maxwell。力学:Gauss・Ampère -/
 alias IX_2_gauss := CFT.Classical.gauss
 
-/-- IX.2(一般、部（主張が強い）、旧:完):∇·E = ρ、∇×B = J + ∂_tE。運動学:Minkowski。作用:Maxwell。力学:Gauss・Ampère -/
+/-- IX.2(一般、完（連言）、旧:部（主張が強い）):∇·E = ρ、∇×B = J + ∂_tE。運動学:Minkowski。作用:Maxwell。力学:Gauss・Ampère -/
 alias IX_2_ampere := CFT.Classical.ampere
 
-/-- IX.3(一般、部（主張が強い）、旧:完):Bianchi、Faraday、電荷の保存。運動学:Minkowski。作用:Maxwell。力学:Faraday -/
+/-- IX.2(一般、完（連言）):∇·E = ρ、∇×B = J + ∂_tE。運動学:Minkowski。作用:Maxwell。力学:Gauss・Ampère。ℝ⁴ 上の C^∞ 関数の環の上で Euler–Lagrange 方程式から導く。E・B・ρ の同定は定義、逆向きは含まない -/
+alias IX_2_gauss_ampere_smooth := CFT.SmoothBridge.maxwell_gauss_ampere_smooth
+
+/-- IX.3(一般、完（連言）、旧:完):Bianchi、Faraday、電荷の保存。運動学:Minkowski。作用:Maxwell。力学:Faraday -/
 alias IX_3_bianchi_div := CFT.Classical.bianchi_div
 
-/-- IX.3(一般、部（主張が強い）、旧:完):Bianchi、Faraday、電荷の保存。運動学:Minkowski。作用:Maxwell。力学:Faraday -/
+/-- IX.3(一般、完（連言）、旧:完):Bianchi、Faraday、電荷の保存。運動学:Minkowski。作用:Maxwell。力学:Faraday -/
 alias IX_3_faraday := CFT.Classical.faraday
 
 /-- IX.4(一般、部品完、旧:完):SU(2) = Q の Yang–Mills の第一変分。運動学:SU(2)。作用:YM。力学:YM 方程式 -/
@@ -658,10 +689,10 @@ alias IX_4_u1_projection := CFT.IXYM.u1_projection
 /-- IX.5(一般、部（主張が強い）、2026-12-16 突き合わせで再判定、旧:完):電荷と磁荷の区別。運動学:Minkowski。作用:Maxwell。力学:Gauss の積分 -/
 alias IX_5_gauss_integral := CFT.Classical.gauss_integral
 
-/-- IX.6(一般、部（推論欠落、橋）、2026-12-16 突き合わせで再判定、旧:完):応力テンソルの保存。運動学:Minkowski。作用:Maxwell。力学:∂T = −FJ -/
+/-- IX.6(一般、完（単一）、旧:完):応力テンソルの保存。運動学:Minkowski。作用:Maxwell。力学:∂T = −FJ -/
 alias IX_6_stress_divergence := CFT.Classical.stress_divergence
 
-/-- IX.6(一般、部（推論欠落、橋）)：応力テンソルの保存。この定理が述べること：源のない Maxwell の式のもとで Σ_μ η^μ ∂_μ T_μν = 0（2026-12-16 突き合わせで追加）。種類：系。残る仮定：抽象的な微分体の上（橋） -/
+/-- IX.6(一般、完（単一）)：応力テンソルの保存。この定理が述べること：源のない Maxwell の式のもとで Σ_μ η^μ ∂_μ T_μν = 0（2026-12-16 突き合わせで追加）。種類：系。実関数の版は下の組立て定理の alias を参照 -/
 alias IX_6_stress_conserved := CFT.Reinforce.stress_conserved
 
 /-- IX.7(一般、完（単一）、2026-12-16 突き合わせで再判定、旧:完):荷電した塵の Lorentz 力。運動学:Minkowski。作用:Maxwell + 塵。力学:Lorentz 力 -/
@@ -703,7 +734,7 @@ alias IX_12_jt_expansion := CFT.JT.jt_expansion
 /-- IX.12(ダンベル、完（連言）、旧:完):JT への展開(余りまで厳密)。運動学:首。作用:IX.10 の作用。力学:JT -/
 alias IX_12_jt_kinetic := CFT.JT.jt_kinetic
 
-/-- IX.13(ダンベル、部（推論欠落）、2026-12-16 突き合わせで再判定、旧:完(外)):基底のエントロピー S₀ = πℓ²/G = 4π²/g²(ディラトンのない EYM)。運動学:首。作用:EYM。力学:S₀ -/
+/-- IX.13(ダンベル、完（連言）、旧:完(外)):基底のエントロピー S₀ = πℓ²/G = 4π²/g²(ディラトンのない EYM)。運動学:首。作用:EYM。力学:S₀ -/
 alias IX_13_ground_entropy := CFT.JT.ground_entropy
 
 /-- IX.14(ダンベル、部（推論欠落）、旧:完(外)):Schwarzian の熱力学(長い首、L/ℓ ≫ 1)。運動学:首の JT dilaton と接合。作用:JT。力学:対称な dilaton = 永遠のブラックホール、E(β)、S(T) -/
@@ -724,7 +755,7 @@ alias IX_15_delta_roots := CFT.JT.delta_roots
 /-- IX.15(ダンベル、部（推論欠落）、旧:完(外)):1 ループ:m²ℓ² = −1 < −1/4、Δ = ½ ± i√3/2。運動学:首。作用:W の 2 次の作用。力学:BF 限界を下回る -/
 alias IX_15_neck_mode_below_BF := CFT.JT.neck_mode_below_BF
 
-/-- IX.16(一般、部（推論欠落、橋）、2026-12-16 突き合わせで再判定、旧:完(橋)):完全流体:連続の式と相対論的 Euler。運動学:Minkowski。作用:流体。力学:Euler 方程式 -/
+/-- IX.16(一般、部品完、旧:完(橋)):完全流体:連続の式と相対論的 Euler。運動学:Minkowski。作用:流体。力学:Euler 方程式 -/
 alias IX_16_fluid_euler := CFT.Fluid.fluid_euler
 
 /-- IX.17(ダンベル、部品完、旧:完（単一）/完):帽子は輻射の宇宙(p = ρ/3)、最大の半径は首の半径 ℓ。運動学:帽子 a = ℓ cos η。作用:YM(Friedmann)。力学:閉じた輻射 FRW、a′² + a² = (8πG/3)ρa⁴ = ℓ² -/
@@ -757,13 +788,13 @@ alias IX_20_helicity_balance := CFT.Fluid.helicity_balance
 /-- IX.20(一般、完（単一）)：ヘリシティの釣り合い。この定理が述べること：ℝ⁴ の C^∞ 関数で ∂_t(A·B) + ∇·(φB + E×A) + 2E·B = 0（2026-12-16 追加）。種類：定理。残る仮定：なし -/
 alias IX_20_helicity_balance_smooth := CFT.SmoothBridge.helicity_balance_smooth
 
-/-- IX.21(一般、部（推論欠落）、旧:完(外)):Hawking 温度、RN の T。運動学:地平線。作用:Euclid の EH。力学:T = κ/2π -/
+/-- IX.21(一般、完（連言）、旧:完(外)):Hawking 温度、RN の T。運動学:地平線。作用:Euclid の EH。力学:T = κ/2π -/
 alias IX_21_conical_period := CFT.Thermo.conical_period
 
-/-- IX.21(一般、部（推論欠落）、旧:完(外)):Hawking 温度、RN の T。運動学:地平線。作用:Euclid の EH。力学:T = κ/2π -/
+/-- IX.21(一般、完（連言）、旧:完(外)):Hawking 温度、RN の T。運動学:地平線。作用:Euclid の EH。力学:T = κ/2π -/
 alias IX_21_rn_slope := CFT.Thermo.rn_slope
 
-/-- IX.22(ダンベル、部（推論欠落）、2026-12-16 突き合わせで再判定、旧:完):Euclid の首は H²(曲率 −1/ℓ²)。運動学:首。作用:—。力学:— -/
+/-- IX.22(ダンベル、部品完、旧:完):Euclid の首は H²(曲率 −1/ℓ²)。運動学:首。作用:—。力学:— -/
 alias IX_22_euclid_neck_curvature := CFT.Thermo.euclid_neck_curvature
 
 /-- IX.23(一般、完（連言）、旧:完（単一）/完):第一法則と Smarr、極限で T = 0。運動学:磁荷の RN。作用:EYM。力学:第一法則 -/
@@ -772,22 +803,22 @@ alias IX_23_first_law := CFT.Thermo.first_law
 /-- IX.23(一般、完（連言）、旧:完（単一）/完):第一法則と Smarr、極限で T = 0。運動学:磁荷の RN。作用:EYM。力学:第一法則 -/
 alias IX_23_smarr := CFT.Thermo.smarr
 
-/-- IX.24(ダンベル、部（推論欠落）、旧:完(外)):Euclid 作用(磁荷):I = β(M − TS)(正準集団)、S = A/4。運動学:首の磁荷。作用:Euclid の EH + GHY + Maxwell。力学:磁荷を固定した正準集団 -/
+/-- IX.24(ダンベル、完（連言）、旧:完(外)):Euclid 作用(磁荷):I = β(M − TS)(正準集団)、S = A/4。運動学:首の磁荷。作用:Euclid の EH + GHY + Maxwell。力学:磁荷を固定した正準集団 -/
 alias IX_24_maxwell_magnetic := CFT.FixThermo.maxwell_magnetic
 
-/-- IX.24(ダンベル、部（推論欠落）、旧:完(外)):Euclid 作用(磁荷):I = β(M − TS)(正準集団)、S = A/4。運動学:首の磁荷。作用:Euclid の EH + GHY + Maxwell。力学:磁荷を固定した正準集団 -/
+/-- IX.24(ダンベル、完（連言）、旧:完(外)):Euclid 作用(磁荷):I = β(M − TS)(正準集団)、S = A/4。運動学:首の磁荷。作用:Euclid の EH + GHY + Maxwell。力学:磁荷を固定した正準集団 -/
 alias IX_24_magnetic_action := CFT.FixThermo.magnetic_action
 
-/-- IX.25(ダンベル、部（主張が強い）、旧:完):Tolman–Ehrenfest:∇_μT^μ_x = 0 から、首では T = T₀/cosh(x/ℓ)。運動学:首の静的な計量 −cosh²(x/ℓ)dt² + dx² + ℓ²dΩ²。作用:輻射。力学:p′ = −(ρ + p)N′/N、TN が一定 -/
+/-- IX.25(ダンベル、部品完、旧:完):Tolman–Ehrenfest:∇_μT^μ_x = 0 から、首では T = T₀/cosh(x/ℓ)。運動学:首の静的な計量 −cosh²(x/ℓ)dt² + dx² + ℓ²dΩ²。作用:輻射。力学:p′ = −(ρ + p)N′/N、TN が一定 -/
 alias IX_25_christoffel_static := CFT.FixGeo.christoffel_static
 
-/-- IX.25(ダンベル、部（主張が強い）、旧:完):Tolman–Ehrenfest:∇_μT^μ_x = 0 から、首では T = T₀/cosh(x/ℓ)。運動学:首の静的な計量 −cosh²(x/ℓ)dt² + dx² + ℓ²dΩ²。作用:輻射。力学:p′ = −(ρ + p)N′/N、TN が一定 -/
+/-- IX.25(ダンベル、部品完、旧:完):Tolman–Ehrenfest:∇_μT^μ_x = 0 から、首では T = T₀/cosh(x/ℓ)。運動学:首の静的な計量 −cosh²(x/ℓ)dt² + dx² + ℓ²dΩ²。作用:輻射。力学:p′ = −(ρ + p)N′/N、TN が一定 -/
 alias IX_25_static_euler := CFT.FixGeo.static_euler
 
-/-- IX.25(ダンベル、部（主張が強い）、旧:完):Tolman–Ehrenfest:∇_μT^μ_x = 0 から、首では T = T₀/cosh(x/ℓ)。運動学:首の静的な計量 −cosh²(x/ℓ)dt² + dx² + ℓ²dΩ²。作用:輻射。力学:p′ = −(ρ + p)N′/N、TN が一定 -/
+/-- IX.25(ダンベル、部品完、旧:完):Tolman–Ehrenfest:∇_μT^μ_x = 0 から、首では T = T₀/cosh(x/ℓ)。運動学:首の静的な計量 −cosh²(x/ℓ)dt² + dx² + ℓ²dΩ²。作用:輻射。力学:p′ = −(ρ + p)N′/N、TN が一定 -/
 alias IX_25_tolman := CFT.Thermo.tolman
 
-/-- IX.25(ダンベル、部（主張が強い）、旧:完):Tolman–Ehrenfest:∇_μT^μ_x = 0 から、首では T = T₀/cosh(x/ℓ)。運動学:首の静的な計量 −cosh²(x/ℓ)dt² + dx² + ℓ²dΩ²。作用:輻射。力学:p′ = −(ρ + p)N′/N、TN が一定 -/
+/-- IX.25(ダンベル、部品完、旧:完):Tolman–Ehrenfest:∇_μT^μ_x = 0 から、首では T = T₀/cosh(x/ℓ)。運動学:首の静的な計量 −cosh²(x/ℓ)dt² + dx² + ℓ²dΩ²。作用:輻射。力学:p′ = −(ρ + p)N′/N、TN が一定 -/
 alias IX_25_neck_tolman := CFT.FixGeo.neck_tolman
 
 /-- IX.26(一般、完（単一）、旧:完):KMS 条件(有限次元)。運動学:有限系。作用:—。力学:KMS -/
@@ -874,7 +905,7 @@ alias X_2_wkb_2d := CFT.FixUnify.wkb_2d
 /-- X.2(ダンベル、部（推論欠落）、旧:完(橋)):幾何光学 = HJ = WKB(首の波面)。運動学:首 −dt² + cos²(t/ℓ)dz²。作用:波動の作用。力学:アイコナール = 質量ゼロの HJ -/
 alias X_2_neck_eikonal := CFT.FixUnify.neck_eikonal
 
-/-- X.3(一般、部（主張が強い）、2026-12-16 突き合わせで再判定、旧:完(橋)):ゲージ場 = 接続、力 = 曲率。運動学:U(1)、SU(2)、重力。作用:—。力学:— -/
+/-- X.3(一般、部品完、旧:完(橋)):ゲージ場 = 接続、力 = 曲率。運動学:U(1)、SU(2)、重力。作用:—。力学:— -/
 alias X_3_abelian_gauge_invariance := CFT.Unify.abelian_gauge_invariance
 
 /-- X.4(ダンベル、部品完、旧:完):質量(閉じたダンベルでは Misner–Sharp、ADM は定義されない)。運動学:帽子・首。作用:EYM(Friedmann)。力学:m = (4π/3)ρR³、dm = −p dV -/
@@ -892,22 +923,22 @@ alias X_5_witten_Ftr := CFT.FixUnify.witten_Ftr
 /-- X.5(ダンベル、部（推論欠落）、旧:完(外)):色電荷 Q^a の接合面での保存。運動学:Witten の ansatz。作用:YM。力学:F_tr の交換子が消え Q = 0 -/
 alias X_5_color_charge_vanishes := CFT.FixUnify.color_charge_vanishes
 
-/-- X.6(—、完):すべての最終定理に非空性(実関数版の最終定理は部分積分で仮定が満たせることを示す。RealLine 版は仮定が満たせないので置き換えた)。運動学:—。作用:—。力学:— -/
+/-- X.6(—、部（推論欠落）、旧:完):すべての最終定理に非空性(実関数版の最終定理は部分積分で仮定が満たせることを示す。RealLine 版は仮定が満たせないので置き換えた)。運動学:—。作用:—。力学:— -/
 alias X_6_nonempty_cap := CFT.Unify.nonempty_cap
 
-/-- X.6(—、完):すべての最終定理に非空性(実関数版の最終定理は部分積分で仮定が満たせることを示す。RealLine 版は仮定が満たせないので置き換えた)。運動学:—。作用:—。力学:— -/
+/-- X.6(—、部（推論欠落）、旧:完):すべての最終定理に非空性(実関数版の最終定理は部分積分で仮定が満たせることを示す。RealLine 版は仮定が満たせないので置き換えた)。運動学:—。作用:—。力学:— -/
 alias X_6_nonempty_magnetic := CFT.FixThermo.nonempty_magnetic
 
-/-- X.6(—、完):すべての最終定理に非空性(実関数版の最終定理は部分積分で仮定が満たせることを示す。RealLine 版は仮定が満たせないので置き換えた)。運動学:—。作用:—。力学:— -/
+/-- X.6(—、部（推論欠落）、旧:完):すべての最終定理に非空性(実関数版の最終定理は部分積分で仮定が満たせることを示す。RealLine 版は仮定が満たせないので置き換えた)。運動学:—。作用:—。力学:— -/
 alias X_6_nonempty_window := CFT.FixNeck.nonempty_window
 
-/-- X.6(—、完):すべての最終定理に非空性(実関数版の最終定理は部分積分で仮定が満たせることを示す。RealLine 版は仮定が満たせないので置き換えた)。運動学:—。作用:—。力学:— -/
+/-- X.6(—、部（推論欠落）、旧:完):すべての最終定理に非空性(実関数版の最終定理は部分積分で仮定が満たせることを示す。RealLine 版は仮定が満たせないので置き換えた)。運動学:—。作用:—。力学:— -/
 alias X_6_rj_color_nonempty := CFT.RJ.rj_color_nonempty
 
-/-- X.6(—、完):すべての最終定理に非空性(実関数版の最終定理は部分積分で仮定が満たせることを示す。RealLine 版は仮定が満たせないので置き換えた)。運動学:—。作用:—。力学:— -/
+/-- X.6(—、部（推論欠落）、旧:完):すべての最終定理に非空性(実関数版の最終定理は部分積分で仮定が満たせることを示す。RealLine 版は仮定が満たせないので置き換えた)。運動学:—。作用:—。力学:— -/
 alias X_6_rj_slice_nonempty := CFT.RJ.rj_slice_nonempty
 
-/-- X.6(—、完):すべての最終定理に非空性(実関数版の最終定理は部分積分で仮定が満たせることを示す。RealLine 版は仮定が満たせないので置き換えた)。運動学:—。作用:—。力学:— -/
+/-- X.6(—、部（推論欠落）、旧:完):すべての最終定理に非空性(実関数版の最終定理は部分積分で仮定が満たせることを示す。RealLine 版は仮定が満たせないので置き換えた)。運動学:—。作用:—。力学:— -/
 alias X_6_rj_null_witness := CFT.RJ.rj_null_witness
 
 /-- X.7(ダンベル、数値、旧:完):くさび(二つの波面のあいだ)の大域的な発展:拘束から (r_u/Ω)_u = −2W_u²/(rΩ) ≤ 0、波面では r_u = 0(首)、r_v = 0(帽子)なので、くさび全体で r_u ≤ 0、r_v ≤ 0(捕捉領域、定理)。数値(numerics/WedgeEvolution.py、2 次収束):[W_u] = 1/√2 は一定、r → 0 に崩壊、特異面は空間的、接合球の寿命は固有時間で約 1.271ℓ、W は 1 を越えて約 1.05。運動学:帽子・首・接合。作用:EYM(二重ヌル)。力学:くさびは捕捉領域で、首は帽子の崩壊に飲み込まれる -/
@@ -919,13 +950,13 @@ alias X_7_oc_raychaudhuri_sign := CFT.OC.oc_raychaudhuri_sign
 /-- X.7(ダンベル、数値、旧:完):くさび(二つの波面のあいだ)の大域的な発展:拘束から (r_u/Ω)_u = −2W_u²/(rΩ) ≤ 0、波面では r_u = 0(首)、r_v = 0(帽子)なので、くさび全体で r_u ≤ 0、r_v ≤ 0(捕捉領域、定理)。数値(numerics/WedgeEvolution.py、2 次収束):[W_u] = 1/√2 は一定、r → 0 に崩壊、特異面は空間的、接合球の寿命は固有時間で約 1.271ℓ、W は 1 を越えて約 1.05。運動学:帽子・首・接合。作用:EYM(二重ヌル)。力学:くさびは捕捉領域で、首は帽子の崩壊に飲み込まれる -/
 alias X_7_oc_trapped := CFT.OC.oc_trapped
 
-/-- X.8(ダンベル、部（推論欠落）、旧:完):閉じたダンベルの全エネルギーは 0:Misner–Sharp 質量 m = R(1 − R′²)/(2G) は m′ = 4πR²ρR′、両端の極で m = 0 なので ∫m′ = 0。帽子の m = ℓ sin³y/(2G) は赤道で首の ℓ/(2G) と一致。運動学:ダンベル全体(閉じた空間)。作用:EYM(ハミルトン拘束)。力学:全エネルギー 0 -/
+/-- X.8(ダンベル、部品完、旧:完):閉じたダンベルの全エネルギーは 0:Misner–Sharp 質量 m = R(1 − R′²)/(2G) は m′ = 4πR²ρR′、両端の極で m = 0 なので ∫m′ = 0。帽子の m = ℓ sin³y/(2G) は赤道で首の ℓ/(2G) と一致。運動学:ダンベル全体(閉じた空間)。作用:EYM(ハミルトン拘束)。力学:全エネルギー 0 -/
 alias X_8_rr_ms_constraint := CFT.RR.rr_ms_constraint
 
-/-- X.8(ダンベル、部（推論欠落）、旧:完):閉じたダンベルの全エネルギーは 0:Misner–Sharp 質量 m = R(1 − R′²)/(2G) は m′ = 4πR²ρR′、両端の極で m = 0 なので ∫m′ = 0。帽子の m = ℓ sin³y/(2G) は赤道で首の ℓ/(2G) と一致。運動学:ダンベル全体(閉じた空間)。作用:EYM(ハミルトン拘束)。力学:全エネルギー 0 -/
+/-- X.8(ダンベル、部品完、旧:完):閉じたダンベルの全エネルギーは 0:Misner–Sharp 質量 m = R(1 − R′²)/(2G) は m′ = 4πR²ρR′、両端の極で m = 0 なので ∫m′ = 0。帽子の m = ℓ sin³y/(2G) は赤道で首の ℓ/(2G) と一致。運動学:ダンベル全体(閉じた空間)。作用:EYM(ハミルトン拘束)。力学:全エネルギー 0 -/
 alias X_8_rr_closed_total_zero := CFT.RR.rr_closed_total_zero
 
-/-- X.8(ダンベル、部（推論欠落）、旧:完):閉じたダンベルの全エネルギーは 0:Misner–Sharp 質量 m = R(1 − R′²)/(2G) は m′ = 4πR²ρR′、両端の極で m = 0 なので ∫m′ = 0。帽子の m = ℓ sin³y/(2G) は赤道で首の ℓ/(2G) と一致。運動学:ダンベル全体(閉じた空間)。作用:EYM(ハミルトン拘束)。力学:全エネルギー 0 -/
+/-- X.8(ダンベル、部品完、旧:完):閉じたダンベルの全エネルギーは 0:Misner–Sharp 質量 m = R(1 − R′²)/(2G) は m′ = 4πR²ρR′、両端の極で m = 0 なので ∫m′ = 0。帽子の m = ℓ sin³y/(2G) は赤道で首の ℓ/(2G) と一致。運動学:ダンベル全体(閉じた空間)。作用:EYM(ハミルトン拘束)。力学:全エネルギー 0 -/
 alias X_8_rr_cap_mass := CFT.RR.rr_cap_mass
 
 /-- X.9(ダンベル、部品完、旧:完):共通の時計:初期の断面からのガウス正規時間(帽子 τ_c = ℓ sin η、首 t)。帽子の崩壊 ℓ と首の焦点 πℓ/2 は別の出来事。運動学:首の AdS₂ の埋め込み(同期・静的の座標)、帽子 a = ℓ cos η。作用:EYM(帽子と首の解)。力学:g_tt = −1、sin τ = sin(t/ℓ) sin u、首の中心の静的な時計 = ガウス時間 -/
@@ -999,13 +1030,13 @@ alias X_11W_oq_spectrum := CFT.OQ.oq_spectrum
 /-- X.11-W(ダンベル、数値、旧:完):帽子の上の YM の試験場(磁気的な実の W、背景の計量は固定):δW = sin²χ·C_n^{(2)}(cos χ)·g(η) で g″ = −(n² + 4n + 1)g。すべて振動し、n = 0(振動数 1)は共形 Killing のゲージモード。帽子の上のポテンシャルは真空の上のもの + 3 なので ω² = (n + 2)² − 3。数値でも n = 0, 1, 2 を確認。運動学:帽子(静的宇宙の上の W)。作用:YM(線形化)。力学:ω² = (n + 2)² − 3 > 0:この ansatz の中に不安定なモードはない -/
 alias X_11W_oq_potential_shift := CFT.OQ.oq_potential_shift
 
-/-- X.11-B(ダンベル、部（主張が強い）、旧:完):一様な YM の方向(スファレロンの方向、磁気的な実の W の ansatz の外):一様等方な部分は Ω(η) と f(η)。f″ = 2f(1 − f²) で f′² + (1 − f²)² は保存、帽子は障壁の頂上 f = 0 にあり δf″ = 2δf(不安定、成長率 √2、帽子の寿命のあいだに e^{√2π} ≈ 85 倍)。一方 Ω″ = −Ω は f によらず、Ω′² + Ω² は保存:場は不安定でも幾何は Tolman 宇宙のまま。運動学:帽子(一様等方な部分)。作用:EYM。力学:場は不安定、幾何は不変 -/
+/-- X.11-B(ダンベル、部品完、旧:完):一様な YM の方向(スファレロンの方向、磁気的な実の W の ansatz の外):一様等方な部分は Ω(η) と f(η)。f″ = 2f(1 − f²) で f′² + (1 − f²)² は保存、帽子は障壁の頂上 f = 0 にあり δf″ = 2δf(不安定、成長率 √2、帽子の寿命のあいだに e^{√2π} ≈ 85 倍)。一方 Ω″ = −Ω は f によらず、Ω′² + Ω² は保存:場は不安定でも幾何は Tolman 宇宙のまま。運動学:帽子(一様等方な部分)。作用:EYM。力学:場は不安定、幾何は不変 -/
 alias X_11B_ol_ym_energy := CFT.OL.ol_ym_energy
 
-/-- X.11-B(ダンベル、部（主張が強い）、旧:完):一様な YM の方向(スファレロンの方向、磁気的な実の W の ansatz の外):一様等方な部分は Ω(η) と f(η)。f″ = 2f(1 − f²) で f′² + (1 − f²)² は保存、帽子は障壁の頂上 f = 0 にあり δf″ = 2δf(不安定、成長率 √2、帽子の寿命のあいだに e^{√2π} ≈ 85 倍)。一方 Ω″ = −Ω は f によらず、Ω′² + Ω² は保存:場は不安定でも幾何は Tolman 宇宙のまま。運動学:帽子(一様等方な部分)。作用:EYM。力学:場は不安定、幾何は不変 -/
+/-- X.11-B(ダンベル、部品完、旧:完):一様な YM の方向(スファレロンの方向、磁気的な実の W の ansatz の外):一様等方な部分は Ω(η) と f(η)。f″ = 2f(1 − f²) で f′² + (1 − f²)² は保存、帽子は障壁の頂上 f = 0 にあり δf″ = 2δf(不安定、成長率 √2、帽子の寿命のあいだに e^{√2π} ≈ 85 倍)。一方 Ω″ = −Ω は f によらず、Ω′² + Ω² は保存:場は不安定でも幾何は Tolman 宇宙のまま。運動学:帽子(一様等方な部分)。作用:EYM。力学:場は不安定、幾何は不変 -/
 alias X_11B_ol_sphaleron_rate := CFT.OL.ol_sphaleron_rate
 
-/-- X.11-B(ダンベル、部（主張が強い）、旧:完):一様な YM の方向(スファレロンの方向、磁気的な実の W の ansatz の外):一様等方な部分は Ω(η) と f(η)。f″ = 2f(1 − f²) で f′² + (1 − f²)² は保存、帽子は障壁の頂上 f = 0 にあり δf″ = 2δf(不安定、成長率 √2、帽子の寿命のあいだに e^{√2π} ≈ 85 倍)。一方 Ω″ = −Ω は f によらず、Ω′² + Ω² は保存:場は不安定でも幾何は Tolman 宇宙のまま。運動学:帽子(一様等方な部分)。作用:EYM。力学:場は不安定、幾何は不変 -/
+/-- X.11-B(ダンベル、部品完、旧:完):一様な YM の方向(スファレロンの方向、磁気的な実の W の ansatz の外):一様等方な部分は Ω(η) と f(η)。f″ = 2f(1 − f²) で f′² + (1 − f²)² は保存、帽子は障壁の頂上 f = 0 にあり δf″ = 2δf(不安定、成長率 √2、帽子の寿命のあいだに e^{√2π} ≈ 85 倍)。一方 Ω″ = −Ω は f によらず、Ω′² + Ω² は保存:場は不安定でも幾何は Tolman 宇宙のまま。運動学:帽子(一様等方な部分)。作用:EYM。力学:場は不安定、幾何は不変 -/
 alias X_11B_ol_geometry_rigid := CFT.OL.ol_geometry_rigid
 
 /-- X.11-C(ダンベル、部品完、旧:完):反作用を含む球対称な摂動の方程式の構造:面積 R = r² は R_uv = (Ω/r²)(ℓ²(1 − W²)² − R) をみたし、Weyl の変換で不変な Q = ln(Ω/r²) は Q_uv = 6 r_u r_v/r² − 3Ωℓ²(1 − W²)²/r⁴ + 2Ω/r²。YM の方程式は Q と W だけで閉じる。Q の源の W についての微分は 12Ωℓ²W(1 − W²)/r⁴ ≠ 0:W の摂動は一次で共形平坦からのずれを作る(線形の剛性 X.11 の裏側)。重力に独立な自由度はなく、動くのは W だけ。運動学:帽子とその近く(球対称)。作用:EYM。力学:反作用は一次で避けられない -/
@@ -1311,16 +1342,16 @@ alias XII_5_oc_ads_sync := CFT.OC.oc_ads_sync
 /-- XII.5(ダンベル、部品完、旧:完):共通の時計は共形時間 η:首 AdS₂ の同期座標の焦点(t = πℓ/2)は大域座標で η = π/2、χ = π/2 の一点で、帽子の崩壊 Ω = ℓ cos η = 0 と同じ共形時間。固有時間では帽子 ℓ、首 πℓ/2 で異なる(X.9)。位相 0 → π/2 の読みは η そのもの。運動学:帽子と首。作用:EH + YM。力学:帽子の崩壊と首の焦点は同じ共形時間 η = π/2 -/
 alias XII_5_oc_focus := CFT.OC.oc_focus
 
-/-- XII.6(ダンベル、部（推論欠落）、旧:完):テスト B(範囲を帽子と首の厳密解に限定):そこでは U21′(YM 場 = スピン接続、W = r′)は YM 場 = 自己双対接続の実部(回転の部分)と一致し、すべての時刻で成り立つ。一般の時間発展で YM = Re A が保たれるかは未(新しい原理として仮定)。運動学:帽子(W = cos χ は半径 a によらない)、首(W = 0)。作用:EYM。力学:厳密な領域で力学と矛盾しない -/
+/-- XII.6(ダンベル、完（連言）、旧:完):テスト B(範囲を帽子と首の厳密解に限定):そこでは U21′(YM 場 = スピン接続、W = r′)は YM 場 = 自己双対接続の実部(回転の部分)と一致し、すべての時刻で成り立つ。一般の時間発展で YM = Re A が保たれるかは未(新しい原理として仮定)。運動学:帽子(W = cos χ は半径 a によらない)、首(W = 0)。作用:EYM。力学:厳密な領域で力学と矛盾しない -/
 alias XII_6_real_part := CFT.SelfDual.real_part
 
-/-- XII.6(ダンベル、部（推論欠落）、旧:完):テスト B(範囲を帽子と首の厳密解に限定):そこでは U21′(YM 場 = スピン接続、W = r′)は YM 場 = 自己双対接続の実部(回転の部分)と一致し、すべての時刻で成り立つ。一般の時間発展で YM = Re A が保たれるかは未(新しい原理として仮定)。運動学:帽子(W = cos χ は半径 a によらない)、首(W = 0)。作用:EYM。力学:厳密な領域で力学と矛盾しない -/
+/-- XII.6(ダンベル、完（連言）、旧:完):テスト B(範囲を帽子と首の厳密解に限定):そこでは U21′(YM 場 = スピン接続、W = r′)は YM 場 = 自己双対接続の実部(回転の部分)と一致し、すべての時刻で成り立つ。一般の時間発展で YM = Re A が保たれるかは未(新しい原理として仮定)。運動学:帽子(W = cos χ は半径 a によらない)、首(W = 0)。作用:EYM。力学:厳密な領域で力学と矛盾しない -/
 alias XII_6_cap_real_part := CFT.SelfDual.cap_real_part
 
-/-- XII.6(ダンベル、部（推論欠落）、旧:完):テスト B(範囲を帽子と首の厳密解に限定):そこでは U21′(YM 場 = スピン接続、W = r′)は YM 場 = 自己双対接続の実部(回転の部分)と一致し、すべての時刻で成り立つ。一般の時間発展で YM = Re A が保たれるかは未(新しい原理として仮定)。運動学:帽子(W = cos χ は半径 a によらない)、首(W = 0)。作用:EYM。力学:厳密な領域で力学と矛盾しない -/
+/-- XII.6(ダンベル、完（連言）、旧:完):テスト B(範囲を帽子と首の厳密解に限定):そこでは U21′(YM 場 = スピン接続、W = r′)は YM 場 = 自己双対接続の実部(回転の部分)と一致し、すべての時刻で成り立つ。一般の時間発展で YM = Re A が保たれるかは未(新しい原理として仮定)。運動学:帽子(W = cos χ は半径 a によらない)、首(W = 0)。作用:EYM。力学:厳密な領域で力学と矛盾しない -/
 alias XII_6_spin_is_witten := CFT.Action.spin_is_witten
 
-/-- XII.6(ダンベル、部（推論欠落）、旧:完):テスト B(範囲を帽子と首の厳密解に限定):そこでは U21′(YM 場 = スピン接続、W = r′)は YM 場 = 自己双対接続の実部(回転の部分)と一致し、すべての時刻で成り立つ。一般の時間発展で YM = Re A が保たれるかは未(新しい原理として仮定)。運動学:帽子(W = cos χ は半径 a によらない)、首(W = 0)。作用:EYM。力学:厳密な領域で力学と矛盾しない -/
+/-- XII.6(ダンベル、完（連言）、旧:完):テスト B(範囲を帽子と首の厳密解に限定):そこでは U21′(YM 場 = スピン接続、W = r′)は YM 場 = 自己双対接続の実部(回転の部分)と一致し、すべての時刻で成り立つ。一般の時間発展で YM = Re A が保たれるかは未(新しい原理として仮定)。運動学:帽子(W = cos χ は半径 a によらない)、首(W = 0)。作用:EYM。力学:厳密な領域で力学と矛盾しない -/
 alias XII_6_frw_exact := CFT.EYM.frw_exact
 
 /-- XII.7(ダンベル、部（主張が強い）、旧:完):v6 の再現:帽子の自己双対接続の大きさと位相は v6 の質量殻と量子半球の式と同じ形になる(a/ℓ = cos η = 1/cosh ζ などは定理)。Γ = 質量、K = 運動量、|A| = エネルギー、帽子の一生 = 量子半球を頂点(静止)から赤道(光速)へ、という読みは解釈。運動学:量子半球 Q、質量殻、帽子。作用:EH + YM(自己双対の変数)。力学:a/ℓ = cos η = 1/cosh ζ = m/E、ȧ = −sinh ζ -/
@@ -1344,22 +1375,22 @@ alias XII_8_oc_parity := CFT.OC.oc_parity
 
 /-! ## α-XIII 共形の枠:物理の時空 = Ω² × 量子の球(静的宇宙 ℝ × S³)と滑らかさ -/
 
-/-- XIII.1(完（連言）の部品):帽子と首は同じ静的宇宙の共形倍(帽子 Ω = ℓ cos η、首 Ω = ℓ/sin u)で、どちらも同じ線形な方程式 □Ω = Ω をみたす(YM の共形不変性)。(A + Bu)/sin u は静的な解(Lean はこれが方程式をみたすことを示す)。首の両端の無限遠は S³ の極。運動学:静的宇宙(滑らかに閉じた S³)、倍率 Ω。作用:EYM(トレース R = 0、共形変換の公式は外部)。力学:□̂Ω = Ω -/
+/-- XIII.1(部品完):帽子と首は同じ静的宇宙の共形倍(帽子 Ω = ℓ cos η、首 Ω = ℓ/sin u)で、どちらも同じ線形な方程式 □Ω = Ω をみたす(YM の共形不変性)。(A + Bu)/sin u は静的な解(Lean はこれが方程式をみたすことを示す)。首の両端の無限遠は S³ の極。運動学:静的宇宙(滑らかに閉じた S³)、倍率 Ω。作用:EYM(トレース R = 0、共形変換の公式は外部)。力学:□̂Ω = Ω -/
 alias XIII_1_cap_box := CFT.Conformal.cap_box
 
-/-- XIII.1(完（連言）の部品):帽子と首は同じ静的宇宙の共形倍(帽子 Ω = ℓ cos η、首 Ω = ℓ/sin u)で、どちらも同じ線形な方程式 □Ω = Ω をみたす(YM の共形不変性)。(A + Bu)/sin u は静的な解(Lean はこれが方程式をみたすことを示す)。首の両端の無限遠は S³ の極。運動学:静的宇宙(滑らかに閉じた S³)、倍率 Ω。作用:EYM(トレース R = 0、共形変換の公式は外部)。力学:□̂Ω = Ω -/
+/-- XIII.1(部品完):帽子と首は同じ静的宇宙の共形倍(帽子 Ω = ℓ cos η、首 Ω = ℓ/sin u)で、どちらも同じ線形な方程式 □Ω = Ω をみたす(YM の共形不変性)。(A + Bu)/sin u は静的な解(Lean はこれが方程式をみたすことを示す)。首の両端の無限遠は S³ の極。運動学:静的宇宙(滑らかに閉じた S³)、倍率 Ω。作用:EYM(トレース R = 0、共形変換の公式は外部)。力学:□̂Ω = Ω -/
 alias XIII_1_neck_derivs := CFT.Conformal.neck_derivs
 
-/-- XIII.1(完（連言）の部品):帽子と首は同じ静的宇宙の共形倍(帽子 Ω = ℓ cos η、首 Ω = ℓ/sin u)で、どちらも同じ線形な方程式 □Ω = Ω をみたす(YM の共形不変性)。(A + Bu)/sin u は静的な解(Lean はこれが方程式をみたすことを示す)。首の両端の無限遠は S³ の極。運動学:静的宇宙(滑らかに閉じた S³)、倍率 Ω。作用:EYM(トレース R = 0、共形変換の公式は外部)。力学:□̂Ω = Ω -/
+/-- XIII.1(部品完):帽子と首は同じ静的宇宙の共形倍(帽子 Ω = ℓ cos η、首 Ω = ℓ/sin u)で、どちらも同じ線形な方程式 □Ω = Ω をみたす(YM の共形不変性)。(A + Bu)/sin u は静的な解(Lean はこれが方程式をみたすことを示す)。首の両端の無限遠は S³ の極。運動学:静的宇宙(滑らかに閉じた S³)、倍率 Ω。作用:EYM(トレース R = 0、共形変換の公式は外部)。力学:□̂Ω = Ω -/
 alias XIII_1_neck_box := CFT.Conformal.neck_box
 
-/-- XIII.1(完（連言）の部品):帽子と首は同じ静的宇宙の共形倍(帽子 Ω = ℓ cos η、首 Ω = ℓ/sin u)で、どちらも同じ線形な方程式 □Ω = Ω をみたす(YM の共形不変性)。(A + Bu)/sin u は静的な解(Lean はこれが方程式をみたすことを示す)。首の両端の無限遠は S³ の極。運動学:静的宇宙(滑らかに閉じた S³)、倍率 Ω。作用:EYM(トレース R = 0、共形変換の公式は外部)。力学:□̂Ω = Ω -/
+/-- XIII.1(部品完):帽子と首は同じ静的宇宙の共形倍(帽子 Ω = ℓ cos η、首 Ω = ℓ/sin u)で、どちらも同じ線形な方程式 □Ω = Ω をみたす(YM の共形不変性)。(A + Bu)/sin u は静的な解(Lean はこれが方程式をみたすことを示す)。首の両端の無限遠は S³ の極。運動学:静的宇宙(滑らかに閉じた S³)、倍率 Ω。作用:EYM(トレース R = 0、共形変換の公式は外部)。力学:□̂Ω = Ω -/
 alias XIII_1_neck_coordinate := CFT.Conformal.neck_coordinate
 
-/-- XIII.1(完（連言）の部品):帽子と首は同じ静的宇宙の共形倍(帽子 Ω = ℓ cos η、首 Ω = ℓ/sin u)で、どちらも同じ線形な方程式 □Ω = Ω をみたす(YM の共形不変性)。(A + Bu)/sin u は静的な解(Lean はこれが方程式をみたすことを示す)。首の両端の無限遠は S³ の極。運動学:静的宇宙(滑らかに閉じた S³)、倍率 Ω。作用:EYM(トレース R = 0、共形変換の公式は外部)。力学:□̂Ω = Ω -/
+/-- XIII.1(部品完):帽子と首は同じ静的宇宙の共形倍(帽子 Ω = ℓ cos η、首 Ω = ℓ/sin u)で、どちらも同じ線形な方程式 □Ω = Ω をみたす(YM の共形不変性)。(A + Bu)/sin u は静的な解(Lean はこれが方程式をみたすことを示す)。首の両端の無限遠は S³ の極。運動学:静的宇宙(滑らかに閉じた S³)、倍率 Ω。作用:EYM(トレース R = 0、共形変換の公式は外部)。力学:□̂Ω = Ω -/
 alias XIII_1_static_general := CFT.Conformal.static_general
 
-/-- XIII.1(完（連言）の部品):帽子と首は同じ静的宇宙の共形倍(帽子 Ω = ℓ cos η、首 Ω = ℓ/sin u)で、どちらも同じ線形な方程式 □Ω = Ω をみたす(YM の共形不変性)。(A + Bu)/sin u は静的な解(Lean はこれが方程式をみたすことを示す)。首の両端の無限遠は S³ の極。運動学:静的宇宙(滑らかに閉じた S³)、倍率 Ω。作用:EYM(トレース R = 0、共形変換の公式は外部)。力学:□̂Ω = Ω -/
+/-- XIII.1(部品完):帽子と首は同じ静的宇宙の共形倍(帽子 Ω = ℓ cos η、首 Ω = ℓ/sin u)で、どちらも同じ線形な方程式 □Ω = Ω をみたす(YM の共形不変性)。(A + Bu)/sin u は静的な解(Lean はこれが方程式をみたすことを示す)。首の両端の無限遠は S³ の極。運動学:静的宇宙(滑らかに閉じた S³)、倍率 Ω。作用:EYM(トレース R = 0、共形変換の公式は外部)。力学:□̂Ω = Ω -/
 alias XIII_1_static_general_deriv := CFT.Conformal.static_general_deriv
 
 /-- XIII.2(ダンベル、部品完、旧:完):接合の跳び(X.14)は倍率の 2 階微分の縫い目:u = π/2 で Ω、Ω′ は一致、Ω″ は 0 と ℓ。物理の W = r′ は cos u + (Ω′/Ω) sin u。運動学:接合。作用:—。力学:跳び = Ω″ の跳び -/
@@ -1368,10 +1399,10 @@ alias XIII_2_junction_seam := CFT.Conformal.junction_seam
 /-- XIII.2(ダンベル、部品完、旧:完):接合の跳び(X.14)は倍率の 2 階微分の縫い目:u = π/2 で Ω、Ω′ は一致、Ω″ は 0 と ℓ。物理の W = r′ は cos u + (Ω′/Ω) sin u。運動学:接合。作用:—。力学:跳び = Ω″ の跳び -/
 alias XIII_2_r_prime_conformal := CFT.Conformal.r_prime_conformal
 
-/-- XIII.3(ダンベル、部（推論欠落）、旧:完(外)):Einstein の ηη 成分を共形の枠で再現:首 Ω² + Ω′² = ℓ²/sin⁴u、帽子 3(Ω² + Ω̇²) = 3ℓ²、どちらも ℓ² = 4πG/g²。運動学:帽子と首。作用:EYM(共形変換の公式は外部)。力学:IX.11・IX.17 と一致 -/
+/-- XIII.3(ダンベル、部品完、旧:完(外)):Einstein の ηη 成分を共形の枠で再現:首 Ω² + Ω′² = ℓ²/sin⁴u、帽子 3(Ω² + Ω̇²) = 3ℓ²、どちらも ℓ² = 4πG/g²。運動学:帽子と首。作用:EYM(共形変換の公式は外部)。力学:IX.11・IX.17 と一致 -/
 alias XIII_3_eta_neck := CFT.Conformal.eta_neck
 
-/-- XIII.3(ダンベル、部（推論欠落）、旧:完(外)):Einstein の ηη 成分を共形の枠で再現:首 Ω² + Ω′² = ℓ²/sin⁴u、帽子 3(Ω² + Ω̇²) = 3ℓ²、どちらも ℓ² = 4πG/g²。運動学:帽子と首。作用:EYM(共形変換の公式は外部)。力学:IX.11・IX.17 と一致 -/
+/-- XIII.3(ダンベル、部品完、旧:完(外)):Einstein の ηη 成分を共形の枠で再現:首 Ω² + Ω′² = ℓ²/sin⁴u、帽子 3(Ω² + Ω̇²) = 3ℓ²、どちらも ℓ² = 4πG/g²。運動学:帽子と首。作用:EYM(共形変換の公式は外部)。力学:IX.11・IX.17 と一致 -/
 alias XIII_3_eta_cap := CFT.Conformal.eta_cap
 
 /-- XIII.4(ダンベル、数値、旧:完(外)):共形平坦(一つの Ω)のままでは跳びは消えない:静的な場合は数値、時間に依存する場合も W = r′ 型の時間対称な切り口では極値球面で r″ = Ω_ηη/Ω² ∈ {0, −1/ℓ}(二つの根)。運動学:共形の枠の時間対称な切り口。作用:EYM(トレースとハミルトン拘束)。力学:否定的(定理) -/
@@ -1389,19 +1420,19 @@ alias XIII_4G_rr_general_W_rpp := CFT.RR.rr_general_W_rpp
 /-- XIII.4-G(ダンベル、完（単一）、旧:完):一般の W では二つの根は消える:極値球面で r″ = (W² − W⁴/2 − ℓ²W′²)/ℓ、W = 0 なら任意の r″ ≤ 0 が W′ で実現できる。離散的な跳びは W = r′(スピン接続型)に固有。運動学:極値球面の初期データ。作用:EYM(ハミルトン拘束)。力学:跳びの離散性は W = r′ による -/
 alias XIII_4G_rr_general_W_any := CFT.RR.rr_general_W_any
 
-/-- XIII.4-A(ダンベル、部（推論欠落）、旧:完):定理 A(つなぎ方の一意性):球対称・磁気的で W = r′ の類の中では、帽子と首のつなぎ方に選択の余地がない。面積半径が連続になる場所は赤道 x = πℓ/2 だけ、そこで r′ は自動的に一致(C¹)、r″ は −1/ℓ と 0 で拘束の根はこの二つだけ(C² にできない)、時間的な管ではつなげず、ヌルの前線の上で [W_u] = 1/(√2ℓ) のまま。「なぜつなぐのか」(定理 B)は含まない。運動学:帽子・首(赤道の球面)。作用:EYM(拘束)。力学:つなぐならこの形しかない -/
+/-- XIII.4-A(ダンベル、完（連言）、旧:完):定理 A(つなぎ方の一意性):球対称・磁気的で W = r′ の類の中では、帽子と首のつなぎ方に選択の余地がない。面積半径が連続になる場所は赤道 x = πℓ/2 だけ、そこで r′ は自動的に一致(C¹)、r″ は −1/ℓ と 0 で拘束の根はこの二つだけ(C² にできない)、時間的な管ではつなげず、ヌルの前線の上で [W_u] = 1/(√2ℓ) のまま。「なぜつなぐのか」(定理 B)は含まない。運動学:帽子・首(赤道の球面)。作用:EYM(拘束)。力学:つなぐならこの形しかない -/
 alias XIII_4A_ju_location := CFT.JU.ju_location
 
-/-- XIII.4-A(ダンベル、部（推論欠落）、旧:完):定理 A(つなぎ方の一意性):球対称・磁気的で W = r′ の類の中では、帽子と首のつなぎ方に選択の余地がない。面積半径が連続になる場所は赤道 x = πℓ/2 だけ、そこで r′ は自動的に一致(C¹)、r″ は −1/ℓ と 0 で拘束の根はこの二つだけ(C² にできない)、時間的な管ではつなげず、ヌルの前線の上で [W_u] = 1/(√2ℓ) のまま。「なぜつなぐのか」(定理 B)は含まない。運動学:帽子・首(赤道の球面)。作用:EYM(拘束)。力学:つなぐならこの形しかない -/
+/-- XIII.4-A(ダンベル、完（連言）、旧:完):定理 A(つなぎ方の一意性):球対称・磁気的で W = r′ の類の中では、帽子と首のつなぎ方に選択の余地がない。面積半径が連続になる場所は赤道 x = πℓ/2 だけ、そこで r′ は自動的に一致(C¹)、r″ は −1/ℓ と 0 で拘束の根はこの二つだけ(C² にできない)、時間的な管ではつなげず、ヌルの前線の上で [W_u] = 1/(√2ℓ) のまま。「なぜつなぐのか」(定理 B)は含まない。運動学:帽子・首(赤道の球面)。作用:EYM(拘束)。力学:つなぐならこの形しかない -/
 alias XIII_4A_ju_C1_auto := CFT.JU.ju_C1_auto
 
-/-- XIII.4-A(ダンベル、部（推論欠落）、旧:完):定理 A(つなぎ方の一意性):球対称・磁気的で W = r′ の類の中では、帽子と首のつなぎ方に選択の余地がない。面積半径が連続になる場所は赤道 x = πℓ/2 だけ、そこで r′ は自動的に一致(C¹)、r″ は −1/ℓ と 0 で拘束の根はこの二つだけ(C² にできない)、時間的な管ではつなげず、ヌルの前線の上で [W_u] = 1/(√2ℓ) のまま。「なぜつなぐのか」(定理 B)は含まない。運動学:帽子・首(赤道の球面)。作用:EYM(拘束)。力学:つなぐならこの形しかない -/
+/-- XIII.4-A(ダンベル、完（連言）、旧:完):定理 A(つなぎ方の一意性):球対称・磁気的で W = r′ の類の中では、帽子と首のつなぎ方に選択の余地がない。面積半径が連続になる場所は赤道 x = πℓ/2 だけ、そこで r′ は自動的に一致(C¹)、r″ は −1/ℓ と 0 で拘束の根はこの二つだけ(C² にできない)、時間的な管ではつなげず、ヌルの前線の上で [W_u] = 1/(√2ℓ) のまま。「なぜつなぐのか」(定理 B)は含まない。運動学:帽子・首(赤道の球面)。作用:EYM(拘束)。力学:つなぐならこの形しかない -/
 alias XIII_4A_ju_cap_second := CFT.JU.ju_cap_second
 
-/-- XIII.4-A(ダンベル、部（推論欠落）、旧:完):定理 A(つなぎ方の一意性):球対称・磁気的で W = r′ の類の中では、帽子と首のつなぎ方に選択の余地がない。面積半径が連続になる場所は赤道 x = πℓ/2 だけ、そこで r′ は自動的に一致(C¹)、r″ は −1/ℓ と 0 で拘束の根はこの二つだけ(C² にできない)、時間的な管ではつなげず、ヌルの前線の上で [W_u] = 1/(√2ℓ) のまま。「なぜつなぐのか」(定理 B)は含まない。運動学:帽子・首(赤道の球面)。作用:EYM(拘束)。力学:つなぐならこの形しかない -/
+/-- XIII.4-A(ダンベル、完（連言）、旧:完):定理 A(つなぎ方の一意性):球対称・磁気的で W = r′ の類の中では、帽子と首のつなぎ方に選択の余地がない。面積半径が連続になる場所は赤道 x = πℓ/2 だけ、そこで r′ は自動的に一致(C¹)、r″ は −1/ℓ と 0 で拘束の根はこの二つだけ(C² にできない)、時間的な管ではつなげず、ヌルの前線の上で [W_u] = 1/(√2ℓ) のまま。「なぜつなぐのか」(定理 B)は含まない。運動学:帽子・首(赤道の球面)。作用:EYM(拘束)。力学:つなぐならこの形しかない -/
 alias XIII_4A_ju_jump_fixed := CFT.JU.ju_jump_fixed
 
-/-- XIII.4-A(ダンベル、部（推論欠落）、旧:完):定理 A(つなぎ方の一意性):球対称・磁気的で W = r′ の類の中では、帽子と首のつなぎ方に選択の余地がない。面積半径が連続になる場所は赤道 x = πℓ/2 だけ、そこで r′ は自動的に一致(C¹)、r″ は −1/ℓ と 0 で拘束の根はこの二つだけ(C² にできない)、時間的な管ではつなげず、ヌルの前線の上で [W_u] = 1/(√2ℓ) のまま。「なぜつなぐのか」(定理 B)は含まない。運動学:帽子・首(赤道の球面)。作用:EYM(拘束)。力学:つなぐならこの形しかない -/
+/-- XIII.4-A(ダンベル、完（連言）、旧:完):定理 A(つなぎ方の一意性):球対称・磁気的で W = r′ の類の中では、帽子と首のつなぎ方に選択の余地がない。面積半径が連続になる場所は赤道 x = πℓ/2 だけ、そこで r′ は自動的に一致(C¹)、r″ は −1/ℓ と 0 で拘束の根はこの二つだけ(C² にできない)、時間的な管ではつなげず、ヌルの前線の上で [W_u] = 1/(√2ℓ) のまま。「なぜつなぐのか」(定理 B)は含まない。運動学:帽子・首(赤道の球面)。作用:EYM(拘束)。力学:つなぐならこの形しかない -/
 alias XIII_4A_ju_theorem_A := CFT.JU.ju_theorem_A
 
 /-- XIII.4-B(ダンベル、部（主張が強い）、旧:完):ダンベルの形の定理:時間対称・W = r′・共形平坦な切り口は(W² ≠ 1 なら)1 階の方程式 r² + ℓ²r′² = ℓ² をみたす。(r, ℓW) の平面で帽子は円を一周し、首は円の上の一点 (ℓ, 0)、帽子の時空の全体は円板の中。この方程式の解は各点で r″ = −r/ℓ²(帽子、正則な解)か r′ = 0(首、特異解 = 帽子の族の包絡線)。ダンベルは正則な解と特異解を C¹ でつないだもので、C¹ で C² でないこと(定理 A)は包絡線に接することの言いかえ。共形平坦な解のヌル方向の傾き dW/dr は二次方程式の根で、実の根があるのは円板の中だけ、円の上で重なる(C¹ の解すべての分類は未形式化)。運動学:帽子・首。作用:EYM(拘束)と共形平坦。力学:首は帽子の包絡線 -/
@@ -1425,13 +1456,13 @@ alias XIII_4B_ds_slope_real := CFT.DS.ds_slope_real
 /-- XIII.4-B(ダンベル、部（主張が強い）、旧:完):ダンベルの形の定理:時間対称・W = r′・共形平坦な切り口は(W² ≠ 1 なら)1 階の方程式 r² + ℓ²r′² = ℓ² をみたす。(r, ℓW) の平面で帽子は円を一周し、首は円の上の一点 (ℓ, 0)、帽子の時空の全体は円板の中。この方程式の解は各点で r″ = −r/ℓ²(帽子、正則な解)か r′ = 0(首、特異解 = 帽子の族の包絡線)。ダンベルは正則な解と特異解を C¹ でつないだもので、C¹ で C² でないこと(定理 A)は包絡線に接することの言いかえ。共形平坦な解のヌル方向の傾き dW/dr は二次方程式の根で、実の根があるのは円板の中だけ、円の上で重なる(C¹ の解すべての分類は未形式化)。運動学:帽子・首。作用:EYM(拘束)と共形平坦。力学:首は帽子の包絡線 -/
 alias XIII_4B_ds_branch := CFT.DS.ds_branch
 
-/-- XIII.4-C(ダンベル、部（主張が強い）、旧:完):Weyl 曲率 = 質量 − 磁気の自己エネルギー:球対称な EYM で Weyl の不変量は 3(2m/r − ℓ²(1 − W²)²/r²)(m は Misner–Sharp の質量)。共形平坦 ⇔ 2mr = ℓ²(1 − W²)²(各球面で極限 RN と同じ関係)。N = 2mr − ℓ²(1 − W²)² は輸送の式 N_u − (r_u/r)N = Σ_u に従う。Weyl 曲率と Misner–Sharp の質量とエネルギー密度の一般の関係は既知で、これはその EYM の場合。運動学:球対称な EYM の全体。作用:EYM。力学:共形平坦 = 質量がすべて磁気の自己エネルギー -/
+/-- XIII.4-C(ダンベル、部品完、旧:完):Weyl 曲率 = 質量 − 磁気の自己エネルギー:球対称な EYM で Weyl の不変量は 3(2m/r − ℓ²(1 − W²)²/r²)(m は Misner–Sharp の質量)。共形平坦 ⇔ 2mr = ℓ²(1 − W²)²(各球面で極限 RN と同じ関係)。N = 2mr − ℓ²(1 − W²)² は輸送の式 N_u − (r_u/r)N = Σ_u に従う。Weyl 曲率と Misner–Sharp の質量とエネルギー密度の一般の関係は既知で、これはその EYM の場合。運動学:球対称な EYM の全体。作用:EYM。力学:共形平坦 = 質量がすべて磁気の自己エネルギー -/
 alias XIII_4C_ds_weyl_mass := CFT.DS.ds_weyl_mass
 
-/-- XIII.4-C(ダンベル、部（主張が強い）、旧:完):Weyl 曲率 = 質量 − 磁気の自己エネルギー:球対称な EYM で Weyl の不変量は 3(2m/r − ℓ²(1 − W²)²/r²)(m は Misner–Sharp の質量)。共形平坦 ⇔ 2mr = ℓ²(1 − W²)²(各球面で極限 RN と同じ関係)。N = 2mr − ℓ²(1 − W²)² は輸送の式 N_u − (r_u/r)N = Σ_u に従う。Weyl 曲率と Misner–Sharp の質量とエネルギー密度の一般の関係は既知で、これはその EYM の場合。運動学:球対称な EYM の全体。作用:EYM。力学:共形平坦 = 質量がすべて磁気の自己エネルギー -/
+/-- XIII.4-C(ダンベル、部品完、旧:完):Weyl 曲率 = 質量 − 磁気の自己エネルギー:球対称な EYM で Weyl の不変量は 3(2m/r − ℓ²(1 − W²)²/r²)(m は Misner–Sharp の質量)。共形平坦 ⇔ 2mr = ℓ²(1 − W²)²(各球面で極限 RN と同じ関係)。N = 2mr − ℓ²(1 − W²)² は輸送の式 N_u − (r_u/r)N = Σ_u に従う。Weyl 曲率と Misner–Sharp の質量とエネルギー密度の一般の関係は既知で、これはその EYM の場合。運動学:球対称な EYM の全体。作用:EYM。力学:共形平坦 = 質量がすべて磁気の自己エネルギー -/
 alias XIII_4C_ds_mass_u := CFT.DS.ds_mass_u
 
-/-- XIII.4-C(ダンベル、部（主張が強い）、旧:完):Weyl 曲率 = 質量 − 磁気の自己エネルギー:球対称な EYM で Weyl の不変量は 3(2m/r − ℓ²(1 − W²)²/r²)(m は Misner–Sharp の質量)。共形平坦 ⇔ 2mr = ℓ²(1 − W²)²(各球面で極限 RN と同じ関係)。N = 2mr − ℓ²(1 − W²)² は輸送の式 N_u − (r_u/r)N = Σ_u に従う。Weyl 曲率と Misner–Sharp の質量とエネルギー密度の一般の関係は既知で、これはその EYM の場合。運動学:球対称な EYM の全体。作用:EYM。力学:共形平坦 = 質量がすべて磁気の自己エネルギー -/
+/-- XIII.4-C(ダンベル、部品完、旧:完):Weyl 曲率 = 質量 − 磁気の自己エネルギー:球対称な EYM で Weyl の不変量は 3(2m/r − ℓ²(1 − W²)²/r²)(m は Misner–Sharp の質量)。共形平坦 ⇔ 2mr = ℓ²(1 − W²)²(各球面で極限 RN と同じ関係)。N = 2mr − ℓ²(1 − W²)² は輸送の式 N_u − (r_u/r)N = Σ_u に従う。Weyl 曲率と Misner–Sharp の質量とエネルギー密度の一般の関係は既知で、これはその EYM の場合。運動学:球対称な EYM の全体。作用:EYM。力学:共形平坦 = 質量がすべて磁気の自己エネルギー -/
 alias XIII_4C_ds_N_u := CFT.DS.ds_N_u
 
 /-- XIII.4-D(ダンベル、部品完、旧:完):W = r′ は仮定ではなく等号の場合:時間対称な切り口で、拘束は質量の形 m′ = r′ℓ²(W′² + (1 − W²)²/(2r²)) に書ける。共形平坦(2mr = ℓ²(1 − W²)²)と合わせると平方の完成ができて、W² ≠ 1 なら r′² ≤ W²。等号 W² = r′²(スピン接続型)は不等式がちょうど成り立つ端で、そのとき 1 階の方程式 r r′W′ = −W(1 − W²) になる。時間の方向の拘束 Ω² + Ω_η² = ℓ² は空間の方向の r² + ℓ²r′² = ℓ² と同じ形。運動学:時間対称な切り口。作用:EYM(拘束)と共形平坦。力学:スピン接続型は不等式の等号 -/
@@ -1458,19 +1489,19 @@ alias XIII_4E_ds2_neck_action := CFT.DS.ds2_neck_action
 /-- XIII.5(ダンベル、数値、旧:完(外)):滑らかな解は Weyl 曲率を許すと存在する:Bartnik–McKinnon 解の列(n 個の節)は n → ∞ で、滑らかな芯 + 半径ちょうど ℓ の無限に長い喉(W ≈ 0、N → 0、質量 → 極限の値)に近づく。接合も殻もない(数値で b_n = 0.4537、0.6517、0.6970、0.7048、0.7062 を再現。以前の計算の 0.6973、0.7055 は積分の打ち切りによる誤りで、ここで訂正)。運動学:芯(帽子の代わり)と首。作用:EYM(磁場だけ、Higgs なし)。力学:跳びのないダンベルの半分(極限で) -/
 alias XIII_5_extremal_limit := CFT.Conformal.extremal_limit
 
-/-- XIII.6(ダンベル、部（推論欠落）、旧:完(外)):ミニ超空間:一様な Ω の作用 (3π/4G)∫(Ω² − Ω̇²)、解は周期 2π(巡回)、エネルギーは負で YM のエネルギー 3π²/g² と打ち消し合う ⇔ ℓ² = 4πG/g²。運動学:帽子(静的宇宙の上の一様な Ω)。作用:EH(共形の枠、外部)+ YM。力学:Hamilton 拘束 = エネルギーの釣り合い -/
+/-- XIII.6(ダンベル、部品完、旧:完(外)):ミニ超空間:一様な Ω の作用 (3π/4G)∫(Ω² − Ω̇²)、解は周期 2π(巡回)、エネルギーは負で YM のエネルギー 3π²/g² と打ち消し合う ⇔ ℓ² = 4πG/g²。運動学:帽子(静的宇宙の上の一様な Ω)。作用:EH(共形の枠、外部)+ YM。力学:Hamilton 拘束 = エネルギーの釣り合い -/
 alias XIII_6_periodic := CFT.Conformal.periodic
 
-/-- XIII.6(ダンベル、部（推論欠落）、旧:完(外)):ミニ超空間:一様な Ω の作用 (3π/4G)∫(Ω² − Ω̇²)、解は周期 2π(巡回)、エネルギーは負で YM のエネルギー 3π²/g² と打ち消し合う ⇔ ℓ² = 4πG/g²。運動学:帽子(静的宇宙の上の一様な Ω)。作用:EH(共形の枠、外部)+ YM。力学:Hamilton 拘束 = エネルギーの釣り合い -/
+/-- XIII.6(ダンベル、部品完、旧:完(外)):ミニ超空間:一様な Ω の作用 (3π/4G)∫(Ω² − Ω̇²)、解は周期 2π(巡回)、エネルギーは負で YM のエネルギー 3π²/g² と打ち消し合う ⇔ ℓ² = 4πG/g²。運動学:帽子(静的宇宙の上の一様な Ω)。作用:EH(共形の枠、外部)+ YM。力学:Hamilton 拘束 = エネルギーの釣り合い -/
 alias XIII_6_cap_energy := CFT.Conformal.cap_energy
 
-/-- XIII.6(ダンベル、部（推論欠落）、旧:完(外)):ミニ超空間:一様な Ω の作用 (3π/4G)∫(Ω² − Ω̇²)、解は周期 2π(巡回)、エネルギーは負で YM のエネルギー 3π²/g² と打ち消し合う ⇔ ℓ² = 4πG/g²。運動学:帽子(静的宇宙の上の一様な Ω)。作用:EH(共形の枠、外部)+ YM。力学:Hamilton 拘束 = エネルギーの釣り合い -/
+/-- XIII.6(ダンベル、部品完、旧:完(外)):ミニ超空間:一様な Ω の作用 (3π/4G)∫(Ω² − Ω̇²)、解は周期 2π(巡回)、エネルギーは負で YM のエネルギー 3π²/g² と打ち消し合う ⇔ ℓ² = 4πG/g²。運動学:帽子(静的宇宙の上の一様な Ω)。作用:EH(共形の枠、外部)+ YM。力学:Hamilton 拘束 = エネルギーの釣り合い -/
 alias XIII_6_energy_balance := CFT.Conformal.energy_balance
 
-/-- XIII.7(完（連言）の部品):量子化(半古典):Ω は振動数 1 の負のエネルギーの振動子(基底状態の固有値 ½)。YM を帽子の古典の値に固定すると拘束 3π²/g² = n + ½ から ℓ²/ℓ_P² = 4(n + ½)/(3π)、α = 3π/(4n + 2)。運動学:帽子。作用:量子化した Ω + 古典の YM。力学:ℓ と g のとびとびの値(候補) -/
+/-- XIII.7(完（連言）):量子化(半古典):Ω は振動数 1 の負のエネルギーの振動子(基底状態の固有値 ½)。YM を帽子の古典の値に固定すると拘束 3π²/g² = n + ½ から ℓ²/ℓ_P² = 4(n + ½)/(3π)、α = 3π/(4n + 2)。運動学:帽子。作用:量子化した Ω + 古典の YM。力学:ℓ と g のとびとびの値(候補) -/
 alias XIII_7_ground_state := CFT.Conformal.ground_state
 
-/-- XIII.7(完（連言）の部品):量子化(半古典):Ω は振動数 1 の負のエネルギーの振動子(基底状態の固有値 ½)。YM を帽子の古典の値に固定すると拘束 3π²/g² = n + ½ から ℓ²/ℓ_P² = 4(n + ½)/(3π)、α = 3π/(4n + 2)。運動学:帽子。作用:量子化した Ω + 古典の YM。力学:ℓ と g のとびとびの値(候補) -/
+/-- XIII.7(完（連言）):量子化(半古典):Ω は振動数 1 の負のエネルギーの振動子(基底状態の固有値 ½)。YM を帽子の古典の値に固定すると拘束 3π²/g² = n + ½ から ℓ²/ℓ_P² = 4(n + ½)/(3π)、α = 3π/(4n + 2)。運動学:帽子。作用:量子化した Ω + 古典の YM。力学:ℓ と g のとびとびの値(候補) -/
 alias XIII_7_quantized := CFT.Conformal.quantized
 
 
@@ -1500,10 +1531,10 @@ alias XIV_4_esu_ym := CFT.Smooth.esu_ym
 /-- XIV.4(ダンベル、数値、旧:完(外)):閉じた滑らかな形の列(葉巻):EYM + Λ には極から極まで縫い目のない静的な解が Λ_n = 3/4、0.364244、0.293218、0.270328、0.260895、… → 1/4 で並ぶ(数値で 10 段まで、文献と 6 桁一致)。n が増えると中央は半径 √2ℓ の円柱(超冷)に近づき(長さの 53% → 71%)、1 段ごとの長さの伸びは漸近的に π√2ℓ(静的宇宙 1 個分)に近づく(n = 10 で 4.34ℓ)。中央の YM は cos(s/√2ℓ)(静的宇宙と同じ関数)。運動学:帽子 + 首 + 帽子(縫い目なし)。作用:EYM + Λ(外部:Volkov ほか 1996、hep-th/9605089)。力学:滑らかなダンベル(太さのそろった葉巻) -/
 alias XIV_4_cylinder_max := CFT.Smooth.cylinder_max
 
-/-- XIV.5(ダンベル、部（推論欠落）、旧:完):喉(AdS₂ × S²)の中の YM は BF 下限を破る:有効質量 −1 < −1/4、解 e^{−s/2}cos(√3 s/2)。これが BM の節が無限に続く理由。運動学:首。作用:YM(喉の上の線形化)。力学:首の不安定性(XI と整合) -/
+/-- XIV.5(ダンベル、完（連言）、旧:完):喉(AdS₂ × S²)の中の YM は BF 下限を破る:有効質量 −1 < −1/4、解 e^{−s/2}cos(√3 s/2)。これが BM の節が無限に続く理由。運動学:首。作用:YM(喉の上の線形化)。力学:首の不安定性(XI と整合) -/
 alias XIV_5_throat_mode := CFT.Smooth.throat_mode
 
-/-- XIV.5(ダンベル、部（推論欠落）、旧:完):喉(AdS₂ × S²)の中の YM は BF 下限を破る:有効質量 −1 < −1/4、解 e^{−s/2}cos(√3 s/2)。これが BM の節が無限に続く理由。運動学:首。作用:YM(喉の上の線形化)。力学:首の不安定性(XI と整合) -/
+/-- XIV.5(ダンベル、完（連言）、旧:完):喉(AdS₂ × S²)の中の YM は BF 下限を破る:有効質量 −1 < −1/4、解 e^{−s/2}cos(√3 s/2)。これが BM の節が無限に続く理由。運動学:首。作用:YM(喉の上の線形化)。力学:首の不安定性(XI と整合) -/
 alias XIV_5_bf_violation := CFT.Smooth.bf_violation
 
 /-- XIV.6(ダンベル、数値、旧:完(外)):BM 列の量子化:1 − M_n ∝ e^{−πn/√3}(比 6.13、n = 8 まで)、喉の長さは 1 段ごとに π/√3 ℓ ずつ伸び、喉の中の節の間隔は 2π/√3 ℓ(数値と XIV.5 の線形解析が一致)。運動学:首。作用:EYM。力学:首の長さが n で量子化される -/
@@ -1536,19 +1567,19 @@ alias XIV_8_oq_no_superposition := CFT.OQ.oq_no_superposition
 
 /-! ## α-XV Ω の量子幾何学:負の符号の自由場 Ω と YM、拘束でつながる -/
 
-/-- XV.1(ダンベル、部（主張が強い）、2026-12-16 突き合わせで再判定、旧:完(外)):共形の枠の Einstein–Hilbert の密度は √g R = 6Ω² − 6Ω□̂Ω で Ω の 2 次式。共形平坦な部分では、重力は静的宇宙の上の自由場 Ω(運動項の符号は負)で、YM は共形不変なので Ω と直接は結合しない。両者をつなぐのは拘束(N±、M:全体の応力が 0)だけ。運動学:静的宇宙 ℝ × S³ の上の Ω と W。作用:EH + YM(共形の枠)。力学:□̂Ω = Ω(線形)、拘束 = 全応力 0 -/
+/-- XV.1(ダンベル、部品完、旧:完(外)):共形の枠の Einstein–Hilbert の密度は √g R = 6Ω² − 6Ω□̂Ω で Ω の 2 次式。共形平坦な部分では、重力は静的宇宙の上の自由場 Ω(運動項の符号は負)で、YM は共形不変なので Ω と直接は結合しない。両者をつなぐのは拘束(N±、M:全体の応力が 0)だけ。運動学:静的宇宙 ℝ × S³ の上の Ω と W。作用:EH + YM(共形の枠)。力学:□̂Ω = Ω(線形)、拘束 = 全応力 0 -/
 alias XV_1_oq_action_quadratic := CFT.OQ.oq_action_quadratic
 
-/-- XV.2(ダンベル、部（主張が強い）、旧:完):面積半径 r = Ω sin χ は平らな 2 次元の波動方程式 r_ηη = r_χχ の解(トレースの方程式と同値)。r = F(η + χ) − F(η − χ)、帽子は F = (ℓ/2) sin、首は r = ℓ(定数)。運動学:面積半径 r(η, χ)。作用:EH(トレース)。力学:ダランベールの解 -/
+/-- XV.2(ダンベル、部品完、旧:完):面積半径 r = Ω sin χ は平らな 2 次元の波動方程式 r_ηη = r_χχ の解(トレースの方程式と同値)。r = F(η + χ) − F(η − χ)、帽子は F = (ℓ/2) sin、首は r = ℓ(定数)。運動学:面積半径 r(η, χ)。作用:EH(トレース)。力学:ダランベールの解 -/
 alias XV_2_oq_radius_wave := CFT.OQ.oq_radius_wave
 
-/-- XV.2(ダンベル、部（主張が強い）、旧:完):面積半径 r = Ω sin χ は平らな 2 次元の波動方程式 r_ηη = r_χχ の解(トレースの方程式と同値)。r = F(η + χ) − F(η − χ)、帽子は F = (ℓ/2) sin、首は r = ℓ(定数)。運動学:面積半径 r(η, χ)。作用:EH(トレース)。力学:ダランベールの解 -/
+/-- XV.2(ダンベル、部品完、旧:完):面積半径 r = Ω sin χ は平らな 2 次元の波動方程式 r_ηη = r_χχ の解(トレースの方程式と同値)。r = F(η + χ) − F(η − χ)、帽子は F = (ℓ/2) sin、首は r = ℓ(定数)。運動学:面積半径 r(η, χ)。作用:EH(トレース)。力学:ダランベールの解 -/
 alias XV_2_oq_cap_dalembert := CFT.OQ.oq_cap_dalembert
 
-/-- XV.3(ダンベル、部（推論欠落）、旧:完):両方の極で正則なら F は周期 2π。対蹠の写像 (η, χ) ↦ (η + π, π − χ) で Ω ↦ −Ω、計量 Ω²ĝ は不変:Ω = 0 の面(始まりと終わり)を越えると宇宙は対蹠の像として繰り返す(共形の時間で周期 π)。運動学:静的宇宙の対蹠の写像。作用:EH(トレース)。力学:共形的に周期的な宇宙 -/
+/-- XV.3(ダンベル、完（連言）、旧:完):両方の極で正則なら F は周期 2π。対蹠の写像 (η, χ) ↦ (η + π, π − χ) で Ω ↦ −Ω、計量 Ω²ĝ は不変:Ω = 0 の面(始まりと終わり)を越えると宇宙は対蹠の像として繰り返す(共形の時間で周期 π)。運動学:静的宇宙の対蹠の写像。作用:EH(トレース)。力学:共形的に周期的な宇宙 -/
 alias XV_3_oq_periodic := CFT.OQ.oq_periodic
 
-/-- XV.3(ダンベル、部（推論欠落）、旧:完):両方の極で正則なら F は周期 2π。対蹠の写像 (η, χ) ↦ (η + π, π − χ) で Ω ↦ −Ω、計量 Ω²ĝ は不変:Ω = 0 の面(始まりと終わり)を越えると宇宙は対蹠の像として繰り返す(共形の時間で周期 π)。運動学:静的宇宙の対蹠の写像。作用:EH(トレース)。力学:共形的に周期的な宇宙 -/
+/-- XV.3(ダンベル、完（連言）、旧:完):両方の極で正則なら F は周期 2π。対蹠の写像 (η, χ) ↦ (η + π, π − χ) で Ω ↦ −Ω、計量 Ω²ĝ は不変:Ω = 0 の面(始まりと終わり)を越えると宇宙は対蹠の像として繰り返す(共形の時間で周期 π)。運動学:静的宇宙の対蹠の写像。作用:EH(トレース)。力学:共形的に周期的な宇宙 -/
 alias XV_3_oq_antipodal := CFT.OQ.oq_antipodal
 
 /-- XV.4(ダンベル、部品完、旧:完（単一）/完):一様なモードの量子化(仮定を明示した形):Ω は質量 M = 3π/(2G)、振動数 1 の振動子(符号は負)で、エネルギー (M/2)ℓ² = n + ½ ⇔ ℓ² = (2n + 1)/M、つまり ℓ²/G = 4(n + ½)/(3π)。古典の拘束は ℓ² = 4πG/g²。YM 側を障壁の頂上の値 K とおけば g²/(4π) = 3π/(4n + 2)(半古典。固有値としての扱いは XII.8)。運動学:一様なモード(振動数 1)。作用:EH + YM(ミニ超空間)。力学:ℓ² の量子化(Ω の振動子) -/
@@ -1563,19 +1594,19 @@ alias XV_4_oq_quantized_scale := CFT.OQ.oq_quantized_scale
 /-- XV.4(ダンベル、部品完、旧:完（単一）/完):一様なモードの量子化(仮定を明示した形):Ω は質量 M = 3π/(2G)、振動数 1 の振動子(符号は負)で、エネルギー (M/2)ℓ² = n + ½ ⇔ ℓ² = (2n + 1)/M、つまり ℓ²/G = 4(n + ½)/(3π)。古典の拘束は ℓ² = 4πG/g²。YM 側を障壁の頂上の値 K とおけば g²/(4π) = 3π/(4n + 2)(半古典。固有値としての扱いは XII.8)。運動学:一様なモード(振動数 1)。作用:EH + YM(ミニ超空間)。力学:ℓ² の量子化(Ω の振動子) -/
 alias XV_4_oc_omega_level := CFT.OC.oc_omega_level
 
-/-- XV.5(ダンベル、部（推論欠落）、旧:完):状態と境界条件:sl(2,ℝ) で不変な配位は r = Ω sin χ が定数(首)。極で r = 0(正則)なら恒等的に 0。正則な宇宙(帽子)は対称性で不変になれず、必ず軌道の上を動く。首は極が無限遠にある不変な配位。運動学:帽子と首。作用:EH + YM。力学:正則な宇宙は対称性を破る -/
+/-- XV.5(ダンベル、部品完、旧:完):状態と境界条件:sl(2,ℝ) で不変な配位は r = Ω sin χ が定数(首)。極で r = 0(正則)なら恒等的に 0。正則な宇宙(帽子)は対称性で不変になれず、必ず軌道の上を動く。首は極が無限遠にある不変な配位。運動学:帽子と首。作用:EH + YM。力学:正則な宇宙は対称性を破る -/
 alias XV_5_oq_neck_unique := CFT.OQ.oq_neck_unique
 
-/-- XV.5(ダンベル、部（推論欠落）、旧:完):状態と境界条件:sl(2,ℝ) で不変な配位は r = Ω sin χ が定数(首)。極で r = 0(正則)なら恒等的に 0。正則な宇宙(帽子)は対称性で不変になれず、必ず軌道の上を動く。首は極が無限遠にある不変な配位。運動学:帽子と首。作用:EH + YM。力学:正則な宇宙は対称性を破る -/
+/-- XV.5(ダンベル、部品完、旧:完):状態と境界条件:sl(2,ℝ) で不変な配位は r = Ω sin χ が定数(首)。極で r = 0(正則)なら恒等的に 0。正則な宇宙(帽子)は対称性で不変になれず、必ず軌道の上を動く。首は極が無限遠にある不変な配位。運動学:帽子と首。作用:EH + YM。力学:正則な宇宙は対称性を破る -/
 alias XV_5_oc_invariant_not_regular := CFT.OC.oc_invariant_not_regular
 
 /-- XV.6(ダンベル、部（主張が強い）、2026-12-16 突き合わせで再判定、旧:完(外)):残るゲージの対称性:共形平坦・球対称な部分で、座標の取り直しとして残るのは三つの共形 Killing ベクトルで、交換関係は so(2,1) ≅ sl(2,ℝ)([∂_η, ξ₁] = ξ₂、[∂_η, ξ₂] = −ξ₁、[ξ₁, ξ₂] = −∂_η)。sl(2,ℝ) は中心拡大をもたない(半単純、外部の定理)。局所的な拘束 N±、M は W を Ω から決めてしまい、線形の剛性(X.11)により局所の自由度を残さない。運動学:三つの共形 Killing ベクトル。作用:EH + YM(共形平坦な部分)。力学:残る対称性は sl(2,ℝ) -/
 alias XV_6_oq_sl2_bracket := CFT.OQ.oq_sl2_bracket
 
-/-- XV.7(ダンベル、部（推論欠落）、旧:完):首は sl(2,ℝ) で不変なただ一つの配位:Ω = ℓ/sin χ、W = 0 は三つの生成子すべてで δΩ = 0、δW = 0。逆に、静的で ξ₁ で不変な Ω は定数/sin χ だけ。帽子のゲージの対称性(静的宇宙の共形 Killing)は、ちょうど首 AdS₂ の等長変換。帽子は不変でなく、sl(2,ℝ) の軌道の上を動く。運動学:首と帽子。作用:EH + YM。力学:首 = 不変な配位(真空にあたる)、帽子 = その上の軌道 -/
+/-- XV.7(ダンベル、部品完、旧:完):首は sl(2,ℝ) で不変なただ一つの配位:Ω = ℓ/sin χ、W = 0 は三つの生成子すべてで δΩ = 0、δW = 0。逆に、静的で ξ₁ で不変な Ω は定数/sin χ だけ。帽子のゲージの対称性(静的宇宙の共形 Killing)は、ちょうど首 AdS₂ の等長変換。帽子は不変でなく、sl(2,ℝ) の軌道の上を動く。運動学:首と帽子。作用:EH + YM。力学:首 = 不変な配位(真空にあたる)、帽子 = その上の軌道 -/
 alias XV_7_oq_neck_invariant := CFT.OQ.oq_neck_invariant
 
-/-- XV.7(ダンベル、部（推論欠落）、旧:完):首は sl(2,ℝ) で不変なただ一つの配位:Ω = ℓ/sin χ、W = 0 は三つの生成子すべてで δΩ = 0、δW = 0。逆に、静的で ξ₁ で不変な Ω は定数/sin χ だけ。帽子のゲージの対称性(静的宇宙の共形 Killing)は、ちょうど首 AdS₂ の等長変換。帽子は不変でなく、sl(2,ℝ) の軌道の上を動く。運動学:首と帽子。作用:EH + YM。力学:首 = 不変な配位(真空にあたる)、帽子 = その上の軌道 -/
+/-- XV.7(ダンベル、部品完、旧:完):首は sl(2,ℝ) で不変なただ一つの配位:Ω = ℓ/sin χ、W = 0 は三つの生成子すべてで δΩ = 0、δW = 0。逆に、静的で ξ₁ で不変な Ω は定数/sin χ だけ。帽子のゲージの対称性(静的宇宙の共形 Killing)は、ちょうど首 AdS₂ の等長変換。帽子は不変でなく、sl(2,ℝ) の軌道の上を動く。運動学:首と帽子。作用:EH + YM。力学:首 = 不変な配位(真空にあたる)、帽子 = その上の軌道 -/
 alias XV_7_oq_neck_unique := CFT.OQ.oq_neck_unique
 
 /-- XV.8(ダンベル、部（推論欠落）、旧:完(外)):すべてのモードの量子化の結論:球対称に縮約した重力の作用は r の自由な波動(符号は負)。共形平坦・球対称・磁気的な部分では、ゲージが Ω の k = 1、k = 2 と W の n = 0 の 3 つの振動子(位相空間の 6 次元 = 生成子 3 × 2)を除き、残りは拘束が禁じる(線形の剛性):局所の自由度はなく、この部分の量子論は自明(状態は一つ)。一様等方な部分(Ω と f)では Wheeler–DeWitt 方程式が厳密で、解は YM の固有関数と Ω の放物柱関数の積(Ω が時計、既知の構造)。結合定数は量子化されない。運動学:Ω と W のすべてのモード。作用:EH + YM。力学:共形平坦な部分は量子論でも剛い。新しい数には共形平坦の外が要る -/
@@ -1587,10 +1618,10 @@ alias XV_8_ol_gauge_k2 := CFT.OL.ol_gauge_k2
 /-- XV.8(ダンベル、部（推論欠落）、旧:完(外)):すべてのモードの量子化の結論:球対称に縮約した重力の作用は r の自由な波動(符号は負)。共形平坦・球対称・磁気的な部分では、ゲージが Ω の k = 1、k = 2 と W の n = 0 の 3 つの振動子(位相空間の 6 次元 = 生成子 3 × 2)を除き、残りは拘束が禁じる(線形の剛性):局所の自由度はなく、この部分の量子論は自明(状態は一つ)。一様等方な部分(Ω と f)では Wheeler–DeWitt 方程式が厳密で、解は YM の固有関数と Ω の放物柱関数の積(Ω が時計、既知の構造)。結合定数は量子化されない。運動学:Ω と W のすべてのモード。作用:EH + YM。力学:共形平坦な部分は量子論でも剛い。新しい数には共形平坦の外が要る -/
 alias XV_8_ol_gauge_count := CFT.OL.ol_gauge_count
 
-/-- XV.9(ダンベル、部（推論欠落）、旧:完(外)):共形平坦の外の線形の量子化(重力波):帽子の幾何(a″ = −a)の上で、非等方な応力の摂動がないとき、テンソルの摂動 h″ + 2(a′/a)h′ + (n² − 1)h = 0 は μ = a h で μ″ = −n²μ。共形時間で整数の振動数 n ≥ 3 の調和振動子(縮退度 2(n² − 4))で、Fock 空間による量子化ができる。Ω(振動数 1、符号は負)、YM(√((n+2)² − 3))と並ぶ三つ目の系列(テンソルの調和関数の固有値は外部)。運動学:帽子の上のテンソルのモード。作用:EH(二次まで)。力学:重力波は整数の振動数の振動子 -/
+/-- XV.9(ダンベル、部品完、旧:完(外)):共形平坦の外の線形の量子化(重力波):帽子の幾何(a″ = −a)の上で、非等方な応力の摂動がないとき、テンソルの摂動 h″ + 2(a′/a)h′ + (n² − 1)h = 0 は μ = a h で μ″ = −n²μ。共形時間で整数の振動数 n ≥ 3 の調和振動子(縮退度 2(n² − 4))で、Fock 空間による量子化ができる。Ω(振動数 1、符号は負)、YM(√((n+2)² − 3))と並ぶ三つ目の系列(テンソルの調和関数の固有値は外部)。運動学:帽子の上のテンソルのモード。作用:EH(二次まで)。力学:重力波は整数の振動数の振動子 -/
 alias XV_9_os_graviton := CFT.OS.os_graviton
 
-/-- XV.9(ダンベル、部（推論欠落）、旧:完(外)):共形平坦の外の線形の量子化(重力波):帽子の幾何(a″ = −a)の上で、非等方な応力の摂動がないとき、テンソルの摂動 h″ + 2(a′/a)h′ + (n² − 1)h = 0 は μ = a h で μ″ = −n²μ。共形時間で整数の振動数 n ≥ 3 の調和振動子(縮退度 2(n² − 4))で、Fock 空間による量子化ができる。Ω(振動数 1、符号は負)、YM(√((n+2)² − 3))と並ぶ三つ目の系列(テンソルの調和関数の固有値は外部)。運動学:帽子の上のテンソルのモード。作用:EH(二次まで)。力学:重力波は整数の振動数の振動子 -/
+/-- XV.9(ダンベル、部品完、旧:完(外)):共形平坦の外の線形の量子化(重力波):帽子の幾何(a″ = −a)の上で、非等方な応力の摂動がないとき、テンソルの摂動 h″ + 2(a′/a)h′ + (n² − 1)h = 0 は μ = a h で μ″ = −n²μ。共形時間で整数の振動数 n ≥ 3 の調和振動子(縮退度 2(n² − 4))で、Fock 空間による量子化ができる。Ω(振動数 1、符号は負)、YM(√((n+2)² − 3))と並ぶ三つ目の系列(テンソルの調和関数の固有値は外部)。運動学:帽子の上のテンソルのモード。作用:EH(二次まで)。力学:重力波は整数の振動数の振動子 -/
 alias XV_9_os_graviton_count := CFT.OS.os_graviton_count
 
 /-- XV.9-K(ダンベル、部品完、旧:完):首の側の量子重力の方程式(Kantowski–Sachs 型のミニ超空間 a(t)、r(t)、W(t)):拘束は −p_a p_r/(2r) + a p_a²/(4r²) + p_W²/(8ℓ²a) = c² a(1 − ℓ²(1 − W²)²/r²) で、p_r について 1 次(r が時計)。W = 0 の部分は σ = a²r/2、θ = −(r + ℓ²/r)/2 で ∂_σ∂_θΨ = −4c²Ψ(平坦な 2 次元の Klein–Gordon、厳密に解ける。演算子の順序を一つ選んだ場合)。反転 r → ℓ²/r、a → a r/ℓ は対称性で、θ ≤ −ℓ、等号は r = ℓ だけ:首はミニ超空間の折り目にあり、波動関数は反転について偶か奇かの境界条件を要する。W の方向は W = 0 で逆さの振動子(首の不安定性 XI.1 の量子版)。RN の内部の KS 型の WDW は先行研究がある(要確認)。運動学:首と RN の内部。作用:EH + YM(ミニ超空間)。力学:首はミニ超空間の折り目 -/
@@ -1734,16 +1765,16 @@ alias XV_17_fam_extremal_T := CFT.FAM.fam_extremal_T
 /-- XV.17(ダンベル、部（推論欠落）、旧:完(外)):有名な方程式の点検(3)熱力学:F = (r − r₊)(r − r₋)/r² の地平線での傾きは (r₊ − r₋)/r₊²。T = F′(r₊)/4π(周期の規則は外部)とすると Schwarzschild で 1/(8πM)、極限(首)で 0。M = (r₊ + ℓ²/r₊)/2 について第一法則 dM = T dS が S = πr₊² = A/4 で成り立つ。温度の規則をこの理論の中で導くことはしていない。運動学:RN の地平線。作用:EH + YM。力学:温度の規則を借りれば面積則とつながる -/
 alias XV_17_fam_first_law := CFT.FAM.fam_first_law
 
-/-- XV.18(ダンベル、部（推論欠落）、2026-12-16 突き合わせで再判定、旧:完(外)):有名な方程式の点検(4)S³ の上の YM の Hagedorn 温度:1 粒子の分配関数 (6x² − 2x³)/(1 − x)³ が 1 になるのは x = 2 − √3(分配関数の式は外部:Sundborg、Aharony ほか 2003)。帽子は ℝ × S³ の上の YM なので同じ式が当てはまる。転移の次数には触れない。運動学:帽子(ℝ × S³)。作用:YM(自由場)。力学:x = 2 − √3 -/
+/-- XV.18(ダンベル、部品完、旧:完(外)):有名な方程式の点検(4)S³ の上の YM の Hagedorn 温度:1 粒子の分配関数 (6x² − 2x³)/(1 − x)³ が 1 になるのは x = 2 − √3(分配関数の式は外部:Sundborg、Aharony ほか 2003)。帽子は ℝ × S³ の上の YM なので同じ式が当てはまる。転移の次数には触れない。運動学:帽子(ℝ × S³)。作用:YM(自由場)。力学:x = 2 − √3 -/
 alias XV_18_fam_hagedorn := CFT.FAM.fam_hagedorn
 
-/-- XV.18(一般、部（推論欠落）)：Hagedorn 温度。この定理が述べること：(0, 1) で 6x² − 2x³ = (1 − x)³ となる x は 2 − √3 ただ一つ（2026-12-16 突き合わせで追加）。種類：定理（一意存在）。残る仮定：分配関数の式は入力 -/
+/-- XV.18(一般、部品完)：Hagedorn 温度。この定理が述べること：(0, 1) で 6x² − 2x³ = (1 − x)³ となる x は 2 − √3 ただ一つ（2026-12-16 突き合わせで追加）。種類：定理（一意存在）。残る仮定：分配関数の式は入力 -/
 alias XV_18_hagedorn_unique := CFT.Reinforce.hagedorn_unique
 
-/-- XV.18(一般、部（推論欠落）)：Hagedorn 温度。この定理が述べること：0 < x < 2 − √3 では z(x) < 1（2026-12-16 突き合わせで追加）。種類：定理 -/
+/-- XV.18(一般、部品完)：Hagedorn 温度。この定理が述べること：0 < x < 2 − √3 では z(x) < 1（2026-12-16 突き合わせで追加）。種類：定理 -/
 alias XV_18_hagedorn_below := CFT.Reinforce.hagedorn_below
 
-/-- XV.18(一般、部（推論欠落）)：Hagedorn 温度。この定理が述べること：2 − √3 < x < 1 では z(x) > 1（2026-12-16 突き合わせで追加）。種類：定理 -/
+/-- XV.18(一般、部品完)：Hagedorn 温度。この定理が述べること：2 − √3 < x < 1 では z(x) > 1（2026-12-16 突き合わせで追加）。種類：定理 -/
 alias XV_18_hagedorn_above := CFT.Reinforce.hagedorn_above
 
 /-- XV.19(ダンベル、部（推論欠落）、旧:完):体積一定の条件:時間対称な切り口で体積 V = ∫A(s) ds(断面積の積分)。帽子二つで 2π²ℓ³、長さ L の首で 4πℓ²L なので V = 2π²ℓ³ + 4πℓ²L:体積を決めると首の長さが決まる(形の定理 XIII.4-B で残った唯一の自由度)。接合の断面積 4πℓ² は理論がすでに固定している。一方、体積は時間発展では保たれない(帽子の体積は cos³η に比例)。乗数で時間的に固定すると宇宙定数と同じ形の項になり、静的な帽子は Λ = 3/(4ℓ²)、Ω² = 2ℓ² で存在するが、その Λ では首の式 1/r² = Λ + ℓ²/r⁴ に実の解がない:体積一定は初期データの条件としては自然、力学の法則としては首と両立しない。運動学:ダンベルの全体。作用:EYM + 大域的な条件。力学:体積が首の長さを決める -/
@@ -1892,5 +1923,157 @@ alias XV_29_spherical_field_equations := CFT.Spherical.spherical_field_equations
 
 -- XV.10(ダンベル、未着手):量子重力の本体:YM の背景ではテンソルのモードがゲージ場のテンソルのモードと混ざる(非等方な応力)。その結合と、線形を超えた量子化。運動学:一般の計量。作用:EH + YM。力学:—(Lean の定理なし:外部定理の引用または未着手)
 
+
+/-! ## 組立て定理の代表 alias（判定は docs/CLAIM_STATUS_JA.md と同じ） -/
+
+/-- IX.1(完（単一）):代表定理 `CFT.SmoothBridge.first_variation_smooth`。ℝ⁵ 上の C^∞ 関数で、変分はパラメータ方向の偏微分として実現する実関数版 -/
+alias IX_1_first_variation_smooth := CFT.SmoothBridge.first_variation_smooth
+
+/-- IX.6(完（単一）):代表定理 `CFT.SmoothBridge.stress_conserved_smooth`。ℝ⁴ 上の C^∞ 関数の実関数版。源のない Maxwell の式のもとでの保存 -/
+alias IX_6_stress_conserved_smooth := CFT.SmoothBridge.stress_conserved_smooth
+
+/-- VI.3(完（単一）):代表定理 `CFT.SmoothBridge.static_S3_YM_impossible_smooth`。留保:計量成分から Christoffel 記号・Ricci 成分への同定は型の入力として明示する。開集合上の C^∞ 関数の環で述べる -/
+alias VI_3_static_S3_YM_impossible_smooth := CFT.SmoothBridge.static_S3_YM_impossible_smooth
+
+/-- I.1(完（連言）):代表定理 `CFT.QuaternionConventions.quaternion_conventions_and_norm_mul`。規約の列挙とノルムの乗法性の連言 -/
+alias I_1_quaternion_conventions_and_norm_mul := CFT.QuaternionConventions.quaternion_conventions_and_norm_mul
+
+/-- IX.3(完（連言）):代表定理 `CFT.BianchiFaradayCharge.bianchi_faraday_charge_conservation`。留保:抽象的な導分体の上の定理であり、実関数の偏微分への橋は未実施 -/
+alias IX_3_bianchi_faraday_charge_conservation := CFT.BianchiFaradayCharge.bianchi_faraday_charge_conservation
+
+/-- IX.13(完（連言）):代表定理 `CFT.ThermoAssembly.ground_entropy_from_area_law`。留保:鞍点近似 Z ≈ e^{-I} は定義（入力）。2GM = ℓ の同定のもとで S₀ = πℓ²/G = 4π²/g² -/
+alias IX_13_ground_entropy_from_area_law := CFT.ThermoAssembly.ground_entropy_from_area_law
+
+/-- IX.13(完（連言）):代表定理 `CFT.ThermoAssembly.ground_entropy_nonempty`。留保:鞍点近似 Z ≈ e^{-I} は定義（入力）。2GM = ℓ の同定のもとで S₀ = πℓ²/G = 4π²/g² -/
+alias IX_13_ground_entropy_nonempty := CFT.ThermoAssembly.ground_entropy_nonempty
+
+/-- IX.21(完（連言）):代表定理 `CFT.ThermoAssembly.hawking_temperature_conical`。留保:円錐の特異点がない周期を温度と読む同定のもと。RN の温度と極限での T = 0 を含む -/
+alias IX_21_hawking_temperature_conical := CFT.ThermoAssembly.hawking_temperature_conical
+
+/-- IX.21(完（連言）):代表定理 `CFT.ThermoAssembly.rn_hawking_temperature`。留保:円錐の特異点がない周期を温度と読む同定のもと。RN の温度と極限での T = 0 を含む -/
+alias IX_21_rn_hawking_temperature := CFT.ThermoAssembly.rn_hawking_temperature
+
+/-- IX.21(完（連言）):代表定理 `CFT.ThermoAssembly.rn_extremal_temperature_zero`。留保:円錐の特異点がない周期を温度と読む同定のもと。RN の温度と極限での T = 0 を含む -/
+alias IX_21_rn_extremal_temperature_zero := CFT.ThermoAssembly.rn_extremal_temperature_zero
+
+/-- IX.24(完（連言）):代表定理 `CFT.ThermoAssembly.magnetic_euclidean_action`。留保:G = 1。磁場の F² の同定と 4 次元積分の組立ては入力として明示する -/
+alias IX_24_magnetic_euclidean_action := CFT.ThermoAssembly.magnetic_euclidean_action
+
+/-- XII.6(完（連言）):代表定理 `CFT.CapNeckAssembly.xii6_cap_testB_all_scales`。留保:帽子と首の厳密解の範囲。首は源の項 W(1 − W²) が消えることまでで、一般の時間発展で同定が保たれることは含まない -/
+alias XII_6_xii6_cap_testB_all_scales := CFT.CapNeckAssembly.xii6_cap_testB_all_scales
+
+/-- XII.6(完（連言）):代表定理 `CFT.CapNeckAssembly.xii6_neck_testB`。留保:帽子と首の厳密解の範囲。首は源の項 W(1 − W²) が消えることまでで、一般の時間発展で同定が保たれることは含まない -/
+alias XII_6_xii6_neck_testB := CFT.CapNeckAssembly.xii6_neck_testB
+
+/-- XIII.4-A(完（連言）):代表定理 `CFT.CapNeckAssembly.xiii4A_full`。留保:球対称・磁気的で W = r′ の類の中でのつなぎ方の一意性。ヌルの前線の上での跳びの値は入力として明示する -/
+alias XIII_4_A_xiii4A_full := CFT.CapNeckAssembly.xiii4A_full
+
+/-- XIII.7(完（連言）):代表定理 `CFT.SemiclassicalThroat.semiclassical_quantization`。留保:準位の形（拘束 3π²/g² = n + ½）は入力。そこから ℓ²/G と α の式を導く -/
+alias XIII_7_semiclassical_quantization := CFT.SemiclassicalThroat.semiclassical_quantization
+
+/-- XIV.5(完（連言）):代表定理 `CFT.SemiclassicalThroat.throat_bf_oscillation`。留保:有効質量 −1 への同定は入力。モード方程式、BF 下限の破れ、節の無限列を含む -/
+alias XIV_5_throat_bf_oscillation := CFT.SemiclassicalThroat.throat_bf_oscillation
+
+/-- XIV.5(完（連言）):代表定理 `CFT.SemiclassicalThroat.throat_mode_antiperiodic`。留保:有効質量 −1 への同定は入力。モード方程式、BF 下限の破れ、節の無限列を含む -/
+alias XIV_5_throat_mode_antiperiodic := CFT.SemiclassicalThroat.throat_mode_antiperiodic
+
+/-- XIV.5(完（連言）):代表定理 `CFT.SemiclassicalThroat.throat_mode_zeros`。留保:有効質量 −1 への同定は入力。モード方程式、BF 下限の破れ、節の無限列を含む -/
+alias XIV_5_throat_mode_zeros := CFT.SemiclassicalThroat.throat_mode_zeros
+
+/-- XV.3(完（連言）):代表定理 `CFT.SemiclassicalThroat.periodic_antipodal`。留保:両極での正則性を仮定として明示する。周期性と対蹠性を述べる -/
+alias XV_3_periodic_antipodal := CFT.SemiclassicalThroat.periodic_antipodal
+
+/-- V.4(部品完):代表定理 `CFT.GaussMass.sin_sq_chi_eq_two_Gm_div_r`。留保:cos χ = r′ の同定と Misner–Sharp 質量の定義が仮定。主張全体を述べる単一の組立て定理はない -/
+alias V_4_sin_sq_chi_eq_two_Gm_div_r := CFT.GaussMass.sin_sq_chi_eq_two_Gm_div_r
+
+/-- X.3(部品完):代表定理 `CFT.GaugeConnection.curvature_gaugeTransform`。留保:接続と曲率の同定は定義として採用する。滑らかな行列値関数の版を含む -/
+alias X_3_curvature_gaugeTransform := CFT.GaugeConnection.curvature_gaugeTransform
+
+/-- X.3(部品完):代表定理 `CFT.GaugeConnection.curvature_gaugeTransform_smooth`。留保:接続と曲率の同定は定義として採用する。滑らかな行列値関数の版を含む -/
+alias X_3_curvature_gaugeTransform_smooth := CFT.GaugeConnection.curvature_gaugeTransform_smooth
+
+/-- XIII.4-C(部品完):代表定理 `CFT.WeylMass.weyl_eq_three_N_div_r_sq_and_flat_iff`。留保:Weyl 不変量の同定は型の外の入力。共形平坦との同値までを示す -/
+alias XIII_4_C_weyl_eq_three_N_div_r_sq_and_flat_iff := CFT.WeylMass.weyl_eq_three_N_div_r_sq_and_flat_iff
+
+/-- XV.1(部品完):代表定理 `CFT.ConformalEHDensity.eh_density_conformal_frame`。留保:スカラー曲率の共形変換公式が入力 -/
+alias XV_1_eh_density_conformal_frame := CFT.ConformalEHDensity.eh_density_conformal_frame
+
+/-- IX.16(部品完):代表定理 `CFT.SmoothBridge.fluid_energy_smooth`。ℝ⁴ 上の C^∞ 関数の実関数版。留保:保存則の成分形は入力として明示し、単一の組立て定理はない -/
+alias IX_16_fluid_energy_smooth := CFT.SmoothBridge.fluid_energy_smooth
+
+/-- IX.16(部品完):代表定理 `CFT.SmoothBridge.fluid_euler_smooth`。ℝ⁴ 上の C^∞ 関数の実関数版。留保:保存則の成分形は入力として明示し、単一の組立て定理はない -/
+alias IX_16_fluid_euler_smooth := CFT.SmoothBridge.fluid_euler_smooth
+
+/-- III.5(部品完):代表定理 `CFT.SchwarzschildCurvature.schwarzschild_not_condition_I`。留保:静的球対称計量の断面曲率の公式が入力 -/
+alias III_5_schwarzschild_not_condition_I := CFT.SchwarzschildCurvature.schwarzschild_not_condition_I
+
+/-- IX.22(部品完):代表定理 `CFT.EuclideanNeck.euclidean_neck_gauss_curvature`。留保:接続 1 形式の形は定義として入れる。Gauss 曲率 K = −f″/f の成分計算と首への代入まで -/
+alias IX_22_euclidean_neck_gauss_curvature := CFT.EuclideanNeck.euclidean_neck_gauss_curvature
+
+/-- IX.25(部品完):代表定理 `CFT.TolmanEhrenfest.neck_tolman_temperature_of_conservation`。留保:保存則の成分形（Christoffel 記号による展開）が仮定 -/
+alias IX_25_neck_tolman_temperature_of_conservation := CFT.TolmanEhrenfest.neck_tolman_temperature_of_conservation
+
+/-- X.11-B(部品完):代表定理 `CFT.UniformYM.sphaleron_linearization_coefficient`。留保:一様場の方程式 f″ = 2f(1 − f²) の導出は入力。線形化の係数と成長する解まで -/
+alias X_11_B_sphaleron_linearization_coefficient := CFT.UniformYM.sphaleron_linearization_coefficient
+
+/-- X.11-B(部品完):代表定理 `CFT.UniformYM.sphaleron_linearized_solution`。留保:一様場の方程式 f″ = 2f(1 − f²) の導出は入力。線形化の係数と成長する解まで -/
+alias X_11_B_sphaleron_linearized_solution := CFT.UniformYM.sphaleron_linearized_solution
+
+/-- XV.2(部品完):代表定理 `CFT.AreaRadius.radius_wave_of_omega`。留保:トレースの方程式 Ω″ = −Ω が仮定 -/
+alias XV_2_radius_wave_of_omega := CFT.AreaRadius.radius_wave_of_omega
+
+/-- XV.2(部品完):代表定理 `CFT.AreaRadius.cap_radius_wave`。留保:トレースの方程式 Ω″ = −Ω が仮定 -/
+alias XV_2_cap_radius_wave := CFT.AreaRadius.cap_radius_wave
+
+/-- XV.18(部品完):代表定理 `CFT.S3Partition.partition_function_tsum`。留保:モードのエネルギーと縮退度 2(m² − 1) の同定が入力。級数の和の閉じた式まで -/
+alias XV_18_partition_function_tsum := CFT.S3Partition.partition_function_tsum
+
+/-- X.8(部品完):代表定理 `CFT.ClaimAssemblyX.closed_density_total_zero`。留保:ハミルトン拘束と Misner–Sharp 質量の微分の形が入力 -/
+alias X_8_closed_density_total_zero := CFT.ClaimAssemblyX.closed_density_total_zero
+
+/-- X.8(部品完):代表定理 `CFT.ClaimAssemblyX.cap_equator_eq_neck_mass`。留保:ハミルトン拘束と Misner–Sharp 質量の微分の形が入力 -/
+alias X_8_cap_equator_eq_neck_mass := CFT.ClaimAssemblyX.cap_equator_eq_neck_mass
+
+/-- XIII.1(部品完):代表定理 `CFT.CapNeckAssembly.xiii1_cap_neck_same_box`。留保:共形変換の公式と YM の共形不変性の同定が入力 -/
+alias XIII_1_xiii1_cap_neck_same_box := CFT.CapNeckAssembly.xiii1_cap_neck_same_box
+
+/-- XIII.1(部品完):代表定理 `CFT.CapNeckAssembly.xiii1_neck_static_and_radius`。留保:共形変換の公式と YM の共形不変性の同定が入力 -/
+alias XIII_1_xiii1_neck_static_and_radius := CFT.CapNeckAssembly.xiii1_neck_static_and_radius
+
+/-- XIII.3(部品完):代表定理 `CFT.CapNeckAssembly.xiii3_cap_iff_neck`。留保:Einstein の ηη 成分の式が入力。帽子と首の一致が互いに同値であることまで -/
+alias XIII_3_xiii3_cap_iff_neck := CFT.CapNeckAssembly.xiii3_cap_iff_neck
+
+/-- XIII.6(部品完):代表定理 `CFT.CapNeckAssembly.xiii6_minisuperspace_general`。留保:一様な Ω の作用の形が入力 -/
+alias XIII_6_xiii6_minisuperspace_general := CFT.CapNeckAssembly.xiii6_minisuperspace_general
+
+/-- XIII.6(部品完):代表定理 `CFT.CapNeckAssembly.xiii6_energy_nonpos`。留保:一様な Ω の作用の形が入力 -/
+alias XIII_6_xiii6_energy_nonpos := CFT.CapNeckAssembly.xiii6_energy_nonpos
+
+/-- XV.5(部品完):代表定理 `CFT.ClaimAssemblyXV.xv5_invariant_regular_zero`。留保:不変性の点ごとの微分の消滅が入力。極まで正則なら恒等的に 0 であることまで -/
+alias XV_5_xv5_invariant_regular_zero := CFT.ClaimAssemblyXV.xv5_invariant_regular_zero
+
+/-- XV.7(部品完):代表定理 `CFT.ClaimAssemblyXV.xv7_neck_unique_and_invariant`。留保:不変性の点ごとの微分の消滅が入力。首の形の一意性と不変性まで -/
+alias XV_7_xv7_neck_unique_and_invariant := CFT.ClaimAssemblyXV.xv7_neck_unique_and_invariant
+
+/-- XV.9(部品完):代表定理 `CFT.ClaimAssemblyXV.xv9_graviton_mode`。留保:モード方程式への帰着が入力。μ″ = −n²μ と縮退度の下界まで -/
+alias XV_9_xv9_graviton_mode := CFT.ClaimAssemblyXV.xv9_graviton_mode
+
+/-- XI.6(部（推論欠落）):代表定理 `CFT.XI6Lambda.xi6_phase_in_temperature`。留保:FとTの式の導出と実効宇宙定数の同定が入力 -/
+alias XI_6_xi6_phase_in_temperature := CFT.XI6Lambda.xi6_phase_in_temperature
+
+/-- XII.3(部（推論欠落）):代表定理 `CFT.SelfDualCapAssembly.xii3_cap_selfdual_headline`。留保:自己双対接続への同定と拘束の同値が入力 -/
+alias XII_3_xii3_cap_selfdual_headline := CFT.SelfDualCapAssembly.xii3_cap_selfdual_headline
+
+/-- XII.4(部（推論欠落）):代表定理 `CFT.XII4NeckAssembly.xii4_neck_rotation_boost_complete`。留保:首の計量の形と曲率・密度の式が入力 -/
+alias XII_4_xii4_neck_rotation_boost_complete := CFT.XII4NeckAssembly.xii4_neck_rotation_boost_complete
+
+/-- XV.12(部（推論欠落）):代表定理 `CFT.XV12CanonicalMass.xv12_constraints_iff_mass_eq_and_momentum`。留保:正準形式の導出と拘束の代数が入力 -/
+alias XV_12_xv12_constraints_iff_mass_eq_and_momentum := CFT.XV12CanonicalMass.xv12_constraints_iff_mass_eq_and_momentum
+
+/-- XV.15(部（推論欠落）):代表定理 `CFT.XV15Assembly.xv15_slice_mass_const_F`。留保:微分のジェットの式と計量関数への同定が入力 -/
+alias XV_15_xv15_slice_mass_const_F := CFT.XV15Assembly.xv15_slice_mass_const_F
+
+/-- XV.16(部（推論欠落）):代表定理 `CFT.JTNeck.xv16_jt_neck_assembly`。留保:密度への縮約と積分の形・Gauss–Bonnetの同定が入力 -/
+alias XV_16_xv16_jt_neck_assembly := CFT.JTNeck.xv16_jt_neck_assembly
 
 end CFT.Index

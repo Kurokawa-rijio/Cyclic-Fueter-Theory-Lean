@@ -14,6 +14,7 @@ import CFT.Cartan.CoefSplitRow3
 import CFT.Cartan.CoefSplitRow6
 import CFT.Cartan.FirstStageSolution
 import CFT.Cartan.MovingFrame
+import CFT.Cartan.RankLowerSemicontinuity
 import CFT.Cartan.SecondStageCompatibility
 import CFT.Cartan.SecondStageRank12
 import CFT.Cartan.TorsionLeftKernel
@@ -27,7 +28,11 @@ import CFT.Foundations.AnalysisUpgradeApplications
 import CFT.Foundations.AnalysisUpgradeCommon
 import CFT.Foundations.Basic
 import CFT.Foundations.BerryWignerConnections
+import CFT.Foundations.BerryWignerCurvatureJet
+import CFT.Foundations.BerryWignerGaugeCovarianceSmooth
+import CFT.Foundations.BerryWignerGaugeExclusion
 import CFT.Foundations.BerryWignerNotGauge
+import CFT.Foundations.BerryWignerSmoothCurvature
 import CFT.Foundations.BianchiSecond
 import CFT.Foundations.CartanEinstein
 import CFT.Foundations.CartanTorsionLorentz
@@ -67,6 +72,8 @@ import CFT.Foundations.FrameCoordinateEinstein
 import CFT.Foundations.FueterFamousEquations
 import CFT.Foundations.FueterOperatorSquares
 import CFT.Foundations.G1RealStructures
+import CFT.Foundations.GaugeConnectionAssembly
+import CFT.Foundations.GaugeConnectionCurvature
 import CFT.Foundations.GaugeCovarianceSmooth
 import CFT.Foundations.GaugeCurvatureCovariance
 import CFT.Foundations.GeneralCGClosedForm
@@ -102,11 +109,14 @@ import CFT.Foundations.Q6AngularMomentumSU2
 import CFT.Foundations.Q6GeneralSpinComposition
 import CFT.Foundations.QuaternionBasics
 import CFT.Foundations.QuaternionCommutantSO4
+import CFT.Foundations.QuaternionConventionsNorm
 import CFT.Foundations.QuaternionMechanics
 import CFT.Foundations.RayleighSchrodingerPerturbation
 import CFT.Foundations.RealFormsQuantumMetric
 import CFT.Foundations.SelfDualTwoForms
 import CFT.Foundations.SmoothFunctionDerivations
+import CFT.Foundations.SmoothFunctionRationalAlgebra
+import CFT.Foundations.SmoothOnOpenSet
 import CFT.Foundations.SpecialRelativityLaws
 import CFT.Foundations.SphereHyperboloidDuality
 import CFT.Foundations.VariationMethod
@@ -124,9 +134,14 @@ import CFT.Foundations.WeightBasisLadderOperators
 import CFT.Geometry.BerryConnectionChainRule
 import CFT.Geometry.DiagonalClassNonexistence
 import CFT.Geometry.EllipsoidConformalEigenvalue
+import CFT.Geometry.EllipsoidSecondOrderAssembly
+import CFT.Geometry.EuclideanNeckAssembly
+import CFT.Geometry.EuclideanNeckHyperbolicCurvature
 import CFT.Geometry.F8SpinStatistics
+import CFT.Geometry.GaussMapAssembly
 import CFT.Geometry.GaussMapEmbedding
 import CFT.Geometry.GaussMapMassAngle
+import CFT.Geometry.GaussMapSinSqMass
 import CFT.Geometry.HyperbolicBPSDPhiExpand
 import CFT.Geometry.HyperbolicBPSDerivatives
 import CFT.Geometry.HyperbolicBPSMonopole
@@ -137,6 +152,7 @@ import CFT.Geometry.OpenHemisphereBijection
 import CFT.Geometry.QG11LinearWaveEnergy
 import CFT.Geometry.QuantumSphereHyperboloid
 import CFT.Geometry.S3ParallelizingTorsion
+import CFT.Geometry.SchwarzschildSectionalCurvature
 import CFT.Geometry.StrictWindowFlatLimit
 import CFT.Geometry.TangentBundleWinding
 import CFT.Index
@@ -209,6 +225,7 @@ import CFT.Junction.E2VolterraLocalize
 import CFT.Junction.E2ZGeR
 import CFT.Junction.IsraelGeneral
 import CFT.Junction.IsraelJunctionFromCurvature
+import CFT.Junction.IsraelTimelikeObstructionAssembly
 import CFT.Junction.JunctionUniqueness
 import CFT.Junction.NeckNoFlatAssembly
 import CFT.Junction.NullDiscontinuityStress
@@ -220,16 +237,29 @@ import CFT.Junction.SphericalJunction
 import CFT.Quantum.AffineQuantizationInnerProduct
 import CFT.Quantum.AlphaSectorL2Identification
 import CFT.Quantum.AmbientThroatDerivation
+import CFT.Quantum.AreaRadiusWaveEquation
+import CFT.Quantum.BerryWignerConnectionDerivation
+import CFT.Quantum.BerryWignerFrameCharacterization
+import CFT.Quantum.BerryWignerLorentzAction
 import CFT.Quantum.BlackHoleThermodynamics
 import CFT.Quantum.CDClosureSummary
 import CFT.Quantum.CDSectorPotential
 import CFT.Quantum.CanonicalFormalism
+import CFT.Quantum.ClaimAssemblyXV5To9
 import CFT.Quantum.ClosedUniverseSinglets
+import CFT.Quantum.ConformalKillingAngularExclusion
+import CFT.Quantum.ConformalKillingAnsatzAndGraph
+import CFT.Quantum.ConformalKillingBracket
+import CFT.Quantum.ConformalKillingClassification
+import CFT.Quantum.ConformalKillingGaugeAlgebra
+import CFT.Quantum.ConformalKillingSecondAngular
 import CFT.Quantum.DiracDecisionConsequences
 import CFT.Quantum.DiracEndpointAsymptotics
 import CFT.Quantum.DiracFundamentalDecision
 import CFT.Quantum.DiracZeroModeAmplitude
 import CFT.Quantum.EffectiveCouplingMatching
+import CFT.Quantum.EntropyAreaAssembly
+import CFT.Quantum.EntropyTemperatureMagneticAction
 import CFT.Quantum.EuclideanActionBoundary
 import CFT.Quantum.EulerPontryaginCanonical
 import CFT.Quantum.EulerPontryaginCoefficients
@@ -264,6 +294,7 @@ import CFT.Quantum.FockCompletion
 import CFT.Quantum.FoldyWouthuysenExact
 import CFT.Quantum.FoldyWouthuysenExpansion
 import CFT.Quantum.FoldyWouthuysenSecond
+import CFT.Quantum.FwBetaNeckAssembly
 import CFT.Quantum.GaugeCurvature
 import CFT.Quantum.GaugeInvariantL0
 import CFT.Quantum.GeometryRederivation
@@ -287,12 +318,16 @@ import CFT.Quantum.MinisuperspaceNeckAction
 import CFT.Quantum.MinisuperspaceVariation
 import CFT.Quantum.ModeTimeEvolution
 import CFT.Quantum.MonopoleZeroModes
+import CFT.Quantum.NeckDensityPhaseDegreeAssembly
+import CFT.Quantum.NeckExactAssembly
 import CFT.Quantum.NeckQuantumStress
 import CFT.Quantum.NeckWDWReducedPhase
+import CFT.Quantum.NeckWModeDimensionAssembly
 import CFT.Quantum.NiehYanCouplingIdentification
 import CFT.Quantum.NonextremalThroatLength
 import CFT.Quantum.OmegaQuantumGeometry
 import CFT.Quantum.PhysicalBranchAffine
+import CFT.Quantum.PhysicalInnerProductAssembly
 import CFT.Quantum.PhysicalInnerProductIntegral
 import CFT.Quantum.PhysicalInnerProductStates
 import CFT.Quantum.Q1CanonicalCommutator
@@ -411,16 +446,20 @@ import CFT.Quantum.QuantizationPhaseU2
 import CFT.Quantum.QuantizationUnitsStage2
 import CFT.Quantum.QuantumSphericalWDW
 import CFT.Quantum.QuantumStressBackreaction
+import CFT.Quantum.QuantumStressBackreactionAssembly
 import CFT.Quantum.R3Assembly
 import CFT.Quantum.R3GravitonExcitedLevels
 import CFT.Quantum.R3GravitonRenormalized
+import CFT.Quantum.RNEuclideanAction
 import CFT.Quantum.RNExtremalDoubleZero
 import CFT.Quantum.RNExtremalNearHorizon
 import CFT.Quantum.RNHorizons
 import CFT.Quantum.RNLogDerivative
+import CFT.Quantum.ReducedNeckAssembly
 import CFT.Quantum.ReissnerNordstromTemperature
 import CFT.Quantum.ReviewFollowups
 import CFT.Quantum.S3DiracReduction
+import CFT.Quantum.S3YangMillsPartitionFunction
 import CFT.Quantum.S9DiracPerturbation
 import CFT.Quantum.SchwarzianDensityEnsembles
 import CFT.Quantum.SchwarzschildEuclideanAction
@@ -438,6 +477,7 @@ import CFT.Quantum.Stage4GeometryProofs
 import CFT.Quantum.StationaryPhaseConditions
 import CFT.Quantum.ThetaZeroConsequences
 import CFT.Quantum.ThetaZeroDefinition
+import CFT.Quantum.TolmanEhrenfestDerivation
 import CFT.Quantum.TraceAnomalyFRWDensity
 import CFT.Quantum.TwoBetaIdentity
 import CFT.Quantum.WDWAffineVariable
@@ -473,6 +513,9 @@ import CFT.Quantum.WDWWavePacketZeroUnique
 import CFT.Quantum.WDWWavePacketZeros
 import CFT.Quantum.WDWWavePacketZerosGeneral
 import CFT.Quantum.WignerRotationHolonomy
+import CFT.Quantum.XI3MarginalTrappedAssembly
+import CFT.Quantum.XI6HawkingPageLambda
+import CFT.Quantum.XINeckWGCAssembly
 import CFT.Quantum.ZeroModeL2Condition
 import CFT.Quantum.ZeroPointProfile
 import CFT.Quantum.ZetaSpectralValues
@@ -483,15 +526,26 @@ import CFT.Spherical.B2NeckCapCoords
 import CFT.Spherical.B2TaubResidual
 import CFT.Spherical.BartnikMcKinnonOrigin
 import CFT.Spherical.CapKretschmannBlowup
+import CFT.Spherical.CapNeckConformalAssembly
 import CFT.Spherical.CapNeckIntegrals
+import CFT.Spherical.ClaimAssemblyXV19To28
 import CFT.Spherical.CompletionNeckDynamics
+import CFT.Spherical.ConformalFrameEHDensity
+import CFT.Spherical.ConformalFrameFreeField
 import CFT.Spherical.ConformalFrameOmega
 import CFT.Spherical.ConformalKillingFlows
 import CFT.Spherical.ConstantAreaSlices
 import CFT.Spherical.ConstraintPropagation
 import CFT.Spherical.DumbbellBogomolnyBound
+import CFT.Spherical.DumbbellC1ClassificationStep
+import CFT.Spherical.DumbbellC1ComponentDecomposition
+import CFT.Spherical.DumbbellC1EnvelopeClassification
+import CFT.Spherical.DumbbellC1GluingEnumeration
+import CFT.Spherical.DumbbellC1SequenceReconstruction
+import CFT.Spherical.DumbbellShapeAssembly
 import CFT.Spherical.DumbbellShapeBasics
 import CFT.Spherical.DumbbellShapeCircle
+import CFT.Spherical.DumbbellShapeConstraintC1
 import CFT.Spherical.ELAlphaMatching
 import CFT.Spherical.EinsteinTensorSphericalMetrics
 import CFT.Spherical.FlatLimit
@@ -500,14 +554,17 @@ import CFT.Spherical.FuchsGoursatCore
 import CFT.Spherical.GeneralShapeModes
 import CFT.Spherical.GoursatEvolutionConstraints
 import CFT.Spherical.HiggsSupportedNeck
+import CFT.Spherical.HjWkbAssembly
 import CFT.Spherical.HorizonValidatedStep
 import CFT.Spherical.KruskalCouplingLimit
 import CFT.Spherical.KruskalOmegaLimit
 import CFT.Spherical.L19eGenReference
 import CFT.Spherical.MinMassFromConstraints
+import CFT.Spherical.MinisuperspaceAssembly
 import CFT.Spherical.NeckDilatonEquation
 import CFT.Spherical.NeckInstabilityThreshold
 import CFT.Spherical.NeckThroatCollapse
+import CFT.Spherical.NoKillingSpinorAssembly
 import CFT.Spherical.NoKillingSpinorCap
 import CFT.Spherical.NoKillingSpinorCollapse
 import CFT.Spherical.NoKillingSpinorSymmetric
@@ -603,6 +660,7 @@ import CFT.Spherical.ReissnerNordstromAnalytic
 import CFT.Spherical.ReissnerNordstromSolution
 import CFT.Spherical.SchwarzschildAnalytic
 import CFT.Spherical.SchwarzschildVacuumSolution
+import CFT.Spherical.SemiclassicalThroatAssembly
 import CFT.Spherical.ShapeFluctuationsAreaVolume
 import CFT.Spherical.SliceGlobalPhases
 import CFT.Spherical.SliceIntervalForms
@@ -618,6 +676,8 @@ import CFT.Spherical.ThroatIsometrySL2
 import CFT.Spherical.TolmanMagneticModes
 import CFT.Spherical.TolmanStabilityClosure
 import CFT.Spherical.UltrastaticSphereNoGo
+import CFT.Spherical.UltrastaticSphereSmooth
+import CFT.Spherical.UniformYangMillsLinearization
 import CFT.Spherical.WavefrontEvolution
 import CFT.Spherical.WedgeCompactBounds
 import CFT.Spherical.WedgeConstraintPropagation
@@ -705,6 +765,9 @@ import CFT.Spherical.WedgeTransportIntegratingFactor
 import CFT.Spherical.WedgeTransportODE
 import CFT.Spherical.WedgeUniqueness
 import CFT.Spherical.WedgeVacuumReduction
+import CFT.Spherical.WeylMassAssembly
+import CFT.Spherical.WeylMassMagneticSelfEnergy
+import CFT.Spherical.XV28ThermoAssembly
 import CFT.SphericalTheory
 import CFT.Unification.AbelianProjection
 import CFT.Unification.ActionFromAxioms
@@ -712,9 +775,16 @@ import CFT.Unification.ActionSpinConnection
 import CFT.Unification.BFBoundLinearModes
 import CFT.Unification.BMinusLDirection
 import CFT.Unification.BPSPositivityNoGo
+import CFT.Unification.BianchiFaradayChargeConservation
 import CFT.Unification.BridgeCommonClock
 import CFT.Unification.BridgeNeckTemperature
 import CFT.Unification.BridgeTwistDirac
+import CFT.Unification.CanonicalQuantumFamousAssembly
+import CFT.Unification.ClaimAssemblyVIIVIII
+import CFT.Unification.ClaimAssemblyX
+import CFT.Unification.ClaimAssemblyX10B13
+import CFT.Unification.ClaimAssemblyXIXII
+import CFT.Unification.ColorChargeAssembly
 import CFT.Unification.DomainWallZeroModes
 import CFT.Unification.EYMInitialData
 import CFT.Unification.EntropyFunctionAttractor
@@ -723,19 +793,30 @@ import CFT.Unification.G2UnifiedAction
 import CFT.Unification.G3ClassicalLimits
 import CFT.Unification.GaugeCovariance
 import CFT.Unification.GaugeStandardEmbedding
+import CFT.Unification.HyperchargeCommutantAssembly
+import CFT.Unification.HyperchargeObstructionAssembly
 import CFT.Unification.IdeaChecks
+import CFT.Unification.JTNeckAssembly
 import CFT.Unification.LovelockAssembly
 import CFT.Unification.LovelockFourDimAssembly
 import CFT.Unification.LovelockLinearCurvature
+import CFT.Unification.MagneticChargeQuantizationAssembly
 import CFT.Unification.MaxwellEquationsDerivation
+import CFT.Unification.MaxwellFirstVariationSmooth
 import CFT.Unification.MaxwellFromAction
+import CFT.Unification.MaxwellGaussAmpereSmooth
+import CFT.Unification.MaxwellStressConservationSmooth
+import CFT.Unification.MaxwellVectorEquations
 import CFT.Unification.MonopoleBundleChern
 import CFT.Unification.MonopoleDiracGenerations
 import CFT.Unification.N1ObstructionBreaking
 import CFT.Unification.NoetherWkbNeck
+import CFT.Unification.PerfectFluidAssembly
+import CFT.Unification.PerfectFluidSmooth
 import CFT.Unification.RelativisticFluidMHD
 import CFT.Unification.S9ToPatiSalam
 import CFT.Unification.SO10ChargeUniqueness
+import CFT.Unification.SelfDualCapAssembly
 import CFT.Unification.SelfDualConnection
 import CFT.Unification.SelfDualFormulasL1
 import CFT.Unification.SpinConnectionUnique
@@ -749,6 +830,10 @@ import CFT.Unification.UnificationConsistencyChecks
 import CFT.Unification.UnifiedEquationPhases
 import CFT.Unification.WZWLevelObstruction
 import CFT.Unification.WeakGravityWindow
+import CFT.Unification.XII4NeckRotationBoostAssembly
+import CFT.Unification.XV12CanonicalMassAssembly
+import CFT.Unification.XV15BirkhoffRNAssembly
+import CFT.Unification.XV17ThermodynamicsAssembly
 import CFT.Unification.YangMillsVariation
 
 #print axioms CFT.Cartan.C2.unit_x
@@ -950,6 +1035,10 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.Cartan.Frame.Riem_anti_right
 #print axioms CFT.Cartan.two_mul_half
 #print axioms CFT.Cartan.riem_of_diag_ricci
+#print axioms CFT.RankLowerSemicontinuity.continuous_det_of_continuous
+#print axioms CFT.RankLowerSemicontinuity.injective_near_of_det_ne_zero
+#print axioms CFT.RankLowerSemicontinuity.eq_zero_near_of_det_ne_zero
+#print axioms CFT.RankLowerSemicontinuity.injective_near_of_minor_ne_zero
 #print axioms CFT.Cartan.Bj_star
 #print axioms CFT.Cartan.rank12_star
 #print axioms CFT.Cartan.K0
@@ -1011,8 +1100,35 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.AlphaI_AW.wigner_deriv
 #print axioms CFT.AlphaI_AW.berry_deriv
 #print axioms CFT.AlphaI_AW.berry_not_gauge_wigner
+#print axioms CFT.BerryWignerJet.wigner_curvature_jet
+#print axioms CFT.BerryWignerJet.berry_curvature_jet
+#print axioms CFT.BerryWignerGaugeSmooth.curvGen_Aconn
+#print axioms CFT.BerryWignerGaugeSmooth.hasDerivAt_matrix_mul
+#print axioms CFT.BerryWignerGaugeSmooth.curvGen_gaugeTransformFun
+#print axioms CFT.BerryWignerGaugeSmooth.curvFun_gaugeTransformFun
+#print axioms CFT.BerryWignerGaugeSmooth.hasDerivAt_line
+#print axioms CFT.BerryWignerGaugeSmooth.pdFunMat_eq_fderiv
+#print axioms CFT.BerryWignerGaugeSmooth.pdFunMat_mixed
+#print axioms CFT.BerryWignerGaugeSmooth.curvFun_gaugeTransformFun_smooth
+#print axioms CFT.BerryWignerGaugeSmooth.curvFun_gaugeTransformFun_inv
+#print axioms CFT.BerryWignerExclusion.deriv_line_eq_pd
+#print axioms CFT.BerryWignerExclusion.pdFunMat_evalSmMat
+#print axioms CFT.BerryWignerExclusion.hasDerivAt_aW_shell
+#print axioms CFT.BerryWignerExclusion.hasDerivAt_aB_shell
+#print axioms CFT.BerryWignerExclusion.aB_eq_neg_mul_aW_shell
+#print axioms CFT.BerryWignerExclusion.Aconn_aB_eq_smul_Aconn_aW_shell
+#print axioms CFT.BerryWignerExclusion.curvFun_gaugeTransform_eq
+#print axioms CFT.BerryWignerExclusion.not_gaugeTransform_wigner_berry
+#print axioms CFT.BerryWignerExclusion.not_gaugeTransform_berry_wigner
 #print axioms CFT.BerryWignerGauge.curv_gauge
 #print axioms CFT.BerryWignerGauge.berry_wigner_not_gauge_equivalent
+#print axioms CFT.BerryWignerSmooth.Aconn_eq_A
+#print axioms CFT.BerryWignerSmooth.hasDerivAt_Aconn_line
+#print axioms CFT.BerryWignerSmooth.pdFun_eq_dA
+#print axioms CFT.BerryWignerSmooth.curvFun_eq_F
+#print axioms CFT.BerryWignerSmooth.wigner_curvFun_eq_FWc
+#print axioms CFT.BerryWignerSmooth.berry_curvFun_eq_FBc
+#print axioms CFT.BerryWignerSmooth.berry_wigner_curvFun_not_conjugate
 #print axioms CFT.Classical.gauge_bianchi
 #print axioms CFT.Classical.curv_apply
 #print axioms CFT.Classical.nablaR_explicit
@@ -1712,6 +1828,12 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.G1.g1_tau1_fixed_det
 #print axioms CFT.G1.g1_tau2_fixed_iff
 #print axioms CFT.G1.g1_tau2_fixed_lorentz
+#print axioms CFT.GaugeConnectionAssembly.gauge_field_is_connection_force_is_curvature
+#print axioms CFT.GaugeConnection.curvature_gaugeTransform
+#print axioms CFT.GaugeConnection.curvature_pureGauge
+#print axioms CFT.GaugeConnection.curvature_gaugeInvariant_of_comm
+#print axioms CFT.GaugeConnection.curvature_gaugeTransform_smooth
+#print axioms CFT.GaugeConnection.abelian_curvature_gaugeInvariant_smooth
 #print axioms CFT.GaugeCovSmooth.dMat_apply
 #print axioms CFT.GaugeCovSmooth.dMat_mul
 #print axioms CFT.GaugeCovSmooth.dMat_comm
@@ -2358,6 +2480,11 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.VIIComm.commutant_so4
 #print axioms CFT.VIIComm.no_hypercharge_left
 #print axioms CFT.VIIComm.weinberg_left_only
+#print axioms CFT.QuaternionConventions.ij_jk_ki
+#print axioms CFT.QuaternionConventions.ji_kj_ik
+#print axioms CFT.QuaternionConventions.qnorm_mul
+#print axioms CFT.QuaternionConventions.unit_mul_unit
+#print axioms CFT.QuaternionConventions.quaternion_conventions_and_norm_mul
 #print axioms CFT.QuatMech.ks_pure
 #print axioms CFT.QuatMech.ks_norm
 #print axioms CFT.QuatMech.ks_velocity
@@ -2408,6 +2535,21 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.SmoothBridge.flux_freezing_smooth
 #print axioms CFT.SmoothBridge.helicity_balance_smooth
 #print axioms CFT.SmoothBridge.abelian_gauge_invariance_smooth
+#print axioms CFT.SmoothBridge.constSm_apply
+#print axioms CFT.SmoothBridge.pd_constSm
+#print axioms CFT.SmoothBridge.ratAlgebraSm_map
+#print axioms CFT.SmoothBridge.four_mul_constSm_quarter
+#print axioms CFT.SmoothBridge.two_mul_constSm_half
+#print axioms CFT.SmoothBridge.extOn_apply_of_mem
+#print axioms CFT.SmoothBridge.contDiffOn_extOn
+#print axioms CFT.SmoothBridge.differentiableWithinAt_extOn
+#print axioms CFT.SmoothBridge.pdOnFun_mem
+#print axioms CFT.SmoothBridge.pdOn_apply
+#print axioms CFT.SmoothBridge.fderivWithin_pdOnFun
+#print axioms CFT.SmoothBridge.pdOn_comm
+#print axioms CFT.SmoothBridge.constOn_apply
+#print axioms CFT.SmoothBridge.pdOn_constOn
+#print axioms CFT.SmoothBridge.mul_invOn
 #print axioms CFT.SpecialRel.mass_shell
 #print axioms CFT.SpecialRel.boost_interval
 #print axioms CFT.SpecialRel.velocity_addition
@@ -2586,6 +2728,13 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.FixZ28.normalized_first_variation
 #print axioms CFT.FixZ28.second_order_equal
 #print axioms CFT.FixZ28.ellipsoid_local_min
+#print axioms CFT.EllipsoidAssembly.ellipsoid_coeff_local_min
+#print axioms CFT.EuclideanNeck.om2_torsion_free
+#print axioms CFT.EuclideanNeck.connection_unique_warped2
+#print axioms CFT.EuclideanNeck.euclidean_neck_hyperbolic
+#print axioms CFT.EuclideanNeck.warped2_curvature
+#print axioms CFT.EuclideanNeck.gauss_curvature_warped2
+#print axioms CFT.EuclideanNeck.euclidean_neck_gauss_curvature
 #print axioms CFT.F8.rotQ_re
 #print axioms CFT.F8.rotQ_imI
 #print axioms CFT.F8.rotQ_imJ
@@ -2618,6 +2767,7 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.F8.exchange_sq
 #print axioms CFT.F8.fermion_pair_boson
 #print axioms CFT.F8.boson_fermion_mixed
+#print axioms CFT.GaussMapAssembly.gauss_map_sin_sq_mass
 #print axioms CFT.GaussMap.ip_smul_left
 #print axioms CFT.GaussMap.ip_smul_right
 #print axioms CFT.GaussMap.ip_comm
@@ -2639,6 +2789,9 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.Gauss.gauss_marginal
 #print axioms CFT.Gauss.gauss_cap
 #print axioms CFT.Gauss.gauss_neck
+#print axioms CFT.GaussMass.sin_sq_chi_eq_two_Gm_div_r
+#print axioms CFT.GaussMass.sin_sq_chi_schwarzschild
+#print axioms CFT.GaussMass.sin_sq_chi_eq_one_iff
 #print axioms CFT.BPSDPhi.dPhi_expand
 #print axioms CFT.BPSDeriv.inv_E_deriv
 #print axioms CFT.BPSDeriv.p_over_E_deriv
@@ -2713,6 +2866,8 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.WZW.s3_volume
 #print axioms CFT.WZW.flux
 #print axioms CFT.WZW.level
+#print axioms CFT.SchwarzschildCurvature.schwarzschild_f_deriv
+#print axioms CFT.SchwarzschildCurvature.schwarzschild_not_condition_I
 #print axioms CFT.S3.disc_identity
 #print axioms CFT.S3.C_strict
 #print axioms CFT.S3.window_strict
@@ -2905,6 +3060,7 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.Index.IX_1_first_variation
 #print axioms CFT.Index.IX_2_gauss
 #print axioms CFT.Index.IX_2_ampere
+#print axioms CFT.Index.IX_2_gauss_ampere_smooth
 #print axioms CFT.Index.IX_3_bianchi_div
 #print axioms CFT.Index.IX_3_faraday
 #print axioms CFT.Index.IX_4_ym_first_variation
@@ -3313,6 +3469,56 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.Index.XV_28_sc_temperature
 #print axioms CFT.Index.XV_28_sc_second_law
 #print axioms CFT.Index.XV_29_spherical_field_equations
+#print axioms CFT.Index.IX_1_first_variation_smooth
+#print axioms CFT.Index.IX_6_stress_conserved_smooth
+#print axioms CFT.Index.VI_3_static_S3_YM_impossible_smooth
+#print axioms CFT.Index.I_1_quaternion_conventions_and_norm_mul
+#print axioms CFT.Index.IX_3_bianchi_faraday_charge_conservation
+#print axioms CFT.Index.IX_13_ground_entropy_from_area_law
+#print axioms CFT.Index.IX_13_ground_entropy_nonempty
+#print axioms CFT.Index.IX_21_hawking_temperature_conical
+#print axioms CFT.Index.IX_21_rn_hawking_temperature
+#print axioms CFT.Index.IX_21_rn_extremal_temperature_zero
+#print axioms CFT.Index.IX_24_magnetic_euclidean_action
+#print axioms CFT.Index.XII_6_xii6_cap_testB_all_scales
+#print axioms CFT.Index.XII_6_xii6_neck_testB
+#print axioms CFT.Index.XIII_4_A_xiii4A_full
+#print axioms CFT.Index.XIII_7_semiclassical_quantization
+#print axioms CFT.Index.XIV_5_throat_bf_oscillation
+#print axioms CFT.Index.XIV_5_throat_mode_antiperiodic
+#print axioms CFT.Index.XIV_5_throat_mode_zeros
+#print axioms CFT.Index.XV_3_periodic_antipodal
+#print axioms CFT.Index.V_4_sin_sq_chi_eq_two_Gm_div_r
+#print axioms CFT.Index.X_3_curvature_gaugeTransform
+#print axioms CFT.Index.X_3_curvature_gaugeTransform_smooth
+#print axioms CFT.Index.XIII_4_C_weyl_eq_three_N_div_r_sq_and_flat_iff
+#print axioms CFT.Index.XV_1_eh_density_conformal_frame
+#print axioms CFT.Index.IX_16_fluid_energy_smooth
+#print axioms CFT.Index.IX_16_fluid_euler_smooth
+#print axioms CFT.Index.III_5_schwarzschild_not_condition_I
+#print axioms CFT.Index.IX_22_euclidean_neck_gauss_curvature
+#print axioms CFT.Index.IX_25_neck_tolman_temperature_of_conservation
+#print axioms CFT.Index.X_11_B_sphaleron_linearization_coefficient
+#print axioms CFT.Index.X_11_B_sphaleron_linearized_solution
+#print axioms CFT.Index.XV_2_radius_wave_of_omega
+#print axioms CFT.Index.XV_2_cap_radius_wave
+#print axioms CFT.Index.XV_18_partition_function_tsum
+#print axioms CFT.Index.X_8_closed_density_total_zero
+#print axioms CFT.Index.X_8_cap_equator_eq_neck_mass
+#print axioms CFT.Index.XIII_1_xiii1_cap_neck_same_box
+#print axioms CFT.Index.XIII_1_xiii1_neck_static_and_radius
+#print axioms CFT.Index.XIII_3_xiii3_cap_iff_neck
+#print axioms CFT.Index.XIII_6_xiii6_minisuperspace_general
+#print axioms CFT.Index.XIII_6_xiii6_energy_nonpos
+#print axioms CFT.Index.XV_5_xv5_invariant_regular_zero
+#print axioms CFT.Index.XV_7_xv7_neck_unique_and_invariant
+#print axioms CFT.Index.XV_9_xv9_graviton_mode
+#print axioms CFT.Index.XI_6_xi6_phase_in_temperature
+#print axioms CFT.Index.XII_3_xii3_cap_selfdual_headline
+#print axioms CFT.Index.XII_4_xii4_neck_rotation_boost_complete
+#print axioms CFT.Index.XV_12_xv12_constraints_iff_mass_eq_and_momentum
+#print axioms CFT.Index.XV_15_xv15_slice_mass_const_F
+#print axioms CFT.Index.XV_16_xv16_jt_neck_assembly
 #print axioms CFT.BridgeQ.bridgeQ_conserved
 #print axioms CFT.BridgeQ.cap_Q_zero
 #print axioms CFT.BridgeQ.neck_Q
@@ -4105,6 +4311,8 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.S4J.null_front_no_shell
 #print axioms CFT.S4J.null_front_from_mixed
 #print axioms CFT.S4J.dumbbell_front
+#print axioms CFT.IsraelAssembly.gauss_shellfree_gnn_eq
+#print axioms CFT.IsraelAssembly.timelike_shellfree_impossible
 #print axioms CFT.JU.ju_location
 #print axioms CFT.JU.ju_C1_auto
 #print axioms CFT.JU.ju_cap_second
@@ -4217,6 +4425,46 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.AmbientThroat.throat_radius_identified
 #print axioms CFT.AmbientThroat.throat_first_integral
 #print axioms CFT.AmbientThroat.throat_sqrt_form
+#print axioms CFT.AreaRadius.radius_wave_of_omega
+#print axioms CFT.AreaRadius.cap_radius_wave
+#print axioms CFT.AreaRadius.neck_radius_const
+#print axioms CFT.BerryWignerDerivation.berry_frame_orthonormal
+#print axioms CFT.BerryWignerDerivation.berry_frame_dirac
+#print axioms CFT.BerryWignerDerivation.berry_connection_eq_Aconn
+#print axioms CFT.BerryWignerDerivation.boostFrame_inv
+#print axioms CFT.BerryWignerDerivation.wigner_connection_eq_Aconn
+#print axioms CFT.BerryWignerDerivation.berryFrameConn_eq
+#print axioms CFT.BerryWignerDerivation.wignerFrameConn_eq
+#print axioms CFT.BerryWignerDerivation.not_gaugeTransform_wignerFrame_berryFrame
+#print axioms CFT.BerryWignerFrameChar.pauli_decomp_injective
+#print axioms CFT.BerryWignerFrameChar.berry_frame_eq_of_dirac_orthonormal
+#print axioms CFT.BerryWignerFrameChar.dirac_orthonormal_of_berry_frame_mul
+#print axioms CFT.BerryWignerFrameChar.berry_frame_characterization
+#print axioms CFT.BerryWignerFrameChar.berry_frame_gauge_unique
+#print axioms CFT.BerryWignerFrameChar.boost_frame_eq_of_sq
+#print axioms CFT.BerryWignerFrameChar.boostFrame_sq_and_form
+#print axioms CFT.BerryWignerFrameChar.boost_frame_unique
+#print axioms CFT.BerryWignerLorentz.boostFrame_hermitian
+#print axioms CFT.BerryWignerLorentz.boostFrameInv_hermitian
+#print axioms CFT.BerryWignerLorentz.boostFrame_det
+#print axioms CFT.BerryWignerLorentz.boostFrameInv_det
+#print axioms CFT.BerryWignerLorentz.momentumMat_hermitian
+#print axioms CFT.BerryWignerLorentz.lorentzAction_one
+#print axioms CFT.BerryWignerLorentz.lorentzAction_mul
+#print axioms CFT.BerryWignerLorentz.lorentzAction_hermitian
+#print axioms CFT.BerryWignerLorentz.det_lorentzAction_of_det_one
+#print axioms CFT.BerryWignerLorentz.restMat_det
+#print axioms CFT.BerryWignerLorentz.lorentzAction_boostFrame_rest
+#print axioms CFT.BerryWignerLorentz.momentumMat_det
+#print axioms CFT.BerryWignerLorentz.lorentzAction_rest_eq_iff
+#print axioms CFT.BerryWignerLorentz.lorentzAction_rest_eq_iff_exists_unitary
+#print axioms CFT.BerryWignerLorentz.lorentzAction_rest_and_det_eq_iff
+#print axioms CFT.BerryWignerLorentz.eq_boostFrame_of_pure_boost_lorentzAction
+#print axioms CFT.BerryWignerLorentz.wigner_rotation_of_lorentzAction
+#print axioms CFT.BerryWignerLorentz.normalized_diracBoostBlockUpper
+#print axioms CFT.BerryWignerLorentz.normalized_diracBoostBlockLower
+#print axioms CFT.BerryWignerLorentz.dirac_orthonormal_of_diracBoost_rest_frame
+#print axioms CFT.BerryWignerLorentz.berry_frame_characterization_of_diracBoost
 #print axioms CFT.Thermo.horizon_polar
 #print axioms CFT.Thermo.conical_period
 #print axioms CFT.Thermo.rn_slope
@@ -4265,11 +4513,96 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.Mini.dH_db
 #print axioms CFT.Mini.euler_iff_canonical
 #print axioms CFT.Mini.lagrangian_iff_canonical
+#print axioms CFT.ClaimAssemblyXV.xv5_invariant_regular_zero
+#print axioms CFT.ClaimAssemblyXV.xv7_neck_unique_and_invariant
+#print axioms CFT.ClaimAssemblyXV.xv8_reduced_density_eq_wave
+#print axioms CFT.ClaimAssemblyXV.xv8_reduced_density_zero_iff
+#print axioms CFT.ClaimAssemblyXV.xv9_graviton_mode
 #print axioms CFT.Singlets.antisym_sym_contract
 #print axioms CFT.Singlets.unit_mul_isometry
 #print axioms CFT.Singlets.left_invariant
 #print axioms CFT.Singlets.right_conjugates
 #print axioms CFT.Singlets.color_compensates
+#print axioms CFT.ConformalKilling.deriv_theta_eq_zero_of_theta_indep
+#print axioms CFT.ConformalKilling.eq_zero_of_continuous_of_sin_sq_mul_eq_zero
+#print axioms CFT.ConformalKilling.deriv_C_eta_eq_zero_of_theta_indep
+#print axioms CFT.ConformalKilling.deriv_C_chi_eq_zero_of_theta_indep
+#print axioms CFT.ConformalKilling.C_eq_C_zero_zero_theta_of_theta_indep
+#print axioms CFT.ConformalKilling.angular_eq_and_deriv_C_theta_eq_zero_of_theta_indep
+#print axioms CFT.ConformalKilling.exists_ck_and_const_C_of_theta_indep
+#print axioms CFT.ConformalKilling.exists_ck_of_theta_indep_of_C_eq_zero
+#print axioms CFT.ConformalKilling.isGeneralConformalKilling_rotation
+#print axioms CFT.ConformalKilling.exists_angular_component_not_excluded
+#print axioms CFT.ConformalKilling.actionOn_eq_ck_of_theta_indep
+#print axioms CFT.ConformalKilling.eq_of_constraintDeterminesW
+#print axioms CFT.ConformalKilling.existsUnique_W_of_constraintDeterminesW
+#print axioms CFT.ConformalKilling.conformal_killing_angular_assembly
+#print axioms CFT.ConformalKilling.theta_phi_indep_of_preservesSphericalAnsatz
+#print axioms CFT.ConformalKilling.preservesSphericalAnsatz_of_theta_phi_indep
+#print axioms CFT.ConformalKilling.preservesSphericalAnsatz_iff_theta_phi_indep
+#print axioms CFT.ConformalKilling.exists_ck_and_const_D_of_preservesSphericalAnsatz
+#print axioms CFT.ConformalKilling.exists_ck_of_preservesSphericalAnsatz_of_D_eq_zero
+#print axioms CFT.ConformalKilling.phiShiftInvariant_iff_phi_indep
+#print axioms CFT.ConformalKilling.deriv_phi_eq_zero_of_phiShiftInvariant
+#print axioms CFT.ConformalKilling.exists_phiShiftInvariant_not_theta_phi_indep
+#print axioms CFT.ConformalKilling.constraintPartialGraph_iff_unique
+#print axioms CFT.ConformalKilling.constraintDeterminesW_iff_existsUnique
+#print axioms CFT.ConformalKilling.constraintDeterminesW_of_unique_of_exists
+#print axioms CFT.ConformalKilling.constraintPartialGraph_of_constraintDeterminesW
+#print axioms CFT.ConformalKilling.exists_partialGraph_not_determinesW
+#print axioms CFT.ConformalKilling.constraintPartialGraph_linear_of_injective
+#print axioms CFT.ConformalKilling.constraintDeterminesW_linear_of_bijective
+#print axioms CFT.ConformalKilling.conformal_killing_ansatz_and_graph_assembly
+#print axioms CFT.ConformalKilling.bracket_eta_xi1
+#print axioms CFT.ConformalKilling.bracket_eta_xi2
+#print axioms CFT.ConformalKilling.bracket_xi1_xi2
+#print axioms CFT.ConformalKilling.sl2_bracket_relations
+#print axioms CFT.ConformalKilling.eq_cos_add_sin_of_second_deriv_add_self_eq_zero
+#print axioms CFT.ConformalKilling.eq_zero_of_continuous_of_sin_mul_eq_zero
+#print axioms CFT.ConformalKilling.hasDerivAt_ckA_eta
+#print axioms CFT.ConformalKilling.hasDerivAt_ckA_chi
+#print axioms CFT.ConformalKilling.hasDerivAt_ckB_eta
+#print axioms CFT.ConformalKilling.hasDerivAt_ckB_chi
+#print axioms CFT.ConformalKilling.isCK_ck
+#print axioms CFT.ConformalKilling.ckA_eq_combination
+#print axioms CFT.ConformalKilling.ckB_eq_combination
+#print axioms CFT.ConformalKilling.eq_zero_of_ckA_eq_zero
+#print axioms CFT.ConformalKilling.exists_ck_of_isCK
+#print axioms CFT.ConformalKilling.isCK_iff_exists_ck
+#print axioms CFT.ConformalKilling.exists_combination_of_isCK
+#print axioms CFT.ConformalKilling.phi_eq_deriv_A_eta
+#print axioms CFT.ConformalKilling.phiPhi_of_thetaTheta
+#print axioms CFT.ConformalKilling.isCK_iff_regularity_and_exists_phi_lie
+#print axioms CFT.ConformalKilling.isConformalKillingLie_ck
+#print axioms CFT.ConformalKilling.sl2Bracket_antisymm
+#print axioms CFT.ConformalKilling.sl2Bracket_jacobi
+#print axioms CFT.ConformalKilling.bracket_ckVF
+#print axioms CFT.ConformalKilling.altForm_eq_neg_coboundary
+#print axioms CFT.ConformalKilling.eq_altForm_of_isAlternatingBilinear
+#print axioms CFT.ConformalKilling.exists_coboundary_of_isAlternatingBilinear
+#print axioms CFT.ConformalKilling.splitMap_centralBracket
+#print axioms CFT.ConformalKilling.splitMap_neg_splitMap
+#print axioms CFT.ConformalKilling.central_extension_splits
+#print axioms CFT.ConformalKilling.conformal_killing_gauge_assembly
+#print axioms CFT.ConformalKilling.deriv_theta_eq_zero_of_theta_phi_indep
+#print axioms CFT.ConformalKilling.deriv_phi_eq_zero_of_theta_phi_indep
+#print axioms CFT.ConformalKilling.theta_phi_indep_of_deriv_eq_zero
+#print axioms CFT.ConformalKilling.deriv_C_eta_eq_zero_of_theta_phi_indep4
+#print axioms CFT.ConformalKilling.deriv_C_chi_eq_zero_of_theta_phi_indep4
+#print axioms CFT.ConformalKilling.deriv_D_eta_eq_zero_of_theta_phi_indep
+#print axioms CFT.ConformalKilling.deriv_D_chi_eq_zero_of_theta_phi_indep
+#print axioms CFT.ConformalKilling.C_eq_C_zero_zero_of_theta_phi_indep
+#print axioms CFT.ConformalKilling.D_eq_D_zero_zero_of_theta_phi_indep
+#print axioms CFT.ConformalKilling.angular_eq_and_deriv_C_theta_eq_zero_of_theta_phi_indep
+#print axioms CFT.ConformalKilling.theta_phi_eq_of_theta_phi_indep
+#print axioms CFT.ConformalKilling.C_eq_zero_and_D_const_of_theta_phi_indep
+#print axioms CFT.ConformalKilling.exists_ck_and_const_D_of_theta_phi_indep
+#print axioms CFT.ConformalKilling.exists_ck_and_const_D_of_deriv_eq_zero
+#print axioms CFT.ConformalKilling.exists_ck_of_theta_phi_indep_of_D_eq_zero
+#print axioms CFT.ConformalKilling.isGeneralConformalKilling4_rotation
+#print axioms CFT.ConformalKilling.exists_second_angular_component_not_excluded
+#print axioms CFT.ConformalKilling.actionOn4_eq_ck_of_theta_phi_indep
+#print axioms CFT.ConformalKilling.conformal_killing_second_angular_assembly
 #print axioms CFT.DiracDecisionConsequences.chiral_angle_unique_mod_pi
 #print axioms CFT.DiracDecisionConsequences.thetaPhase_ne_zero_all_chiral
 #print axioms CFT.DiracDecisionConsequences.thetaPhase_periodic
@@ -4418,6 +4751,20 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.EffectiveCouplingMatching.betaTilde_candidate_drifts
 #print axioms CFT.EffectiveCouplingMatching.betaTilde_shift_iff
 #print axioms CFT.EffectiveCouplingMatching.matching_assembly
+#print axioms CFT.GHY.log_saddlePartition
+#print axioms CFT.GHY.hasDerivAt_log_saddlePartition
+#print axioms CFT.GHY.entropyFromAction_eq_log_sub
+#print axioms CFT.GHY.schwarzschildSaddleAction_hasDerivAt
+#print axioms CFT.GHY.schwarzschild_entropy_eq
+#print axioms CFT.GHY.schwarzschild_entropy_area
+#print axioms CFT.GHY.rn_entropy_area
+#print axioms CFT.ThermoAssembly.ground_entropy_from_area_law
+#print axioms CFT.ThermoAssembly.ground_entropy_nonempty
+#print axioms CFT.ThermoAssembly.hawking_temperature_conical
+#print axioms CFT.ThermoAssembly.rn_hawking_temperature
+#print axioms CFT.ThermoAssembly.rn_extremal_temperature_zero
+#print axioms CFT.ThermoAssembly.rn_hawking_nonempty
+#print axioms CFT.ThermoAssembly.magnetic_euclidean_action
 #print axioms CFT.GHY.extrinsic_curvature
 #print axioms CFT.GHY.boundary_integrand
 #print axioms CFT.QG23Canonical.lagTopo_sub
@@ -4999,6 +5346,12 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.FixFW.double_comm_pi
 #print axioms CFT.FixFW.comm_pi_pi
 #print axioms CFT.FixFW.comm_comm_phi
+#print axioms CFT.FwBetaNeckAssembly.fw_two_steps
+#print axioms CFT.FwBetaNeckAssembly.double_comm_pi_sum
+#print axioms CFT.FwBetaNeckAssembly.beta_density_running
+#print axioms CFT.FwBetaNeckAssembly.cap_ratio_grows
+#print axioms CFT.FwBetaNeckAssembly.neck_h3_of_ricci
+#print axioms CFT.FwBetaNeckAssembly.neck_backreaction_shrinks
 #print axioms CFT.Quantum.GaugeCurvature.gaugeA_mul
 #print axioms CFT.Quantum.GaugeCurvature.gaugeA_comm_01
 #print axioms CFT.Quantum.GaugeCurvature.gaugeA_comm_12
@@ -5270,6 +5623,15 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.AlphaCompleteD.other_chirality_empty
 #print axioms CFT.AlphaCompleteD.exponent_condition
 #print axioms CFT.AlphaCompleteD.one_generation_from_twist
+#print axioms CFT.IXAssembly.ix15_neck_mode_dimension_characterization
+#print axioms CFT.IXAssembly.ix27_juttner_dominated_limit_and_q_coordinate
+#print axioms CFT.IXAssembly.ix29_exact_density_thermodynamics_at_saddle
+#print axioms CFT.IXAssembly.ix33_small_branch_preferred_and_stable
+#print axioms CFT.IXAssembly.ix33_landau_global_minima
+#print axioms CFT.IXAssembly.ix34_hedgehog_degree_from_jacobian
+#print axioms CFT.NeckExactAssembly.neck_exact_solution
+#print axioms CFT.NeckExactAssembly.neck_ricci_eigenvalues
+#print axioms CFT.NeckExactAssembly.neck_eym_components
 #print axioms CFT.NeckQuantum.neck_ricci
 #print axioms CFT.NeckQuantum.neck_H3
 #print axioms CFT.NeckQuantum.neck_curvature_invariants
@@ -5291,6 +5653,7 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.AlphaVI.T_pa_deriv
 #print axioms CFT.AlphaVI.constraint_conserved
 #print axioms CFT.AlphaVI.instanton_action
+#print axioms CFT.NeckWModeAssembly.neck_w_mode_mass_dimension
 #print axioms CFT.NiehYanCoupling.ny_quadratic_cancels
 #print axioms CFT.NiehYanCoupling.holst_quadratic_cross
 #print axioms CFT.NiehYanCoupling.cross_eq_zero_iff
@@ -5359,6 +5722,9 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.Phys2.domain_Ioi
 #print axioms CFT.Phys2.T_strictAnti
 #print axioms CFT.Phys2.stationary_unique
+#print axioms CFT.PhysInnerAssembly.standard_realization
+#print axioms CFT.PhysInnerAssembly.physical_inner_unique_of_classification
+#print axioms CFT.PhysInnerAssembly.physical_inner_unique_class
 #print axioms CFT.PhysInner.phys_inner_eq_integral
 #print axioms CFT.PhysInner.phys_normSq_eq_integral
 #print axioms CFT.PhysInner.phys_inner_pos_of_ne_zero
@@ -7041,6 +7407,7 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.Backreaction.cap_friedmann
 #print axioms CFT.Backreaction.continuity_radiation
 #print axioms CFT.Backreaction.esu_backreaction
+#print axioms CFT.QuantumStressAssembly.quantum_stress_backreaction
 #print axioms CFT.R3.r3asm_c0_ren_value
 #print axioms CFT.R3.r3asm_c0_ren_shift
 #print axioms CFT.R3.r3asm_c0_ren_is_qg5bC0
@@ -7105,6 +7472,16 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.R3.r3ren_phase_not_neg_one
 #print axioms CFT.R3.r3ren_shift_beta_seven_halves
 #print axioms CFT.R3.r3ren_total_beta_seven_halves
+#print axioms CFT.GHY.rn_f_deriv
+#print axioms CFT.GHY.rn_f'_deriv
+#print axioms CFT.GHY.rn_scalar_flat
+#print axioms CFT.GHY.rn_integrand
+#print axioms CFT.GHY.rn_integrand_is_ghy
+#print axioms CFT.GHY.rn_integrand_limit
+#print axioms CFT.GHY.rn_boundary_action
+#print axioms CFT.GHY.rn_int_inv_sq
+#print axioms CFT.GHY.rn_maxwell_volume
+#print axioms CFT.GHY.rn_euclidean_action
 #print axioms CFT.RNExtremalZero.rnF_at_rp
 #print axioms CFT.RNExtremalZero.rnF_eq_standard
 #print axioms CFT.RNExtremalZero.rnF_eq_standard_MQ
@@ -7159,6 +7536,12 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.RNLogDeriv.rnLogDeriv_mul_sub_tendsto_two
 #print axioms CFT.RNLogDeriv.wedge_correspondence_rn_logDeriv
 #print axioms CFT.RNLogDeriv.wedge_correspondence_rn_logDeriv_extremal
+#print axioms CFT.ReducedNeckAssembly.alpha_iff_el_coefficients_vanish
+#print axioms CFT.ReducedNeckAssembly.alpha_first_variation_boundary
+#print axioms CFT.ReducedNeckAssembly.spherical_reduction_density
+#print axioms CFT.ReducedNeckAssembly.neck_exact_iff
+#print axioms CFT.ReducedNeckAssembly.neck_solution_einstein
+#print axioms CFT.ReducedNeckAssembly.schwarzian_thermodynamics_normalized
 #print axioms CFT.Thermo.rn_temperature
 #print axioms CFT.Thermo.rn_period
 #print axioms CFT.Thermo.rn_temperature_pos
@@ -7203,6 +7586,9 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.S3Dirac.level_of
 #print axioms CFT.S3Dirac.decomp
 #print axioms CFT.S3Dirac.reduced_dirac_spectrum
+#print axioms CFT.S3Partition.partition_function_of_degeneracy
+#print axioms CFT.S3Partition.partition_function_tsum
+#print axioms CFT.S3Partition.partition_function_eq_one_iff
 #print axioms CFT.Z28d.resolvent_formula
 #print axioms CFT.Z28d.z28d_first
 #print axioms CFT.Z28d.z28d_second
@@ -7406,6 +7792,8 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.ThetaZero.zeta_shift_exists
 #print axioms CFT.ThetaZero.r3_value_not_even_integer
 #print axioms CFT.ThetaZero.ordering_shift_flips_phase
+#print axioms CFT.TolmanEhrenfest.tolman_temperature_of_conservation
+#print axioms CFT.TolmanEhrenfest.neck_tolman_temperature_of_conservation
 #print axioms CFT.Anomaly.beta_from_anomaly
 #print axioms CFT.Anomaly.kappa2_pos
 #print axioms CFT.Anomaly.rho_q_conserved
@@ -7787,6 +8175,15 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.Wigner.half_rotation_sq
 #print axioms CFT.Wigner.berry_fueter_gauge
 #print axioms CFT.Wigner.gauge_form
+#print axioms CFT.XI3Assembly.xi3_marginal_at_front_and_neck
+#print axioms CFT.XI6Lambda.xi6_lambda_form
+#print axioms CFT.XI6Lambda.xi6_temperature_min
+#print axioms CFT.XI6Lambda.xi6_temperature_monotone_large
+#print axioms CFT.XI6Lambda.xi6_phase_in_temperature
+#print axioms CFT.XIAssembly.xi2_extremal_lighter_and_neck_shrinks
+#print axioms CFT.XIAssembly.xi3_marginal_exactly_at_front_before_collapse
+#print axioms CFT.XIAssembly.xi4_higgs_neck_exact_and_stable
+#print axioms CFT.XIAssembly.xi6_hawking_page_phase_diagram
 #print axioms CFT.ZeroModeL2.rpow_between
 #print axioms CFT.ZeroModeL2.tan_half_bounds
 #print axioms CFT.ZeroModeL2.sin_bounds
@@ -7906,6 +8303,14 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.S5K.front_hits_center
 #print axioms CFT.S5K.curv_length
 #print axioms CFT.S5K.wgc_length
+#print axioms CFT.CapNeckAssembly.xii6_cap_testB_all_scales
+#print axioms CFT.CapNeckAssembly.xii6_neck_testB
+#print axioms CFT.CapNeckAssembly.xiii1_cap_neck_same_box
+#print axioms CFT.CapNeckAssembly.xiii1_neck_static_and_radius
+#print axioms CFT.CapNeckAssembly.xiii3_cap_iff_neck
+#print axioms CFT.CapNeckAssembly.xiii4A_full
+#print axioms CFT.CapNeckAssembly.xiii6_minisuperspace_general
+#print axioms CFT.CapNeckAssembly.xiii6_energy_nonpos
 #print axioms CFT.AlphaIntegrals.cap_constraint
 #print axioms CFT.AlphaIntegrals.neck_constraint
 #print axioms CFT.AlphaIntegrals.cap_r_deriv
@@ -7921,6 +8326,22 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.AlphaIntegrals.beta23_m1
 #print axioms CFT.AlphaIntegrals.beta23_m2
 #print axioms CFT.AlphaIntegrals.z28d_coefficient
+#print axioms CFT.ClaimAssemblyXV19.xv19_volume_determines_neck_length_unique
+#print axioms CFT.ClaimAssemblyXV19.xv19_static_multiplier_no_neck
+#print axioms CFT.ClaimAssemblyXV19.xv20_hedgehog_zero_iff_and_sign
+#print axioms CFT.ClaimAssemblyXV19.xv20_free_spectrum_pair
+#print axioms CFT.ClaimAssemblyXV19.xv20_j_half_eigenvalues
+#print axioms CFT.ClaimAssemblyXV19.xv21_cap_partner_tower
+#print axioms CFT.ClaimAssemblyXV19.xv21_tower_zero_iff
+#print axioms CFT.ClaimAssemblyXV19.xv24_shape_unimodular_shear
+#print axioms CFT.ClaimAssemblyXV19.xv24_shape_trace_free
+#print axioms CFT.ClaimAssemblyXV19.xv24_focusing_equality
+#print axioms CFT.ClaimAssemblyXV19.xv24_kn_area_minimum
+#print axioms CFT.ClaimAssemblyXV19.xv27_fermion_number_conservation
+#print axioms CFT.ClaimAssemblyXV19.xv27_dirac_constraint_propagation
+#print axioms CFT.ClaimAssemblyXV19.xv28_cone_coefficients
+#print axioms CFT.ClaimAssemblyXV19.xv28_temperature_iff
+#print axioms CFT.ClaimAssemblyXV19.xv28_second_law_area
 #print axioms CFT.AlphaCompleteA.H_a
 #print axioms CFT.AlphaCompleteA.H_pb
 #print axioms CFT.AlphaCompleteA.H_pa
@@ -7933,6 +8354,15 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.AlphaCompleteA.collapse_time
 #print axioms CFT.AlphaCompleteA.energy_inequality
 #print axioms CFT.AlphaCompleteA.energy_inequality'
+#print axioms CFT.ConformalEHDensity.sqrt_neg_det_conformal
+#print axioms CFT.ConformalEHDensity.eh_density_conformal_frame
+#print axioms CFT.ConformalEHDensity.eh_density_eq_neg_six_omega_box_sub
+#print axioms CFT.ConformalEHDensity.reduced_density_eq_lagrangian
+#print axioms CFT.ConformalFreeField.ym_density_conformal_invariant
+#print axioms CFT.ConformalFreeField.ym_density_independent_of_omega
+#print axioms CFT.ConformalFreeField.omega_energy_nonpos
+#print axioms CFT.ConformalFreeField.conformal_frame_separation
+#print axioms CFT.ConformalFreeField.cap_constraint_coupling
 #print axioms CFT.Conformal.cap_box
 #print axioms CFT.Conformal.neck_derivs
 #print axioms CFT.Conformal.neck_box
@@ -7980,6 +8410,69 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.DS.ds2_saturated
 #print axioms CFT.DS.ds2_friedmann
 #print axioms CFT.DS.ds2_neck_action
+#print axioms CFT.DumbbellC1Class.rp_sign_const
+#print axioms CFT.DumbbellC1Class.strictMono_or_strictAnti_of_rp_ne_zero
+#print axioms CFT.DumbbellC1Class.regular_or_singular
+#print axioms CFT.DumbbellC1Comp.component_spec
+#print axioms CFT.DumbbellC1Comp.component_unique
+#print axioms CFT.DumbbellC1Comp.component_eq_or_disjoint
+#print axioms CFT.DumbbellC1Comp.exists_singular_right
+#print axioms CFT.DumbbellC1Comp.exists_singular_left
+#print axioms CFT.DumbbellC1Comp.singular_interval_neck
+#print axioms CFT.DumbbellC1Comp.neck_gap
+#print axioms CFT.DumbbellC1Comp.neck_of_no_regular
+#print axioms CFT.DumbbellC1Comp.regular_component_classification
+#print axioms CFT.DumbbellC1Comp.pointwise_enumeration
+#print axioms CFT.DumbbellC1Comp.c1_solution_enumeration
+#print axioms CFT.DumbbellC1Comp.exists_solution_neck_length
+#print axioms CFT.DumbbellC1Env.mass_eq_of_ms_time_symm
+#print axioms CFT.DumbbellC1Env.flat_of_weyl_zero
+#print axioms CFT.DumbbellC1Env.circle_or_W_sq_eq_one
+#print axioms CFT.DumbbellC1Env.W_sq_eq_one_of_r_eq_zero
+#print axioms CFT.DumbbellC1Env.excluded_point_counterexample
+#print axioms CFT.DumbbellC1Env.cap_tangent_neck
+#print axioms CFT.DumbbellC1Env.neck_not_in_cap_family
+#print axioms CFT.DumbbellC1Env.const_solution_iff
+#print axioms CFT.DumbbellC1Env.hasDerivAt_of_sq
+#print axioms CFT.DumbbellC1Env.rp_hasDeriv_of_ne_zero
+#print axioms CFT.DumbbellC1Env.cap_candidate_hasDeriv
+#print axioms CFT.DumbbellC1Env.cap_candidate_deriv_hasDeriv
+#print axioms CFT.DumbbellC1Env.exists_sin_cos_of_sq_add_sq
+#print axioms CFT.DumbbellC1Env.regular_arc_eq_cap
+#print axioms CFT.DumbbellC1Env.singular_arc_const
+#print axioms CFT.DumbbellC1Glue.singular_set_isClosed
+#print axioms CFT.DumbbellC1Glue.regular_set_isOpen
+#print axioms CFT.DumbbellC1Glue.eq_at_left_endpoint
+#print axioms CFT.DumbbellC1Glue.eq_at_right_endpoint
+#print axioms CFT.DumbbellC1Glue.regular_arc_endpoint_values
+#print axioms CFT.DumbbellC1Glue.regular_interval_length_le
+#print axioms CFT.DumbbellC1Glue.not_regular_ray_right
+#print axioms CFT.DumbbellC1Glue.not_regular_ray_left
+#print axioms CFT.DumbbellC1Glue.adjacent_singular_eq
+#print axioms CFT.DumbbellC1Glue.departure_sign_right
+#print axioms CFT.DumbbellC1Glue.departure_sign_left
+#print axioms CFT.DumbbellC1Glue.capNeckCap_circle
+#print axioms CFT.DumbbellC1Glue.capNeckCap_eq_neck
+#print axioms CFT.DumbbellC1Glue.capNeckCap_hasDeriv
+#print axioms CFT.DumbbellC1Glue.capNeckCapDeriv_continuous
+#print axioms CFT.DumbbellC1Glue.not_hasDerivAt_rp_of_neck_right
+#print axioms CFT.DumbbellC1Seq.component_length_flip_cap
+#print axioms CFT.DumbbellC1Seq.components_order
+#print axioms CFT.DumbbellC1Seq.gap_neck_between_components
+#print axioms CFT.DumbbellC1Seq.glue_apply_left
+#print axioms CFT.DumbbellC1Seq.glue_apply_right
+#print axioms CFT.DumbbellC1Seq.glue_hasDeriv
+#print axioms CFT.DumbbellC1Seq.glue_continuous
+#print axioms CFT.DumbbellC1Seq.glue_solution
+#print axioms CFT.DumbbellC1Seq.neg_shift_solution
+#print axioms CFT.DumbbellC1Seq.cap_solution
+#print axioms CFT.DumbbellC1Seq.capNeckCap_solution
+#print axioms CFT.DumbbellC1Seq.exists_solution_neck_list_aux
+#print axioms CFT.DumbbellC1Seq.exists_isSolutionWithNecks_iff
+#print axioms CFT.DumbbellAssembly.circle_and_branch
+#print axioms CFT.DumbbellAssembly.cap_reaches_neck_point
+#print axioms CFT.DumbbellAssembly.w_deriv_jump_at_junction
+#print axioms CFT.DumbbellAssembly.collapse_before_half_period
 #print axioms CFT.Shape.cap_slope
 #print axioms CFT.Shape.cap_slope_ends
 #print axioms CFT.Shape.band_cap
@@ -8002,6 +8495,23 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.DS.ds_slope_disc
 #print axioms CFT.DS.ds_slope_real
 #print axioms CFT.DS.ds_branch
+#print axioms CFT.DumbbellC1.flat_eq_of_mass
+#print axioms CFT.DumbbellC1.circle_of_constraint_flat
+#print axioms CFT.DumbbellC1.flat_of_circle
+#print axioms CFT.DumbbellC1.circle_iff_flat
+#print axioms CFT.DumbbellC1.circle_forall_of_constraint
+#print axioms CFT.DumbbellC1.circle_and_branch_of_constraint
+#print axioms CFT.DumbbellC1.bounds_of_circle
+#print axioms CFT.DumbbellC1.rp_eq_zero_iff
+#print axioms CFT.DumbbellC1.abs_r_lt_of_rp_ne_zero
+#print axioms CFT.DumbbellC1.cap_family
+#print axioms CFT.DumbbellC1.neck_const
+#print axioms CFT.DumbbellC1.cap_hasDeriv
+#print axioms CFT.DumbbellC1.cos_hasDeriv
+#print axioms CFT.DumbbellC1.capNeck_circle
+#print axioms CFT.DumbbellC1.capNeck_hasDeriv
+#print axioms CFT.DumbbellC1.capNeckDeriv_continuous
+#print axioms CFT.DumbbellC1.capNeckDeriv_not_hasDeriv
 #print axioms CFT.S2.match_N
 #print axioms CFT.S2.match_b
 #print axioms CFT.S2.match_W
@@ -8244,6 +8754,7 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.HiggsNeck.hardy_pointwise
 #print axioms CFT.HiggsNeck.hardy_neck
 #print axioms CFT.HiggsNeck.no_growing_mode
+#print axioms CFT.HjWkb.hj_wkb_wdw_exact
 #print axioms CFT.HorizonValidatedStep.extraction_singular
 #print axioms CFT.HorizonValidatedStep.extraction_regular
 #print axioms CFT.HorizonValidatedStep.regularity_iff_extraction_zero
@@ -8304,6 +8815,8 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.L19eGenRef.extremal_logderiv
 #print axioms CFT.L19eGenRef.cap_mass_eq_half
 #print axioms CFT.S3M.min_mass_from_constraints
+#print axioms CFT.CapNeckAssembly.minisuperspaceEnergy_eq
+#print axioms CFT.CapNeckAssembly.xiii6_minisuperspace_assembly
 #print axioms CFT.FixNeck.jt_dt
 #print axioms CFT.FixNeck.jt_dtt
 #print axioms CFT.FixNeck.jt_dz
@@ -8365,6 +8878,7 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.Z9.ms_deriv
 #print axioms CFT.Z9.ms_increases
 #print axioms CFT.Z9.throat_trapped
+#print axioms CFT.NoKillingSpinorAssembly.no_killing_spinor_cap_assembly
 #print axioms CFT.Z44Cap.cap_unique
 #print axioms CFT.Z44Cap.kret_hasDeriv
 #print axioms CFT.Z44Cap.kret_deriv_ne
@@ -9117,6 +9631,13 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.Schwarzschild.schwarzschild_constraint_v
 #print axioms CFT.Schwarzschild.schwarzschild_mass
 #print axioms CFT.Schwarzschild.schwarzschild_vacuum
+#print axioms CFT.SemiclassicalThroat.semiclassical_quantization
+#print axioms CFT.SemiclassicalThroat.throat_mode_antiperiodic
+#print axioms CFT.SemiclassicalThroat.throat_mode_zeros
+#print axioms CFT.SemiclassicalThroat.throat_bf_oscillation
+#print axioms CFT.SemiclassicalThroat.two_n_casimir_separated
+#print axioms CFT.SemiclassicalThroat.no_superposition_pointwise
+#print axioms CFT.SemiclassicalThroat.periodic_antipodal
 #print axioms CFT.SF.sf_volume_rate
 #print axioms CFT.SF.sf_weight_volume
 #print axioms CFT.SF.sf_weight_area
@@ -9253,6 +9774,23 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.VIStatic.static_S3_impossible
 #print axioms CFT.VIStatic.tym_traceless
 #print axioms CFT.VIStatic.static_S3_YM_impossible
+#print axioms CFT.VIStaticCommRing.deriv_invU
+#print axioms CFT.VIStaticCommRing.ricDU_00
+#print axioms CFT.VIStaticCommRing.ricDU_11
+#print axioms CFT.VIStaticCommRing.ricDU_22
+#print axioms CFT.VIStaticCommRing.ricDU_33
+#print axioms CFT.VIStaticCommRing.rscDU
+#print axioms CFT.VIStaticCommRing.trace_einDU
+#print axioms CFT.VIStaticCommRing.rsc_static_S3U
+#print axioms CFT.VIStaticCommRing.tym_tracelessU
+#print axioms CFT.VIStaticCommRing.static_S3_impossible_comm
+#print axioms CFT.VIStaticCommRing.static_S3_YM_impossible_comm
+#print axioms CFT.SmoothBridge.isOpen_sphereChartDomain
+#print axioms CFT.SmoothBridge.pdOn_sinCoordOn
+#print axioms CFT.SmoothBridge.pdOn_cosCoordOn
+#print axioms CFT.SmoothBridge.static_S3_YM_impossible_smooth
+#print axioms CFT.UniformYM.sphaleron_linearization_coefficient
+#print axioms CFT.UniformYM.sphaleron_linearized_solution
 #print axioms CFT.AlphaIV.jump_const
 #print axioms CFT.AlphaIV.ruu_jump
 #print axioms CFT.AlphaIV.energy_deriv
@@ -10316,6 +10854,15 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.WedgeVacuum.wedgeConstraints_of_vacuum
 #print axioms CFT.WedgeVacuum.vacuumEvolution_iff
 #print axioms CFT.WedgeVacuum.vacuumConstraints_iff
+#print axioms CFT.WeylMassAssembly.weyl_mass_magnetic_self_energy_full
+#print axioms CFT.WeylMass.weyl_eq_three_N_div_r_sq_and_flat_iff
+#print axioms CFT.WeylMass.N_transport
+#print axioms CFT.XV28Assembly.xv28_radial_coordinate_deriv
+#print axioms CFT.XV28Assembly.xv28_euclidean_coefficients
+#print axioms CFT.XV28Assembly.xv28_smooth_period_unique
+#print axioms CFT.XV28Assembly.xv28_period_temperature_pos_iff
+#print axioms CFT.XV28Assembly.xv28_second_law_strict_iff
+#print axioms CFT.XV28Assembly.xv28_thermodynamics_assembly
 #print axioms CFT.Spherical.spherical_field_equations
 #print axioms CFT.Abelian.decomposition
 #print axioms CFT.Abelian.cross_zero_parallel
@@ -10364,6 +10911,10 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.BPS.bps_iff
 #print axioms CFT.BPS.susy_energy_nonneg
 #print axioms CFT.BPS.no_bf_violating_mode
+#print axioms CFT.BianchiFaradayCharge.faraday_two
+#print axioms CFT.BianchiFaradayCharge.faraday_three
+#print axioms CFT.BianchiFaradayCharge.charge_conservation_components
+#print axioms CFT.BianchiFaradayCharge.bianchi_faraday_charge_conservation
 #print axioms CFT.BridgeClock.on_hyperboloid
 #print axioms CFT.BridgeClock.dt_embedding
 #print axioms CFT.BridgeClock.dz_embedding
@@ -10398,6 +10949,41 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.BridgeTwist.system_reduce
 #print axioms CFT.BridgeTwist.zero_mode
 #print axioms CFT.BridgeTwist.localization
+#print axioms CFT.CanonicalQuantumFamous.xv12_mass_constraint_defect
+#print axioms CFT.CanonicalQuantumFamous.xv12_mass_eq_iff_combination
+#print axioms CFT.CanonicalQuantumFamous.xv12_H_of_mass_eq_Hx
+#print axioms CFT.CanonicalQuantumFamous.xv12_Hx_of_mass_eq_H
+#print axioms CFT.CanonicalQuantumFamous.xv13_mass_variable_constraint
+#print axioms CFT.CanonicalQuantumFamous.xv13_cap_constraints_iff
+#print axioms CFT.CanonicalQuantumFamous.xv13_neck_mixed_deriv
+#print axioms CFT.CanonicalQuantumFamous.xv15_birkhoff_slice_mass_F
+#print axioms CFT.CanonicalQuantumFamous.xv15_rn_mass_F
+#print axioms CFT.CanonicalQuantumFamous.xv16_jt_density_expansion
+#print axioms CFT.CanonicalQuantumFamous.xv17_rn_first_law_from_slope
+#print axioms CFT.CanonicalQuantumFamous.xv17_schwarzschild_temperature_from_slope
+#print axioms CFT.AssemblyVIIVIII.zero_modes_integer_charge
+#print axioms CFT.AssemblyVIIVIII.zero_modes_half_charge
+#print axioms CFT.AssemblyVIIVIII.zero_mode_other_not_L2
+#print axioms CFT.AssemblyVIIVIII.ellipsoid_cross_block_zero
+#print axioms CFT.AssemblyVIIVIII.convex_no_massless_internal
+#print axioms CFT.AssemblyVIIVIII.attractor_entropy_veff
+#print axioms CFT.AssemblyVIIVIII.witten_wzw_level_quarter
+#print axioms CFT.ClaimAssemblyX.cyclic_momentum_conserved
+#print axioms CFT.ClaimAssemblyX.wkb_eikonal_reduction
+#print axioms CFT.ClaimAssemblyX.color_charge_jump_zero
+#print axioms CFT.ClaimAssemblyX.closed_density_total_zero
+#print axioms CFT.ClaimAssemblyX.cap_equator_eq_neck_mass
+#print axioms CFT.ClaimAssemblyX10B13.yamabe_coefficient_sign_classification
+#print axioms CFT.ClaimAssemblyX10B13.cap_linear_integrability_chi_ode
+#print axioms CFT.ClaimAssemblyX10B13.twist_zero_mode_residual_localization
+#print axioms CFT.ClaimAssemblyX10B13.neck_temperature_acceleration_classification
+#print axioms CFT.ClaimAssemblyXIXII.xi7_higgs_cap_dichotomy
+#print axioms CFT.ClaimAssemblyXIXII.xi7b_ps_bogomolny_second_order
+#print axioms CFT.ClaimAssemblyXIXII.xi7b_ps_centre_W_limit
+#print axioms CFT.ClaimAssemblyXIXII.xi8_wgc_window_and_bounds
+#print axioms CFT.ClaimAssemblyXIXII.xii3_cap_selfdual_phase_modulus
+#print axioms CFT.ClaimAssemblyXIXII.xii4_neck_rotation_boost
+#print axioms CFT.ColorChargeAssembly.color_charge_conserved_at_junction
 #print axioms CFT.Chirality.jr_unique
 #print axioms CFT.Chirality.kink_plus
 #print axioms CFT.Chirality.kink_minus
@@ -10515,6 +11101,9 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.FixGauge.twist_charge
 #print axioms CFT.FixGauge.twist_zero_mode
 #print axioms CFT.FixGauge.twist_chirality
+#print axioms CFT.HyperchargeCommutantAssembly.commutes_Lk
+#print axioms CFT.HyperchargeCommutantAssembly.hypercharge_obstruction_so4
+#print axioms CFT.HyperchargeObstructionAssembly.hypercharge_left_obstruction
 #print axioms CFT.ID.id_bog1
 #print axioms CFT.ID.id_bog1_form
 #print axioms CFT.ID.id_bog2
@@ -10526,6 +11115,9 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.ID.id_inv_potential
 #print axioms CFT.ID.id_yamabe_k0
 #print axioms CFT.ID.id_Z_integral
+#print axioms CFT.JTNeck.xv16_neck_characterization
+#print axioms CFT.JTNeck.xv16_jt_neck_assembly
+#print axioms CFT.JTNeck.xv16_jt_linearization_error
 #print axioms CFT.LovelockAssembly.alternating_eq_zero_of_repeat
 #print axioms CFT.LovelockAssembly.alternating_eq_zero_of_lt
 #print axioms CFT.LovelockAssembly.gauss_bonnet_vanish_dim_le_four
@@ -10570,10 +11162,15 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.LovelockLinear.lovelock_linear_normalized
 #print axioms CFT.LovelockLinear.trace_linE_div_free
 #print axioms CFT.LovelockLinear.beta_free_of_gradR_zero
+#print axioms CFT.MagneticChargeAssembly.magnetic_charge_quantization
 #print axioms CFT.Maxwell.bianchi
 #print axioms CFT.Maxwell.first_variation
 #print axioms CFT.Maxwell.div_div_F
 #print axioms CFT.Maxwell.current_conserved
+#print axioms CFT.MaxwellCommRing.etaC_const
+#print axioms CFT.MaxwellCommRing.first_variation_comm
+#print axioms CFT.MaxwellCommRing.ELC_eq_of_four_mul
+#print axioms CFT.SmoothBridge.first_variation_smooth
 #print axioms CFT.Classical.eta_const
 #print axioms CFT.Classical.eta_const'
 #print axioms CFT.Classical.d_quarter
@@ -10589,6 +11186,18 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.Classical.hamilton
 #print axioms CFT.Classical.mass_shell
 #print axioms CFT.Classical.gauss_integral
+#print axioms CFT.MaxwellCommRing.gauss_comm
+#print axioms CFT.MaxwellCommRing.ampere_one_comm
+#print axioms CFT.MaxwellCommRing.ampere_two_comm
+#print axioms CFT.MaxwellCommRing.ampere_three_comm
+#print axioms CFT.MaxwellCommRing.maxwell_gauss_ampere_comm
+#print axioms CFT.SmoothBridge.maxwell_gauss_ampere_smooth
+#print axioms CFT.MaxwellCommRing.stress_divergence_comm
+#print axioms CFT.SmoothBridge.stress_divergence_smooth
+#print axioms CFT.SmoothBridge.stress_conserved_smooth
+#print axioms CFT.Classical.ampere_two
+#print axioms CFT.Classical.ampere_three
+#print axioms CFT.Classical.maxwell_gauss_ampere
 #print axioms CFT.Bundle.dirac_difference
 #print axioms CFT.Bundle.dirac_quantization
 #print axioms CFT.Bundle.curvature_N
@@ -10627,6 +11236,9 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.FixUnify.neck_ms_mass
 #print axioms CFT.FixUnify.witten_Ftr
 #print axioms CFT.FixUnify.color_charge_vanishes
+#print axioms CFT.SmoothBridge.perfect_fluid_continuity_euler_smooth
+#print axioms CFT.SmoothBridge.fluid_energy_smooth
+#print axioms CFT.SmoothBridge.fluid_euler_smooth
 #print axioms CFT.Fluid.d_eta
 #print axioms CFT.Fluid.divT_expand
 #print axioms CFT.Fluid.norm_deriv
@@ -10650,6 +11262,8 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.Charge.charge_formula
 #print axioms CFT.Charge.charge_components
 #print axioms CFT.Charge.generation_from_neutrality
+#print axioms CFT.SelfDualCapAssembly.xii3_curvature_eq_neg_normSq
+#print axioms CFT.SelfDualCapAssembly.xii3_cap_selfdual_headline
 #print axioms CFT.SelfDual.curvature_real
 #print axioms CFT.SelfDual.norm_c
 #print axioms CFT.SelfDual.friedmann_selfdual
@@ -10766,6 +11380,22 @@ import CFT.Unification.YangMillsVariation
 #print axioms CFT.WGC.wgc_lambda_eq
 #print axioms CFT.WGC.wgc_lambda_g
 #print axioms CFT.WGC.wgc_fl
+#print axioms CFT.XII4NeckAssembly.xii4_spin_only_monopole
+#print axioms CFT.XII4NeckAssembly.xii4_neck_rotation_boost_complete
+#print axioms CFT.XV12CanonicalMass.xv12_explicit_matter_mass_eq_iff_combination
+#print axioms CFT.XV12CanonicalMass.xv12_constraints_iff_mass_eq_and_momentum
+#print axioms CFT.XV12CanonicalMass.xv12_constraints_iff_mass_eq_and_hamiltonian
+#print axioms CFT.XV12CanonicalMass.xv12_x_independent_neck_match
+#print axioms CFT.XV15Assembly.xv15_matter_density_eq_zero
+#print axioms CFT.XV15Assembly.xv15_birkhoff_u_mass_const
+#print axioms CFT.XV15Assembly.xv15_slice_mass_const_F
+#print axioms CFT.XV15Assembly.xv15_rn_mass_const_F
+#print axioms CFT.XV17Assembly.xv17_F_factorization
+#print axioms CFT.XV17Assembly.xv17_mass_hasDerivAt
+#print axioms CFT.XV17Assembly.xv17_entropy_hasDerivAt
+#print axioms CFT.XV17Assembly.xv17_first_law_deriv_assembly
+#print axioms CFT.XV17Assembly.xv17_extremal_temperature
+#print axioms CFT.XV17Assembly.xv17_schwarzschild_first_law
 #print axioms CFT.IXYM.dF_cov
 #print axioms CFT.IXYM.Fa_antisym
 #print axioms CFT.IXYM.Fau_antisym

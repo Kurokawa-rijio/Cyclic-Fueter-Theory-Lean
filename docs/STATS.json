@@ -1,8 +1,8 @@
 {
-  "modules": 749,
-  "theorems": 9444,
-  "aliases": 579,
-  "audit_lines": 10023,
+  "modules": 834,
+  "theorems": 9938,
+  "aliases": 630,
+  "audit_lines": 10568,
   "audit": {
     "distribution": {
       "propext, Classical.choice, Quot.sound": 9694,
