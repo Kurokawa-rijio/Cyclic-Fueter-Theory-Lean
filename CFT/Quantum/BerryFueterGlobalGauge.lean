@@ -29,7 +29,7 @@ import CFT.Quantum.BerryWignerLorentzAction
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
-namespace CFT.BerryFueterForms
+namespace CFT.BerryFueterForms -- 2
 
 open Matrix CFT.Wigner
 open CFT.AlphaI_AW (sd σ σ1 σ2 σ3 crossv)
@@ -997,7 +997,7 @@ theorem star_exp (κ τ : ℝ) :
     star (Complex.exp (Complex.I * (κ : ℂ) * (τ : ℂ)))
       = Complex.exp (-(Complex.I * (κ : ℂ)) * (τ : ℂ)) := by
   have h := (Complex.exp_conj (Complex.I * (κ : ℂ) * (τ : ℂ))).symm
-  rw [map_mul, map_mul, Complex.conj_I, Complex.conj_ofReal, Complex.conj_ofReal, neg_mul] at h
+  rw [_root_.map_mul, _root_.map_mul, Complex.conj_I, Complex.conj_ofReal, Complex.conj_ofReal, neg_mul] at h
   exact h
 
 theorem circW_unitary (m ρ τ : ℝ) : circW m ρ τ * (circW m ρ τ)ᴴ = 1 := by

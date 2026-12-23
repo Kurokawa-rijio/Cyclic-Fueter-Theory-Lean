@@ -234,11 +234,20 @@ theorem piE_comm (k : Fin 3) (φ : F) :
     piE dd e a k * mulOp φ - mulOp φ * piE dd e a k = (-Complex.I) • mulOp (dd k φ) := by
   rw [piE_mul_mulOp, add_sub_cancel_left]
 
+theorem comm_smul_aux {R : Type*} [Ring R] [Algebra ℂ R] (c : ℂ) (p x y : R)
+    (h : p * x - x * p = c • y) : p * (c • x) - (c • x) * p = (c * c) • y := by
+  rw [mul_smul_comm, smul_mul_assoc, ← smul_sub, h, smul_smul]
+
 /-- [π_k, [π_k, φ]] = −∂_k∂_kφ -/
 theorem piE_double (k : Fin 3) (φ : F) :
     ff (piE dd e a k) (piE dd e a k) (mulOp φ) = -mulOp (dd k (dd k φ)) := by
-  rw [darwin_form, piE_comm, mul_smul_comm, smul_mul_assoc, ← smul_sub, piE_comm, smul_smul,
-    neg_mul_neg, Complex.I_mul_I, neg_one_smul]
+  have h := comm_smul_aux (-Complex.I) (piE dd e a k) (mulOp (dd k φ)) (mulOp (dd k (dd k φ)))
+    (piE_comm dd e a k (dd k φ))
+  have hI : -Complex.I * -Complex.I = -1 := by rw [neg_mul_neg, Complex.I_mul_I]
+  rw [darwin_form, piE_comm]
+  refine h.trans ?_
+  rw [hI]
+  exact neg_one_smul ℂ (mulOp (dd k (dd k φ)))
 
 /-- 磁場 B = ∇ × a -/
 noncomputable def magB : Fin 3 → F :=
@@ -321,8 +330,8 @@ theorem double_comm_static (hcomm : ∀ j k f, dd j (dd k f) = dd k (dd j f)) (�
     · exact spin_orbit_component dd e a hcomm 1 2 φ
     · exact spin_orbit_component dd e a hcomm 2 0 φ
     · exact spin_orbit_component dd e a hcomm 0 1 φ
-  rw [double_comm, h1, ← sdR_smul Complex.I, h2, sdR_smul (-2 : ℂ) (gradCross dd e a φ), dg_neg,
-    neg_smul, ← sub_eq_add_neg]
+  rw [double_comm, h1, ← sdR_smul Complex.I, h2, sdR_smul (-2 : ℂ) (gradCross dd e a φ), dg_neg]
+  module
 
 end Operators
 
@@ -381,6 +390,35 @@ theorem had3_second (O Z : A) (hbO : b * O = -(O * b)) (hbZ : b * Z = Z * b) (c 
   rw [add_right_comm (m • b) Z (c • O)]
   exact h
 
+/-- 2 回目の後の奇の部分（c² の係数） -/
+noncomputable def odd2 (c : ℂ) (b X Y : A) : A :=
+  even1 c b X Y * (odd1' b X Y c * b) - odd1' b X Y c * (even1 c b X Y * b)
+
+include hbb hbX hbY in
+/-- 2 回の変換をまとめたもの。K = m b + (1 回目の後の偶の部分) -/
+theorem fw_two_explicit (K : A) (c m : ℂ) (hc : 2 * m * c = 1) (hK : K = m • b + even1 c b X Y) :
+    had3 (c • (b * X)) (m • b + X + Y) = K + c • odd1' b X Y c + c ^ 3 • rem3 b X Y
+    ∧ had3 (c • (b * (c • odd1' b X Y c))) (K + c • odd1' b X Y c)
+        = K + c ^ 2 • odd2 c b X Y + c ^ 3 • rem3' c b (odd1' b X Y c) (even1 c b X Y)
+    ∧ b * K = K * b
+    ∧ b * odd1' b X Y c = -(odd1' b X Y c * b)
+    ∧ b * odd2 c b X Y = -(odd2 c b X Y * b) := by
+  have hbO := odd1_odd b X Y hbb hbX hbY c
+  have hbZ : b * even1 c b X Y = even1 c b X Y * b := even1_even b X Y hbb hbX hbY c
+  have h1 := had3_first b X Y hbb hbX hbY c m hc
+  have h2 := had3_second b hbb (odd1' b X Y c) (even1 c b X Y) hbO hbZ c m hc
+  rw [hK]
+  refine ⟨h1, h2, ?_, hbO, ?_⟩
+  · rw [mul_add, add_mul, hbZ, mul_smul_comm, smul_mul_assoc]
+  · rw [odd2]
+    generalize even1 c b X Y = Z at hbZ ⊢
+    generalize odd1' b X Y c = O at hbO ⊢
+    calc b * (Z * (O * b) - O * (Z * b)) = b * Z * O * b - b * O * Z * b := by noncomm_ring
+      _ = Z * b * O * b - -(O * b) * Z * b := by rw [hbZ, hbO]
+      _ = Z * (b * O) * b + O * (b * Z) * b := by noncomm_ring
+      _ = Z * -(O * b) * b + O * (Z * b) * b := by rw [hbZ, hbO]
+      _ = -((Z * (O * b) - O * (Z * b)) * b) := by noncomm_ring
+
 end Hadamard
 
 /-! ### (4) 静的な外場の Dirac の作用素とその FW 変換 -/
@@ -419,11 +457,7 @@ noncomputable def oddFW : Matrix (Fin 4) (Fin 4) (Module.End ℂ F) :=
 
 /-- 2 回目の変換の後の奇の部分（1/(2m)² の係数） -/
 noncomputable def oddFW2 : Matrix (Fin 4) (Fin 4) (Module.End ℂ F) :=
-  even1 (1 / (2 * m)) (beta4 (Module.End ℂ F)) (dirX (piE dd e a)) (pot4 e Φ)
-      * (oddFW dd e m a Φ * beta4 (Module.End ℂ F))
-    - oddFW dd e m a Φ
-      * (even1 (1 / (2 * m)) (beta4 (Module.End ℂ F)) (dirX (piE dd e a)) (pot4 e Φ)
-        * beta4 (Module.End ℂ F))
+  odd2 (1 / (2 * m)) (beta4 (Module.End ℂ F)) (dirX (piE dd e a)) (pot4 e Φ)
 
 /-- ブロック形の二重交換子：[X, [X, eΦ]] = e·diag([S, [S, Φ]], [S, [S, Φ]])、S = σ·π -/
 theorem dbl_dirX :
@@ -436,7 +470,9 @@ theorem dbl_dirX :
   generalize sdR (piE dd e a) = S
   generalize dg (mulOp Φ) = D
   have k : S * (S * D - D * S) - (S * D - D * S) * S
-      = S * (S * D) - (S * (D * S) + S * (D * S)) + D * (S * S) := by noncomm_ring
+      = S * (S * D) - (S * (D * S) + S * (D * S)) + D * (S * S) := by
+    simp only [mul_sub, sub_mul, mul_assoc]
+    abel
   rw [k]
   simp only [dbl, mul_smul_comm, smul_mul_assoc, off4_mul_diag4, diag4_mul_off4, off4_mul_off4,
     diag4_mul_diag4, diag4_add, diag4_sub, smul_add, smul_sub]
@@ -451,7 +487,8 @@ theorem evenFW_eq_even1 (hcomm : ∀ j k f, dd j (dd k f) = dd k (dd j f)) :
     rw [← mul_assoc, dirX_eq, off4_mul_off4, pauli_static dd e a hcomm, beta4_diag4]
   have h2 : dbl (dirX (piE dd e a)) (pot4 e Φ)
       = (-e) • diag4 (dg (mulOp (lap dd Φ)) + (2 : ℂ) • sdR (gradCross dd e a Φ)) := by
-    rw [dbl_dirX, double_comm_static dd e a hcomm Φ, ← neg_add', diag4_neg, smul_neg, neg_smul]
+    rw [dbl_dirX, double_comm_static dd e a hcomm Φ, ← neg_add', diag4_neg]
+    module
   have hc : e / (8 * m ^ 2) = (1 / (2 * m)) ^ 2 / 2 * e := by ring
   rw [evenFW, even1, h1, h2, hc]
   module
@@ -521,35 +558,11 @@ theorem v1_fw_headline (hcomm : ∀ j k f, dd j (dd k f) = dd k (dd j f)) (hm : 
         = -(oddFW dd e m a Φ * beta4 (Module.End ℂ F))
     ∧ beta4 (Module.End ℂ F) * oddFW2 dd e m a Φ
         = -(oddFW2 dd e m a Φ * beta4 (Module.End ℂ F)) := by
-  have hbb : beta4 (Module.End ℂ F) * beta4 (Module.End ℂ F) = 1 := beta4_sq
-  have hbX := beta4_dirX (piE dd e a)
-  have hbY := beta4_pot4 (F := F) e Φ
-  have hc := two_m_c m hm
-  have hbO : beta4 (Module.End ℂ F) * oddFW dd e m a Φ
-      = -(oddFW dd e m a Φ * beta4 (Module.End ℂ F)) :=
-    odd1_odd _ _ _ hbb hbX hbY (1 / (2 * m))
-  have hbZ : beta4 (Module.End ℂ F)
-        * even1 (1 / (2 * m)) (beta4 (Module.End ℂ F)) (dirX (piE dd e a)) (pot4 e Φ)
-      = even1 (1 / (2 * m)) (beta4 (Module.End ℂ F)) (dirX (piE dd e a)) (pot4 e Φ)
-        * beta4 (Module.End ℂ F) :=
-    even1_even _ _ _ hbb hbX hbY (1 / (2 * m))
-  have hK := evenFW_eq_even1 dd e m a Φ hcomm
-  have h1 := had3_first _ _ _ hbb hbX hbY (1 / (2 * m)) m hc
-  have h2 := had3_second _ hbb _ _ hbO hbZ (1 / (2 * m)) m hc
-  rw [← hK] at h1 h2
-  refine ⟨⟨hbb, hbX, hbY⟩, pauli_static dd e a hcomm, double_comm_static dd e a hcomm Φ, h1,
-    evenFW_eq dd e m a Φ hcomm, h2, ?_, hbO, ?_⟩
-  · rw [hK, mul_add, add_mul, hbZ, mul_smul_comm, smul_mul_assoc]
-  · rw [oddFW2]
-    generalize even1 (1 / (2 * m)) (beta4 (Module.End ℂ F)) (dirX (piE dd e a)) (pot4 e Φ) = Z
-      at hbZ ⊢
-    generalize oddFW dd e m a Φ = O at hbO ⊢
-    generalize beta4 (Module.End ℂ F) = b at hbZ hbO ⊢
-    calc b * (Z * (O * b) - O * (Z * b)) = b * Z * O * b - b * O * Z * b := by noncomm_ring
-      _ = Z * b * O * b - -(O * b) * Z * b := by rw [hbZ, hbO]
-      _ = Z * (b * O) * b + O * (b * Z) * b := by noncomm_ring
-      _ = Z * -(O * b) * b + O * (Z * b) * b := by rw [hbZ, hbO]
-      _ = -((Z * (O * b) - O * (Z * b)) * b) := by noncomm_ring
+  obtain ⟨h1, h2, h3, h4, h5⟩ := fw_two_explicit (beta4 (Module.End ℂ F)) (dirX (piE dd e a))
+    (pot4 e Φ) beta4_sq (beta4_dirX (piE dd e a)) (beta4_pot4 e Φ) (evenFW dd e m a Φ)
+    (1 / (2 * m)) m (two_m_c m hm) (evenFW_eq_even1 dd e m a Φ hcomm)
+  exact ⟨⟨beta4_sq, beta4_dirX (piE dd e a), beta4_pot4 e Φ⟩, pauli_static dd e a hcomm,
+    double_comm_static dd e a hcomm Φ, h1, evenFW_eq dd e m a Φ hcomm, h2, h3, h4, h5⟩
 
 /-- ℂ⁴ 値の関数 ψ への、作用素の行列の作用 -/
 noncomputable def act (T : Matrix (Fin 4) (Fin 4) (Module.End ℂ F)) (ψ : Fin 4 → F) : Fin 4 → F :=
@@ -607,6 +620,14 @@ noncomputable def smoothC : Subalgebra ℂ ((Fin 3 → ℝ) → ℂ) where
     show ∀ k : ℕ, ContDiff ℝ k (fun x => f x + g x)
     intro k
     exact (hf k).add (hg k)
+  one_mem' := by
+    show ∀ k : ℕ, ContDiff ℝ k (fun _ : Fin 3 → ℝ => (1 : ℂ))
+    intro k
+    exact contDiff_const
+  zero_mem' := by
+    show ∀ k : ℕ, ContDiff ℝ k (fun _ : Fin 3 → ℝ => (0 : ℂ))
+    intro k
+    exact contDiff_const
   algebraMap_mem' := by
     intro r
     show ∀ k : ℕ, ContDiff ℝ k (fun _ : Fin 3 → ℝ => r)
