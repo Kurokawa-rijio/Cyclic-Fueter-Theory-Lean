@@ -16,7 +16,7 @@ import CFT.Quantum.UniformEinsteinYangMills
 import Mathlib.Data.Complex.ExponentialBounds
 import Mathlib.Data.Real.Pi.Bounds
 
-namespace CFT.UniformEYM -- 一様な Einstein–Yang–Mills（見出し）
+namespace CFT.UniformEYM -- 一様な方向の見出しと線形化
 
 open Real Set Filter Topology
 
