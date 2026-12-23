@@ -272,6 +272,7 @@ import CFT.Quantum.AmbientThroatDerivation
 import CFT.Quantum.AreaRadiusDAlembert
 import CFT.Quantum.AreaRadiusTraceSolution
 import CFT.Quantum.AreaRadiusWaveEquation
+import CFT.Quantum.BerryFueterGlobalGauge
 import CFT.Quantum.BerryWignerConnectionDerivation
 import CFT.Quantum.BerryWignerFrameCharacterization
 import CFT.Quantum.BerryWignerHeadlineAssembly
@@ -347,6 +348,7 @@ import CFT.Quantum.FockCompletion
 import CFT.Quantum.FoldyWouthuysenExact
 import CFT.Quantum.FoldyWouthuysenExpansion
 import CFT.Quantum.FoldyWouthuysenSecond
+import CFT.Quantum.FoldyWouthuysenStaticField
 import CFT.Quantum.FwBetaNeckAssembly
 import CFT.Quantum.GaugeCurvature
 import CFT.Quantum.GaugeFieldRealization
