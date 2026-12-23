@@ -8,7 +8,7 @@
 -/
 import CFT.Quantum.S3DiracEigenfunctions
 
-namespace CFT.S3Op -- 全角運動量
+namespace CFT.S3Op -- 全角運動量（4）
 
 open Quaternion CFT.S3Dirac Matrix
 
@@ -123,6 +123,9 @@ noncomputable def dmL (lam : ℂ) : (Fin 3 → V4) × V4 →L[ℝ] V4 :=
           simp only [Pi.smul_apply, Complex.real_smul]
           ring1 }
 
+/-- 補題（軽）：`dmL` の値 -/
+theorem dmL_apply (lam : ℂ) (y : (Fin 3 → V4) × V4) : dmL lam y = dm lam y.1 y.2 := rfl
+
 /-- 1 階の微分までの組 (X_cψ, ψ)（定義） -/
 noncomputable def jet (ψ : S3 → V4) (p : S3) : (Fin 3 → V4) × V4 := (fun c => Xd c ψ p, ψ p)
 
@@ -139,7 +142,11 @@ theorem Xd_dirac (lam : ℂ) {ψ : S3 → V4} (h : Sm ψ) (a : Fin 3) (p : S3) :
     Xd a (dirac lam ψ) p = dm lam (fun c => Xd a (Xd c ψ) p) (Xd a ψ p) := by
   have hj : Xd a (jet ψ) p = (fun c => Xd a (Xd c ψ) p, Xd a ψ p) :=
     ((hasDerivAt_pi.mpr fun c => (h.xd c).at0 a p).prod (h.at0 a p)).deriv
-  exact (Xd_clm (jet_sm h) (dmL lam) a p).trans (congrArg (dmL lam) hj)
+  have e1 : dirac lam ψ = fun q => dmL lam (jet ψ q) := by
+    funext q
+    rw [dmL_apply]
+    rfl
+  rw [e1, Xd_clm (jet_sm h) (dmL lam), hj, dmL_apply]
 
 /-- 全角運動量 G_a = K_a + (σ_a + τ_a)/2（定義） -/
 noncomputable def Gop (a : Fin 3) (ψ : S3 → V4) (p : S3) : V4 := Kop a ψ p + mop a (ψ p)
@@ -216,6 +223,34 @@ theorem casimir_comm (lam : ℂ) {ψ : S3 → V4} (h : Sm ψ) (p : S3) :
   rw [e2, t2, t1, ← k 0, ← k 1, ← k 2]
   unfold casimir
   rw [Fin.sum_univ_three, one_smul, one_smul, one_smul, one_smul]
+
+/-- 補題（中）：G_a の線形性 -/
+theorem Gop_lin (a : Fin 3) (c d : ℂ) {ψ φ : S3 → V4} (h : Sm ψ) (k : Sm φ) (p : S3) :
+    Gop a (fun p => c • ψ p + d • φ p) p = c • Gop a ψ p + d • Gop a φ p := by
+  have t := Xd_add (h.clm (csm c)) (k.clm (csm d)) a p
+  rw [Xd_clm h (csm c), Xd_clm k (csm d)] at t
+  have t' : Xd a (fun p => c • ψ p + d • φ p) p = c • Xd a ψ p + d • Xd a φ p := t
+  have m : mop a (c • ψ p + d • φ p) = c • mop a (ψ p) + d • mop a (φ p) := by
+    unfold mop
+    rw [Matrix.mulVec_add, Matrix.mulVec_add, Matrix.mulVec_smul, Matrix.mulVec_smul, Matrix.mulVec_smul,
+      Matrix.mulVec_smul]
+    module
+  show (-(Complex.I / 2)) • Xd a (fun p => c • ψ p + d • φ p) p + mop a (c • ψ p + d • φ p)
+    = c • ((-(Complex.I / 2)) • Xd a ψ p + mop a (ψ p)) + d • ((-(Complex.I / 2)) • Xd a φ p + mop a (φ p))
+  rw [t', m]
+  module
+
+/-- 補題（中）：ΣG_a² の線形性 -/
+theorem casimir_lin (c d : ℂ) {ψ φ : S3 → V4} (h : Sm ψ) (k : Sm φ) (p : S3) :
+    casimir (fun p => c • ψ p + d • φ p) p = c • casimir ψ p + d • casimir φ p := by
+  have t : ∀ a, Gop a (Gop a (fun p => c • ψ p + d • φ p)) p = c • Gop a (Gop a ψ) p + d • Gop a (Gop a φ) p := by
+    intro a
+    have e1 : Gop a (fun p => c • ψ p + d • φ p) = fun q => c • Gop a ψ q + d • Gop a φ q :=
+      funext fun q => Gop_lin a c d h k q
+    rw [e1]
+    exact Gop_lin a c d (Gop_sm h a) (Gop_sm k a) p
+  unfold casimir
+  rw [Finset.sum_congr rfl fun a _ => t a, Finset.sum_add_distrib, Finset.smul_sum, Finset.smul_sum]
 
 /-! ### 一重項の塔の j -/
 

@@ -569,6 +569,7 @@ import CFT.Quantum.RotatingNeckGeometry
 import CFT.Quantum.RotatingNeckHeadline
 import CFT.Quantum.RotatingNeckKerrNewman
 import CFT.Quantum.S3DiracEigenfunctions
+import CFT.Quantum.S3DiracHeadline
 import CFT.Quantum.S3DiracMatrices
 import CFT.Quantum.S3DiracOperator
 import CFT.Quantum.S3DiracReduction

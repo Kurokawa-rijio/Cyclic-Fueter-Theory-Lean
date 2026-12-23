@@ -10,7 +10,7 @@
 import CFT.Quantum.S3DiracOperator
 import CFT.Quantum.S3LaplaceCompleteness
 
-namespace CFT.S3Op -- Dirac 作用素のスペクトル（3）
+namespace CFT.S3Op -- Dirac 作用素のスペクトル（4）
 
 open Quaternion CFT.S3Dirac Matrix
 
@@ -45,7 +45,8 @@ theorem mean_nu0 {u v : S3 → ℂ} (hu : Sm u) (hv : Sm v) : mean (nu0 u v) = 0
     linear_combination (Xd 1 v p) * Complex.I_sq
   rw [e1, mean_add ((Sm.cmul _ (hu.xd 2)).add (Sm.cmul _ (hv.xd 0))).continuous (Sm.cmul _ (hv.xd 1)).continuous,
     mean_add (Sm.cmul _ (hu.xd 2)).continuous (Sm.cmul _ (hv.xd 0)).continuous, mean_cmul, mean_cmul, mean_cmul,
-    mean_Xd hu, mean_Xd hv, mean_Xd hv, mul_zero, mul_zero, mul_zero, add_zero, add_zero]
+    mean_Xd hu, mean_Xd hv, mean_Xd hv]
+  simp only [mul_zero, add_zero]
 
 /-- 補題（中）：mean (N(u, v)) = 0（下の成分） -/
 theorem mean_nu1 {u v : S3 → ℂ} (hu : Sm u) (hv : Sm v) : mean (nu1 u v) = 0 := by
@@ -55,7 +56,8 @@ theorem mean_nu1 {u v : S3 → ℂ} (hu : Sm u) (hv : Sm v) : mean (nu1 u v) = 0
     linear_combination (-Xd 1 u p) * Complex.I_sq
   rw [e1, mean_add ((Sm.cmul _ (hu.xd 0)).add (Sm.cmul _ (hu.xd 1))).continuous (Sm.cmul _ (hv.xd 2)).continuous,
     mean_add (Sm.cmul _ (hu.xd 0)).continuous (Sm.cmul _ (hu.xd 1)).continuous, mean_cmul, mean_cmul, mean_cmul,
-    mean_Xd hu, mean_Xd hu, mean_Xd hv, mul_zero, mul_zero, mul_zero, add_zero, add_zero]
+    mean_Xd hu, mean_Xd hu, mean_Xd hv]
+  simp only [mul_zero, add_zero]
 
 /-- 定理（重）：N(u, v) = (μ − 3/2)(u, v) で、μ がどの ±(n + 3/2) とも違えば u = v = 0 -/
 theorem nu_eigen_zero {u v : S3 → ℂ} (hu : Sm u) (hv : Sm v) (μ : ℂ) (h0 : ∀ p, nu0 u v p = (μ - 3 / 2) * u p)

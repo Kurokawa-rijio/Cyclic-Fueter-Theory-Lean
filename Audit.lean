@@ -572,6 +572,7 @@ import CFT.Quantum.RotatingNeckGeometry
 import CFT.Quantum.RotatingNeckHeadline
 import CFT.Quantum.RotatingNeckKerrNewman
 import CFT.Quantum.S3DiracEigenfunctions
+import CFT.Quantum.S3DiracHeadline
 import CFT.Quantum.S3DiracMatrices
 import CFT.Quantum.S3DiracOperator
 import CFT.Quantum.S3DiracReduction
@@ -9836,6 +9837,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.S3Op.cap_sq_singlet
 #print axioms CFT.S3Op.cap_half_block
 #print axioms CFT.S3Op.lap_zf
+#print axioms CFT.S3Op.free_spectrum_iff
+#print axioms CFT.S3Op.hedgehog_level
+#print axioms CFT.S3Op.cap_solution
+#print axioms CFT.S3Op.xv20_headline
 #print axioms CFT.S3Op.sgm0
 #print axioms CFT.S3Op.sgm1
 #print axioms CFT.S3Op.sgm2
@@ -9912,12 +9917,15 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.S3Op.dm_mop2
 #print axioms CFT.S3Op.dm_mop
 #print axioms CFT.S3Op.mopL_apply
+#print axioms CFT.S3Op.dmL_apply
 #print axioms CFT.S3Op.jet_sm
 #print axioms CFT.S3Op.Xd_dirac
 #print axioms CFT.S3Op.Gop_sm
 #print axioms CFT.S3Op.Xd_Gop
 #print axioms CFT.S3Op.Gop_comm
 #print axioms CFT.S3Op.casimir_comm
+#print axioms CFT.S3Op.Gop_lin
+#print axioms CFT.S3Op.casimir_lin
 #print axioms CFT.S3Op.mop_singlet
 #print axioms CFT.S3Op.Gop_tower
 #print axioms CFT.S3Op.Kop_sq
