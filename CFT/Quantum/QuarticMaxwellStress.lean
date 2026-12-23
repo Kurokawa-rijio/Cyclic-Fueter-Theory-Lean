@@ -7,7 +7,7 @@
   磁荷の場 F_θφ = P sin θ（ポテンシャル A_φ = −P cos θ）を球対称の計量
   −N²dt² + A²dr² + r²dΩ² の上に置くと F² = 2P²/r⁴ で、応力は対角になる。
   場の方程式 ∂_i(√(−g)(1 − 8αF²)F^{ij}) = 0 は、括弧の中の零でない成分
-  （θφ と φθ）が θ と φ によらないことから成り立つ（`maxwell_density`）。
+  （θφ と φθ）が θ と φ によらないことから成り立つ（`maxwell_density`・`maxwell_divergence`）。
 -/
 import CFT.Geometry.DiagonalMetricCurvature
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
@@ -293,5 +293,32 @@ theorem maxwell_density (α N A r s P : ℝ) (hr : r ≠ 0) (hs : s ≠ 0) (i j 
     | (simp [magF, sphH]; done)
     | exact key
     | exact key'
+
+/-- 場の方程式（定理・中）：∂_i(√(−g)(1 − 8αF²)F^{ij}) = 0 を実際の微分で書いたもの。
+    場は t, φ によらないので、r の向きの微分と θ の向きの微分がそれぞれ 0 であることを示す。
+    仮定：r > 0、sin θ ≠ 0 -/
+theorem maxwell_divergence (α P : ℝ) (N A : ℝ → ℝ) {r θ : ℝ} (hr : 0 < r) (hθ : sin θ ≠ 0) (j : Fin 4) :
+    deriv (fun y => N y * A y * y ^ 2 * sin θ
+        * ((1 - 8 * α * Fsq (diagInv (sphH (N y) (A y) y (sin θ))) (magF P (sin θ)))
+          * upF (diagInv (sphH (N y) (A y) y (sin θ))) (magF P (sin θ)) 1 j)) r = 0 ∧
+    deriv (fun t => N r * A r * r ^ 2 * sin t
+        * ((1 - 8 * α * Fsq (diagInv (sphH (N r) (A r) r (sin t))) (magF P (sin t)))
+          * upF (diagInv (sphH (N r) (A r) r (sin t))) (magF P (sin t)) 2 j)) θ = 0 := by
+  constructor
+  · have hev : (fun y => N y * A y * y ^ 2 * sin θ
+        * ((1 - 8 * α * Fsq (diagInv (sphH (N y) (A y) y (sin θ))) (magF P (sin θ)))
+          * upF (diagInv (sphH (N y) (A y) y (sin θ))) (magF P (sin θ)) 1 j)) =ᶠ[nhds r]
+        fun _ => (0 : ℝ) := by
+      filter_upwards [Ioi_mem_nhds hr] with y hy
+      rw [maxwell_density α (N y) (A y) y (sin θ) P (ne_of_gt hy) hθ 1 j]
+      fin_cases j <;> rfl
+    rw [hev.deriv_eq, deriv_const]
+  · have hev : (fun t => N r * A r * r ^ 2 * sin t
+        * ((1 - 8 * α * Fsq (diagInv (sphH (N r) (A r) r (sin t))) (magF P (sin t)))
+          * upF (diagInv (sphH (N r) (A r) r (sin t))) (magF P (sin t)) 2 j)) =ᶠ[nhds θ]
+        fun _ => magF (N r * A r * (1 - 8 * α * (2 * P ^ 2 / r ^ 4)) * P / r ^ 2) 1 2 j := by
+      filter_upwards [continuous_sin.continuousAt.eventually_ne hθ] with t ht
+      exact maxwell_density α (N r) (A r) r (sin t) P hr.ne' ht 2 j
+    rw [hev.deriv_eq, deriv_const]
 
 end CFT.QuarticMaxwell

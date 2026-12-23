@@ -208,7 +208,7 @@ theorem ymRes_table {S : Set ℝ} (hS : IsOpen S) {N A R : ℝ → ℝ} (W u f :
       -mul_eq_mul_left_iff, -mul_eq_mul_right_iff, -neg_inj] <;> ring1
 
 /-- Yang–Mills 方程式（定理・中）：すべての角度・すべての成分 ⇔ W の式と Gauss の法則。
-    仮定：S は開集合で、その上で N, A, R ≠ 0 -/
+    仮定：S は開集合で、その上で N, A, R ≠ 0。微分は `deriv` なので、滑らかな場に対して意味をもつ -/
 theorem ym_iff {S : Set ℝ} (hS : IsOpen S) {N A R : ℝ → ℝ} (W u f : ℝ → ℝ)
     (hN : ∀ y ∈ S, N y ≠ 0) (hA : ∀ y ∈ S, A y ≠ 0) (hR : ∀ y ∈ S, R y ≠ 0) {x : ℝ} (hx : x ∈ S) :
     (∀ θ, sin θ ≠ 0 → ∀ a j, ymRes N A R W u f x θ a j = 0) ↔
@@ -424,7 +424,7 @@ theorem pontryagin_dyon (W Wx u ux s c : ℝ) :
   ring1
 
 /-- E·B の係数（定理・中）：W = 0 で電荷 Q のとき、l²E·B = x·pq/R⁴（x = e^{2φ}、p = l、q = lQ）。
-    E·B = (1/8)εFF/√(−g)。仮定：N, A, R, sin θ ≠ 0 -/
+    ここでは E·B を (1/8)εFF/√(−g)（E_i = F_{0i} の約束）と書く。E_i = F_{i0} の約束では符号が逆になる。仮定：N, A, R, sin θ ≠ 0 -/
 theorem dyon_EB (l Q N A R φ u ux s c : ℝ) (hN : N ≠ 0) (hA : A ≠ 0) (hR : R ≠ 0) (hs : s ≠ 0)
     (hQ : exp (-(2 * φ)) * R ^ 2 * ux / (N * A) = Q) :
     l ^ 2 * (pontryagin (dyF 0 0 u ux s c) / (N * A * R ^ 2 * s))

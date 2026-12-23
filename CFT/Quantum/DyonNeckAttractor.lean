@@ -460,7 +460,7 @@ theorem bf_violated (y : ℝ) :
     (2) dyon の首 AdS₂(L) × S²(h) が場の方程式を全部みたす ⇔ x = p/q、h² = 2pq、L = h（電荷は l|Q|）。
     (3) そのような首が実際にある：E = 1/h²。電荷は q、(h²E)² = 1。
     (4) その首の W のゆらぎは (ρ²w′)′ = (−1 − y²)w、y = h²E。m²ℓ² = −1 − y² = −2 < −1/4 で、
-        BF 限界の破れは残る（`bf_violated`：実の指数がなく、振動する解の零点が集積する）。
+        BF 限界の破れは残る（増大するモードは示していない。`bf_violated`：実の指数がなく、振動する解の零点が集積する）。
     (5) l²E·B = x·pq/h⁴ = 1/(4q²) ≠ 0。
     V がディラトンの方程式と応力から出ることは `dilaton_effective_potential`・`source_effective_potential`、
     Yang–Mills の 12 成分の計算は `ym_iff`。仮定：l, q > 0 -/

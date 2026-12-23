@@ -9,7 +9,10 @@
   極限（f = f′ = 0）の半径 h では p² = h² + 5k/h⁴、m = h + 2k/h⁵ で、
     f(r) = (r − h)² (h⁵r⁴ − k(4r³ + 3hr² + 2h²r + h³)) / (h⁵r⁶)
   と因数分解できる。27α < 8π²G²P² なら極限解が存在し、r > h で f > 0。
-  m < p（穏やかな WGC）も h < p（首が細くなる）も α > 0 とちょうど同値。
+  この h は外側の極限点（h⁶ > 10k）で、ただ一つ（`outer_extremal_unique`）。
+  そこでは m < p（穏やかな WGC）も h < p（首が細くなる）も α > 0 とちょうど同値。
+  α > 0 では内側（h⁶ < 10k）にも f = f′ = 0 の点があるが、そのすぐ外で f < 0 なので
+  外の地平線ではない。内側の点では h⁶ < 4k のとき m > p になる（`inner_extremal_heavier`）。
 
   m は長さの次元の質量（m = G × 遠方で読む質量）、p は長さの次元の磁荷。単位は c = 1。
 -/
@@ -586,8 +589,8 @@ theorem near_horizon (k : ℝ) {h : ℝ} (hh : 0 < h) :
     (1) 磁荷 P の静的球対称解は f = 1 − 2m/r + p²/r² − k/r⁶ だけ（p² = 4πGP²、k = 2αp⁴/(5πG)）。
     (2) 27α < 8π²G²P² なら極限解が存在する：f(h) = f′(h) = 0（⇔ m = M(r) の臨界点）、
         p² = h² + 5k/h⁴、m = h + 2k/h⁵、r > h で f > 0、N = √f・A = 1/√f は実際の解、
-        遠方の質量は m、首は S²(h) と AdS₂（曲率の大きさ (h⁶ − 10k)/h⁸ > 0）。
-    (3) m < p ⇔ α > 0、h < p ⇔ α > 0、m = p ⇔ α = 0。
+        遠方の質量は m、f/(r − h)² → (h⁶ − 10k)/h⁸ > 0（この極限から首の AdS₂ の曲率を読む）。
+    (3) その外側の極限解で m < p ⇔ α > 0、h < p ⇔ α > 0、m = p ⇔ α = 0。
     仮定：G, P > 0。応力が作用の変分であることは `stress_from_action` -/
 theorem xi2_headline (G P α : ℝ) (hG : 0 < G) (hP : 0 < P)
     (hα : 27 * α < 8 * π ^ 2 * G ^ 2 * P ^ 2) :
@@ -660,5 +663,62 @@ theorem xi2_headline (G P α : ℝ) (hG : 0 < G) (hP : 0 < P)
       rwa [hpp] at hx
     · have hn := near_horizon (kOf G α P) hh
       rwa [← hcrit] at hn
+
+/-- 外側の極限点の一意性（定理・中）：同じ p² と k に対して、p² = h² + 5k/h⁴ かつ 10k < h⁶ をみたす
+    h > 0 はただ一つ。x = h² の関数 x³ − p²x² が x > (2/3)p² で増えることによる -/
+theorem outer_extremal_unique (p2 k h h' : ℝ) (hh : 0 < h) (hh' : 0 < h')
+    (e : p2 = h ^ 2 + 5 * k / h ^ 4) (e' : p2 = h' ^ 2 + 5 * k / h' ^ 4)
+    (hk : 10 * k < h ^ 6) (hk' : 10 * k < h' ^ 6) : h = h' := by
+  have hx : 0 < h ^ 2 := pow_pos hh 2
+  have hy : 0 < h' ^ 2 := pow_pos hh' 2
+  have c : p2 * h ^ 4 = h ^ 6 + 5 * k := by
+    rw [e, add_mul, div_mul_cancel₀ _ (pow_pos hh 4).ne']; ring1
+  have c' : p2 * h' ^ 4 = h' ^ 6 + 5 * k := by
+    rw [e', add_mul, div_mul_cancel₀ _ (pow_pos hh' 4).ne']; ring1
+  have b : 2 * p2 < 3 * h ^ 2 := by
+    refine lt_of_mul_lt_mul_right ?_ (pow_pos hh 4).le
+    have e1 : 2 * p2 * h ^ 4 = 2 * h ^ 6 + 10 * k := by linear_combination 2 * c
+    have e2 : 3 * h ^ 2 * h ^ 4 = 3 * h ^ 6 := by ring1
+    rw [e1, e2]; linarith
+  have b' : 2 * p2 < 3 * h' ^ 2 := by
+    refine lt_of_mul_lt_mul_right ?_ (pow_pos hh' 4).le
+    have e1 : 2 * p2 * h' ^ 4 = 2 * h' ^ 6 + 10 * k := by linear_combination 2 * c'
+    have e2 : 3 * h' ^ 2 * h' ^ 4 = 3 * h' ^ 6 := by ring1
+    rw [e1, e2]; linarith
+  have hfac : (h ^ 2 - h' ^ 2)
+      * (h ^ 4 + h ^ 2 * h' ^ 2 + h' ^ 4 - p2 * (h ^ 2 + h' ^ 2)) = 0 := by
+    linear_combination c' - c
+  have hpos : 0 < h ^ 4 + h ^ 2 * h' ^ 2 + h' ^ 4 - p2 * (h ^ 2 + h' ^ 2) := by
+    have q1 := mul_pos hx (sub_pos.2 b)
+    have q2 := mul_pos hy (sub_pos.2 b')
+    have q3 := mul_pos hx (sub_pos.2 b')
+    have q4 := mul_pos hy (sub_pos.2 b)
+    have id : 4 * (h ^ 4 + h ^ 2 * h' ^ 2 + h' ^ 4 - p2 * (h ^ 2 + h' ^ 2))
+        = h ^ 2 * (3 * h ^ 2 - 2 * p2) + h' ^ 2 * (3 * h' ^ 2 - 2 * p2)
+          + h ^ 2 * (3 * h' ^ 2 - 2 * p2) + h' ^ 2 * (3 * h ^ 2 - 2 * p2)
+          + (h ^ 2 - h' ^ 2) ^ 2 := by ring1
+    have q5 := sq_nonneg (h ^ 2 - h' ^ 2)
+    linarith
+  have h2 : h ^ 2 = h' ^ 2 := sub_eq_zero.1 ((mul_eq_zero.1 hfac).resolve_right hpos.ne')
+  have h3 : (h - h') * (h + h') = 0 := by linear_combination h2
+  exact sub_eq_zero.1 ((mul_eq_zero.1 h3).resolve_right (add_pos hh hh').ne')
+
+/-- 内側の極限点（定理・中）：k > 0 で h⁶ < 4k の極限点では m > p。
+    見出しの m < p は外側の極限点（10k < h⁶）の主張であることを示す。仮定：h, p > 0 -/
+theorem inner_extremal_heavier (p k h : ℝ) (hh : 0 < h) (hp : 0 < p) (hk : 0 < k) (hin : h ^ 6 < 4 * k)
+    (hcrit : p ^ 2 = h ^ 2 + 5 * k / h ^ 4) : p < h + 2 * k / h ^ 5 := by
+  have hm : 0 < h + 2 * k / h ^ 5 := by positivity
+  have hsq : (h + 2 * k / h ^ 5) ^ 2 - p ^ 2 = k * ((4 * k - h ^ 6) / h ^ 10) := by
+    rw [hcrit]
+    have := hh.ne'
+    field_simp
+    ring1
+  have hpos : 0 < k * ((4 * k - h ^ 6) / h ^ 10) :=
+    mul_pos hk (div_pos (by linarith) (pow_pos hh 10))
+  rw [← hsq] at hpos
+  have e : (h + 2 * k / h ^ 5) ^ 2 - p ^ 2
+      = (h + 2 * k / h ^ 5 - p) * (h + 2 * k / h ^ 5 + p) := by ring1
+  rw [e] at hpos
+  exact sub_pos.1 ((mul_pos_iff_of_pos_right (add_pos hm hp)).1 hpos)
 
 end CFT.QuarticMaxwell

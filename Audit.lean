@@ -4344,6 +4344,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Index.XV_26_phase_portrait
 #print axioms CFT.Index.XII_8_finite_eigen
 #print axioms CFT.Index.II_4_jet_classification
+#print axioms CFT.Index.XI_2_action_to_neck
+#print axioms CFT.Index.XI_5_neck_field_equations
 #print axioms CFT.BridgeQ.bridgeQ_conserved
 #print axioms CFT.BridgeQ.cap_Q_zero
 #print axioms CFT.BridgeQ.neck_Q
@@ -8730,6 +8732,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.QuarticMaxwell.mass_at_infinity
 #print axioms CFT.QuarticMaxwell.near_horizon
 #print axioms CFT.QuarticMaxwell.xi2_headline
+#print axioms CFT.QuarticMaxwell.outer_extremal_unique
+#print axioms CFT.QuarticMaxwell.inner_extremal_heavier
 #print axioms CFT.QuarticMaxwell.sum4_swap
 #print axioms CFT.QuarticMaxwell.bil_symm
 #print axioms CFT.QuarticMaxwell.contr_add
@@ -8745,6 +8749,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.QuarticMaxwell.Fsq_mag
 #print axioms CFT.QuarticMaxwell.stress_mag
 #print axioms CFT.QuarticMaxwell.maxwell_density
+#print axioms CFT.QuarticMaxwell.maxwell_divergence
 #print axioms CFT.R3.r3asm_c0_ren_value
 #print axioms CFT.R3.r3asm_c0_ren_shift
 #print axioms CFT.R3.r3asm_c0_ren_is_qg5bC0

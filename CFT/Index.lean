@@ -5,6 +5,8 @@
   別名は元の定理とまったく同じ主張をもつ(新しい仮定は加えない)。
 -/
 import CFT.Quantum.SphericalReductionDerivation
+import CFT.Quantum.QuarticMaxwellBlackHole
+import CFT.Quantum.DyonNeckAttractor
 import CFT.Quantum.DiracSphereReduction
 import CFT.Unification.RepresentationIrreducibility
 import CFT.Foundations.OdeWellPosedness
@@ -2663,5 +2665,11 @@ alias XII_8_finite_eigen := CFT.RemainingSteps.xii8_finite_eigen_assembly
 
 /-- II.4(部（主張が強い）):Codazzi 形式ジェットの分類 `CFT.RemainingSteps.ii4_jet_classification_assembly`。留保:ジェットを実際の枠へ積分する段は含めない -/
 alias II_4_jet_classification := CFT.RemainingSteps.ii4_jet_classification_assembly
+
+/-- XI.2(完（連言）):F⁴ つきの作用から極限の首まで `CFT.QuarticMaxwell.xi2_headline`。h は外側の極限点 -/
+alias XI_2_action_to_neck := CFT.QuarticMaxwell.xi2_headline
+
+/-- XI.5(完（連言）):dyon の首の場の方程式とアトラクター `CFT.DyonNeck.xi5_headline`。アノマリーの式は外部 -/
+alias XI_5_neck_field_equations := CFT.DyonNeck.xi5_headline
 
 end CFT.Index
