@@ -10,6 +10,8 @@
   2. W = r′ なら、静的な解（E = 0）は u = c r、v = c′/r に限る（`static_solution`）。
   3. ダンベル（帽子・首・帽子、`TwistDumbbellExample`）では、m = W/r は左の帽子で正、首で 0、右の帽子で負。
      ゼロモード u = r は首の上で最大値 1 をとり、その上で定数、帽子では 1 より小さい（`dumbbell_mass_and_mode`）。
+  帽子の準位は、両方の極で正則な（S³ 全体の）帽子のもの。首のあるダンベルの準位は別。r = 1 は断面での首の半径で、首では W = 0 なので
+  枠の取り方によらず m = 0。4 次元の作用素からの段と、`CapSol` と Weyl 方程式の同値は `TwistDiracAssembly`。
   E は実数。無限個の準位の完全性（L² の基底）は扱わない。
 -/
 import CFT.Quantum.TwistDirac2D

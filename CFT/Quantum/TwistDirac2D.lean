@@ -7,7 +7,7 @@
   1. D_AΨ = ((v_ρ + mv) ε + (u_ρ − mu)(x̂·σ)ε)/r、m = W/r（`DA_reduced`）。
   2. ∂_ηΨ = −D_AΨ ⇔ u_η = −(v_ρ + mv)、v_η = −(u_ρ − mu)（`weyl_iff`）。
   3. 内積 tr((aε + b x̂σε)†(cε + d x̂σε)) = 2(āc + b̄d) は角度によらない（`singlet_inner`）。面積要素 r² sin θ dθdφ と
-     1/r² が打ち消し合うので、4 次元の作用の密度は 8π × 2 次元の密度（`action_reduced`）。
+     1/r² が打ち消し合うので、密度に球面の面積 4π を掛けたものは 8π × 2 次元の密度（`action_reduced`。球面の上の実際の積分は `action_sphere`）。
 -/
 import CFT.Quantum.TwistDiracPartner
 import CFT.Quantum.TwistZeroModes
