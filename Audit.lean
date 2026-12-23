@@ -286,6 +286,7 @@ import CFT.Quantum.CDSectorPotential
 import CFT.Quantum.CanonicalFormalism
 import CFT.Quantum.CapArealRadiusExpansionAssembly
 import CFT.Quantum.CapDiracPartnerAssembly
+import CFT.Quantum.CapLinearClassification
 import CFT.Quantum.CapOrbitGroup
 import CFT.Quantum.CapOrbitSolutions
 import CFT.Quantum.ClaimAssemblyXV5To9
@@ -5379,6 +5380,14 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.CapDiracPartner.mass_sign_change_and_peak
 #print axioms CFT.CapDiracPartner.mass_W_over_r_sign
 #print axioms CFT.CapDiracPartner.neck_zero_mode_and_energy
+#print axioms CFT.CapLinear.isOpen_capDom
+#print axioms CFT.CapLinear.mem_cap
+#print axioms CFT.CapLinear.zero_of_punctured
+#print axioms CFT.CapLinear.const_on_interval
+#print axioms CFT.CapLinear.oscillator
+#print axioms CFT.CapLinear.integrability
+#print axioms CFT.CapLinear.chi_form
+#print axioms CFT.CapLinear.classification
 #print axioms CFT.NeckIsometry.rot_0
 #print axioms CFT.NeckIsometry.rot_1
 #print axioms CFT.NeckIsometry.rot_2
