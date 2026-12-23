@@ -55,18 +55,15 @@ theorem ballMap_metric {m : ℝ} (hm : 0 < m) (q w : Fin 3 → ℝ) :
     mul_inv_cancel₀ (mul_ne_zero (mul_ne_zero two_ne_zero hm.ne') hc)
   have hD : dEn m q w = dotr q w * (energy m q)⁻¹ := div_eq_mul_inv _ _
   unfold gm fS fH
-  rw [ballMap_speed hm, (ballMap_rr hm q).1, (ballMap_rr hm q).2, hD, div_eq_mul_inv, div_eq_mul_inv, div_eq_mul_inv,
-    div_eq_mul_inv, ← inv_pow, ← inv_pow, ← inv_pow]
+  rw [ballMap_speed hm, (ballMap_rr hm q).1, (ballMap_rr hm q).2, hD]
   generalize (2 * energy m q * (energy m q + m)⁻¹)⁻¹ = g at g1 ⊢
   generalize (2 * m * (energy m q + m)⁻¹)⁻¹ = k at g2 ⊢
   generalize (energy m q + m)⁻¹ = c at g1 g2 ⊢
-  generalize (energy m q)⁻¹ = i at e1 ⊢
-  generalize m⁻¹ = n at e2 ⊢
-  have a1 : g * c = i / 2 := by linear_combination (-(g * c)) * e1 + (i / 2) * g1
-  have a2 : k * c = n / 2 := by linear_combination (-(k * c)) * e2 + (n / 2) * g2
+  have a1 : g * c = (energy m q)⁻¹ / 2 := by linear_combination (-(g * c)) * e1 + ((energy m q)⁻¹ / 2) * g1
+  have a2 : k * c = m⁻¹ / 2 := by linear_combination (-(k * c)) * e2 + (m⁻¹ / 2) * g2
   constructor
-  · linear_combination (g ^ 2 * c ^ 2 * (dotr w w - (dotr q w * i) ^ 2)) * h2
-      + (2 * (dotr w w - (dotr q w * i) ^ 2) * (g * c + i / 2)) * a1
-  · linear_combination (4 * (dotr w w - (dotr q w * i) ^ 2) * (k * c + n / 2)) * a2
+  · linear_combination (g ^ 2 * c ^ 2 * (dotr w w - (dotr q w * (energy m q)⁻¹) ^ 2)) * h2
+      + (2 * (dotr w w - (dotr q w * (energy m q)⁻¹) ^ 2) * (g * c + (energy m q)⁻¹ / 2)) * a1
+  · linear_combination (4 * (dotr w w - (dotr q w * (energy m q)⁻¹) ^ 2) * (k * c + m⁻¹ / 2)) * a2
 
 end CFT.FrameDirac
