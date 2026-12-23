@@ -314,6 +314,9 @@ import CFT.Quantum.DiracZeroModeAmplitude
 import CFT.Quantum.DyonNeckAttractor
 import CFT.Quantum.DyonYangMills
 import CFT.Quantum.EffectiveCouplingMatching
+import CFT.Quantum.EllipsoidCliffordAlgebra
+import CFT.Quantum.EllipsoidCliffordExistence
+import CFT.Quantum.EllipsoidShapeOperator
 import CFT.Quantum.EntropyAreaAssembly
 import CFT.Quantum.EntropyTemperatureMagneticAction
 import CFT.Quantum.EuclideanActionBoundary
@@ -388,6 +391,13 @@ import CFT.Quantum.MinisuperspaceNeckAction
 import CFT.Quantum.MinisuperspaceVariation
 import CFT.Quantum.ModeTimeEvolution
 import CFT.Quantum.MomentumSpaceMetrics
+import CFT.Quantum.MonopoleDiracBase
+import CFT.Quantum.MonopoleDiracGauge
+import CFT.Quantum.MonopoleDiracOperator
+import CFT.Quantum.MonopoleModeAnalysis
+import CFT.Quantum.MonopoleZeroModeComplete
+import CFT.Quantum.MonopoleZeroModeHeadline
+import CFT.Quantum.MonopoleZeroModePoles
 import CFT.Quantum.MonopoleZeroModes
 import CFT.Quantum.NeckDensityPhaseDegreeAssembly
 import CFT.Quantum.NeckExactAssembly
