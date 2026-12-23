@@ -250,7 +250,7 @@ theorem dalembert_pole_iff (hf : ContDiffOn ℝ 2 f strip) (hw : ∀ p ∈ strip
     首 r = ℓ はこの形に入らない。仮定：帯の上で等しい（F の連続性は要らない） -/
 theorem const_eq_diff_imp_zero (l : ℝ) (F : ℝ → ℝ)
     (h : ∀ η χ : ℝ, 0 < χ → χ < π → l = F (η + χ) - F (η - χ)) : l = 0 := by
-  have hpi := pi_gt_three
+  have hpi : (2 : ℝ) ≤ π := Real.two_le_pi
   have h1 := h 0 1 (by norm_num) (by linarith)
   have h2 := h (1 / 2) (1 / 2) (by norm_num) (by linarith)
   have h3 := h (-(1 / 2)) (1 / 2) (by norm_num) (by linarith)
