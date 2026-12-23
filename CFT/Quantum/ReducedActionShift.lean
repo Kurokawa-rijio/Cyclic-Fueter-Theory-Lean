@@ -157,12 +157,17 @@ theorem dginv_realized {E F H : ℝ → ℝ} {e f h τ : ℝ} (hE : HasDerivAt E
     HasDerivAt (fun σ => E σ / (E σ * H σ - F σ * F σ)) (-(Q * Q * e + Q * S * f + S * Q * f + S * S * h)) τ := by
   intro P Q S
   have dD := (hE.mul hH).sub (hF.mul hF)
+  have e2 : ∀ x : ℝ, x / (E τ * H τ - F τ * F τ) ^ 2
+      = x * (E τ * H τ - F τ * F τ)⁻¹ * (E τ * H τ - F τ * F τ)⁻¹ := by
+    intro x
+    rw [div_eq_mul_inv, sq, mul_inv, mul_assoc]
   refine ⟨(hH.div dD hD).congr_deriv ?_, (hF.neg.div dD hD).congr_deriv ?_, (hE.div dD hD).congr_deriv ?_⟩
   · show (h * (E τ * H τ - F τ * F τ) - H τ * (e * H τ + E τ * h - (f * F τ + F τ * f))) / (E τ * H τ - F τ * F τ) ^ 2
       = -(H τ / (E τ * H τ - F τ * F τ) * (H τ / (E τ * H τ - F τ * F τ)) * e
         + H τ / (E τ * H τ - F τ * F τ) * (-(F τ) / (E τ * H τ - F τ * F τ)) * f
         + -(F τ) / (E τ * H τ - F τ * F τ) * (H τ / (E τ * H τ - F τ * F τ)) * f
         + -(F τ) / (E τ * H τ - F τ * F τ) * (-(F τ) / (E τ * H τ - F τ * F τ)) * h)
+    rw [e2]
     ring1
   · show (-f * (E τ * H τ - F τ * F τ) - -(F τ) * (e * H τ + E τ * h - (f * F τ + F τ * f)))
         / (E τ * H τ - F τ * F τ) ^ 2
@@ -170,12 +175,14 @@ theorem dginv_realized {E F H : ℝ → ℝ} {e f h τ : ℝ} (hE : HasDerivAt E
         + H τ / (E τ * H τ - F τ * F τ) * (E τ / (E τ * H τ - F τ * F τ)) * f
         + -(F τ) / (E τ * H τ - F τ * F τ) * (-(F τ) / (E τ * H τ - F τ * F τ)) * f
         + -(F τ) / (E τ * H τ - F τ * F τ) * (E τ / (E τ * H τ - F τ * F τ)) * h)
+    rw [e2]
     ring1
   · show (e * (E τ * H τ - F τ * F τ) - E τ * (e * H τ + E τ * h - (f * F τ + F τ * f))) / (E τ * H τ - F τ * F τ) ^ 2
       = -(-(F τ) / (E τ * H τ - F τ * F τ) * (-(F τ) / (E τ * H τ - F τ * F τ)) * e
         + -(F τ) / (E τ * H τ - F τ * F τ) * (E τ / (E τ * H τ - F τ * F τ)) * f
         + E τ / (E τ * H τ - F τ * F τ) * (-(F τ) / (E τ * H τ - F τ * F τ)) * f
         + E τ / (E τ * H τ - F τ * F τ) * (E τ / (E τ * H τ - F τ * F τ)) * h)
+    rw [e2]
     ring1
 
 /-- g_tt = −N² + A²β²（定義） -/
