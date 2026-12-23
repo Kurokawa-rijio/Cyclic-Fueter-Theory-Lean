@@ -150,31 +150,46 @@ theorem ymT_sync (A R W Wt Wx u v : ℝ) (hA0 : A ≠ 0) (hR0 : R ≠ 0) (hu0 : 
 
 /-! ### Einstein 方程式の 16 成分 -/
 
-/-- 計算（重）：Einstein の成分と α の五つの式（展開した値）の関係。仮定：A, R ≠ 0 -/
-theorem alg_einstein (l A At Ax Att R Rt Rx Rtt Rtx Rxx W Wt Wx Wtt Wxx : ℝ) (hA0 : A ≠ 0) (hR0 : R ≠ 0) :
+/-- 計算（重）：Einstein の成分（tt）と α の五つの式（展開した値）の関係。仮定：A, R ≠ 0 -/
+theorem alg_einstein_tt (l A At Ax Att R Rt Rx Rtt Rtx Rxx W Wt Wx Wtt Wxx : ℝ) (hA0 : A ≠ 0) (hR0 : R ≠ 0) :
     (A ^ 3 * 1 ^ 2 + A ^ 3 * Rt ^ 2 + 2 * A ^ 2 * At * R * Rt - 2 * A * 1 ^ 2 * R * Rxx - A * 1 ^ 2 * Rx ^ 2
         + 2 * Ax * 1 ^ 2 * R * Rx) / (A ^ 3 * R ^ 2)
-        - 2 * l ^ 2 * ((Wt ^ 2 + Wx ^ 2 * A⁻¹ ^ 2) * R⁻¹ ^ 2 + (1 - W ^ 2) ^ 2 * R⁻¹ ^ 4 / 2) = (-4*A^2*Wt^2*A⁻¹^2*R⁻¹^2*l^2 + 4*At*Rt*A⁻¹*R⁻¹ + 2*Ax*R*Rx*A⁻¹^3*R⁻¹^2 + 2*Ax*Rx*A⁻¹^3*R⁻¹ - 2*R*Rxx*A⁻¹^2*R⁻¹^2 + 2*Rt^2*R⁻¹^2 - 2*Rx^2*A⁻¹^2*R⁻¹^2 - 2*Rxx*A⁻¹^2*R⁻¹ - 2*W^4*R⁻¹^4*l^2 + 4*W^2*R⁻¹^4*l^2 - 4*Wx^2*A⁻¹^2*R⁻¹^2*l^2 - 2*R⁻¹^4*l^2 + 2*R⁻¹^2) / 2 ∧
+        - 2 * l ^ 2 * ((Wt ^ 2 + Wx ^ 2 * A⁻¹ ^ 2) * R⁻¹ ^ 2 + (1 - W ^ 2) ^ 2 * R⁻¹ ^ 4 / 2) = (-4*A^2*Wt^2*A⁻¹^2*R⁻¹^2*l^2 + 4*At*Rt*A⁻¹*R⁻¹ + 2*Ax*R*Rx*A⁻¹^3*R⁻¹^2 + 2*Ax*Rx*A⁻¹^3*R⁻¹ - 2*R*Rxx*A⁻¹^2*R⁻¹^2 + 2*Rt^2*R⁻¹^2 - 2*Rx^2*A⁻¹^2*R⁻¹^2 - 2*Rxx*A⁻¹^2*R⁻¹ - 2*W^4*R⁻¹^4*l^2 + 4*W^2*R⁻¹^4*l^2 - 4*Wx^2*A⁻¹^2*R⁻¹^2*l^2 - 2*R⁻¹^4*l^2 + 2*R⁻¹^2) / 2 := by
+  have hAi : A * A⁻¹ = 1 := mul_inv_cancel₀ hA0
+  have hRi : R * R⁻¹ = 1 := mul_inv_cancel₀ hR0
+  linear_combination (A^2*A⁻¹^2*R⁻¹^2*(Rt^2 + 1) + 2*A*At*R*Rt*A⁻¹^2*R⁻¹^2 + A*A⁻¹*R⁻¹^2*(Rt^2 + 2*Wt^2*l^2 + 1) +
+      2*At*R*Rt*A⁻¹*R⁻¹^2 - 2*R*Rxx*A⁻¹^2*R⁻¹^2 - Rx^2*A⁻¹^2*R⁻¹^2 + R⁻¹^2*(Rt^2 + 2*Wt^2*l^2 + 1)) * hAi + (2*At*Rt*A⁻¹*R⁻¹ + Ax*Rx*A⁻¹^3*R⁻¹ - Rxx*A⁻¹^2*R⁻¹) * hRi
+
+/-- 計算（重）：Einstein の成分（tx）と α の五つの式（展開した値）の関係。仮定：A, R ≠ 0 -/
+theorem alg_einstein_tx (l A At Ax Att R Rt Rx Rtt Rtx Rxx W Wt Wx Wtt Wxx : ℝ) (hA0 : A ≠ 0) (hR0 : R ≠ 0) :
     -2 * (A * 1 * Rtx - A * 0 * Rt - At * 1 * Rx) / (A * 1 * R)
-        - 2 * l ^ 2 * (2 * Wt * Wx * R⁻¹ ^ 2) = -(A * (4*A*Wt*Wx*A⁻¹^2*R⁻¹^2*l^2 - 2*At*Rx*A⁻¹^2*R⁻¹ + 2*Rtx*A⁻¹*R⁻¹)) ∧
+        - 2 * l ^ 2 * (2 * Wt * Wx * R⁻¹ ^ 2) = -(A * (4*A*Wt*Wx*A⁻¹^2*R⁻¹^2*l^2 - 2*At*Rx*A⁻¹^2*R⁻¹ + 2*Rtx*A⁻¹*R⁻¹)) := by
+  have hAi : A * A⁻¹ = 1 := mul_inv_cancel₀ hA0
+  have hRi : R * R⁻¹ = 1 := mul_inv_cancel₀ hR0
+  linear_combination (4*A*Wt*Wx*A⁻¹*R⁻¹^2*l^2 - 2*At*Rx*A⁻¹*R⁻¹ + 4*Wt*Wx*R⁻¹^2*l^2) * hAi
+
+/-- 計算（重）：Einstein の成分（xx）と α の五つの式（展開した値）の関係。仮定：A, R ≠ 0 -/
+theorem alg_einstein_xx (l A At Ax Att R Rt Rx Rtt Rtx Rxx W Wt Wx Wtt Wxx : ℝ) (hA0 : A ≠ 0) (hR0 : R ≠ 0) :
     -(A ^ 2 * 1 ^ 3 + 2 * A ^ 2 * 1 * R * Rtt + A ^ 2 * 1 * Rt ^ 2 - 2 * A ^ 2 * 0 * R * Rt - 1 ^ 3 * Rx ^ 2
         - 2 * 1 ^ 2 * 0 * R * Rx) / (1 ^ 3 * R ^ 2)
-        - 2 * l ^ 2 * (A ^ 2 * ((Wt ^ 2 + Wx ^ 2 * A⁻¹ ^ 2) * R⁻¹ ^ 2 - (1 - W ^ 2) ^ 2 * R⁻¹ ^ 4 / 2)) = A ^ 2 * (2 * (-At*Rt*A⁻¹*R⁻¹ - Ax*R*Rx*A⁻¹^3*R⁻¹^2 + R*Rxx*A⁻¹^2*R⁻¹^2 - Rt^2*R⁻¹^2 - Rtt*R⁻¹ + Rx^2*A⁻¹^2*R⁻¹^2 + W^4*R⁻¹^4*l^2 - 2*W^2*R⁻¹^4*l^2 + R⁻¹^4*l^2 - R⁻¹^2) + (-4*A^2*Wt^2*A⁻¹^2*R⁻¹^2*l^2 + 4*At*Rt*A⁻¹*R⁻¹ + 2*Ax*R*Rx*A⁻¹^3*R⁻¹^2 + 2*Ax*Rx*A⁻¹^3*R⁻¹ - 2*R*Rxx*A⁻¹^2*R⁻¹^2 + 2*Rt^2*R⁻¹^2 - 2*Rx^2*A⁻¹^2*R⁻¹^2 - 2*Rxx*A⁻¹^2*R⁻¹ - 2*W^4*R⁻¹^4*l^2 + 4*W^2*R⁻¹^4*l^2 - 4*Wx^2*A⁻¹^2*R⁻¹^2*l^2 - 2*R⁻¹^4*l^2 + 2*R⁻¹^2) / 2) ∧
+        - 2 * l ^ 2 * (A ^ 2 * ((Wt ^ 2 + Wx ^ 2 * A⁻¹ ^ 2) * R⁻¹ ^ 2 - (1 - W ^ 2) ^ 2 * R⁻¹ ^ 4 / 2)) = A ^ 2 * (2 * (-At*Rt*A⁻¹*R⁻¹ - Ax*R*Rx*A⁻¹^3*R⁻¹^2 + R*Rxx*A⁻¹^2*R⁻¹^2 - Rt^2*R⁻¹^2 - Rtt*R⁻¹ + Rx^2*A⁻¹^2*R⁻¹^2 + W^4*R⁻¹^4*l^2 - 2*W^2*R⁻¹^4*l^2 + R⁻¹^4*l^2 - R⁻¹^2) + (-4*A^2*Wt^2*A⁻¹^2*R⁻¹^2*l^2 + 4*At*Rt*A⁻¹*R⁻¹ + 2*Ax*R*Rx*A⁻¹^3*R⁻¹^2 + 2*Ax*Rx*A⁻¹^3*R⁻¹ - 2*R*Rxx*A⁻¹^2*R⁻¹^2 + 2*Rt^2*R⁻¹^2 - 2*Rx^2*A⁻¹^2*R⁻¹^2 - 2*Rxx*A⁻¹^2*R⁻¹ - 2*W^4*R⁻¹^4*l^2 + 4*W^2*R⁻¹^4*l^2 - 4*Wx^2*A⁻¹^2*R⁻¹^2*l^2 - 2*R⁻¹^4*l^2 + 2*R⁻¹^2) / 2) := by
+  have hAi : A * A⁻¹ = 1 := mul_inv_cancel₀ hA0
+  have hRi : R * R⁻¹ = 1 := mul_inv_cancel₀ hR0
+  linear_combination (2*A^3*Wt^2*A⁻¹*R⁻¹^2*l^2 + 2*A^2*Wt^2*R⁻¹^2*l^2 + A*Ax*R*Rx*A⁻¹^2*R⁻¹^2 - A*Ax*Rx*A⁻¹^2*R⁻¹ -
+      A*R*Rxx*A⁻¹*R⁻¹^2 - A*Rx^2*A⁻¹*R⁻¹^2 + A*Rxx*A⁻¹*R⁻¹ + Ax*R*Rx*A⁻¹*R⁻¹^2 - Ax*Rx*A⁻¹*R⁻¹ - R*Rxx*R⁻¹^2 -
+      Rx^2*R⁻¹^2 + Rxx*R⁻¹) * hAi + (-2*A^2*Rtt*R⁻¹ + Ax*Rx*A⁻¹*R⁻¹ - Rxx*R⁻¹) * hRi
+
+/-- 計算（重）：Einstein の成分（th）と α の五つの式（展開した値）の関係。仮定：A, R ≠ 0 -/
+theorem alg_einstein_th (l A At Ax Att R Rt Rx Rtt Rtx Rxx W Wt Wx Wtt Wxx : ℝ) (hA0 : A ≠ 0) (hR0 : R ≠ 0) :
     -R * (A ^ 3 * 1 * Rtt - A ^ 3 * 0 * Rt + A ^ 2 * At * 1 * Rt - A ^ 2 * At * 0 * R + A ^ 2 * Att * 1 * R - A * 1 ^ 3 * Rxx
         - A * 1 ^ 2 * 0 * Rx - A * 1 ^ 2 * 0 * R + Ax * 1 ^ 3 * Rx + Ax * 1 ^ 2 * 0 * R) / (A ^ 3 * 1 ^ 3)
         - 2 * l ^ 2 * ((1 - W ^ 2) ^ 2 * R⁻¹ ^ 2 / 2) = R ^ 2 * ((2*A^2*Wt^2*A⁻¹^2*R⁻¹^2*l^2 - 2*At*Rt*A⁻¹*R⁻¹ - Att*A⁻¹ - 2*Ax*Rx*A⁻¹^3*R⁻¹ + 2*Rxx*A⁻¹^2*R⁻¹ - W^4*R⁻¹^4*l^2 + 2*W^2*R⁻¹^4*l^2 + 2*Wx^2*A⁻¹^2*R⁻¹^2*l^2 - R⁻¹^4*l^2) + (-At*Rt*A⁻¹*R⁻¹ - Ax*R*Rx*A⁻¹^3*R⁻¹^2 + R*Rxx*A⁻¹^2*R⁻¹^2 - Rt^2*R⁻¹^2 - Rtt*R⁻¹ + Rx^2*A⁻¹^2*R⁻¹^2 + W^4*R⁻¹^4*l^2 - 2*W^2*R⁻¹^4*l^2 + R⁻¹^4*l^2 - R⁻¹^2) + (-4*A^2*Wt^2*A⁻¹^2*R⁻¹^2*l^2 + 4*At*Rt*A⁻¹*R⁻¹ + 2*Ax*R*Rx*A⁻¹^3*R⁻¹^2 + 2*Ax*Rx*A⁻¹^3*R⁻¹ - 2*R*Rxx*A⁻¹^2*R⁻¹^2 + 2*Rt^2*R⁻¹^2 - 2*Rx^2*A⁻¹^2*R⁻¹^2 - 2*Rxx*A⁻¹^2*R⁻¹ - 2*W^4*R⁻¹^4*l^2 + 4*W^2*R⁻¹^4*l^2 - 4*Wx^2*A⁻¹^2*R⁻¹^2*l^2 - 2*R⁻¹^4*l^2 + 2*R⁻¹^2) / 2) := by
   have hAi : A * A⁻¹ = 1 := mul_inv_cancel₀ hA0
   have hRi : R * R⁻¹ = 1 := mul_inv_cancel₀ hR0
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · linear_combination (A^2*A⁻¹^2*R⁻¹^2*(Rt^2 + 1) + 2*A*At*R*Rt*A⁻¹^2*R⁻¹^2 + A*A⁻¹*R⁻¹^2*(Rt^2 + 2*Wt^2*l^2 + 1) +
-      2*At*R*Rt*A⁻¹*R⁻¹^2 - 2*R*Rxx*A⁻¹^2*R⁻¹^2 - Rx^2*A⁻¹^2*R⁻¹^2 + R⁻¹^2*(Rt^2 + 2*Wt^2*l^2 + 1)) * hAi + (2*At*Rt*A⁻¹*R⁻¹ + Ax*Rx*A⁻¹^3*R⁻¹ - Rxx*A⁻¹^2*R⁻¹) * hRi
-  · linear_combination (4*A*Wt*Wx*A⁻¹*R⁻¹^2*l^2 - 2*At*Rx*A⁻¹*R⁻¹ + 4*Wt*Wx*R⁻¹^2*l^2) * hAi
-  · linear_combination (2*A^3*Wt^2*A⁻¹*R⁻¹^2*l^2 + 2*A^2*Wt^2*R⁻¹^2*l^2 + A*Ax*R*Rx*A⁻¹^2*R⁻¹^2 - A*Ax*Rx*A⁻¹^2*R⁻¹ -
-      A*R*Rxx*A⁻¹*R⁻¹^2 - A*Rx^2*A⁻¹*R⁻¹^2 + A*Rxx*A⁻¹*R⁻¹ + Ax*R*Rx*A⁻¹*R⁻¹^2 - Ax*Rx*A⁻¹*R⁻¹ - R*Rxx*R⁻¹^2 -
-      Rx^2*R⁻¹^2 + Rxx*R⁻¹) * hAi + (-2*A^2*Rtt*R⁻¹ + Ax*Rx*A⁻¹*R⁻¹ - Rxx*R⁻¹) * hRi
-  · linear_combination (-A^2*R*Rtt*A⁻¹^2 - A*At*R*Rt*A⁻¹^2 - A*Att*R^2*A⁻¹^2 - A*R*Rtt*A⁻¹ - At*R*Rt*A⁻¹ - Att*R^2*A⁻¹ - R*Rtt +
+  linear_combination (-A^2*R*Rtt*A⁻¹^2 - A*At*R*Rt*A⁻¹^2 - A*Att*R^2*A⁻¹^2 - A*R*Rtt*A⁻¹ - At*R*Rt*A⁻¹ - Att*R^2*A⁻¹ - R*Rtt +
       R*Rxx*A⁻¹^2) * hAi + (At*R*Rt*A⁻¹ + Ax*R*Rx*A⁻¹^3 + R*Rtt - R*Rxx*A⁻¹^2 + R*R⁻¹^3*(W^4*l^2 - 2*W^2*l^2 + l^2) + R⁻¹^2*(W^4*l^2 -
       2*W^2*l^2 + l^2)) * hRi
+
 
 /-- 定理（重）：Einstein の 16 成分の残差は、H, M, e_Kx, e_KT の一次結合。
     仮定：C² 級、A, R, sin θ ≠ 0 -/
@@ -193,7 +208,10 @@ theorem einstein_residual (hU : IsOpen U) (l : ℝ) {A R W : ℝ × ℝ → ℝ}
   have hT : tymSync A R W p θ i j = tSync (A p) (R p) (W p) (pE W p) (pC W p) (sin θ) i j :=
     ymT_sync _ _ _ _ _ _ _ hA0 hR0 hs i j
   obtain ⟨u1, u2, u3, u4, u5⟩ := alpha_values hU l hA hR hW hp hA0 hR0
-  obtain ⟨e1, e2, e3, e4⟩ := alg_einstein l (A p) (pE A p) (pC A p) (pE (pE A) p) (R p) (pE R p) (pC R p) (pE (pE R) p) (pE (pC R) p) (pC (pC R) p) (W p) (pE W p) (pC W p) (pE (pE W) p) (pC (pC W) p) hA0 hR0
+  have e1 := alg_einstein_tt l (A p) (pE A p) (pC A p) (pE (pE A) p) (R p) (pE R p) (pC R p) (pE (pE R) p) (pE (pC R) p) (pC (pC R) p) (W p) (pE W p) (pC W p) (pE (pE W) p) (pC (pC W) p) hA0 hR0
+  have e2 := alg_einstein_tx l (A p) (pE A p) (pC A p) (pE (pE A) p) (R p) (pE R p) (pC R p) (pE (pE R) p) (pE (pC R) p) (pC (pC R) p) (W p) (pE W p) (pC W p) (pE (pE W) p) (pC (pC W) p) hA0 hR0
+  have e3 := alg_einstein_xx l (A p) (pE A p) (pC A p) (pE (pE A) p) (R p) (pE R p) (pC R p) (pE (pE R) p) (pE (pC R) p) (pC (pC R) p) (W p) (pE W p) (pC W p) (pE (pE W) p) (pC (pC W) p) hA0 hR0
+  have e4 := alg_einstein_th l (A p) (pE A p) (pC A p) (pE (pE A) p) (R p) (pE R p) (pC R p) (pE (pE R) p) (pE (pC R) p) (pC (pC R) p) (W p) (pE W p) (pC W p) (pE (pE W) p) (pC (pC W) p) hA0 hR0
   rw [hE, hT, u1, u2, u4, u5]
   fin_cases i <;> fin_cases j
   · exact e1

@@ -138,6 +138,51 @@ theorem eymFull_iff_eymAt (l : ℝ) (Ω W : ℝ × ℝ → ℝ) (hΩ : ContDiffO
       rw [a33, h22, ← q22]
       ring1
 
+/-- XV.1 の組立て（定理・重、各点の形）：共形の枠の定理。正であることは考えている点だけで仮定するので、
+    Ω = ℓ cos η が時刻 ±π/2 で 0 になる帽子にも |η| < π/2 で使える。
+    (1) Einstein–Hilbert の密度は Ω の 2 次式、(2) Yang–Mills の密度は Ω を含まない、
+    (3) Einstein–Yang–Mills の 16 成分 ⇔ □̂Ω = Ω（W を含まない線形の式）と拘束 M、N₊、N₋。
+    仮定：Ω は帯で C² 級、その点で Ω > 0、0 < θ < π。ℓ² = 4πG/g² -/
+theorem xv1_conformal_frame_at (l : ℝ) (Ω W : ℝ × ℝ → ℝ) (hΩ : ContDiffOn ℝ 2 Ω strip)
+    (η χ θ : ℝ) (h0 : 0 < χ) (h1 : χ < π) (hθ0 : 0 < θ) (hθ1 : θ < π) (hO : 0 < Ω (η, χ)) :
+    (Real.sqrt (-CFT.ConformalScalarCurvature.diagProd (Ω (η, χ)) (sin χ) (sin θ)) * scalOmega Ω (η, χ) θ
+        = sin χ ^ 2 * sin θ * (6 * Ω (η, χ) ^ 2 - 6 * Ω (η, χ) * boxOmega Ω (η, χ) θ)) ∧
+    (Real.sqrt (-CFT.ConformalScalarCurvature.diagProd (Ω (η, χ)) (sin χ) (sin θ))
+        * ymFsq (diagInv (sphH (Ω (η, χ)) (Ω (η, χ)) (areaR Ω (η, χ)) (sin θ)))
+            (ymF (W (η, χ)) (pE W (η, χ)) (pC W (η, χ)) (sin θ) (cos θ))
+        = sin χ ^ 2 * sin θ * (4 * (pC W (η, χ) ^ 2 - pE W (η, χ) ^ 2) / sin χ ^ 2
+            + 2 * (1 - W (η, χ) ^ 2) ^ 2 / sin χ ^ 4)) ∧
+    (EymFull l Ω W (η, χ) θ ↔
+      (boxOmega Ω (η, χ) θ = Ω (η, χ) ∧
+       2 * Ω (η, χ) * (pEE Ω (η, χ) - pCC Ω (η, χ)) + 4 * Ω (η, χ) ^ 2
+          - 8 * (cos χ / sin χ) * Ω (η, χ) * pC Ω (η, χ) + 2 * (pE Ω (η, χ) ^ 2 - pC Ω (η, χ) ^ 2)
+          = 2 * l ^ 2 * (1 - W (η, χ) ^ 2) ^ 2 / sin χ ^ 4 ∧
+       2 * Ω (η, χ) ^ 2 - 2 * Ω (η, χ) * (pEE Ω (η, χ) + pCC Ω (η, χ) + 2 * pEC Ω (η, χ))
+          + 4 * (pE Ω (η, χ) + pC Ω (η, χ)) ^ 2
+          = 4 * l ^ 2 * (pE W (η, χ) + pC W (η, χ)) ^ 2 / sin χ ^ 2 ∧
+       2 * Ω (η, χ) ^ 2 - 2 * Ω (η, χ) * (pEE Ω (η, χ) + pCC Ω (η, χ) - 2 * pEC Ω (η, χ))
+          + 4 * (pE Ω (η, χ) - pC Ω (η, χ)) ^ 2
+          = 4 * l ^ 2 * (pE W (η, χ) - pC W (η, χ)) ^ 2 / sin χ ^ 2)) := by
+  have hs : 0 < sin χ := sin_pos_of_pos_of_lt_pi h0 h1
+  have hθ : 0 < sin θ := sin_pos_of_pos_of_lt_pi hθ0 hθ1
+  refine ⟨?_, ?_, ?_⟩
+  · exact CFT.ConformalScalarCurvature.eh_density_coordinate_volume (Ω (η, χ)) (jetO Ω (η, χ)) (jetQ Ω (η, χ))
+      (sin χ) (cos χ) (sin θ) (cos θ) hO hs hθ (sin_sq_add_cos_sq χ)
+  · rw [CFT.ConformalScalarCurvature.sqrt_neg_diagProd _ _ _ hO.le hs.le hθ.le]
+    exact ym_density_no_conformal_factor (Ω (η, χ)) (sin χ) (W (η, χ)) (pE W (η, χ)) (pC W (η, χ))
+      (sin θ) (cos θ) hO.ne' hs.ne' hθ.ne'
+  · rw [eymFull_iff_eymAt l Ω W hΩ η χ θ h0 h1 hθ.ne' hO.ne',
+      eym_strip_iff l Ω W hΩ η χ θ h0 h1 hθ.ne' hO.ne']
+    have hb : boxOmega Ω (η, χ) θ
+        = -pEE Ω (η, χ) + pCC Ω (η, χ) + 2 * cos χ / sin χ * pC Ω (η, χ) :=
+      boxHat_explicit _ _ _ _ _ _ _ _ _ _ hs.ne' hθ.ne'
+    have hq : 2 * cos χ / sin χ * pC Ω (η, χ) = 2 * (cos χ / sin χ) * pC Ω (η, χ) := by ring1
+    have hiff : (pEE Ω (η, χ) - pCC Ω (η, χ) - 2 * (cos χ / sin χ) * pC Ω (η, χ) + Ω (η, χ) = 0)
+        ↔ boxOmega Ω (η, χ) θ = Ω (η, χ) := by
+      rw [hb, hq]
+      constructor <;> intro h <;> linarith
+    rw [hiff]
+
 /-- XV.1 の組立て（定理・重）：共形の枠の定理。
     (1) Einstein–Hilbert の密度は Ω の 2 次式、(2) Yang–Mills の密度は Ω を含まない、
     (3) Einstein–Yang–Mills の 16 成分 ⇔ □̂Ω = Ω（W を含まない線形の式）と拘束 M、N₊、N₋。
@@ -161,26 +206,7 @@ theorem xv1_conformal_frame_headline (l : ℝ) (Ω W : ℝ × ℝ → ℝ) (hΩ 
           = 4 * l ^ 2 * (pE W (η, χ) + pC W (η, χ)) ^ 2 / sin χ ^ 2 ∧
        2 * Ω (η, χ) ^ 2 - 2 * Ω (η, χ) * (pEE Ω (η, χ) + pCC Ω (η, χ) - 2 * pEC Ω (η, χ))
           + 4 * (pE Ω (η, χ) - pC Ω (η, χ)) ^ 2
-          = 4 * l ^ 2 * (pE W (η, χ) - pC W (η, χ)) ^ 2 / sin χ ^ 2)) := by
-  have hO : 0 < Ω (η, χ) := hpos _ (mem_strip h0 h1)
-  have hs : 0 < sin χ := sin_pos_of_pos_of_lt_pi h0 h1
-  have hθ : 0 < sin θ := sin_pos_of_pos_of_lt_pi hθ0 hθ1
-  refine ⟨?_, ?_, ?_⟩
-  · exact CFT.ConformalScalarCurvature.eh_density_coordinate_volume (Ω (η, χ)) (jetO Ω (η, χ)) (jetQ Ω (η, χ))
-      (sin χ) (cos χ) (sin θ) (cos θ) hO hs hθ (sin_sq_add_cos_sq χ)
-  · rw [CFT.ConformalScalarCurvature.sqrt_neg_diagProd _ _ _ hO.le hs.le hθ.le]
-    exact ym_density_no_conformal_factor (Ω (η, χ)) (sin χ) (W (η, χ)) (pE W (η, χ)) (pC W (η, χ))
-      (sin θ) (cos θ) hO.ne' hs.ne' hθ.ne'
-  · rw [eymFull_iff_eymAt l Ω W hΩ η χ θ h0 h1 hθ.ne' hO.ne',
-      eym_strip_iff l Ω W hΩ η χ θ h0 h1 hθ.ne' hO.ne']
-    have hb : boxOmega Ω (η, χ) θ
-        = -pEE Ω (η, χ) + pCC Ω (η, χ) + 2 * cos χ / sin χ * pC Ω (η, χ) :=
-      boxHat_explicit _ _ _ _ _ _ _ _ _ _ hs.ne' hθ.ne'
-    have hq : 2 * cos χ / sin χ * pC Ω (η, χ) = 2 * (cos χ / sin χ) * pC Ω (η, χ) := by ring1
-    have hiff : (pEE Ω (η, χ) - pCC Ω (η, χ) - 2 * (cos χ / sin χ) * pC Ω (η, χ) + Ω (η, χ) = 0)
-        ↔ boxOmega Ω (η, χ) θ = Ω (η, χ) := by
-      rw [hb, hq]
-      constructor <;> intro h <;> linarith
-    rw [hiff]
+          = 4 * l ^ 2 * (pE W (η, χ) - pC W (η, χ)) ^ 2 / sin χ ^ 2)) :=
+  xv1_conformal_frame_at l Ω W hΩ η χ θ h0 h1 hθ0 hθ1 (hpos _ (mem_strip h0 h1))
 
 end CFT.ConformalEinstein

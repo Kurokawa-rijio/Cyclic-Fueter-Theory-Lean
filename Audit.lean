@@ -381,6 +381,7 @@ import CFT.Quantum.NeckFieldSelection
 import CFT.Quantum.NeckInvariantConfiguration
 import CFT.Quantum.NeckKillingFields
 import CFT.Quantum.NeckQuantumStress
+import CFT.Quantum.NeckUniqueOnStrip
 import CFT.Quantum.NeckWDWReducedPhase
 import CFT.Quantum.NeckWModeDimensionAssembly
 import CFT.Quantum.NiehYanCouplingIdentification
@@ -5467,6 +5468,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ConformalEinstein.sin_sq_second
 #print axioms CFT.ConformalEinstein.einConf_offdiag
 #print axioms CFT.ConformalEinstein.eymFull_iff_eymAt
+#print axioms CFT.ConformalEinstein.xv1_conformal_frame_at
 #print axioms CFT.ConformalEinstein.xv1_conformal_frame_headline
 #print axioms CFT.ConformalKilling.deriv_theta_eq_zero_of_theta_indep
 #print axioms CFT.ConformalKilling.eq_zero_of_continuous_of_sin_sq_mul_eq_zero
@@ -5566,6 +5568,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.TraceKey.scalar_zero_iff_box
 #print axioms CFT.TraceKey.scalar_zero_iff_wave
 #print axioms CFT.TraceKey.trace_equation
+#print axioms CFT.TraceKey.xv2_area_radius_at
 #print axioms CFT.TraceKey.xv2_area_radius_headline
 #print axioms CFT.ConformalWignerGauge.conformal_correspondence_assembly
 #print axioms CFT.ConformalWignerGauge.conformal_kernel_iff
@@ -6723,6 +6726,17 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NeckQuantum.rho_beta_conserved
 #print axioms CFT.NeckQuantum.rho_beta_unique
 #print axioms CFT.NeckQuantum.running_coupling
+#print axioms CFT.NeckIsometry.diff_strip
+#print axioms CFT.NeckIsometry.const_on_Ioo
+#print axioms CFT.NeckIsometry.second_congr
+#print axioms CFT.NeckIsometry.eventually_of_strip
+#print axioms CFT.NeckIsometry.neckO_C2
+#print axioms CFT.NeckIsometry.neckO_partials
+#print axioms CFT.NeckIsometry.invariant_iff
+#print axioms CFT.NeckIsometry.eym_congr
+#print axioms CFT.NeckIsometry.neck_family_constraint
+#print axioms CFT.NeckIsometry.neck_unique_iff
+#print axioms CFT.NeckIsometry.xv7_headline_strip
 #print axioms CFT.AlphaVI.s3_not_ultrastatic
 #print axioms CFT.AlphaVI.wdw_exact
 #print axioms CFT.AlphaVI.bracket_TK
@@ -8661,7 +8675,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.RNLogDeriv.wedge_correspondence_rn_logDeriv_extremal
 #print axioms CFT.ReducedAction.ymK_sync
 #print axioms CFT.ReducedAction.ymT_sync
-#print axioms CFT.ReducedAction.alg_einstein
+#print axioms CFT.ReducedAction.alg_einstein_tt
+#print axioms CFT.ReducedAction.alg_einstein_tx
+#print axioms CFT.ReducedAction.alg_einstein_xx
+#print axioms CFT.ReducedAction.alg_einstein_th
 #print axioms CFT.ReducedAction.einstein_residual
 #print axioms CFT.ReducedAction.ymUp_eq
 #print axioms CFT.ReducedAction.ym_residual

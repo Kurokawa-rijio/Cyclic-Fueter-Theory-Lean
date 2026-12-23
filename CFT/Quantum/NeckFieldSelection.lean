@@ -82,7 +82,10 @@ theorem field_selection (G g l a W N : ℝ) (hg : g ≠ 0) (hN : N ≠ 0) (hl : 
 noncomputable def rhoYM (g Om r W We Wc : ℝ) : ℝ :=
   ((We ^ 2 + Wc ^ 2) / (Om ^ 2 * r ^ 2) + (1 - W ^ 2) ^ 2 / (2 * r ^ 4)) / g ^ 2
 
-/-- XV.7 の組立て（定理・重）：sl(2,ℝ) の ξ₀, ξ₁ で不変で、Einstein–Yang–Mills の方程式をみたす
+/-- 【注意：この定理の仮定は互いに矛盾していて、内容がない】微分と不変性をすべての実数 χ（χ = 0 を含む）で
+    仮定しているため、(sin χ Ω)′ = 0 から Ω ≡ 0 となり、Ω > 0 と矛盾する。首 ℓ/sin χ もこの仮定をみたさない。
+    正しい一意性は、帯の上だけで仮定する `CFT.NeckIsometry.neck_unique_iff`（NeckUniqueOnStrip.lean）。
+    以下は元の説明：sl(2,ℝ) の ξ₀, ξ₁ で不変で、Einstein–Yang–Mills の方程式をみたす
     非退化な配位は、帯 0 < χ < π の上で首 Ω = ℓ/sin χ、W = 0 だけ。
     計量は Ω²(−dη² + dχ²) + r²dΩ²、r = Ω sin χ。r の偏微分が 0 になることは不変性から導く。
     仮定：Ω, W の偏微分、不変性、Ω > 0、Yang–Mills の方程式 W_ηη − W_χχ = W(1 − W²)/sin²χ、

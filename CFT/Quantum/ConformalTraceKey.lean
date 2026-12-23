@@ -231,6 +231,40 @@ theorem trace_equation (κ : ℝ) (Ω : ℝ × ℝ → ℝ) (A : ℝ × ℝ → 
       (trace_removed _ (g (Ω (η, χ)) (sin χ) (sin θ)) (A (η, χ) θ) h4) (hE _ hm θ hθ)
   exact ⟨hR, (scalar_zero_iff_box Ω η χ θ h0 h1 hθ (hne _ hm)).mp hR⟩
 
+/-- XV.2 の組立て（定理・重、各点の形）。Ω ≠ 0 はトレースの方程式と比べる点だけで仮定するので、
+    帽子 Ω = ℓ cos η（η = ±π/2 で 0）にも使える。面積半径 r = Ω sin χ は平らな 2 次元の波動方程式の解で、
+    トレースの方程式と同値。一般解は r = F(η + χ) + G(η − χ)、極で r → 0 のときに限り
+    r = F(η + χ) − F(η − χ)。帽子は F = (ℓ/2) sin、首 r = ℓ ≠ 0 は F = G = ℓ/2 で、差の形には書けない。
+    仮定：Ω は帯で C² 級。トレースの方程式 R = 0（Einstein 方程式からは `trace_equation`） -/
+theorem xv2_area_radius_at (Ω : ℝ × ℝ → ℝ) (hΩ : ContDiffOn ℝ 2 Ω strip) :
+    (∀ η χ θ : ℝ, 0 < χ → χ < π → sin θ ≠ 0 → Ω (η, χ) ≠ 0 →
+        (scalOmega Ω (η, χ) θ = 0 ↔ pEE (areaR Ω) (η, χ) = pCC (areaR Ω) (η, χ))) ∧
+    ((∀ p ∈ strip, pEE (areaR Ω) p = pCC (areaR Ω) p) →
+      (∃ F G : ℝ → ℝ, Continuous F ∧ Continuous G ∧
+        ∀ η χ : ℝ, 0 < χ → χ < π → Ω (η, χ) * sin χ = F (η + χ) + G (η - χ)) ∧
+      ((∀ η : ℝ, Tendsto (fun χ : ℝ => Ω (η, χ) * sin χ) (𝓝[>] 0) (𝓝 0)) ↔
+        ∃ F : ℝ → ℝ, Continuous F ∧
+          ∀ η χ : ℝ, 0 < χ → χ < π → Ω (η, χ) * sin χ = F (η + χ) - F (η - χ))) ∧
+    (∀ l η χ : ℝ, l * cos η * sin χ = l / 2 * sin (η + χ) - l / 2 * sin (η - χ)) ∧
+    (∀ l χ : ℝ, 0 < χ → χ < π → l / sin χ * sin χ = l / 2 + l / 2) ∧
+    (∀ l : ℝ, l ≠ 0 → ¬ ∃ F : ℝ → ℝ, ∀ η χ : ℝ, 0 < χ → χ < π →
+      l / sin χ * sin χ = F (η + χ) - F (η - χ)) := by
+  refine ⟨fun η χ θ h0 h1 hθ hne => scalar_zero_iff_wave Ω hΩ η χ θ h0 h1 hθ hne, ?_, ?_, ?_, ?_⟩
+  · intro hw
+    have hr : ContDiffOn ℝ 2 (areaR Ω) strip :=
+      (areaR_second Ω hΩ 0 (π / 2) (by have := pi_pos; linarith) (by have := pi_pos; linarith)).1
+    exact ⟨dalembert_general hr hw, dalembert_pole_iff hr hw⟩
+  · intro l η χ
+    rw [sin_add, sin_sub]
+    ring1
+  · intro l χ h0 h1
+    rw [div_mul_cancel₀ l (sin_pos_of_pos_of_lt_pi h0 h1).ne']
+    ring1
+  · rintro l hl ⟨F, hF⟩
+    refine hl (const_eq_diff_imp_zero l F ?_)
+    intro η χ h0 h1
+    rw [← hF η χ h0 h1, div_mul_cancel₀ l (sin_pos_of_pos_of_lt_pi h0 h1).ne']
+
 /-- XV.2 の組立て（定理・重）：面積半径 r = Ω sin χ は平らな 2 次元の波動方程式の解で、
     トレースの方程式と同値。一般解は r = F(η + χ) + G(η − χ)、極で r → 0 のときに限り
     r = F(η + χ) − F(η − χ)。帽子は F = (ℓ/2) sin、首 r = ℓ ≠ 0 は F = G = ℓ/2 で、差の形には書けない。
