@@ -253,6 +253,107 @@ noncomputable def ymhRes (g : ℝ) (Ω W H : ℝ × ℝ → ℝ) (η χ θ φ : 
 noncomputable def eqW (g : ℝ) (Ω W H : ℝ × ℝ → ℝ) (p : ℝ × ℝ) : ℝ :=
   pE (pE W) p - pC (pC W) p - W p * (1 - W p ^ 2) * (sin p.2)⁻¹ ^ 2 + g ^ 2 * (Ω p ^ 2 * H p ^ 2 * W p)
 
+/-- 補題（中）：√g F^{a0ν} の η 微分の表 -/
+theorem ymh_dE (hU : IsOpen U) (hstrip : ∀ p ∈ U, sin p.2 ≠ 0) {Ω W : ℝ × ℝ → ℝ}
+    (hW : ContDiffOn ℝ 2 W U) (hΩ0 : ∀ p ∈ U, Ω p ≠ 0) {η χ : ℝ} (hp : ((η, χ) : ℝ × ℝ) ∈ U)
+    (θ : ℝ) (hs : sin θ ≠ 0) (a : Fin 3) (ν : Fin 4) :
+    deriv (fun σ => cUp Ω W (σ, χ) θ a 0 ν) η
+      = (![![0, 0, -(pE (pE W) (η, χ) * sin θ), 0], ![0, 0, 0, -(pE (pE W) (η, χ))], ![0, 0, 0, 0]]
+          : Fin 3 → Fin 4 → ℝ) a ν := by
+  have tab : ∀ p ∈ U, ∀ ϑ : ℝ, sin ϑ ≠ 0 → ∀ (a : Fin 3) (μ ν : Fin 4), cUp Ω W p ϑ a μ ν
+      = yTab (pE W p) (pC W p) ((1 - W p ^ 2) * (sin p.2)⁻¹ ^ 2) (sin ϑ) a μ ν := fun p hq ϑ hϑ a μ ν =>
+    cUp_eq (Ω p) (sin p.2) (W p) (pE W p) (pC W p) (sin ϑ) (cos ϑ) (hΩ0 p hq) (hstrip p hq) hϑ a μ ν
+  have dy := diff_of_C1 hU (pE_C1 hU hW) hp
+  have nt : ∀ᶠ σ in 𝓝 η, ((σ, χ) : ℝ × ℝ) ∈ U := (line_E χ η).continuousAt.eventually (hU.mem_nhds hp)
+  have e : (fun σ => cUp Ω W (σ, χ) θ a 0 ν) =ᶠ[𝓝 η] fun σ => yTab (pE W (σ, χ)) (pC W (σ, χ))
+      ((1 - W (σ, χ) ^ 2) * (sin χ)⁻¹ ^ 2) (sin θ) a 0 ν := by
+    filter_upwards [nt] with σ hσ
+    exact tab (σ, χ) hσ θ hs a 0 ν
+  rw [e.deriv_eq]
+  have k := line_pE dy
+  have z : HasDerivAt (fun _ : ℝ => (0 : ℝ)) 0 η := hasDerivAt_const η 0
+  refine HasDerivAt.deriv ?_
+  fin_cases a <;> fin_cases ν
+  · exact z
+  · exact z
+  · exact (k.mul_const (sin θ)).neg
+  · exact z
+  · exact z
+  · exact z
+  · exact z
+  · exact k.neg
+  · exact z
+  · exact z
+  · exact z
+  · exact z
+
+/-- 補題（中）：√g F^{a1ν} の χ 微分の表 -/
+theorem ymh_dC (hU : IsOpen U) (hstrip : ∀ p ∈ U, sin p.2 ≠ 0) {Ω W : ℝ × ℝ → ℝ}
+    (hW : ContDiffOn ℝ 2 W U) (hΩ0 : ∀ p ∈ U, Ω p ≠ 0) {η χ : ℝ} (hp : ((η, χ) : ℝ × ℝ) ∈ U)
+    (θ : ℝ) (hs : sin θ ≠ 0) (a : Fin 3) (ν : Fin 4) :
+    deriv (fun σ => cUp Ω W (η, σ) θ a 1 ν) χ
+      = (![![0, 0, pC (pC W) (η, χ) * sin θ, 0], ![0, 0, 0, pC (pC W) (η, χ)], ![0, 0, 0, 0]]
+          : Fin 3 → Fin 4 → ℝ) a ν := by
+  have tab : ∀ p ∈ U, ∀ ϑ : ℝ, sin ϑ ≠ 0 → ∀ (a : Fin 3) (μ ν : Fin 4), cUp Ω W p ϑ a μ ν
+      = yTab (pE W p) (pC W p) ((1 - W p ^ 2) * (sin p.2)⁻¹ ^ 2) (sin ϑ) a μ ν := fun p hq ϑ hϑ a μ ν =>
+    cUp_eq (Ω p) (sin p.2) (W p) (pE W p) (pC W p) (sin ϑ) (cos ϑ) (hΩ0 p hq) (hstrip p hq) hϑ a μ ν
+  have dz := diff_of_C1 hU (pC_C1 hU hW) hp
+  have nx : ∀ᶠ σ in 𝓝 χ, ((η, σ) : ℝ × ℝ) ∈ U := (line_C η χ).continuousAt.eventually (hU.mem_nhds hp)
+  have e : (fun σ => cUp Ω W (η, σ) θ a 1 ν) =ᶠ[𝓝 χ] fun σ => yTab (pE W (η, σ)) (pC W (η, σ))
+      ((1 - W (η, σ) ^ 2) * (sin σ)⁻¹ ^ 2) (sin θ) a 1 ν := by
+    filter_upwards [nx] with σ hσ
+    exact tab (η, σ) hσ θ hs a 1 ν
+  rw [e.deriv_eq]
+  have k := line_pC dz
+  have z : HasDerivAt (fun _ : ℝ => (0 : ℝ)) 0 χ := hasDerivAt_const χ 0
+  refine HasDerivAt.deriv ?_
+  fin_cases a <;> fin_cases ν
+  · exact z
+  · exact z
+  · exact k.mul_const (sin θ)
+  · exact z
+  · exact z
+  · exact z
+  · exact z
+  · exact k
+  · exact z
+  · exact z
+  · exact z
+  · exact z
+
+/-- 補題（中）：√g F^{a2ν} の θ 微分の表 -/
+theorem ymh_dTh (hU : IsOpen U) (hstrip : ∀ p ∈ U, sin p.2 ≠ 0) {Ω W : ℝ × ℝ → ℝ}
+    (hW : ContDiffOn ℝ 2 W U) (hΩ0 : ∀ p ∈ U, Ω p ≠ 0) {η χ : ℝ} (hp : ((η, χ) : ℝ × ℝ) ∈ U)
+    (θ : ℝ) (hs : sin θ ≠ 0) (a : Fin 3) (ν : Fin 4) :
+    deriv (fun σ => cUp Ω W (η, χ) σ a 2 ν) θ
+      = (![![pE W (η, χ) * cos θ, -(pC W (η, χ) * cos θ), 0, 0], ![0, 0, 0, 0], ![0, 0, 0, 0]]
+          : Fin 3 → Fin 4 → ℝ) a ν := by
+  have tab : ∀ p ∈ U, ∀ ϑ : ℝ, sin ϑ ≠ 0 → ∀ (a : Fin 3) (μ ν : Fin 4), cUp Ω W p ϑ a μ ν
+      = yTab (pE W p) (pC W p) ((1 - W p ^ 2) * (sin p.2)⁻¹ ^ 2) (sin ϑ) a μ ν := fun p hq ϑ hϑ a μ ν =>
+    cUp_eq (Ω p) (sin p.2) (W p) (pE W p) (pC W p) (sin ϑ) (cos ϑ) (hΩ0 p hq) (hstrip p hq) hϑ a μ ν
+  have nθ : ∀ᶠ σ in 𝓝 θ, sin σ ≠ 0 := Real.continuous_sin.continuousAt.eventually_ne hs
+  have e : (fun σ => cUp Ω W (η, χ) σ a 2 ν) =ᶠ[𝓝 θ] fun σ => yTab (pE W (η, χ)) (pC W (η, χ))
+      ((1 - W (η, χ) ^ 2) * (sin χ)⁻¹ ^ 2) (sin σ) a 2 ν := by
+    filter_upwards [nθ] with σ hσ
+    exact tab (η, χ) hp σ hσ a 2 ν
+  rw [e.deriv_eq]
+  have k := Real.hasDerivAt_sin θ
+  have z : ∀ c : ℝ, HasDerivAt (fun _ : ℝ => c) 0 θ := fun c => hasDerivAt_const θ c
+  refine HasDerivAt.deriv ?_
+  fin_cases a <;> fin_cases ν
+  · exact k.const_mul (pE W (η, χ))
+  · exact (k.const_mul (pC W (η, χ))).neg
+  · exact z 0
+  · exact z 0
+  · exact z 0
+  · exact z 0
+  · exact z 0
+  · exact z 0
+  · exact z 0
+  · exact z 0
+  · exact z 0
+  · exact z (-((1 - W (η, χ) ^ 2) * (sin χ)⁻¹ ^ 2))
+
 /-- 定理（重）：Yang–Mills–Higgs の 12 成分。(1, θ) で −sin θ E_W、(2, φ) で −E_W、ほかは 0。
     仮定：開集合の上で W は C² 級、Ω ≠ 0、帯の中、sin θ ≠ 0 -/
 theorem ymh_residual (hU : IsOpen U) (hstrip : ∀ p ∈ U, sin p.2 ≠ 0) (g : ℝ) {Ω W : ℝ × ℝ → ℝ} (H : ℝ × ℝ → ℝ)
@@ -264,83 +365,9 @@ theorem ymh_residual (hU : IsOpen U) (hstrip : ∀ p ∈ U, sin p.2 ≠ 0) (g : 
   have tab : ∀ p ∈ U, ∀ ϑ : ℝ, sin ϑ ≠ 0 → ∀ (a : Fin 3) (μ ν : Fin 4), cUp Ω W p ϑ a μ ν
       = yTab (pE W p) (pC W p) ((1 - W p ^ 2) * (sin p.2)⁻¹ ^ 2) (sin ϑ) a μ ν := fun p hq ϑ hϑ a μ ν =>
     cUp_eq (Ω p) (sin p.2) (W p) (pE W p) (pC W p) (sin ϑ) (cos ϑ) (hΩ0 p hq) (hstrip p hq) hϑ a μ ν
-  have dy := diff_of_C1 hU (pE_C1 hU hW) hp
-  have dz := diff_of_C1 hU (pC_C1 hU hW) hp
-  have nt : ∀ᶠ σ in 𝓝 η, ((σ, χ) : ℝ × ℝ) ∈ U := (line_E χ η).continuousAt.eventually (hU.mem_nhds hp)
-  have nx : ∀ᶠ σ in 𝓝 χ, ((η, σ) : ℝ × ℝ) ∈ U := (line_C η χ).continuousAt.eventually (hU.mem_nhds hp)
-  have nθ : ∀ᶠ σ in 𝓝 θ, sin σ ≠ 0 := Real.continuous_sin.continuousAt.eventually_ne hs
-  have hT : deriv (fun σ => cUp Ω W (σ, χ) θ a 0 ν) η
-      = (![![0, 0, -(pE (pE W) (η, χ) * sin θ), 0], ![0, 0, 0, -(pE (pE W) (η, χ))], ![0, 0, 0, 0]]
-          : Fin 3 → Fin 4 → ℝ) a ν := by
-    have e : (fun σ => cUp Ω W (σ, χ) θ a 0 ν) =ᶠ[𝓝 η] fun σ => yTab (pE W (σ, χ)) (pC W (σ, χ))
-        ((1 - W (σ, χ) ^ 2) * (sin χ)⁻¹ ^ 2) (sin θ) a 0 ν := by
-      filter_upwards [nt] with σ hσ
-      exact tab (σ, χ) hσ θ hs a 0 ν
-    rw [e.deriv_eq]
-    have k := line_pE dy
-    have z : HasDerivAt (fun _ : ℝ => (0 : ℝ)) 0 η := hasDerivAt_const η 0
-    refine HasDerivAt.deriv ?_
-    fin_cases a <;> fin_cases ν
-    · exact z
-    · exact z
-    · exact (k.mul_const (sin θ)).neg
-    · exact z
-    · exact z
-    · exact z
-    · exact z
-    · exact k.neg
-    · exact z
-    · exact z
-    · exact z
-    · exact z
-  have hX : deriv (fun σ => cUp Ω W (η, σ) θ a 1 ν) χ
-      = (![![0, 0, pC (pC W) (η, χ) * sin θ, 0], ![0, 0, 0, pC (pC W) (η, χ)], ![0, 0, 0, 0]]
-          : Fin 3 → Fin 4 → ℝ) a ν := by
-    have e : (fun σ => cUp Ω W (η, σ) θ a 1 ν) =ᶠ[𝓝 χ] fun σ => yTab (pE W (η, σ)) (pC W (η, σ))
-        ((1 - W (η, σ) ^ 2) * (sin σ)⁻¹ ^ 2) (sin θ) a 1 ν := by
-      filter_upwards [nx] with σ hσ
-      exact tab (η, σ) hσ θ hs a 1 ν
-    rw [e.deriv_eq]
-    have k := line_pC dz
-    have z : HasDerivAt (fun _ : ℝ => (0 : ℝ)) 0 χ := hasDerivAt_const χ 0
-    refine HasDerivAt.deriv ?_
-    fin_cases a <;> fin_cases ν
-    · exact z
-    · exact z
-    · exact k.mul_const (sin θ)
-    · exact z
-    · exact z
-    · exact z
-    · exact z
-    · exact k
-    · exact z
-    · exact z
-    · exact z
-    · exact z
-  have hTh : deriv (fun σ => cUp Ω W (η, χ) σ a 2 ν) θ
-      = (![![pE W (η, χ) * cos θ, -(pC W (η, χ) * cos θ), 0, 0], ![0, 0, 0, 0], ![0, 0, 0, 0]]
-          : Fin 3 → Fin 4 → ℝ) a ν := by
-    have e : (fun σ => cUp Ω W (η, χ) σ a 2 ν) =ᶠ[𝓝 θ] fun σ => yTab (pE W (η, χ)) (pC W (η, χ))
-        ((1 - W (η, χ) ^ 2) * (sin χ)⁻¹ ^ 2) (sin σ) a 2 ν := by
-      filter_upwards [nθ] with σ hσ
-      exact tab (η, χ) hp σ hσ a 2 ν
-    rw [e.deriv_eq]
-    have k := Real.hasDerivAt_sin θ
-    have z : ∀ c : ℝ, HasDerivAt (fun _ : ℝ => c) 0 θ := fun c => hasDerivAt_const θ c
-    refine HasDerivAt.deriv ?_
-    fin_cases a <;> fin_cases ν
-    · exact k.const_mul (pE W (η, χ))
-    · exact (k.const_mul (pC W (η, χ))).neg
-    · exact z 0
-    · exact z 0
-    · exact z 0
-    · exact z 0
-    · exact z 0
-    · exact z 0
-    · exact z 0
-    · exact z 0
-    · exact z 0
-    · exact z (-((1 - W (η, χ) ^ 2) * (sin χ)⁻¹ ^ 2))
+  have hT := ymh_dE hU hstrip hW hΩ0 hp θ hs a ν
+  have hX := ymh_dC hU hstrip hW hΩ0 hp θ hs a ν
+  have hTh := ymh_dTh hU hstrip hW hΩ0 hp θ hs a ν
   have hφ : deriv (fun _ : ℝ => cUp Ω W (η, χ) θ a 3 ν) φ = 0 := deriv_const φ _
   have tp := fun (d : Fin 3) (μ : Fin 4) => tab (η, χ) hp θ hs d μ ν
   have hOi : Ω (η, χ) * (Ω (η, χ))⁻¹ = 1 := mul_inv_cancel₀ (hΩ0 (η, χ) hp)
@@ -351,7 +378,7 @@ theorem ymh_residual (hU : IsOpen U) (hstrip : ∀ p ∈ U, sin p.2 ≠ 0) (g : 
   simp only [tp, covD_eq, Fin.sum_univ_four, Fin.sum_univ_three]
   unfold eqW
   try dsimp only
-  clear hT hX hTh hφ tp tab dy dz nt nx nθ
+  clear hT hX hTh hφ tp tab
   generalize pE (pE W) (η, χ) = Wee
   generalize pC (pC W) (η, χ) = Wcc
   generalize pE W (η, χ) = We

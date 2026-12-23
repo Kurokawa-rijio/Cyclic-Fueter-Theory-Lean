@@ -7,6 +7,8 @@
   * Ω″ = −Ω は f を含まないので、Ω = Ω(0) cos η + Ω′(0) sin η（どの f でも Tolman 宇宙）
   * 帽子 Ω = ℓ cos η、f = 0 は三つの式をみたす（空虚でないこと）
   * f = 0 のまわりの線形化：解の族 f_ε（f₀ = 0）の一次の変化 δf は、δ(f″) = 2δf をみたす
+  * 線形化した作用素：f = εδ とおくと、f″ − 2f(1 − f²) の ε についての微分は δ″ − 2δ（`linearized_operator`）。
+    `linearized_rate` だけでは F2 が F の 2 階微分であることを仮定していないので、線形化の根拠はこちらを使う
   * δf″ = 2δf の解は A e^{√2η} + B e^{−√2η} の全体。帽子の寿命（−π/2 から π/2）で e^{√2η} は e^{√2π} 倍、
     84 < e^{√2π} < 86
 -/
@@ -57,7 +59,8 @@ theorem omega_solution {Om Om1 : ℝ → ℝ} (hO : ∀ t, HasDerivAt Om (Om1 t)
   rw [e1, e2]
   linear_combination (Om1 0 ^ 2 + Om 0 ^ 2) * h1
 
-/-- 補題（軽）：線形化。f″ = 2f(1 − f²) の解の族 f_ε で f₀ = 0 のとき、f″ の ε についての微分は 2δf。
+/-- 補題（軽）：右辺の線形化。F2 が F の η の 2 階微分であることは仮定に入っていない（方程式の線形化は
+    `linearized_operator`）。f″ = 2f(1 − f²) の解の族 f_ε で f₀ = 0 のとき、f″ の ε についての微分は 2δf。
     仮定：各点で ε について微分可能 -/
 theorem linearized_rate {F F2 : ℝ → ℝ → ℝ} {δ : ℝ → ℝ} (h2 : ∀ ε η, F2 ε η = 2 * F ε η * (1 - F ε η ^ 2))
     (h0 : ∀ η, F 0 η = 0) (hd : ∀ η, HasDerivAt (fun ε => F ε η) (δ η) 0) (η : ℝ) :
@@ -115,6 +118,77 @@ theorem linear_solutions (u u1 : ℝ → ℝ) (hu : ∀ t, HasDerivAt u (u1 t) t
     rw [hf1, h t]
     refine ((((hE t).mul_const √2).const_mul A).add (((hN t).mul_const (-√2)).const_mul B)).congr_deriv ?_
     linear_combination (A * exp (√2 * t) + B * exp (-(√2 * t))) * h2
+
+/-- 定理（中）：線形化した作用素。f = 0 のまわりの変化 f = εδ について、作用素 f″ − 2f(1 − f²) の ε についての微分は
+    δ″ − 2δ。したがって線形化した方程式は δ″ = 2δ で、解は A e^{√2η} + B e^{−√2η} の全体。
+    仮定：δ′ = δ1、δ1′ = δ2（微分はすべて実際の微分） -/
+theorem linearized_operator {δ δ1 δ2 : ℝ → ℝ} (h1 : ∀ t, HasDerivAt δ (δ1 t) t) (h2 : ∀ t, HasDerivAt δ1 (δ2 t) t) :
+    (∀ η, HasDerivAt (fun ε : ℝ => deriv (deriv fun t => ε * δ t) η - 2 * (ε * δ η) * (1 - (ε * δ η) ^ 2))
+      (δ2 η - 2 * δ η) 0) ∧
+    ((∀ η, δ2 η - 2 * δ η = 0) ↔ ∃ A B : ℝ, ∀ t, δ t = A * exp (√2 * t) + B * exp (-(√2 * t))) := by
+  constructor
+  · intro η
+    have e : (fun ε : ℝ => deriv (deriv fun t => ε * δ t) η - 2 * (ε * δ η) * (1 - (ε * δ η) ^ 2))
+        = fun ε => ε * δ2 η - 2 * (ε * δ η) * (1 - ε * δ η * (ε * δ η)) := by
+      funext ε
+      have d1 : (deriv fun t => ε * δ t) = fun t => ε * δ1 t := funext fun t => ((h1 t).const_mul ε).deriv
+      rw [d1, ((h2 η).const_mul ε).deriv, sq]
+    rw [e]
+    have k1 : HasDerivAt (fun ε : ℝ => ε * δ η) (1 * δ η) 0 := (hasDerivAt_id' (0 : ℝ)).mul_const (δ η)
+    have k2 : HasDerivAt (fun ε : ℝ => ε * δ2 η) (1 * δ2 η) 0 := (hasDerivAt_id' (0 : ℝ)).mul_const (δ2 η)
+    refine (k2.sub ((k1.const_mul 2).mul ((k1.mul k1).const_sub 1))).congr_deriv ?_
+    try beta_reduce
+    ring1
+  · rw [← linear_solutions δ δ1 h1]
+    constructor
+    · intro h t
+      have k := h2 t
+      rwa [show δ2 t = 2 * δ t by linarith [h t]] at k
+    · intro h t
+      have k := (h2 t).unique (h t)
+      rw [k]
+      ring1
+
+/-- 定理（中）：0 でない厳密解の例。f = √2/cosh(√2η)（障壁の頂上から出て頂上に戻る）と Ω = ℓ cos η は、
+    Ω ≠ 0 の時刻で 4 次元の全成分をみたす。計量は帽子と同じ -/
+theorem bounce_uniform (l η : ℝ) (hη : l * cos η ≠ 0) :
+    UniformEYM l (fun t => l * cos t) (fun t => √2 * (cosh (√2 * t))⁻¹) η := by
+  have h2 : √2 * √2 = 2 := Real.mul_self_sqrt (by norm_num)
+  have hc : ∀ t : ℝ, cosh (√2 * t) ≠ 0 := fun t => (Real.cosh_pos _).ne'
+  have hl : ∀ t : ℝ, HasDerivAt (fun s : ℝ => √2 * s) √2 t := fun t => by
+    simpa using (hasDerivAt_id' t).const_mul √2
+  have dc : ∀ t : ℝ, HasDerivAt (fun s => cosh (√2 * s)) (sinh (√2 * t) * √2) t := fun t =>
+    (Real.hasDerivAt_cosh (√2 * t)).comp t (hl t)
+  have ds : ∀ t : ℝ, HasDerivAt (fun s => sinh (√2 * s)) (cosh (√2 * t) * √2) t := fun t =>
+    (Real.hasDerivAt_sinh (√2 * t)).comp t (hl t)
+  have di : ∀ t : ℝ, HasDerivAt (fun s => (cosh (√2 * s))⁻¹) (-(sinh (√2 * t) * √2) / cosh (√2 * t) ^ 2) t := fun t =>
+    (dc t).inv (hc t)
+  have hOm : ContDiff ℝ 2 fun t : ℝ => l * cos t := contDiff_const.mul Real.contDiff_cos
+  have hf : ContDiff ℝ 2 fun t : ℝ => √2 * (cosh (√2 * t))⁻¹ :=
+    contDiff_const.mul ((Real.contDiff_cosh.comp (contDiff_const.mul contDiff_id)).inv hc)
+  have e1 : deriv (fun t : ℝ => l * cos t) = fun t => l * -sin t :=
+    funext fun t => ((Real.hasDerivAt_cos t).const_mul l).deriv
+  have e2 : deriv (fun t : ℝ => l * -sin t) η = l * -cos η := ((Real.hasDerivAt_sin η).neg.const_mul l).deriv
+  have f1 : deriv (fun t : ℝ => √2 * (cosh (√2 * t))⁻¹)
+      = fun t => -2 * (sinh (√2 * t) * ((cosh (√2 * t))⁻¹ * (cosh (√2 * t))⁻¹)) := by
+    funext t
+    refine ((di t).const_mul √2).deriv.trans ?_
+    linear_combination (-(sinh (√2 * t) * (cosh (√2 * t))⁻¹ ^ 2)) * h2
+  have f2 : deriv (fun t : ℝ => -2 * (sinh (√2 * t) * ((cosh (√2 * t))⁻¹ * (cosh (√2 * t))⁻¹))) η
+      = -2 * (cosh (√2 * η) * √2 * ((cosh (√2 * η))⁻¹ * (cosh (√2 * η))⁻¹)
+        + sinh (√2 * η) * (-(sinh (√2 * η) * √2) / cosh (√2 * η) ^ 2 * (cosh (√2 * η))⁻¹
+          + (cosh (√2 * η))⁻¹ * (-(sinh (√2 * η) * √2) / cosh (√2 * η) ^ 2))) :=
+    (((ds η).mul ((di η).mul (di η))).const_mul (-2)).deriv
+  have hci : cosh (√2 * η) * (cosh (√2 * η))⁻¹ = 1 := mul_inv_cancel₀ (hc η)
+  have hcs : cosh (√2 * η) ^ 2 = sinh (√2 * η) ^ 2 + 1 := Real.cosh_sq (√2 * η)
+  refine (uniform_eym_iff l hOm hf hη).mpr ?_
+  rw [e1, e2, f1, f2]
+  try beta_reduce
+  refine ⟨?_, by ring1, ?_⟩
+  · linear_combination (-4 * (cosh (√2 * η))⁻¹ ^ 3 * √2) * hcs + (4 * cosh (√2 * η) * (cosh (√2 * η))⁻¹ ^ 2 * √2 + 2 * (cosh (√2 * η))⁻¹ * √2) * hci
+      + (2 * (cosh (√2 * η))⁻¹ ^ 3 * √2) * h2
+  · linear_combination l ^ 2 * sin_sq_add_cos_sq η - l ^ 2 * ((-4 * (cosh (√2 * η))⁻¹ ^ 4) * hcs
+      + (4 * cosh (√2 * η) * (cosh (√2 * η))⁻¹ ^ 3 + 4 * (cosh (√2 * η))⁻¹ ^ 2) * hci + ((cosh (√2 * η))⁻¹ ^ 4 * √2 ^ 2 + 2 * (cosh (√2 * η))⁻¹ ^ 4 - 2 * (cosh (√2 * η))⁻¹ ^ 2) * h2)
 
 /-- 補題（中・数値の評価）：84 < e^{√2π} < 86。Lean の中で証明した厳密な上下界 -/
 theorem growth_bounds : 84 < exp (√2 * π) ∧ exp (√2 * π) < 86 := by

@@ -1,7 +1,7 @@
 /-
   鍵 K1（X.11-B・X.11）：S³ の左不変な枠 e^a を、超球座標 (χ, θ, φ) の実際の関数として作る。
 
-  U = cos χ + sin χ n·(iσ)、n = (sin θ cos φ, sin θ sin φ, cos θ) のとき、U⁻¹dU = iσ^a e^a で
+  U = cos χ + sin χ n·(iσ)、n = (sin θ cos φ, sin θ sin φ, cos θ) のとき、dU U⁻¹ = iσ^a e^a で（四元数の単位 −iσ^a で書けば U⁻¹dU の形。向きの取り方だけの違い）
     e_χ = n、 e_θ = sin χ cos χ ∂_θn − sin²χ n × ∂_θn、 e_φ = sin χ cos χ ∂_φn − sin²χ n × ∂_φn。
   示すこと（微分はすべて実際の微分）：
   * 微分の表 ∂_i e^a_j（`frame_chi`・`frame_theta`・`frame_phi`）

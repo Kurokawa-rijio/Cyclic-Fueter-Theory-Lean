@@ -6599,6 +6599,9 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.HiggsConf.kinT_eq
 #print axioms CFT.HiggsConf.tPhi_eq
 #print axioms CFT.HiggsConf.cUp_eq
+#print axioms CFT.HiggsConf.ymh_dE
+#print axioms CFT.HiggsConf.ymh_dC
+#print axioms CFT.HiggsConf.ymh_dTh
 #print axioms CFT.HiggsConf.ymh_residual
 #print axioms CFT.HiggsConf.hUp_eq
 #print axioms CFT.HiggsConf.higgs_residual
@@ -9319,6 +9322,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.UniformEYM.omega_solution
 #print axioms CFT.UniformEYM.linearized_rate
 #print axioms CFT.UniformEYM.linear_solutions
+#print axioms CFT.UniformEYM.linearized_operator
+#print axioms CFT.UniformEYM.bounce_uniform
 #print axioms CFT.UniformEYM.growth_bounds
 #print axioms CFT.UniformEYM.cap_uniform
 #print axioms CFT.UniformEYM.barrier_top
