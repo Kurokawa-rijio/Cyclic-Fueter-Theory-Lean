@@ -698,6 +698,9 @@ import CFT.Spherical.DumbbellShapeBasics
 import CFT.Spherical.DumbbellShapeCircle
 import CFT.Spherical.DumbbellShapeConstraintC1
 import CFT.Spherical.ELAlphaMatching
+import CFT.Spherical.EYMDCalculus
+import CFT.Spherical.EYMDCurvature
+import CFT.Spherical.EYMDYangMills
 import CFT.Spherical.EinsteinTensorSphericalMetrics
 import CFT.Spherical.FlatLimit
 import CFT.Spherical.FourDimensionalMatch
@@ -11257,6 +11260,57 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.S2.match_R
 #print axioms CFT.S2.el_iff_abstract
 #print axioms CFT.S2.el_iff_alpha
+#print axioms CFT.EYMD.all4
+#print axioms CFT.EYMD.all3
+#print axioms CFT.EYMD.uv_has
+#print axioms CFT.EYMD.uv_cont
+#print axioms CFT.EYMD.uvL_single
+#print axioms CFT.EYMD.D1.of_diff
+#print axioms CFT.EYMD.D1.congr
+#print axioms CFT.EYMD.D1.congr_fun
+#print axioms CFT.EYMD.D1.of_has
+#print axioms CFT.EYMD.D1.const
+#print axioms CFT.EYMD.D1.add
+#print axioms CFT.EYMD.D1.sub
+#print axioms CFT.EYMD.D1.smul
+#print axioms CFT.EYMD.D1.mul
+#print axioms CFT.EYMD.D1.comp
+#print axioms CFT.EYMD.D1.clm
+#print axioms CFT.EYMD.D1.inv
+#print axioms CFT.EYMD.D1.exp
+#print axioms CFT.EYMD.diff_C1
+#print axioms CFT.EYMD.du_C1
+#print axioms CFT.EYMD.dv_C1
+#print axioms CFT.EYMD.dudv_symm
+#print axioms CFT.EYMD.pd_uv
+#print axioms CFT.EYMD.pd_sep
+#print axioms CFT.EYMD.fderiv_expand
+#print axioms CFT.EYMD.Om_pos
+#print axioms CFT.EYMD.gi_inverse
+#print axioms CFT.EYMD.k_has
+#print axioms CFT.EYMD.Om_D1
+#print axioms CFT.EYMD.fz_D1
+#print axioms CFT.EYMD.gm_sep
+#print axioms CFT.EYMD.gm_pd
+#print axioms CFT.EYMD.chr_null
+#print axioms CFT.EYMD.jet_D1
+#print axioms CFT.EYMD.cH_D1
+#print axioms CFT.EYMD.cK_has
+#print axioms CFT.EYMD.near
+#print axioms CFT.EYMD.pd_of_sep
+#print axioms CFT.EYMD.chr_pd
+#print axioms CFT.EYMD.ric_null
+#print axioms CFT.EYMD.ein_null
+#print axioms CFT.EYMD.gA_pd
+#print axioms CFT.EYMD.fs_eq
+#print axioms CFT.EYMD.ymK_null
+#print axioms CFT.EYMD.ymT_null
+#print axioms CFT.EYMD.fup_eq
+#print axioms CFT.EYMD.gn_D1
+#print axioms CFT.EYMD.uH_D1
+#print axioms CFT.EYMD.uK_has
+#print axioms CFT.EYMD.fup_pd
+#print axioms CFT.EYMD.divF_null
 #print axioms CFT.S4.giD_inv
 #print axioms CFT.S4.gamD
 #print axioms CFT.S4.ricD_00
