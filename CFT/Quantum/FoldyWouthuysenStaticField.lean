@@ -390,10 +390,8 @@ theorem had3_second (O Z : A) (hbO : b * O = -(O * b)) (hbZ : b * Z = Z * b) (c 
   rw [add_right_comm (m • b) Z (c • O)]
   exact h
 
-/-- 等式の両辺を、定義として等しい式に取り替える -/
-theorem eq_transfer {B : Type*} {x y x' y' : B} (h : x' = y') (hx : x = x') (hy : y = y') :
-    x = y :=
-  hx.trans (h.trans hy.symm)
+/-- H = m b + X + Y -/
+noncomputable def ham (m : ℂ) (b X Y : A) : A := m • b + X + Y
 
 /-- 2 回目の後の奇の部分（c² の係数） -/
 noncomputable def odd2 (c : ℂ) (b X Y : A) : A :=
@@ -424,7 +422,42 @@ theorem fw_two_explicit (K : A) (c m : ℂ) (hc : 2 * m * c = 1) (hK : K = m •
       _ = Z * -(O * b) * b + O * (Z * b) * b := by rw [hbZ, hbO]
       _ = -((Z * (O * b) - O * (Z * b)) * b) := by noncomm_ring
 
+/-- 2 回の FW 変換の結果（作用素の代数 A の中の命題。c = 1/(2m)）
+    (a) b² = 1、bX = −Xb、bY = Yb。
+    (b) 1 回目：T = c bX について、H = m b + X + Y の Hadamard の和（3 次まで）は
+        K + c O₁ + c³R₃（R₃ = `rem3 b X Y` は m によらない明示の式）。
+    (c) 2 回目：T = c b(c O₁) について、K + c O₁ の Hadamard の和（3 次まで）は
+        K + c²O₂ + c³R（R = `rem3' …` は明示の式）。K は変わらない。
+    (d) K は偶（b と可換）、O₁ と O₂ は奇（b と反可換）。 -/
+def TwoStepFW (m : ℂ) (b X Y K O1 O2 : A) : Prop :=
+  (b * b = 1 ∧ b * X = -(X * b) ∧ b * Y = Y * b)
+  ∧ had3 ((1 / (2 * m)) • (b * X)) (ham m b X Y)
+      = K + (1 / (2 * m)) • O1 + (1 / (2 * m)) ^ 3 • rem3 b X Y
+  ∧ had3 ((1 / (2 * m)) • (b * ((1 / (2 * m)) • O1))) (K + (1 / (2 * m)) • O1)
+      = K + (1 / (2 * m)) ^ 2 • O2
+        + (1 / (2 * m)) ^ 3 • rem3' (1 / (2 * m)) b O1 (K - m • b)
+  ∧ b * K = K * b ∧ b * O1 = -(O1 * b) ∧ b * O2 = -(O2 * b)
+
+theorem two_m_c (m : ℂ) (hm : m ≠ 0) : 2 * m * (1 / (2 * m)) = 1 :=
+  mul_one_div_cancel (mul_ne_zero two_ne_zero hm)
+
+include hbb hbX hbY in
+/-- m ≠ 0 なら、K = m b + (1 回目の後の偶の部分) について `TwoStepFW` が成り立つ -/
+theorem twoStepFW_of_even (K : A) (m : ℂ) (hm : m ≠ 0)
+    (hK : K = m • b + even1 (1 / (2 * m)) b X Y) :
+    TwoStepFW m b X Y K (odd1' b X Y (1 / (2 * m))) (odd2 (1 / (2 * m)) b X Y) := by
+  obtain ⟨h1, h2, h3, h4, h5⟩ :=
+    fw_two_explicit b X Y hbb hbX hbY K (1 / (2 * m)) m (two_m_c m hm) hK
+  have hZ : K - m • b = even1 (1 / (2 * m)) b X Y := by rw [hK, add_sub_cancel_left]
+  refine ⟨⟨hbb, hbX, hbY⟩, h1, ?_, h3, h4, h5⟩
+  rw [hZ]
+  exact h2
+
 end Hadamard
+
+/-- H の成分 -/
+theorem ham_entry {R : Type*} [Ring R] [Algebra ℂ R] (m : ℂ) (b X Y : Matrix (Fin 4) (Fin 4) R)
+    (i j : Fin 4) : ham m b X Y i j = m • b i j + X i j + Y i j := rfl
 
 /-! ### (4) 静的な外場の Dirac の作用素とその FW 変換 -/
 
@@ -445,7 +478,7 @@ theorem beta4_pot4 : beta4 (Module.End ℂ F) * pot4 e Φ = pot4 e Φ * beta4 (M
 
 /-- Dirac の Hamilton 作用素 H = mβ + α·π + eΦ -/
 noncomputable def dirH : Matrix (Fin 4) (Fin 4) (Module.End ℂ F) :=
-  m • beta4 (Module.End ℂ F) + dirX (piE dd e a) + pot4 e Φ
+  ham m (beta4 (Module.End ℂ F)) (dirX (piE dd e a)) (pot4 e Φ)
 
 /-- 1/m² までの偶の作用素
     K = mβ + β(π² − eσ·B)/(2m) + eΦ + (e/8m²)(∇²Φ + 2σ·(∇Φ×π)) -/
@@ -512,102 +545,48 @@ theorem evenFW_eq (hcomm : ∀ j k f, dd j (dd k f) = dd k (dd j f)) :
     evenFW, mul_add, mul_smul_comm, mul_smul_comm, mul_one]
   module
 
-theorem two_m_c (hm : m ≠ 0) : 2 * m * (1 / (2 * m)) = 1 :=
-  mul_one_div_cancel (mul_ne_zero two_ne_zero hm)
+/-- 静的な外場の中の FW 変換の結論をまとめた命題（`v1_fw_headline` が示すもの）。
+    S = σ·π = `sdR (piE dd e a)`、X = Σα_kπ_k、Y = eΦ、H = mβ + X + Y = `dirH`、c = 1/(2m)。
+    (1) (σ·π)² = π² − eσ·B、B = ∇×a。
+    (2) [σ·π, [σ·π, Φ]] = −∇²Φ − 2σ·(∇Φ×π)。
+    (3) K = β(m + (σ·π)²/(2m)) + eΦ − (e/8m²)[σ·π, [σ·π, Φ]]。ここで K は `evenFW`、すなわち
+        mβ + β(π² − eσ·B)/(2m) + eΦ + (e/8m²)(∇²Φ + 2σ·(∇Φ×π))。
+    (4) `TwoStepFW`：β² = 1、βX = −Xβ、βY = Yβ。1 回目の変換で H ↦ K + c O₁ + c³R₃、
+        2 回目の変換で K + c O₁ ↦ K + c²O₂ + c³R（残りはすべて明示）。K は偶、O₁ と O₂ は奇。 -/
+def StaticFW : Prop :=
+  sdR (piE dd e a) * sdR (piE dd e a)
+      = dg (piSq dd e a) - e • sdR (fun l => mulOp (magB dd a l))
+  ∧ sdR (piE dd e a) * (sdR (piE dd e a) * dg (mulOp Φ) - dg (mulOp Φ) * sdR (piE dd e a))
+        - (sdR (piE dd e a) * dg (mulOp Φ) - dg (mulOp Φ) * sdR (piE dd e a)) * sdR (piE dd e a)
+      = -dg (mulOp (lap dd Φ)) - (2 : ℂ) • sdR (gradCross dd e a Φ)
+  ∧ evenFW dd e m a Φ
+      = beta4 (Module.End ℂ F) * (m • (1 : Matrix (Fin 4) (Fin 4) (Module.End ℂ F))
+          + (1 / (2 * m)) • diag4 (sdR (piE dd e a) * sdR (piE dd e a)))
+        + pot4 e Φ
+        - (e / (8 * m ^ 2)) • diag4 (sdR (piE dd e a)
+              * (sdR (piE dd e a) * dg (mulOp Φ) - dg (mulOp Φ) * sdR (piE dd e a))
+            - (sdR (piE dd e a) * dg (mulOp Φ) - dg (mulOp Φ) * sdR (piE dd e a))
+              * sdR (piE dd e a))
+  ∧ TwoStepFW m (beta4 (Module.End ℂ F)) (dirX (piE dd e a)) (pot4 e Φ) (evenFW dd e m a Φ)
+      (oddFW dd e m a Φ) (oddFW2 dd e m a Φ)
+
+theorem twoStepFW_static (hcomm : ∀ j k f, dd j (dd k f) = dd k (dd j f)) (hm : m ≠ 0) :
+    TwoStepFW m (beta4 (Module.End ℂ F)) (dirX (piE dd e a)) (pot4 e Φ) (evenFW dd e m a Φ)
+      (oddFW dd e m a Φ) (oddFW2 dd e m a Φ) :=
+  twoStepFW_of_even (beta4 (Module.End ℂ F)) (dirX (piE dd e a)) (pot4 e Φ) beta4_sq
+    (beta4_dirX (piE dd e a)) (beta4_pot4 e Φ) (evenFW dd e m a Φ) m hm
+    (evenFW_eq_even1 dd e m a Φ hcomm)
 
 /-- 【V.1 見出し（静的な外場の FW 変換）】
     種類：組立て定理。強さ：F の上の微分作用素の 4×4 行列の、実際の等式。変換は Hadamard の和の
-    3 次まで（`had3`）。c = 1/(2m)。
+    3 次まで（`had3`）。
     仮定：`m ≠ 0` と、∂_k が互いに可換であること。C^∞(ℝ³, ℂ) では後者は定理
     （`v1_fw_headline_smooth`）。
-    結論：
-    (1) β² = 1、βX = −Xβ、βY = Yβ（X = α·π、Y = eΦ）。
-    (2) (σ·π)² = π² − eσ·B。
-    (3) [σ·π, [σ·π, Φ]] = −∇²Φ − 2σ·(∇Φ×π)。
-    (4) 1 回目の変換：H ↦ K + c O₁ + c³R₃。K は `evenFW`、すなわち
-        mβ + β(π² − eσ·B)/(2m) + eΦ + (e/8m²)(∇²Φ + 2σ·(∇Φ×π))、
-        O₁ は `oddFW`、R₃ は `rem3`（m によらない明示の作用素）。
-    (5) K = β(m + (σ·π)²/(2m)) + eΦ − (e/8m²)[σ·π, [σ·π, Φ]]。
-    (6) 2 回目の変換：K + c O₁ ↦ K + c²O₂ + c³R。K は変わらない。
-    (7) K は偶（β と可換）、O₁ と O₂ は奇（β と反可換）。 -/
+    結論：`StaticFW` の (1)〜(4)。 -/
 theorem v1_fw_headline (hcomm : ∀ j k f, dd j (dd k f) = dd k (dd j f)) (hm : m ≠ 0) :
-    (beta4 (Module.End ℂ F) * beta4 (Module.End ℂ F) = 1
-      ∧ beta4 (Module.End ℂ F) * dirX (piE dd e a)
-          = -(dirX (piE dd e a) * beta4 (Module.End ℂ F))
-      ∧ beta4 (Module.End ℂ F) * pot4 e Φ = pot4 e Φ * beta4 (Module.End ℂ F))
-    ∧ sdR (piE dd e a) * sdR (piE dd e a)
-        = dg (piSq dd e a) - e • sdR (fun l => mulOp (magB dd a l))
-    ∧ sdR (piE dd e a) * (sdR (piE dd e a) * dg (mulOp Φ) - dg (mulOp Φ) * sdR (piE dd e a))
-          - (sdR (piE dd e a) * dg (mulOp Φ) - dg (mulOp Φ) * sdR (piE dd e a))
-            * sdR (piE dd e a)
-        = -dg (mulOp (lap dd Φ)) - (2 : ℂ) • sdR (gradCross dd e a Φ)
-    ∧ had3 ((1 / (2 * m)) • (beta4 (Module.End ℂ F) * dirX (piE dd e a))) (dirH dd e m a Φ)
-        = evenFW dd e m a Φ + (1 / (2 * m)) • oddFW dd e m a Φ
-          + (1 / (2 * m)) ^ 3 • rem3 (beta4 (Module.End ℂ F)) (dirX (piE dd e a)) (pot4 e Φ)
-    ∧ evenFW dd e m a Φ
-        = beta4 (Module.End ℂ F) * (m • (1 : Matrix (Fin 4) (Fin 4) (Module.End ℂ F))
-            + (1 / (2 * m)) • diag4 (sdR (piE dd e a) * sdR (piE dd e a)))
-          + pot4 e Φ
-          - (e / (8 * m ^ 2)) • diag4 (sdR (piE dd e a)
-                * (sdR (piE dd e a) * dg (mulOp Φ) - dg (mulOp Φ) * sdR (piE dd e a))
-              - (sdR (piE dd e a) * dg (mulOp Φ) - dg (mulOp Φ) * sdR (piE dd e a))
-                * sdR (piE dd e a))
-    ∧ had3 ((1 / (2 * m)) • (beta4 (Module.End ℂ F) * ((1 / (2 * m)) • oddFW dd e m a Φ)))
-          (evenFW dd e m a Φ + (1 / (2 * m)) • oddFW dd e m a Φ)
-        = evenFW dd e m a Φ + (1 / (2 * m)) ^ 2 • oddFW2 dd e m a Φ
-          + (1 / (2 * m)) ^ 3 • rem3' (1 / (2 * m)) (beta4 (Module.End ℂ F)) (oddFW dd e m a Φ)
-              (even1 (1 / (2 * m)) (beta4 (Module.End ℂ F)) (dirX (piE dd e a)) (pot4 e Φ))
-    ∧ beta4 (Module.End ℂ F) * evenFW dd e m a Φ
-        = evenFW dd e m a Φ * beta4 (Module.End ℂ F)
-    ∧ beta4 (Module.End ℂ F) * oddFW dd e m a Φ
-        = -(oddFW dd e m a Φ * beta4 (Module.End ℂ F))
-    ∧ beta4 (Module.End ℂ F) * oddFW2 dd e m a Φ
-        = -(oddFW2 dd e m a Φ * beta4 (Module.End ℂ F)) := by
-  obtain ⟨h1, h2, h3, h4, h5⟩ := fw_two_explicit (beta4 (Module.End ℂ F)) (dirX (piE dd e a))
-    (pot4 e Φ) beta4_sq (beta4_dirX (piE dd e a)) (beta4_pot4 e Φ) (evenFW dd e m a Φ)
-    (1 / (2 * m)) m (two_m_c m hm) (evenFW_eq_even1 dd e m a Φ hcomm)
-  refine ⟨⟨beta4_sq, beta4_dirX (piE dd e a), beta4_pot4 e Φ⟩, pauli_static dd e a hcomm,
-    double_comm_static dd e a hcomm Φ, ?_, evenFW_eq dd e m a Φ hcomm, ?_, ?_, ?_, ?_⟩
-  · refine eq_transfer h1 (congrArg₂ had3 ?_ ?_) ?_ <;> rfl
-  · refine eq_transfer h2 (congrArg₂ had3 ?_ ?_) ?_ <;> rfl
-  · refine eq_transfer h3 ?_ ?_ <;> rfl
-  · refine eq_transfer h4 ?_ ?_ <;> rfl
-  · refine eq_transfer h5 ?_ ?_ <;> rfl
-
-/-- 見出し `v1_fw_headline` の結論 (1)〜(7) をまとめた命題（C^∞(ℝ³, ℂ) で述べるための名前） -/
-def StaticFW : Prop :=
-    (beta4 (Module.End ℂ F) * beta4 (Module.End ℂ F) = 1
-      ∧ beta4 (Module.End ℂ F) * dirX (piE dd e a)
-          = -(dirX (piE dd e a) * beta4 (Module.End ℂ F))
-      ∧ beta4 (Module.End ℂ F) * pot4 e Φ = pot4 e Φ * beta4 (Module.End ℂ F))
-    ∧ sdR (piE dd e a) * sdR (piE dd e a)
-        = dg (piSq dd e a) - e • sdR (fun l => mulOp (magB dd a l))
-    ∧ sdR (piE dd e a) * (sdR (piE dd e a) * dg (mulOp Φ) - dg (mulOp Φ) * sdR (piE dd e a))
-          - (sdR (piE dd e a) * dg (mulOp Φ) - dg (mulOp Φ) * sdR (piE dd e a))
-            * sdR (piE dd e a)
-        = -dg (mulOp (lap dd Φ)) - (2 : ℂ) • sdR (gradCross dd e a Φ)
-    ∧ had3 ((1 / (2 * m)) • (beta4 (Module.End ℂ F) * dirX (piE dd e a))) (dirH dd e m a Φ)
-        = evenFW dd e m a Φ + (1 / (2 * m)) • oddFW dd e m a Φ
-          + (1 / (2 * m)) ^ 3 • rem3 (beta4 (Module.End ℂ F)) (dirX (piE dd e a)) (pot4 e Φ)
-    ∧ evenFW dd e m a Φ
-        = beta4 (Module.End ℂ F) * (m • (1 : Matrix (Fin 4) (Fin 4) (Module.End ℂ F))
-            + (1 / (2 * m)) • diag4 (sdR (piE dd e a) * sdR (piE dd e a)))
-          + pot4 e Φ
-          - (e / (8 * m ^ 2)) • diag4 (sdR (piE dd e a)
-                * (sdR (piE dd e a) * dg (mulOp Φ) - dg (mulOp Φ) * sdR (piE dd e a))
-              - (sdR (piE dd e a) * dg (mulOp Φ) - dg (mulOp Φ) * sdR (piE dd e a))
-                * sdR (piE dd e a))
-    ∧ had3 ((1 / (2 * m)) • (beta4 (Module.End ℂ F) * ((1 / (2 * m)) • oddFW dd e m a Φ)))
-          (evenFW dd e m a Φ + (1 / (2 * m)) • oddFW dd e m a Φ)
-        = evenFW dd e m a Φ + (1 / (2 * m)) ^ 2 • oddFW2 dd e m a Φ
-          + (1 / (2 * m)) ^ 3 • rem3' (1 / (2 * m)) (beta4 (Module.End ℂ F)) (oddFW dd e m a Φ)
-              (even1 (1 / (2 * m)) (beta4 (Module.End ℂ F)) (dirX (piE dd e a)) (pot4 e Φ))
-    ∧ beta4 (Module.End ℂ F) * evenFW dd e m a Φ
-        = evenFW dd e m a Φ * beta4 (Module.End ℂ F)
-    ∧ beta4 (Module.End ℂ F) * oddFW dd e m a Φ
-        = -(oddFW dd e m a Φ * beta4 (Module.End ℂ F))
-    ∧ beta4 (Module.End ℂ F) * oddFW2 dd e m a Φ
-        = -(oddFW2 dd e m a Φ * beta4 (Module.End ℂ F))
+    StaticFW dd e m a Φ :=
+  ⟨pauli_static dd e a hcomm, double_comm_static dd e a hcomm Φ, evenFW_eq dd e m a Φ hcomm,
+    twoStepFW_static dd e m a Φ hcomm hm⟩
 
 /-- ℂ⁴ 値の関数 ψ への、作用素の行列の作用 -/
 noncomputable def act (T : Matrix (Fin 4) (Fin 4) (Module.End ℂ F)) (ψ : Fin 4 → F) : Fin 4 → F :=
@@ -643,9 +622,7 @@ theorem act_dirH (ψ : Fin 4 → F) (i : Fin 4) :
   show (∑ j, dirH dd e m a Φ i j (ψ j)) = _
   apply Finset.sum_congr rfl
   intro j _
-  rw [← hb j]
-  show (m • beta4 (Module.End ℂ F) i j + dirX (piE dd e a) i j + pot4 e Φ i j) (ψ j) = _
-  rw [dirX_entry]
+  rw [← hb j, dirH, ham_entry, dirX_entry]
   rfl
 
 end Dirac
@@ -806,7 +783,7 @@ theorem piE_smooth_apply (e : ℂ) (a : Fin 3 → SmC) (k : Fin 3) (f : SmC) (x 
 
 /-- 【V.1 見出し、C^∞(ℝ³, ℂ) の上】実際の偏微分での FW 変換。
     仮定は `m ≠ 0` だけ。a_k、Φ は ℝ³ の上の任意の C^∞ 関数（静的な外場）。
-    結論：`v1_fw_headline` の (1)〜(7) が、(π_kf)(x) = −i(∂_kf)(x) − e a_k(x)f(x) について
+    結論：`StaticFW` の (1)〜(4) が、(π_kf)(x) = −i(∂_kf)(x) − e a_k(x)f(x) について
     成り立つ。外場が 0 でない例は `uniform_field_example`。 -/
 theorem v1_fw_headline_smooth (e m : ℂ) (hm : m ≠ 0) (a : Fin 3 → SmC) (Φ : SmC) :
     StaticFW pdC e m a Φ
