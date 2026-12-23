@@ -15,7 +15,7 @@
       正なら Gauss の式でスカラー曲率 Σ_{i≠j} κ_iκ_j > 0(`scal_pos_of_convex`)。Lichnerowicz の公式
       ‖Dψ‖² = ‖∇ψ‖² + ∫(scal/4)|ψ|² から ker D = 0(`no_massless_internal`、AlphaVII_Lichnerowicz)。
       結論(否定的):楕円体の族のどの ρ でも、内部の Dirac 作用素の核から質量ゼロのカイラルなモードは出ない。
-      カイラルなモードは接合の壁(Jackiw–Rebbi、AlphaVII_Chirality)と ひねりの電荷(VII.9)から来る。
+      カイラルなモードの出どころはここでは示していない(以前の「接合の壁から来る」は誤り。X.12 のゼロモードは帽子に局在する)。
       外部:Gauss の式、II = Hess F/|∇F|、Lichnerowicz の公式(代数の核心は AlphaVII_Lichnerowicz で証明済み)。
   * VII.9(運動学:単位 S² と枠 e¹ = dθ、e² = sin θ dφ。力学:ひねりの電荷とゼロモード)
       スピン接続 ω = −cos θ dφ、曲率 dω = sin θ dθ∧dφ(`spin_curvature`、K = 1)、∫dω = 4π(`spin_flux`)、

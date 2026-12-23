@@ -5,7 +5,8 @@
     r = sin ρ（ρ ≤ π/2）、1（π/2 ≤ ρ ≤ π/2 + L）、sin(ρ − L)（ρ ≥ π/2 + L）
     W = r′ = cos ρ、0、cos(ρ − L)
   共形座標 ρ = P(s) は 2 arctan s（s ≤ 1）、π/2 + ln s（1 ≤ s ≤ e^L）、π + L − 2 arctan(e^L/s)（s ≥ e^L）で、dP/ds = r/s。
-  つなぎ目では値と 1 階の微分が合う（r は C¹）。質量は m = m₀（定数）、M = m₀ρ とした。
+  つなぎ目では値と 1 階の微分が合う（r は C¹）。質量は m = m₀（定数）、M = m₀ρ とした
+  （m₀ ≠ 0 では Φ = m₀x̂·τ は極で不連続なので、仮定をみたす例であって、なめらかな Higgs の配位の例ではない）。
 -/
 import CFT.Quantum.TwistZeroModesGlobal
 

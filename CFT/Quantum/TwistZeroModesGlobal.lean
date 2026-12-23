@@ -22,7 +22,7 @@ theorem nr_axis {s : ℝ} (hs : 0 ≤ s) : nr ![s, 0, 0] = s := by
   unfold nr
   rw [h, Real.sqrt_sq hs]
 
-/-- 定理（重）：断面の全点で H(fε, gε) = 0 をみたすのは、f = a e^{M} + b e^{−M}、g = i(a e^{M} − b e^{−M}) に限る。
+/-- 定理（重）：断面の、極を除く全点で H(fε, gε) = 0 をみたすのは、f = a e^{M} + b e^{−M}、g = i(a e^{M} − b e^{−M}) に限る。
     仮定：P は (0, ∞) を (α, β) の上へ写し dP/ds = r/s、(α, β) で r ≠ 0、r′ = W、M′ = m、f と g は微分可能 -/
 theorem twist_zero_modes_iff {r P W m M : ℝ → ℝ} {α β : ℝ} {f g : ℝ → ℂ} (hPm : ∀ s, 0 < s → P s ∈ Ioo α β)
     (hPs : ∀ ρ ∈ Ioo α β, ∃ s, 0 < s ∧ P s = ρ) (hP : ∀ s, 0 < s → HasDerivAt P (r (P s) / s) s)
