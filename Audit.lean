@@ -365,6 +365,7 @@ import CFT.Quantum.JTFromReduction
 import CFT.Quantum.KMSFluctuationDissipation
 import CFT.Quantum.KantowskiSachsWDW
 import CFT.Quantum.KappaMeronZeroPoint
+import CFT.Quantum.LeftInvariantFrame
 import CFT.Quantum.LiftingSteps
 import CFT.Quantum.LongNeckSchwarzianAssembly
 import CFT.Quantum.MagneticCanonicalWeights
@@ -6581,6 +6582,27 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.KappaMeron.vacuum_other
 #print axioms CFT.KappaMeron.kappa_matches
 #print axioms CFT.KappaMeron.kappa_gt_one_iff
+#print axioms CFT.UniformEYM.eps_sum
+#print axioms CFT.UniformEYM.cr_smul
+#print axioms CFT.UniformEYM.cr_anti
+#print axioms CFT.UniformEYM.cr_self
+#print axioms CFT.UniformEYM.cr_zero_left
+#print axioms CFT.UniformEYM.cr_zero_right
+#print axioms CFT.UniformEYM.frame_chi
+#print axioms CFT.UniformEYM.frame_theta
+#print axioms CFT.UniformEYM.frame_phi
+#print axioms CFT.UniformEYM.curlT
+#print axioms CFT.UniformEYM.orthT
+#print axioms CFT.UniformEYM.cof01T
+#print axioms CFT.UniformEYM.cof12T
+#print axioms CFT.UniformEYM.cof20T
+#print axioms CFT.UniformEYM.divT
+#print axioms CFT.UniformEYM.frame_curl
+#print axioms CFT.UniformEYM.frame_orth
+#print axioms CFT.UniformEYM.frame_cof01
+#print axioms CFT.UniformEYM.frame_cof12
+#print axioms CFT.UniformEYM.frame_cof20
+#print axioms CFT.UniformEYM.frame_div
 #print axioms CFT.LiftingSteps.juttner_bound_integrable
 #print axioms CFT.LiftingSteps.juttner_integral_to_maxwell
 #print axioms CFT.LiftingSteps.no_superposition_open

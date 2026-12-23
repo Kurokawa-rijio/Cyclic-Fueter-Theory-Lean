@@ -362,6 +362,7 @@ import CFT.Quantum.JTFromReduction
 import CFT.Quantum.KMSFluctuationDissipation
 import CFT.Quantum.KantowskiSachsWDW
 import CFT.Quantum.KappaMeronZeroPoint
+import CFT.Quantum.LeftInvariantFrame
 import CFT.Quantum.LiftingSteps
 import CFT.Quantum.LongNeckSchwarzianAssembly
 import CFT.Quantum.MagneticCanonicalWeights
