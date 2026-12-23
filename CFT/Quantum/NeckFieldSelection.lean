@@ -12,6 +12,7 @@
 
   入力（仮定）：不変性の作用の表示、Yang–Mills の方程式の形、磁気のエネルギー密度の形。
   帽子のゲージの対称性と首 AdS₂ の等長変換の同定、有限の流れの軌道は含まない。
+  入力の二つの式を首がみたすこと（非空性）は `neck_satisfies_selection`。
 -/
 import CFT.Quantum.NeckInvariantConfiguration
 import CFT.Geometry.DiagonalMetricCurvature

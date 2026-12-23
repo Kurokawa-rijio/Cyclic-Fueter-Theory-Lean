@@ -15,6 +15,7 @@
 
   入力（仮定）として型に明示するもの：Ω が η, χ だけの C² 級関数で零点をもたないこと、
   Einstein 方程式の成分、応力が A − ¼ g tr A の形であること。
+  Yang–Mills の応力が A − ¼ g tr A の形であること自体（A_ij = Σ_a g^{kl}F^a_ik F^a_jl）は同定で、ここでは導かない。
 -/
 import CFT.Quantum.AreaRadiusDAlembert
 import CFT.Spherical.ConformalScalarCurvatureDerivation
