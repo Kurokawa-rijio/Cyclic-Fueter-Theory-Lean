@@ -14,7 +14,7 @@
 import CFT.Quantum.ConformalDiracBall
 import CFT.Quantum.BerryFueterGlobalGauge
 
-namespace CFT.FrameDirac -- スピン接続の引き戻し
+namespace CFT.FrameDirac -- 引き戻したスピン接続
 
 open Matrix CFT.Wigner CFT.BerryFueterForms
 open CFT.AlphaI_AW (sd σ crossv)
@@ -316,7 +316,7 @@ theorem spin_pullback_berry {m : ℝ} (hm : 0 < m) (q w : Fin 3 → ℝ) :
     spinForm fS (ballMap m q) (fderiv ℝ (ballMap m) q w) = berryForm m q w := by
   have hi : (energy m q + m) * (energy m q + m)⁻¹ = 1 := mul_inv_cancel₀ (add_pos (energy_pos hm q) hm).ne'
   have c : (2 * energy m q * (energy m q + m)⁻¹)⁻¹ * (energy m q + m)⁻¹ ^ 2 = 1 / (2 * energy m q * (energy m q + m)) := by
-    rw [mul_inv, inv_inv]
+    rw [mul_inv, inv_inv, one_div, mul_inv (2 * energy m q) (energy m q + m)]
     linear_combination ((2 * energy m q)⁻¹ * (energy m q + m)⁻¹) * hi
   have k : (1 / (2 * (energy m q : ℂ) * ((energy m q : ℂ) + (m : ℂ))))
       = (((2 * energy m q * (energy m q + m)⁻¹)⁻¹ : ℝ) : ℂ) * (((energy m q + m)⁻¹ ^ 2 : ℝ) : ℂ) := by
@@ -334,7 +334,7 @@ theorem spin_pullback_wigner {m : ℝ} (hm : 0 < m) (q w : Fin 3 → ℝ) :
     spinForm fH (ballMap m q) (fderiv ℝ (ballMap m) q w) = wignerForm m q w := by
   have hi : (energy m q + m) * (energy m q + m)⁻¹ = 1 := mul_inv_cancel₀ (add_pos (energy_pos hm q) hm).ne'
   have c : -(2 * m * (energy m q + m)⁻¹)⁻¹ * (energy m q + m)⁻¹ ^ 2 = -1 / (2 * m * (energy m q + m)) := by
-    rw [mul_inv, inv_inv]
+    rw [mul_inv, inv_inv, neg_div, one_div, mul_inv (2 * m) (energy m q + m)]
     linear_combination (-((2 * m)⁻¹ * (energy m q + m)⁻¹)) * hi
   have k : (-1 / (2 * (m : ℂ) * ((energy m q : ℂ) + (m : ℂ))))
       = ((-(2 * m * (energy m q + m)⁻¹)⁻¹ : ℝ) : ℂ) * (((energy m q + m)⁻¹ ^ 2 : ℝ) : ℂ) := by

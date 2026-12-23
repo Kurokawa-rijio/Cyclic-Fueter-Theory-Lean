@@ -30,7 +30,7 @@
 -/
 import CFT.Quantum.S3DiracReduction
 
-namespace CFT.SpinCurvature
+namespace CFT.SpinCurvature -- 行列の恒等式
 
 open Matrix Complex CFT.AlphaV CFT.S3Dirac
 
