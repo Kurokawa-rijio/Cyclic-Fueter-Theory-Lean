@@ -8,7 +8,7 @@
   * `kn_einstein`：R_ij = 2T_ij（T_ij = F_ik F_j^k − ¼g_ij F²）の 16 成分。F = dA も実際の偏微分。
   * `kn_einstein_tensor`：スカラー曲率が 0 なので G_ij = 2T_ij。
   * `kn_maxwell`：∂_j(√(−g) F^ij) = 0 の 4 成分。
-  定義域は ρ ≠ 0、sin θ ≠ 0。仮定は r₀ > 0（a, Q のどちらかが 0 でない）。
+  定義域は ρ ≠ 0、sin θ ≠ 0（座標の特異点を除く）。仮定は r₀ > 0（a, Q のどちらかが 0 でない）。
 -/
 import CFT.Quantum.RotatingNeckCurvature
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
