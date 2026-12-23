@@ -4,7 +4,37 @@
   力学を出したもの、一般 = 一般の物理を Lean で確かめたもの。判定は docs/CLAIM_STATUS_JA.md の判定（完（単一）/完（連言）/部品完/部/数値）と同じで、旧判定は「旧:」として併記する。完（連言）は主張が式の列挙そのもので部品が一対一に対応する項目、部品完は部品は揃っているが単一の組立て定理がなく「完」に数えない項目である。
   別名は元の定理とまったく同じ主張をもつ(新しい仮定は加えない)。
 -/
+import CFT.Quantum.SphericalReductionDerivation
+import CFT.Quantum.DiracSphereReduction
+import CFT.Unification.RepresentationIrreducibility
+import CFT.Foundations.OdeWellPosedness
+import CFT.Geometry.PeriodicEigenCodazziAssembly
+import CFT.FrontFlatAssembly
+import CFT.Spherical.NumericEllipsoidBMCore
+import CFT.Quantum.SchwarzianThermoJuttnerCore
+import CFT.Unification.AttractorHawkingPageCore
+import CFT.Foundations.RiccatiFocusing
+import CFT.Geometry.GaussBonnetSectorDegree
+import CFT.Spherical.XV25XV26ValidRange
+import CFT.Foundations.ClosedMassInversionEntry
+import CFT.Unification.BlockOrthogonalEquivariance
+import CFT.Spherical.NumericWedgeWeylJumpCore
+import CFT.Quantum.NumericCertificationAssembly
+import CFT.Geometry.StrongClaimRangeAssembly
+import CFT.Quantum.UnstartedLayersAssembly
+import CFT.Geometry.NeckActionGaussBonnet
+import CFT.Quantum.OddDiracIndexMonopoleZeroMode
+import CFT.Unification.Ellipsoid54Decomposition
+import CFT.Foundations.HeadlineAssemblyYangMillsMassBackreaction
+import CFT.Quantum.XV9KIXV23XV29Assembly
+import CFT.Foundations.HeadlineAssemblyI234
+import CFT.Foundations.HeadlineAssemblyClock
+import CFT.Foundations.HeadlineAssemblySeamCylinderQuantum
 import CFT.Unification.BridgeCommonClock
+import CFT.Unification.XI8WgcHeadlineAssembly
+import CFT.Spherical.IV5CollapseHeadlineAssembly
+import CFT.Unification.XV15HeadlineAssembly
+import CFT.Unification.XV16HeadlineAssembly
 import CFT.Unification.BridgeNeckTemperature
 import CFT.Unification.BridgeTwistDirac
 import CFT.Spherical.SphericalCanonicalAction
@@ -131,6 +161,69 @@ import CFT.Unification.SelfDualCapAssembly
 import CFT.Unification.XII4NeckRotationBoostAssembly
 import CFT.Unification.XV12CanonicalMassAssembly
 import CFT.Unification.XV15BirkhoffRNAssembly
+import CFT.Quantum.PhysicalInnerProductUniquenessAssembly
+import CFT.Foundations.GaugeConnectionSU2LeviCivita
+import CFT.Quantum.ConformalKillingAnsatzNecessity
+import CFT.Spherical.DumbbellC1InfiniteSequence
+import CFT.Spherical.ConformalFrameFreeField
+import CFT.Unification.XV17ThermodynamicsAssembly
+import CFT.Spherical.XV19VolumeAssembly
+import CFT.Spherical.XV24ShapePolarizationAssembly
+import CFT.Spherical.XV28ThermoAssembly
+import CFT.Quantum.PhysicalInnerProductAssembly
+import CFT.Junction.IsraelNormalStressWeakFormAssembly
+import CFT.Quantum.DiracEigenvalueIdentification
+import CFT.Quantum.LiftingSteps
+import CFT.Quantum.TolmanEhrenfestComponentForm
+import CFT.Spherical.UniformYMGeneralSolution
+import CFT.Quantum.AreaRadiusTraceSolution
+import CFT.Spherical.HjWkbFunctionLevel
+import CFT.Spherical.ConformalScalarCurvatureDerivation
+import CFT.Geometry.SchwarzschildSectionalDerivation
+import CFT.Quantum.ReducedVariationConverse
+import CFT.Unification.CapLinearGaugeClassification
+import CFT.Unification.TwistZeroModeAssembly
+import CFT.Quantum.CapDiracPartnerAssembly
+import CFT.Cartan.SecondStageRank12Near
+import CFT.Quantum.ConformalWignerGaugeAssembly
+import CFT.Unification.MagneticWindingAssembly
+import CFT.Unification.EntropyFunctionCritical
+import CFT.Junction.ClosedSliceMass
+import CFT.Spherical.CapNeckConformalBridge
+import CFT.Quantum.NeckInvariantConfiguration
+import CFT.Quantum.GravitonModeGeneralSolution
+import CFT.Quantum.SphericalReductionAngleDensity
+import CFT.Quantum.LongNeckSchwarzianAssembly
+import CFT.Quantum.MagneticCanonicalWeights
+import CFT.Unification.NoetherWkbDegreeBridges
+import CFT.Unification.NonemptyYamabeNeckAssembly
+import CFT.Unification.DyonHiggsQuantizationAssembly
+import CFT.Unification.MixingLevelEndpointAssembly
+import CFT.Unification.ConvexWzwDensityBridges
+import CFT.Unification.WgcCasimirDiracBridges
+import CFT.Quantum.BetaNeckEllipsoidClassification
+import CFT.Unification.PatiSalamEmbeddingNeckBridges
+import CFT.Quantum.XISignEqualityClassification
+import CFT.Unification.SelfDualPhaseClassification
+import CFT.Unification.XV12XV13XV15FunctionBridges
+import CFT.Quantum.QuantumStressJTZeroModeClassification
+
+import CFT.Unification.GaugeConnectionFullAssembly
+import CFT.Quantum.HjWkbSigmaExistence
+import CFT.Spherical.CapNeckFullAssembly
+import CFT.Junction.JunctionClassificationAssembly
+import CFT.Unification.NoetherFromLagrangian
+import CFT.Unification.AttractorEntropyAssembly
+import CFT.XIII3EtaAssembly
+import CFT.XV5InvariantAssembly
+import CFT.Quantum.V2LevelsAssembly
+import CFT.VII1MagneticYMThooftAssembly
+import CFT.Unification.XV17HeadlineAssembly
+import CFT.Spherical.XV28HeadlineAssembly
+import CFT.Quantum.BerryWignerHeadlineAssembly
+import CFT.Unification.NeckDilatonKillingAssembly
+import CFT.Quantum.CapArealRadiusExpansionAssembly
+import CFT.Quantum.NeckWModeDimensionAssembly
 
 namespace CFT.Index
 
@@ -296,16 +389,16 @@ alias II_9_static_classification := CFT.Z5.static_classification
 
 /-! ## α-III ダンベルの形と接合 -/
 
-/-- III.1(ダンベル、部（推論欠落）、旧:完):Israel 接合と法線応力の跳び:瞬間での [T_nn] = −1/(4πGℓ²) ≠ 0、時間的な管は面積半径が帽子 √(ℓ² − τ²)・首 ℓ で τ ≠ 0 で一致せず接合面になれない、表面の色の流れ j = s/ℓ ≠ 0(実関数と弱い形で、RealLine なし)。運動学:接合面。作用:EYM の Einstein 方程式と YM 方程式(弱い形)。力学:時間的な接合は不可能、接合はヌルの波面へ -/
+/-- III.1(ダンベル、部品完、旧:部（推論欠落、旧:完）):Israel 接合と法線応力の跳び:瞬間での [T_nn] = −1/(4πGℓ²) ≠ 0、時間的な管は面積半径が帽子 √(ℓ² − τ²)・首 ℓ で τ ≠ 0 で一致せず接合面になれない、表面の色の流れ j = s/ℓ ≠ 0(実関数と弱い形で、RealLine なし)。運動学:接合面。作用:EYM の Einstein 方程式と YM 方程式(弱い形)。力学:時間的な接合は不可能、接合はヌルの波面へ -/
 alias III_1_israel_jump := CFT.AlphaIII.israel_jump
 
-/-- III.1(ダンベル、部（推論欠落）、旧:完):Israel 接合と法線応力の跳び:瞬間での [T_nn] = −1/(4πGℓ²) ≠ 0、時間的な管は面積半径が帽子 √(ℓ² − τ²)・首 ℓ で τ ≠ 0 で一致せず接合面になれない、表面の色の流れ j = s/ℓ ≠ 0(実関数と弱い形で、RealLine なし)。運動学:接合面。作用:EYM の Einstein 方程式と YM 方程式(弱い形)。力学:時間的な接合は不可能、接合はヌルの波面へ -/
+/-- III.1(ダンベル、部品完、旧:部（推論欠落、旧:完）):Israel 接合と法線応力の跳び:瞬間での [T_nn] = −1/(4πGℓ²) ≠ 0、時間的な管は面積半径が帽子 √(ℓ² − τ²)・首 ℓ で τ ≠ 0 で一致せず接合面になれない、表面の色の流れ j = s/ℓ ≠ 0(実関数と弱い形で、RealLine なし)。運動学:接合面。作用:EYM の Einstein 方程式と YM 方程式(弱い形)。力学:時間的な接合は不可能、接合はヌルの波面へ -/
 alias III_1_gauss_tube := CFT.S4J.gauss_tube
 
-/-- III.1(ダンベル、部（推論欠落）、旧:完):Israel 接合と法線応力の跳び:瞬間での [T_nn] = −1/(4πGℓ²) ≠ 0、時間的な管は面積半径が帽子 √(ℓ² − τ²)・首 ℓ で τ ≠ 0 で一致せず接合面になれない、表面の色の流れ j = s/ℓ ≠ 0(実関数と弱い形で、RealLine なし)。運動学:接合面。作用:EYM の Einstein 方程式と YM 方程式(弱い形)。力学:時間的な接合は不可能、接合はヌルの波面へ -/
+/-- III.1(ダンベル、部品完、旧:部（推論欠落、旧:完）):Israel 接合と法線応力の跳び:瞬間での [T_nn] = −1/(4πGℓ²) ≠ 0、時間的な管は面積半径が帽子 √(ℓ² − τ²)・首 ℓ で τ ≠ 0 で一致せず接合面になれない、表面の色の流れ j = s/ℓ ≠ 0(実関数と弱い形で、RealLine なし)。運動学:接合面。作用:EYM の Einstein 方程式と YM 方程式(弱い形)。力学:時間的な接合は不可能、接合はヌルの波面へ -/
 alias III_1_rj_tube_mismatch := CFT.RJ.rj_tube_mismatch
 
-/-- III.1(ダンベル、部（推論欠落）、旧:完):Israel 接合と法線応力の跳び:瞬間での [T_nn] = −1/(4πGℓ²) ≠ 0、時間的な管は面積半径が帽子 √(ℓ² − τ²)・首 ℓ で τ ≠ 0 で一致せず接合面になれない、表面の色の流れ j = s/ℓ ≠ 0(実関数と弱い形で、RealLine なし)。運動学:接合面。作用:EYM の Einstein 方程式と YM 方程式(弱い形)。力学:時間的な接合は不可能、接合はヌルの波面へ -/
+/-- III.1(ダンベル、部品完、旧:部（推論欠落、旧:完）):Israel 接合と法線応力の跳び:瞬間での [T_nn] = −1/(4πGℓ²) ≠ 0、時間的な管は面積半径が帽子 √(ℓ² − τ²)・首 ℓ で τ ≠ 0 で一致せず接合面になれない、表面の色の流れ j = s/ℓ ≠ 0(実関数と弱い形で、RealLine なし)。運動学:接合面。作用:EYM の Einstein 方程式と YM 方程式(弱い形)。力学:時間的な接合は不可能、接合はヌルの波面へ -/
 alias III_1_rj_color_dumbbell := CFT.RJ.rj_color_dumbbell
 
 /-- III.2(ダンベル、部品完、旧:完):波面での k^μ[T_μν] = 0:各 v の弱い形の uu 方程式と混合成分の式、角での [r_u] = 0 から面密度 μ = 0。W の連続から [T_vv] = 0、YM の表面流 0(実関数、RealLine なし)。運動学:ヌルの波面。作用:EYM(二重ヌル、弱い形)。力学:殻も表面流もない -/
@@ -353,13 +446,13 @@ alias III_7_min_mass := CFT.AlphaIII.min_mass
 /-- III.7(ダンベル、完（単一）、旧:完):ℓ*/(2G) = √π M_Pl/g。運動学:首の半径 ℓ。作用:ハミルトン拘束。力学:ℓ² = 4πG/g² -/
 alias III_7_ell_cap := CFT.EYM.ell_cap
 
-/-- III.9(ダンベル、部（推論欠落）、旧:完):Gauss–Codazzi、時間的・空間的・ヌルの接合:空間的(時間対称な切り口)は [R′] = 0 で殻なし、³R は 6/ℓ² → 2/ℓ² と跳ぶ。時間的は不可能(III.1)、ヌルは殻なしの弱い不連続(III.2、IV.2)。運動学:接合面。作用:Einstein 方程式(弱い形)。力学:接合条件の分類 -/
+/-- III.9(ダンベル、部品完、旧:部（推論欠落、旧:完）):Gauss–Codazzi、時間的・空間的・ヌルの接合:空間的(時間対称な切り口)は [R′] = 0 で殻なし、³R は 6/ℓ² → 2/ℓ² と跳ぶ。時間的は不可能(III.1)、ヌルは殻なしの弱い不連続(III.2、IV.2)。運動学:接合面。作用:Einstein 方程式(弱い形)。力学:接合条件の分類 -/
 alias III_9_no_shell_iff := CFT.Junction.no_shell_iff
 
-/-- III.9(ダンベル、部（推論欠落）、旧:完):Gauss–Codazzi、時間的・空間的・ヌルの接合:空間的(時間対称な切り口)は [R′] = 0 で殻なし、³R は 6/ℓ² → 2/ℓ² と跳ぶ。時間的は不可能(III.1)、ヌルは殻なしの弱い不連続(III.2、IV.2)。運動学:接合面。作用:Einstein 方程式(弱い形)。力学:接合条件の分類 -/
+/-- III.9(ダンベル、部品完、旧:部（推論欠落、旧:完）):Gauss–Codazzi、時間的・空間的・ヌルの接合:空間的(時間対称な切り口)は [R′] = 0 で殻なし、³R は 6/ℓ² → 2/ℓ² と跳ぶ。時間的は不可能(III.1)、ヌルは殻なしの弱い不連続(III.2、IV.2)。運動学:接合面。作用:Einstein 方程式(弱い形)。力学:接合条件の分類 -/
 alias III_9_constraint_form := CFT.Junction.constraint_form
 
-/-- III.9(ダンベル、部（推論欠落）、旧:完):Gauss–Codazzi、時間的・空間的・ヌルの接合:空間的(時間対称な切り口)は [R′] = 0 で殻なし、³R は 6/ℓ² → 2/ℓ² と跳ぶ。時間的は不可能(III.1)、ヌルは殻なしの弱い不連続(III.2、IV.2)。運動学:接合面。作用:Einstein 方程式(弱い形)。力学:接合条件の分類 -/
+/-- III.9(ダンベル、部品完、旧:部（推論欠落、旧:完）):Gauss–Codazzi、時間的・空間的・ヌルの接合:空間的(時間対称な切り口)は [R′] = 0 で殻なし、³R は 6/ℓ² → 2/ℓ² と跳ぶ。時間的は不可能(III.1)、ヌルは殻なしの弱い不連続(III.2、IV.2)。運動学:接合面。作用:Einstein 方程式(弱い形)。力学:接合条件の分類 -/
 alias III_9_rj_slice_dumbbell := CFT.RJ.rj_slice_dumbbell
 
 
@@ -1273,6 +1366,9 @@ alias XI_8_wgc_lambda_g := CFT.WGC.wgc_lambda_g
 /-- XI.8(ダンベル、部（推論欠落）、旧:完(外)):WGC のまわりで閉じる部分:ℓ² = 4πG/g² で、電荷 gq の粒子の WGC は m ≤ q/ℓ(外部の予想)。W ボソン(m_W = gv)では (m_W ℓ)² = 4πGv² で g によらず、BPS 単極子の(質量/極限の質量)² も同じ 4πGv²:電気的な WGC と磁気的な WGC は同じ条件 4πGv² ≤ 1。首の安定(XI.4、(m_W ℓ)² ≥ 3/4)と合わせた窓は 3/(16πG) ≤ v² ≤ 1/(4πG)。首が存在する宇宙定数の上限は Λ ≤ 1/(4ℓ²) = g²/(16πG)(等号は R² = 2ℓ²)。首が存在して安定なら、Festina Lente の下限 (m_W ℓ)² ≥ √(Λℓ²)(外部の予想、係数は要確認)は自動的に成り立つ。運動学:首、W ボソン、単極子。作用:EYM + 随伴 Higgs(+Λ)。力学:安定と WGC の窓は 3/4 ≤ (m_W ℓ)² ≤ 1 -/
 alias XI_8_wgc_fl := CFT.WGC.wgc_fl
 
+/-- XI.8(ダンベル、完（連言）、旧:部（推論欠落）):弱重力の条件、首の安定との窓、宇宙定数の上限、Festina Lente の下限の組立て。運動学:首、W ボソン、単極子。作用:EYM + 随伴 Higgs(+Λ)。力学:安定と WGC の窓は 3/4 ≤ (m_W ℓ)² ≤ 1 -/
+alias XI_8_wgc_headline_assembly := CFT.XI8WgcHeadline.xi8_wgc_headline_assembly
+
 
 /-! ## α-XII 新しい柱:ローレンツ群 = 回転 × ブーストと自己双対接続 -/
 
@@ -2075,5 +2171,497 @@ alias XV_15_xv15_slice_mass_const_F := CFT.XV15Assembly.xv15_slice_mass_const_F
 
 /-- XV.16(部（推論欠落）):代表定理 `CFT.JTNeck.xv16_jt_neck_assembly`。留保:密度への縮約と積分の形・Gauss–Bonnetの同定が入力 -/
 alias XV_16_xv16_jt_neck_assembly := CFT.JTNeck.xv16_jt_neck_assembly
+
+/-- VI.6(部品完):代表定理 `CFT.PhysInnerUniqueness.physical_inner_product_uniqueness_assembly`。留保:affine群の既約ユニタリ表現の分類と自己共役性・既約性の同定が入力 -/
+alias VI_6_physical_inner_product_uniqueness_assembly := CFT.PhysInnerUniqueness.physical_inner_product_uniqueness_assembly
+
+/-- X.3(部品完):代表定理 `CFT.GaugeConnectionSU2LC.gauge_field_connection_su2_levi_civita`。留保:ρの像の全射性と計量同定が入力 -/
+alias X_3_gauge_field_connection_su2_levi_civita := CFT.GaugeConnectionSU2LC.gauge_field_connection_su2_levi_civita
+
+/-- XIII.4-B(部（主張が強い）):代表定理 `CFT.DumbbellC1Seq.dumbbell_c1_infinite_sequence_assembly`。留保:成分列の被覆と両方向無限列からの構成が残る -/
+alias XIII_4B_dumbbell_c1_infinite_sequence_assembly := CFT.DumbbellC1Seq.dumbbell_c1_infinite_sequence_assembly
+
+/-- XV.1(部品完):代表定理 `CFT.ConformalFreeField.conformal_frame_separation`。留保:スカラー曲率の共形変換公式とYM密度の同定が入力 -/
+alias XV_1_conformal_frame_separation := CFT.ConformalFreeField.conformal_frame_separation
+
+/-- XV.6(部（主張が強い）):代表定理 `CFT.ConformalKilling.conformal_killing_ansatz_necessity_assembly`。留保:アンザッツ部門内部で作用するという同定と実際の拘束の導出が残る -/
+alias XV_6_conformal_killing_ansatz_necessity_assembly := CFT.ConformalKilling.conformal_killing_ansatz_necessity_assembly
+
+/-- XV.17(部品完):代表定理 `CFT.XV17Assembly.xv17_first_law_deriv_assembly`。留保:周期の規則から温度が出ることと同定が型外 -/
+alias XV_17_xv17_first_law_deriv_assembly := CFT.XV17Assembly.xv17_first_law_deriv_assembly
+
+/-- XV.19(完（連言）):代表定理 `CFT.XV19Assembly.xv19_volume_headline_assembly`。留保:断面積・乗数の同定とcos³η比例の導出は仮定として型に明示 -/
+alias XV_19_xv19_volume_headline_assembly := CFT.XV19Assembly.xv19_volume_headline_assembly
+
+/-- XV.24(部品完):代表定理 `CFT.XV24Assembly.xv24_shape_parametrization_shear_trace`。留保:2+2分解と回転する首の存在・剛性が型外 -/
+alias XV_24_xv24_shape_parametrization_shear_trace := CFT.XV24Assembly.xv24_shape_parametrization_shear_trace
+
+/-- XV.28(部品完):代表定理 `CFT.XV28Assembly.xv28_thermodynamics_assembly`。留保:ユークリッド化した計量との同定と滑らかさの要請が型外 -/
+alias XV_28_xv28_thermodynamics_assembly := CFT.XV28Assembly.xv28_thermodynamics_assembly
+
+/-- III.1(部品完):代表定理 `CFT.IsraelWeakAssembly.timelike_obstructions_identified`。留保:法線応力と Tnn 値の同定の導出が型外 -/
+alias III_1_timelike_obstructions_identified := CFT.IsraelWeakAssembly.timelike_obstructions_identified
+
+/-- III.9(部品完):代表定理 `CFT.IsraelWeakAssembly.slice_dumbbell_weak_shellfree`。留保:δ 係数同定の導出と分類の単一連言が型外 -/
+alias III_9_slice_dumbbell_weak_shellfree := CFT.IsraelWeakAssembly.slice_dumbbell_weak_shellfree
+
+/-- VII.7(部（推論欠落）):代表定理 `CFT.DiracEigenId.vii7_integer_charge_of_identification`。留保:作用素の同定・m の量子化・完全性が型外 -/
+alias VII_7_vii7_integer_charge_of_identification := CFT.DiracEigenId.vii7_integer_charge_of_identification
+
+/-- IX.27(部（推論欠落）):代表定理 `CFT.LiftingSteps.juttner_integral_to_maxwell`。留保:規格化分布への同定が型外 -/
+alias IX_27_juttner_integral_to_maxwell := CFT.LiftingSteps.juttner_integral_to_maxwell
+
+/-- XIV.8(部（推論欠落）):代表定理 `CFT.LiftingSteps.no_superposition_open`。留保:場の方程式からの関係式導出が型外 -/
+alias XIV_8_no_superposition_open := CFT.LiftingSteps.no_superposition_open
+
+/-- XV.20(部（推論欠落）):代表定理 `CFT.DiracEigenId.xv20_hedgehog_of_identification`。留保:分解の完全性と重複度が型外 -/
+alias XV_20_xv20_hedgehog_of_identification := CFT.DiracEigenId.xv20_hedgehog_of_identification
+
+/-- IX.25(部品完):代表定理 `CFT.TolmanEhrenfest.neck_tolman_existence_uniqueness`。留保:成分表示と実際の共変発散の同定が型外 -/
+alias IX_25_neck_tolman_existence_uniqueness := CFT.TolmanEhrenfest.neck_tolman_existence_uniqueness
+
+/-- X.11-B(部品完):代表定理 `CFT.UniformYM.sphaleron_linearization_assembly`。留保:一様場の方程式自体の導出と非線形不安定性が型外 -/
+alias X_11B_sphaleron_linearization_assembly := CFT.UniformYM.sphaleron_linearization_assembly
+
+/-- XV.2(部品完):代表定理 `CFT.AreaRadiusTrace.trace_solution_radius_wave`。留保:トレース方程式の Einstein 方程式からの導出と一般の Ω(η,χ) の形が型外 -/
+alias XV_2_trace_solution_radius_wave := CFT.AreaRadiusTrace.trace_solution_radius_wave
+
+/-- IV.12(部品完):代表定理 `CFT.HjWkbFunction.hj_wkb_wdw_function`。留保:関係式をみたす σ の存在と作用素の順序付けが型外 -/
+alias IV_12_hj_wkb_wdw_function := CFT.HjWkbFunction.hj_wkb_wdw_function
+
+/-- XV.1(部品完):代表定理 `CFT.ConformalScalarCurvature.eh_density_conformal_frame_derived`。留保:ジェット値と実際の偏微分の同定、YM 密度の同定が型外 -/
+alias XV_1_eh_density_conformal_frame_derived := CFT.ConformalScalarCurvature.eh_density_conformal_frame_derived
+
+/-- III.5(部品完):代表定理 `CFT.SchwarzschildSectionalDerivation.schwarzschild_sectional_derived`。留保:条件 (I) を空間断面の量で読む同定が型外 -/
+alias III_5_schwarzschild_sectional_derived := CFT.SchwarzschildSectionalDerivation.schwarzschild_sectional_derived
+
+/-- IX.0(部（推論欠落）):代表定理 `CFT.ReducedVariationConverse.alpha_imp_three_faces`。留保:変分の豊富さの実関数での実現と縮約作用の同定が型外 -/
+alias IX_0_alpha_imp_three_faces := CFT.ReducedVariationConverse.alpha_imp_three_faces
+
+/-- X.11(部（推論欠落）):代表定理 `CFT.CapLinearGauge.cap_linear_classification`。留保:線形化方程式の導出と切り口の形への帰着が型外 -/
+alias X_11_cap_linear_classification := CFT.CapLinearGauge.cap_linear_classification
+
+/-- X.12(部（推論欠落）):代表定理 `CFT.TwistZeroModeAssembly.zero_mode_unique_both_signs`。留保:4次元系からの縮約の同定と帽子ごとの数え上げが型外 -/
+alias X_12_zero_mode_unique_both_signs := CFT.TwistZeroModeAssembly.zero_mode_unique_both_signs
+
+/-- XV.21(部（推論欠落）):代表定理 `CFT.CapDiracPartner.cap_zero_mode_and_tower`。留保:球対称 Dirac 場からの縮約と規格化の同定が型外 -/
+alias XV_21_cap_zero_mode_and_tower := CFT.CapDiracPartner.cap_zero_mode_and_tower
+
+/-- II.5(部（推論欠落）):代表定理 `CFT.Cartan.SecondStageRank12Near.rank12_near`。留保:L0j/L1j の導出、既約成分の一般点への持ち上げ、両立条件の数え上げが型外 -/
+alias II_5_rank12_near := CFT.Cartan.SecondStageRank12Near.rank12_near
+
+/-- V.1(部（推論欠落）):代表定理 `CFT.ConformalWignerGauge.conformal_correspondence_assembly`。留保:共形共変性の同定と接続の大域的同定が型外 -/
+alias V_1_conformal_correspondence_assembly := CFT.ConformalWignerGauge.conformal_correspondence_assembly
+
+/-- VII.1(部（推論欠落）):代表定理 `CFT.MagneticWinding.magnetic_charge_from_winding`。留保:巻き数と磁荷の同定と束の大域的構成が型外 -/
+alias VII_1_magnetic_charge_from_winding := CFT.MagneticWinding.magnetic_charge_from_winding
+
+/-- VIII.3(部品完):代表定理 `CFT.EntropyFunctionCritical.entropy_critical_iff_attractor`。留保:臨界点と運動方程式の同値、臨界値と Wald エントロピーの同定が型外 -/
+alias VIII_3_entropy_critical_iff_attractor := CFT.EntropyFunctionCritical.entropy_critical_iff_attractor
+
+/-- X.8(部品完):代表定理 `CFT.ClosedSliceMass.closed_dumbbell_total_energy_zero`。留保:³R の表示と拘束そのもの、Misner–Sharp 質量の定義の構成が型外 -/
+alias X_8_closed_dumbbell_total_energy_zero := CFT.ClosedSliceMass.closed_dumbbell_total_energy_zero
+
+/-- XIII.1(部品完):代表定理 `CFT.CapNeckBridge.xiii1_cap_neck_scalar_flat`。留保:共形変換公式の導出と YM 応力の跡ゼロの同定が型外 -/
+alias XIII_1_cap_neck_scalar_flat := CFT.CapNeckBridge.xiii1_cap_neck_scalar_flat
+
+/-- XIII.3(部品完):代表定理 `CFT.CapNeckBridge.xiii3_eta_all_points_iff`。留保:Einstein の ηη 成分の式と YM 密度の値の導出が型外 -/
+alias XIII_3_eta_all_points_iff := CFT.CapNeckBridge.xiii3_eta_all_points_iff
+
+/-- XV.5(部品完):代表定理 `CFT.NeckInvariant.invariant_regular_omega_eq_zero`。留保:生成子の作用の表示が計量・YM 場のゲージ作用から出ることと球対称アンザッツが型外 -/
+alias XV_5_invariant_regular_omega_eq_zero := CFT.NeckInvariant.invariant_regular_omega_eq_zero
+
+/-- XV.7(部品完):代表定理 `CFT.NeckInvariant.invariant_omega_eq_neck`。留保:W=0 と a=ℓ は不変性では決まらず場の方程式側の選択が型外、有限の流れと AdS₂ 等長変換の同定も型外 -/
+alias XV_7_invariant_omega_eq_neck := CFT.NeckInvariant.invariant_omega_eq_neck
+
+/-- XV.9(部品完):代表定理 `CFT.XV9Graviton.xv9_graviton_general_solution`。留保:テンソル調和関数の固有値と縮退度そのものの導出、Fock 空間による量子化が型外 -/
+alias XV_9_graviton_general_solution := CFT.XV9Graviton.xv9_graviton_general_solution
+
+/-- IX.10(部（推論欠落）):代表定理 `CFT.IX10Reduction.spherical_reduction_density_phi`。留保:密度が角度によらない量×sinθ の形であることの導出、全微分を境界項として落とす境界条件が型外 -/
+alias IX_10_spherical_reduction_density_phi := CFT.IX10Reduction.spherical_reduction_density_phi
+
+/-- IX.14(部（推論欠落）):代表定理 `CFT.LongNeckSchwarzian.long_neck_schwarzian_assembly`。留保:log Z の形の厳密性と Schwarzian の前提の同定、接合条件の幾何からの導出が型外 -/
+alias IX_14_long_neck_schwarzian_assembly := CFT.LongNeckSchwarzian.long_neck_schwarzian_assembly
+
+/-- IX.33(部（推論欠落）):代表定理 `CFT.MagneticCanonical.ix33_canonical_and_condensation`。留保:鞍点支配、Landau 関数の同定、凝縮の力学が型外 -/
+alias IX_33_canonical_and_condensation := CFT.MagneticCanonical.ix33_canonical_and_condensation
+
+/-- IX.34(部（推論欠落）):代表定理 `CFT.NoetherWkbDegree.hedgehog_winding_degree`。留保:π₂(S²)=ℤ の分類、SU(2)/U(1)=S² の同定、次数と磁荷の同定が型外 -/
+alias IX_34_hedgehog_winding_degree := CFT.NoetherWkbDegree.hedgehog_winding_degree
+
+/-- X.1(部品完):代表定理 `CFT.NoetherWkbDegree.noether_charge_constant`。留保:対称性条件を作用・ラグランジアンの不変性から導く段と p=∂L/∂q̇ の同定が型外 -/
+alias X_1_noether_charge_constant := CFT.NoetherWkbDegree.noether_charge_constant
+
+/-- X.2(部（推論欠落）):代表定理 `CFT.NoetherWkbDegree.neck_wavefront_wkb_data`。留保:抽象微分体の実偏微分への実現、輸送方程式の解、質量ゼロ HJ との同定が型外 -/
+alias X_2_neck_wavefront_wkb_data := CFT.NoetherWkbDegree.neck_wavefront_wkb_data
+
+/-- X.6(部（推論欠落、旧:完）):代表定理 `CFT.NonemptyYamabeNeck.nonempty_color_explicit_witness`。留保:「すべての最終定理」という範囲と証人の対応付けの同定が型外 -/
+alias X_6_nonempty_color_explicit_witness := CFT.NonemptyYamabeNeck.nonempty_color_explicit_witness
+
+/-- X.10-B(部（推論欠落）):代表定理 `CFT.NonemptyYamabeNeck.yamabe_nat_degree_classification`。留保:第二変分の公式の同定、54成分の共通係数の理由である対称性、次数の同定が型外 -/
+alias X_10_B_yamabe_nat_degree_classification := CFT.NonemptyYamabeNeck.yamabe_nat_degree_classification
+
+/-- X.13(部（推論欠落）):代表定理 `CFT.NonemptyYamabeNeck.neck_temperature_of_dilaton`。留保:温度と表面重力の関係、Killing ベクトルの構成、lapse の同定が型外 -/
+alias X_13_neck_temperature_of_dilaton := CFT.NonemptyYamabeNeck.neck_temperature_of_dilaton
+
+/-- XI.5(部（推論欠落）):代表定理 `CFT.DyonHiggsQuantization.xi5_dyon_neck_assembly`。留保:有効ポテンシャル表示の導出、E·B の係数同定とアノマリー式、電場による有効質量ずれの公式が型外 -/
+alias XI_5_xi5_dyon_neck_assembly := CFT.DyonHiggsQuantization.xi5_dyon_neck_assembly
+
+/-- XI.7(部（推論欠落）):代表定理 `CFT.DyonHiggsQuantization.xi7_higgs_cap_neck_assembly`。留保:場の方程式の導出、首が重力込み厳密解であること、ポテンシャルの宇宙定数としての同定が型外 -/
+alias XI_7_xi7_higgs_cap_neck_assembly := CFT.DyonHiggsQuantization.xi7_higgs_cap_neck_assembly
+
+/-- XV.8(部（推論欠落）):代表定理 `CFT.DyonHiggsQuantization.xv8_reduced_gauge_assembly`。留保:拘束による局所自由度の排除、量子論の状態の一意性、Wheeler–DeWitt 方程式の解の形が型外 -/
+alias XV_8_xv8_reduced_gauge_assembly := CFT.DyonHiggsQuantization.xv8_reduced_gauge_assembly
+
+/-- XV.10-T(部（推論欠落）):代表定理 `CFT.MixingLevelEndpoint.mixing_selection_assembly`。留保:表現分解、結合消滅とパリティ作用の同定が入力、結合の強さは未計算 -/
+alias XV_10_T_mixing_selection_assembly := CFT.MixingLevelEndpoint.mixing_selection_assembly
+
+/-- V.2(部（推論欠落）):代表定理 `CFT.MixingLevelEndpoint.levels_assembly`。留保:還元作用素と S³ 上 Dirac 作用素の制限との同定、定義域と L² 帰属が型外 -/
+alias V_2_levels_assembly := CFT.MixingLevelEndpoint.levels_assembly
+
+/-- V.5(部（推論欠落）):代表定理 `CFT.MixingLevelEndpoint.endpoint_limit_point_assembly`。留保:Weyl 交代定理と解の存在が入力、端点での κ と係数の同定が型外 -/
+alias V_5_endpoint_limit_point_assembly := CFT.MixingLevelEndpoint.endpoint_limit_point_assembly
+
+/-- VII.8-C(部（推論欠落）):代表定理 `CFT.ConvexWzwDensity.convex_weighted_no_massless`。留保:Lichnerowicz 公式と Gauss 方程式の同定、連続な内部空間上の積分への移行が型外 -/
+alias VII_8_C_convex_weighted_no_massless := CFT.ConvexWzwDensity.convex_weighted_no_massless
+
+/-- VIII.5(部（推論欠落）):代表定理 `CFT.ConvexWzwDensity.wzw_level_general_convention`。留保:係数の規約選択と弦理論の関係式の同定が入力 -/
+alias VIII_5_wzw_level_general_convention := CFT.ConvexWzwDensity.wzw_level_general_convention
+
+/-- IX.29(部（推論欠落）):代表定理 `CFT.ConvexWzwDensity.ix29_general_energy_temperature`。留保:Laplace 変換の値と分配関数との同定が型外 -/
+alias IX_29_ix29_general_energy_temperature := CFT.ConvexWzwDensity.ix29_general_energy_temperature
+
+/-- XI.8(部（推論欠落）):代表定理 `CFT.WgcCasimirDirac.xi8_electric_magnetic_wgc_iff`。留保:WGC と Festina Lente は外部の予想、安定条件の導出と宇宙定数の形の同定が入力 -/
+alias XI_8_xi8_electric_magnetic_wgc_iff := CFT.WgcCasimirDirac.xi8_electric_magnetic_wgc_iff
+
+/-- XIV.7(部（推論欠落）):代表定理 `CFT.WgcCasimirDirac.xiv7_casimir_ranges_meet_only_at_boundary`。留保:離散系列・主系列への所属の同定が型外 -/
+alias XIV_7_xiv7_casimir_ranges_meet_only_at_boundary := CFT.WgcCasimirDirac.xiv7_casimir_ranges_meet_only_at_boundary
+
+/-- XV.27(部（推論欠落）):代表定理 `CFT.WgcCasimirDirac.xv27_tau_coefficient_unique`。留保:4次元から2次元作用への縮約の同定が型外 -/
+alias XV_27_xv27_tau_coefficient_unique := CFT.WgcCasimirDirac.xv27_tau_coefficient_unique
+
+/-- V.7′(部（推論欠落）):代表定理 `CFT.BetaNeckEllipsoidClassification.beta_density_exists_unique`。留保:トレースアノマリーそのものの導出が入力 -/
+alias V_7p_beta_density_exists_unique := CFT.BetaNeckEllipsoidClassification.beta_density_exists_unique
+
+/-- V.7-N(部（推論欠落）):代表定理 `CFT.BetaNeckEllipsoidClassification.neck_backreaction_sign`。留保:反作用方程式の導出と状態の項の分類が入力 -/
+alias V_7_N_neck_backreaction_sign := CFT.BetaNeckEllipsoidClassification.neck_backreaction_sign
+
+/-- VII.4(部（推論欠落）):代表定理 `CFT.BetaNeckEllipsoidClassification.ellipsoid_coeff_strict_local_min`。留保:第一変分の公式、方向の一致、摂動展開、スペクトルの不変性が仮定 -/
+alias VII_4_ellipsoid_coeff_strict_local_min := CFT.BetaNeckEllipsoidClassification.ellipsoid_coeff_strict_local_min
+
+/-- VII.8(部（推論欠落）):代表定理 `CFT.PatiSalamEmbeddingNeck.vii8_pati_salam_generation_assembly`。留保:電荷の形と重みと粒子の対応の同定が入力 -/
+alias VII_8_vii8_pati_salam_generation_assembly := CFT.PatiSalamEmbeddingNeck.vii8_pati_salam_generation_assembly
+
+/-- VIII.2(部（推論欠落）):代表定理 `CFT.PatiSalamEmbeddingNeck.viii2_standard_embedding_eom_iff`。留保:作用の形と Ω の方程式が低次から従う段の導出が入力 -/
+alias VIII_2_viii2_standard_embedding_eom_iff := CFT.PatiSalamEmbeddingNeck.viii2_standard_embedding_eom_iff
+
+/-- IX.15(部（推論欠落）):代表定理 `CFT.PatiSalamEmbeddingNeck.ix15_neck_dimension_assembly`。留保:線形化から AdS₂ 質量を読む同定と行列式の計算が入力 -/
+alias IX_15_ix15_neck_dimension_assembly := CFT.PatiSalamEmbeddingNeck.ix15_neck_dimension_assembly
+
+/-- XI.2(部（推論欠落）):代表定理 `CFT.XISignEquality.xi2_extremal_mass_sign_classification`。留保:F⁴ 補正の係数から k の符号を読む同定が入力 -/
+alias XI_2_xi2_extremal_mass_sign_classification := CFT.XISignEquality.xi2_extremal_mass_sign_classification
+
+/-- XI.3(部（推論欠落）):代表定理 `CFT.XISignEquality.xi3_expansion_sign_trichotomy`。留保:θ± の計量からの同定と首での θ± = 0 の同定が入力 -/
+alias XI_3_xi3_expansion_sign_trichotomy := CFT.XISignEquality.xi3_expansion_sign_trichotomy
+
+/-- XI.4(部（推論欠落）):代表定理 `CFT.XISignEquality.xi4_bf_bound_equality_minimizer`。留保:ansatz の縮約の無矛盾性と min–max の同定が入力 -/
+alias XI_4_xi4_bf_bound_equality_minimizer := CFT.XISignEquality.xi4_bf_bound_equality_minimizer
+
+/-- XI.6(部（推論欠落）):代表定理 `CFT.SelfDualPhaseClassification.xi6_temperature_transition_complete`。留保:F と T の式の導出と実効的な負の宇宙定数の同定が入力 -/
+alias XI_6_xi6_temperature_transition_complete := CFT.SelfDualPhaseClassification.xi6_temperature_transition_complete
+
+/-- XII.3(部（推論欠落）):代表定理 `CFT.SelfDualPhaseClassification.xii3_friedmann_iff_selfdual`。留保:接続 A=Γ+iK への同定と自己双対変数での拘束の同値が入力 -/
+alias XII_3_xii3_friedmann_iff_selfdual := CFT.SelfDualPhaseClassification.xii3_friedmann_iff_selfdual
+
+/-- XII.4(部（推論欠落）):代表定理 `CFT.SelfDualPhaseClassification.xii4_neck_phase_arg_abs`。留保:首の計量の形とスピン接続・Yang–Mills 場の同定が入力 -/
+alias XII_4_xii4_neck_phase_arg_abs := CFT.SelfDualPhaseClassification.xii4_neck_phase_arg_abs
+
+/-- XV.12(部（推論欠落）):代表定理 `CFT.XV12XV13XV15Bridges.xv12_deriv_massFunction_eq_of_constraints`。留保:正準形式の導出と拘束代数の閉包が入力 -/
+alias XV_12_xv12_deriv_massFunction_eq_of_constraints := CFT.XV12XV13XV15Bridges.xv12_deriv_massFunction_eq_of_constraints
+
+/-- XV.13(部（推論欠落）):代表定理 `CFT.XV12XV13XV15Bridges.xv13_cap_oscillator_general_solution`。留保:量子化の順序・正則化とアンザッツの導出が入力 -/
+alias XV_13_xv13_cap_oscillator_general_solution := CFT.XV12XV13XV15Bridges.xv13_cap_oscillator_general_solution
+
+/-- XV.15(部（推論欠落）):代表定理 `CFT.XV12XV13XV15Bridges.xv15_rn_positive_horizon_iff`。留保:F の計量関数としての同定と Birkhoff の一意性が入力 -/
+alias XV_15_xv15_rn_positive_horizon_iff := CFT.XV12XV13XV15Bridges.xv15_rn_positive_horizon_iff
+
+/-- XV.16(部（推論欠落）):代表定理 `CFT.QuantumStressJTZeroMode.xv16_potential_sign_and_slope`。留保:密度への縮約と Gauss–Bonnet・エントロピーとの同定が入力 -/
+alias XV_16_xv16_potential_sign_and_slope := CFT.QuantumStressJTZeroMode.xv16_potential_sign_and_slope
+
+/-- V.7(部（推論欠落）):代表定理 `CFT.QuantumStressJTZeroMode.v7_density_exists_unique`。留保:トレースアノマリーそのものの導出と状態の項の分類が入力 -/
+alias V_7_v7_density_exists_unique := CFT.QuantumStressJTZeroMode.v7_density_exists_unique
+
+/-- VII.7(部（推論欠落）):代表定理 `CFT.QuantumStressJTZeroMode.vii7_half_charge_of_identification`。留保:Dirac 作用素の二乗と還元二階作用素の同定、完全性が入力 -/
+alias VII_7_vii7_half_charge_of_identification := CFT.QuantumStressJTZeroMode.vii7_half_charge_of_identification
+
+/-- X.3(完（連言）):代表定理 `CFT.GaugeConnectionFull.gauge_field_connection_force_curvature_full`。留保:接続・曲率の定義と反対称性・捩れなしの仮定が型に明示 -/
+alias X_3_gauge_field_connection_force_curvature_full := CFT.GaugeConnectionFull.gauge_field_connection_force_curvature_full
+
+/-- IV.12(完（連言）):代表定理 `CFT.HjWkbSigma.hj_wkb_wdw_with_sigma_exists`。留保:Hamiltonian と作用素の順序付けは定義 -/
+alias IV_12_hj_wkb_wdw_with_sigma_exists := CFT.HjWkbSigma.hj_wkb_wdw_with_sigma_exists
+
+/-- XIII.1(完（連言）):代表定理 `CFT.CapNeckFullAssembly.xiii1_full`。留保:共形変換公式と跡零の同定が型に明示 -/
+alias XIII_1_xiii1_full := CFT.CapNeckFullAssembly.xiii1_full
+
+/-- III.9(完（連言）):代表定理 `CFT.JunctionClassificationAssembly.junction_classification_assembly`。留保:法線応力と δ 係数の同定が型に明示 -/
+alias III_9_junction_classification_assembly := CFT.JunctionClassificationAssembly.junction_classification_assembly
+
+/-- X.1(完（連言）):代表定理 `CFT.noether_from_lagrangian`。留保:Euler–Lagrange 方程式が型に明示 -/
+alias X_1_noether_from_lagrangian := CFT.noether_from_lagrangian
+
+/-- VIII.3(完（連言）):代表定理 `CFT.attractor_entropy_assembly`。留保:運動方程式と臨界条件の同値および Wald エントロピーの同定が型に明示 -/
+alias VIII_3_attractor_entropy_assembly := CFT.attractor_entropy_assembly
+
+/-- XIII.3(完（連言）):代表定理 `CFT.XIII3EtaAssembly.xiii3_eta_component_full`。留保:幾何側・物質側の表示は仮定として型に明示 -/
+alias XIII_3_xiii3_eta_component_full := CFT.XIII3EtaAssembly.xiii3_eta_component_full
+
+/-- XV.5(完（連言）):代表定理 `CFT.XV5InvariantAssembly.xv5_invariant_regular_cap_neck`。留保:δΩ・δW の表示は定義として型に明示 -/
+alias XV_5_xv5_invariant_regular_cap_neck := CFT.XV5InvariantAssembly.xv5_invariant_regular_cap_neck
+
+/-- V.2(完（連言）):代表定理 `CFT.V2LevelsAssembly.v2_levels_assembly`。留保:還元した作用素の定義は型に明示 -/
+alias V_2_v2_levels_assembly := CFT.V2LevelsAssembly.v2_levels_assembly
+
+/-- VII.1(完（連言）):代表定理 `CFT.VII1Assembly.magnetic_ym_thooft_assembly`。留保:巻き数と磁荷の同定 N = 2q と単位条件が型に明示 -/
+alias VII_1_magnetic_ym_thooft_assembly := CFT.VII1Assembly.magnetic_ym_thooft_assembly
+
+/-- XV.17(完（連言）):代表定理 `CFT.XV17Headline.xv17_headline_assembly`。留保:周期の規則は外部の入力 -/
+alias XV_17_xv17_headline_assembly := CFT.XV17Headline.xv17_headline_assembly
+
+/-- XV.28(完（連言）):代表定理 `CFT.XV28Headline.xv28_headline_assembly`。留保:線形近似との一致と滑らかさの要請は仮定として型に明示 -/
+alias XV_28_xv28_headline_assembly := CFT.XV28Headline.xv28_headline_assembly
+
+/-- I.6(完（連言）):代表定理 `CFT.BerryWignerHeadline.berry_wigner_headline_assembly`。留保:作用と Lorentz 群との同定、運動量行列の同定は主張の外 -/
+alias I_6_berry_wigner_headline_assembly := CFT.BerryWignerHeadline.berry_wigner_headline_assembly
+
+/-- IX.15(完（連言）):代表定理 `CFT.NeckWModeAssembly.neck_w_mode_mass_dimension`。留保:μ=−(傾き) の同定は型に明示し、その導出と1ループ行列式は含めない -/
+alias IX_15_neck_w_mode_mass_dimension := CFT.NeckWModeAssembly.neck_w_mode_mass_dimension
+
+/-- X.13(完（連言）):代表定理 `CFT.NeckDilatonKilling.neck_temperature_killing_classification`。留保:温度と表面重力の関係と lapse の同定は仮定として型に明示 -/
+alias X_13_neck_temperature_killing_classification := CFT.NeckDilatonKilling.neck_temperature_killing_classification
+
+/-- XI.3(完（連言）):代表定理 `CFT.CapExpansion.xi3_marginally_trapped_front_before_collapse`。留保:θ±は面積半径のヌル方向対数微分として与え、計量のヌル膨張との比例係数は含めない -/
+alias XI_3_xi3_marginally_trapped_front_before_collapse := CFT.CapExpansion.xi3_marginally_trapped_front_before_collapse
+
+/-- IV.5(完（連言）):代表定理 `CFT.IV5CollapseHeadline.iv5_finite_collapse_headline_assembly`。留保:中心の式・帽子の式の導出と源 W の連立は型外、首の崩壊は含めない -/
+alias IV_5_iv5_finite_collapse_headline_assembly := CFT.IV5CollapseHeadline.iv5_finite_collapse_headline_assembly
+
+/-- XV.15(完（連言）):代表定理 `CFT.XV15Headline.xv15_headline_assembly`。留保:ジェットの同定・拘束・物質が消える条件は型に明示し、計量同定と一意性は含めない -/
+alias XV_15_xv15_headline_assembly := CFT.XV15Headline.xv15_headline_assembly
+
+/-- XV.16(完（連言）):代表定理 `CFT.XV16Headline.xv16_headline_assembly`。留保:∫R = 4π と無次元質量の同定は型に明示し、密度への縮約とエントロピー同定は含めない -/
+alias XV_16_xv16_headline_assembly := CFT.XV16Headline.xv16_headline_assembly
+
+/-- I.2(完（連言）):代表定理 `CFT.HeadlineAssemblyI234.i2_cyclic_fueter_kernel_rank` -/
+alias I_2_i2_cyclic_fueter_kernel_rank := CFT.HeadlineAssemblyI234.i2_cyclic_fueter_kernel_rank
+
+/-- I.3(完（連言）):代表定理 `CFT.HeadlineAssemblyI234.i3_rho_su2_lorentz_real_structures` -/
+alias I_3_i3_rho_su2_lorentz_real_structures := CFT.HeadlineAssemblyI234.i3_rho_su2_lorentz_real_structures
+
+/-- I.4(完（連言）):代表定理 `CFT.HeadlineAssemblyI234.i4_dirac_projector_quantum_metric`。留保:質量殻の関係と微分の表示は型に明示 -/
+alias I_4_i4_dirac_projector_quantum_metric := CFT.HeadlineAssemblyI234.i4_dirac_projector_quantum_metric
+
+/-- IX.17(完（連言）):代表定理 `CFT.Assembly.ix17_cap_radiation_max_radius_friedmann`。留保:尺度関係 ℓ² = 4πG/g² は型に明示 -/
+alias IX_17_ix17_cap_radiation_max_radius_friedmann := CFT.Assembly.ix17_cap_radiation_max_radius_friedmann
+
+/-- X.9(完（連言）):代表定理 `CFT.Assembly.x9_common_gaussian_clock`。留保:同期座標と静的座標の同定式は型に明示 -/
+alias X_9_x9_common_gaussian_clock := CFT.Assembly.x9_common_gaussian_clock
+
+/-- XII.5(完（連言）):代表定理 `CFT.Assembly.xii5_common_conformal_clock`。留保:座標の同定式と η, χ の範囲は型に明示 -/
+alias XII_5_xii5_common_conformal_clock := CFT.Assembly.xii5_common_conformal_clock
+
+/-- XIII.2(完（連言）):代表定理 `CFT.Assembly.headline_seam` -/
+alias XIII_2_headline_seam := CFT.Assembly.headline_seam
+
+/-- XIV.2(完（連言）):代表定理 `CFT.Assembly.headline_cylinder_family`。留保:円柱の方程式は型に明示し、解の名称の同定は含めない -/
+alias XIV_2_headline_cylinder_family := CFT.Assembly.headline_cylinder_family
+
+/-- XV.4(完（連言）):代表定理 `CFT.Assembly.headline_uniform_mode_quantization`。留保:準位と障壁の頂上の値の同定は型に明示し、固有値としての扱いは含めない -/
+alias XV_4_headline_uniform_mode_quantization := CFT.Assembly.headline_uniform_mode_quantization
+
+/-- III.2(完（連言）):代表定理 `CFT.FrontFlatAssembly.iii2_null_front_assembly`。留保:弱い形の方程式と表示の同定は型に明示 -/
+alias III_2_iii2_null_front_assembly := CFT.FrontFlatAssembly.iii2_null_front_assembly
+
+/-- III.6(完（連言）):代表定理 `CFT.FrontFlatAssembly.iii6_flat_limit_assembly`。留保:密度と質量の同定は型に明示 -/
+alias III_6_iii6_flat_limit_assembly := CFT.FrontFlatAssembly.iii6_flat_limit_assembly
+
+/-- IV.2(完（連言）):代表定理 `CFT.FrontFlatAssembly.iv2_jump_transport_assembly`。留保:両側の共通値と角の拘束式は型に明示 -/
+alias IV_2_iv2_jump_transport_assembly := CFT.FrontFlatAssembly.iv2_jump_transport_assembly
+
+/-- IV.7(完（連言）):代表定理 `CFT.FrontFlatAssembly.iv7_gd_neck_front_assembly`。留保:ヌル曲線は微分の関係で述べる範囲 -/
+alias IV_7_iv7_gd_neck_front_assembly := CFT.FrontFlatAssembly.iv7_gd_neck_front_assembly
+
+/-- IV.8(完（連言）):代表定理 `CFT.FrontFlatAssembly.iv8_arrival_cap_lifetime_assembly`。留保:到着時間と帽子の表示は型に明示 -/
+alias IV_8_iv8_arrival_cap_lifetime_assembly := CFT.FrontFlatAssembly.iv8_arrival_cap_lifetime_assembly
+
+/-- IX.4(完（連言）):代表定理 `CFT.HeadlineAssemblyYangMillsMassBackreaction.ix4_ym_first_variation_assembly`。留保:ラグランジアンと場の定義は型に明示 -/
+alias IX_4_ix4_ym_first_variation_assembly := CFT.HeadlineAssemblyYangMillsMassBackreaction.ix4_ym_first_variation_assembly
+
+/-- X.4(部品完):代表定理 `CFT.HeadlineAssemblyYangMillsMassBackreaction.x4_mass_assembly`。留保:ADM 質量が定義されない節は含めない -/
+alias X_4_x4_mass_assembly := CFT.HeadlineAssemblyYangMillsMassBackreaction.x4_mass_assembly
+
+/-- X.11-C(完（連言）):代表定理 `CFT.HeadlineAssemblyYangMillsMassBackreaction.x11c_backreaction_assembly`。留保:場の方程式の形は型に明示 -/
+alias X_11_C_x11c_backreaction_assembly := CFT.HeadlineAssemblyYangMillsMassBackreaction.x11c_backreaction_assembly
+
+/-- XI.7-C(完（連言）):代表定理 `CFT.HeadlineAssemblyYangMillsMassBackreaction.xi7c_monopole_partition_assembly` -/
+alias XI_7_C_xi7c_monopole_partition_assembly := CFT.HeadlineAssemblyYangMillsMassBackreaction.xi7c_monopole_partition_assembly
+
+/-- XIII.4-D(完（連言）):代表定理 `CFT.HeadlineAssemblyYangMillsMassBackreaction.xiii4d_spin_connection_saturation_assembly`。留保:拘束と共形平坦性は型に明示 -/
+alias XIII_4_D_xiii4d_spin_connection_saturation_assembly := CFT.HeadlineAssemblyYangMillsMassBackreaction.xiii4d_spin_connection_saturation_assembly
+
+/-- XV.9-K(完（連言）):代表定理 `CFT.XV9KIXV23XV29Assembly.xv9k_ks_minisuperspace`。留保:拘束の同定は型に明示 -/
+alias XV_9_K_xv9k_ks_minisuperspace := CFT.XV9KIXV23XV29Assembly.xv9k_ks_minisuperspace
+
+/-- XV.9-I(部品完):代表定理 `CFT.XV9KIXV23XV29Assembly.xv9i_inversion_action`。留保:W² = 2 の例外がある -/
+alias XV_9_I_xv9i_inversion_action := CFT.XV9KIXV23XV29Assembly.xv9i_inversion_action
+
+/-- XV.23(完（連言）):代表定理 `CFT.XV9KIXV23XV29Assembly.xv23_conservation_constraint_propagation`。留保:源の同定と保存則は型に明示 -/
+alias XV_23_xv23_conservation_constraint_propagation := CFT.XV9KIXV23XV29Assembly.xv23_conservation_constraint_propagation
+
+/-- XV.29(部品完):代表定理 `CFT.XV9KIXV23XV29Assembly.xv29_spherical_theory_entry`。留保:各部門の代表式まで -/
+alias XV_29_xv29_spherical_theory_entry := CFT.XV9KIXV23XV29Assembly.xv29_spherical_theory_entry
+
+/-- VII.6(完（連言）):代表定理 `CFT.OddIndexMonopole.vii6_odd_dirac_index_zero`。留保:幾何学的 Dirac 作用素の有限次元模型への同定は型に明示 -/
+alias VII_6_vii6_odd_dirac_index_zero := CFT.OddIndexMonopole.vii6_odd_dirac_index_zero
+
+/-- XV.22(部（推論欠落）):代表定理 `CFT.OddIndexMonopole.xv22_neck_monopole_zero_mode_index`。留保:S² Dirac の還元と指数の同定は型に明示 -/
+alias XV_22_xv22_neck_monopole_zero_mode_index := CFT.OddIndexMonopole.xv22_neck_monopole_zero_mode_index
+
+/-- X.10(部（推論欠落）):代表定理 `CFT.Ellipsoid54.ellipsoid54_decomposition`。留保:群作用のもとでの既約性と部分群の同定は含めない -/
+alias X_10_ellipsoid54_decomposition := CFT.Ellipsoid54.ellipsoid54_decomposition
+
+/-- XIII.4-E(部（推論欠落）):代表定理 `CFT.NeckActionGaussBonnet.neck_action_gauss_bonnet_headline`。留保:一般の多角形領域の Gauss–Bonnet は型に明示 -/
+alias XIII_4_E_neck_action_gauss_bonnet_headline := CFT.NeckActionGaussBonnet.neck_action_gauss_bonnet_headline
+
+/-- IX.5(完（連言）):代表定理 `CFT.StrongClaimRange.ix5_headline_assembly`。留保:球対称 Gauss 方程式と遷移関数の同定は型に明示 -/
+alias IX_5_ix5_headline_assembly := CFT.StrongClaimRange.ix5_headline_assembly
+
+/-- X.14(完（連言）):代表定理 `CFT.StrongClaimRange.x14_headline_assembly`。留保:hamC・ρ・p_r・³R の定義と厳密解の枝の形は型に明示 -/
+alias X_14_x14_headline_assembly := CFT.StrongClaimRange.x14_headline_assembly
+
+/-- II.4(部（主張が強い）):代表定理 `CFT.StrongClaimRange.ii4_headline_assembly`。留保:解の存在・全解の分類は含めない -/
+alias II_4_ii4_headline_assembly := CFT.StrongClaimRange.ii4_headline_assembly
+
+/-- X.11-W(部（推論欠落）):代表定理 `CFT.NumericCertification.headline_cap_testfield_spectrum`。留保:Gegenbauer モードへの分解の完全性は含めない -/
+alias X_11_W_headline_cap_testfield_spectrum := CFT.NumericCertification.headline_cap_testfield_spectrum
+
+/-- XI.1(部（推論欠落）):代表定理 `CFT.NumericCertification.headline_neck_instability_timescale`。留保:min–max による Rayleigh 商は型に明示 -/
+alias XI_1_headline_neck_instability_timescale := CFT.NumericCertification.headline_neck_instability_timescale
+
+/-- XII.8(部（主張が強い）):代表定理 `CFT.NumericCertification.headline_weak_coupling_no_coincidence`。留保:有限 K での厳密固有値は含めない -/
+alias XII_8_headline_weak_coupling_no_coincidence := CFT.NumericCertification.headline_weak_coupling_no_coincidence
+
+/-- X.10-D(部（推論欠落）):代表定理 `CFT.UnstartedLayers.quad_form_pos_iff`。留保:還元の導出とモードの同定は含めない -/
+alias X_10_D_quad_form_pos_iff := CFT.UnstartedLayers.quad_form_pos_iff
+
+/-- XV.14(部（推論欠落）):代表定理 `CFT.UnstartedLayers.ordering_two_values`。留保:一般解の完全性と順序・正則化の選択は含めない -/
+alias XV_14_ordering_two_values := CFT.UnstartedLayers.ordering_two_values
+
+/-- XV.10(部（推論欠落）):代表定理 `CFT.UnstartedLayers.mixing_eigenvalues`。留保:結合の導出と非線形量子化は含めない -/
+alias XV_10_mixing_eigenvalues := CFT.UnstartedLayers.mixing_eigenvalues
+
+/-- X.4(完（連言）):代表定理 `CFT.ClosedMassInversionEntry.x4_closed_mass_assembly`。留保:切り口のコンパクト性と面積半径の連続性は型に明示 -/
+alias X_4_closed_mass_assembly := CFT.ClosedMassInversionEntry.x4_closed_mass_assembly
+
+/-- XV.9-I(完（連言）):代表定理 `CFT.ClosedMassInversionEntry.xv9i_inversion_exact_range`。修正した主張の形であり、字面の「W ≠ 0 では成り立たず」は W = √2、Ẇ = 0 で成り立たない -/
+alias XV_9_I_inversion_exact_range := CFT.ClosedMassInversionEntry.xv9i_inversion_exact_range
+
+/-- XV.29(部品完):代表定理 `CFT.ClosedMassInversionEntry.xv29_spherical_entry_assembly`。留保:入口モジュールの構成そのものは含めない -/
+alias XV_29_spherical_entry_assembly := CFT.ClosedMassInversionEntry.xv29_spherical_entry_assembly
+
+/-- VII.8(🔒):楕円体変形の可換子 `CFT.BlockOrthogonal.orth_centralizer_eq`。留保:SO(6) ≅ SU(4) 等の同定は含めない -/
+alias VII_8_orth_centralizer_eq := CFT.BlockOrthogonal.orth_centralizer_eq
+
+/-- X.10(部（推論欠落）):54 分解の等変性 `CFT.BlockOrthogonal.ellipsoid54_block_equivariance`。留保:各因子の既約性は含めない -/
+alias X_10_ellipsoid54_block_equivariance := CFT.BlockOrthogonal.ellipsoid54_block_equivariance
+
+/-- X.7(数値):解析的核 `CFT.NumericWedgeWeylJump.wedge_both_directions_trapped`。留保:寿命の数値は含めない -/
+alias X_7_wedge_both_directions_trapped := CFT.NumericWedgeWeylJump.wedge_both_directions_trapped
+
+/-- X.11-D(数値):解析的核 `CFT.NumericWedgeWeylJump.weyl_growth_ratio`。留保:分子の下界は型に明示 -/
+alias X_11_D_weyl_growth_ratio := CFT.NumericWedgeWeylJump.weyl_growth_ratio
+
+/-- XIII.4(数値):解析的核 `CFT.NumericWedgeWeylJump.xiii4_no_continuous_jump`。留保:静的な場合は含めない -/
+alias XIII_4_no_continuous_jump := CFT.NumericWedgeWeylJump.xiii4_no_continuous_jump
+
+/-- IX.31(部（推論欠落）):Riccati 型不等式からの焦点 `CFT.RiccatiFocusing.raychaudhuri_focusing`。留保:Raychaudhuri 式の幾何的導出と NEC からの Ricci 項の非負性は含めない -/
+alias IX_31_raychaudhuri_focusing := CFT.RiccatiFocusing.raychaudhuri_focusing
+
+/-- XIII.4-E(部（推論欠落）):極を持つ扇形の Gauss–Bonnet `CFT.GaussBonnetSectorDegree.gauss_bonnet_sector_disk`。留保:一般領域の Gauss–Bonnet と体積項の密度表示への同定は含めない -/
+alias XIII_4_E_gauss_bonnet_sector_disk := CFT.GaussBonnetSectorDegree.gauss_bonnet_sector_disk
+
+/-- IX.34(🔒):はりねずみの軸対称次数 `CFT.GaussBonnetSectorDegree.hedgehog_axisymDegree`。留保:π₂(S²) の分類は含めない -/
+alias IX_34_hedgehog_axisymDegree := CFT.GaussBonnetSectorDegree.hedgehog_axisymDegree
+
+/-- XV.25(完（連言）):修正形の組立て `CFT.XV2526.xv25_headline_assembly`。θ の結論は sinh(2β)θ_u = 0 までであり、量子の節は期待値の正値を前提とする条件付きの形である -/
+alias XV_25_headline_assembly := CFT.XV2526.xv25_headline_assembly
+
+/-- XV.26(部（主張が強い）):有効範囲の組立て `CFT.XV2526.xv26_headline_assembly`。留保:r₀ ≠ ℓ での非定数周期解の存在は含めない -/
+alias XV_26_headline_assembly := CFT.XV2526.xv26_headline_assembly
+
+/-- X.10-C(数値):三次モデルの停留点の排除 `CFT.NumericEllipsoidBM.x10c_headline`。留保:展開係数と剰余の導出は含めない -/
+alias X_10_C_headline := CFT.NumericEllipsoidBM.x10c_headline
+
+/-- XIII.5(数値):質量不足の比の区間評価 `CFT.NumericEllipsoidBM.xiii5_headline`。留保:解の存在と漸近形の導出は含めない -/
+alias XIII_5_headline := CFT.NumericEllipsoidBM.xiii5_headline
+
+/-- XIV.4(数値):Λ の列の収束の形 `CFT.NumericEllipsoidBM.xiv4_headline`。留保:解の存在と Λ の値の導出は含めない -/
+alias XIV_4_headline := CFT.NumericEllipsoidBM.xiv4_headline
+
+/-- XIV.6(数値):喉長の増分の区間評価 `CFT.NumericEllipsoidBM.xiv6_headline`。留保:等差性の導出は含めない -/
+alias XIV_6_headline := CFT.NumericEllipsoidBM.xiv6_headline
+
+/-- IX.14(🔒):Schwarzian 熱力学の組立て `CFT.SchwarzianThermoJuttnerCore.ix14_schwarzian_thermo_assembly`。留保:分配関数の形と係数の同定は含めない -/
+alias IX_14_assembly := CFT.SchwarzianThermoJuttnerCore.ix14_schwarzian_thermo_assembly
+
+/-- IX.29(🔒):状態密度の熱力学の組立て `CFT.SchwarzianThermoJuttnerCore.ix29_density_thermo_assembly`。留保:密度の形の導出は含めない -/
+alias IX_29_assembly := CFT.SchwarzianThermoJuttnerCore.ix29_density_thermo_assembly
+
+/-- IX.27(🔒):Jüttner 分布の非相対論極限 `CFT.SchwarzianThermoJuttnerCore.ix27_juttner_assembly`。留保:規格化定数の収束は含めない -/
+alias IX_27_assembly := CFT.SchwarzianThermoJuttnerCore.ix27_juttner_assembly
+
+/-- XI.5(🔒):有効ポテンシャルの最小点 `CFT.AttractorHawkingPageCore.xi5_attractor_headline`。留保:ポテンシャル表示の導出は含めない -/
+alias XI_5_headline := CFT.AttractorHawkingPageCore.xi5_attractor_headline
+
+/-- XI.6(🔒):自由エネルギーの符号と最大値 `CFT.AttractorHawkingPageCore.xi6_hawking_page_headline`。留保:自由エネルギーの式の導出は含めない -/
+alias XI_6_headline := CFT.AttractorHawkingPageCore.xi6_hawking_page_headline
+
+/-- XI.2(🔒):極限質量の臨界点と符号 `CFT.AttractorHawkingPageCore.xi2_extremal_attractor_headline`。留保:補正係数の符号の同定は含めない -/
+alias XI_2_headline := CFT.AttractorHawkingPageCore.xi2_extremal_attractor_headline
+
+/-- IX.10(🔒):球対称縮約の導出 `CFT.SphericalReductionDerivation.spherical_reduction_derivation`。留保:曲率の表示と密度の同定の入力は型に明示 -/
+alias IX_10_spherical_reduction_derivation := CFT.SphericalReductionDerivation.spherical_reduction_derivation
+
+/-- IX.0(🔒):第一変分の対応 `CFT.SphericalReductionDerivation.first_variation_boundary_iff_el_reduced`。留保:変分の豊富さは仮定として明示 -/
+alias IX_0_first_variation_reduced := CFT.SphericalReductionDerivation.first_variation_boundary_iff_el_reduced
+
+/-- XV.22(部（推論欠落）):球面 Dirac 還元の組立て `CFT.DiracSphereReduction.sphere_reduction_headline`。留保:球面上の Dirac 作用素そのものとの同定は型に明示 -/
+alias XV_22_sphere_reduction_headline := CFT.DiracSphereReduction.sphere_reduction_headline
+
+/-- VII.7(🔒):磁気電荷の量子化 `CFT.DiracSphereReduction.dirac_charge_quantization`。留保:S² Dirac 還元の同定は含めない -/
+alias VII_7_dirac_charge_quantization := CFT.DiracSphereReduction.dirac_charge_quantization
+
+/-- X.10(部（推論欠落）):表現の既約性の組立て `CFT.RepresentationIrreducibility.representation_irreducibility_assembly`。留保:SO(6) ≅ SU(4) 等の同定は含めない -/
+alias X_10_representation_irreducibility := CFT.RepresentationIrreducibility.representation_irreducibility_assembly
+
+/-- XV.10-T(🔒):等変写像に対する Schur 型の結論 `CFT.RepresentationIrreducibility.equivariant_eq_zero_or_bijective`。留保:TT テンソルとゲージ場の多重項分解は入力として明示 -/
+alias XV_10_T_equivariant_schur := CFT.RepresentationIrreducibility.equivariant_eq_zero_or_bijective
+
+/-- IV.1(部（推論欠落）):ODE の局所存在 `CFT.OdeWellPosedness.exists_local_solution`。留保:拘束の伝播と拘束をみたす解の存在は含めない -/
+alias IV_1_ode_local_existence := CFT.OdeWellPosedness.exists_local_solution
+
+/-- XIV.8(🔒):スカラー線形方程式の大域存在 `CFT.OdeWellPosedness.exists_solution_linear_scalar`。留保:関係式の場の方程式からの導出は含めない -/
+alias XIV_8_linear_scalar_existence := CFT.OdeWellPosedness.exists_solution_linear_scalar
+
+/-- XI.7-B(🔒):解の延長 `CFT.OdeWellPosedness.IsSolutionOn.exists_extension`。留保:中心の正則性と遠方漸近を狙う大域的な構成は含めない -/
+alias XI_7_B_solution_extension := CFT.OdeWellPosedness.IsSolutionOn.exists_extension
+
+/-- XV.26(部（主張が強い）):位相平面の組立て `CFT.RemainingSteps.xv26_phase_portrait_assembly`。留保:半軌道そのものの構成は含めない -/
+alias XV_26_phase_portrait := CFT.RemainingSteps.xv26_phase_portrait_assembly
+
+/-- XII.8(部（主張が強い）):有限次元固有値の組立て `CFT.RemainingSteps.xii8_finite_eigen_assembly`。留保:非調和ハミルトニアンのスペクトルと摂動評価は含めない -/
+alias XII_8_finite_eigen := CFT.RemainingSteps.xii8_finite_eigen_assembly
+
+/-- II.4(部（主張が強い）):Codazzi 形式ジェットの分類 `CFT.RemainingSteps.ii4_jet_classification_assembly`。留保:ジェットを実際の枠へ積分する段は含めない -/
+alias II_4_jet_classification := CFT.RemainingSteps.ii4_jet_classification_assembly
 
 end CFT.Index
