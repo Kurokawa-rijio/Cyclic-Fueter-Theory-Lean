@@ -363,6 +363,7 @@ import CFT.Quantum.H1SchwarzianMatch
 import CFT.Quantum.H2WormholeThroat
 import CFT.Quantum.H3CondensationEndpoint
 import CFT.Quantum.H3WModeCondensation
+import CFT.Quantum.HawkingPageAction
 import CFT.Quantum.HeatKernelA4Derivation
 import CFT.Quantum.HemisphereDiracHeatKernel
 import CFT.Quantum.HiggsCapNeck
@@ -399,6 +400,7 @@ import CFT.Quantum.NeckWDWReducedPhase
 import CFT.Quantum.NeckWModeDimensionAssembly
 import CFT.Quantum.NiehYanCouplingIdentification
 import CFT.Quantum.NonextremalThroatLength
+import CFT.Quantum.NullSplitDecomposition
 import CFT.Quantum.NumericCertificationAssembly
 import CFT.Quantum.OddDiracIndexMonopoleZeroMode
 import CFT.Quantum.OmegaQuantumGeometry
