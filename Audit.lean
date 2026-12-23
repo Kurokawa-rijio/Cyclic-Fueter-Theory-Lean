@@ -185,6 +185,7 @@ import CFT.Geometry.SchwarzschildSectionalDerivation
 import CFT.Geometry.StrictWindowFlatLimit
 import CFT.Geometry.StrongClaimRangeAssembly
 import CFT.Geometry.TangentBundleWinding
+import CFT.Geometry.WarpedSphereCurvature
 import CFT.Geometry.WarpedSurfaceGaussBonnet
 import CFT.Index
 import CFT.Junction.BridgeConservedQ
@@ -3491,6 +3492,20 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Tangent.J_sq
 #print axioms CFT.Tangent.J_tangent
 #print axioms CFT.Tangent.J_isometry
+#print axioms CFT.WarpedSphere.chr2_two
+#print axioms CFT.WarpedSphere.chr2_four
+#print axioms CFT.WarpedSphere.dchr2_four
+#print axioms CFT.WarpedSphere.dchr2_two
+#print axioms CFT.WarpedSphere.ricci_four
+#print axioms CFT.WarpedSphere.ricci_two
+#print axioms CFT.WarpedSphere.warp_chr2
+#print axioms CFT.WarpedSphere.warp_ric_00
+#print axioms CFT.WarpedSphere.warp_ric_01
+#print axioms CFT.WarpedSphere.warp_ric_10
+#print axioms CFT.WarpedSphere.warp_ric_11
+#print axioms CFT.WarpedSphere.warp_ric_22
+#print axioms CFT.WarpedSphere.warp_ric_33
+#print axioms CFT.WarpedSphere.warp_scalar
 #print axioms CFT.WarpedSurface.curvatureDensity_eq
 #print axioms CFT.WarpedSurface.gaussianCurvature_eq_of_hasDerivAt
 #print axioms CFT.WarpedSurface.geodesicCurvature_eq_of_hasDerivAt

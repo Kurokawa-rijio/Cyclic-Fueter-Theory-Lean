@@ -182,6 +182,7 @@ import CFT.Geometry.SchwarzschildSectionalDerivation
 import CFT.Geometry.StrictWindowFlatLimit
 import CFT.Geometry.StrongClaimRangeAssembly
 import CFT.Geometry.TangentBundleWinding
+import CFT.Geometry.WarpedSphereCurvature
 import CFT.Geometry.WarpedSurfaceGaussBonnet
 import CFT.Index
 import CFT.Junction.BridgeConservedQ
