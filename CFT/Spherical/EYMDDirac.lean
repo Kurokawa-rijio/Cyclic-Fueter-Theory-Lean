@@ -94,8 +94,12 @@ noncomputable def gam (k : Fin 4) : V4 →ₗ[ℝ] V4 where
 /-- ゲージ場の生成子 M ↦ −(i/2)τ_aM（定義、実線形写像） -/
 noncomputable def gen (a : Fin 3) : V4 →ₗ[ℝ] V4 where
   toFun M := (-(Complex.I / 2)) • tf a M
-  map_add' M N := by rw [(tf_lin a).1, smul_add]
-  map_smul' c M := by rw [(tf_lin a).2, RingHom.id_apply, smul_comm]
+  map_add' M N := by
+    show (-(Complex.I / 2)) • tf a (M + N) = (-(Complex.I / 2)) • tf a M + (-(Complex.I / 2)) • tf a N
+    rw [(tf_lin a).1, smul_add]
+  map_smul' c M := by
+    show (-(Complex.I / 2)) • tf a (c • M) = c • ((-(Complex.I / 2)) • tf a M)
+    rw [(tf_lin a).2, smul_comm]
 
 /-- 補題（軽）：`gam` は `gf` -/
 theorem gam_apply (k : Fin 4) (M : V4) : gam k M = gf k M := rfl
@@ -118,6 +122,7 @@ theorem gam_clifford : ∀ (a b : Fin 4) (M : V4), gam a (gam b M) + gam b (gam 
       Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_two, Matrix.cons_val_three, Matrix.tail_cons] <;>
     push_cast <;> first | ring1 | (ring_nf; simp only [Complex.I_sq]; ring1)
 
+set_option maxHeartbeats 0 in
 /-- 定理（中）：アイソスピンの代数 [T_a, T_b] = Σ ε_abc T_c（T_a = −(i/2)τ_a）。T_a は γ 行列と交換する -/
 theorem gen_algebra : (∀ (a b : Fin 3) (M : V4), gen a (gen b M) - gen b (gen a M) = ∑ c, CFT.YMAnsatz.eps a b c • gen c M) ∧
     ∀ (k : Fin 4) (a : Fin 3) (M : V4), gam k (gen a M) = gen a (gam k M) := by
@@ -243,7 +248,7 @@ theorem strc_scaled {X ι : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [D
   unfold strc bracket
   simp only [F]
   rw [ContinuousLinearMap.smul_apply, ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.smulRight_apply, map_sub,
-    map_smul, map_smul, hd, hd, smul_eq_mul, smul_eq_mul, smul_eq_mul]
+    map_smul (Es k), map_smul (Es k), hd, hd, smul_eq_mul, smul_eq_mul, smul_eq_mul]
 
 /-- `cfH` の ∂_u の値（定義） -/
 noncomputable def cfHu (r w : ℝ × ℝ → ℝ) (p : ℝ × ℝ) : Fin 4 → ℝ :=
@@ -409,7 +414,9 @@ theorem cov_ansatz {r w W : ℝ × ℝ → ℝ} {P Q : ℝ × ℝ → ℂ} {x : 
     rw [gaugeA_apply]
     generalize pack (P (uv x)) (Q (uv x)) = M
     simp only [Fin.sum_univ_four, Fin.sum_univ_three, fr, cf, sep, Pi.smul_apply, smul_eq_mul, gA]
-    have q1 : W (uv x) * Real.sin (x 2) * ((r (uv x))⁻¹ * (Real.sin (x 2))⁻¹) = W (uv x) * (r (uv x))⁻¹ := by field_simp
+    have q1 : W (uv x) * Real.sin (x 2) * ((r (uv x))⁻¹ * (Real.sin (x 2))⁻¹) = W (uv x) * (r (uv x))⁻¹ := by
+      field_simp
+      ring1
     have q2 : Real.cos (x 2) * ((r (uv x))⁻¹ * (Real.sin (x 2))⁻¹) = Real.cos (x 2) * (Real.sin (x 2))⁻¹ * (r (uv x))⁻¹ := by ring1
     revert a
     refine all4 ?_ ?_ ?_ ?_ <;>
@@ -418,7 +425,7 @@ theorem cov_ansatz {r w W : ℝ × ℝ → ℝ} {P Q : ℝ × ℝ → ℂ} {x : 
         q1, q2]
   have L := lconn_null hr hw hr0 hs
   unfold cov
-  beta_reduce
+  try beta_reduce
   rw [e1, e2]
   simp only [L]
   exact cov_alg _ _ _ _ _ _ _ _ _ _ _ _ _ _ a

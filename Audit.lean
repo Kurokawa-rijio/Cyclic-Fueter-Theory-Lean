@@ -702,6 +702,8 @@ import CFT.Spherical.ELAlphaMatching
 import CFT.Spherical.EYMDCalculus
 import CFT.Spherical.EYMDCurvature
 import CFT.Spherical.EYMDDirac
+import CFT.Spherical.EYMDPropagation
+import CFT.Spherical.EYMDReduction
 import CFT.Spherical.EYMDStress
 import CFT.Spherical.EYMDYangMills
 import CFT.Spherical.EinsteinTensorSphericalMetrics
@@ -932,6 +934,7 @@ import CFT.Spherical.WeylMassMagneticSelfEnergy
 import CFT.Spherical.XV19VolumeAssembly
 import CFT.Spherical.XV24ShapePolarizationAssembly
 import CFT.Spherical.XV25XV26ValidRange
+import CFT.Spherical.XV27Headline
 import CFT.Spherical.XV28HeadlineAssembly
 import CFT.Spherical.XV28ThermoAssembly
 import CFT.SphericalTheory
@@ -11344,6 +11347,31 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.EYMD.two_f_nu
 #print axioms CFT.EYMD.field_D1
 #print axioms CFT.EYMD.ldirac_ansatz
+#print axioms CFT.EYMD.D1.re
+#print axioms CFT.EYMD.D1.im
+#print axioms CFT.EYMD.du_dv_congr
+#print axioms CFT.EYMD.near_eq
+#print axioms CFT.EYMD.normSq_D1
+#print axioms CFT.EYMD.number_conserved
+#print axioms CFT.EYMD.nu_D1
+#print axioms CFT.EYMD.mu_D1
+#print axioms CFT.EYMD.BB_D1
+#print axioms CFT.EYMD.a_uv
+#print axioms CFT.EYMD.tau_v
+#print axioms CFT.EYMD.srcA_u
+#print axioms CFT.EYMD.srcB_v
+#print axioms CFT.EYMD.source_conservation
+#print axioms CFT.EYMD.r_uuv
+#print axioms CFT.EYMD.constraint_transport
+#print axioms CFT.EYMD.line_v
+#print axioms CFT.EYMD.constraint_preserved
+#print axioms CFT.EYMD.sw_deriv
+#print axioms CFT.EYMD.sw_C
+#print axioms CFT.EYMD.constraint_preserved_vv
+#print axioms CFT.EYMD.iff_of_scale
+#print axioms CFT.EYMD.dirac_iff
+#print axioms CFT.EYMD.coupling
+#print axioms CFT.EYMD.reduction_iff
 #print axioms CFT.EYMD.current_variation
 #print axioms CFT.EYMD.symD_alg
 #print axioms CFT.EYMD.curD_alg
@@ -13808,6 +13836,13 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.XV2526.xv26_periodic_neck_regime
 #print axioms CFT.XV2526.xv25_headline_assembly
 #print axioms CFT.XV2526.xv26_headline_assembly
+#print axioms CFT.EYMD.xv27_headline
+#print axioms CFT.EYMD.UN_open
+#print axioms CFT.EYMD.Om_neck
+#print axioms CFT.EYMD.wN_deriv
+#print axioms CFT.EYMD.du_dv_const
+#print axioms CFT.EYMD.ab_D1
+#print axioms CFT.EYMD.xv27_neck_example
 #print axioms CFT.XV28Headline.xv28_headline_assembly
 #print axioms CFT.XV28Assembly.xv28_radial_coordinate_deriv
 #print axioms CFT.XV28Assembly.xv28_euclidean_coefficients
