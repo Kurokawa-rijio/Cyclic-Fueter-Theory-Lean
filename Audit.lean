@@ -599,9 +599,12 @@ import CFT.Quantum.ThetaZeroDefinition
 import CFT.Quantum.TolmanEhrenfestComponentForm
 import CFT.Quantum.TolmanEhrenfestDerivation
 import CFT.Quantum.TraceAnomalyFRWDensity
+import CFT.Quantum.TwistDirac2D
 import CFT.Quantum.TwistDiracPartner
 import CFT.Quantum.TwistDiracReduction
+import CFT.Quantum.TwistDumbbellExample
 import CFT.Quantum.TwistZeroModes
+import CFT.Quantum.TwistZeroModesGlobal
 import CFT.Quantum.TwoBetaIdentity
 import CFT.Quantum.UniformEinsteinYangMills
 import CFT.Quantum.UniformSphaleron
@@ -10127,10 +10130,20 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Anomaly.kappa2_pos
 #print axioms CFT.Anomaly.rho_q_conserved
 #print axioms CFT.Anomaly.rho_unique
+#print axioms CFT.TwistDirac.singlet_diff
+#print axioms CFT.TwistDirac.partner_diff
+#print axioms CFT.TwistDirac.DA_add
+#print axioms CFT.TwistDirac.DA_reduced
+#print axioms CFT.TwistDirac.singlet_indep
+#print axioms CFT.TwistDirac.weyl_iff
+#print axioms CFT.TwistDirac.singlet_inner
+#print axioms CFT.TwistDirac.action_reduced
+#print axioms CFT.TwistDirac.sphere_area
 #print axioms CFT.TwistDirac.sum_xhat_mul
 #print axioms CFT.TwistDirac.xh_xe
 #print axioms CFT.TwistDirac.gauge_partner
 #print axioms CFT.TwistDirac.hedge_partner
+#print axioms CFT.TwistDirac.sum_dl1
 #print axioms CFT.TwistDirac.twist_dirac_partner
 #print axioms CFT.TwistDirac.gL_eq
 #print axioms CFT.TwistDirac.gL_smul
@@ -10143,11 +10156,23 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.TwistDirac.higgs_singlet
 #print axioms CFT.TwistDirac.xe_ne_zero
 #print axioms CFT.TwistDirac.yukawa_zero_iff
+#print axioms CFT.TwistDirac.Dumbbell.gl_deriv
+#print axioms CFT.TwistDirac.Dumbbell.rD_deriv
+#print axioms CFT.TwistDirac.Dumbbell.rD_pos
+#print axioms CFT.TwistDirac.Dumbbell.sin_two_arctan
+#print axioms CFT.TwistDirac.Dumbbell.arctan_le
+#print axioms CFT.TwistDirac.Dumbbell.PD_deriv
+#print axioms CFT.TwistDirac.Dumbbell.PD_mem
+#print axioms CFT.TwistDirac.Dumbbell.PD_surj
+#print axioms CFT.TwistDirac.Dumbbell.dumbbell_zero_modes
 #print axioms CFT.TwistDirac.const_on_Ioo
 #print axioms CFT.TwistDirac.twist_system_iff
 #print axioms CFT.TwistDirac.twist_localization
 #print axioms CFT.TwistDirac.round_slice_example
 #print axioms CFT.TwistDirac.x12_headline
+#print axioms CFT.TwistDirac.nr_axis
+#print axioms CFT.TwistDirac.twist_zero_modes_iff
+#print axioms CFT.TwistDirac.twist_cap_localization
 #print axioms CFT.TwoBeta.betaQ_pos
 #print axioms CFT.TwoBeta.betaQ_eq_iff_sq_eq
 #print axioms CFT.TwoBeta.identity_not_forced_by_positivity

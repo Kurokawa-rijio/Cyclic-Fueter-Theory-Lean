@@ -61,14 +61,22 @@ theorem hedge_partner (w : ℝ) {x : Fin 3 → ℝ} (hs : 0 < nr x) (c : ℂ) :
       + s3 * ((c • (xs (x 0 / nr x) (x 1 / nr x) (x 2 / nr x) * eps)) * (((-Complex.I / 2) * (((1 - w) / nr x : ℝ) : ℂ))
           • (((x 0 / nr x : ℝ) : ℂ) • s2 - ((x 1 / nr x : ℝ) : ℂ) • s1)).transpose) : Matrix (Fin 2) (Fin 2) ℂ)
     = (-(c * (((1 - w) / nr x : ℝ) : ℂ))) • eps
-  have g' : eps = (-1 : ℂ) • ((-Complex.I / 2) • _) := by
-    rw [g, smul_smul]
-    push_cast
-    rw [show (-1 : ℂ) * -1 = 1 by ring1, one_smul]
-  generalize xs (x 0 / nr x) (x 1 / nr x) (x 2 / nr x) * eps = Y at g' ⊢
-  rw [g']
+  have z : ((-(c * (((1 - w) / nr x : ℝ) : ℂ))) • eps : Matrix (Fin 2) (Fin 2) ℂ)
+      = (c * (((1 - w) / nr x : ℝ) : ℂ)) • ((-((1 : ℝ) : ℂ)) • eps) := by
+    rw [smul_smul, Complex.ofReal_one]
+    congr 1
+    ring1
+  rw [z, ← g]
+  generalize xs (x 0 / nr x) (x 1 / nr x) (x 2 / nr x) * eps = Y
   simp only [Matrix.transpose_smul, Matrix.transpose_sub, Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_sub, Matrix.mul_assoc]
   module
+
+/-- 補題（軽）：Σ_b δ_ab v_b = v_a -/
+theorem sum_dl1 (a : Fin 3) (v : Fin 3 → V2) : ∑ b, dl a b • v b = v a := by
+  have h := sum_dl a 1 v
+  rw [one_smul] at h
+  rw [← h]
+  exact Finset.sum_congr rfl fun b _ => by rw [one_mul]
 
 /-- 定理（重）：D_A(g (x̂·σ)ε) = [g′ + ((r′ + W)/r) g] ε。仮定は `twist_dirac_singlet` と同じ -/
 theorem twist_dirac_partner {r P W : ℝ → ℝ} {g : ℝ → ℂ} {x : Fin 3 → ℝ} {r1 : ℝ} {g1 : ℂ} (hs : 0 < nr x)
@@ -133,7 +141,8 @@ theorem twist_dirac_partner {r P W : ℝ → ℝ} {g : ℝ → ℂ} {x : Fin 3 �
       push_cast
       field_simp
       ring1
-    rw [Finset.sum_congr rfl fun b _ => t b, Finset.sum_add_distrib, sum_dl_one, ← Finset.smul_sum, ← Finset.smul_sum]
+    rw [Finset.sum_congr rfl fun b _ => t b, Finset.sum_add_distrib, sum_dl1 a fun b => ((nr x)⁻¹ • g (P (nr x))) • gL b e2,
+      ← Finset.smul_sum, ← Finset.smul_sum]
     have k' : ∑ a, (x a / nr x) • gL a e2 = xe x := sum_xhat_mul x eps
     rw [k']
   have hX : ∑ a, (x a / nr x) • gL a (xe x) = e2 := (sum_xhat_mul x (xh x * eps)).trans (xh_xe hs)
@@ -149,8 +158,8 @@ theorem twist_dirac_partner {r P W : ℝ → ℝ} {g : ℝ → ℂ} {x : Fin 3 �
             • ((x a / nr x) • gL a (xe x)) + ((nr x)⁻¹ • g (P (nr x))) • gL a (gL a e2) := by
       intro a
       rw [pψ a, map_add, map_smul, gL_smul, gL_smul, smul_comm]
-    rw [Finset.sum_congr rfl fun a _ => t a, Finset.sum_add_distrib, ← Finset.smul_sum, ← Finset.smul_sum, hX, h33, smul_smul,
-      ← add_smul, mul_comm (3 : ℂ)]
+    rw [Finset.sum_congr rfl fun a _ => t a, Finset.sum_add_distrib, ← Finset.smul_sum, ← Finset.smul_sum, hX, h33,
+      smul_smul ((nr x)⁻¹ • g (P (nr x))) (3 : ℂ) e2, ← add_smul, mul_comm ((nr x)⁻¹ • g (P (nr x))) (3 : ℂ)]
   have t2 : ∑ k, fderiv ℝ (fun y => (cf r P y)⁻¹) x (Pi.single k 1) • gL k (g (P (nr x)) • xe x)
       = ((((1 - r1) / r (P (nr x)) : ℝ) : ℂ) * g (P (nr x))) • e2 := by
     have t : ∀ a, fderiv ℝ (fun y => (cf r P y)⁻¹) x (Pi.single a 1) • gL a (g (P (nr x)) • xe x)
@@ -170,12 +179,13 @@ theorem twist_dirac_partner {r P W : ℝ → ℝ} {g : ℝ → ℂ} {x : Fin 3 �
       rfl) (fun a => differentiableAt_const _) dF hF0 (fun y => g (P (nr y)) • xe y)
   have k' : dirac (fr (cf r P)) (cofr (cf r P)) gL (fun y => g (P (nr y)) • xe y) x = _ := k
   unfold DA
-  rw [k', dirac_flat, t1, t2, t3, Fintype.card_fin, ← Complex.coe_smul (cf r P x)⁻¹, ← Complex.coe_smul (cf r P x)⁻¹,
+  rw [k', dirac_flat, t1, t2, t3, Fintype.card_fin]
+  simp only [Complex.real_smul]
+  rw [← Complex.coe_smul (cf r P x)⁻¹, ← Complex.coe_smul (cf r P x)⁻¹,
     ← Complex.coe_smul ((((3 : ℕ) : ℝ) - 1) / 2), smul_smul, smul_smul, smul_smul, ← sub_smul, ← add_smul]
   congr 1
   have hrC : ((r (P (nr x)) : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hr0
   have hsC : ((nr x : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hs0
-  simp only [Complex.real_smul]
   unfold cf
   push_cast
   field_simp
