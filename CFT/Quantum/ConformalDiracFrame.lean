@@ -6,6 +6,9 @@
     接続 ω_abk = ½(c_abk − c_bka + c_kab) = ⟨∇_{e_a} e_b, e_k⟩（Koszul の公式。枠が正規直交のとき）
     Dψ = Σ_a γ^a (e_a ψ − ¼ Σ_bk ω_abk γ^b γ^k ψ)、 γ^aγ^b + γ^bγ^a = 2δ_ab
   微分はすべて実際の微分（`fderiv`）。次元 n（枠の数）と γ 行列の表現 V は任意。
+  約束：計量は Riemann（γ² = +1）。枠 e_a は接空間の基底で、枠の数 = 次元とする（θ^k(e_a) = δ_ka だけでは、枠が足りないと
+  D が θ の取り方による。定理は恒等式なのでこの条件を仮定に置いていない）。i を掛けていないので D は反自己共役で、
+  固有値は純虚数（−iD が標準の自己共役な作用素）。−¼ の符号の根拠は `SpinConnectionConvention.clifford_compat`。
 
   示すこと：
   1. ω は b, k について反対称（計量を保つ）で、捩れがない（ω_abk − ω_bak = c_abk）（`conn_antisymm`・`conn_torsion_free`）。

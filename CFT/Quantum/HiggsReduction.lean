@@ -9,7 +9,8 @@
   の 16 + 12 + 3 成分を、実際の偏微分から計算する。結果：
     Yang–Mills は (1, θ) と (2, φ) に同じ式 E_W、Higgs は a = 3 に E_H だけが残り、ほかは恒等的に 0。
       E_W = W_ηη − W_χχ − W(1 − W²)/sin²χ + g²Ω²H²W
-  したがって、縮約（W と H の二つの関数に限ること）は無矛盾である（`higgs_reduction`）。
+  したがって、ゲージ場と Higgs 場を W と H の二つの関数に限ることは無矛盾である（`higgs_reduction`）。
+  計量を Ω だけの形（共形平坦）に限ることは仮定で、一般には無矛盾な縮約ではない（物質が一般なら Einstein の四式は過剰決定）。
 -/
 import CFT.Quantum.CapLinearizedEquations
 
