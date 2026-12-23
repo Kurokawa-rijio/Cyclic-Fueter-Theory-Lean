@@ -362,6 +362,8 @@ import CFT.Quantum.H3WModeCondensation
 import CFT.Quantum.HeatKernelA4Derivation
 import CFT.Quantum.HemisphereDiracHeatKernel
 import CFT.Quantum.HiggsCapNeck
+import CFT.Quantum.HiggsLinearized
+import CFT.Quantum.HiggsNeckStability
 import CFT.Quantum.HiggsReduction
 import CFT.Quantum.HjWkbSigmaExistence
 import CFT.Quantum.IdempotentRankTrace
@@ -385,6 +387,7 @@ import CFT.Quantum.NeckExactAssembly
 import CFT.Quantum.NeckFieldSelection
 import CFT.Quantum.NeckInvariantConfiguration
 import CFT.Quantum.NeckKillingFields
+import CFT.Quantum.NeckModeEnergy
 import CFT.Quantum.NeckQuantumStress
 import CFT.Quantum.NeckSpinConnection
 import CFT.Quantum.NeckUniqueOnStrip

@@ -365,6 +365,8 @@ import CFT.Quantum.H3WModeCondensation
 import CFT.Quantum.HeatKernelA4Derivation
 import CFT.Quantum.HemisphereDiracHeatKernel
 import CFT.Quantum.HiggsCapNeck
+import CFT.Quantum.HiggsLinearized
+import CFT.Quantum.HiggsNeckStability
 import CFT.Quantum.HiggsReduction
 import CFT.Quantum.HjWkbSigmaExistence
 import CFT.Quantum.IdempotentRankTrace
@@ -388,6 +390,7 @@ import CFT.Quantum.NeckExactAssembly
 import CFT.Quantum.NeckFieldSelection
 import CFT.Quantum.NeckInvariantConfiguration
 import CFT.Quantum.NeckKillingFields
+import CFT.Quantum.NeckModeEnergy
 import CFT.Quantum.NeckQuantumStress
 import CFT.Quantum.NeckSpinConnection
 import CFT.Quantum.NeckUniqueOnStrip
@@ -6629,6 +6632,20 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.HiggsConf.c2_of_derivs
 #print axioms CFT.HiggsConf.cap_with_constant_exists
 #print axioms CFT.HiggsConf.xi7_headline
+#print axioms CFT.HiggsConf.poly_lin
+#print axioms CFT.HiggsConf.eqW_poly
+#print axioms CFT.HiggsConf.eqH_poly
+#print axioms CFT.HiggsConf.ein_poly00
+#print axioms CFT.HiggsConf.ein_poly01
+#print axioms CFT.HiggsConf.ein_poly11
+#print axioms CFT.HiggsConf.ein_poly22
+#print axioms CFT.HiggsConf.neckO_first
+#print axioms CFT.HiggsConf.flH_partials
+#print axioms CFT.HiggsConf.eqW_linearized
+#print axioms CFT.HiggsConf.eqH_linearized
+#print axioms CFT.HiggsConf.einRes_zero_iff
+#print axioms CFT.HiggsConf.einRes_flat
+#print axioms CFT.HiggsConf.xi4_headline
 #print axioms CFT.HiggsConf.covD_eq
 #print axioms CFT.HiggsConf.kinT_eq
 #print axioms CFT.HiggsConf.tPhi_eq
@@ -6636,6 +6653,9 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.HiggsConf.ymh_dE
 #print axioms CFT.HiggsConf.ymh_dC
 #print axioms CFT.HiggsConf.ymh_dTh
+#print axioms CFT.HiggsConf.ymh_residual_0
+#print axioms CFT.HiggsConf.ymh_residual_1
+#print axioms CFT.HiggsConf.ymh_residual_2
 #print axioms CFT.HiggsConf.ymh_residual
 #print axioms CFT.HiggsConf.hUp_eq
 #print axioms CFT.HiggsConf.higgs_residual
@@ -6837,6 +6857,14 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NeckIsometry.system_imp_span
 #print axioms CFT.NeckIsometry.span_imp_system
 #print axioms CFT.NeckIsometry.killing_iff_span
+#print axioms CFT.HiggsConf.slice_integral_deriv
+#print axioms CFT.HiggsConf.eDen_C1
+#print axioms CFT.HiggsConf.energy_conserved
+#print axioms CFT.HiggsConf.hardy_coercive
+#print axioms CFT.HiggsConf.neck_mode_bounded
+#print axioms CFT.HiggsConf.no_exponential_mode
+#print axioms CFT.HiggsConf.standing_wave
+#print axioms CFT.HiggsConf.planck_threshold
 #print axioms CFT.NeckQuantum.neck_ricci
 #print axioms CFT.NeckQuantum.neck_H3
 #print axioms CFT.NeckQuantum.neck_curvature_invariants

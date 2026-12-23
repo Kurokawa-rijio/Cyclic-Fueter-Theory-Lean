@@ -16,7 +16,7 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 namespace CFT.DyonNeck
 
-set_option maxHeartbeats 0
+set_option maxHeartbeats 3000000
 
 open CFT.DiagonalMetricCurvature CFT.YMAnsatz Real Filter Topology Set
 
@@ -314,8 +314,8 @@ theorem neck_iff (l L h E φ : ℝ) (hl : 0 < l) (hL : 0 < L) (hh : 0 < h) :
     refine ⟨right_ne_zero_of_mul hQ, ?_, ?_, ?_⟩
     · rw [eq_div_iff hq.ne']; linear_combination l * h1
     · rw [h2, Veff_at_stationary l φ _ h1]
-    · nlinarith [mul_self_nonneg (L - h), (mul_eq_zero.1 (show (L - h) * (L + h) = 0 by
-        linear_combination h3)).resolve_right (add_pos hL hh).ne']
+    · have e : (L - h) * (L + h) = 0 := by linear_combination h3
+      exact sub_eq_zero.1 ((mul_eq_zero.1 e).resolve_right (add_pos hL hh).ne')
   · rintro ⟨h0, h1, h2, h3⟩
     have hQ : exp (-(2 * φ)) * h ^ 2 * E ≠ 0 :=
       mul_ne_zero (mul_ne_zero (exp_pos _).ne' (pow_ne_zero 2 hh.ne')) h0
@@ -444,7 +444,10 @@ theorem bf_violated (y : ℝ) :
     ∀ δ, 0 < δ → ∃ ρ, 0 < ρ ∧ ρ < δ ∧ osc √(3 / 4 + y ^ 2) ρ = 0 := by
   have hp : 0 < 3 / 4 + y ^ 2 := by positivity
   refine ⟨CFT.RR.rr_dyon_bf y, fun s hs => ?_, fun ρ hρ => ?_, osc_zeros _ (sqrt_pos.2 hp)⟩
-  · nlinarith [sq_nonneg (s + 1 / 2), sq_nonneg y]
+  · have h1 := sq_nonneg (s + 1 / 2)
+    have h2 := sq_nonneg y
+    have e : (s + 1 / 2) ^ 2 = s * (s + 1) + 1 / 4 := by ring1
+    linarith
   · rw [osc_solves _ hρ, sq_sqrt hp.le]
     ring1
 
