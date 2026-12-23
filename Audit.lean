@@ -311,6 +311,7 @@ import CFT.Quantum.DiracEndpointAsymptotics
 import CFT.Quantum.DiracFundamentalDecision
 import CFT.Quantum.DiracSphereReduction
 import CFT.Quantum.DiracZeroModeAmplitude
+import CFT.Quantum.DyonYangMills
 import CFT.Quantum.EffectiveCouplingMatching
 import CFT.Quantum.EntropyAreaAssembly
 import CFT.Quantum.EntropyTemperatureMagneticAction
@@ -5785,6 +5786,20 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.DiracZeroModeAmplitude.index_trivial
 #print axioms CFT.DiracZeroModeAmplitude.index_additive_in_charge
 #print axioms CFT.DiracZeroModeAmplitude.flavour_factor
+#print axioms CFT.DyonNeck.dydA_realized
+#print axioms CFT.DyonNeck.dyF_eq
+#print axioms CFT.DyonNeck.dyD_eq
+#print axioms CFT.DyonNeck.ymRes_table
+#print axioms CFT.DyonNeck.ym_iff
+#print axioms CFT.DyonNeck.dyK_zero
+#print axioms CFT.DyonNeck.dyFsq_zero
+#print axioms CFT.DyonNeck.dyT_zero
+#print axioms CFT.DyonNeck.dilL_partials
+#print axioms CFT.DyonNeck.Veff_deriv
+#print axioms CFT.DyonNeck.dilaton_effective_potential
+#print axioms CFT.DyonNeck.source_effective_potential
+#print axioms CFT.DyonNeck.pontryagin_dyon
+#print axioms CFT.DyonNeck.dyon_EB
 #print axioms CFT.EffectiveCouplingMatching.shellSum_zero
 #print axioms CFT.EffectiveCouplingMatching.shellSum_succ
 #print axioms CFT.EffectiveCouplingMatching.shellSum_eq
