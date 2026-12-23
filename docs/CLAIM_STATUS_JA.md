@@ -43,7 +43,7 @@ Lean の索引 `CFT/Index.lean` は、各項目の代表の定理に別名を置
 
 ## 集計(2026-12-15格下げ後)
 
-**完（単一）23 / 完（連言）100 / 部品完1 / 部（推論欠落）11 / 部（主張が強い）4 / 数値7 / 未着手0 / 🔒36 = 182**（2026-12-23 更新）
+**完（単一）23 / 完（連言）101 / 部品完1 / 部（推論欠落）11 / 部（主張が強い）4 / 数値7 / 未着手0 / 🔒35 = 182**（2026-12-23 更新）
 
 2026-12-17：II.9 を 部（推論欠落）→ 完（単一）。区間全体の分類 `CFT.Z5.static_classification` がすでにあり（CI でビルド済み）、台帳が見落としていた。
 
@@ -127,6 +127,8 @@ Lean の索引 `CFT/Index.lean` は、各項目の代表の定理に別名を置
 2026-12-23：鍵 K1 により XI.7・XI.4 を 🔒 → 完（連言）に上げた（`HiggsReduction`・`HiggsCapNeck`・`HiggsLinearized`・`NeckModeEnergy`・`HiggsNeckStability` の 5 モジュール・47 定理、部分 CI 通過）。Einstein–Yang–Mills–Higgs の 31 成分を縮約し、首の揺らぎの安定性をエネルギー保存で示した。X.11 は 4 回目の独立の検証で「正しい」と判定され、指摘に従って同定の書き方と旧い留保を直した。
 
 2026-12-23：鍵 K5 により XI.6 を 🔒 → 完（連言）に上げた（`HawkingPageAction` の 1 モジュール・18 定理、部分 CI 通過）。自由エネルギーと温度の式を、宇宙定数つきの Einstein 方程式と Euclid の作用から導いた。
+
+2026-12-23：鍵 K5 により IX.33 を 🔒 → 完（連言）に上げた（`MagneticPhaseSelection` の 1 モジュール・14 定理、部分 CI 通過）。同じ温度の枝がちょうど二つであること、鞍点の重みの割合の極限、W の磁気のエネルギー、凝縮の流れの厳密解を証明した。XI.6 の注記は、独立の検証の指摘により、宇宙定数を与えたときの主張であることを明記した。
 
 2026-12-16 突き合わせ前（2026-12-15 格下げ後）：完（単一）35 / 完（連言）6 / 部品完23 / 部（推論欠落）90 / 部（主張が強い）15 / 数値10 / 未着手3 = 182
 
@@ -556,7 +558,7 @@ WGC に関わる項目:XI.4(首の安定の条件 m_W ≳ 0.24 g M_Pl は磁気�
 | IX.30 | 揺動散逸の関係(有限系、KMS から) | 有限系 | — | S(ω) = coth(βω/2)χ″(ω) | 一般 | 完（単一） | `fdt_coth` `kms_weights` `fdt_spectral` | 組立て定理あり（KMS の重みとスペクトル恒等式から coth の表示） | 定理2 |
 | IX.31 | 焦点を結ぶ定理 | ヌルの測地線 | Einstein(NEC) | θ → −∞ | 一般 | 部（推論欠落、旧:完（単一）、旧々:完(外)） | `focusing` | Raychaudhuri の不等式を仮定に Λ < −2/θ(0)。Raychaudhuri の式そのものは入力（2026-12-16 突き合わせ）。Riccati 型不等式からの焦点の推論全体（符号の維持・焦点時刻の上界・任意水準への到達・周辺的初期条件）を `CFT.RiccatiFocusing.raychaudhuri_focusing` 等で証明。残る段:Raychaudhuri 式の幾何的導出、NEC から Ricci 項の非負性を得る段 | 定理1 |
 | IX.32 | Euclid の首の測地線の偏差:Lyapunov 指数 1/ℓ(コンパクトな H²/Γ ではないのでエルゴード性は主張しない) | Euclid の首(曲率 −1/ℓ²、IX.22) | — | J = cosh(s/ℓ) ≥ e^{s/ℓ}/2 | 運動学 | 完（連言） | `jacobi_neck` `lyapunov_neck` | 維持：主張は偏差の ODE と指数下界 J ≥ e^{s/ℓ}/2 の列挙そのもので、部品が一対一に対応する | 定理2 |
-| IX.33 | 相の比較(磁荷の正準集団)と W の凝縮 | 首につながる RN の枝 | IX.24 の Euclid 作用 | 首につながる小さい枝が選ばれる | ダンベル | 🔒（旧:部（推論欠落）） | `small_branch_preferred` `heat_capacity_sign` `landau` `ix33_small_branch_preferred_and_stable` `ix33_landau_global_minima` `magnetic_action_eq_beta_free_energy` `ix33_canonical_and_condensation` | 組立ては文章（部品3件、(b)推論欠落）。組立て定理 `CFT.IXAssembly.ix33_small_branch_preferred_and_stable`・`CFT.IXAssembly.ix33_landau_global_minima` を追加し切れ目を更新。判定は維持。作用 I=βF を経由した鞍点の重みの比較、自由エネルギーの大域的最小、Landau 関数の微分・臨界点・勾配の向き・重みの最大を `CFT.MagneticCanonical.ix33_canonical_and_condensation` で接続。鞍点支配、Landau 関数の同定、凝縮の力学が残る 判定確定: 🔒。同じ温度の二つの枝での自由エネルギーの比較・比熱の符号・作用 I = βF を経由した鞍点の重みの比較と比、自由エネルギーの大域的最小、Landau 関数 F(W) = (1−W²)²/2 の微分・臨界点・勾配の向き・単調区間・重みの最大までは定理で閉じている（ix33_small_branch_preferred_and_stable、ix33_canonical_and_condensation、ix33_landau_global_minima）。閉じない理由は同定と力学の段である。鞍点の重みの比較が正準集団の選択を与えること（鞍点支配）、F(W) が首の磁気のエネルギーである同定、勾配流が実際に W = ±1 へ到達する凝縮の力学は未形式化で型外である。 | 定理2・計算1 |
+| IX.33 | 相の比較(磁荷の正準集団)と W の凝縮 | 首につながる RN の枝 | IX.24 の Euclid 作用 | 首につながる小さい枝が選ばれる | ダンベル | 完（連言、旧:🔒（旧:部（推論欠落））） | `small_branch_preferred` `heat_capacity_sign` `landau` `ix33_small_branch_preferred_and_stable` `ix33_landau_global_minima` `magnetic_action_eq_beta_free_energy` `ix33_canonical_and_condensation` `ix33_headline` | 組立ては文章（部品3件、(b)推論欠落）。組立て定理 `CFT.IXAssembly.ix33_small_branch_preferred_and_stable`・`CFT.IXAssembly.ix33_landau_global_minima` を追加し切れ目を更新。判定は維持。作用 I=βF を経由した鞍点の重みの比較、自由エネルギーの大域的最小、Landau 関数の微分・臨界点・勾配の向き・重みの最大を `CFT.MagneticCanonical.ix33_canonical_and_condensation` で接続。鞍点支配、Landau 関数の同定、凝縮の力学が残る 判定確定: 🔒。同じ温度の二つの枝での自由エネルギーの比較・比熱の符号・作用 I = βF を経由した鞍点の重みの比較と比、自由エネルギーの大域的最小、Landau 関数 F(W) = (1−W²)²/2 の微分・臨界点・勾配の向き・単調区間・重みの最大までは定理で閉じている（ix33_small_branch_preferred_and_stable、ix33_canonical_and_condensation、ix33_landau_global_minima）。閉じない理由は同定と力学の段である。鞍点の重みの比較が正準集団の選択を与えること（鞍点支配）、F(W) が首の磁気のエネルギーである同定、勾配流が実際に W = ±1 へ到達する凝縮の力学は未形式化で型外である。 | 定理2・計算1 2026-12-23（鍵 K5）:残る理由（鞍点の比較が集団の選択を与えること、F(W) が首の磁気のエネルギーであること、凝縮の力学）を閉じ、完（連言）に上げた。`CFT.PhaseSelection.ix33_headline` は次を述べる（G = 1、Q > 0）。(1) 0 < T₀、6√3πQT₀ < 1 なら温度 T₀ の半径はちょうど二つ、Q < r₁ < √3Q < r₂。(2) 小さい枝の Euclid 作用が小さく、二つの鞍点の重み e^{−I/ħ} の和に占める割合は ħ → 0 で 1。(3) 0 < r₁² − Q² ≤ 4πT₀(√3Q)³ なので、小さい枝は T₀ → 0 で首 r = Q につながる。(4) 首の一様な W の Yang–Mills のエネルギー密度（ゲージ場から計算した応力の tt 成分）を球面で積分すると (4π/(g²r²))F(W)、F = (1 − W²)²/2。(5) エネルギーを下げる流れ Ẇ = −κF′(W) の解は、どの初期値にもあり、W₀ > 0 なら W → 1、W₀ < 0 なら W → −1、W₀ = 0 なら 0 のまま。定義・入力として残るもの：状態和を二つの鞍点の重みの和で書くこと、凝縮の力学を緩和の流れ（エネルギーを失う運動）にとること。エネルギーを保つ元の Yang–Mills の時間発展では W が ±1 に落ち着くとは限らず、ここでは示していない。独立の検証はまだ。この行の前半の「閉じない理由」は、閉じる前の記録。 |
 | IX.34 | はりねずみの次数 = 1、π₂(S²) = ℤ | 帽子の単極子 n̂ = x̂ | YM | 次数 = 磁荷 | ダンベル | 🔒（旧:部（推論欠落）） | `hedgehog_jacobian` `hedgehog_degree` `ix34_hedgehog_degree_from_jacobian` | 組立ては文章（部品2件、(b)推論欠落）。組立て定理 `CFT.IXAssembly.ix34_hedgehog_degree_from_jacobian` を追加し切れ目を更新。判定は維持。次数の積分表示の同定が入力として残る。単位性・偏微分の成分表示・Jacobian・整数 k の巻き数の次数積分 = k を `CFT.NoetherWkbDegree.hedgehog_winding_degree` 等で接続。π₂(S²)=ℤ の分類、SU(2)/U(1)=S² の同定、次数と磁荷の同定が残る。判定は維持 判定確定: 🔒 核心は π₂(S²) = ℤ というホモトピー類の分類（外部定理）であり、任意の写像の標準形へのホモトピーと次数による類の決定は未形式化で型外である。次数と磁荷の同定、SU(2)/U(1) = S² の同定も型外である。はりねずみの Jacobian・偏微分の成分表示、次数の積分が1であること、整数 k の巻き数で次数が k になること（全整数の実現）までは証明済みである。軸対称写像については次数の端点公式・整数性・{0,±k} への分類・端点固定変形での不変性を `CFT.GaussBonnetSectorDegree` で証明。残る段:任意写像の軸対称形へのホモトピーと次数による類の決定 | 定理2 |
 
 ## α-X — 統一と整合性(21 項目)
