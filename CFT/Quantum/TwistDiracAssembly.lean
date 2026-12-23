@@ -142,7 +142,7 @@ theorem cap_weyl_iff (E : ℝ) {u v : ℝ → ℂ} (hu : ∀ χ ∈ Ioo 0 Real.p
     generalize v (2 * Real.arctan (nr x)) = V
     constructor
     · rintro ⟨h1, h2⟩
-      exact ⟨mul_left_cancel₀ hp (by linear_combination -h2), mul_left_cancel₀ hp (by linear_combination -h1)⟩
+      exact ⟨mul_left_cancel₀ hp (by linear_combination h2), mul_left_cancel₀ hp (by linear_combination h1)⟩
     · rintro ⟨h1, h2⟩
       rw [h1, h2]
       constructor <;> ring1
