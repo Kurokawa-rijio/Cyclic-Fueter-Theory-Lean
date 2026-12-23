@@ -359,6 +359,8 @@ import CFT.Quantum.H3CondensationEndpoint
 import CFT.Quantum.H3WModeCondensation
 import CFT.Quantum.HeatKernelA4Derivation
 import CFT.Quantum.HemisphereDiracHeatKernel
+import CFT.Quantum.HiggsCapNeck
+import CFT.Quantum.HiggsReduction
 import CFT.Quantum.HjWkbSigmaExistence
 import CFT.Quantum.IdempotentRankTrace
 import CFT.Quantum.JTFromReduction

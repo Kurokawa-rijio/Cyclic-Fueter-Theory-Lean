@@ -12,7 +12,7 @@
 import CFT.Quantum.CapLinearClassification
 import CFT.Quantum.ReducedActionFourDim
 
-namespace CFT.CapLinear
+namespace CFT.CapLinear -- 帽子の線形化
 
 open Real Set Filter Topology CFT.DAlembert CFT.ReducedAction CFT.NeckInvariant CFT.NeckIsometry
   CFT.TraceKey CFT.ConformalEinstein CFT.YMAnsatz CFT.DiagonalMetricCurvature

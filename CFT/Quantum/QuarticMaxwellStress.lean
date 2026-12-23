@@ -7,7 +7,7 @@
   磁荷の場 F_θφ = P sin θ（ポテンシャル A_φ = −P cos θ）を球対称の計量
   −N²dt² + A²dr² + r²dΩ² の上に置くと F² = 2P²/r⁴ で、応力は対角になる。
   場の方程式 ∂_i(√(−g)(1 − 8αF²)F^{ij}) = 0 は、括弧の中の零でない成分
-  （θφ と φθ）が θ と φ によらないことから成り立つ。
+  （θφ と φθ）が θ と φ によらないことから成り立つ（`maxwell_density`）。
 -/
 import CFT.Geometry.DiagonalMetricCurvature
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff

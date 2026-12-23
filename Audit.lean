@@ -362,6 +362,8 @@ import CFT.Quantum.H3CondensationEndpoint
 import CFT.Quantum.H3WModeCondensation
 import CFT.Quantum.HeatKernelA4Derivation
 import CFT.Quantum.HemisphereDiracHeatKernel
+import CFT.Quantum.HiggsCapNeck
+import CFT.Quantum.HiggsReduction
 import CFT.Quantum.HjWkbSigmaExistence
 import CFT.Quantum.IdempotentRankTrace
 import CFT.Quantum.JTFromReduction
@@ -6582,6 +6584,25 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.AlphaV.log_coeff_meron
 #print axioms CFT.AlphaV.a4_meron
 #print axioms CFT.AlphaV.a4_vacua
+#print axioms CFT.HiggsConf.eqW_cap
+#print axioms CFT.HiggsConf.cap_forces_symmetric
+#print axioms CFT.HiggsConf.eqH_vev
+#print axioms CFT.HiggsConf.vev_forces_zero
+#print axioms CFT.HiggsConf.neck_higgs_exact
+#print axioms CFT.HiggsConf.symmetric_phase_stress
+#print axioms CFT.HiggsConf.symmetric_phase_cosmological
+#print axioms CFT.HiggsConf.cap_symmetric_iff
+#print axioms CFT.HiggsConf.c2_of_derivs
+#print axioms CFT.HiggsConf.cap_with_constant_exists
+#print axioms CFT.HiggsConf.xi7_headline
+#print axioms CFT.HiggsConf.covD_eq
+#print axioms CFT.HiggsConf.kinT_eq
+#print axioms CFT.HiggsConf.tPhi_eq
+#print axioms CFT.HiggsConf.cUp_eq
+#print axioms CFT.HiggsConf.ymh_residual
+#print axioms CFT.HiggsConf.hUp_eq
+#print axioms CFT.HiggsConf.higgs_residual
+#print axioms CFT.HiggsConf.higgs_reduction
 #print axioms CFT.HjWkbSigma.exists_sigma
 #print axioms CFT.HjWkbSigma.hj_wkb_wdw_with_sigma_exists
 #print axioms CFT.Quantum.IdempotentRankTrace.finrank_range_eq_trace_of_idempotent
