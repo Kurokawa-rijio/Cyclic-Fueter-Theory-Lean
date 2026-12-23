@@ -164,7 +164,8 @@ theorem U_sq_integrable_iff (a p : ℝ) :
     IntegrableOn (fun t => (tan (t / 2) ^ a * sin t ^ p) ^ 2) (Ioo 0 π) ↔ |a| < p + 1 / 2 := by
   have e : Ioo 0 π = Ioo 0 (π / 2) ∪ Ico (π / 2) π :=
     (Ioo_union_Ico_eq_Ioo (by linarith [pi_pos]) (by linarith [pi_pos])).symm
-  have mp : MeasurePreserving (fun s : ℝ => π - s) volume volume := measurePreserving_sub_left volume π
+  have mp : MeasurePreserving (fun s : ℝ => π - s) volume volume :=
+    Measure.measurePreserving_sub_left volume π
   have me : MeasurableEmbedding (fun s : ℝ => π - s) := (MeasurableEquiv.subLeft π).measurableEmbedding
   have pre : (fun s : ℝ => π - s) ⁻¹' Ioo (π / 2) π = Ioo 0 (π / 2) := by
     ext s

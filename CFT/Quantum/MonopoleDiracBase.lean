@@ -10,7 +10,7 @@
 -/
 import CFT.Quantum.MonopoleZeroModes
 
-namespace CFT.MonopoleDirac -- 基礎の関数
+namespace CFT.MonopoleDirac -- 部品 1：基礎の関数
 
 open Real Set
 
