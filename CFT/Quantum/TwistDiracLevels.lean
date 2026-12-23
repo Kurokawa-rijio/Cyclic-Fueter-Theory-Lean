@@ -148,7 +148,10 @@ theorem cap_mode_unique {E : ℝ} {u v : ℝ → ℂ} (h : CapSol E u v) (hu : P
           have hs : ((Real.sin t : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (Real.sin_pos_of_pos_of_lt_pi ht.1 ht.2).ne'
           refine ((h t ht).2.mul (Real.hasDerivAt_sin t).ofReal_comp).congr_deriv ?_
           rw [hE, Complex.ofReal_zero, mul_zero, zero_mul, zero_sub, Complex.ofReal_div]
-          field_simp
+          show -(((Real.cos t : ℝ) : ℂ) / ((Real.sin t : ℝ) : ℂ) * v t) * ((Real.sin t : ℝ) : ℂ)
+            + v t * ((Real.cos t : ℝ) : ℂ) = 0
+          rw [neg_mul, div_mul_eq_mul_div, div_mul_cancel₀ _ hs]
+          ring1
         have l1 : Tendsto (fun s => v s * ((Real.sin s : ℝ) : ℂ)) (𝓝[>] 0) (𝓝 (0 * ((Real.sin 0 : ℝ) : ℂ))) :=
           hv.1.mul (((Complex.continuous_ofReal.comp Real.continuous_sin).tendsto 0).mono_left nhdsWithin_le_nhds)
         have l2 : Tendsto (fun s => v s * ((Real.sin s : ℝ) : ℂ)) (𝓝[>] 0) (𝓝 (v χ * ((Real.sin χ : ℝ) : ℂ))) := by
@@ -235,7 +238,6 @@ theorem cap_mode_exists {n : ℕ} (hn : 1 ≤ n) {E : ℝ} (hE : E ^ 2 = (n : �
   refine ⟨fun χ hχ => ?_, ?_, ?_⟩
   · have hs : Real.sin χ ≠ 0 := (Real.sin_pos_of_pos_of_lt_pi hχ.1 hχ.2).ne'
     have hsC : ((Real.sin χ : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hs
-    have hsc := Real.sin_sq_add_cos_sq χ
     -- w = n cos nχ − cot χ sin nχ の微分
     have wD : HasDerivAt (capW n) (-(E ^ 2) * Real.sin (n * χ) - Real.cos χ / Real.sin χ * capW n χ) χ := by
       have k := (dcn χ).sub ((Real.hasDerivAt_cos χ).mul ((dn χ).div (Real.hasDerivAt_sin χ) hs))
@@ -243,7 +245,7 @@ theorem cap_mode_exists {n : ℕ} (hn : 1 ≤ n) {E : ℝ} (hE : E ^ 2 = (n : �
       rw [hE]
       unfold capW
       field_simp
-      linear_combination (-(Real.sin (n * χ)) * Real.sin χ) * hsc
+      ring1
     by_cases h0 : E = 0
     · have n1 : n = 1 := by
         have q : (n : ℝ) ^ 2 = 1 := by
@@ -257,6 +259,7 @@ theorem cap_mode_exists {n : ℕ} (hn : 1 ≤ n) {E : ℝ} (hE : E ^ 2 = (n : �
         rw [Complex.ofReal_zero, div_zero, neg_zero, zero_mul]
       constructor
       · refine (dn χ).ofReal_comp.congr_deriv ?_
+        beta_reduce
         rw [z, mul_zero, zero_add, Nat.cast_one, one_mul, mul_one, ← Complex.ofReal_mul, div_mul_cancel₀ _ hs]
       · have k : (fun t => -(Complex.I / ((0 : ℝ) : ℂ)) * ((capW 1 t : ℝ) : ℂ)) = fun _ => 0 := by
           funext t
@@ -275,10 +278,13 @@ theorem cap_mode_exists {n : ℕ} (hn : 1 ≤ n) {E : ℝ} (hE : E ^ 2 = (n : �
           ring1
         rw [← w1]
         have q : Complex.I * (E : ℂ) * (-(Complex.I / E) * ((capW n χ : ℝ) : ℂ)) = ((capW n χ : ℝ) : ℂ) := by
-          field_simp
-          linear_combination (-((capW n χ : ℝ) : ℂ)) * hI
+          have hE' : ((E : ℝ) : ℂ) * ((E : ℝ) : ℂ)⁻¹ = 1 := mul_inv_cancel₀ hEC
+          rw [div_eq_mul_inv]
+          linear_combination (-(Complex.I * Complex.I) * ((capW n χ : ℝ) : ℂ)) * hE' - ((capW n χ : ℝ) : ℂ) * hI
+        beta_reduce
         rw [q]
       · refine (wD.ofReal_comp.const_mul (-(Complex.I / (E : ℂ)))).congr_deriv ?_
+        beta_reduce
         rw [Complex.ofReal_sub, Complex.ofReal_mul (-(E ^ 2)), Complex.ofReal_mul (Real.cos χ / Real.sin χ), Complex.ofReal_neg,
           Complex.ofReal_pow]
         generalize ((capW n χ : ℝ) : ℂ) = w
@@ -409,7 +415,7 @@ theorem dumbbell_mass_and_mode {L : ℝ} (hL : 0 ≤ L) :
     have c : Real.cos (ρ - L) < 0 := Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [h.1]) (by linarith [h.2])
     rw [r1, w1]
     exact ⟨div_neg_of_neg_of_pos c (Real.sin_pos_of_pos_of_lt_pi (by linarith [h.1]) (by linarith [h.2])),
-      lt1 (by positivity)⟩
+      lt1 (by rw [sq]; exact mul_pos_of_neg_of_neg c c)⟩
 
 /-! ### 3. 見出し -/
 
