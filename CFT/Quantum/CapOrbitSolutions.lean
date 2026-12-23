@@ -16,7 +16,7 @@
 import CFT.Quantum.ConformalFrameTheorem
 import CFT.Quantum.NeckKillingFields
 
-namespace CFT.NeckIsometry
+namespace CFT.NeckIsometry -- 首 AdS₂ の等長変換
 
 open Real Set Filter Topology CFT.DAlembert CFT.ConformalEinstein
 

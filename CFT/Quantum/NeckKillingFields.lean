@@ -133,9 +133,11 @@ theorem partials_of_snd (f : ℝ → ℝ) (d η χ : ℝ) (hf : HasDerivAt f d �
   have hd : DifferentiableAt ℝ (fun q : ℝ × ℝ => f q.2) (η, χ) :=
     DifferentiableAt.comp (f := fun q : ℝ × ℝ => q.2) (g := f) (η, χ) hf.differentiableAt differentiableAt_snd
   have e1 : HasDerivAt (fun s : ℝ => f χ) (pE (fun q => f q.2) (η, χ)) η :=
-    hd.hasFDerivAt.comp_hasDerivAt η (line_E χ η)
+    HasFDerivAt.comp_hasDerivAt (l := fun q : ℝ × ℝ => f q.2) (f := fun s : ℝ => ((s, χ) : ℝ × ℝ)) η
+      hd.hasFDerivAt (line_E χ η)
   have e2 : HasDerivAt (fun s : ℝ => f s) (pC (fun q => f q.2) (η, χ)) χ :=
-    hd.hasFDerivAt.comp_hasDerivAt χ (line_C η χ)
+    HasFDerivAt.comp_hasDerivAt (l := fun q : ℝ × ℝ => f q.2) (f := fun s : ℝ => ((η, s) : ℝ × ℝ)) χ
+      hd.hasFDerivAt (line_C η χ)
   exact ⟨e1.unique (hasDerivAt_const η (f χ)), e2.unique hf⟩
 
 /-- 定理（中）：静的宇宙の共形 Killing 方程式 ⇔ 共通の連立方程式 -/
