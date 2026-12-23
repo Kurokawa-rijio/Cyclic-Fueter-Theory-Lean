@@ -2,7 +2,7 @@
 
 この一覧は `scripts/GenerateFileGuide.py` が現在のモジュール構成から生成する。各行の説明はそのモジュール冒頭のコメントの第1行であり、モジュール自身の主張の要約である。冒頭説明のないモジュールはその旨を明記する。定理数は `theorem` / `lemma` 宣言の字面の数であり、種類分類（定義・計算・部品・主張）ではない。
 
-モジュール総数: 941（冒頭説明なし: 0）
+モジュール総数: 947（冒頭説明なし: 0）
 
 ## Cartan（32 モジュール）
 
@@ -300,7 +300,7 @@
 | `CFT/Junction/RootJunctionJump.lean` | 根幹の見直し 1:接合での「跳び」の診断 | 5 |
 | `CFT/Junction/SphericalJunction.lean` | α-III.9(Z23):Gauss–Codazzi 分解と接合の統一(球対称での定式化) | 5 |
 
-## Quantum（317 モジュール）
+## Quantum（323 モジュール）
 
 | パス | 冒頭説明（第1行） | 定理・補題数 |
 |---|---|---:|
@@ -323,6 +323,10 @@
 | `CFT/Quantum/CapDiracPartnerAssembly.lean` | 帽子と首の 2 次元 Dirac 場の相方作用素の組立て。 | 7 |
 | `CFT/Quantum/ClaimAssemblyXV5To9.lean` | 不変な配位、縮約した作用の密度、重力波のモードの組立て | 5 |
 | `CFT/Quantum/ClosedUniverseSinglets.lean` | 命題 2：閉じた宇宙の拘束 ― 物理的な状態は対称性の群の一重項 | 5 |
+| `CFT/Quantum/ConformalConstraintsOnStrip.lean` | 鍵 K1（XV.1・XIV.8 の共通部分、段 b）：拘束を実際の関数 Ω(η, χ)、W(η, χ) につなぐ。 | 3 |
+| `CFT/Quantum/ConformalEinsteinComponents.lean` | 鍵 K1（XV.1・XIV.8 の共通部分、段 a）：共形の枠の Einstein テンソルと拘束 N±、M。 | 6 |
+| `CFT/Quantum/ConformalFrameKinetic.lean` | 鍵 K1（XV.1 の残りの節）：共形の枠の重力の密度の運動項の符号は負。 | 2 |
+| `CFT/Quantum/ConformalFrameTheorem.lean` | 鍵 K1（XV.1 の組立て）：共形の枠では、重力は静的宇宙の上の自由場 Ω、Yang–Mills は Ω と直接結合せず、 | 7 |
 | `CFT/Quantum/ConformalKillingAngularExclusion.lean` | 球対称でない成分の排除と、局所的な拘束との接続。 | 14 |
 | `CFT/Quantum/ConformalKillingAnsatzAndGraph.lean` | 回転不変性の導出と、拘束のグラフ性質の分解。 | 16 |
 | `CFT/Quantum/ConformalKillingAnsatzNecessity.lean` | アンザッツ保存の必要性と、点ごとの拘束の一意性・存在への帰着。 | 9 |
@@ -572,6 +576,7 @@
 | `CFT/Quantum/Stage1QuantizationRules.lean` | 完成の第 1 段（完全対称）：条件 2（量子化の規則）と条件 4（古典極限）の残りを閉じる | 9 |
 | `CFT/Quantum/Stage4GeometryProofs.lean` | 命題帳 段4（L7・L5・H2・H3）：文献に頼らず、この幾何の中で示す | 11 |
 | `CFT/Quantum/StationaryPhaseConditions.lean` | α-VI.8 (Z37):停留位相の定理の適用条件をすべてそろえる | 4 |
+| `CFT/Quantum/SuperpositionNoGo.lean` | 鍵 K1（XIV.8）：帽子と首の倍率の足し算 Ω = A cos η + B/sin χ（AB ≠ 0）は、どの開集合の上でも | 17 |
 | `CFT/Quantum/ThetaZeroConsequences.lean` | θ = 0 を定義として置くことの帰結の整理。 | 10 |
 | `CFT/Quantum/ThetaZeroDefinition.lean` | θ = 0 を定義として置く場合の帰結 | 8 |
 | `CFT/Quantum/TolmanEhrenfestComponentForm.lean` | 首の Tolman–Ehrenfest 関係を、保存則の成分形の定義から導く。 | 7 |
@@ -618,6 +623,7 @@
 | `CFT/Quantum/XINeckWGCAssembly.lean` | 高階補正と極限の質量、帽子の捕捉面、Higgs で支えた首、 | 4 |
 | `CFT/Quantum/XISignEqualityClassification.lean` | 高階補正の符号の分類、帽子の膨張の符号の分類、Higgs で支えた | 6 |
 | `CFT/Quantum/XV9KIXV23XV29Assembly.lean` | 首のミニ超空間、反転対称性、物質の保存則と拘束伝播、球対称な理論の入口 | 12 |
+| `CFT/Quantum/YangMillsAnsatzStress.lean` | 鍵 K1（XV.1、段 c）：磁気の ansatz の場の強さ・応力・密度を、ゲージ場から計算する。 | 6 |
 | `CFT/Quantum/ZeroModeL2Condition.lean` | α-VII.7 の比較補題:単極子ゼロモードが L² になる条件 | 9 |
 | `CFT/Quantum/ZeroPointProfile.lean` | 命題 4 の続き：背景 f の全域での零点 ― 近似なしの計算でわかったこと | 11 |
 | `CFT/Quantum/ZetaSpectralValues.lean` | ζ の値の定理化（計画の第 2 段） | 22 |
