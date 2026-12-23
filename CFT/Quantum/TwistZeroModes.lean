@@ -6,8 +6,8 @@
     f = a e^{M} + b e^{−M}、 g = i(a e^{M} − b e^{−M})（`twist_system_iff`）
   がすべての解（a, b ∈ ℂ）。a の解は g = if、b の解は g = −if で、二つの向きに一つずつ（差は 0）。
   m ≥ 0 なら |e^{−M}| は左の帽子の側、|e^{M}| は右の帽子の側に局在し、首で m ≥ m₀ なら |f|² は首の長さ x について
-  e^{−2m₀x} 以下に落ちる（`twist_localization`）。
-  Callias の指数定理は使っていない。ここで数えたのは一重項（スピン ⊗ アイソスピンの和が 0、球対称）の部分だけ。
+  e^{−2m₀x} 以下に落ちる（`twist_localization`。帽子の側の評価は `twist_cap_localization`）。
+  Callias の指数定理は使っていない。ここで数えたのは fε・gε の形（スピン ⊗ アイソスピンの一重項）だけ。
 -/
 import CFT.Quantum.TwistDiracReduction
 import Mathlib.Analysis.Calculus.MeanValue
