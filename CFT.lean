@@ -316,6 +316,9 @@ import CFT.Quantum.DyonYangMills
 import CFT.Quantum.EffectiveCouplingMatching
 import CFT.Quantum.EllipsoidCliffordAlgebra
 import CFT.Quantum.EllipsoidCliffordExistence
+import CFT.Quantum.EllipsoidDiracOperator
+import CFT.Quantum.EllipsoidGaussEquation
+import CFT.Quantum.EllipsoidMasslessModes
 import CFT.Quantum.EllipsoidShapeOperator
 import CFT.Quantum.EntropyAreaAssembly
 import CFT.Quantum.EntropyTemperatureMagneticAction
