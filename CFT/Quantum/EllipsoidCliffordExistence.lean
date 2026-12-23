@@ -101,7 +101,7 @@ theorem mkGamma_isCliff (g : Fin N → Matrix d d ℝ) (hs : ∀ i, (g i)ᵀ = g
       refine Finset.sum_congr rfl fun i _ => ?_
       rw [map_sum, Finset.smul_sum]
       refine Finset.sum_congr rfl fun j _ => ?_
-      rw [map_smul, smul_smul]
+      rw [_root_.map_smul, smul_smul]
     have e2 : mkGamma g w (mkGamma g v s) = ∑ i, ∑ j,
         (v i * w j) • toEuclideanCLM (n := d) (𝕜 := ℝ) (g j) (toEuclideanCLM (n := d) (𝕜 := ℝ) (g i) s) := by
       rw [e w v, Finset.sum_comm]

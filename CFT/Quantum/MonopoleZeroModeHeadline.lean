@@ -11,7 +11,7 @@
 -/
 import CFT.Quantum.MonopoleZeroModeComplete
 
-namespace CFT.MonopoleDirac -- VII.7 の見出し
+namespace CFT.MonopoleDirac -- VII.7
 
 open Real Set MeasureTheory
 

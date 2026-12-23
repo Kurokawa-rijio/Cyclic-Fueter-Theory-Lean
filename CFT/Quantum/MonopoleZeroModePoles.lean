@@ -11,7 +11,7 @@
 import CFT.Quantum.MonopoleDiracGauge
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 
-namespace CFT.MonopoleDirac -- なめらかさと極
+namespace CFT.MonopoleDirac -- VII.7
 
 open Real Set
 
@@ -24,13 +24,15 @@ theorem sol_contDiffAt {n : WithTop ℕ∞} (i : Fin 2) (q : ℝ) (j : ℕ) {x :
     ContDiff.cexp ((Complex.ofRealCLM.contDiff.comp (contDiff_const.mul contDiff_snd)).mul contDiff_const)
   have hc : cos (x.1 / 2) ≠ 0 :=
     (cos_pos_of_mem_Ioo ⟨by linarith [hx.1, pi_pos], by linarith [hx.2]⟩).ne'
+  have hh : ContDiffAt ℝ n (fun y : ℝ × ℝ => y.1 / 2) x := (contDiff_fst.div_const (2 : ℝ)).contDiffAt
   have ht : ContDiffAt ℝ n (fun y : ℝ × ℝ => tan (y.1 / 2)) x :=
-    ContDiffAt.comp x (Real.contDiffAt_tan.2 hc) (contDiff_fst.div_const 2).contDiffAt
+    ContDiffAt.comp (g := Real.tan) (f := fun y : ℝ × ℝ => y.1 / 2) x (Real.contDiffAt_tan.2 hc) hh
   have hs : ContDiffAt ℝ n (fun y : ℝ × ℝ => sin y.1) x := (Real.contDiff_sin.comp contDiff_fst).contDiffAt
   have h2 : ContDiffAt ℝ n (fun y : ℝ × ℝ => prof (aexp i q j) (sgn i * q) y.1) x :=
     (ht.rpow_const_of_ne (tan_half_pos hx).ne').mul (hs.rpow_const_of_ne (sin_pos_of_mem_Ioo hx).ne')
   have h3 : ContDiffAt ℝ n (fun y : ℝ × ℝ => ((prof (aexp i q j) (sgn i * q) y.1 : ℝ) : ℂ)) x :=
-    ContDiffAt.comp x Complex.ofRealCLM.contDiff.contDiffAt h2
+    ContDiffAt.comp (g := Complex.ofReal) (f := fun y : ℝ × ℝ => prof (aexp i q j) (sgn i * q) y.1) x
+      Complex.ofRealCLM.contDiff.contDiffAt h2
   exact h1.contDiffAt.mul h3
 
 /-- 補題（軽）：帯の中の点の近くでは、モードの成分 i は `sol` -/

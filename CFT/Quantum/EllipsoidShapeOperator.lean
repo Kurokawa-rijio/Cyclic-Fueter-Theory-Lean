@@ -21,7 +21,7 @@ import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
-namespace CFT.EllipsoidDirac -- 形作用素
+namespace CFT.EllipsoidDirac -- 形作用素と曲線
 
 open Finset Filter Topology
 
