@@ -208,16 +208,20 @@ theorem flux_partials (hU : IsOpen U) {N A R : ℝ × ℝ → ℝ} (hN : ContDif
   have s3 : pE (pE (Phi R)) p = 2 * (pE R p ^ 2 + R p * pE (pE R) p) := (partial_sq2 hU hR hp).1
   have s4 : pC (pC (Phi R)) p = 2 * (pC R p ^ 2 + R p * pC (pC R) p) := (partial_sq2 hU hR hp).2
   rw [← s1, ← s2, ← s3, ← s4]
+  have qT : DifferentiableAt ℝ (fun q => A q / N q) p :=
+    ((hA.contDiffAt (hU.mem_nhds hp)).div (hN.contDiffAt (hU.mem_nhds hp)) hN0).differentiableAt (by norm_num)
+  have qX : DifferentiableAt ℝ (fun q => N q / A q) p :=
+    ((hN.contDiffAt (hU.mem_nhds hp)).div (hA.contDiffAt (hU.mem_nhds hp)) hA0).differentiableAt (by norm_num)
   obtain ⟨t, x⟩ := p
   constructor
-  · have hd : DifferentiableAt ℝ (fluxT N A R) (t, x) := ((dA.div dN hN0).neg).mul dE
+  · have hd : DifferentiableAt ℝ (fluxT N A R) (t, x) := (qT.neg).mul dE
     have h : HasDerivAt (fun s : ℝ => -(A (s, x) / N (s, x)) * pE (Phi R) (s, x))
         (-((pE A (t, x) * N (t, x) - A (t, x) * pE N (t, x)) / N (t, x) ^ 2) * pE (Phi R) (t, x)
           + -(A (t, x) / N (t, x)) * pE (pE (Phi R)) (t, x)) t :=
       (((line_pE dA).div (line_pE dN) hN0).neg).mul (line_pE dE)
     rw [(line_pE hd).unique h]
     ring1
-  · have hd : DifferentiableAt ℝ (fluxX N A R) (t, x) := (dN.div dA hA0).mul dC
+  · have hd : DifferentiableAt ℝ (fluxX N A R) (t, x) := qX.mul dC
     have h : HasDerivAt (fun s : ℝ => N (t, s) / A (t, s) * pC (Phi R) (t, s))
         ((pC N (t, x) * A (t, x) - N (t, x) * pC A (t, x)) / A (t, x) ^ 2 * pC (Phi R) (t, x)
           + N (t, x) / A (t, x) * pC (pC (Phi R)) (t, x)) x :=
@@ -250,7 +254,7 @@ theorem scal2_eq (hU : IsOpen U) {N A : ℝ × ℝ → ℝ} (hN : ContDiffOn ℝ
   have dN := diff_of_C2 hU hN hp
   have dA := diff_of_C2 hU hA hp
   have fC : (pC fun q => -(N q ^ 2)) = fun q => -(pC (fun r => N r ^ 2) q) := funext fun q => pC_neg _ q
-  rw [pE_neg (fun q => N q ^ 2) p, fC, pC_neg (pC fun r => N r ^ 2) p, pC_neg (fun q => N q ^ 2) p,
+  rw [pE_neg (fun q => N q ^ 2) p, pC_neg (fun q => N q ^ 2) p, fC, pC_neg (pC fun r => N r ^ 2) p,
     (partial_sq dN).1, (partial_sq dN).2, (partial_sq2 hU hN hp).2, (partial_sq dA).1, (partial_sq dA).2,
     (partial_sq2 hU hA hp).1]
   exact alg_scal2 _ _ _ _ _ _ _ _ _ _ _ _ hN0 hA0
@@ -496,7 +500,7 @@ theorem reduced_action (hU : IsOpen U) (G g l : ℝ) (hG : G ≠ 0) (hg : g ≠ 
   -- 発散定理
   have hdiv : (∫ t in t0..t1, ∫ x in x0..x1, (pE (fluxT N A R) (t, x) + pC (fluxX N A R) (t, x)))
       = bdry N A R t0 t1 x0 x1 := by
-    have hint : IntegrableOn (fun p => pE (fluxT N A R) p + pC (fluxX N A R) p) ([[t0, t1]] ×ˢ [[x0, x1]]) := by
+    have hint : IntegrableOn (fun p => pE (fluxT N A R) p + pC (fluxX N A R) p) (uIcc t0 t1 ×ˢ uIcc x0 x1) := by
       rw [uIcc_of_le ht, uIcc_of_le hx]
       exact kD0.integrableOn_compact (isCompact_Icc.prod isCompact_Icc)
     have hin : ∀ p ∈ Ioo (min t0 t1) (max t0 t1) ×ˢ Ioo (min x0 x1) (max x0 x1) \ (∅ : Set (ℝ × ℝ)), p ∈ U := by
