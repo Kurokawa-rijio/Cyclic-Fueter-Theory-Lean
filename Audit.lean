@@ -287,6 +287,7 @@ import CFT.Quantum.CapArealRadiusExpansionAssembly
 import CFT.Quantum.CapDiracPartnerAssembly
 import CFT.Quantum.ClaimAssemblyXV5To9
 import CFT.Quantum.ClosedUniverseSinglets
+import CFT.Quantum.ConformalConstraintsOnStrip
 import CFT.Quantum.ConformalEinsteinComponents
 import CFT.Quantum.ConformalKillingAngularExclusion
 import CFT.Quantum.ConformalKillingAnsatzAndGraph
@@ -5355,6 +5356,9 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Singlets.left_invariant
 #print axioms CFT.Singlets.right_conjugates
 #print axioms CFT.Singlets.color_compensates
+#print axioms CFT.ConformalEinstein.areaR_first_mixed
+#print axioms CFT.ConformalEinstein.einStrip_eq_einConf
+#print axioms CFT.ConformalEinstein.eym_strip_iff
 #print axioms CFT.ConformalEinstein.einConf_eq_einsteinOf
 #print axioms CFT.ConformalEinstein.einConf_tt
 #print axioms CFT.ConformalEinstein.einConf_tx
