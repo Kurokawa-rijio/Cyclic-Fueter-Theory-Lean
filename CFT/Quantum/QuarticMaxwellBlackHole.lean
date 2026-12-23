@@ -130,14 +130,9 @@ theorem einSph_static :
         / (A ^ 3 * N ^ 3) := by ring1
   have h33 := congrArg (fun z => s ^ 2 * z) h22
   funext i j
-  fin_cases i <;> fin_cases j <;>
-    first
-    | rfl
-    | exact h00
-    | exact h01
-    | exact h11
-    | exact h22
-    | exact h33
+  have hz : (0 : ℝ) = 0 := rfl
+  fin_cases i <;> fin_cases j
+  exacts [h00, h01, hz, hz, h01, h11, hz, hz, hz, hz, h22, hz, hz, hz, hz, h33]
 
 /-- 補題（軽）：L(2P²/r⁴) = −P²/(2r⁴) + 4αP⁴/r⁸ -/
 theorem lag_mag :
@@ -381,13 +376,8 @@ theorem solves_of_profile (G α P a m C : ℝ) (ha : 0 ≤ a) (N A : ℝ → ℝ
   unfold einF
   rw [einsteinOf_sphJet (hN := hn) (hA := hA0 r hr) (hR := hr0 r hr) (hs := hθ),
     einSph_static, stress_mag α (N r) (A r) r _ P (hr0 r hr) hθ]
-  fin_cases i <;> fin_cases j <;>
-    first
-    | exact c4
-    | exact c0
-    | exact c1
-    | exact c2
-    | exact c3
+  fin_cases i <;> fin_cases j
+  exacts [c0, c4, c4, c4, c4, c1, c4, c4, c4, c4, c2, c4, c4, c4, c4, c3]
 
 /-- 作用から計量関数へ（定理・重）：Einstein 方程式の 16 成分 ⇔ 1/A² = 1 − 2m/r + p²/r² − k/r⁶ と NA = 定数。
     p² = 4πGP²、k = (32/5)πGαP⁴。仮定：a ≥ 0、r > a で N, A は零でなく微分でき、N は 2 回微分できる -/
