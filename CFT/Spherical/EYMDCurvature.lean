@@ -58,7 +58,7 @@ theorem gi_inverse (r w : ℝ × ℝ → ℝ) (x : X4) (hr : r (uv x) ≠ 0) (hs
   generalize r (uv x) = R at hr ⊢
   generalize Real.sin (x 2) = s at hs ⊢
   intro i j
-  fin_cases i <;> fin_cases j <;> simp [Fin.sum_univ_four] <;> field_simp
+  fin_cases i <;> fin_cases j <;> simp [Fin.sum_univ_four] <;> first | (field_simp; ring1) | (field_simp; done)
 
 /-! ### 計量の成分とその微分 -/
 
