@@ -515,6 +515,8 @@ import CFT.Quantum.QuantumSphericalWDW
 import CFT.Quantum.QuantumStressBackreaction
 import CFT.Quantum.QuantumStressBackreactionAssembly
 import CFT.Quantum.QuantumStressJTZeroModeClassification
+import CFT.Quantum.QuarticMaxwellBlackHole
+import CFT.Quantum.QuarticMaxwellStress
 import CFT.Quantum.R3Assembly
 import CFT.Quantum.R3GravitonExcitedLevels
 import CFT.Quantum.R3GravitonRenormalized
@@ -8585,6 +8587,44 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.QuantumStressJTZeroMode.vii7_half_charge_of_identification
 #print axioms CFT.QuantumStressJTZeroMode.vii7_negative_half_charge_of_identification
 #print axioms CFT.QuantumStressJTZeroMode.vii7_chirality_sign_classification
+#print axioms CFT.QuarticMaxwell.inv_pow_deriv
+#print axioms CFT.QuarticMaxwell.prof_deriv
+#print axioms CFT.QuarticMaxwell.prof1_deriv
+#print axioms CFT.QuarticMaxwell.einSph_static
+#print axioms CFT.QuarticMaxwell.lag_mag
+#print axioms CFT.QuarticMaxwell.tt_reduce
+#print axioms CFT.QuarticMaxwell.rr_reduce
+#print axioms CFT.QuarticMaxwell.lapse_reduce
+#print axioms CFT.QuarticMaxwell.components_of_profile
+#print axioms CFT.QuarticMaxwell.prof_ode
+#print axioms CFT.QuarticMaxwell.prof_ang
+#print axioms CFT.QuarticMaxwell.const_on_Ioi
+#print axioms CFT.QuarticMaxwell.profile_of_solves
+#print axioms CFT.QuarticMaxwell.solves_of_profile
+#print axioms CFT.QuarticMaxwell.einstein_iff
+#print axioms CFT.QuarticMaxwell.prof_factor
+#print axioms CFT.QuarticMaxwell.prof_pos
+#print axioms CFT.QuarticMaxwell.exists_extremal_radius
+#print axioms CFT.QuarticMaxwell.extremal_signs
+#print axioms CFT.QuarticMaxwell.sqrt_solves
+#print axioms CFT.QuarticMaxwell.mass_at_infinity
+#print axioms CFT.QuarticMaxwell.near_horizon
+#print axioms CFT.QuarticMaxwell.xi2_headline
+#print axioms CFT.QuarticMaxwell.sum4_swap
+#print axioms CFT.QuarticMaxwell.bil_symm
+#print axioms CFT.QuarticMaxwell.contr_add
+#print axioms CFT.QuarticMaxwell.Fsq_add
+#print axioms CFT.QuarticMaxwell.inv_sqrt_deriv
+#print axioms CFT.QuarticMaxwell.vol_variation
+#print axioms CFT.QuarticMaxwell.lag_variation
+#print axioms CFT.QuarticMaxwell.stress_from_action
+#print axioms CFT.QuarticMaxwell.magF_antisymm
+#print axioms CFT.QuarticMaxwell.magF_from_potential
+#print axioms CFT.QuarticMaxwell.contr_diag
+#print axioms CFT.QuarticMaxwell.contr_mag
+#print axioms CFT.QuarticMaxwell.Fsq_mag
+#print axioms CFT.QuarticMaxwell.stress_mag
+#print axioms CFT.QuarticMaxwell.maxwell_density
 #print axioms CFT.R3.r3asm_c0_ren_value
 #print axioms CFT.R3.r3asm_c0_ren_shift
 #print axioms CFT.R3.r3asm_c0_ren_is_qg5bC0
