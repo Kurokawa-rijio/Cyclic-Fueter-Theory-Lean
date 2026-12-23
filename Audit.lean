@@ -615,6 +615,7 @@ import CFT.Quantum.TwistDirac2D
 import CFT.Quantum.TwistDiracLevels
 import CFT.Quantum.TwistDiracPartner
 import CFT.Quantum.TwistDiracReduction
+import CFT.Quantum.TwistDiracSpacetime
 import CFT.Quantum.TwistDumbbellExample
 import CFT.Quantum.TwistZeroModes
 import CFT.Quantum.TwistZeroModesGlobal
@@ -10393,6 +10394,27 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.TwistDirac.higgs_singlet
 #print axioms CFT.TwistDirac.xe_ne_zero
 #print axioms CFT.TwistDirac.yukawa_zero_iff
+#print axioms CFT.TwistDirac.dl_ss
+#print axioms CFT.TwistDirac.gamW_clifford
+#print axioms CFT.TwistDirac.st_dual
+#print axioms CFT.TwistDirac.stE_hasFDerivAt
+#print axioms CFT.TwistDirac.stE_zero_hasFDerivAt
+#print axioms CFT.TwistDirac.stE_diff
+#print axioms CFT.TwistDirac.st_bracket
+#print axioms CFT.TwistDirac.st_bracket_zero
+#print axioms CFT.TwistDirac.st_strc
+#print axioms CFT.TwistDirac.st_conn
+#print axioms CFT.TwistDirac.st_spin
+#print axioms CFT.TwistDirac.hedA_apply
+#print axioms CFT.TwistDirac.hedA_frame
+#print axioms CFT.TwistDirac.slice_derivs
+#print axioms CFT.TwistDirac.fr_diff
+#print axioms CFT.TwistDirac.static_ldirac
+#print axioms CFT.TwistDirac.static_conformal
+#print axioms CFT.TwistDirac.cf_diff
+#print axioms CFT.TwistDirac.sph_diff
+#print axioms CFT.TwistDirac.sph_time
+#print axioms CFT.TwistDirac.spacetime_reduction
 #print axioms CFT.TwistDirac.Dumbbell.gl_deriv
 #print axioms CFT.TwistDirac.Dumbbell.rD_deriv
 #print axioms CFT.TwistDirac.Dumbbell.rD_pos
