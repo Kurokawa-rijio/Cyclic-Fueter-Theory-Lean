@@ -11,7 +11,7 @@
   と因数分解できる。27α < 8π²G²P² なら極限解が存在し、r > h で f > 0。
   m < p（穏やかな WGC）も h < p（首が細くなる）も α > 0 とちょうど同値。
 
-  m は長さの次元の質量（m = G × ADM 質量）、p は長さの次元の磁荷。
+  m は長さの次元の質量（m = G × 遠方で読む質量）、p は長さの次元の磁荷。単位は c = 1。
 -/
 import CFT.Quantum.QuarticMaxwellStress
 import CFT.Quantum.SchwarzianDensityEnsembles

@@ -132,6 +132,7 @@ theorem vol_variation (gm gi h : Matrix (Fin 4) (Fin 4) ℝ) (hinv : gi * gm = 1
   have hd : gi.det ≠ 0 := hdet.ne
   have e : -(-(gi.det * (gm * h).trace) / (2 * -gi.det)) = -(1 / 2) * (gm * h).trace := by
     field_simp
+    ring1
   rw [e]
 
 /-- 補題（中）：L(F²) の変分。仮定：F は反対称 -/
