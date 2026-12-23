@@ -513,6 +513,8 @@ import CFT.Quantum.QuantumSphericalWDW
 import CFT.Quantum.QuantumStressBackreaction
 import CFT.Quantum.QuantumStressBackreactionAssembly
 import CFT.Quantum.QuantumStressJTZeroModeClassification
+import CFT.Quantum.QuarticMaxwellBlackHole
+import CFT.Quantum.QuarticMaxwellStress
 import CFT.Quantum.R3Assembly
 import CFT.Quantum.R3GravitonExcitedLevels
 import CFT.Quantum.R3GravitonRenormalized
