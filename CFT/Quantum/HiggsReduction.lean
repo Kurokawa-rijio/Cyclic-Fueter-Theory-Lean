@@ -354,21 +354,20 @@ theorem ymh_dTh (hU : IsOpen U) (hstrip : ∀ p ∈ U, sin p.2 ≠ 0) {Ω W : �
   · exact z 0
   · exact z (-((1 - W (η, χ) ^ 2) * (sin χ)⁻¹ ^ 2))
 
-/-- 定理（重）：Yang–Mills–Higgs の 12 成分。(1, θ) で −sin θ E_W、(2, φ) で −E_W、ほかは 0。
-    仮定：開集合の上で W は C² 級、Ω ≠ 0、帯の中、sin θ ≠ 0 -/
-theorem ymh_residual (hU : IsOpen U) (hstrip : ∀ p ∈ U, sin p.2 ≠ 0) (g : ℝ) {Ω W : ℝ × ℝ → ℝ} (H : ℝ × ℝ → ℝ)
+/-- 補題（重）：Yang–Mills–Higgs の 12 成分のうち a = 1 の 4 成分 -/
+theorem ymh_residual_0 (hU : IsOpen U) (hstrip : ∀ p ∈ U, sin p.2 ≠ 0) (g : ℝ) {Ω W : ℝ × ℝ → ℝ} (H : ℝ × ℝ → ℝ)
     (hW : ContDiffOn ℝ 2 W U) (hΩ0 : ∀ p ∈ U, Ω p ≠ 0) {η χ : ℝ} (hp : ((η, χ) : ℝ × ℝ) ∈ U)
-    (θ φ : ℝ) (hs : sin θ ≠ 0) (a : Fin 3) (ν : Fin 4) :
-    ymhRes g Ω W H η χ θ φ a ν
+    (θ φ : ℝ) (hs : sin θ ≠ 0) (ν : Fin 4) :
+    ymhRes g Ω W H η χ θ φ 0 ν
       = (![![0, 0, -(sin θ * eqW g Ω W H (η, χ)), 0], ![0, 0, 0, -(eqW g Ω W H (η, χ))], ![0, 0, 0, 0]]
-          : Fin 3 → Fin 4 → ℝ) a ν := by
+          : Fin 3 → Fin 4 → ℝ) 0 ν := by
   have tab : ∀ p ∈ U, ∀ ϑ : ℝ, sin ϑ ≠ 0 → ∀ (a : Fin 3) (μ ν : Fin 4), cUp Ω W p ϑ a μ ν
       = yTab (pE W p) (pC W p) ((1 - W p ^ 2) * (sin p.2)⁻¹ ^ 2) (sin ϑ) a μ ν := fun p hq ϑ hϑ a μ ν =>
     cUp_eq (Ω p) (sin p.2) (W p) (pE W p) (pC W p) (sin ϑ) (cos ϑ) (hΩ0 p hq) (hstrip p hq) hϑ a μ ν
-  have hT := ymh_dE hU hstrip hW hΩ0 hp θ hs a ν
-  have hX := ymh_dC hU hstrip hW hΩ0 hp θ hs a ν
-  have hTh := ymh_dTh hU hstrip hW hΩ0 hp θ hs a ν
-  have hφ : deriv (fun _ : ℝ => cUp Ω W (η, χ) θ a 3 ν) φ = 0 := deriv_const φ _
+  have hT := ymh_dE hU hstrip hW hΩ0 hp θ hs 0 ν
+  have hX := ymh_dC hU hstrip hW hΩ0 hp θ hs 0 ν
+  have hTh := ymh_dTh hU hstrip hW hΩ0 hp θ hs 0 ν
+  have hφ : deriv (fun _ : ℝ => cUp Ω W (η, χ) θ 0 3 ν) φ = 0 := deriv_const φ _
   have tp := fun (d : Fin 3) (μ : Fin 4) => tab (η, χ) hp θ hs d μ ν
   have hOi : Ω (η, χ) * (Ω (η, χ))⁻¹ = 1 := mul_inv_cancel₀ (hΩ0 (η, χ) hp)
   have hSi : sin χ * (sin χ)⁻¹ = 1 := mul_inv_cancel₀ (hstrip (η, χ) hp)
@@ -397,7 +396,7 @@ theorem ymh_residual (hU : IsOpen U) (hstrip : ∀ p ∈ U, sin p.2 ≠ 0) (g : 
   generalize sin θ = u
   intro hui
   generalize cos θ = c
-  fin_cases a <;> fin_cases ν
+  fin_cases ν
   · show 0 + 0 + We * c + 0
       + ((((0 : ℝ) * (0) * (0) + (0 : ℝ) * (0) * (0) + (0 : ℝ) * (0) * (0)) + ((0 : ℝ) * (0) * (0) + (0 : ℝ) * (0) * (0) + (1 : ℝ) * (0) * (0)) + ((0 : ℝ) * (0) * (0) + (-1 : ℝ) * (0) * (0) + (0 : ℝ) * (0) * (0))) + (((0 : ℝ) * (0) * (0) + (0 : ℝ) * (0) * (0) + (0 : ℝ) * (0) * (0)) + ((0 : ℝ) * (0) * (0) + (0 : ℝ) * (0) * (0) + (1 : ℝ) * (0) * (0)) + ((0 : ℝ) * (0) * (0) + (-1 : ℝ) * (0) * (0) + (0 : ℝ) * (0) * (0))) + (((0 : ℝ) * (W0) * (We * u) + (0 : ℝ) * (W0) * (0) + (0 : ℝ) * (W0) * (0)) + ((0 : ℝ) * (0) * (We * u) + (0 : ℝ) * (0) * (0) + (1 : ℝ) * (0) * (0)) + ((0 : ℝ) * (0) * (We * u) + (-1 : ℝ) * (0) * (0) + (0 : ℝ) * (0) * (0))) + (((0 : ℝ) * (0) * (0) + (0 : ℝ) * (0) * (We) + (0 : ℝ) * (0) * (0)) + ((0 : ℝ) * (W0 * u) * (0) + (0 : ℝ) * (W0 * u) * (We) + (1 : ℝ) * (W0 * u) * (0)) + ((0 : ℝ) * (c) * (0) + (-1 : ℝ) * (c) * (We) + (0 : ℝ) * (c) * (0))))
       - g ^ 2 * (O ^ 4 * S ^ 2 * u * (-O ^ 2)⁻¹ * (((0 : ℝ) * (0) * (0) + (0 : ℝ) * (0) * (0) + (0 : ℝ) * (0) * (He)) + ((0 : ℝ) * (0) * (0) + (0 : ℝ) * (0) * (0) + (1 : ℝ) * (0) * (He)) + ((0 : ℝ) * (H0) * (0) + (-1 : ℝ) * (H0) * (0) + (0 : ℝ) * (H0) * (He))))
@@ -418,6 +417,50 @@ theorem ymh_residual (hU : IsOpen U) (hstrip : ∀ p ∈ U, sin p.2 ≠ 0) (g : 
       - g ^ 2 * (O ^ 4 * S ^ 2 * u * ((O * S) ^ 2 * u ^ 2)⁻¹ * (((0 : ℝ) * (0) * (W0 * u * H0) + (0 : ℝ) * (0) * (0) + (0 : ℝ) * (0) * (0)) + ((0 : ℝ) * (0) * (W0 * u * H0) + (0 : ℝ) * (0) * (0) + (1 : ℝ) * (0) * (0)) + ((0 : ℝ) * (H0) * (W0 * u * H0) + (-1 : ℝ) * (H0) * (0) + (0 : ℝ) * (H0) * (0))))
       = 0
     ring1
+
+/-- 補題（重）：Yang–Mills–Higgs の 12 成分のうち a = 2 の 4 成分 -/
+theorem ymh_residual_1 (hU : IsOpen U) (hstrip : ∀ p ∈ U, sin p.2 ≠ 0) (g : ℝ) {Ω W : ℝ × ℝ → ℝ} (H : ℝ × ℝ → ℝ)
+    (hW : ContDiffOn ℝ 2 W U) (hΩ0 : ∀ p ∈ U, Ω p ≠ 0) {η χ : ℝ} (hp : ((η, χ) : ℝ × ℝ) ∈ U)
+    (θ φ : ℝ) (hs : sin θ ≠ 0) (ν : Fin 4) :
+    ymhRes g Ω W H η χ θ φ 1 ν
+      = (![![0, 0, -(sin θ * eqW g Ω W H (η, χ)), 0], ![0, 0, 0, -(eqW g Ω W H (η, χ))], ![0, 0, 0, 0]]
+          : Fin 3 → Fin 4 → ℝ) 1 ν := by
+  have tab : ∀ p ∈ U, ∀ ϑ : ℝ, sin ϑ ≠ 0 → ∀ (a : Fin 3) (μ ν : Fin 4), cUp Ω W p ϑ a μ ν
+      = yTab (pE W p) (pC W p) ((1 - W p ^ 2) * (sin p.2)⁻¹ ^ 2) (sin ϑ) a μ ν := fun p hq ϑ hϑ a μ ν =>
+    cUp_eq (Ω p) (sin p.2) (W p) (pE W p) (pC W p) (sin ϑ) (cos ϑ) (hΩ0 p hq) (hstrip p hq) hϑ a μ ν
+  have hT := ymh_dE hU hstrip hW hΩ0 hp θ hs 1 ν
+  have hX := ymh_dC hU hstrip hW hΩ0 hp θ hs 1 ν
+  have hTh := ymh_dTh hU hstrip hW hΩ0 hp θ hs 1 ν
+  have hφ : deriv (fun _ : ℝ => cUp Ω W (η, χ) θ 1 3 ν) φ = 0 := deriv_const φ _
+  have tp := fun (d : Fin 3) (μ : Fin 4) => tab (η, χ) hp θ hs d μ ν
+  have hOi : Ω (η, χ) * (Ω (η, χ))⁻¹ = 1 := mul_inv_cancel₀ (hΩ0 (η, χ) hp)
+  have hSi : sin χ * (sin χ)⁻¹ = 1 := mul_inv_cancel₀ (hstrip (η, χ) hp)
+  have hui : sin θ * (sin θ)⁻¹ = 1 := mul_inv_cancel₀ hs
+  unfold ymhRes
+  rw [hT, hX, hTh, hφ]
+  simp only [tp, covD_eq, Fin.sum_univ_four, Fin.sum_univ_three]
+  unfold eqW
+  try dsimp only
+  clear hT hX hTh hφ tp tab
+  generalize pE (pE W) (η, χ) = Wee
+  generalize pC (pC W) (η, χ) = Wcc
+  generalize pE W (η, χ) = We
+  generalize pC W (η, χ) = Wc
+  generalize W (η, χ) = W0
+  generalize pE H (η, χ) = He
+  generalize pC H (η, χ) = Hc
+  generalize H (η, χ) = H0
+  revert hOi
+  generalize Ω (η, χ) = O
+  intro hOi
+  revert hSi
+  generalize sin χ = S
+  intro hSi
+  revert hui
+  generalize sin θ = u
+  intro hui
+  generalize cos θ = c
+  fin_cases ν
   · show 0 + 0 + 0 + 0
       + ((((0 : ℝ) * (0) * (0) + (0 : ℝ) * (0) * (0) + (-1 : ℝ) * (0) * (0)) + ((0 : ℝ) * (0) * (0) + (0 : ℝ) * (0) * (0) + (0 : ℝ) * (0) * (0)) + ((1 : ℝ) * (0) * (0) + (0 : ℝ) * (0) * (0) + (0 : ℝ) * (0) * (0))) + (((0 : ℝ) * (0) * (0) + (0 : ℝ) * (0) * (0) + (-1 : ℝ) * (0) * (0)) + ((0 : ℝ) * (0) * (0) + (0 : ℝ) * (0) * (0) + (0 : ℝ) * (0) * (0)) + ((1 : ℝ) * (0) * (0) + (0 : ℝ) * (0) * (0) + (0 : ℝ) * (0) * (0))) + (((0 : ℝ) * (W0) * (We * u) + (0 : ℝ) * (W0) * (0) + (-1 : ℝ) * (W0) * (0)) + ((0 : ℝ) * (0) * (We * u) + (0 : ℝ) * (0) * (0) + (0 : ℝ) * (0) * (0)) + ((1 : ℝ) * (0) * (We * u) + (0 : ℝ) * (0) * (0) + (0 : ℝ) * (0) * (0))) + (((0 : ℝ) * (0) * (0) + (0 : ℝ) * (0) * (We) + (-1 : ℝ) * (0) * (0)) + ((0 : ℝ) * (W0 * u) * (0) + (0 : ℝ) * (W0 * u) * (We) + (0 : ℝ) * (W0 * u) * (0)) + ((1 : ℝ) * (c) * (0) + (0 : ℝ) * (c) * (We) + (0 : ℝ) * (c) * (0))))
       - g ^ 2 * (O ^ 4 * S ^ 2 * u * (-O ^ 2)⁻¹ * (((0 : ℝ) * (0) * (0) + (0 : ℝ) * (0) * (0) + (-1 : ℝ) * (0) * (He)) + ((0 : ℝ) * (0) * (0) + (0 : ℝ) * (0) * (0) + (0 : ℝ) * (0) * (He)) + ((1 : ℝ) * (H0) * (0) + (0 : ℝ) * (H0) * (0) + (0 : ℝ) * (H0) * (He))))
@@ -438,6 +481,50 @@ theorem ymh_residual (hU : IsOpen U) (hstrip : ∀ p ∈ U, sin p.2 ≠ 0) (g : 
       - g ^ 2 * (O ^ 4 * S ^ 2 * u * ((O * S) ^ 2 * u ^ 2)⁻¹ * (((0 : ℝ) * (0) * (W0 * u * H0) + (0 : ℝ) * (0) * (0) + (-1 : ℝ) * (0) * (0)) + ((0 : ℝ) * (0) * (W0 * u * H0) + (0 : ℝ) * (0) * (0) + (0 : ℝ) * (0) * (0)) + ((1 : ℝ) * (H0) * (W0 * u * H0) + (0 : ℝ) * (H0) * (0) + (0 : ℝ) * (H0) * (0))))
       = -(Wee - Wcc - W0 * (1 - W0 ^ 2) * S⁻¹ ^ 2 + g ^ 2 * (O ^ 2 * H0 ^ 2 * W0))
     linear_combination (-H0 ^ 2*O ^ 2*S ^ 2*W0*g ^ 2*S⁻¹ ^ 2*u⁻¹ ^ 2*u ^ 2*(O*O⁻¹ + 1)) * hOi + (-H0 ^ 2*O ^ 2*W0*g ^ 2*u⁻¹ ^ 2*u ^ 2*(S*S⁻¹ + 1)) * hSi + (-H0 ^ 2*O ^ 2*W0*g ^ 2*(u⁻¹*u + 1)) * hui
+
+/-- 補題（重）：Yang–Mills–Higgs の 12 成分のうち a = 3 の 4 成分 -/
+theorem ymh_residual_2 (hU : IsOpen U) (hstrip : ∀ p ∈ U, sin p.2 ≠ 0) (g : ℝ) {Ω W : ℝ × ℝ → ℝ} (H : ℝ × ℝ → ℝ)
+    (hW : ContDiffOn ℝ 2 W U) (hΩ0 : ∀ p ∈ U, Ω p ≠ 0) {η χ : ℝ} (hp : ((η, χ) : ℝ × ℝ) ∈ U)
+    (θ φ : ℝ) (hs : sin θ ≠ 0) (ν : Fin 4) :
+    ymhRes g Ω W H η χ θ φ 2 ν
+      = (![![0, 0, -(sin θ * eqW g Ω W H (η, χ)), 0], ![0, 0, 0, -(eqW g Ω W H (η, χ))], ![0, 0, 0, 0]]
+          : Fin 3 → Fin 4 → ℝ) 2 ν := by
+  have tab : ∀ p ∈ U, ∀ ϑ : ℝ, sin ϑ ≠ 0 → ∀ (a : Fin 3) (μ ν : Fin 4), cUp Ω W p ϑ a μ ν
+      = yTab (pE W p) (pC W p) ((1 - W p ^ 2) * (sin p.2)⁻¹ ^ 2) (sin ϑ) a μ ν := fun p hq ϑ hϑ a μ ν =>
+    cUp_eq (Ω p) (sin p.2) (W p) (pE W p) (pC W p) (sin ϑ) (cos ϑ) (hΩ0 p hq) (hstrip p hq) hϑ a μ ν
+  have hT := ymh_dE hU hstrip hW hΩ0 hp θ hs 2 ν
+  have hX := ymh_dC hU hstrip hW hΩ0 hp θ hs 2 ν
+  have hTh := ymh_dTh hU hstrip hW hΩ0 hp θ hs 2 ν
+  have hφ : deriv (fun _ : ℝ => cUp Ω W (η, χ) θ 2 3 ν) φ = 0 := deriv_const φ _
+  have tp := fun (d : Fin 3) (μ : Fin 4) => tab (η, χ) hp θ hs d μ ν
+  have hOi : Ω (η, χ) * (Ω (η, χ))⁻¹ = 1 := mul_inv_cancel₀ (hΩ0 (η, χ) hp)
+  have hSi : sin χ * (sin χ)⁻¹ = 1 := mul_inv_cancel₀ (hstrip (η, χ) hp)
+  have hui : sin θ * (sin θ)⁻¹ = 1 := mul_inv_cancel₀ hs
+  unfold ymhRes
+  rw [hT, hX, hTh, hφ]
+  simp only [tp, covD_eq, Fin.sum_univ_four, Fin.sum_univ_three]
+  unfold eqW
+  try dsimp only
+  clear hT hX hTh hφ tp tab
+  generalize pE (pE W) (η, χ) = Wee
+  generalize pC (pC W) (η, χ) = Wcc
+  generalize pE W (η, χ) = We
+  generalize pC W (η, χ) = Wc
+  generalize W (η, χ) = W0
+  generalize pE H (η, χ) = He
+  generalize pC H (η, χ) = Hc
+  generalize H (η, χ) = H0
+  revert hOi
+  generalize Ω (η, χ) = O
+  intro hOi
+  revert hSi
+  generalize sin χ = S
+  intro hSi
+  revert hui
+  generalize sin θ = u
+  intro hui
+  generalize cos θ = c
+  fin_cases ν
   · show 0 + 0 + 0 + 0
       + ((((0 : ℝ) * (0) * (0) + (1 : ℝ) * (0) * (0) + (0 : ℝ) * (0) * (0)) + ((-1 : ℝ) * (0) * (0) + (0 : ℝ) * (0) * (0) + (0 : ℝ) * (0) * (0)) + ((0 : ℝ) * (0) * (0) + (0 : ℝ) * (0) * (0) + (0 : ℝ) * (0) * (0))) + (((0 : ℝ) * (0) * (0) + (1 : ℝ) * (0) * (0) + (0 : ℝ) * (0) * (0)) + ((-1 : ℝ) * (0) * (0) + (0 : ℝ) * (0) * (0) + (0 : ℝ) * (0) * (0)) + ((0 : ℝ) * (0) * (0) + (0 : ℝ) * (0) * (0) + (0 : ℝ) * (0) * (0))) + (((0 : ℝ) * (W0) * (We * u) + (1 : ℝ) * (W0) * (0) + (0 : ℝ) * (W0) * (0)) + ((-1 : ℝ) * (0) * (We * u) + (0 : ℝ) * (0) * (0) + (0 : ℝ) * (0) * (0)) + ((0 : ℝ) * (0) * (We * u) + (0 : ℝ) * (0) * (0) + (0 : ℝ) * (0) * (0))) + (((0 : ℝ) * (0) * (0) + (1 : ℝ) * (0) * (We) + (0 : ℝ) * (0) * (0)) + ((-1 : ℝ) * (W0 * u) * (0) + (0 : ℝ) * (W0 * u) * (We) + (0 : ℝ) * (W0 * u) * (0)) + ((0 : ℝ) * (c) * (0) + (0 : ℝ) * (c) * (We) + (0 : ℝ) * (c) * (0))))
       - g ^ 2 * (O ^ 4 * S ^ 2 * u * (-O ^ 2)⁻¹ * (((0 : ℝ) * (0) * (0) + (1 : ℝ) * (0) * (0) + (0 : ℝ) * (0) * (He)) + ((-1 : ℝ) * (0) * (0) + (0 : ℝ) * (0) * (0) + (0 : ℝ) * (0) * (He)) + ((0 : ℝ) * (H0) * (0) + (0 : ℝ) * (H0) * (0) + (0 : ℝ) * (H0) * (He))))
@@ -458,6 +545,19 @@ theorem ymh_residual (hU : IsOpen U) (hstrip : ∀ p ∈ U, sin p.2 ≠ 0) (g : 
       - g ^ 2 * (O ^ 4 * S ^ 2 * u * ((O * S) ^ 2 * u ^ 2)⁻¹ * (((0 : ℝ) * (0) * (W0 * u * H0) + (1 : ℝ) * (0) * (0) + (0 : ℝ) * (0) * (0)) + ((-1 : ℝ) * (0) * (W0 * u * H0) + (0 : ℝ) * (0) * (0) + (0 : ℝ) * (0) * (0)) + ((0 : ℝ) * (H0) * (W0 * u * H0) + (0 : ℝ) * (H0) * (0) + (0 : ℝ) * (H0) * (0))))
       = 0
     ring1
+
+/-- 定理（重）：Yang–Mills–Higgs の 12 成分。(1, θ) で −sin θ E_W、(2, φ) で −E_W、ほかは 0。
+    仮定：開集合の上で W は C² 級、Ω ≠ 0、帯の中、sin θ ≠ 0 -/
+theorem ymh_residual (hU : IsOpen U) (hstrip : ∀ p ∈ U, sin p.2 ≠ 0) (g : ℝ) {Ω W : ℝ × ℝ → ℝ} (H : ℝ × ℝ → ℝ)
+    (hW : ContDiffOn ℝ 2 W U) (hΩ0 : ∀ p ∈ U, Ω p ≠ 0) {η χ : ℝ} (hp : ((η, χ) : ℝ × ℝ) ∈ U)
+    (θ φ : ℝ) (hs : sin θ ≠ 0) (a : Fin 3) (ν : Fin 4) :
+    ymhRes g Ω W H η χ θ φ a ν
+      = (![![0, 0, -(sin θ * eqW g Ω W H (η, χ)), 0], ![0, 0, 0, -(eqW g Ω W H (η, χ))], ![0, 0, 0, 0]]
+          : Fin 3 → Fin 4 → ℝ) a ν := by
+  fin_cases a
+  · exact ymh_residual_0 hU hstrip g H hW hΩ0 hp θ φ hs ν
+  · exact ymh_residual_1 hU hstrip g H hW hΩ0 hp θ φ hs ν
+  · exact ymh_residual_2 hU hstrip g H hW hΩ0 hp θ φ hs ν
 
 /-! ### Higgs の 3 成分 -/
 
