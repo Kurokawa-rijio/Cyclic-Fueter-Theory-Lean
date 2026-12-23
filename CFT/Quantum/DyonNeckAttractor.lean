@@ -164,16 +164,19 @@ theorem dil_neck (l L h E φ : ℝ) (hL : L ≠ 0) (hh : h ≠ 0) {ρ : ℝ} (h�
     DilEq l (fun y => y / L) (fun y => L / y) (fun _ => h) (fun _ => 0) (fun y => E * y) (fun _ => φ) ρ
       ↔ (l * (exp (-(2 * φ)) * h ^ 2 * E)) ^ 2 * exp (2 * φ) - l ^ 2 / exp (2 * φ) = 0 := by
   have hρ' := hρ.ne'
-  rw [dilaton_effective_potential l _ (div_ne_zero hρ' hL) (div_ne_zero hL hρ') hh rfl
-    (deriv_const ρ 0) (pU_neck L h E φ hL hρ')]
+  refine (dilaton_effective_potential l (exp (-(2 * φ)) * h ^ 2 * E) (N := fun y => y / L)
+    (A := fun y => L / y) (R := fun _ => h) (W := fun _ => 0) (u := fun y => E * y) (f := fun _ => φ)
+    (x := ρ) (div_ne_zero hρ' hL) (div_ne_zero hL hρ') hh rfl
+    (deriv_const ρ 0) (pU_neck L h E φ hL hρ')).trans ?_
+  show (deriv (fun y : ℝ => y / L * h ^ 2 / (L / y) * deriv (fun _ : ℝ => φ) y) ρ
+    = ρ / L * (L / ρ) / (2 * h ^ 2)
+      * deriv (Veff l (l * (exp (-(2 * φ)) * h ^ 2 * E))) φ) ↔ _
   have h0 : (fun y : ℝ => y / L * h ^ 2 / (L / y) * deriv (fun _ : ℝ => φ) y) = fun _ => 0 := by
     funext y
     rw [deriv_const, mul_zero]
   have e : ρ / L * (L / ρ) = 1 := by
     rw [div_mul_div_comm, mul_comm ρ L, div_self (mul_ne_zero hL hρ')]
   rw [h0, deriv_const]
-  show (0 = ρ / L * (L / ρ) / (2 * h ^ 2)
-    * deriv (Veff l (l * (exp (-(2 * φ)) * h ^ 2 * E))) φ) ↔ _
   rw [e, (Veff_deriv _ _ _).deriv]
   have hc : 1 / (2 * h ^ 2) ≠ 0 := one_div_ne_zero (mul_ne_zero two_ne_zero (pow_ne_zero 2 hh))
   constructor
@@ -313,7 +316,7 @@ theorem neck_iff (l L h E φ : ℝ) (hl : 0 < l) (hL : 0 < L) (hh : 0 < h) :
     have hq : 0 < l * |exp (-(2 * φ)) * h ^ 2 * E| := mul_pos hl (abs_pos.2 hQ)
     refine ⟨right_ne_zero_of_mul hQ, ?_, ?_, ?_⟩
     · rw [eq_div_iff hq.ne']; linear_combination l * h1
-    · rw [h2, Veff_at_stationary l φ _ h1]
+    · exact h2.trans (Veff_at_stationary l φ _ h1)
     · have e : (L - h) * (L + h) = 0 := by linear_combination h3
       exact sub_eq_zero.1 ((mul_eq_zero.1 e).resolve_right (add_pos hL hh).ne')
   · rintro ⟨h0, h1, h2, h3⟩
@@ -363,6 +366,7 @@ theorem W_linearized (h E φ ε : ℝ) (hh : h ≠ 0) (w : ℝ → ℝ) {ρ : �
     ring1
   unfold resW
   rw [hev.deriv_eq, deriv_const_mul_field]
+  beta_reduce
   generalize deriv (fun y => y ^ 2 * deriv w y) ρ = D
   generalize w ρ = v
   field_simp
