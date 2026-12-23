@@ -286,6 +286,7 @@ import CFT.Quantum.ClaimAssemblyXV5To9
 import CFT.Quantum.ClosedUniverseSinglets
 import CFT.Quantum.ConformalConstraintsOnStrip
 import CFT.Quantum.ConformalEinsteinComponents
+import CFT.Quantum.ConformalFrameTheorem
 import CFT.Quantum.ConformalKillingAngularExclusion
 import CFT.Quantum.ConformalKillingAnsatzAndGraph
 import CFT.Quantum.ConformalKillingAnsatzNecessity
@@ -581,6 +582,7 @@ import CFT.Quantum.XI6HawkingPageLambda
 import CFT.Quantum.XINeckWGCAssembly
 import CFT.Quantum.XISignEqualityClassification
 import CFT.Quantum.XV9KIXV23XV29Assembly
+import CFT.Quantum.YangMillsAnsatzStress
 import CFT.Quantum.ZeroModeL2Condition
 import CFT.Quantum.ZeroPointProfile
 import CFT.Quantum.ZetaSpectralValues

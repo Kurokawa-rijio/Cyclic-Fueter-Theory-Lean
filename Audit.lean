@@ -289,6 +289,7 @@ import CFT.Quantum.ClaimAssemblyXV5To9
 import CFT.Quantum.ClosedUniverseSinglets
 import CFT.Quantum.ConformalConstraintsOnStrip
 import CFT.Quantum.ConformalEinsteinComponents
+import CFT.Quantum.ConformalFrameTheorem
 import CFT.Quantum.ConformalKillingAngularExclusion
 import CFT.Quantum.ConformalKillingAnsatzAndGraph
 import CFT.Quantum.ConformalKillingAnsatzNecessity
@@ -584,6 +585,7 @@ import CFT.Quantum.XI6HawkingPageLambda
 import CFT.Quantum.XINeckWGCAssembly
 import CFT.Quantum.XISignEqualityClassification
 import CFT.Quantum.XV9KIXV23XV29Assembly
+import CFT.Quantum.YangMillsAnsatzStress
 import CFT.Quantum.ZeroModeL2Condition
 import CFT.Quantum.ZeroPointProfile
 import CFT.Quantum.ZetaSpectralValues
@@ -5365,6 +5367,13 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ConformalEinstein.einConf_xx
 #print axioms CFT.ConformalEinstein.einConf_thth
 #print axioms CFT.ConformalEinstein.eym_iff_trace_and_constraints
+#print axioms CFT.ConformalEinstein.sq_first
+#print axioms CFT.ConformalEinstein.sq_second
+#print axioms CFT.ConformalEinstein.sin_sq_first
+#print axioms CFT.ConformalEinstein.sin_sq_second
+#print axioms CFT.ConformalEinstein.einConf_offdiag
+#print axioms CFT.ConformalEinstein.eymFull_iff_eymAt
+#print axioms CFT.ConformalEinstein.xv1_conformal_frame_headline
 #print axioms CFT.ConformalKilling.deriv_theta_eq_zero_of_theta_indep
 #print axioms CFT.ConformalKilling.eq_zero_of_continuous_of_sin_sq_mul_eq_zero
 #print axioms CFT.ConformalKilling.deriv_C_eta_eq_zero_of_theta_indep
@@ -9304,6 +9313,12 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.XV9KIXV23XV29Assembly.conservation_iff_propagation
 #print axioms CFT.XV9KIXV23XV29Assembly.xv23_conservation_constraint_propagation
 #print axioms CFT.XV9KIXV23XV29Assembly.xv29_spherical_theory_entry
+#print axioms CFT.YMAnsatz.ymF_eq
+#print axioms CFT.YMAnsatz.ymK_diag
+#print axioms CFT.YMAnsatz.ymK_ansatz
+#print axioms CFT.YMAnsatz.ymFsq_ansatz
+#print axioms CFT.YMAnsatz.ymT_ansatz
+#print axioms CFT.YMAnsatz.ym_density_no_conformal_factor
 #print axioms CFT.ZeroModeL2.rpow_between
 #print axioms CFT.ZeroModeL2.tan_half_bounds
 #print axioms CFT.ZeroModeL2.sin_bounds
