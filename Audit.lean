@@ -293,6 +293,7 @@ import CFT.Quantum.CapOrbitSolutions
 import CFT.Quantum.ClaimAssemblyXV5To9
 import CFT.Quantum.ClosedUniverseSinglets
 import CFT.Quantum.ConformalConstraintsOnStrip
+import CFT.Quantum.ConformalDiracFrame
 import CFT.Quantum.ConformalEinsteinComponents
 import CFT.Quantum.ConformalFrameKinetic
 import CFT.Quantum.ConformalFrameTheorem
@@ -5504,6 +5505,20 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ConformalEinstein.areaR_first_mixed
 #print axioms CFT.ConformalEinstein.einStrip_eq_einConf
 #print axioms CFT.ConformalEinstein.eym_strip_iff
+#print axioms CFT.FrameDirac.dl_comm
+#print axioms CFT.FrameDirac.sum_dl
+#print axioms CFT.FrameDirac.strc_antisymm
+#print axioms CFT.FrameDirac.conn_antisymm
+#print axioms CFT.FrameDirac.conn_torsion_free
+#print axioms CFT.FrameDirac.bracket_smul
+#print axioms CFT.FrameDirac.strc_rescale
+#print axioms CFT.FrameDirac.conn_rescale
+#print axioms CFT.FrameDirac.gamma_sq
+#print axioms CFT.FrameDirac.gamma_sandwich
+#print axioms CFT.FrameDirac.gamma_triple
+#print axioms CFT.FrameDirac.dirac_rescale
+#print axioms CFT.FrameDirac.dirac_smul
+#print axioms CFT.FrameDirac.dirac_conformal
 #print axioms CFT.ConformalEinstein.einConf_eq_einsteinOf
 #print axioms CFT.ConformalEinstein.einConf_tt
 #print axioms CFT.ConformalEinstein.einConf_tx
