@@ -20,7 +20,7 @@ theorem pd_const (e : Fin 4) (c : ℝ) (x : Fin 4 → ℝ) : pd e (fun _ => c) x
 /-- 補題（軽）：線の上での偏微分は、線に制限した関数の微分 -/
 theorem pd_line (e : Fin 4) (F : (Fin 4 → ℝ) → ℝ) (x : Fin 4 → ℝ) (τ : ℝ) :
     pd e F (Function.update x e τ) = deriv (fun σ => F (Function.update x e σ)) τ := by
-  simp only [pd, Function.update_idem, Function.update_same]
+  simp only [pd, Function.update_idem, Function.update_self]
 
 /-- 補題（軽）：x を通る線は、x e の値で x に戻る -/
 theorem line_self (e : Fin 4) (x : Fin 4 → ℝ) : Function.update x e (x e) = x :=
