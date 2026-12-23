@@ -384,6 +384,7 @@ import CFT.Quantum.LiftingSteps
 import CFT.Quantum.LongNeckSchwarzianAssembly
 import CFT.Quantum.MagneticCanonicalWeights
 import CFT.Quantum.MagneticChargeThermo
+import CFT.Quantum.MagneticPhaseSelection
 import CFT.Quantum.MinisuperspaceBoundaryTerms
 import CFT.Quantum.MinisuperspaceEulerLagrange
 import CFT.Quantum.MinisuperspaceNeckAction
@@ -7004,6 +7005,20 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.FixThermo.hedgehog_degree
 #print axioms CFT.FixThermo.nonempty_magnetic
 #print axioms CFT.FixThermo.nonempty_same_T
+#print axioms CFT.PhaseSelection.tRN_iff
+#print axioms CFT.PhaseSelection.at_most_two
+#print axioms CFT.PhaseSelection.two_branches
+#print axioms CFT.PhaseSelection.small_branch_to_neck
+#print axioms CFT.PhaseSelection.saddle_dominance
+#print axioms CFT.PhaseSelection.fW_deriv
+#print axioms CFT.PhaseSelection.magnetic_energy
+#print axioms CFT.PhaseSelection.flow_exact
+#print axioms CFT.PhaseSelection.flow_pos
+#print axioms CFT.PhaseSelection.flow_condenses
+#print axioms CFT.PhaseSelection.flow_neg
+#print axioms CFT.PhaseSelection.flow_exists
+#print axioms CFT.PhaseSelection.flow_energy
+#print axioms CFT.PhaseSelection.ix33_headline
 #print axioms CFT.Reduction.kext_divergence
 #print axioms CFT.Reduction.ghy_boundary
 #print axioms CFT.Reduction.action_with_ghy

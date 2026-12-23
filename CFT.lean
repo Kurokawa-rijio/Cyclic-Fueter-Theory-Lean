@@ -381,6 +381,7 @@ import CFT.Quantum.LiftingSteps
 import CFT.Quantum.LongNeckSchwarzianAssembly
 import CFT.Quantum.MagneticCanonicalWeights
 import CFT.Quantum.MagneticChargeThermo
+import CFT.Quantum.MagneticPhaseSelection
 import CFT.Quantum.MinisuperspaceBoundaryTerms
 import CFT.Quantum.MinisuperspaceEulerLagrange
 import CFT.Quantum.MinisuperspaceNeckAction

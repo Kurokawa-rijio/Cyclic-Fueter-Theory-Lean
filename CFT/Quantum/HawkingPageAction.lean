@@ -7,7 +7,7 @@
     増え方が地平線で 2π になる（円錐の特異点がない）⇔ β = 4πh/(1 + 3h²/L²)。
   * Euclid の作用 −(1/16πG)∫√g(R − 2Λ) − (1/8πG)∮√h K を r = R で切り、同じ境界の計量をもつ
     m = 0 の空間の作用を引くと、R → ∞ で βF、F = (h/4G)(1 − h²/L²) に近づく。
-  * I = βF から dI/dβ = m/G、β·m/G − I = πh²/G（面積/4G）。
+  * I = βF から dI = (m/G)dβ、β·m/G − I = πh²/G（面積/4G）。
 
   L が何から生じるか（量子応力の働き）は、ここでは扱わない。
 -/
@@ -499,7 +499,8 @@ theorem redshift_limit {m L : ℝ} (hL : 0 < L) (hm : 0 < m)
   linear_combination (-2 * m) * e + R ^ 3 * (R⁻¹ ^ 2 + 1 / L ^ 2) * hy2 - R ^ 3 * h5
 
 /-- 自由エネルギー（定理・重）：背景を引いた Euclid の作用は、R → ∞ で βF、
-    F = (h/4G)(1 − h²/L²) に近づく。仮定：G, L, h > 0。β は任意 -/
+    F = (h/4G)(1 − h²/L²) に近づく。仮定：G, L, h > 0。
+    極限は β を任意にとっても成り立つが、β が `bOf L h` と違うときの円錐の特異点の寄与は含まない -/
 theorem action_limit {G L h : ℝ} (hG : 0 < G) (hL : 0 < L) (hh : 0 < h) (β : ℝ) :
     Tendsto (hpAction G L h β) atTop (𝓝 (β * (h / (4 * G) * (1 - h ^ 2 / L ^ 2)))) := by
   have hm : 0 < mOf L h := by unfold mOf; positivity
