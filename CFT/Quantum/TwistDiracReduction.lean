@@ -85,10 +85,10 @@ noncomputable def hedge (w : ℝ) (x : Fin 3 → ℝ) : Fin 3 → Matrix (Fin 2)
     ((-Complex.I / 2) * (((1 - w) / nr x : ℝ) : ℂ)) • (((x 0 / nr x : ℝ) : ℂ) • s2 - ((x 1 / nr x : ℝ) : ℂ) • s1)]
 
 /-- アイソスピンへの右からの作用 M ↦ M Aᵀ（定義） -/
-def isoR (A M : Matrix (Fin 2) (Fin 2) ℂ) : V2 := (M * A.transpose : Matrix (Fin 2) (Fin 2) ℂ)
+noncomputable def isoR (A M : Matrix (Fin 2) (Fin 2) ℂ) : V2 := (M * A.transpose : Matrix (Fin 2) (Fin 2) ℂ)
 
 /-- 一重項 ε = iσ₂（`BridgeTwist.eps` を V2 の元とみたもの、定義） -/
-def e2 : V2 := eps
+noncomputable def e2 : V2 := eps
 
 /-- x̂·σ（定義） -/
 noncomputable def xh (x : Fin 3 → ℝ) : Matrix (Fin 2) (Fin 2) ℂ := xs (x 0 / nr x) (x 1 / nr x) (x 2 / nr x)
