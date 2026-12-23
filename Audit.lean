@@ -319,6 +319,9 @@ import CFT.Quantum.DyonYangMills
 import CFT.Quantum.EffectiveCouplingMatching
 import CFT.Quantum.EllipsoidCliffordAlgebra
 import CFT.Quantum.EllipsoidCliffordExistence
+import CFT.Quantum.EllipsoidDiracOperator
+import CFT.Quantum.EllipsoidGaussEquation
+import CFT.Quantum.EllipsoidMasslessModes
 import CFT.Quantum.EllipsoidShapeOperator
 import CFT.Quantum.EntropyAreaAssembly
 import CFT.Quantum.EntropyTemperatureMagneticAction
@@ -6049,6 +6052,57 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.EllipsoidDirac.clm_symm
 #print axioms CFT.EllipsoidDirac.mkGamma_isCliff
 #print axioms CFT.EllipsoidDirac.exists_cliff
+#print axioms CFT.EllipsoidDirac.fderiv_gamma
+#print axioms CFT.EllipsoidDirac.snabla_nu
+#print axioms CFT.EllipsoidDirac.snabla_clifford
+#print axioms CFT.EllipsoidDirac.snabla_metric
+#print axioms CFT.EllipsoidDirac.tf_isTFrame
+#print axioms CFT.EllipsoidDirac.dirac_frame
+#print axioms CFT.EllipsoidDirac.dirac_eq
+#print axioms CFT.EllipsoidDirac.dirac_nu
+#print axioms CFT.EllipsoidDirac.dirac_congr
+#print axioms CFT.EllipsoidDirac.amb_trace
+#print axioms CFT.EllipsoidDirac.deriv_along
+#print axioms CFT.EllipsoidDirac.dirac_near
+#print axioms CFT.EllipsoidDirac.dirac_diff
+#print axioms CFT.EllipsoidDirac.fderiv_dirac
+#print axioms CFT.EllipsoidDirac.dirac_dirac
+#print axioms CFT.EllipsoidDirac.frame_deriv_sum
+#print axioms CFT.EllipsoidDirac.tf_diff
+#print axioms CFT.EllipsoidDirac.lap_eq
+#print axioms CFT.EllipsoidDirac.lap_norm_sq
+#print axioms CFT.EllipsoidDirac.lichnerowicz_pointwise
+#print axioms CFT.EllipsoidDirac.lap_nonpos_of_max
+#print axioms CFT.EllipsoidDirac.dirac_dirac_zero
+#print axioms CFT.EllipsoidDirac.kernel_zero
+#print axioms CFT.EllipsoidDirac.nu_fderiv
+#print axioms CFT.EllipsoidDirac.covT_torsion
+#print axioms CFT.EllipsoidDirac.covT_metric
+#print axioms CFT.EllipsoidDirac.covT_covT
+#print axioms CFT.EllipsoidDirac.gauss_equation
+#print axioms CFT.EllipsoidDirac.tf_frame
+#print axioms CFT.EllipsoidDirac.scal_eq
+#print axioms CFT.EllipsoidDirac.exists_principal_frame
+#print axioms CFT.EllipsoidDirac.traces_frame
+#print axioms CFT.EllipsoidDirac.sq_sub_sq
+#print axioms CFT.EllipsoidDirac.scal_principal
+#print axioms CFT.EllipsoidDirac.scal_pos
+#print axioms CFT.EllipsoidDirac.lichnerowicz_bochner
+#print axioms CFT.EllipsoidDirac.ellipsoid_kernel_zero
+#print axioms CFT.EllipsoidDirac.intrinsic_rel
+#print axioms CFT.EllipsoidDirac.diracI_eq
+#print axioms CFT.EllipsoidDirac.diracI_zero_iff
+#print axioms CFT.EllipsoidDirac.ell_nonempty
+#print axioms CFT.EllipsoidDirac.sphere_check
+#print axioms CFT.EllipsoidDirac.inner_coord
+#print axioms CFT.EllipsoidDirac.diagA_apply
+#print axioms CFT.EllipsoidDirac.diag_quad
+#print axioms CFT.EllipsoidDirac.ellC_eq
+#print axioms CFT.EllipsoidDirac.isEll_diag
+#print axioms CFT.EllipsoidDirac.vii8c_headline
+#print axioms CFT.EllipsoidDirac.vii8c_headline_intrinsic
+#print axioms CFT.EllipsoidDirac.vii8c_scal_pos
+#print axioms CFT.EllipsoidDirac.vii8c_S9
 #print axioms CFT.EllipsoidDirac.pr_apply
 #print axioms CFT.EllipsoidDirac.sh_apply
 #print axioms CFT.EllipsoidDirac.two_le
