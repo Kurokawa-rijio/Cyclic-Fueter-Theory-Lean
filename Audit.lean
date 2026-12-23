@@ -390,6 +390,7 @@ import CFT.Quantum.MinisuperspaceEulerLagrange
 import CFT.Quantum.MinisuperspaceNeckAction
 import CFT.Quantum.MinisuperspaceVariation
 import CFT.Quantum.ModeTimeEvolution
+import CFT.Quantum.MomentumSpaceMetrics
 import CFT.Quantum.MonopoleZeroModes
 import CFT.Quantum.NeckDensityPhaseDegreeAssembly
 import CFT.Quantum.NeckExactAssembly
@@ -7068,6 +7069,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ModeEvolution.unstableMode_deriv_hasDerivAt
 #print axioms CFT.ModeEvolution.unstableMode_secondDeriv
 #print axioms CFT.ModeEvolution.coshMode_ge_one
+#print axioms CFT.FrameDirac.ballMap_speed
+#print axioms CFT.FrameDirac.ballMap_metric
 #print axioms CFT.AlphaCompleteD.zero_mode
 #print axioms CFT.AlphaCompleteD.zero_mode_other
 #print axioms CFT.AlphaCompleteD.count_integer_charge
