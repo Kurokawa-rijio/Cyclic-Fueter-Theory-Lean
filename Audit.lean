@@ -599,6 +599,7 @@ import CFT.Quantum.ThetaZeroDefinition
 import CFT.Quantum.TolmanEhrenfestComponentForm
 import CFT.Quantum.TolmanEhrenfestDerivation
 import CFT.Quantum.TraceAnomalyFRWDensity
+import CFT.Quantum.TwistDiracReduction
 import CFT.Quantum.TwoBetaIdentity
 import CFT.Quantum.UniformEinsteinYangMills
 import CFT.Quantum.UniformSphaleron
@@ -10124,6 +10125,17 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Anomaly.kappa2_pos
 #print axioms CFT.Anomaly.rho_q_conserved
 #print axioms CFT.Anomaly.rho_unique
+#print axioms CFT.TwistDirac.gL_eq
+#print axioms CFT.TwistDirac.gL_smul
+#print axioms CFT.TwistDirac.gL_clifford
+#print axioms CFT.TwistDirac.radial_partial
+#print axioms CFT.TwistDirac.sum_xhat
+#print axioms CFT.TwistDirac.hedge_singlet
+#print axioms CFT.TwistDirac.dirac_flat
+#print axioms CFT.TwistDirac.twist_dirac_singlet
+#print axioms CFT.TwistDirac.higgs_singlet
+#print axioms CFT.TwistDirac.xe_ne_zero
+#print axioms CFT.TwistDirac.yukawa_zero_iff
 #print axioms CFT.TwoBeta.betaQ_pos
 #print axioms CFT.TwoBeta.betaQ_eq_iff_sq_eq
 #print axioms CFT.TwoBeta.identity_not_forced_by_positivity
