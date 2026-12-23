@@ -287,6 +287,7 @@ import CFT.Quantum.CanonicalFormalism
 import CFT.Quantum.CapArealRadiusExpansionAssembly
 import CFT.Quantum.CapDiracPartnerAssembly
 import CFT.Quantum.CapLinearClassification
+import CFT.Quantum.CapLinearizedEquations
 import CFT.Quantum.CapOrbitGroup
 import CFT.Quantum.CapOrbitSolutions
 import CFT.Quantum.ClaimAssemblyXV5To9
@@ -5390,6 +5391,30 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.CapLinear.integrability
 #print axioms CFT.CapLinear.chi_form
 #print axioms CFT.CapLinear.classification
+#print axioms CFT.CapLinear.second_eq
+#print axioms CFT.CapLinear.areaR_partials
+#print axioms CFT.CapLinear.einStrip_open
+#print axioms CFT.CapLinear.eymRes_zero_iff
+#print axioms CFT.CapLinear.eymRes_eq
+#print axioms CFT.CapLinear.numer00
+#print axioms CFT.CapLinear.numer01
+#print axioms CFT.CapLinear.numer11
+#print axioms CFT.CapLinear.numer22
+#print axioms CFT.CapLinear.deriv_over_sq
+#print axioms CFT.CapLinear.lin_first
+#print axioms CFT.CapLinear.lin_second
+#print axioms CFT.CapLinear.const_first
+#print axioms CFT.CapLinear.const_second
+#print axioms CFT.CapLinear.cap_partials
+#print axioms CFT.CapLinear.eymRes_deriv
+#print axioms CFT.CapLinear.wRes_deriv
+#print axioms CFT.CapLinear.equations_of_linear
+#print axioms CFT.CapLinear.mode_is_gauge
+#print axioms CFT.CapLinear.mode_partials
+#print axioms CFT.CapLinear.second_of_eventually
+#print axioms CFT.CapLinear.cap_linear_rigidity
+#print axioms CFT.CapLinear.amplitude_excluded
+#print axioms CFT.CapLinear.x11_headline
 #print axioms CFT.NeckIsometry.rot_0
 #print axioms CFT.NeckIsometry.rot_1
 #print axioms CFT.NeckIsometry.rot_2

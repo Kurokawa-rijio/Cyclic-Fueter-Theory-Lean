@@ -111,12 +111,14 @@ theorem integrability (hf : ContDiffOn ℝ 2 f capDom) (hw : ContDiffOn ℝ 2 w 
     have hz : (fun t => 2 * cos χ * w (t, χ) + sin χ ^ 2 * (cos t * f (t, χ) - sin t * pE f (t, χ))
         - sin χ * cos χ * (cos t * pC f (t, χ))) =ᶠ[𝓝 η] fun _ => 0 := by
       filter_upwards [Ioo_mem_nhds e0 e1] with t ht
-      exact hM _ (mem_cap ht.1 ht.2 h0 h1)
+      show 2 * cos χ * w (t, χ) + sin χ ^ 2 * (cos t * f (t, χ) - sin t * pE f (t, χ))
+        - sin χ * cos χ * (cos t * pC f (t, χ)) = 0
+      exact hM (t, χ) (mem_cap ht.1 ht.2 h0 h1)
     have D0 : 2 * cos χ * pE w (η, χ) + sin χ ^ 2 * (-sin η * f (η, χ) + cos η * pE f (η, χ)
           - (cos η * pE f (η, χ) + sin η * pE (pE f) (η, χ)))
         - sin χ * cos χ * (-sin η * pC f (η, χ) + cos η * pE (pC f) (η, χ)) = 0 :=
       D.unique ((hasDerivAt_const η (0 : ℝ)).congr_of_eventuallyEq hz)
-    have e2 : pE w (η, χ) = sin χ / 2 * (cos η * pE (pC f) (η, χ) + 2 * sin η * pC f (η, χ)) := hE _ hp
+    have e2 : pE w (η, χ) = sin χ / 2 * (cos η * pE (pC f) (η, χ) + 2 * sin η * pC f (η, χ)) := hE (η, χ) hp
     have h3 : (sin χ * sin η) * Lop f (η, χ) = 0 := by
       show (sin χ * sin η) * (sin χ * (pE (pE f) (η, χ) + f (η, χ)) - 3 * cos χ * pC f (η, χ)) = 0
       linear_combination (2 * cos χ) * e2 - D0
@@ -162,8 +164,8 @@ theorem chi_form (hf : ContDiffOn ℝ 2 f capDom) (hT : ∀ p ∈ capDom, EqT f 
       have hs : sin s ≠ 0 := (sin_pos_of_pos_of_lt_pi s0 s1).ne'
       have k := (line_pC (diff_of_C1 hO (pC_C1 hO hf) hp)).mul ((Real.hasDerivAt_sin s).inv hs)
       refine k.congr_deriv ?_
-      have a1 : sin s * (pE (pE f) (η, s) - pC (pC f) (η, s) + f (η, s)) - 2 * cos s * pC f (η, s) = 0 := hT _ hp
-      have a2 : sin s * (pE (pE f) (η, s) + f (η, s)) - 3 * cos s * pC f (η, s) = 0 := hL _ hp
+      have a1 : sin s * (pE (pE f) (η, s) - pC (pC f) (η, s) + f (η, s)) - 2 * cos s * pC f (η, s) = 0 := hT (η, s) hp
+      have a2 : sin s * (pE (pE f) (η, s) + f (η, s)) - 3 * cos s * pC f (η, s) = 0 := hL (η, s) hp
       have hi : sin s * (sin s)⁻¹ = 1 := mul_inv_cancel₀ hs
       show pC (pC f) (η, s) * (sin s)⁻¹ + pC f (η, s) * (-cos s / sin s ^ 2) = 0
       linear_combination ((sin s)⁻¹ ^ 2) * a2 - ((sin s)⁻¹ ^ 2) * a1
@@ -213,7 +215,7 @@ theorem classification (hf : ContDiffOn ℝ 2 f capDom) (hw : ContDiffOn ℝ 2 w
     intro t a0 a1
     have hp := mem_cap a0 a1 m0 m1
     refine (line_pE (diff_of_C1 hO (pE_C1 hO hf) hp)).congr_deriv ?_
-    have l1 : sin (π / 2) * (pE (pE f) (t, π / 2) + f (t, π / 2)) - 3 * cos (π / 2) * pC f (t, π / 2) = 0 := hL _ hp
+    have l1 : sin (π / 2) * (pE (pE f) (t, π / 2) + f (t, π / 2)) - 3 * cos (π / 2) * pC f (t, π / 2) = 0 := hL (t, π / 2) hp
     rw [sin_pi_div_two, cos_pi_div_two] at l1
     linarith
   -- p(η) = f_χ(η, π/2) = 2(f(η, π/2) − f(η, π/3))
@@ -231,7 +233,7 @@ theorem classification (hf : ContDiffOn ℝ 2 f capDom) (hw : ContDiffOn ℝ 2 w
     intro t a0 a1
     have hp := mem_cap a0 a1 t0 t1
     refine (((q2 t a0 a1).sub (line_pE (diff_of_C1 hO (pE_C1 hO hf) hp))).const_mul 2).congr_deriv ?_
-    have l1 : sin (π / 3) * (pE (pE f) (t, π / 3) + f (t, π / 3)) - 3 * cos (π / 3) * pC f (t, π / 3) = 0 := hL _ hp
+    have l1 : sin (π / 3) * (pE (pE f) (t, π / 3) + f (t, π / 3)) - 3 * cos (π / 3) * pC f (t, π / 3) = 0 := hL (t, π / 3) hp
     rw [(form a0 a1 t0 t1).1, pv t a0 a1, cos_pi_div_three] at l1
     have l2 : sin (π / 3) * (pE (pE f) (t, π / 3) + f (t, π / 3) - 3 * (f (t, π / 2) - f (t, π / 3))) = 0 := by
       linear_combination l1
@@ -246,7 +248,7 @@ theorem classification (hf : ContDiffOn ℝ 2 f capDom) (hw : ContDiffOn ℝ 2 w
   -- (M) を χ = π/2、η = 0 で読む：q(0) = 0
   have hq0 : f (0, π / 2) = 0 := by
     have k : 2 * cos (π / 2) * w (0, π / 2) + sin (π / 2) ^ 2 * (cos 0 * f (0, π / 2) - sin 0 * pE f (0, π / 2))
-        - sin (π / 2) * cos (π / 2) * (cos 0 * pC f (0, π / 2)) = 0 := hM _ (mem_cap I0.1 I0.2 m0 m1)
+        - sin (π / 2) * cos (π / 2) * (cos 0 * pC f (0, π / 2)) = 0 := hM (0, π / 2) (mem_cap I0.1 I0.2 m0 m1)
     rw [sin_pi_div_two, cos_pi_div_two, sin_zero, cos_zero] at k
     linarith
   refine ⟨-pE f (0, π / 2), -(2 * (f (0, π / 2) - f (0, π / 3))), 2 * (pE f (0, π / 2) - pE f (0, π / 3)) / 2, ?_⟩
@@ -291,7 +293,7 @@ theorem classification (hf : ContDiffOn ℝ 2 f capDom) (hw : ContDiffOn ℝ 2 w
     intro η χ e0 e1 h0 h1 hC
     have hp := mem_cap e0 e1 h0 h1
     have k : 2 * cos χ * w (η, χ) + sin χ ^ 2 * (cos η * f (η, χ) - sin η * pE f (η, χ))
-        - sin χ * cos χ * (cos η * pC f (η, χ)) = 0 := hM _ hp
+        - sin χ * cos χ * (cos η * pC f (η, χ)) = 0 := hM (η, χ) hp
     have a2 : 2 * (f (η, π / 2) - f (η, π / 3)) = 2 * (f (0, π / 2) - f (0, π / 3)) * cos (2 * η)
         + 2 * (pE f (0, π / 2) - pE f (0, π / 3)) / 2 * sin (2 * η) := (P ⟨e0, e1⟩).1
     rw [cos_two_mul', sin_two_mul] at a2
