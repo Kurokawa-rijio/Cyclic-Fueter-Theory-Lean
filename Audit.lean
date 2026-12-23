@@ -294,6 +294,8 @@ import CFT.Quantum.CapOrbitSolutions
 import CFT.Quantum.ClaimAssemblyXV5To9
 import CFT.Quantum.ClosedUniverseSinglets
 import CFT.Quantum.ConformalConstraintsOnStrip
+import CFT.Quantum.ConformalDiracBall
+import CFT.Quantum.ConformalDiracFrame
 import CFT.Quantum.ConformalEinsteinComponents
 import CFT.Quantum.ConformalFrameKinetic
 import CFT.Quantum.ConformalFrameTheorem
@@ -5624,6 +5626,39 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ConformalEinstein.areaR_first_mixed
 #print axioms CFT.ConformalEinstein.einStrip_eq_einConf
 #print axioms CFT.ConformalEinstein.eym_strip_iff
+#print axioms CFT.FrameDirac.pauli_0
+#print axioms CFT.FrameDirac.pauli_1
+#print axioms CFT.FrameDirac.pauli_2
+#print axioms CFT.FrameDirac.pauli_sq
+#print axioms CFT.FrameDirac.pauli_anti
+#print axioms CFT.FrameDirac.pauli_clifford
+#print axioms CFT.FrameDirac.cofr_fr
+#print axioms CFT.FrameDirac.fr_orthonormal
+#print axioms CFT.FrameDirac.rr_nonneg
+#print axioms CFT.FrameDirac.fS_pos
+#print axioms CFT.FrameDirac.Om_pos
+#print axioms CFT.FrameDirac.Om_fS
+#print axioms CFT.FrameDirac.rr_diff
+#print axioms CFT.FrameDirac.inv_diff
+#print axioms CFT.FrameDirac.fS_diff
+#print axioms CFT.FrameDirac.Om_diff
+#print axioms CFT.FrameDirac.dirac_hemisphere_massshell
+#print axioms CFT.FrameDirac.Om_sq_radial
+#print axioms CFT.FrameDirac.v1_conformal_headline
+#print axioms CFT.FrameDirac.dl_comm
+#print axioms CFT.FrameDirac.sum_dl
+#print axioms CFT.FrameDirac.strc_antisymm
+#print axioms CFT.FrameDirac.conn_antisymm
+#print axioms CFT.FrameDirac.conn_torsion_free
+#print axioms CFT.FrameDirac.bracket_smul
+#print axioms CFT.FrameDirac.strc_rescale
+#print axioms CFT.FrameDirac.conn_rescale
+#print axioms CFT.FrameDirac.gamma_sq
+#print axioms CFT.FrameDirac.gamma_sandwich
+#print axioms CFT.FrameDirac.gamma_triple
+#print axioms CFT.FrameDirac.dirac_rescale
+#print axioms CFT.FrameDirac.dirac_smul
+#print axioms CFT.FrameDirac.dirac_conformal
 #print axioms CFT.ConformalEinstein.einConf_eq_einsteinOf
 #print axioms CFT.ConformalEinstein.einConf_tt
 #print axioms CFT.ConformalEinstein.einConf_tx

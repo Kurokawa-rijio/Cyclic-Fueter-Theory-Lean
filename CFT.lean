@@ -291,6 +291,8 @@ import CFT.Quantum.CapOrbitSolutions
 import CFT.Quantum.ClaimAssemblyXV5To9
 import CFT.Quantum.ClosedUniverseSinglets
 import CFT.Quantum.ConformalConstraintsOnStrip
+import CFT.Quantum.ConformalDiracBall
+import CFT.Quantum.ConformalDiracFrame
 import CFT.Quantum.ConformalEinsteinComponents
 import CFT.Quantum.ConformalFrameKinetic
 import CFT.Quantum.ConformalFrameTheorem

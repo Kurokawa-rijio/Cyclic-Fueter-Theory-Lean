@@ -149,7 +149,7 @@ theorem linearized_operator {δ δ1 δ2 : ℝ → ℝ} (h1 : ∀ t, HasDerivAt �
       rw [k]
       ring1
 
-/-- 定理（中）：0 でない厳密解の例。f = √2/cosh(√2η)（障壁の頂上から出て頂上に戻る）と Ω = ℓ cos η は、
+/-- 定理（中）：0 でない厳密解の例。f = √2/cosh(√2η)（η → ±∞ で障壁の頂上 f = 0 に近づく）と Ω = ℓ cos η は、
     Ω ≠ 0 の時刻で 4 次元の全成分をみたす。計量は帽子と同じ -/
 theorem bounce_uniform (l η : ℝ) (hη : l * cos η ≠ 0) :
     UniformEYM l (fun t => l * cos t) (fun t => √2 * (cosh (√2 * t))⁻¹) η := by
