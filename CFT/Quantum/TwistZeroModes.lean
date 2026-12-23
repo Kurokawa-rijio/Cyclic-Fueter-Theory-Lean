@@ -13,7 +13,7 @@ import CFT.Quantum.TwistDiracReduction
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 
-namespace CFT.TwistDirac -- 一重項のゼロモード
+namespace CFT.TwistDirac -- 一重項のゼロモードの全体
 
 open Set CFT.FrameDirac CFT.BridgeTwist
 
