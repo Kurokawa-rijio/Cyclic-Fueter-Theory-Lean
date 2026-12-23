@@ -17,7 +17,7 @@
 import CFT.Quantum.SpinConnectionPullback
 import CFT.Unification.BridgeTwistDirac
 
-namespace CFT.TwistDirac -- 一重項への縮約
+namespace CFT.TwistDirac -- 一重項への縮約の式
 
 open CFT.FrameDirac CFT.BridgeTwist
 open CFT.AlphaI_AW (σ)
