@@ -157,6 +157,31 @@ theorem cap_uniform (l η : ℝ) (hη : l * cos η ≠ 0) : UniformEYM l (fun t 
   refine ⟨by ring1, by ring1, ?_⟩
   linear_combination l ^ 2 * sin_sq_add_cos_sq η
 
+/-- 補題（軽）：障壁の頂上。V(f) = (1 − f²)² は f = 0 で極大（値 1）、最小値 0 は真空 f = ±1 だけでとる。
+    f″ = 2f(1 − f²) は f″ = −V′(f)/2 -/
+theorem barrier_top : IsLocalMax (fun f : ℝ => (1 - f ^ 2) ^ 2) 0 ∧
+    (∀ f : ℝ, 0 ≤ (1 - f ^ 2) ^ 2) ∧ (∀ f : ℝ, (1 - f ^ 2) ^ 2 = 0 ↔ f = 1 ∨ f = -1) ∧
+    ∀ f : ℝ, HasDerivAt (fun y : ℝ => (1 - y * y) * (1 - y * y)) (-(2 * (2 * f * (1 - f ^ 2)))) f := by
+  refine ⟨?_, fun f => sq_nonneg _, fun f => ?_, fun f => ?_⟩
+  · have h : Ioo (-1 : ℝ) 1 ∈ 𝓝 (0 : ℝ) := Ioo_mem_nhds (by norm_num) (by norm_num)
+    filter_upwards [h] with f hf
+    show (1 - f ^ 2) ^ 2 ≤ (1 - (0 : ℝ) ^ 2) ^ 2
+    have h1 : 0 ≤ 1 - f ^ 2 := by nlinarith [hf.1, hf.2]
+    have h2 : 0 ≤ f ^ 2 := sq_nonneg f
+    nlinarith
+  · constructor
+    · intro h
+      have h1 : 1 - f ^ 2 = 0 := pow_eq_zero_iff (two_ne_zero) |>.mp h
+      have h2 : (f - 1) * (f + 1) = 0 := by linear_combination -h1
+      rcases mul_eq_zero.mp h2 with q | q
+      · exact Or.inl (by linarith)
+      · exact Or.inr (by linarith)
+    · rintro (h | h) <;> rw [h] <;> ring1
+  · have k := (((hasDerivAt_id' f).mul (hasDerivAt_id' f)).const_sub 1)
+    refine (k.mul k).congr_deriv ?_
+    try beta_reduce
+    ring1
+
 /-- X.11-B の見出し（組立て・重）。計量 Ω(η)²(−dη² + dΩ₃²)、ゲージ場 A^a = (1 + f(η)) e^a（e^a は S³ の左不変な枠）。
     (1) 4 次元の全成分（Einstein 16、Yang–Mills 12）⇔ f″ = 2f(1 − f²)、Ω″ = −Ω、Ω′² + Ω² = ℓ²(f′² + (1 − f²)²)。
     (2) 帽子 Ω = ℓ cos η、f = 0 は解。

@@ -2,7 +2,7 @@
 
 この一覧は `scripts/GenerateFileGuide.py` が現在のモジュール構成から生成する。各行の説明はそのモジュール冒頭のコメントの第1行であり、モジュール自身の主張の要約である。冒頭説明のないモジュールはその旨を明記する。定理数は `theorem` / `lemma` 宣言の字面の数であり、種類分類（定義・計算・部品・主張）ではない。
 
-モジュール総数: 957（冒頭説明なし: 0）
+モジュール総数: 962（冒頭説明なし: 0）
 
 ## Cartan（32 モジュール）
 
@@ -301,7 +301,7 @@
 | `CFT/Junction/RootJunctionJump.lean` | 根幹の見直し 1:接合での「跳び」の診断 | 5 |
 | `CFT/Junction/SphericalJunction.lean` | α-III.9(Z23):Gauss–Codazzi 分解と接合の統一(球対称での定式化) | 5 |
 
-## Quantum（332 モジュール）
+## Quantum（337 モジュール）
 
 | パス | 冒頭説明（第1行） | 定理・補題数 |
 |---|---|---:|
@@ -384,6 +384,7 @@
 | `CFT/Quantum/FoldyWouthuysenSecond.lean` | 独立監査の指摘を受けた補強:α-V.1(Z17、Foldy–Wouthuysen) | 5 |
 | `CFT/Quantum/FwBetaNeckAssembly.lean` | FW 変換、背景場の β 関数の項、首の量子応力の組立て | 6 |
 | `CFT/Quantum/GaugeCurvature.lean` | F2-5.2 : gauge curvature and flat vacua. | 10 |
+| `CFT/Quantum/GaugeFieldRealization.lean` | 鍵 K1（共通の土台）：磁気の ansatz のゲージ場の微分の表 `ymdA` が、実際の偏微分であること。 | 1 |
 | `CFT/Quantum/GaugeInvariantL0.lean` | 命題 4 の続き 2：l = 0 の 9 次元をゲージ不変に厳密に解く | 6 |
 | `CFT/Quantum/GeometryRederivation.lean` | 段1〜3の外からの入力に関係する代数・解析の断片を、この幾何（四元数 ℍ と複素四元数 H_ℂ = ℍ ⊗ ℂ）の言葉で確かめる | 11 |
 | `CFT/Quantum/GravitonModeGeneralSolution.lean` | 帽子の上の重力波のモード：方程式の同値、一般解、三つの系列の比較 | 4 |
@@ -401,6 +402,7 @@
 | `CFT/Quantum/KMSFluctuationDissipation.lean` | α-IX.26 KMS 条件、α-IX.30 揺動散逸の関係(有限系)、α-IX.28 Planck の積分 | 6 |
 | `CFT/Quantum/KantowskiSachsWDW.lean` | 首の側の量子重力の方程式:Kantowski–Sachs 型のミニ超空間 | 10 |
 | `CFT/Quantum/KappaMeronZeroPoint.lean` | 命題 4：背景 f によって変わる零点と、結合を評価するスケール κ | 6 |
+| `CFT/Quantum/LeftInvariantFrame.lean` | 鍵 K1（X.11-B・X.11）：S³ の左不変な枠 e^a を、超球座標 (χ, θ, φ) の実際の関数として作る。 | 21 |
 | `CFT/Quantum/LiftingSteps.lean` | 各点の水準から積分・開集合の水準への持上げ | 3 |
 | `CFT/Quantum/LongNeckSchwarzianAssembly.lean` | 長い首の範囲と Schwarzian 熱力学の組立て | 8 |
 | `CFT/Quantum/MagneticCanonicalWeights.lean` | 磁荷の正準集団での重みと W の Landau 関数の組立て | 9 |
@@ -417,6 +419,7 @@
 | `CFT/Quantum/NeckInvariantConfiguration.lean` | 不変な配位の分類：生成子の作用から不変性の式を導く | 14 |
 | `CFT/Quantum/NeckKillingFields.lean` | 鍵 K1（XV.7）：帽子のゲージの対称性 = 首 AdS₂ の無限小の等長変換。 | 15 |
 | `CFT/Quantum/NeckQuantumStress.lean` | α-V.7-N:首 AdS₂ × S² の上の共形場の量子応力とその反作用 | 11 |
+| `CFT/Quantum/NeckSpinConnection.lean` | 鍵 K1（XII.4）：首は「回転（S²）× ブースト（AdS₂）」。 | 12 |
 | `CFT/Quantum/NeckUniqueOnStrip.lean` | 鍵 K1（XV.7）の訂正：首の一意性を、帯 0 < χ < π の上だけの仮定で述べる。 | 11 |
 | `CFT/Quantum/NeckWDWReducedPhase.lean` | α-VI 重力と量子重力(Z33, Z35, Z37, U21′ 監査) | 9 |
 | `CFT/Quantum/NeckWModeDimensionAssembly.lean` | 首の W モードの無次元質量とスケーリング次元 | 1 |
@@ -593,6 +596,8 @@
 | `CFT/Quantum/TolmanEhrenfestDerivation.lean` | Tolman–Ehrenfest 関係 T·N = 一定を、保存則から導く。 | 2 |
 | `CFT/Quantum/TraceAnomalyFRWDensity.lean` | α-V.7 (Z31) の補強:トレースアノマリーと保存則から、閉じた FRW の量子応力のエネルギー密度を決める | 4 |
 | `CFT/Quantum/TwoBetaIdentity.lean` | 二つの β の同一性：鎖の周期と量子化パラメータの分離 | 31 |
+| `CFT/Quantum/UniformEinsteinYangMills.lean` | 鍵 K1（X.11-B）：一様等方な Einstein–Yang–Mills の方程式を、4 次元の全成分から導く。 | 16 |
+| `CFT/Quantum/UniformSphaleron.lean` | 鍵 K1（X.11-B）の組立て：帽子の一様な YM の方向（スファレロンの方向）。 | 8 |
 | `CFT/Quantum/UnstartedLayersAssembly.lean` | フラックスを含む還元での形の揺らぎの質量の符号、W を含む | 17 |
 | `CFT/Quantum/V2LevelsAssembly.lean` | 左不変な 4 次元の部分空間の上の Dirac 準位の組立て | 1 |
 | `CFT/Quantum/WDWAffineVariable.lean` | 命題集 `LEAN_GAP_TREES.md` 5-1（作用素の対称性）の残り：a 変数から | 8 |

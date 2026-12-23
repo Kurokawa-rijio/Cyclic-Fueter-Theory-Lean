@@ -9226,6 +9226,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.UniformEYM.linear_solutions
 #print axioms CFT.UniformEYM.growth_bounds
 #print axioms CFT.UniformEYM.cap_uniform
+#print axioms CFT.UniformEYM.barrier_top
 #print axioms CFT.UniformEYM.x11b_headline
 #print axioms CFT.UnstartedLayers.quad_form_completion
 #print axioms CFT.UnstartedLayers.quad_form_pos_iff
