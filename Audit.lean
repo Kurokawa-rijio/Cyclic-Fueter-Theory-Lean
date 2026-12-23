@@ -348,6 +348,7 @@ import CFT.Quantum.FoldyWouthuysenExpansion
 import CFT.Quantum.FoldyWouthuysenSecond
 import CFT.Quantum.FwBetaNeckAssembly
 import CFT.Quantum.GaugeCurvature
+import CFT.Quantum.GaugeFieldRealization
 import CFT.Quantum.GaugeInvariantL0
 import CFT.Quantum.GeometryRederivation
 import CFT.Quantum.GravitonModeGeneralSolution
@@ -382,6 +383,7 @@ import CFT.Quantum.NeckFieldSelection
 import CFT.Quantum.NeckInvariantConfiguration
 import CFT.Quantum.NeckKillingFields
 import CFT.Quantum.NeckQuantumStress
+import CFT.Quantum.NeckSpinConnection
 import CFT.Quantum.NeckUniqueOnStrip
 import CFT.Quantum.NeckWDWReducedPhase
 import CFT.Quantum.NeckWModeDimensionAssembly
@@ -5570,6 +5572,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.TraceKey.wave_eq_neg_sin_box
 #print axioms CFT.TraceKey.scalar_zero_iff_box
 #print axioms CFT.TraceKey.scalar_zero_iff_wave
+#print axioms CFT.TraceKey.trace_equation_at
 #print axioms CFT.TraceKey.trace_equation
 #print axioms CFT.TraceKey.xv2_area_radius_at
 #print axioms CFT.TraceKey.xv2_area_radius_headline
@@ -6389,6 +6392,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Quantum.GaugeCurvature.gaugeA_zero
 #print axioms CFT.Quantum.GaugeCurvature.gauge_curvature_flat_zero
 #print axioms CFT.Quantum.GaugeCurvature.gauge_curvature_flat_one
+#print axioms CFT.ReducedAction.ymdA_realized
 #print axioms CFT.GaugeL0.curvature_component
 #print axioms CFT.GaugeL0.potential_invariants
 #print axioms CFT.GaugeL0.uniform_reduction
@@ -6750,6 +6754,18 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NeckQuantum.rho_beta_conserved
 #print axioms CFT.NeckQuantum.rho_beta_unique
 #print axioms CFT.NeckQuantum.running_coupling
+#print axioms CFT.NeckSpin.antisymm_symm_zero
+#print axioms CFT.NeckSpin.lc_unique
+#print axioms CFT.NeckSpin.dNeckE_eq
+#print axioms CFT.NeckSpin.neckOm_lc
+#print axioms CFT.NeckSpin.neck_lc_iff
+#print axioms CFT.NeckSpin.neckKup_eq
+#print axioms CFT.NeckSpin.jet3_realized
+#print axioms CFT.NeckSpin.ricci3
+#print axioms CFT.NeckSpin.neck_R3
+#print axioms CFT.NeckSpin.neckRho_eq
+#print axioms CFT.NeckSpin.constraint_iff
+#print axioms CFT.NeckSpin.xii4_headline
 #print axioms CFT.NeckIsometry.diff_strip
 #print axioms CFT.NeckIsometry.const_on_Ioo
 #print axioms CFT.NeckIsometry.second_congr

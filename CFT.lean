@@ -345,6 +345,7 @@ import CFT.Quantum.FoldyWouthuysenExpansion
 import CFT.Quantum.FoldyWouthuysenSecond
 import CFT.Quantum.FwBetaNeckAssembly
 import CFT.Quantum.GaugeCurvature
+import CFT.Quantum.GaugeFieldRealization
 import CFT.Quantum.GaugeInvariantL0
 import CFT.Quantum.GeometryRederivation
 import CFT.Quantum.GravitonModeGeneralSolution
@@ -379,6 +380,7 @@ import CFT.Quantum.NeckFieldSelection
 import CFT.Quantum.NeckInvariantConfiguration
 import CFT.Quantum.NeckKillingFields
 import CFT.Quantum.NeckQuantumStress
+import CFT.Quantum.NeckSpinConnection
 import CFT.Quantum.NeckUniqueOnStrip
 import CFT.Quantum.NeckWDWReducedPhase
 import CFT.Quantum.NeckWModeDimensionAssembly

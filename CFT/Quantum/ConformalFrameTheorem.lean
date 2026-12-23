@@ -142,7 +142,8 @@ theorem eymFull_iff_eymAt (l : ℝ) (Ω W : ℝ × ℝ → ℝ) (hΩ : ContDiffO
     Ω = ℓ cos η が時刻 ±π/2 で 0 になる帽子にも |η| < π/2 で使える。
     (1) Einstein–Hilbert の密度は Ω の 2 次式、(2) Yang–Mills の密度は Ω を含まない、
     (3) Einstein–Yang–Mills の 16 成分 ⇔ □̂Ω = Ω（W を含まない線形の式）と拘束 M、N₊、N₋。
-    仮定：Ω は帯で C² 級、その点で Ω > 0、0 < θ < π。ℓ² = 4πG/g² -/
+    仮定：Ω は帯で C² 級、その点で Ω > 0、0 < θ < π。
+    W の微分可能性は仮定しない（微分できない W では pE W, pC W は 0 になり、場の強さの意味をもたない）。ℓ² = 4πG/g² -/
 theorem xv1_conformal_frame_at (l : ℝ) (Ω W : ℝ × ℝ → ℝ) (hΩ : ContDiffOn ℝ 2 Ω strip)
     (η χ θ : ℝ) (h0 : 0 < χ) (h1 : χ < π) (hθ0 : 0 < θ) (hθ1 : θ < π) (hO : 0 < Ω (η, χ)) :
     (Real.sqrt (-CFT.ConformalScalarCurvature.diagProd (Ω (η, χ)) (sin χ) (sin θ)) * scalOmega Ω (η, χ) θ

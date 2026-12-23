@@ -79,7 +79,9 @@ theorem deltaOmega_xi2 (η χ Ωe Ωc Ωv : ℝ) :
     `δΩ = 0`（すべての `η, χ`）。
     結論：`Ω` は `η` によらず、不変性の式がすべての点で成り立ち、
     開区間 `(0, π)` では定数 `a` により `Ω η χ = a/sin χ` で、
-    `ξ₂` でも `δΩ = 0` である -/
+    `ξ₂` でも `δΩ = 0` である。
+    注意：微分をすべての実数 χ（χ = 0 を含む）で仮定しているので、実際には a = 0 しか出ない。
+    帯 0 < χ < π の上の分類は `CFT.NeckIsometry.invariant_iff`（NeckUniqueOnStrip.lean） -/
 theorem invariant_omega_eq_neck {Ω Ωe Ωc : ℝ → ℝ → ℝ}
     (hΩe : ∀ η χ, HasDerivAt (fun t => Ω t χ) (Ωe η χ) η)
     (hΩc : ∀ η χ, HasDerivAt (fun t => Ω η t) (Ωc η χ) χ)

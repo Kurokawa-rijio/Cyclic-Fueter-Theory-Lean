@@ -12,7 +12,8 @@
 
   入力（仮定）：不変性の作用の表示、Yang–Mills の方程式の形、磁気のエネルギー密度の形。
   帽子のゲージの対称性と首 AdS₂ の等長変換の同定、有限の流れの軌道は含まない。
-  入力の二つの式を首がみたすこと（非空性）は `neck_satisfies_selection`。
+  二つの代数の式を首がみたすことは `neck_satisfies_selection`。一意性の正しい形と、仮定をみたす例は
+  `CFT.NeckIsometry.neck_unique_iff`（NeckUniqueOnStrip.lean）。
 -/
 import CFT.Quantum.NeckInvariantConfiguration
 import CFT.Geometry.DiagonalMetricCurvature
@@ -191,7 +192,8 @@ theorem xv7_neck_unique_from_field_equations (G g l : ℝ) (hg : g ≠ 0) (hl : 
     (mul_pos hΩpos hsin) hell hYM0 hE
   exact ⟨by rw [eq_div_iff hsin.ne']; exact ha, hW⟩
 
-/-- 非空（定理・軽）：首 a = ℓ、W = 0 は、場の方程式の二つの式をみたす。
+/-- 補題（軽）：首 a = ℓ、W = 0 は、場の方程式から出る二つの代数の式をみたす
+    （上の一意性の定理の仮定がみたされることは示していない）。
     仮定：ℓ² = 4πG/g²、ℓ, g, N ≠ 0 -/
 theorem neck_satisfies_selection (G g l N : ℝ) (hg : g ≠ 0) (hl : l ≠ 0)
     (hell : l ^ 2 = 4 * π * G / g ^ 2) :

@@ -217,6 +217,20 @@ def EinsteinTraceless (κ : ℝ) (Ω : ℝ × ℝ → ℝ) (A : ℝ × ℝ → �
       = κ * (A p θ i j - 1 / 4 * g (Ω p) (sin p.2) (sin θ) i j
           * ∑ k, ∑ l, gInv (Ω p) (sin p.2) (sin θ) k l * A p θ k l)
 
+/-- XV.1 (g)（定理・中、各点の形）：考えている点だけで Ω ≠ 0 を仮定する。帽子 Ω = ℓ cos η にも |η| < π/2 で使える -/
+theorem trace_equation_at (κ : ℝ) (Ω : ℝ × ℝ → ℝ) (A : Fin 4 → Fin 4 → ℝ) (η χ θ : ℝ)
+    (h0 : 0 < χ) (h1 : χ < π) (hθ : sin θ ≠ 0) (hne : Ω (η, χ) ≠ 0)
+    (hE : ∀ i j, ricOmega Ω (η, χ) θ i j - 1 / 2 * scalOmega Ω (η, χ) θ * g (Ω (η, χ)) (sin χ) (sin θ) i j
+      = κ * (A i j - 1 / 4 * g (Ω (η, χ)) (sin χ) (sin θ) i j
+          * ∑ k, ∑ l, gInv (Ω (η, χ)) (sin χ) (sin θ) k l * A k l)) :
+    scalOmega Ω (η, χ) θ = 0 ∧ boxOmega Ω (η, χ) θ = Ω (η, χ) := by
+  have hs : sin χ ≠ 0 := (sin_pos_of_pos_of_lt_pi h0 h1).ne'
+  have h4 := gInv_contract_g (Ω (η, χ)) (sin χ) (sin θ) hne hs hθ
+  have hR : scalOmega Ω (η, χ) θ = 0 :=
+    scalar_zero_of_traceless _ (g (Ω (η, χ)) (sin χ) (sin θ)) _ _ κ h4
+      (trace_removed _ (g (Ω (η, χ)) (sin χ) (sin θ)) A h4) hE
+  exact ⟨hR, (scalar_zero_iff_box Ω η χ θ h0 h1 hθ hne).mp hR⟩
+
 /-- XV.1 (g)（定理・中）：トレース 0 の応力の Einstein 方程式から R = 0 と □̂Ω = Ω（一般の Ω(η, χ)）。
     仮定：Ω は帯で零点をもたない、Einstein 方程式 -/
 theorem trace_equation (κ : ℝ) (Ω : ℝ × ℝ → ℝ) (A : ℝ × ℝ → ℝ → Fin 4 → Fin 4 → ℝ)
