@@ -404,6 +404,8 @@ import CFT.Quantum.NeckWModeDimensionAssembly
 import CFT.Quantum.NiehYanCouplingIdentification
 import CFT.Quantum.NonextremalThroatLength
 import CFT.Quantum.NullSplitDecomposition
+import CFT.Quantum.NullSplitFieldJet
+import CFT.Quantum.NullSplitRaychaudhuri
 import CFT.Quantum.NumericCertificationAssembly
 import CFT.Quantum.OddDiracIndexMonopoleZeroMode
 import CFT.Quantum.OmegaQuantumGeometry
@@ -7189,6 +7191,44 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NullSplit.split_doubleNull
 #print axioms CFT.NullSplit.split_iff
 #print axioms CFT.NullSplit.split_shape
+#print axioms CFT.NullSplit.pd_const
+#print axioms CFT.NullSplit.pd_line
+#print axioms CFT.NullSplit.line_self
+#print axioms CFT.NullSplit.einF_eq
+#print axioms CFT.NullSplit.blk_00
+#print axioms CFT.NullSplit.blk_01
+#print axioms CFT.NullSplit.blk_02
+#print axioms CFT.NullSplit.blk_03
+#print axioms CFT.NullSplit.blk_10
+#print axioms CFT.NullSplit.blk_11
+#print axioms CFT.NullSplit.blk_12
+#print axioms CFT.NullSplit.blk_13
+#print axioms CFT.NullSplit.blk_20
+#print axioms CFT.NullSplit.blk_21
+#print axioms CFT.NullSplit.blk_22
+#print axioms CFT.NullSplit.blk_23
+#print axioms CFT.NullSplit.blk_30
+#print axioms CFT.NullSplit.blk_31
+#print axioms CFT.NullSplit.blk_32
+#print axioms CFT.NullSplit.blk_33
+#print axioms CFT.NullSplit.blk_symm
+#print axioms CFT.NullSplit.pd_blk
+#print axioms CFT.NullSplit.ricci_uu_jet
+#print axioms CFT.NullSplit.nullG_symm
+#print axioms CFT.NullSplit.nullGi_inv
+#print axioms CFT.NullSplit.diff_deriv
+#print axioms CFT.NullSplit.ricci_uu
+#print axioms CFT.NullSplit.shape_inverse
+#print axioms CFT.NullSplit.trace_values
+#print axioms CFT.NullSplit.shape_derivs
+#print axioms CFT.NullSplit.shapeG_symm
+#print axioms CFT.NullSplit.shapeGi_inv
+#print axioms CFT.NullSplit.raychaudhuri
+#print axioms CFT.NullSplit.ymT_uu
+#print axioms CFT.NullSplit.ymT_uu_nonneg
+#print axioms CFT.NullSplit.ymT_uu_ansatz
+#print axioms CFT.NullSplit.constraint_uu_general
+#print axioms CFT.NullSplit.constraint_uu
 #print axioms CFT.NumericCertification.osc_solution_of_pos
 #print axioms CFT.NumericCertification.cap_mode_frequency
 #print axioms CFT.NumericCertification.headline_cap_testfield_spectrum
