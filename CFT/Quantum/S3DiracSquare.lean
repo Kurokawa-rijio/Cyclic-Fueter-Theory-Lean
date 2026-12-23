@@ -10,7 +10,7 @@
 -/
 import CFT.Quantum.S3DiracHeadline
 
-namespace CFT.S3Op -- D² = 2K² + 2G²（XV.20）
+namespace CFT.S3Op -- D² = 2K² + 2G²（XV.20、鍵 K2）
 
 open Quaternion CFT.S3Dirac Matrix
 

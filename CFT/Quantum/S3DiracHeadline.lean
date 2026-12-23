@@ -15,7 +15,7 @@ import CFT.Quantum.S3DiracSpectrum
 import CFT.Quantum.S3DiracTotalSpin
 import CFT.Quantum.CylinderDiracReduction
 
-namespace CFT.S3Op -- XV.20 の見出し（K2）
+namespace CFT.S3Op -- XV.20 の見出し（K2）（監査し直し）
 
 open Quaternion CFT.S3Dirac Matrix CFT.LorentzDirac
 

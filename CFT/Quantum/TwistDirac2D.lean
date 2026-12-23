@@ -13,7 +13,7 @@ import CFT.Quantum.TwistDiracPartner
 import CFT.Quantum.TwistZeroModes
 import Mathlib.Analysis.SpecialFunctions.Integrals
 
-namespace CFT.TwistDirac -- 2 次元への縮約（XV.21）
+namespace CFT.TwistDirac -- 2 次元への縮約（XV.21、鍵 K2）
 
 open Set CFT.FrameDirac CFT.BridgeTwist Topology Filter
 
