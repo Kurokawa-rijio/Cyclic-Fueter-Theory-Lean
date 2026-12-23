@@ -2,7 +2,7 @@
 
 この一覧は `scripts/GenerateFileGuide.py` が現在のモジュール構成から生成する。各行の説明はそのモジュール冒頭のコメントの第1行であり、モジュール自身の主張の要約である。冒頭説明のないモジュールはその旨を明記する。定理数は `theorem` / `lemma` 宣言の字面の数であり、種類分類（定義・計算・部品・主張）ではない。
 
-モジュール総数: 947（冒頭説明なし: 0）
+モジュール総数: 950（冒頭説明なし: 0）
 
 ## Cartan（32 モジュール）
 
@@ -300,7 +300,7 @@
 | `CFT/Junction/RootJunctionJump.lean` | 根幹の見直し 1:接合での「跳び」の診断 | 5 |
 | `CFT/Junction/SphericalJunction.lean` | α-III.9(Z23):Gauss–Codazzi 分解と接合の統一(球対称での定式化) | 5 |
 
-## Quantum（323 モジュール）
+## Quantum（326 モジュール）
 
 | パス | 冒頭説明（第1行） | 定理・補題数 |
 |---|---|---:|
@@ -321,6 +321,8 @@
 | `CFT/Quantum/CanonicalFormalism.lean` | 命題集 `LEAN_GAP_TREES.md` 1-7（正準形式への移行）： | 9 |
 | `CFT/Quantum/CapArealRadiusExpansionAssembly.lean` | 帽子の面積半径と膨張、波面の上の周辺的な捕捉の組立て。 | 2 |
 | `CFT/Quantum/CapDiracPartnerAssembly.lean` | 帽子と首の 2 次元 Dirac 場の相方作用素の組立て。 | 7 |
+| `CFT/Quantum/CapOrbitGroup.lean` | 鍵 K1（XV.7）：有限の流れによる帽子の軌道と、XV.7 の組立て。 | 33 |
+| `CFT/Quantum/CapOrbitSolutions.lean` | 鍵 K1（XV.7）：帽子の軌道の配位を、直交する単位ベクトルの組 (m, n) で書く。 | 34 |
 | `CFT/Quantum/ClaimAssemblyXV5To9.lean` | 不変な配位、縮約した作用の密度、重力波のモードの組立て | 5 |
 | `CFT/Quantum/ClosedUniverseSinglets.lean` | 命題 2：閉じた宇宙の拘束 ― 物理的な状態は対称性の群の一重項 | 5 |
 | `CFT/Quantum/ConformalConstraintsOnStrip.lean` | 鍵 K1（XV.1・XIV.8 の共通部分、段 b）：拘束を実際の関数 Ω(η, χ)、W(η, χ) につなぐ。 | 3 |
@@ -412,6 +414,7 @@
 | `CFT/Quantum/NeckExactAssembly.lean` | 首 Φ = ℓ² の厳密解と 4 次元の Einstein 方程式の組立て | 3 |
 | `CFT/Quantum/NeckFieldSelection.lean` | 鍵 K1（XV.7）：不変性に場の方程式を足すと、首がただ一つに決まる。 | 4 |
 | `CFT/Quantum/NeckInvariantConfiguration.lean` | 不変な配位の分類：生成子の作用から不変性の式を導く | 14 |
+| `CFT/Quantum/NeckKillingFields.lean` | 鍵 K1（XV.7）：帽子のゲージの対称性 = 首 AdS₂ の無限小の等長変換。 | 15 |
 | `CFT/Quantum/NeckQuantumStress.lean` | α-V.7-N:首 AdS₂ × S² の上の共形場の量子応力とその反作用 | 11 |
 | `CFT/Quantum/NeckWDWReducedPhase.lean` | α-VI 重力と量子重力(Z33, Z35, Z37, U21′ 監査) | 9 |
 | `CFT/Quantum/NeckWModeDimensionAssembly.lean` | 首の W モードの無次元質量とスケーリング次元 | 1 |
