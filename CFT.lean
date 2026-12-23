@@ -549,6 +549,9 @@ import CFT.Quantum.ReducedVariationConverse
 import CFT.Quantum.ReissnerNordstromTemperature
 import CFT.Quantum.ReviewFollowups
 import CFT.Quantum.RotatingNeckCurvature
+import CFT.Quantum.RotatingNeckGeometry
+import CFT.Quantum.RotatingNeckHeadline
+import CFT.Quantum.RotatingNeckKerrNewman
 import CFT.Quantum.S3DiracReduction
 import CFT.Quantum.S3YangMillsPartitionFunction
 import CFT.Quantum.S9DiracPerturbation
