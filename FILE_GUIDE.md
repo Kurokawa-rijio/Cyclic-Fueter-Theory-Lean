@@ -2,7 +2,7 @@
 
 この一覧は `scripts/GenerateFileGuide.py` が現在のモジュール構成から生成する。各行の説明はそのモジュール冒頭のコメントの第1行であり、モジュール自身の主張の要約である。冒頭説明のないモジュールはその旨を明記する。定理数は `theorem` / `lemma` 宣言の字面の数であり、種類分類（定義・計算・部品・主張）ではない。
 
-モジュール総数: 952（冒頭説明なし: 0）
+モジュール総数: 957（冒頭説明なし: 0）
 
 ## Cartan（32 モジュール）
 
@@ -178,7 +178,7 @@
 | `CFT/XIII3EtaAssembly.lean` | Einstein の `ηη` 成分の一致（帽子と首） | 1 |
 | `CFT/XV5InvariantAssembly.lean` | 不変な配位と正則性、帽子の非不変性、首の不変性 | 1 |
 
-## Geometry（31 モジュール）
+## Geometry（32 モジュール）
 
 | パス | 冒頭説明（第1行） | 定理・補題数 |
 |---|---|---:|
@@ -212,6 +212,7 @@
 | `CFT/Geometry/StrictWindowFlatLimit.lean` | 段階 3 の閉鎖:α-II.4 の厳密な窓と α-III.6 の非自明な平坦極限(外部監査の論証を Lean に) | 12 |
 | `CFT/Geometry/StrongClaimRangeAssembly.lean` | 主張の成り立つ範囲の確定と組立て。 | 13 |
 | `CFT/Geometry/TangentBundleWinding.lean` | α-VII.1 (Z24) の補強:χ と c₁ をつなぐ写像(S² の接束 = ‖N‖ = 2 の単極子の束) | 10 |
+| `CFT/Geometry/WarpedSphereCurvature.lean` | 鍵 K1（共通の土台）：2 次元の一般の計量 h_ab と半径 R の球面から作る 4 次元の計量の曲率。 | 14 |
 | `CFT/Geometry/WarpedSurfaceGaussBonnet.lean` | 歪み積曲面（回転面）の Gauss–Bonnet 公式 | 24 |
 
 ## Junction（81 モジュール）
@@ -300,7 +301,7 @@
 | `CFT/Junction/RootJunctionJump.lean` | 根幹の見直し 1:接合での「跳び」の診断 | 5 |
 | `CFT/Junction/SphericalJunction.lean` | α-III.9(Z23):Gauss–Codazzi 分解と接合の統一(球対称での定式化) | 5 |
 
-## Quantum（328 モジュール）
+## Quantum（332 モジュール）
 
 | パス | 冒頭説明（第1行） | 定理・補題数 |
 |---|---|---:|
@@ -416,6 +417,7 @@
 | `CFT/Quantum/NeckInvariantConfiguration.lean` | 不変な配位の分類：生成子の作用から不変性の式を導く | 14 |
 | `CFT/Quantum/NeckKillingFields.lean` | 鍵 K1（XV.7）：帽子のゲージの対称性 = 首 AdS₂ の無限小の等長変換。 | 15 |
 | `CFT/Quantum/NeckQuantumStress.lean` | α-V.7-N:首 AdS₂ × S² の上の共形場の量子応力とその反作用 | 11 |
+| `CFT/Quantum/NeckUniqueOnStrip.lean` | 鍵 K1（XV.7）の訂正：首の一意性を、帯 0 < χ < π の上だけの仮定で述べる。 | 11 |
 | `CFT/Quantum/NeckWDWReducedPhase.lean` | α-VI 重力と量子重力(Z33, Z35, Z37, U21′ 監査) | 9 |
 | `CFT/Quantum/NeckWModeDimensionAssembly.lean` | 首の W モードの無次元質量とスケーリング次元 | 1 |
 | `CFT/Quantum/NiehYanCouplingIdentification.lean` | Nieh–Yan 型結合の同定：捩れのベクトル部分 v と軸性部分 a の | 26 |
@@ -554,7 +556,10 @@
 | `CFT/Quantum/RNExtremalNearHorizon.lean` | 命題集 `LEAN_GAP_TREES.md` 12-8（Ω のゼロの位数と結合 A の発散による | 13 |
 | `CFT/Quantum/RNHorizons.lean` | 命題集 `LEAN_GAP_TREES.md` 12-7.6（荷電セクター）・11-13（RN）の残り： | 16 |
 | `CFT/Quantum/RNLogDerivative.lean` | 命題集 `LEAN_GAP_TREES.md` 12-8（Ω のゼロの位数と結合 A の発散による | 10 |
+| `CFT/Quantum/ReducedActionFourDim.lean` | 鍵 K1（IX.0）：α の五つの方程式 ⇔ 4 次元の Einstein の 16 成分と Yang–Mills の 12 成分、および IX.0 の組立て。 | 13 |
+| `CFT/Quantum/ReducedActionShift.lean` | 鍵 K1（IX.0・IX.10）：シフト β のある球対称な計量での、4 次元の作用の密度と縮約したラグランジアン。 | 24 |
 | `CFT/Quantum/ReducedDiracZeroModeAssembly.lean` | 球対称な Dirac 場の 2 次元への縮約の形と、単極子の還元された | 21 |
+| `CFT/Quantum/ReducedFirstVariation.lean` | 鍵 K1（IX.0）：実際の 4 次元の作用の第一変分 ⇔ α の五つの方程式。 | 19 |
 | `CFT/Quantum/ReducedNeckAssembly.lean` | 球対称縮約の組立て：第一変分と α の方程式、縮約作用の密度、 | 6 |
 | `CFT/Quantum/ReducedVariationConverse.lean` | 縮約した作用の第一変分と場の方程式の同値の向きの切り分け | 4 |
 | `CFT/Quantum/ReissnerNordstromTemperature.lean` | 6-2 荷電と極限の場合（`BlackHoleThermodynamics.lean` の IX.21 の当てはめ） | 8 |

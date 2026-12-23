@@ -499,9 +499,9 @@ theorem neck_eym (l : ℝ) (hl : l ≠ 0) (η χ : ℝ) (h0 : 0 < χ) (h1 : χ <
     rw [z1, z2]
     ring1
 
-/-- XV.7 の見出し（組立て・重）。首の一意性（`CFT.NeckSelection.xv7_neck_unique_from_field_equations`）と
-    あわせて XV.7 の全節になる。
-    (1) 首は三つの生成子で不変で（δΩ = 0、δW = 0）、Einstein–Yang–Mills の方程式をみたす。
+/-- XV.7 の見出し（組立て・重）。首の一意性（`neck_unique_iff`、NeckUniqueOnStrip.lean）と
+    あわせて XV.7 の全節になる（`xv7_headline_strip`）。
+    (1) 首は三つの生成子で不変で（ここでは δΩ = 0。δW = 0 は `invariant_iff`）、Einstein–Yang–Mills の方程式をみたす。
     (2) 帽子のゲージの対称性（静的宇宙の共形 Killing 場）= 首 AdS₂ の Killing 場 = ξ₀, ξ₁, ξ₂ の線形結合の全体。
     (3) 帽子は (e₀, e₂) の配位で、帽子を止める生成子は 0 だけ。
     (4) 三つの生成子の有限の流れは rot, bst1, bst2 で、帽子の軌道は直交する組 (m, n)、n₂ > 0 の全体。
