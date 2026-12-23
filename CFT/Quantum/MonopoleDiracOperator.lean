@@ -13,7 +13,7 @@
 import CFT.Quantum.MonopoleDiracBase
 import CFT.Quantum.ConformalDiracBall
 
-namespace CFT.MonopoleDirac -- 部品 2：球面の Dirac 作用素
+namespace CFT.MonopoleDirac -- VII.7
 
 open Real Set CFT.FrameDirac
 

@@ -14,6 +14,7 @@ import CFT.Quantum.MonopoleDiracBase
 import CFT.Quantum.ZeroModeL2Condition
 import Mathlib.Analysis.Fourier.AddCircle
 import Mathlib.MeasureTheory.Integral.DivergenceTheorem
+import Mathlib.MeasureTheory.Measure.Haar.Unique
 
 namespace CFT.MonopoleDirac -- 成分の方程式の解析
 
