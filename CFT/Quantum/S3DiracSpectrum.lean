@@ -10,7 +10,7 @@
 import CFT.Quantum.S3DiracOperator
 import CFT.Quantum.S3LaplaceCompleteness
 
-namespace CFT.S3Op -- Dirac 作用素のスペクトル（4）
+namespace CFT.S3Op -- Dirac 作用素のスペクトル（K2）
 
 open Quaternion CFT.S3Dirac Matrix
 

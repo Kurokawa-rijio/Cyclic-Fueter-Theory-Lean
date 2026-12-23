@@ -10,7 +10,7 @@
 -/
 import CFT.Quantum.S3DiracOperator
 
-namespace CFT.S3Op -- 明示の固有関数（3）
+namespace CFT.S3Op -- 明示の固有関数（K2）
 
 open Quaternion CFT.S3Dirac Matrix
 

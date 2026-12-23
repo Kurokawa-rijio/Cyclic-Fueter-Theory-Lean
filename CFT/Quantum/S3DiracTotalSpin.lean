@@ -8,7 +8,7 @@
 -/
 import CFT.Quantum.S3DiracEigenfunctions
 
-namespace CFT.S3Op -- 全角運動量（4）
+namespace CFT.S3Op -- 全角運動量（K2）
 
 open Quaternion CFT.S3Dirac Matrix
 

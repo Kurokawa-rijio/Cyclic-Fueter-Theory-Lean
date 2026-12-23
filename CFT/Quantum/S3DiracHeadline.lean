@@ -14,7 +14,7 @@ import CFT.Quantum.S3DiracSpectrum
 import CFT.Quantum.S3DiracTotalSpin
 import CFT.Quantum.CylinderDiracReduction
 
-namespace CFT.S3Op -- XV.20 の見出し
+namespace CFT.S3Op -- XV.20 の見出し（K2）
 
 open Quaternion CFT.S3Dirac Matrix CFT.LorentzDirac
 
@@ -56,8 +56,14 @@ theorem cap_solution {Ω : ℍ[ℝ] → ℝ} (c c' : ℂ) (η : ℝ) (p : S3)
 
 /-- 【XV.20】Dirac 場 (1) 帽子の上の方程式の見出し（組立て定理・重）。外部の定理の仮定はない -/
 theorem xv20_headline :
+    -- 0. ℍ∖{0} ≅ ℝ × S³ の正規直交枠：θ^k(E_a) = δ_ka、θ⁰ = d log‖q‖ = dη、Σθ^kθ^k = |dq|²/|q|²、A(E₀) = 0、A(E_b) = iλτ_b
+    (∀ q : ℍ[ℝ], q ≠ 0 → (∀ k a : Fin 4, cylT k q (cylE a q) = CFT.FrameDirac.dl k a)
+      ∧ HasFDerivAt (fun y : ℍ[ℝ] => Real.log ‖y‖) (cylT 0 q) q
+      ∧ (∀ v w : ℍ[ℝ], cylT 0 q v * cylT 0 q w + ∑ a : Fin 3, cylT a.succ q v * cylT a.succ q w
+          = (rq q)⁻¹ * innerSL ℝ v w)
+      ∧ ∀ lam : ℍ[ℝ] → ℂ, capA lam q (cylE 0 q) = 0 ∧ ∀ b : Fin 3, capA lam q (cylE b.succ q) = tamD b (lam q))
     -- 1. 共形不変性と ℝ × S³ への帰着
-    (∀ (lam : ℍ[ℝ] → ℂ) (Ω : ℍ[ℝ] → ℝ) (χ : ℍ[ℝ] → V4 × V4) (η : ℝ) (p : S3),
+    ∧ (∀ (lam : ℍ[ℝ] → ℂ) (Ω : ℍ[ℝ] → ℝ) (χ : ℍ[ℝ] → V4 × V4) (η : ℝ) (p : S3),
       DifferentiableAt ℝ Ω (Real.exp η • (p : ℍ[ℝ])) → 0 < Ω (Real.exp η • (p : ℍ[ℝ])) →
       DifferentiableAt ℝ χ (Real.exp η • (p : ℍ[ℝ])) →
       (ldirac sgn (fun a y => (Ω y)⁻¹ • cylE a y) (fun k y => Ω y • cylT k y) gam (capA lam)
@@ -94,7 +100,8 @@ theorem xv20_headline :
               = (Real.sqrt 3 : ℂ) • ((1 : ℂ) • Φ p + (1 : ℂ) • Φ' p))
           ∧ ∀ p, dirac (1 / 2) (fun p => (1 : ℂ) • Φ p + (-1 : ℂ) • Φ' p) p
               = (-(Real.sqrt 3 : ℂ)) • ((1 : ℂ) • Φ p + (-1 : ℂ) • Φ' p) := by
-  refine ⟨fun lam Ω χ η p hΩ h0 h => massless_dirac_iff lam hΩ h0 h, fun f h a b p => Kop_commutator h a b p,
+  refine ⟨fun q hq => ⟨cyl_dual hq, cylT_zero hq, cyl_metric hq, fun lam => capA_frame lam hq⟩,
+    fun lam Ω χ η p hΩ h0 h => massless_dirac_iff lam hΩ h0 h, fun f h a b p => Kop_commutator h a b p,
     dirac_eq_K, free_spectrum_iff, hedgehog_level, zeroMode_iff_mem_span, zeroMode_finrank,
     ⟨zf, zf_sm, lap_zf.1, lap_zf.2⟩, ?_⟩
   intro ζ h hl hne

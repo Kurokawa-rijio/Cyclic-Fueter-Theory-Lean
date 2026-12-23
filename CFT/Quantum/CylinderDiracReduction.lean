@@ -18,7 +18,7 @@ import CFT.Quantum.S3DiracOperator
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
-namespace CFT.S3Op -- ℝ × S³ への帰着（4）
+namespace CFT.S3Op -- ℝ × S³ への帰着（K2）
 
 open Quaternion CFT.S3Dirac Matrix CFT.FrameDirac CFT.LorentzDirac
 
