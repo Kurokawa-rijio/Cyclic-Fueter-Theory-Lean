@@ -37,7 +37,9 @@ theorem einConf_eq_einsteinOf (hO : O ≠ 0) (hs : s ≠ 0) (hsu : su ≠ 0) :
         (sphJet O O (O * s) su cu Oe Oc Oe Oc (Oe * s) (Oc * s + O * c)
           Oee Oec Occ Oee Oec Occ (Oee * s) (Oec * s + Oe * c) (Occ * s + 2 * Oc * c - O * s)).dchr2
       = einConf O s c su cu Oe Oc Oee Oec Occ :=
-  einsteinOf_sphJet (hN := hO) (hA := hO) (hR := mul_ne_zero hO hs) (hs := hsu)
+  einsteinOf_sphJet O O (O * s) su cu Oe Oc Oe Oc (Oe * s) (Oc * s + O * c)
+    Oee Oec Occ Oee Oec Occ (Oee * s) (Oec * s + Oe * c) (Occ * s + 2 * Oc * c - O * s)
+    hO hO (mul_ne_zero hO hs) hsu
 
 /-- 計算（中）：G_ηη = (3Ω² − 4cot χ ΩΩ_χ − 2ΩΩ_χχ + Ω_χ² + 3Ω_η²)/Ω²。仮定：Ω, s ≠ 0、s² + c² = 1 -/
 theorem einConf_tt (hO : O ≠ 0) (hs : s ≠ 0) (h1 : s ^ 2 + c ^ 2 = 1) :
@@ -118,18 +120,17 @@ theorem eym_iff_trace_and_constraints (l W We Wc : ℝ) (hO : O ≠ 0) (hs : s �
   -- 右辺を 1/Ω² でくくる
   have r00 : 2 * l ^ 2 * ((We ^ 2 + Wc ^ 2) / (O * s) ^ 2 + O ^ 2 * (1 - W ^ 2) ^ 2 / (2 * (O * s) ^ 4))
       = (2 * l ^ 2 * (We ^ 2 + Wc ^ 2) / s ^ 2 + l ^ 2 * (1 - W ^ 2) ^ 2 / s ^ 4) / O ^ 2 := by
-    field_simp
-    ring1
+    first | ring1 | (field_simp; ring1) | (field_simp; left; ring1) | (field_simp; done)
   have r01 : 4 * l ^ 2 * (We * Wc) / (O * s) ^ 2 = (4 * l ^ 2 * (We * Wc) / s ^ 2) / O ^ 2 := by
-    field_simp
-    ring1
+    first | ring1 | (field_simp; ring1) | (field_simp; left; ring1) | (field_simp; done)
   have r11 : 2 * l ^ 2 * ((We ^ 2 + Wc ^ 2) / (O * s) ^ 2 - O ^ 2 * (1 - W ^ 2) ^ 2 / (2 * (O * s) ^ 4))
       = (2 * l ^ 2 * (We ^ 2 + Wc ^ 2) / s ^ 2 - l ^ 2 * (1 - W ^ 2) ^ 2 / s ^ 4) / O ^ 2 := by
-    field_simp
-    ring1
+    first | ring1 | (field_simp; ring1) | (field_simp; left; ring1) | (field_simp; done)
+  have hs4 : ∀ z : ℝ, s ^ 2 * (z / s ^ 4) = z / s ^ 2 := by
+    intro z
+    first | (rw [show s ^ 4 = s ^ 2 * s ^ 2 by ring1, ← div_div, mul_div_cancel₀ _ (pow_ne_zero 2 hs)]) | (field_simp; ring1) | (field_simp; left; ring1)
   have r22 : l ^ 2 * (1 - W ^ 2) ^ 2 / (O * s) ^ 2 = s ^ 2 * (l ^ 2 * (1 - W ^ 2) ^ 2 / s ^ 4) / O ^ 2 := by
-    field_simp
-    ring1
+    first | (rw [hs4]; ring1) | (field_simp; ring1) | (field_simp; left; ring1) | (field_simp; done)
   unfold EymComponents
   rw [einConf_tt O s c su cu Oe Oc Oee Oec Occ hO hs h1, einConf_tx O s c su cu Oe Oc Oee Oec Occ hO hs,
     einConf_xx O s c su cu Oe Oc Oee Oec Occ hO hs h1, einConf_thth O s c su cu Oe Oc Oee Oec Occ hO hs,
