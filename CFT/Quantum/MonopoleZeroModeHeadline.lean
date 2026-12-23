@@ -10,8 +10,9 @@
   D は i を掛けていないので反自己共役（−iD が自己共役）で、ゼロモードは同じ。
 -/
 import CFT.Quantum.MonopoleZeroModeComplete
+import Mathlib.Data.Real.Sign
 
-namespace CFT.MonopoleDirac -- VII.7
+namespace CFT.MonopoleDirac -- VII.7 見出し
 
 open Real Set MeasureTheory
 

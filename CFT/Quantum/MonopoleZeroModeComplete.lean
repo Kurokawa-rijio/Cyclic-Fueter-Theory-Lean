@@ -15,7 +15,7 @@
 import CFT.Quantum.MonopoleZeroModePoles
 import CFT.Quantum.MonopoleModeAnalysis
 
-namespace CFT.MonopoleDirac -- VII.7
+namespace CFT.MonopoleDirac -- VII.7 部品 6
 
 open Real Set MeasureTheory
 

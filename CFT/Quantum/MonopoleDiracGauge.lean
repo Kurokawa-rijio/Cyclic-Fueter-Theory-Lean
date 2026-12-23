@@ -15,7 +15,7 @@ import CFT.Quantum.MonopoleDiracOperator
 import CFT.Quantum.DiracEigenvalueIdentification
 import Mathlib.Tactic.DefEqTransformations
 
-namespace CFT.MonopoleDirac -- VII.7
+namespace CFT.MonopoleDirac -- VII.7 部品 3
 
 open Real Set CFT.FrameDirac
 

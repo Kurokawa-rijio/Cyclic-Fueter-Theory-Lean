@@ -11,7 +11,7 @@
 import CFT.Quantum.MonopoleDiracGauge
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 
-namespace CFT.MonopoleDirac -- VII.7
+namespace CFT.MonopoleDirac -- VII.7 部品 5
 
 open Real Set
 
