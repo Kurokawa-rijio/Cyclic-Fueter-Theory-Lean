@@ -366,6 +366,7 @@ import CFT.Quantum.H1SchwarzianMatch
 import CFT.Quantum.H2WormholeThroat
 import CFT.Quantum.H3CondensationEndpoint
 import CFT.Quantum.H3WModeCondensation
+import CFT.Quantum.HawkingPageAction
 import CFT.Quantum.HeatKernelA4Derivation
 import CFT.Quantum.HemisphereDiracHeatKernel
 import CFT.Quantum.HiggsCapNeck
@@ -6808,6 +6809,24 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.H3.h3_dyon_still_unstable
 #print axioms CFT.H3.h3_tolman_W_solves
 #print axioms CFT.H3.h3_instability_summary
+#print axioms CFT.HawkingPage.lapse_jets
+#print axioms CFT.HawkingPage.lamF_deriv
+#print axioms CFT.HawkingPage.lamF1_deriv
+#print axioms CFT.HawkingPage.vac_energy
+#print axioms CFT.HawkingPage.lam_iff
+#print axioms CFT.HawkingPage.sqrt_solvesLam
+#print axioms CFT.HawkingPage.scal_of_solves
+#print axioms CFT.HawkingPage.lamF_ads
+#print axioms CFT.HawkingPage.horizon_mass
+#print axioms CFT.HawkingPage.ads_pos
+#print axioms CFT.HawkingPage.horizon_slope
+#print axioms CFT.HawkingPage.temperature_iff
+#print axioms CFT.HawkingPage.bulk_eval
+#print axioms CFT.HawkingPage.bdry_eval
+#print axioms CFT.HawkingPage.redshift_limit
+#print axioms CFT.HawkingPage.action_limit
+#print axioms CFT.HawkingPage.thermodynamics
+#print axioms CFT.HawkingPage.xi6_headline
 #print axioms CFT.A4.I_cubed
 #print axioms CFT.A4.curvature_formula
 #print axioms CFT.A4.curvature_traceless
