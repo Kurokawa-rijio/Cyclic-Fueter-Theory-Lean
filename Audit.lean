@@ -403,6 +403,7 @@ import CFT.Quantum.NeckWDWReducedPhase
 import CFT.Quantum.NeckWModeDimensionAssembly
 import CFT.Quantum.NiehYanCouplingIdentification
 import CFT.Quantum.NonextremalThroatLength
+import CFT.Quantum.NullSplitDecomposition
 import CFT.Quantum.NumericCertificationAssembly
 import CFT.Quantum.OddDiracIndexMonopoleZeroMode
 import CFT.Quantum.OmegaQuantumGeometry
@@ -7175,6 +7176,17 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonextremalThroat.nonextremal_throatLength_nonneg
 #print axioms CFT.NonextremalThroat.nonextremal_throat_finite
 #print axioms CFT.NonextremalThroat.nonextremal_throat_not_tendsto_atTop
+#print axioms CFT.NullSplit.pos2_iff
+#print axioms CFT.NullSplit.eq_split_iff
+#print axioms CFT.NullSplit.solve2
+#print axioms CFT.NullSplit.zero2
+#print axioms CFT.NullSplit.split_exists
+#print axioms CFT.NullSplit.split_unique
+#print axioms CFT.NullSplit.split_existsUnique
+#print axioms CFT.NullSplit.split_inv_table
+#print axioms CFT.NullSplit.split_doubleNull
+#print axioms CFT.NullSplit.split_iff
+#print axioms CFT.NullSplit.split_shape
 #print axioms CFT.NumericCertification.osc_solution_of_pos
 #print axioms CFT.NumericCertification.cap_mode_frequency
 #print axioms CFT.NumericCertification.headline_cap_testfield_spectrum
