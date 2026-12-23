@@ -518,6 +518,7 @@ import CFT.Quantum.RNHorizons
 import CFT.Quantum.RNLogDerivative
 import CFT.Quantum.ReducedActionShift
 import CFT.Quantum.ReducedDiracZeroModeAssembly
+import CFT.Quantum.ReducedFirstVariation
 import CFT.Quantum.ReducedNeckAssembly
 import CFT.Quantum.ReducedVariationConverse
 import CFT.Quantum.ReissnerNordstromTemperature

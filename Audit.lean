@@ -521,6 +521,7 @@ import CFT.Quantum.RNHorizons
 import CFT.Quantum.RNLogDerivative
 import CFT.Quantum.ReducedActionShift
 import CFT.Quantum.ReducedDiracZeroModeAssembly
+import CFT.Quantum.ReducedFirstVariation
 import CFT.Quantum.ReducedNeckAssembly
 import CFT.Quantum.ReducedVariationConverse
 import CFT.Quantum.ReissnerNordstromTemperature
@@ -8702,6 +8703,25 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ReducedDiracZeroMode.monopole_zero_mode_count
 #print axioms CFT.ReducedDiracZeroMode.xv21_reduced_dirac_headline
 #print axioms CFT.ReducedDiracZeroMode.vii7_zero_modes_headline
+#print axioms CFT.ReducedAction.param_deriv
+#print axioms CFT.ReducedAction.isVar_zero
+#print axioms CFT.ReducedAction.IsVar.eventually_zero
+#print axioms CFT.ReducedAction.fundamental_lemma
+#print axioms CFT.ReducedAction.lagR_C1
+#print axioms CFT.ReducedAction.fl_C1At
+#print axioms CFT.ReducedAction.partial_contAt
+#print axioms CFT.ReducedAction.shift_action
+#print axioms CFT.ReducedAction.vr_partial
+#print axioms CFT.ReducedAction.lf_C1
+#print axioms CFT.ReducedAction.vr_C2
+#print axioms CFT.ReducedAction.lagS_vr
+#print axioms CFT.ReducedAction.alpha_values
+#print axioms CFT.ReducedAction.alg_variation
+#print axioms CFT.ReducedAction.Th_partials
+#print axioms CFT.ReducedAction.lagE_deriv
+#print axioms CFT.ReducedAction.first_variation_action
+#print axioms CFT.ReducedAction.alpha_cont
+#print axioms CFT.ReducedAction.first_variation_iff_alpha
 #print axioms CFT.ReducedNeckAssembly.alpha_iff_el_coefficients_vanish
 #print axioms CFT.ReducedNeckAssembly.alpha_first_variation_boundary
 #print axioms CFT.ReducedNeckAssembly.spherical_reduction_density
