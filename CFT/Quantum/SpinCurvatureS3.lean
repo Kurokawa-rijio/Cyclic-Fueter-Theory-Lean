@@ -10,6 +10,9 @@
   規約は `S3DiracReduction` と同じ：Pauli 行列 σ_a（σ_aσ_b + σ_bσ_a = 2δ_ab）、
   Dirac 作用素 D = −iΣ_a σ_a∇_a、∇_a = X_a + A_a、スピン接続の成分
     A_a = (1/4)Σ_bc ω_abc σ_bσ_c = (1/4)Σ_bc ε_abc σ_bσ_c。
+  約束についての注意：括弧 +2ε_abc と A_a = +¼Σωσσ の組は、スピン接続の約束としては合わない。[X_a, X_b] = −2ε_abc X_c の
+  向きの枠では ω = −ε、S_a = −¼Σωσσ = (i/2)σ_a で、曲率は −¼ΣR_abcdσ_cσ_d になる（`SpinConnectionConvention`）。
+  下の F_ab（係数 3）は行列の恒等式で、S³ のスピン曲率そのものではない。
   証明する恒等式（すべて sympy による明示行列計算でも照合済み）：
   * `spinConn_eq`：A_a = (i/2)σ_a。
   * `spin_conn_commutator`：[A_a, A_b] = −(i/2)ε_abc σ_c。

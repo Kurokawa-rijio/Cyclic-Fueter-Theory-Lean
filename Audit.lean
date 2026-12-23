@@ -570,6 +570,7 @@ import CFT.Quantum.SphericalReductionAngleDensity
 import CFT.Quantum.SphericalReductionDerivation
 import CFT.Quantum.SphericalReductionIntegral
 import CFT.Quantum.SpinConnectionConvention
+import CFT.Quantum.SpinConnectionPullback
 import CFT.Quantum.SpinCurvatureProduct
 import CFT.Quantum.SpinCurvatureS2
 import CFT.Quantum.SpinCurvatureS3
@@ -9684,6 +9685,24 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SpinCurvature.sigma_commutator
 #print axioms CFT.SpinCurvature.gauge_curvature_neg
 #print axioms CFT.SpinCurvature.gauge_flat_iff
+#print axioms CFT.FrameDirac.spinForm_frame
+#print axioms CFT.FrameDirac.spinMat_mulVec
+#print axioms CFT.FrameDirac.dirac_spinForm
+#print axioms CFT.FrameDirac.conn_conformal_flat
+#print axioms CFT.FrameDirac.sd_smulC
+#print axioms CFT.FrameDirac.spin_sum
+#print axioms CFT.FrameDirac.spinForm_radial
+#print axioms CFT.FrameDirac.rr_fderiv
+#print axioms CFT.FrameDirac.rr_partial
+#print axioms CFT.FrameDirac.spinForm_hemisphere
+#print axioms CFT.FrameDirac.spinForm_massshell
+#print axioms CFT.FrameDirac.ballMap_rr
+#print axioms CFT.FrameDirac.ballMap_lt
+#print axioms CFT.FrameDirac.ballMap_fderiv
+#print axioms CFT.FrameDirac.ballMap_cross
+#print axioms CFT.FrameDirac.spin_pullback_berry
+#print axioms CFT.FrameDirac.spin_pullback_wigner
+#print axioms CFT.FrameDirac.v1_spin_connection_headline
 #print axioms CFT.SpinCurvatureProduct.prodSpinConn_sphere
 #print axioms CFT.SpinCurvatureProduct.prodSpinConn_flat
 #print axioms CFT.SpinCurvatureProduct.prodRiemann_sphere

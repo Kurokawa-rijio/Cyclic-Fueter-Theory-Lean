@@ -567,6 +567,7 @@ import CFT.Quantum.SphericalReductionAngleDensity
 import CFT.Quantum.SphericalReductionDerivation
 import CFT.Quantum.SphericalReductionIntegral
 import CFT.Quantum.SpinConnectionConvention
+import CFT.Quantum.SpinConnectionPullback
 import CFT.Quantum.SpinCurvatureProduct
 import CFT.Quantum.SpinCurvatureS2
 import CFT.Quantum.SpinCurvatureS3

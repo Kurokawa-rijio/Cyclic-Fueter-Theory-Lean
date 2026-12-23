@@ -11,6 +11,8 @@
   * 球面ブロック（両添字とも Fin 3）：3-1 の恒等式そのものに帰着する。
   * 平坦方向を含む場合：両辺とも 0 になる（恒等式は 0 = 0 として成り立つ）。
 
+  枠の向きと符号についての注意は `SpinCurvatureS3` の冒頭と同じ（`SpinConnectionConvention`）。
+
   証明する恒等式（すべて 3-1 の定理の組み立て）：
   * `prod_commutator_sphere` / `prod_commutator_flat_left`：交換子 [A_A, A_B]。
   * `prod_riemann_clifford_sphere` / `prod_riemann_clifford_flat`：
