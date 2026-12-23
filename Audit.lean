@@ -577,6 +577,7 @@ import CFT.Quantum.S3DiracMatrices
 import CFT.Quantum.S3DiracOperator
 import CFT.Quantum.S3DiracReduction
 import CFT.Quantum.S3DiracSpectrum
+import CFT.Quantum.S3DiracSquare
 import CFT.Quantum.S3DiracTotalSpin
 import CFT.Quantum.S3FrameCalculus
 import CFT.Quantum.S3HaarMean
@@ -9916,6 +9917,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.S3Op.cap_zero_mode_iff
 #print axioms CFT.S3Op.zeroMode_iff_mem_span
 #print axioms CFT.S3Op.zeroMode_finrank
+#print axioms CFT.S3Op.sq_point
+#print axioms CFT.S3Op.dirac_half_sq
+#print axioms CFT.S3Op.sq_eigen
+#print axioms CFT.S3Op.xv20_half_levels
 #print axioms CFT.S3Op.dm_mop0
 #print axioms CFT.S3Op.dm_mop1
 #print axioms CFT.S3Op.dm_mop2

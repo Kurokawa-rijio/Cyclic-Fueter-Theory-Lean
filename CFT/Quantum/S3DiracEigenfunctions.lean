@@ -6,7 +6,7 @@
     したがって ±(n + 3/2)（n ≥ 0）はすべて固有値。
   * λ = 1/2：ΣX_a²ζ = −κζ の関数 ζ と一重項 s について D²(ζ s) = κ ζ s（`cap_sq_singlet`）。
     K = 1/2（κ = 4·½·(3/2) = 3、ζ は q の一次式）では Φ = ζ s、Φ′ = D Φ/√3 が D Φ = √3 Φ′、D Φ′ = √3 Φ をみたし、
-    D の制限は行列 [[0, √3], [√3, 0]]（`cap_half_block`）。固有値は ±√3。
+    この 2 次元の空間への D の制限は行列 [[0, √3], [√3, 0]]（`cap_half_block`）。固有値は ±√3。
 -/
 import CFT.Quantum.S3DiracOperator
 
@@ -402,8 +402,8 @@ theorem cap_sq_singlet {ζ : S3 → ℂ} (h : Sm ζ) (κ : ℂ) (hl : ∀ p, lap
 /-- j = 1/2 の 2 行 2 列の行列（定義、`CFT.DiracEigenId.xv20_j_half_eigenvectors` の行列の複素化） -/
 noncomputable def halfM : Matrix (Fin 2) (Fin 2) ℂ := !![0, (Real.sqrt 3 : ℂ); (Real.sqrt 3 : ℂ), 0]
 
-/-- 定理（重）：K = 1/2（ΣX_a²ζ = −3ζ）の部分で、帽子の Dirac 作用素の制限は行列 [[0, √3], [√3, 0]]。
-    Φ = ζ s、Φ′ = D Φ/√3 が基底で、固有値は ±√3 -/
+/-- 定理（重）：K = 1/2（ΣX_a²ζ = −3ζ）の ζ ≠ 0 を一つ決めると、Φ = ζ s、Φ′ = D Φ/√3 の張る 2 次元の空間は帽子の Dirac 作用素で
+    不変で、その上の行列は [[0, √3], [√3, 0]]、固有値は ±√3 -/
 theorem cap_half_block {ζ : S3 → ℂ} (h : Sm ζ) (hl : ∀ p, lap ζ p = -3 * ζ p) (hne : ∃ p, ζ p ≠ 0) :
     ∃ Φ Φ' : S3 → V4, Sm Φ ∧ Sm Φ' ∧ (∀ p, Φ p = ζ p • CFT.AlphaV.singlet)
       ∧ (∀ α β : ℂ, (∀ p, α • Φ p + β • Φ' p = 0) → α = 0 ∧ β = 0)

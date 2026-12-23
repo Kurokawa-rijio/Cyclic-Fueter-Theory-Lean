@@ -15,7 +15,7 @@
 import CFT.Quantum.TwistDirac2D
 import CFT.Quantum.TwistDumbbellExample
 
-namespace CFT.TwistDirac -- 2 次元の Dirac 場の準位（XV.21）
+namespace CFT.TwistDirac -- 2 次元の Dirac 場の準位（XV.21、鍵 K2）
 
 open Set Filter Topology CFT.FrameDirac CFT.BridgeTwist
 

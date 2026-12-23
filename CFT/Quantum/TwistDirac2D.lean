@@ -54,13 +54,17 @@ theorem DA_add {r P W : ℝ → ℝ} {ψ φ : (Fin 3 → ℝ) → V2} {x : Fin 3
     rw [← Finset.sum_add_distrib]
     exact Finset.sum_congr rfl fun k _ => by rw [map_add, map_add, smul_add]
   unfold DA dirac
-  rw [fderiv_add h1 h2, add_add_add_comm, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
-  congr 1
-  · refine Finset.sum_congr rfl fun a _ => ?_
+  rw [fderiv_add h1 h2, add_add_add_comm]
+  refine congrArg₂ HAdd.hAdd ?_ ?_
+  · rw [← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun a _ => ?_
+    try beta_reduce
     rw [s a, ContinuousLinearMap.add_apply, ← map_add]
     congr 1
     module
-  · refine Finset.sum_congr rfl fun a _ => ?_
+  · rw [← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun a _ => ?_
+    try beta_reduce
     rw [iso, smul_add, map_add]
 
 /-- 球対称な場 Ψ = (u ε + v (x̂·σ)ε)/r（定義） -/
