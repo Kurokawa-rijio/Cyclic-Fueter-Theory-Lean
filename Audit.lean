@@ -701,6 +701,8 @@ import CFT.Spherical.DumbbellShapeConstraintC1
 import CFT.Spherical.ELAlphaMatching
 import CFT.Spherical.EYMDCalculus
 import CFT.Spherical.EYMDCurvature
+import CFT.Spherical.EYMDDirac
+import CFT.Spherical.EYMDStress
 import CFT.Spherical.EYMDYangMills
 import CFT.Spherical.EinsteinTensorSphericalMetrics
 import CFT.Spherical.FlatLimit
@@ -11311,6 +11313,49 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.EYMD.chr_pd
 #print axioms CFT.EYMD.ric_null
 #print axioms CFT.EYMD.ein_null
+#print axioms CFT.EYMD.mk8_c
+#print axioms CFT.EYMD.ext8
+#print axioms CFT.EYMD.gf_eq
+#print axioms CFT.EYMD.tf_eq
+#print axioms CFT.EYMD.gf_lin
+#print axioms CFT.EYMD.tf_lin
+#print axioms CFT.EYMD.gam_apply
+#print axioms CFT.EYMD.gen_apply
+#print axioms CFT.EYMD.dl_tab
+#print axioms CFT.EYMD.gam_clifford
+#print axioms CFT.EYMD.gen_algebra
+#print axioms CFT.EYMD.gaugeA_apply
+#print axioms CFT.EYMD.fF_facts
+#print axioms CFT.EYMD.Ec_Ev
+#print axioms CFT.EYMD.cf_ne
+#print axioms CFT.EYMD.cofr_fr
+#print axioms CFT.EYMD.fr_orthonormal
+#print axioms CFT.EYMD.strc_scaled
+#print axioms CFT.EYMD.cf_pd
+#print axioms CFT.EYMD.fr_deriv
+#print axioms CFT.EYMD.lconn_null
+#print axioms CFT.EYMD.pack_eq
+#print axioms CFT.EYMD.pack_D1
+#print axioms CFT.EYMD.ldirac_eq
+#print axioms CFT.EYMD.cov_alg
+#print axioms CFT.EYMD.cov_ansatz
+#print axioms CFT.EYMD.dirac_alg
+#print axioms CFT.EYMD.wt_D1
+#print axioms CFT.EYMD.two_f_nu
+#print axioms CFT.EYMD.field_D1
+#print axioms CFT.EYMD.ldirac_ansatz
+#print axioms CFT.EYMD.current_variation
+#print axioms CFT.EYMD.symD_alg
+#print axioms CFT.EYMD.curD_alg
+#print axioms CFT.EYMD.weyl_alone_current
+#print axioms CFT.EYMD.cofr_coord
+#print axioms CFT.EYMD.coord_sum
+#print axioms CFT.EYMD.BB_eq
+#print axioms CFT.EYMD.wt_sq
+#print axioms CFT.EYMD.re_vals
+#print axioms CFT.EYMD.re_PQ
+#print axioms CFT.EYMD.TDc_null
+#print axioms CFT.EYMD.Jc_null
 #print axioms CFT.EYMD.gA_pd
 #print axioms CFT.EYMD.fs_eq
 #print axioms CFT.EYMD.ymK_null
