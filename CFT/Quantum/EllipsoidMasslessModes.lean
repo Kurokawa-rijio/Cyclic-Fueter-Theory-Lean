@@ -19,7 +19,7 @@ import CFT.Quantum.EllipsoidGaussEquation
 import CFT.Quantum.EllipsoidDiracOperator
 import CFT.Quantum.EllipsoidCliffordExistence
 
-namespace CFT.EllipsoidDirac -- 見出し
+namespace CFT.EllipsoidDirac -- VII.8-C の見出し
 
 open Finset Filter Topology
 
