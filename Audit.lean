@@ -275,6 +275,7 @@ import CFT.Quantum.AmbientThroatDerivation
 import CFT.Quantum.AreaRadiusDAlembert
 import CFT.Quantum.AreaRadiusTraceSolution
 import CFT.Quantum.AreaRadiusWaveEquation
+import CFT.Quantum.BerryFueterGlobalGauge
 import CFT.Quantum.BerryWignerConnectionDerivation
 import CFT.Quantum.BerryWignerFrameCharacterization
 import CFT.Quantum.BerryWignerHeadlineAssembly
@@ -352,6 +353,7 @@ import CFT.Quantum.FockCompletion
 import CFT.Quantum.FoldyWouthuysenExact
 import CFT.Quantum.FoldyWouthuysenExpansion
 import CFT.Quantum.FoldyWouthuysenSecond
+import CFT.Quantum.FoldyWouthuysenStaticField
 import CFT.Quantum.FwBetaNeckAssembly
 import CFT.Quantum.GaugeCurvature
 import CFT.Quantum.GaugeFieldRealization
@@ -364,6 +366,7 @@ import CFT.Quantum.H1SchwarzianMatch
 import CFT.Quantum.H2WormholeThroat
 import CFT.Quantum.H3CondensationEndpoint
 import CFT.Quantum.H3WModeCondensation
+import CFT.Quantum.HawkingPageAction
 import CFT.Quantum.HeatKernelA4Derivation
 import CFT.Quantum.HemisphereDiracHeatKernel
 import CFT.Quantum.HiggsCapNeck
@@ -400,6 +403,9 @@ import CFT.Quantum.NeckWDWReducedPhase
 import CFT.Quantum.NeckWModeDimensionAssembly
 import CFT.Quantum.NiehYanCouplingIdentification
 import CFT.Quantum.NonextremalThroatLength
+import CFT.Quantum.NullSplitDecomposition
+import CFT.Quantum.NullSplitFieldJet
+import CFT.Quantum.NullSplitRaychaudhuri
 import CFT.Quantum.NumericCertificationAssembly
 import CFT.Quantum.OddDiracIndexMonopoleZeroMode
 import CFT.Quantum.OmegaQuantumGeometry
@@ -5292,6 +5298,124 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.AreaRadius.radius_wave_of_omega
 #print axioms CFT.AreaRadius.cap_radius_wave
 #print axioms CFT.AreaRadius.neck_radius_const
+#print axioms CFT.BerryFueterForms.md_of_smooth
+#print axioms CFT.BerryFueterForms.line_hasDerivAt
+#print axioms CFT.BerryFueterForms.dForm_eq
+#print axioms CFT.BerryFueterForms.md_add
+#print axioms CFT.BerryFueterForms.md_sub
+#print axioms CFT.BerryFueterForms.md_smul
+#print axioms CFT.BerryFueterForms.md_const_smul
+#print axioms CFT.BerryFueterForms.md_scalar
+#print axioms CFT.BerryFueterForms.sd_entry
+#print axioms CFT.BerryFueterForms.md_sd
+#print axioms CFT.BerryFueterForms.sm_smul
+#print axioms CFT.BerryFueterForms.sm_add
+#print axioms CFT.BerryFueterForms.sm_sub
+#print axioms CFT.BerryFueterForms.sm_const
+#print axioms CFT.BerryFueterForms.sm_ofReal
+#print axioms CFT.BerryFueterForms.sm_sd
+#print axioms CFT.BerryFueterForms.s_nonneg
+#print axioms CFT.BerryFueterForms.mass_shell_pos
+#print axioms CFT.BerryFueterForms.energy_pos
+#print axioms CFT.BerryFueterForms.energy_sq
+#print axioms CFT.BerryFueterForms.energy_dEn
+#print axioms CFT.BerryFueterForms.beta_arg_pos
+#print axioms CFT.BerryFueterForms.sOf_arg_pos
+#print axioms CFT.BerryFueterForms.beta_sq_mul
+#print axioms CFT.BerryFueterForms.sOf_pos
+#print axioms CFT.BerryFueterForms.sOf_sq
+#print axioms CFT.BerryFueterForms.dotc_qc
+#print axioms CFT.BerryFueterForms.dotr_self
+#print axioms CFT.BerryFueterForms.energy_sqC
+#print axioms CFT.BerryFueterForms.energy_neC
+#print axioms CFT.BerryFueterForms.energy_add_neC
+#print axioms CFT.BerryFueterForms.beta_sqC
+#print axioms CFT.BerryFueterForms.beta_sqC'
+#print axioms CFT.BerryFueterForms.energy_dEnC
+#print axioms CFT.BerryFueterForms.dNnC
+#print axioms CFT.BerryFueterForms.s_path
+#print axioms CFT.BerryFueterForms.energy_path
+#print axioms CFT.BerryFueterForms.beta_path
+#print axioms CFT.BerryFueterForms.sOf_path
+#print axioms CFT.BerryFueterForms.sOf_dSn
+#print axioms CFT.BerryFueterForms.sm_s
+#print axioms CFT.BerryFueterForms.sm_energy
+#print axioms CFT.BerryFueterForms.sm_beta
+#print axioms CFT.BerryFueterForms.sm_sOf
+#print axioms CFT.BerryFueterForms.sm_energy_add
+#print axioms CFT.BerryFueterForms.sm_fwHalf
+#print axioms CFT.BerryFueterForms.sm_fueterU
+#print axioms CFT.BerryFueterForms.boostFrame_eq
+#print axioms CFT.BerryFueterForms.boostFrameInv_eq
+#print axioms CFT.BerryFueterForms.sm_sOf_inv
+#print axioms CFT.BerryFueterForms.sm_boostFrame
+#print axioms CFT.BerryFueterForms.sm_boostFrameInv
+#print axioms CFT.BerryFueterForms.sm_berryUpper
+#print axioms CFT.BerryFueterForms.sm_berryLower
+#print axioms CFT.BerryFueterForms.half_mul_inv
+#print axioms CFT.BerryFueterForms.fueter_inv_mul
+#print axioms CFT.BerryFueterForms.sd_00
+#print axioms CFT.BerryFueterForms.sd_01
+#print axioms CFT.BerryFueterForms.sd_10
+#print axioms CFT.BerryFueterForms.sd_11
+#print axioms CFT.BerryFueterForms.half_det
+#print axioms CFT.BerryFueterForms.star_ofReal
+#print axioms CFT.BerryFueterForms.star_I'
+#print axioms CFT.BerryFueterForms.star_energy_add
+#print axioms CFT.BerryFueterForms.sd_qc_herm
+#print axioms CFT.BerryFueterForms.fwHalf_conjTranspose
+#print axioms CFT.BerryFueterForms.fwHalf_mul_inv
+#print axioms CFT.BerryFueterForms.fwHalf_unitary
+#print axioms CFT.BerryFueterForms.fwHalf_det
+#print axioms CFT.BerryFueterForms.fwHalf_sq
+#print axioms CFT.BerryFueterForms.fueterU_unitary
+#print axioms CFT.BerryFueterForms.fueterU_det
+#print axioms CFT.BerryFueterForms.fwHalf_inv_eq
+#print axioms CFT.BerryFueterForms.energy_mul_one_div
+#print axioms CFT.BerryFueterForms.fueterU_inv_eq
+#print axioms CFT.BerryFueterForms.boostFrame_inv_eq
+#print axioms CFT.BerryFueterForms.energy_add_path
+#print axioms CFT.BerryFueterForms.fwHalf_path
+#print axioms CFT.BerryFueterForms.dForm_fwHalf
+#print axioms CFT.BerryFueterForms.one_div_energy_path
+#print axioms CFT.BerryFueterForms.fueterU_path
+#print axioms CFT.BerryFueterForms.dForm_fueterU
+#print axioms CFT.BerryFueterForms.sOf_inv_path
+#print axioms CFT.BerryFueterForms.boostFrame_path
+#print axioms CFT.BerryFueterForms.dForm_boostFrame
+#print axioms CFT.BerryFueterForms.berryUpper_path
+#print axioms CFT.BerryFueterForms.dForm_berryUpper
+#print axioms CFT.BerryFueterForms.berryLower_path
+#print axioms CFT.BerryFueterForms.dForm_berryLower
+#print axioms CFT.BerryFueterForms.fueter_alg
+#print axioms CFT.BerryFueterForms.fueterForm_eq
+#print axioms CFT.BerryFueterForms.berry_norm_deriv
+#print axioms CFT.BerryFueterForms.berryForm_eq
+#print axioms CFT.BerryFueterForms.wignerForm_eq
+#print axioms CFT.BerryFueterForms.berry_fueter_global_gauge
+#print axioms CFT.BerryFueterForms.boost_mul_self
+#print axioms CFT.BerryFueterForms.wigner_transport_path
+#print axioms CFT.BerryFueterForms.star_half
+#print axioms CFT.BerryFueterForms.boostZ_herm
+#print axioms CFT.BerryFueterForms.boostZ_add_wigner
+#print axioms CFT.BerryFueterForms.transport_iff_alg
+#print axioms CFT.BerryFueterForms.wigner_transport_iff
+#print axioms CFT.BerryFueterForms.shell_of_unitary
+#print axioms CFT.BerryFueterForms.circ_hasDerivAt
+#print axioms CFT.BerryFueterForms.circ_s
+#print axioms CFT.BerryFueterForms.circ_energy
+#print axioms CFT.BerryFueterForms.circ_cross
+#print axioms CFT.BerryFueterForms.kap_eq
+#print axioms CFT.BerryFueterForms.sd_axis
+#print axioms CFT.BerryFueterForms.circ_wignerForm
+#print axioms CFT.BerryFueterForms.exp_path
+#print axioms CFT.BerryFueterForms.diag_alg
+#print axioms CFT.BerryFueterForms.circW_path
+#print axioms CFT.BerryFueterForms.star_exp
+#print axioms CFT.BerryFueterForms.circW_unitary
+#print axioms CFT.BerryFueterForms.circle_transport
+#print axioms CFT.BerryFueterForms.circle_transport_data
+#print axioms CFT.BerryFueterForms.v1_connection_headline
 #print axioms CFT.BerryWignerDerivation.berry_frame_orthonormal
 #print axioms CFT.BerryWignerDerivation.berry_frame_dirac
 #print axioms CFT.BerryWignerDerivation.berry_connection_eq_Aconn
@@ -6488,6 +6612,63 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.FixFW.double_comm_pi
 #print axioms CFT.FixFW.comm_pi_pi
 #print axioms CFT.FixFW.comm_comm_phi
+#print axioms CFT.FWStatic.beta4_eq
+#print axioms CFT.FWStatic.off4_mul_off4
+#print axioms CFT.FWStatic.diag4_mul_diag4
+#print axioms CFT.FWStatic.off4_mul_diag4
+#print axioms CFT.FWStatic.diag4_mul_off4
+#print axioms CFT.FWStatic.diag4_add
+#print axioms CFT.FWStatic.diag4_sub
+#print axioms CFT.FWStatic.diag4_neg
+#print axioms CFT.FWStatic.diag4_smul
+#print axioms CFT.FWStatic.beta4_sq
+#print axioms CFT.FWStatic.beta4_off4
+#print axioms CFT.FWStatic.beta4_diag4
+#print axioms CFT.FWStatic.dirX_entry
+#print axioms CFT.FWStatic.dirX_eq
+#print axioms CFT.FWStatic.diagonal_eq
+#print axioms CFT.FWStatic.beta4_dirX
+#print axioms CFT.FWStatic.dg_smul
+#print axioms CFT.FWStatic.dg_neg
+#print axioms CFT.FWStatic.sdR_smul
+#print axioms CFT.FWStatic.mulOp_apply
+#print axioms CFT.FWStatic.mulOp_smul
+#print axioms CFT.FWStatic.mulOp_neg
+#print axioms CFT.FWStatic.mulOp_add
+#print axioms CFT.FWStatic.mulOp_comm
+#print axioms CFT.FWStatic.piE_apply
+#print axioms CFT.FWStatic.piE_eq_piOp
+#print axioms CFT.FWStatic.piE_mul_mulOp
+#print axioms CFT.FWStatic.piE_comm
+#print axioms CFT.FWStatic.comm_smul_aux
+#print axioms CFT.FWStatic.piE_double
+#print axioms CFT.FWStatic.piE_piE
+#print axioms CFT.FWStatic.piE_piE_comm
+#print axioms CFT.FWStatic.pauli_static
+#print axioms CFT.FWStatic.spin_orbit_component
+#print axioms CFT.FWStatic.double_comm_static
+#print axioms CFT.FWStatic.had3_first
+#print axioms CFT.FWStatic.had3_second
+#print axioms CFT.FWStatic.fw_two_explicit
+#print axioms CFT.FWStatic.pot4_eq
+#print axioms CFT.FWStatic.beta4_pot4
+#print axioms CFT.FWStatic.dbl_dirX
+#print axioms CFT.FWStatic.evenFW_eq_even1
+#print axioms CFT.FWStatic.evenFW_eq
+#print axioms CFT.FWStatic.two_m_c
+#print axioms CFT.FWStatic.v1_fw_headline
+#print axioms CFT.FWStatic.act_mul
+#print axioms CFT.FWStatic.act_dirH
+#print axioms CFT.FWStatic.smC_contDiff
+#print axioms CFT.FWStatic.smC_diffAt
+#print axioms CFT.FWStatic.pdC_mem
+#print axioms CFT.FWStatic.pdC_apply
+#print axioms CFT.FWStatic.smC_diff_fderiv
+#print axioms CFT.FWStatic.smC_fderiv_apply_const
+#print axioms CFT.FWStatic.pdC_comm
+#print axioms CFT.FWStatic.pdC_coord
+#print axioms CFT.FWStatic.uniform_field_example
+#print axioms CFT.FWStatic.v1_fw_headline_smooth
 #print axioms CFT.FwBetaNeckAssembly.fw_two_steps
 #print axioms CFT.FwBetaNeckAssembly.double_comm_pi_sum
 #print axioms CFT.FwBetaNeckAssembly.beta_density_running
@@ -6633,6 +6814,24 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.H3.h3_dyon_still_unstable
 #print axioms CFT.H3.h3_tolman_W_solves
 #print axioms CFT.H3.h3_instability_summary
+#print axioms CFT.HawkingPage.lapse_jets
+#print axioms CFT.HawkingPage.lamF_deriv
+#print axioms CFT.HawkingPage.lamF1_deriv
+#print axioms CFT.HawkingPage.vac_energy
+#print axioms CFT.HawkingPage.lam_iff
+#print axioms CFT.HawkingPage.sqrt_solvesLam
+#print axioms CFT.HawkingPage.scal_of_solves
+#print axioms CFT.HawkingPage.lamF_ads
+#print axioms CFT.HawkingPage.horizon_mass
+#print axioms CFT.HawkingPage.ads_pos
+#print axioms CFT.HawkingPage.horizon_slope
+#print axioms CFT.HawkingPage.temperature_iff
+#print axioms CFT.HawkingPage.bulk_eval
+#print axioms CFT.HawkingPage.bdry_eval
+#print axioms CFT.HawkingPage.redshift_limit
+#print axioms CFT.HawkingPage.action_limit
+#print axioms CFT.HawkingPage.thermodynamics
+#print axioms CFT.HawkingPage.xi6_headline
 #print axioms CFT.A4.I_cubed
 #print axioms CFT.A4.curvature_formula
 #print axioms CFT.A4.curvature_traceless
@@ -6981,6 +7180,55 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonextremalThroat.nonextremal_throatLength_nonneg
 #print axioms CFT.NonextremalThroat.nonextremal_throat_finite
 #print axioms CFT.NonextremalThroat.nonextremal_throat_not_tendsto_atTop
+#print axioms CFT.NullSplit.pos2_iff
+#print axioms CFT.NullSplit.eq_split_iff
+#print axioms CFT.NullSplit.solve2
+#print axioms CFT.NullSplit.zero2
+#print axioms CFT.NullSplit.split_exists
+#print axioms CFT.NullSplit.split_unique
+#print axioms CFT.NullSplit.split_existsUnique
+#print axioms CFT.NullSplit.split_inv_table
+#print axioms CFT.NullSplit.split_doubleNull
+#print axioms CFT.NullSplit.split_iff
+#print axioms CFT.NullSplit.split_shape
+#print axioms CFT.NullSplit.pd_const
+#print axioms CFT.NullSplit.pd_line
+#print axioms CFT.NullSplit.line_self
+#print axioms CFT.NullSplit.einF_eq
+#print axioms CFT.NullSplit.blk_00
+#print axioms CFT.NullSplit.blk_01
+#print axioms CFT.NullSplit.blk_02
+#print axioms CFT.NullSplit.blk_03
+#print axioms CFT.NullSplit.blk_10
+#print axioms CFT.NullSplit.blk_11
+#print axioms CFT.NullSplit.blk_12
+#print axioms CFT.NullSplit.blk_13
+#print axioms CFT.NullSplit.blk_20
+#print axioms CFT.NullSplit.blk_21
+#print axioms CFT.NullSplit.blk_22
+#print axioms CFT.NullSplit.blk_23
+#print axioms CFT.NullSplit.blk_30
+#print axioms CFT.NullSplit.blk_31
+#print axioms CFT.NullSplit.blk_32
+#print axioms CFT.NullSplit.blk_33
+#print axioms CFT.NullSplit.blk_symm
+#print axioms CFT.NullSplit.pd_blk
+#print axioms CFT.NullSplit.ricci_uu_jet
+#print axioms CFT.NullSplit.nullG_symm
+#print axioms CFT.NullSplit.nullGi_inv
+#print axioms CFT.NullSplit.diff_deriv
+#print axioms CFT.NullSplit.ricci_uu
+#print axioms CFT.NullSplit.shape_inverse
+#print axioms CFT.NullSplit.trace_values
+#print axioms CFT.NullSplit.shape_derivs
+#print axioms CFT.NullSplit.shapeG_symm
+#print axioms CFT.NullSplit.shapeGi_inv
+#print axioms CFT.NullSplit.raychaudhuri
+#print axioms CFT.NullSplit.ymT_uu
+#print axioms CFT.NullSplit.ymT_uu_nonneg
+#print axioms CFT.NullSplit.ymT_uu_ansatz
+#print axioms CFT.NullSplit.constraint_uu_general
+#print axioms CFT.NullSplit.constraint_uu
 #print axioms CFT.NumericCertification.osc_solution_of_pos
 #print axioms CFT.NumericCertification.cap_mode_frequency
 #print axioms CFT.NumericCertification.headline_cap_testfield_spectrum
