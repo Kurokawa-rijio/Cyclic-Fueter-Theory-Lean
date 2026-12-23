@@ -289,6 +289,7 @@ import CFT.Quantum.ClaimAssemblyXV5To9
 import CFT.Quantum.ClosedUniverseSinglets
 import CFT.Quantum.ConformalConstraintsOnStrip
 import CFT.Quantum.ConformalEinsteinComponents
+import CFT.Quantum.ConformalFrameKinetic
 import CFT.Quantum.ConformalFrameTheorem
 import CFT.Quantum.ConformalKillingAngularExclusion
 import CFT.Quantum.ConformalKillingAnsatzAndGraph
@@ -5368,6 +5369,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ConformalEinstein.einConf_xx
 #print axioms CFT.ConformalEinstein.einConf_thth
 #print axioms CFT.ConformalEinstein.eym_iff_trace_and_constraints
+#print axioms CFT.ConformalEinstein.eh_density_negative_kinetic
+#print axioms CFT.ConformalEinstein.free_field_euler_lagrange
 #print axioms CFT.ConformalEinstein.sq_first
 #print axioms CFT.ConformalEinstein.sq_second
 #print axioms CFT.ConformalEinstein.sin_sq_first

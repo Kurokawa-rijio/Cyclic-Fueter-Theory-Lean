@@ -67,7 +67,8 @@ theorem einConf_offdiag (O s c su cu Oe Oc Oee Oec Occ : ℝ) :
       G 3 0 = 0 ∧ G 3 1 = 0 ∧ G 3 2 = 0 ∧ G 1 0 = G 0 1 ∧ G 3 3 = su ^ 2 * G 2 2 :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-/-- 磁気の ansatz の Einstein–Yang–Mills の方程式（定義）：一点で 16 成分すべて G_ij = 2ℓ²T_ij。
+/-- 磁気の ansatz の Einstein 方程式（源は Yang–Mills、定義）：一点で 16 成分すべて G_ij = 2ℓ²T_ij。
+    W の Yang–Mills の方程式そのものは含めない（ここに書くのは Einstein 方程式だけ）。
     G は計量 Ω²(−dη² + dχ²) + r²dΩ₂²（r = Ω sin χ）から、T はゲージ場 A の場の強さから計算したもの。
     2ℓ² = 8πG/g² -/
 def EymFull (l : ℝ) (Ω W : ℝ × ℝ → ℝ) (p : ℝ × ℝ) (θ : ℝ) : Prop :=

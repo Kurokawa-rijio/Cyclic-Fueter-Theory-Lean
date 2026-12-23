@@ -18,7 +18,8 @@
 
   注意：`CFT.LiftingSteps.no_superposition_open` の仮定 h3 は W_ηW_u sin u = AB sin η cos u で、
   ここで Einstein 方程式から導いた N₊ − N₋（ℓ² W_ηW_χ = AB sin η cos χ）と sin u の因子が一つ違う。
-  本モジュールは関係式を仮定せず、Einstein–Yang–Mills の 16 成分（`EymFull`）から導く。
+  本モジュールは関係式を仮定せず、Yang–Mills を源とする Einstein 方程式の 16 成分（`EymFull`）から導く。
+  W の Yang–Mills の方程式は使わない（課さなくても矛盾するので、否定はより強い）。
 -/
 import CFT.Quantum.ConformalFrameTheorem
 
