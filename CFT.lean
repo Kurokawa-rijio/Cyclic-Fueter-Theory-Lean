@@ -390,6 +390,7 @@ import CFT.Quantum.MinisuperspaceEulerLagrange
 import CFT.Quantum.MinisuperspaceNeckAction
 import CFT.Quantum.MinisuperspaceVariation
 import CFT.Quantum.ModeTimeEvolution
+import CFT.Quantum.MomentumSpaceMetrics
 import CFT.Quantum.MonopoleZeroModes
 import CFT.Quantum.NeckDensityPhaseDegreeAssembly
 import CFT.Quantum.NeckExactAssembly

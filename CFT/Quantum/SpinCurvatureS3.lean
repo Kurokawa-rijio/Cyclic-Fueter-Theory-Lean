@@ -97,7 +97,7 @@ theorem spin_curvature (a b : Fin 3) :
     (try simp [Complex.I_sq, pow_succ]) <;> (try ring) <;>
     (try simp only [pow_three, Complex.I_mul_I]) <;> (try ring_nf) <;> (try ring)
 
-/-- 【3-1】完全なスピノル曲率は Riemann 縮約の 3 倍：F_ab = 3·(1/4)Σ_cd R_abcd σ_cσ_d -/
+/-- 【3-1】この行列の組 F_ab は Riemann 縮約の 3 倍（S³ のスピン曲率そのものではない。冒頭の注意）：F_ab = 3·(1/4)Σ_cd R_abcd σ_cσ_d -/
 theorem spin_curvature_riemann (a b : Fin 3) :
     spinConn a * spinConn b - spinConn b * spinConn a
       - ∑ c, ((2 * eps a b c : ℝ) : ℂ) • spinConn c
