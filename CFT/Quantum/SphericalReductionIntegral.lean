@@ -22,7 +22,7 @@ import CFT.Quantum.SphericalReductionDerivation
 import CFT.Quantum.YangMillsAnsatzStress
 import Mathlib.MeasureTheory.Integral.DivergenceTheorem
 
-namespace CFT.ReducedAction
+namespace CFT.ReducedAction -- 球対称の縮約（実関数）
 
 open Real Set Filter Topology MeasureTheory CFT.DiagonalMetricCurvature CFT.DAlembert CFT.NeckIsometry
   CFT.YMAnsatz

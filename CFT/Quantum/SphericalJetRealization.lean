@@ -12,7 +12,7 @@
 import CFT.Geometry.DiagonalMetricCurvature
 import CFT.Quantum.NeckKillingFields
 
-namespace CFT.ReducedAction
+namespace CFT.ReducedAction -- 球対称の縮約（実関数）
 
 open Real Set Filter Topology CFT.DiagonalMetricCurvature CFT.DAlembert CFT.NeckIsometry
 

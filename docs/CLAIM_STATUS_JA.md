@@ -43,7 +43,7 @@ Lean の索引 `CFT/Index.lean` は、各項目の代表の定理に別名を置
 
 ## 集計(2026-12-15格下げ後)
 
-**完（単一）23 / 完（連言）90 / 部品完1 / 部（推論欠落）11 / 部（主張が強い）4 / 数値7 / 未着手0 / 🔒46 = 182**（2026-12-23 更新）
+**完（単一）23 / 完（連言）91 / 部品完1 / 部（推論欠落）11 / 部（主張が強い）4 / 数値7 / 未着手0 / 🔒45 = 182**（2026-12-23 更新）
 
 2026-12-17：II.9 を 部（推論欠落）→ 完（単一）。区間全体の分類 `CFT.Z5.static_classification` がすでにあり（CI でビルド済み）、台帳が見落としていた。
 
@@ -109,6 +109,8 @@ Lean の索引 `CFT/Index.lean` は、各項目の代表の定理に別名を置
 2026-12-23：鍵 K1 により XV.1・XIV.8 を 🔒 → 完（連言）に上げた（`ConformalEinsteinComponents`・`ConformalConstraintsOnStrip`・`YangMillsAnsatzStress`・`ConformalFrameTheorem`・`ConformalFrameKinetic`・`SuperpositionNoGo` の 6 モジュール・41 定理、部分 CI 通過）。XIV.8 では従来の仮定 h3 に sin u の因子の誤りがあることを見つけ、方程式から導いた関係式で証明し直した。
 
 2026-12-23：鍵 K1 により XV.7 を 🔒 → 完（連言）に上げた（`NeckKillingFields`・`CapOrbitSolutions`・`CapOrbitGroup` の 3 モジュール・82 定理、部分 CI 通過）。残っていた二つの理由（対称性の同定、有限の流れの軌道）を閉じた。帽子の軌道は ℝ^(2,1) の直交する単位ベクトルの組 (m, n)、n₂ > 0 の全体で、その上のすべての配位が Einstein–Yang–Mills の方程式をみたす。
+
+2026-12-23：鍵 K1 により IX.10 を 🔒 → 完（連言）に上げた（`SphericalJetRealization`・`SphericalReductionIntegral` の 2 モジュール・46 定理、部分 CI 通過）。これまでの縮約の定理は抽象的な導分体の上（一部は `Derivation ℤ ℝ ℝ`、つまり関数でなく実数に導分をあてる形）で、作用の積分そのものはなかった。実関数 N, A, R, W から 4 次元の作用の 4 重積分を直接計算し直した。
 
 2026-12-16 突き合わせ前（2026-12-15 格下げ後）：完（単一）35 / 完（連言）6 / 部品完23 / 部（推論欠落）90 / 部（主張が強い）15 / 数値10 / 未着手3 = 182
 
@@ -515,7 +517,7 @@ WGC に関わる項目:XI.4(首の安定の条件 m_W ≳ 0.24 g M_Pl は磁気�
 | IX.7 | 荷電した塵の Lorentz 力 | Minkowski | Maxwell + 塵 | Lorentz 力 | 一般 | 完（単一、旧:部（推論欠落、橋）） | `dust_lorentz_smooth` `dust_lorentz` | `CFT.SmoothBridge.dust_lorentz_smooth`：ℝ⁴ の上の C^∞ 関数（ρ、ρₑ、u、F）と実際の偏微分で ρu^μ∂_μu^ν = ρₑF^ν_k u^k（2026-12-16、CI 通過）。橋は解消 | 定理1 |
 | IX.8 | 粒子の Euler–Lagrange 方程式 | Minkowski | 粒子の作用 | 運動方程式 | 一般 | 完（単一、旧:部（推論欠落、橋）） | `particle_el_smooth` `particle_el` | `CFT.SmoothBridge.particle_el_smooth`：固有時 τ の C^∞ 関数と実際の d/dτ で荷電粒子の Euler–Lagrange 方程式（2026-12-16、CI 通過）。橋は解消 | 公式1 |
 | IX.9 | Hamilton 形式と質量殻 | 質量殻 | 粒子の作用 | Hamilton の式 | 一般 | 完（連言） | `hamilton` `mass_shell` | 維持：主張は Hamilton 形式の同値と質量殻の二式の列挙そのもので、部品が一対一に対応する | 定理2 |
-| IX.10 | 球対称の縮約 S₂、U = 2 − 2ℓ²/Φ | 首(球対称) | EYM | 2 次元のディラトン重力 | ダンベル | 🔒（旧:部（推論欠落）） | `reduction_identity` `potential_from_YM` `spherical_reduction_density` `angle_integral_const_density` `spherical_reduction_density_phi` | 組立ては文章（部品2件、(b)推論欠落）。組立て定理 `CFT.ReducedNeckAssembly.spherical_reduction_density` を追加し切れ目を更新。判定は維持。角度積分の値 4π と p=π での物理的係数、Φ の形への同定を `CFT.IX10Reduction.spherical_reduction_density_phi` で接続。密度が角度によらない量×sinθ の形であることの導出、全微分を境界項として落とす境界条件、積分した作用そのものが残る 判定確定: 🔒。密度の恒等式（reduction_identity、Divは全微分）、角度積分の値4π、Φ=R²の形の密度恒等式とU=2−2ℓ²/Φの由来（spherical_reduction_density_phi、potential_from_YM）までは証明済み。密度が角度によらない量×sinθの形であることの導出、磁気YM密度の値の幾何からの導出、全微分項を境界項として落とす境界条件、積分した作用S₂そのものが型の外に残る。 | 定理2 |
+| IX.10 | 球対称の縮約 S₂、U = 2 − 2ℓ²/Φ | 首(球対称) | EYM | 2 次元のディラトン重力 | ダンベル | 完（連言、旧:🔒（旧:部（推論欠落））） | `reduction_identity` `potential_from_YM` `spherical_reduction_density` `angle_integral_const_density` `spherical_reduction_density_phi` `ix10_headline` `reduced_action` `dens4_eq` `sphDdh_realized` | 組立ては文章（部品2件、(b)推論欠落）。組立て定理 `CFT.ReducedNeckAssembly.spherical_reduction_density` を追加し切れ目を更新。判定は維持。角度積分の値 4π と p=π での物理的係数、Φ の形への同定を `CFT.IX10Reduction.spherical_reduction_density_phi` で接続。密度が角度によらない量×sinθ の形であることの導出、全微分を境界項として落とす境界条件、積分した作用そのものが残る 判定確定: 🔒。密度の恒等式（reduction_identity、Divは全微分）、角度積分の値4π、Φ=R²の形の密度恒等式とU=2−2ℓ²/Φの由来（spherical_reduction_density_phi、potential_from_YM）までは証明済み。密度が角度によらない量×sinθの形であることの導出、磁気YM密度の値の幾何からの導出、全微分項を境界項として落とす境界条件、積分した作用S₂そのものが型の外に残る。 2026-12-23:残る理由を閉じ、完（連言）に上げた。`CFT.ReducedAction.ix10_headline`：C² 級の実関数 N, A, R, W（N, A, R > 0）と長方形 [t₀,t₁]×[x₀,x₁] について、(1) W = 0 で ∫√(−det g)(R₄/(16πG) − F²/(4g²)) dθdφdxdt = (1/4G)∫∫NA(ΦR₂ + (∇Φ)²/(2Φ) + U(Φ)) dxdt − (1/2G)∮、∮ は −(A/N)∂_tΦ と (N/A)∂_xΦ の境界の積分（発散定理）。(2) 境界で N, A, R と R の 1 階微分が一致する二つの配位では、4 次元の作用の差は S₂ の差に等しい（全微分を落としてよい理由、W は一般）。(3) U(Φ) = 2 − 2ℓ²/Φ、U(ℓ²) = 0。R₄・R₂・F²・行列式は成分から計算し、微分の表が計量の成分の偏微分であることも証明した（`sphDh_realized`・`sphDdh_realized`）。入力として残るもの：球対称な計量とゲージ場の形、Einstein–Hilbert と Yang–Mills の作用の形 | 定理2 |
 | IX.11 | 首 Φ = ℓ² は厳密な解(AdS₂)、4 次元の Einstein 方程式でも | 首 AdS₂ × S²(Ricci の固有値 (−1, −1, 1, 1)/ℓ²) | IX.10 の作用、EYM | U = 0、R = −2/ℓ²、G = 8πG T の 4 成分 ⇔ ℓ² = 4πG/g² | ダンベル | 完（連言、旧:部（推論欠落）） | `neck_exact` `neck_metric_curvature` `neck_einstein` `neck_exact_iff` `neck_solution_einstein` `neck_exact_solution` | 組立ては文章（部品3件、(b)推論欠落）。組立て定理 `CFT.ReducedNeckAssembly.neck_exact_iff`・`CFT.ReducedNeckAssembly.neck_solution_einstein` を追加し切れ目を更新。判定は維持。ℓ² = 4πG/g² のもとでの成分の照合まで組立て定理 `CFT.NeckExactAssembly.neck_exact_solution`・`neck_ricci_eigenvalues`・`neck_eym_components` を追加：同値の形、φφ 成分、Ricci 固有値の導出まで。残る入力は縮約方程式の形と座標対応の同定。 | 定理3 |
 | IX.12 | JT への展開(余りまで厳密) | 首 | IX.10 の作用 | JT | ダンベル | 完（連言） | `jt_expansion` `jt_kinetic` | 維持：主張は JT 展開の二項（ポテンシャル展開と運動項）の列挙そのもので、部品が一対一に対応する | 公式2 |
 | IX.13 | 基底のエントロピー S₀ = πℓ²/G = 4π²/g²(ディラトンのない EYM) | 首 | EYM | S₀ | ダンベル | 完（連言）（旧:部（推論欠落、旧:完（単一）、旧々:完(外)）） | `ground_entropy` `ground_entropy_from_area_law` `ground_entropy_nonempty` | 算術だけ。S = A/4G は入力（2026-12-16 突き合わせ）。組立て定理 `CFT.ThermoAssembly.ground_entropy_from_area_law`・`CFT.ThermoAssembly.ground_entropy_nonempty` を追加。留保:鞍点近似 Z ≈ e^{-I} は定義（入力）。2GM = ℓ の同定のもとで S₀ = πℓ²/G = 4π²/g² | 定理1 |

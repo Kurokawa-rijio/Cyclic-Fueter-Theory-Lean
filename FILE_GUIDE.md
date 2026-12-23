@@ -2,7 +2,7 @@
 
 この一覧は `scripts/GenerateFileGuide.py` が現在のモジュール構成から生成する。各行の説明はそのモジュール冒頭のコメントの第1行であり、モジュール自身の主張の要約である。冒頭説明のないモジュールはその旨を明記する。定理数は `theorem` / `lemma` 宣言の字面の数であり、種類分類（定義・計算・部品・主張）ではない。
 
-モジュール総数: 950（冒頭説明なし: 0）
+モジュール総数: 952（冒頭説明なし: 0）
 
 ## Cartan（32 モジュール）
 
@@ -300,7 +300,7 @@
 | `CFT/Junction/RootJunctionJump.lean` | 根幹の見直し 1:接合での「跳び」の診断 | 5 |
 | `CFT/Junction/SphericalJunction.lean` | α-III.9(Z23):Gauss–Codazzi 分解と接合の統一(球対称での定式化) | 5 |
 
-## Quantum（326 モジュール）
+## Quantum（328 モジュール）
 
 | パス | 冒頭説明（第1行） | 定理・補題数 |
 |---|---|---:|
@@ -569,8 +569,10 @@
 | `CFT/Quantum/SchwarzschildTemperature.lean` | 6-1 シュワルツシルト温度の導出（`BlackHoleThermodynamics.lean` の IX.21 の当てはめ） | 4 |
 | `CFT/Quantum/SechFourthIntegral.lean` | α-VI.8 の一部:インスタントンの作用に現れる積分 ∫_ℝ 2 sech⁴ x dx = 8/3 | 16 |
 | `CFT/Quantum/SecondLawPhaseTransitions.lean` | α-IX.31〜IX.34、XI.3:第二法則・エルゴード性・相転移・位相欠陥・捕捉面 | 8 |
+| `CFT/Quantum/SphericalJetRealization.lean` | 鍵 K1（共通の土台）：曲率の計算に使う微分の表が、実際の計量の成分の偏微分であること。 | 21 |
 | `CFT/Quantum/SphericalReductionAngleDensity.lean` | 球対称の縮約：角度積分と Φ = R² の形の密度の同定 | 4 |
 | `CFT/Quantum/SphericalReductionDerivation.lean` | 球対称の縮約の導出：体積要素、密度の角度依存性、角度積分、 | 15 |
+| `CFT/Quantum/SphericalReductionIntegral.lean` | 鍵 K1（IX.10）：球対称の縮約を、実際の関数の 4 重積分として証明する。 | 25 |
 | `CFT/Quantum/SpinCurvatureProduct.lean` | 3-2 積計量でのスピノル曲率の恒等式（モデルケース S³ × ℝ） | 14 |
 | `CFT/Quantum/SpinCurvatureS2.lean` | 3-2 積計量でのスピノル曲率の恒等式（S² × ℝ 版：首で使う積計量） | 24 |
 | `CFT/Quantum/SpinCurvatureS3.lean` | 3-1 定曲率でのスピノル曲率の恒等式（S³、丸い球面） | 6 |
