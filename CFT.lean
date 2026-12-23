@@ -569,10 +569,12 @@ import CFT.Quantum.RotatingNeckGeometry
 import CFT.Quantum.RotatingNeckHeadline
 import CFT.Quantum.RotatingNeckKerrNewman
 import CFT.Quantum.S3DiracEigenfunctions
+import CFT.Quantum.S3DiracHeadline
 import CFT.Quantum.S3DiracMatrices
 import CFT.Quantum.S3DiracOperator
 import CFT.Quantum.S3DiracReduction
 import CFT.Quantum.S3DiracSpectrum
+import CFT.Quantum.S3DiracTotalSpin
 import CFT.Quantum.S3FrameCalculus
 import CFT.Quantum.S3HaarMean
 import CFT.Quantum.S3LaplaceCompleteness

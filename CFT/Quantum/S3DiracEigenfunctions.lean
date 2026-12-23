@@ -10,7 +10,7 @@
 -/
 import CFT.Quantum.S3DiracOperator
 
-namespace CFT.S3Op -- 明示の固有関数
+namespace CFT.S3Op -- 明示の固有関数（K2）
 
 open Quaternion CFT.S3Dirac Matrix
 
@@ -315,13 +315,17 @@ noncomputable def tower (ζ : S3 → ℂ) (p : S3) : V4 := mk4 0 (ζ p) (-1 * ζ
 theorem tower_eq (ζ : S3 → ℂ) (p : S3) : tower ζ p = ζ p • CFT.AlphaV.singlet := by
   refine ext4 ?_ ?_ ?_ ?_
   · show 0 = ζ p * CFT.AlphaV.singlet (0, 0)
-    simp [CFT.AlphaV.singlet]
+    rw [sing00]
+    ring1
   · show ζ p = ζ p * CFT.AlphaV.singlet (0, 1)
-    simp [CFT.AlphaV.singlet]
+    rw [sing01]
+    ring1
   · show -1 * ζ p = ζ p * CFT.AlphaV.singlet (1, 0)
-    simp [CFT.AlphaV.singlet]
+    rw [sing10]
+    ring1
   · show 0 = ζ p * CFT.AlphaV.singlet (1, 1)
-    simp [CFT.AlphaV.singlet]
+    rw [sing11]
+    ring1
 
 /-- 補題（軽）：なめらか -/
 theorem tower_sm {ζ : S3 → ℂ} (h : Sm ζ) : Sm (tower ζ) := mk4_sm zero_sm h (Sm.cmul (-1) h) zero_sm

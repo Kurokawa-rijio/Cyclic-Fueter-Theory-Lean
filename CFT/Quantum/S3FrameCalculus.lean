@@ -16,7 +16,7 @@ import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
-namespace CFT.S3Op -- S³ の上の枠の微分
+namespace CFT.S3Op -- S³ の上の枠の微分（K2）
 
 open Quaternion CFT.S3Dirac
 

@@ -10,7 +10,7 @@
 import CFT.Quantum.S3DiracOperator
 import CFT.Quantum.S3LaplaceCompleteness
 
-namespace CFT.S3Op -- Dirac 作用素のスペクトル（2）
+namespace CFT.S3Op -- Dirac 作用素のスペクトル（K2）
 
 open Quaternion CFT.S3Dirac Matrix
 
@@ -45,7 +45,8 @@ theorem mean_nu0 {u v : S3 → ℂ} (hu : Sm u) (hv : Sm v) : mean (nu0 u v) = 0
     linear_combination (Xd 1 v p) * Complex.I_sq
   rw [e1, mean_add ((Sm.cmul _ (hu.xd 2)).add (Sm.cmul _ (hv.xd 0))).continuous (Sm.cmul _ (hv.xd 1)).continuous,
     mean_add (Sm.cmul _ (hu.xd 2)).continuous (Sm.cmul _ (hv.xd 0)).continuous, mean_cmul, mean_cmul, mean_cmul,
-    mean_Xd hu, mean_Xd hv, mean_Xd hv, mul_zero, mul_zero, mul_zero, add_zero, add_zero]
+    mean_Xd hu, mean_Xd hv, mean_Xd hv]
+  simp only [mul_zero, add_zero]
 
 /-- 補題（中）：mean (N(u, v)) = 0（下の成分） -/
 theorem mean_nu1 {u v : S3 → ℂ} (hu : Sm u) (hv : Sm v) : mean (nu1 u v) = 0 := by
@@ -55,7 +56,8 @@ theorem mean_nu1 {u v : S3 → ℂ} (hu : Sm u) (hv : Sm v) : mean (nu1 u v) = 0
     linear_combination (-Xd 1 u p) * Complex.I_sq
   rw [e1, mean_add ((Sm.cmul _ (hu.xd 0)).add (Sm.cmul _ (hu.xd 1))).continuous (Sm.cmul _ (hv.xd 2)).continuous,
     mean_add (Sm.cmul _ (hu.xd 0)).continuous (Sm.cmul _ (hu.xd 1)).continuous, mean_cmul, mean_cmul, mean_cmul,
-    mean_Xd hu, mean_Xd hu, mean_Xd hv, mul_zero, mul_zero, mul_zero, add_zero, add_zero]
+    mean_Xd hu, mean_Xd hu, mean_Xd hv]
+  simp only [mul_zero, add_zero]
 
 /-- 定理（重）：N(u, v) = (μ − 3/2)(u, v) で、μ がどの ±(n + 3/2) とも違えば u = v = 0 -/
 theorem nu_eigen_zero {u v : S3 → ℂ} (hu : Sm u) (hv : Sm v) (μ : ℂ) (h0 : ∀ p, nu0 u v p = (μ - 3 / 2) * u p)
@@ -273,19 +275,15 @@ theorem cap_zero_mode {ψ : S3 → V4} (h : Sm ψ) (hD : ∀ p, dirac (1 / 2) ψ
   obtain ⟨c, hc⟩ := cap_components (h.comp4 (0, 0)) (h.comp4 (1, 0)) (h.comp4 (0, 1)) (h.comp4 (1, 1)) c00 c10 c01 c11
   refine ⟨c, fun p => ?_⟩
   obtain ⟨k00, k01, k10, k11⟩ := hc p
-  have s00 : CFT.AlphaV.singlet (0, 0) = 0 := by simp [CFT.AlphaV.singlet]
-  have s01 : CFT.AlphaV.singlet (0, 1) = 1 := by simp [CFT.AlphaV.singlet]
-  have s10 : CFT.AlphaV.singlet (1, 0) = -1 := by simp [CFT.AlphaV.singlet]
-  have s11 : CFT.AlphaV.singlet (1, 1) = 0 := by simp [CFT.AlphaV.singlet]
   refine ext4 ?_ ?_ ?_ ?_
   · show ψ p (0, 0) = c * CFT.AlphaV.singlet (0, 0)
-    rw [s00, k00, mul_zero]
+    rw [sing00, k00, mul_zero]
   · show ψ p (0, 1) = c * CFT.AlphaV.singlet (0, 1)
-    rw [s01, k01, mul_one]
+    rw [sing01, k01, mul_one]
   · show ψ p (1, 0) = c * CFT.AlphaV.singlet (1, 0)
-    rw [s10, k10, mul_neg, mul_one]
+    rw [sing10, k10, mul_neg, mul_one]
   · show ψ p (1, 1) = c * CFT.AlphaV.singlet (1, 1)
-    rw [s11, k11, mul_zero]
+    rw [sing11, k11, mul_zero]
 
 /-- 帽子のゼロモード（定理・重）：なめらかな ψ について D_{1/2}ψ = 0 ⇔ ψ は定数の一重項 -/
 theorem cap_zero_mode_iff {ψ : S3 → V4} (h : Sm ψ) :
@@ -321,6 +319,7 @@ theorem zeroMode_finrank :
   refine finrank_span_singleton ?_
   intro h
   have k : CFT.AlphaV.singlet (0, 1) = 0 := congrFun (congrFun h (1 : S3)) (0, 1)
-  simp [CFT.AlphaV.singlet] at k
+  rw [sing01] at k
+  exact one_ne_zero k
 
 end CFT.S3Op

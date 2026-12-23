@@ -13,7 +13,7 @@ import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.MeasureTheory.Integral.SetIntegral
 import Mathlib.Analysis.Calculus.ParametricIntegral
 
-namespace CFT.S3Op -- S³ の上の不変な積分（2）
+namespace CFT.S3Op -- S³ の上の不変な積分（K2）
 
 open Quaternion CFT.S3Dirac MeasureTheory
 
@@ -22,6 +22,12 @@ local instance instMeasS3 : MeasurableSpace S3 := borel S3
 
 /-- 補題（軽）：Borel 空間 -/
 local instance instBorelS3 : BorelSpace S3 := ⟨rfl⟩
+
+/-- S³ は除法モノイド（群の構造から、定義） -/
+noncomputable local instance instDivS3 : DivisionMonoid S3 := instGroupS3.toDivisionMonoid
+
+/-- S³ の逆元は対合（群の構造から、定義） -/
+noncomputable local instance instInvS3 : InvolutiveInv S3 := instDivS3.toInvolutiveInv
 
 /-- S³ の Haar 測度（定義） -/
 noncomputable def hm : Measure S3 := Measure.haar
@@ -126,8 +132,8 @@ theorem eq_zero_of_mean {f : S3 → ℝ} (hc : Continuous f) (h0 : ∀ p, 0 ≤ 
   have h2 : (∫ g, f g⁻¹ ∂hm) = 0 := Complex.ofReal_eq_zero.mp h1
   have h3 : (fun g : S3 => f g⁻¹) =ᵐ[hm] 0 := (integral_eq_zero_iff_of_nonneg (fun g => h0 g⁻¹) hi).mp h2
   have h4 : (fun g : S3 => f g⁻¹) = 0 := (Continuous.ae_eq_iff_eq hm hc' continuous_zero).mp h3
-  have h5 := congrFun h4 p⁻¹
-  simpa using h5
+  have h5 : f (p⁻¹)⁻¹ = 0 := congrFun h4 p⁻¹
+  rwa [inv_inv] at h5
 
 /-- 補題（軽）：mean 1 ≠ 0 -/
 theorem mean_one_ne : mean (fun _ => 1) ≠ 0 := by

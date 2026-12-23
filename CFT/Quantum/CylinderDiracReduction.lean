@@ -18,7 +18,7 @@ import CFT.Quantum.S3DiracOperator
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
-namespace CFT.S3Op -- ℝ × S³ への帰着
+namespace CFT.S3Op -- ℝ × S³ への帰着（K2）
 
 open Quaternion CFT.S3Dirac Matrix CFT.FrameDirac CFT.LorentzDirac
 
@@ -171,14 +171,14 @@ theorem cyl_strc {q : ℍ[ℝ]} (h : q ≠ 0) :
   · unfold strc
     rw [hb, map_sum]
     refine Finset.sum_eq_zero fun c _ => ?_
-    rw [map_smul, cyl_dual h, dl_zero_succ, smul_zero]
+    rw [_root_.map_smul, cyl_dual h, dl_zero_succ, smul_zero]
   · unfold strc
     rw [hb, map_sum]
     have t := sum_dl k 1 (fun c => -(2 * eps a b c))
     rw [one_smul] at t
     rw [← t]
     refine Finset.sum_congr rfl fun c _ => ?_
-    rw [map_smul, cyl_dual h, dl_succ, smul_eq_mul, smul_eq_mul]
+    rw [_root_.map_smul, cyl_dual h, dl_succ, smul_eq_mul, smul_eq_mul]
     ring1
 
 /-- 定理（中）：接続の時間の成分は 0 -/
@@ -339,7 +339,7 @@ theorem slice_deriv {χ : ℍ[ℝ] → V4 × V4} {η : ℝ} {p : S3} (h : Differ
       (fderiv ℝ χ (Real.exp η • (p : ℍ[ℝ])) (fld a (Real.exp η • (p : ℍ[ℝ])))) 0 := by
   have h1 : HasDerivAt (fun t : ℝ => Real.exp η • ((p * ex a t : S3) : ℍ[ℝ])) (fld a (Real.exp η • (p : ℍ[ℝ]))) 0 := by
     have k := (ex_path a p 0).const_smul (Real.exp η)
-    rw [ex_zero, mul_one, ← map_smul] at k
+    rw [ex_zero, mul_one, ← _root_.map_smul] at k
     exact k
   have h2 : HasFDerivAt χ (fderiv ℝ χ (Real.exp η • (p : ℍ[ℝ]))) (Real.exp η • ((p * ex a 0 : S3) : ℍ[ℝ])) := by
     rw [ex_zero, mul_one]
@@ -429,7 +429,7 @@ theorem massless_dirac_iff (lam : ℍ[ℝ] → ℂ) {Ω : ℍ[ℝ] → ℝ} {χ 
     have k1 : -d1 + Complex.I • D1 = 0 := congrArg Prod.snd k
     constructor
     · rw [eq_neg_of_add_eq_zero_left k2, smul_neg, hI, neg_neg]
-    · rw [← neg_add_eq_zero.mp k1, hI]
+    · rw [neg_add_eq_zero.mp k1, hI]
   · rintro ⟨k2, k1⟩
     refine Prod.ext ?_ ?_
     · show d2 + Complex.I • D2 = 0
