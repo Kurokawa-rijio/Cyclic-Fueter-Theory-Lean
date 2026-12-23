@@ -519,6 +519,7 @@ import CFT.Quantum.RNExtremalDoubleZero
 import CFT.Quantum.RNExtremalNearHorizon
 import CFT.Quantum.RNHorizons
 import CFT.Quantum.RNLogDerivative
+import CFT.Quantum.ReducedActionShift
 import CFT.Quantum.ReducedDiracZeroModeAssembly
 import CFT.Quantum.ReducedNeckAssembly
 import CFT.Quantum.ReducedVariationConverse
@@ -8656,6 +8657,30 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.RNLogDeriv.rnLogDeriv_mul_sub_tendsto_two
 #print axioms CFT.RNLogDeriv.wedge_correspondence_rn_logDeriv
 #print axioms CFT.RNLogDeriv.wedge_correspondence_rn_logDeriv_extremal
+#print axioms CFT.ReducedAction.part_E0
+#print axioms CFT.ReducedAction.part_F0
+#print axioms CFT.ReducedAction.part_H0
+#print axioms CFT.ReducedAction.part_E1
+#print axioms CFT.ReducedAction.part_F1
+#print axioms CFT.ReducedAction.part_H1
+#print axioms CFT.ReducedAction.part_PT
+#print axioms CFT.ReducedAction.part_PX
+#print axioms CFT.ReducedAction.part_inv
+#print axioms CFT.ReducedAction.dginv_realized
+#print axioms CFT.ReducedAction.shift_first
+#print axioms CFT.ReducedAction.shift_second
+#print axioms CFT.ReducedAction.ginv_shift
+#print axioms CFT.ReducedAction.jet2F_shift
+#print axioms CFT.ReducedAction.alg_rho
+#print axioms CFT.ReducedAction.alg_box
+#print axioms CFT.ReducedAction.alg_grad
+#print axioms CFT.ReducedAction.scal4s_eq
+#print axioms CFT.ReducedAction.ymFsq_block
+#print axioms CFT.ReducedAction.det_block
+#print axioms CFT.ReducedAction.sqrt_det_shift
+#print axioms CFT.ReducedAction.alg_density
+#print axioms CFT.ReducedAction.fl_partials
+#print axioms CFT.ReducedAction.dens4s_eq
 #print axioms CFT.ReducedDiracZeroMode.sphericalMass_apply
 #print axioms CFT.ReducedDiracZeroMode.capMass_apply
 #print axioms CFT.ReducedDiracZeroMode.reducedDirac_sq
