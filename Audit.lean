@@ -317,6 +317,9 @@ import CFT.Quantum.DiracZeroModeAmplitude
 import CFT.Quantum.DyonNeckAttractor
 import CFT.Quantum.DyonYangMills
 import CFT.Quantum.EffectiveCouplingMatching
+import CFT.Quantum.EllipsoidCliffordAlgebra
+import CFT.Quantum.EllipsoidCliffordExistence
+import CFT.Quantum.EllipsoidShapeOperator
 import CFT.Quantum.EntropyAreaAssembly
 import CFT.Quantum.EntropyTemperatureMagneticAction
 import CFT.Quantum.EuclideanActionBoundary
@@ -390,6 +393,7 @@ import CFT.Quantum.MinisuperspaceEulerLagrange
 import CFT.Quantum.MinisuperspaceNeckAction
 import CFT.Quantum.MinisuperspaceVariation
 import CFT.Quantum.ModeTimeEvolution
+import CFT.Quantum.MomentumSpaceMetrics
 import CFT.Quantum.MonopoleDiracBase
 import CFT.Quantum.MonopoleDiracGauge
 import CFT.Quantum.MonopoleDiracOperator
@@ -6031,6 +6035,68 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.EffectiveCouplingMatching.betaTilde_candidate_drifts
 #print axioms CFT.EffectiveCouplingMatching.betaTilde_shift_iff
 #print axioms CFT.EffectiveCouplingMatching.matching_assembly
+#print axioms CFT.EllipsoidDirac.eq_of_two
+#print axioms CFT.EllipsoidDirac.frame_map
+#print axioms CFT.EllipsoidDirac.isTFrame_of_basis
+#print axioms CFT.EllipsoidDirac.frame_trace
+#print axioms CFT.EllipsoidDirac.trace_swap
+#print axioms CFT.EllipsoidDirac.cliff_sq
+#print axioms CFT.EllipsoidDirac.cliff_swap
+#print axioms CFT.EllipsoidDirac.cliff_orth
+#print axioms CFT.EllipsoidDirac.cliff_norm
+#print axioms CFT.EllipsoidDirac.double_trace
+#print axioms CFT.EllipsoidDirac.cliff_trace
+#print axioms CFT.EllipsoidDirac.dirac_square_algebra
+#print axioms CFT.EllipsoidDirac.cross_term
+#print axioms CFT.EllipsoidDirac.bochner_algebra
+#print axioms CFT.EllipsoidDirac.gamma_step
+#print axioms CFT.EllipsoidDirac.exists_gamma
+#print axioms CFT.EllipsoidDirac.mkGamma_apply
+#print axioms CFT.EllipsoidDirac.clm_rel
+#print axioms CFT.EllipsoidDirac.clm_symm
+#print axioms CFT.EllipsoidDirac.mkGamma_isCliff
+#print axioms CFT.EllipsoidDirac.exists_cliff
+#print axioms CFT.EllipsoidDirac.pr_apply
+#print axioms CFT.EllipsoidDirac.sh_apply
+#print axioms CFT.EllipsoidDirac.two_le
+#print axioms CFT.EllipsoidDirac.fderiv_quad
+#print axioms CFT.EllipsoidDirac.ell_ne
+#print axioms CFT.EllipsoidDirac.norm_nu
+#print axioms CFT.EllipsoidDirac.nu_self
+#print axioms CFT.EllipsoidDirac.nu_inner
+#print axioms CFT.EllipsoidDirac.nu_contDiffAt
+#print axioms CFT.EllipsoidDirac.nu_diff
+#print axioms CFT.EllipsoidDirac.eventually_ne
+#print axioms CFT.EllipsoidDirac.nu_dnu
+#print axioms CFT.EllipsoidDirac.fderiv_nu
+#print axioms CFT.EllipsoidDirac.nu_pr
+#print axioms CFT.EllipsoidDirac.pr_of_perp
+#print axioms CFT.EllipsoidDirac.pr_nu
+#print axioms CFT.EllipsoidDirac.pr_symm
+#print axioms CFT.EllipsoidDirac.sh_eq
+#print axioms CFT.EllipsoidDirac.nu_sh
+#print axioms CFT.EllipsoidDirac.sh_symm
+#print axioms CFT.EllipsoidDirac.sh_pr
+#print axioms CFT.EllipsoidDirac.sh_nu
+#print axioms CFT.EllipsoidDirac.sh_of_perp
+#print axioms CFT.EllipsoidDirac.sh_quad
+#print axioms CFT.EllipsoidDirac.sh_pos
+#print axioms CFT.EllipsoidDirac.fderiv_pr
+#print axioms CFT.EllipsoidDirac.pr_diff
+#print axioms CFT.EllipsoidDirac.pr_contDiffAt
+#print axioms CFT.EllipsoidDirac.nu_tf
+#print axioms CFT.EllipsoidDirac.tf_res
+#print axioms CFT.EllipsoidDirac.mc_diff
+#print axioms CFT.EllipsoidDirac.isCompact_ell
+#print axioms CFT.EllipsoidDirac.along
+#print axioms CFT.EllipsoidDirac.exists_curve
+#print axioms CFT.EllipsoidDirac.perp_of_nu
+#print axioms CFT.EllipsoidDirac.fderiv_tangent_eq
+#print axioms CFT.EllipsoidDirac.second_order
+#print axioms CFT.EllipsoidDirac.eventually_diff
+#print axioms CFT.EllipsoidDirac.fderiv_diff
+#print axioms CFT.EllipsoidDirac.fderiv_symm
+#print axioms CFT.EllipsoidDirac.max_second
 #print axioms CFT.GHY.log_saddlePartition
 #print axioms CFT.GHY.hasDerivAt_log_saddlePartition
 #print axioms CFT.GHY.entropyFromAction_eq_log_sub
@@ -7075,6 +7141,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ModeEvolution.unstableMode_deriv_hasDerivAt
 #print axioms CFT.ModeEvolution.unstableMode_secondDeriv
 #print axioms CFT.ModeEvolution.coshMode_ge_one
+#print axioms CFT.FrameDirac.ballMap_speed
+#print axioms CFT.FrameDirac.ballMap_metric
 #print axioms CFT.MonopoleDirac.em_add_left
 #print axioms CFT.MonopoleDirac.em_add_right
 #print axioms CFT.MonopoleDirac.em_zero_left
