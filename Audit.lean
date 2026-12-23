@@ -271,6 +271,7 @@ import CFT.Junction.SphericalJunction
 import CFT.Quantum.AffineQuantizationInnerProduct
 import CFT.Quantum.AlphaSectorL2Identification
 import CFT.Quantum.AmbientThroatDerivation
+import CFT.Quantum.AreaRadiusDAlembert
 import CFT.Quantum.AreaRadiusTraceSolution
 import CFT.Quantum.AreaRadiusWaveEquation
 import CFT.Quantum.BerryWignerConnectionDerivation
@@ -293,6 +294,7 @@ import CFT.Quantum.ConformalKillingBracket
 import CFT.Quantum.ConformalKillingClassification
 import CFT.Quantum.ConformalKillingGaugeAlgebra
 import CFT.Quantum.ConformalKillingSecondAngular
+import CFT.Quantum.ConformalTraceKey
 import CFT.Quantum.ConformalWignerGaugeAssembly
 import CFT.Quantum.DiracDecisionConsequences
 import CFT.Quantum.DiracEigenvalueIdentification
@@ -368,6 +370,7 @@ import CFT.Quantum.ModeTimeEvolution
 import CFT.Quantum.MonopoleZeroModes
 import CFT.Quantum.NeckDensityPhaseDegreeAssembly
 import CFT.Quantum.NeckExactAssembly
+import CFT.Quantum.NeckFieldSelection
 import CFT.Quantum.NeckInvariantConfiguration
 import CFT.Quantum.NeckQuantumStress
 import CFT.Quantum.NeckWDWReducedPhase
@@ -5213,6 +5216,23 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.AmbientThroat.throat_radius_identified
 #print axioms CFT.AmbientThroat.throat_first_integral
 #print axioms CFT.AmbientThroat.throat_sqrt_form
+#print axioms CFT.DAlembert.mem_strip
+#print axioms CFT.DAlembert.isOpen_strip
+#print axioms CFT.DAlembert.hasFDerivAt_of_C2
+#print axioms CFT.DAlembert.hasFDerivAt_fderiv_of_C2
+#print axioms CFT.DAlembert.mixed_symm
+#print axioms CFT.DAlembert.curve_deriv
+#print axioms CFT.DAlembert.curve_deriv2
+#print axioms CFT.DAlembert.null_transport
+#print axioms CFT.DAlembert.hasDerivAt_null_v
+#print axioms CFT.DAlembert.hasDerivAt_null_u
+#print axioms CFT.DAlembert.hasDerivAt_equator
+#print axioms CFT.DAlembert.equator_mem
+#print axioms CFT.DAlembert.null_deriv_eq
+#print axioms CFT.DAlembert.continuous_pU
+#print axioms CFT.DAlembert.dalembert_general
+#print axioms CFT.DAlembert.dalembert_pole_iff
+#print axioms CFT.DAlembert.const_eq_diff_imp_zero
 #print axioms CFT.AreaRadiusTrace.trace_eq_iff_wave
 #print axioms CFT.AreaRadiusTrace.omegaOf_trace
 #print axioms CFT.AreaRadiusTrace.omegaOf_radius_wave
@@ -5423,6 +5443,16 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ConformalKilling.exists_second_angular_component_not_excluded
 #print axioms CFT.ConformalKilling.actionOn4_eq_ck_of_theta_phi_indep
 #print axioms CFT.ConformalKilling.conformal_killing_second_angular_assembly
+#print axioms CFT.TraceKey.gInv_contract_g
+#print axioms CFT.TraceKey.trace_removed
+#print axioms CFT.TraceKey.scalar_zero_of_traceless
+#print axioms CFT.TraceKey.boxHat_explicit
+#print axioms CFT.TraceKey.areaR_second
+#print axioms CFT.TraceKey.wave_eq_neg_sin_box
+#print axioms CFT.TraceKey.scalar_zero_iff_box
+#print axioms CFT.TraceKey.scalar_zero_iff_wave
+#print axioms CFT.TraceKey.trace_equation
+#print axioms CFT.TraceKey.xv2_area_radius_headline
 #print axioms CFT.ConformalWignerGauge.conformal_correspondence_assembly
 #print axioms CFT.ConformalWignerGauge.conformal_kernel_iff
 #print axioms CFT.ConformalWignerGauge.wigner_holonomy_assembly
@@ -6535,6 +6565,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NeckExactAssembly.neck_exact_solution
 #print axioms CFT.NeckExactAssembly.neck_ricci_eigenvalues
 #print axioms CFT.NeckExactAssembly.neck_eym_components
+#print axioms CFT.NeckSelection.einstein_tt_const_radius
+#print axioms CFT.NeckSelection.field_selection
+#print axioms CFT.NeckSelection.xv7_neck_unique_from_field_equations
+#print axioms CFT.NeckSelection.neck_satisfies_selection
 #print axioms CFT.NeckInvariant.deltaOmega_xi0
 #print axioms CFT.NeckInvariant.deltaOmega_xi1
 #print axioms CFT.NeckInvariant.deltaOmega_xi2

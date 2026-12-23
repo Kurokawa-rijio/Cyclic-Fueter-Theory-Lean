@@ -2,7 +2,7 @@
 
 この一覧は `scripts/GenerateFileGuide.py` が現在のモジュール構成から生成する。各行の説明はそのモジュール冒頭のコメントの第1行であり、モジュール自身の主張の要約である。冒頭説明のないモジュールはその旨を明記する。定理数は `theorem` / `lemma` 宣言の字面の数であり、種類分類（定義・計算・部品・主張）ではない。
 
-モジュール総数: 938（冒頭説明なし: 0）
+モジュール総数: 941（冒頭説明なし: 0）
 
 ## Cartan（32 モジュール）
 
@@ -300,13 +300,14 @@
 | `CFT/Junction/RootJunctionJump.lean` | 根幹の見直し 1:接合での「跳び」の診断 | 5 |
 | `CFT/Junction/SphericalJunction.lean` | α-III.9(Z23):Gauss–Codazzi 分解と接合の統一(球対称での定式化) | 5 |
 
-## Quantum（314 モジュール）
+## Quantum（317 モジュール）
 
 | パス | 冒頭説明（第1行） | 定理・補題数 |
 |---|---|---:|
 | `CFT/Quantum/AffineQuantizationInnerProduct.lean` | α-VI.6 (Z35):物理的な内積を、実の Dirac 観測量が自己共役になる条件(Ashtekar の reality conditions)から決める | 5 |
 | `CFT/Quantum/AlphaSectorL2Identification.lean` | 位相和・α セクターと L²(ℝ, dK) の同定に向けた一段。 | 31 |
 | `CFT/Quantum/AmbientThroatDerivation.lean` | 外部依存 C-9・B-3 の自前化 | 13 |
+| `CFT/Quantum/AreaRadiusDAlembert.lean` | 鍵 K1（XV.2）：面積半径の波動方程式の一般解（d'Alembert）。 | 17 |
 | `CFT/Quantum/AreaRadiusTraceSolution.lean` | 面積半径 r = Ω sin χ の波動方程式とトレースの方程式の同値、および | 6 |
 | `CFT/Quantum/AreaRadiusWaveEquation.lean` | 面積半径 r = Ωsinχ の波動方程式。 | 3 |
 | `CFT/Quantum/BerryWignerConnectionDerivation.lean` | Berry 接続と Wigner 接続の形の導出：枠から接続係数へ。 | 29 |
@@ -329,6 +330,7 @@
 | `CFT/Quantum/ConformalKillingClassification.lean` | 球対称な共形 Killing ベクトル場の分類。 | 13 |
 | `CFT/Quantum/ConformalKillingGaugeAlgebra.lean` | 球対称な共形 Killing ベクトル場と、そのゲージ代数。 | 14 |
 | `CFT/Quantum/ConformalKillingSecondAngular.lean` | 第 2 の角成分を含む分類と、無限小の回転不変性からの導出。 | 19 |
+| `CFT/Quantum/ConformalTraceKey.lean` | 鍵 K1（XV.1・XV.2）：トレースの方程式を実際の関数 Ω(η, χ) につなぐ。 | 10 |
 | `CFT/Quantum/ConformalWignerGaugeAssembly.lean` | 共形対応、Wigner 輸送、接続のゲージ同値の組立て | 5 |
 | `CFT/Quantum/DiracDecisionConsequences.lean` | 基本表現ディラック場 1 味・質量ゼロの定義から従う帰結の組立て | 29 |
 | `CFT/Quantum/DiracEigenvalueIdentification.lean` | 単極子のゼロモードと帽子の Dirac 固有値の同定の推論段 | 14 |
@@ -404,6 +406,7 @@
 | `CFT/Quantum/MonopoleZeroModes.lean` | 補強:α-VII.7(Z28-f)単位 S² 上の単極子のゼロモード | 8 |
 | `CFT/Quantum/NeckDensityPhaseDegreeAssembly.lean` | 首の揺らぎ・状態密度・相の比較・はりねずみの次数の組立て | 6 |
 | `CFT/Quantum/NeckExactAssembly.lean` | 首 Φ = ℓ² の厳密解と 4 次元の Einstein 方程式の組立て | 3 |
+| `CFT/Quantum/NeckFieldSelection.lean` | 鍵 K1（XV.7）：不変性に場の方程式を足すと、首がただ一つに決まる。 | 4 |
 | `CFT/Quantum/NeckInvariantConfiguration.lean` | 不変な配位の分類：生成子の作用から不変性の式を導く | 14 |
 | `CFT/Quantum/NeckQuantumStress.lean` | α-V.7-N:首 AdS₂ × S² の上の共形場の量子応力とその反作用 | 11 |
 | `CFT/Quantum/NeckWDWReducedPhase.lean` | α-VI 重力と量子重力(Z33, Z35, Z37, U21′ 監査) | 9 |
