@@ -10,7 +10,7 @@
 -/
 import CFT.Quantum.MonopoleZeroModes
 
-namespace CFT.MonopoleDirac -- VII.7
+namespace CFT.MonopoleDirac -- VII.7 部品 1
 
 open Real Set
 
