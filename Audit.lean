@@ -388,6 +388,7 @@ import CFT.Quantum.KappaMeronZeroPoint
 import CFT.Quantum.LeftInvariantFrame
 import CFT.Quantum.LiftingSteps
 import CFT.Quantum.LongNeckSchwarzianAssembly
+import CFT.Quantum.LorentzFrameDirac
 import CFT.Quantum.MagneticCanonicalWeights
 import CFT.Quantum.MagneticChargeThermo
 import CFT.Quantum.MagneticPhaseSelection
@@ -569,7 +570,14 @@ import CFT.Quantum.RotatingNeckCurvature
 import CFT.Quantum.RotatingNeckGeometry
 import CFT.Quantum.RotatingNeckHeadline
 import CFT.Quantum.RotatingNeckKerrNewman
+import CFT.Quantum.S3DiracEigenfunctions
+import CFT.Quantum.S3DiracMatrices
+import CFT.Quantum.S3DiracOperator
 import CFT.Quantum.S3DiracReduction
+import CFT.Quantum.S3DiracSpectrum
+import CFT.Quantum.S3FrameCalculus
+import CFT.Quantum.S3HaarMean
+import CFT.Quantum.S3LaplaceCompleteness
 import CFT.Quantum.S3YangMillsPartitionFunction
 import CFT.Quantum.S9DiracPerturbation
 import CFT.Quantum.SchwarzianDensityEnsembles
@@ -7110,6 +7118,16 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.LongNeckSchwarzian.schwarzian_first_law
 #print axioms CFT.LongNeckSchwarzian.schwarzian_energy_strictMono_pairwise
 #print axioms CFT.LongNeckSchwarzian.long_neck_schwarzian_assembly
+#print axioms CFT.LorentzDirac.lconn_antisymm
+#print axioms CFT.LorentzDirac.lconn_torsion_free
+#print axioms CFT.LorentzDirac.s_dl
+#print axioms CFT.LorentzDirac.lconn_rescale
+#print axioms CFT.LorentzDirac.lgamma_sq
+#print axioms CFT.LorentzDirac.lgamma_sandwich
+#print axioms CFT.LorentzDirac.lgamma_triple
+#print axioms CFT.LorentzDirac.ldirac_rescale
+#print axioms CFT.LorentzDirac.ldirac_smul
+#print axioms CFT.LorentzDirac.ldirac_conformal
 #print axioms CFT.MagneticCanonical.magnetic_action_eq_beta_free_energy
 #print axioms CFT.MagneticCanonical.small_branch_canonical_weight_gt
 #print axioms CFT.MagneticCanonical.free_energy_global_min
@@ -9755,6 +9773,80 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.RotatingNeck.kn_density
 #print axioms CFT.RotatingNeck.knW_deriv
 #print axioms CFT.RotatingNeck.kn_maxwell
+#print axioms CFT.S3Op.cof_sm
+#print axioms CFT.S3Op.cof_eq
+#print axioms CFT.S3Op.Xd_cof
+#print axioms CFT.S3Op.zf_sm
+#print axioms CFT.S3Op.wf_sm
+#print axioms CFT.S3Op.cof_neg
+#print axioms CFT.S3Op.e_table
+#print axioms CFT.S3Op.Xd_zf
+#print axioms CFT.S3Op.Xd_wf
+#print axioms CFT.S3Op.X0z
+#print axioms CFT.S3Op.X1z
+#print axioms CFT.S3Op.X2z
+#print axioms CFT.S3Op.X0w
+#print axioms CFT.S3Op.X1w
+#print axioms CFT.S3Op.X2w
+#print axioms CFT.S3Op.zf_one
+#print axioms CFT.S3Op.X2zn
+#print axioms CFT.S3Op.X01zn
+#print axioms CFT.S3Op.mk4_sm
+#print axioms CFT.S3Op.zero_sm
+#print axioms CFT.S3Op.psiPlus_sm
+#print axioms CFT.S3Op.psiMinus_sm
+#print axioms CFT.S3Op.free_plus
+#print axioms CFT.S3Op.free_minus
+#print axioms CFT.S3Op.psi_ne
+#print axioms CFT.S3Op.dirac_sm
+#print axioms CFT.S3Op.dm_lin
+#print axioms CFT.S3Op.dirac_lin
+#print axioms CFT.S3Op.tower_eq
+#print axioms CFT.S3Op.tower_sm
+#print axioms CFT.S3Op.cap_sq_singlet
+#print axioms CFT.S3Op.cap_half_block
+#print axioms CFT.S3Op.lap_zf
+#print axioms CFT.S3Op.sgm0
+#print axioms CFT.S3Op.sgm1
+#print axioms CFT.S3Op.sgm2
+#print axioms CFT.S3Op.tam0
+#print axioms CFT.S3Op.tam1
+#print axioms CFT.S3Op.tam2
+#print axioms CFT.S3Op.ext4
+#print axioms CFT.S3Op.dm00
+#print axioms CFT.S3Op.dm01
+#print axioms CFT.S3Op.dm10
+#print axioms CFT.S3Op.dm11
+#print axioms CFT.S3Op.dm_eq
+#print axioms CFT.S3Op.spin_term_act
+#print axioms CFT.S3Op.sgm_clifford
+#print axioms CFT.S3Op.sgmR_apply
+#print axioms CFT.S3Op.gam_zero
+#print axioms CFT.S3Op.gam_succ
+#print axioms CFT.S3Op.sgn_sq
+#print axioms CFT.S3Op.dl_succ
+#print axioms CFT.S3Op.gam_clifford
+#print axioms CFT.S3Op.dirac_eq_K
+#print axioms CFT.S3Op.Sm.comp4
+#print axioms CFT.S3Op.Xd_comp4
+#print axioms CFT.S3Op.Sm.of4
+#print axioms CFT.S3Op.dirac00
+#print axioms CFT.S3Op.dirac01
+#print axioms CFT.S3Op.dirac10
+#print axioms CFT.S3Op.dirac11
+#print axioms CFT.S3Op.comm01
+#print axioms CFT.S3Op.comm12
+#print axioms CFT.S3Op.comm20
+#print axioms CFT.S3Op.Kop_commutator
+#print axioms CFT.S3Op.nu0_sm
+#print axioms CFT.S3Op.nu1_sm
+#print axioms CFT.S3Op.Xd_nu0
+#print axioms CFT.S3Op.Xd_nu1
+#print axioms CFT.S3Op.nu_sq0
+#print axioms CFT.S3Op.nu_sq1
+#print axioms CFT.S3Op.nu0_lin
+#print axioms CFT.S3Op.nu1_lin
+#print axioms CFT.S3Op.dirac_singlet
 #print axioms CFT.S3Dirac.lie_bracket
 #print axioms CFT.S3Dirac.koszul
 #print axioms CFT.S3Dirac.spin_term
@@ -9770,6 +9862,78 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.S3Dirac.level_of
 #print axioms CFT.S3Dirac.decomp
 #print axioms CFT.S3Dirac.reduced_dirac_spectrum
+#print axioms CFT.S3Op.lap_of_nu
+#print axioms CFT.S3Op.mean_nu0
+#print axioms CFT.S3Op.mean_nu1
+#print axioms CFT.S3Op.nu_eigen_zero
+#print axioms CFT.S3Op.free_eigenvalue
+#print axioms CFT.S3Op.Xd_of_const
+#print axioms CFT.S3Op.cap_components
+#print axioms CFT.S3Op.cap_zero_mode
+#print axioms CFT.S3Op.cap_zero_mode_iff
+#print axioms CFT.S3Op.zeroMode_iff_mem_span
+#print axioms CFT.S3Op.zeroMode_finrank
+#print axioms CFT.S3Op.one_le_smo
+#print axioms CFT.S3Op.e_sq
+#print axioms CFT.S3Op.norm_eq_one_of
+#print axioms CFT.S3Op.S3_sq
+#print axioms CFT.S3Op.ex_norm
+#print axioms CFT.S3Op.ex_zero
+#print axioms CFT.S3Op.fld_apply
+#print axioms CFT.S3Op.ex_path
+#print axioms CFT.S3Op.path_deriv
+#print axioms CFT.S3Op.Xd_eq
+#print axioms CFT.S3Op.Sm.path
+#print axioms CFT.S3Op.Sm.at0
+#print axioms CFT.S3Op.contDiff_fld
+#print axioms CFT.S3Op.Sm.xd
+#print axioms CFT.S3Op.Sm.continuous
+#print axioms CFT.S3Op.Sm.clm
+#print axioms CFT.S3Op.Xd_clm
+#print axioms CFT.S3Op.Sm.const
+#print axioms CFT.S3Op.Xd_const
+#print axioms CFT.S3Op.Xd_lin
+#print axioms CFT.S3Op.Sm.lin
+#print axioms CFT.S3Op.Sm.add
+#print axioms CFT.S3Op.Xd_add
+#print axioms CFT.S3Op.Xd_commutator
+#print axioms CFT.S3Op.Sm.mul
+#print axioms CFT.S3Op.Xd_mul
+#print axioms CFT.S3Op.Sm.cmul
+#print axioms CFT.S3Op.Xd_cmul
+#print axioms CFT.S3Op.Sm.pow
+#print axioms CFT.S3Op.Xd_pow_succ
+#print axioms CFT.S3Op.intble
+#print axioms CFT.S3Op.intble_inv
+#print axioms CFT.S3Op.mean_add
+#print axioms CFT.S3Op.mean_cmul
+#print axioms CFT.S3Op.mean_right
+#print axioms CFT.S3Op.mean_bound
+#print axioms CFT.S3Op.mean_Xd
+#print axioms CFT.S3Op.mean_ibp
+#print axioms CFT.S3Op.mean_lap
+#print axioms CFT.S3Op.eq_zero_of_mean
+#print axioms CFT.S3Op.mean_one_ne
+#print axioms CFT.S3Op.inner_comp
+#print axioms CFT.S3Op.ln_eq
+#print axioms CFT.S3Op.ln_sm
+#print axioms CFT.S3Op.inner_fld
+#print axioms CFT.S3Op.Xd_ln
+#print axioms CFT.S3Op.Xd_ln2
+#print axioms CFT.S3Op.inner_parseval
+#print axioms CFT.S3Op.ln_parseval
+#print axioms CFT.S3Op.lap_ln_pow
+#print axioms CFT.S3Op.lap_ln
+#print axioms CFT.S3Op.lap_const
+#print axioms CFT.S3Op.moments_zero
+#print axioms CFT.S3Op.exp_eval
+#print axioms CFT.S3Op.mem_expM
+#print axioms CFT.S3Op.expA_separates
+#print axioms CFT.S3Op.pair_cont
+#print axioms CFT.S3Op.pairing_continuous
+#print axioms CFT.S3Op.eq_zero_of_moments
+#print axioms CFT.S3Op.lap_eigen_zero
+#print axioms CFT.S3Op.const_of_lap_zero
 #print axioms CFT.S3Partition.partition_function_of_degeneracy
 #print axioms CFT.S3Partition.partition_function_tsum
 #print axioms CFT.S3Partition.partition_function_eq_one_iff
