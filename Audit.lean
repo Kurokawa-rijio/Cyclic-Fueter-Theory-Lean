@@ -558,6 +558,8 @@ import CFT.Quantum.TolmanEhrenfestComponentForm
 import CFT.Quantum.TolmanEhrenfestDerivation
 import CFT.Quantum.TraceAnomalyFRWDensity
 import CFT.Quantum.TwoBetaIdentity
+import CFT.Quantum.UniformEinsteinYangMills
+import CFT.Quantum.UniformSphaleron
 import CFT.Quantum.UnstartedLayersAssembly
 import CFT.Quantum.V2LevelsAssembly
 import CFT.Quantum.WDWAffineVariable
@@ -9186,6 +9188,29 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.TwoBeta.g_sq_of_betaQ_pi_half
 #print axioms CFT.TwoBeta.br_matching_incompatible
 #print axioms CFT.TwoBeta.g_sq_eq_of_betaQ
+#print axioms CFT.UniformEYM.dd_uA
+#print axioms CFT.UniformEYM.uF_eq
+#print axioms CFT.UniformEYM.raise_eq
+#print axioms CFT.UniformEYM.uY_eq
+#print axioms CFT.UniformEYM.uR_eq
+#print axioms CFT.UniformEYM.orth_split
+#print axioms CFT.UniformEYM.dotF0
+#print axioms CFT.UniformEYM.dotF1
+#print axioms CFT.UniformEYM.dotF2
+#print axioms CFT.UniformEYM.dotF3
+#print axioms CFT.UniformEYM.ymK_uniform
+#print axioms CFT.UniformEYM.ymT_uniform
+#print axioms CFT.UniformEYM.liftO_partials
+#print axioms CFT.UniformEYM.einstein_uniform
+#print axioms CFT.UniformEYM.alg_uniform
+#print axioms CFT.UniformEYM.uniform_eym_iff
+#print axioms CFT.UniformEYM.energy_const
+#print axioms CFT.UniformEYM.omega_solution
+#print axioms CFT.UniformEYM.linearized_rate
+#print axioms CFT.UniformEYM.linear_solutions
+#print axioms CFT.UniformEYM.growth_bounds
+#print axioms CFT.UniformEYM.cap_uniform
+#print axioms CFT.UniformEYM.x11b_headline
 #print axioms CFT.UnstartedLayers.quad_form_completion
 #print axioms CFT.UnstartedLayers.quad_form_pos_iff
 #print axioms CFT.UnstartedLayers.quad_form_neg_iff

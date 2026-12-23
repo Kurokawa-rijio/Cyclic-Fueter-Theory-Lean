@@ -11,6 +11,7 @@
   文献との対応：左不変形式の構造方程式（Maurer–Cartan）。ここでは座標の計算だけで示し、群の一般論は使わない。
 -/
 import CFT.Quantum.YangMillsAnsatzStress
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 namespace CFT.UniformEYM
 

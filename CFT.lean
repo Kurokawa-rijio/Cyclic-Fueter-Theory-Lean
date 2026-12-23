@@ -555,6 +555,8 @@ import CFT.Quantum.TolmanEhrenfestComponentForm
 import CFT.Quantum.TolmanEhrenfestDerivation
 import CFT.Quantum.TraceAnomalyFRWDensity
 import CFT.Quantum.TwoBetaIdentity
+import CFT.Quantum.UniformEinsteinYangMills
+import CFT.Quantum.UniformSphaleron
 import CFT.Quantum.UnstartedLayersAssembly
 import CFT.Quantum.V2LevelsAssembly
 import CFT.Quantum.WDWAffineVariable
