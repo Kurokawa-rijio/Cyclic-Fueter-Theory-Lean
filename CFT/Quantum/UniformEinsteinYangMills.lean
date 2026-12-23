@@ -568,9 +568,10 @@ theorem ymK_uniform (h : Fin 4 → ℝ) (K F1 : ℝ) (e : Fin 3 → Fin 3 → �
     exact Finset.sum_congr rfl fun a _ => mul_assoc _ _ _
   rw [ymK_diag, Finset.sum_comm, Finset.sum_congr rfl fun k _ => hk k]
   by_cases hij : i = j
-  · rw [if_pos hij, if_pos hij]
-  · rw [if_neg hij, if_neg hij]
-    exact Finset.sum_eq_zero fun k _ => mul_zero _
+  · rw [if_pos hij]
+    exact Finset.sum_congr rfl fun k _ => by rw [if_pos hij]
+  · rw [if_neg hij]
+    exact Finset.sum_eq_zero fun k _ => by rw [if_neg hij, mul_zero]
 
 /-- 応力の対角成分（定義）：T_ηη = (3/2)P/Ω²、T_χχ = P/(2Ω²)、T_θθ = S²T_χχ、T_φφ = S²s²T_χχ、P = f′² + K² -/
 noncomputable def uT (O S s K F1 : ℝ) : Fin 4 → ℝ :=

@@ -13,7 +13,7 @@
 import CFT.Quantum.YangMillsAnsatzStress
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
-namespace CFT.UniformEYM
+namespace CFT.UniformEYM -- 一様な Einstein–Yang–Mills
 
 open Real CFT.YMAnsatz
 
