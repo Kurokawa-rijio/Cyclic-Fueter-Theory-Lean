@@ -16,7 +16,7 @@ import Mathlib.Analysis.Fourier.AddCircle
 import Mathlib.MeasureTheory.Integral.DivergenceTheorem
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 
-namespace CFT.MonopoleDirac -- 成分の方程式の解析
+namespace CFT.MonopoleDirac -- VII.7 部品 4
 
 open Real Set MeasureTheory
 

@@ -15,7 +15,7 @@ import CFT.Quantum.EllipsoidShapeOperator
 import CFT.Unification.GaugeStandardEmbedding
 import Mathlib.Analysis.InnerProductSpace.Spectrum
 
-namespace CFT.EllipsoidDirac -- Gauss 方程式
+namespace CFT.EllipsoidDirac -- Gauss 方程式とスカラー曲率
 
 open Finset Filter Topology
 

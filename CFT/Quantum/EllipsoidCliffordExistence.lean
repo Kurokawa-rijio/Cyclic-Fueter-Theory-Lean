@@ -9,7 +9,7 @@ import CFT.Quantum.EllipsoidCliffordAlgebra
 import Mathlib.Analysis.CStarAlgebra.Matrix
 import Mathlib.Data.Matrix.Block
 
-namespace CFT.EllipsoidDirac -- 表現の存在
+namespace CFT.EllipsoidDirac -- Clifford 表現の存在
 
 open Finset Matrix
 
