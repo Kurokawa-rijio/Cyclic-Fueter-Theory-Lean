@@ -15,7 +15,7 @@
 -/
 import CFT.Quantum.ConformalDiracFrame
 
-namespace CFT.LorentzDirac -- 一般の符号の枠の Dirac 作用素（2）
+namespace CFT.LorentzDirac -- 一般の符号の枠の Dirac 作用素（3）
 
 open Finset CFT.FrameDirac
 

@@ -9,7 +9,7 @@
 import CFT.Quantum.S3DiracReduction
 import CFT.Quantum.LorentzFrameDirac
 
-namespace CFT.S3Op -- スピノルの行列
+namespace CFT.S3Op -- スピノルの行列（3）
 
 open Matrix CFT.S3Dirac CFT.AlphaV CFT.FrameDirac
 

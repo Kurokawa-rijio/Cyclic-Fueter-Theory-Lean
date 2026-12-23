@@ -11,7 +11,7 @@
 import CFT.Quantum.S3FrameCalculus
 import CFT.Quantum.S3DiracMatrices
 
-namespace CFT.S3Op -- S³ の上の Dirac 作用素（2）
+namespace CFT.S3Op -- S³ の上の Dirac 作用素（3）
 
 open Quaternion CFT.S3Dirac Matrix
 
@@ -214,15 +214,39 @@ theorem nu1_lin {u v u' v' : S3 → ℂ} (hu : Sm u) (hv : Sm v) (hu' : Sm u') (
 
 /-! ### 定数の断面の上 -/
 
+/-- 計算（軽）：一重項の成分 (0, 0) -/
+theorem sing00 : CFT.AlphaV.singlet (0, 0) = 0 := by
+  show (if ((0 : Fin 2), (0 : Fin 2)) = (0, 1) then (1 : ℂ) else if ((0 : Fin 2), (0 : Fin 2)) = (1, 0) then -1 else 0) = 0
+  rw [if_neg (by decide), if_neg (by decide)]
+
+/-- 計算（軽）：一重項の成分 (0, 1) -/
+theorem sing01 : CFT.AlphaV.singlet (0, 1) = 1 := by
+  show (if ((0 : Fin 2), (1 : Fin 2)) = (0, 1) then (1 : ℂ) else if ((0 : Fin 2), (1 : Fin 2)) = (1, 0) then -1 else 0) = 1
+  rw [if_pos rfl]
+
+/-- 計算（軽）：一重項の成分 (1, 0) -/
+theorem sing10 : CFT.AlphaV.singlet (1, 0) = -1 := by
+  show (if ((1 : Fin 2), (0 : Fin 2)) = (0, 1) then (1 : ℂ) else if ((1 : Fin 2), (0 : Fin 2)) = (1, 0) then -1 else 0) = -1
+  rw [if_neg (by decide), if_pos rfl]
+
+/-- 計算（軽）：一重項の成分 (1, 1) -/
+theorem sing11 : CFT.AlphaV.singlet (1, 1) = 0 := by
+  show (if ((1 : Fin 2), (1 : Fin 2)) = (0, 1) then (1 : ℂ) else if ((1 : Fin 2), (1 : Fin 2)) = (1, 0) then -1 else 0) = 0
+  rw [if_neg (by decide), if_neg (by decide)]
+
 /-- 定理（中）：左不変な一重項（ヘッジホッグ、K = 0）は固有値 3/2 − 3λ の固有関数 -/
 theorem dirac_singlet (lam c : ℂ) (p : S3) :
     dirac lam (fun _ => c • CFT.AlphaV.singlet) p = (3 / 2 - 3 * lam) • (c • CFT.AlphaV.singlet) := by
   have hs : Sm fun _ : S3 => c • CFT.AlphaV.singlet := Sm.const _
   have z : ∀ (a : Fin 3) (z : ℂ), Xd a (fun _ : S3 => z) p = 0 := fun a z => Xd_const z a p
-  have s00 : (c • CFT.AlphaV.singlet) (0, 0) = 0 := by simp [CFT.AlphaV.singlet]
-  have s01 : (c • CFT.AlphaV.singlet) (0, 1) = c := by simp [CFT.AlphaV.singlet]
-  have s10 : (c • CFT.AlphaV.singlet) (1, 0) = -c := by simp [CFT.AlphaV.singlet]
-  have s11 : (c • CFT.AlphaV.singlet) (1, 1) = 0 := by simp [CFT.AlphaV.singlet]
+  have s00 : (c • CFT.AlphaV.singlet) (0, 0) = 0 := by
+    rw [Pi.smul_apply, sing00, smul_zero]
+  have s01 : (c • CFT.AlphaV.singlet) (0, 1) = c := by
+    rw [Pi.smul_apply, sing01, smul_eq_mul, mul_one]
+  have s10 : (c • CFT.AlphaV.singlet) (1, 0) = -c := by
+    rw [Pi.smul_apply, sing10, smul_eq_mul, mul_neg, mul_one]
+  have s11 : (c • CFT.AlphaV.singlet) (1, 1) = 0 := by
+    rw [Pi.smul_apply, sing11, smul_zero]
   refine ext4 ?_ ?_ ?_ ?_
   · rw [dirac00 lam hs, Pi.smul_apply (3 / 2 - 3 * lam), s00, s10]
     unfold nu0

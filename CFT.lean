@@ -573,6 +573,7 @@ import CFT.Quantum.S3DiracMatrices
 import CFT.Quantum.S3DiracOperator
 import CFT.Quantum.S3DiracReduction
 import CFT.Quantum.S3DiracSpectrum
+import CFT.Quantum.S3DiracTotalSpin
 import CFT.Quantum.S3FrameCalculus
 import CFT.Quantum.S3HaarMean
 import CFT.Quantum.S3LaplaceCompleteness
