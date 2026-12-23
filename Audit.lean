@@ -539,6 +539,7 @@ import CFT.Quantum.SpinStatisticsLocality
 import CFT.Quantum.Stage1QuantizationRules
 import CFT.Quantum.Stage4GeometryProofs
 import CFT.Quantum.StationaryPhaseConditions
+import CFT.Quantum.SuperpositionNoGo
 import CFT.Quantum.ThetaZeroConsequences
 import CFT.Quantum.ThetaZeroDefinition
 import CFT.Quantum.TolmanEhrenfestComponentForm
@@ -8860,6 +8861,23 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Semi.Cmin_ge
 #print axioms CFT.Semi.support_condition
 #print axioms CFT.Semi.stationary_point
+#print axioms CFT.Superposition.supO_C2
+#print axioms CFT.Superposition.supO_partials
+#print axioms CFT.Superposition.rel_M
+#print axioms CFT.Superposition.rel_X
+#print axioms CFT.Superposition.rel_P
+#print axioms CFT.Superposition.square_relation
+#print axioms CFT.Superposition.cubic_relation
+#print axioms CFT.Superposition.linear_relation
+#print axioms CFT.Superposition.relations_of_eym
+#print axioms CFT.Superposition.derivative_relations
+#print axioms CFT.Superposition.exists_sin_ne_zero
+#print axioms CFT.Superposition.exists_cos_ne_zero
+#print axioms CFT.Superposition.forced_relations
+#print axioms CFT.Superposition.no_superposition
+#print axioms CFT.Superposition.null_component_algebra
+#print axioms CFT.Superposition.violates_null_energy
+#print axioms CFT.Superposition.xiv8_superposition_headline
 #print axioms CFT.ThetaZeroConsequences.half_period_phase_eq_one_iff
 #print axioms CFT.ThetaZeroConsequences.c0_not_unique
 #print axioms CFT.ThetaZeroConsequences.shift_by_two_same_sector
