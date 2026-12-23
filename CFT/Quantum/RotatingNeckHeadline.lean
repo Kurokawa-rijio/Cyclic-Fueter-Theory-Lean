@@ -11,7 +11,7 @@
       軸に沿って一定で 4π(Q² + 2a²) ≥ 4πQ²、等号は a = 0。a ≠ 0 では断面は丸くない。
 
   注意：(3) の W_u² の係数は、丸くない断面では cosh 2β が掛かる（β = 0 で `gen_focusing` の 2l²/r）。
-  軸対称でない断面の首を禁じる剛性の定理は、ここでは扱わない（外部の入力）。
+  軸対称でない断面の首を禁じる剛性の定理は、ここでは扱わない（外部の入力のまま）。
 -/
 import CFT.Quantum.NullSplitDecomposition
 import CFT.Quantum.NullSplitRaychaudhuri

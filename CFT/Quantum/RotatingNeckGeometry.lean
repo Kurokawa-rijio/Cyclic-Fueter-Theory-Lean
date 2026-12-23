@@ -1,7 +1,7 @@
 /-
   鍵 C の続き（XV.24）：回転する首の断面の面積と丸さ、a = 0 の極限、極限 Kerr–Newman 解との同定。
 
-  * `sec_area`：断面（t, ρ 一定）の面積は t, ρ によらず 4π(Q² + 2a²)。面積密度 √(ΣΓ) = B sin θ を積分する（r₀ > 0）。
+  * `sec_area`：断面（t, ρ 一定）の面積は t, ρ によらず 4π(Q² + 2a²)。面積密度 √(ΣΓ) = B sin θ を積分する（仮定：r₀ > 0）。
   * `sec_gauss`：断面の Gauss 曲率は K = B(r₀² − 3a²cos²θ)/Σ³。`sec_gauss_const_iff`：K が一定 ⇔ a = 0。
   * `kn_round`：a = 0 では AdS₂ × S²（どちらも半径 |Q|）に戻る。
   * `kn_limit`：極限 Kerr–Newman 計量（Boyer–Lindquist 座標、M² = a² + Q²）を

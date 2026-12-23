@@ -29,7 +29,7 @@ noncomputable def emT (gm gi F : Fin 4 → Fin 4 → ℝ) (i j : Fin 4) : ℝ :=
 
 /-- 場の強さの表（定義）：F_ρt = e、F_θt = khρ、F_θφ = h -/
 def fTab (e h k r : ℝ) : Fin 4 → Fin 4 → ℝ :=
-  ![![0, -e, -h*k*r, 0], ![e, 0, 0, 0], ![h*k*r, 0, 0, h], ![0, 0, -h, 0]]
+  ![![0, -e, -k*h*r, 0], ![e, 0, 0, 0], ![k*h*r, 0, 0, h], ![0, 0, -h, 0]]
 
 theorem fTab_00 (e h k r : ℝ) : fTab e h k r 0 0 = 0 := rfl
 theorem fTab_01 (e h k r : ℝ) : fTab e h k r 0 1 = -e := rfl
@@ -688,8 +688,12 @@ noncomputable def maxwellDiv (vol : (Fin 4 → ℝ) → ℝ) (gi : (Fin 4 → �
 /-- 補題（中）：`sblk` の行列式 -/
 theorem det_sblk (a b c d e : ℝ) :
     Matrix.det (Matrix.of (sblk a b c d e)) = c * d * (a * e - b * b) := by
-  simp [Matrix.det_succ_row_zero, Fin.sum_univ_succ, sblk, Fin.succAbove, Matrix.submatrix]
-  try ring
+  refine (Matrix.det_succ_row_zero _).trans ((Fin.sum_univ_four _).trans ?_)
+  simp only [Matrix.det_fin_three]
+  show (-1 : ℝ) ^ 0 * a * (c * d * e - c * 0 * 0 - 0 * 0 * e + 0 * 0 * 0 + 0 * 0 * 0 - 0 * d * 0)
+      + (-1 : ℝ) ^ 1 * 0 * _ + (-1 : ℝ) ^ 2 * 0 * _
+      + (-1 : ℝ) ^ 3 * b * (0 * 0 * 0 - 0 * d * 0 - c * 0 * 0 + c * d * b + 0 * 0 * 0 - 0 * 0 * b) = _
+  ring1
 
 /-- 補題（軽）：(√(−g))² = −det g。仮定：r₀ > 0、ρ ≠ 0 -/
 theorem kn_volume (a Q : ℝ) (h : 0 < knR a Q) (y : Fin 4 → ℝ) (hr : y 1 ≠ 0) :
