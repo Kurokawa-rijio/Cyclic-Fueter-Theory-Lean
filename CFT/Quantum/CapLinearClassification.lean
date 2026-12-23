@@ -143,7 +143,7 @@ theorem integrability (hf : ContDiffOn ℝ 2 f capDom) (hw : ContDiffOn ℝ 2 w 
         ((pE_cont hO (pE_C1 hO hf)).continuousAt hn) hl
     have hg : ContinuousAt (fun t : ℝ => Lop f (t, χ)) 0 :=
       (continuousAt_const.mul (c2.add c0)).sub (continuousAt_const.mul c1)
-    refine zero_of_punctured hg ?_
+    refine zero_of_punctured (g := fun t : ℝ => Lop f (t, χ)) (a := 0) hg ?_
     have hI : ∀ᶠ t in 𝓝[≠] (0 : ℝ), t ∈ Ioo (-(π / 2)) (π / 2) := nhdsWithin_le_nhds (Ioo_mem_nhds e0 e1)
     filter_upwards [hI, self_mem_nhdsWithin] with t ht hne
     exact key t χ ht.1 ht.2 h0 h1 hne
