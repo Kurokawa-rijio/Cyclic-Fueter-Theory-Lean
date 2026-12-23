@@ -311,6 +311,7 @@ import CFT.Quantum.DiracEndpointAsymptotics
 import CFT.Quantum.DiracFundamentalDecision
 import CFT.Quantum.DiracSphereReduction
 import CFT.Quantum.DiracZeroModeAmplitude
+import CFT.Quantum.DyonNeckAttractor
 import CFT.Quantum.DyonYangMills
 import CFT.Quantum.EffectiveCouplingMatching
 import CFT.Quantum.EntropyAreaAssembly
@@ -5786,6 +5787,24 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.DiracZeroModeAmplitude.index_trivial
 #print axioms CFT.DiracZeroModeAmplitude.index_additive_in_charge
 #print axioms CFT.DiracZeroModeAmplitude.flavour_factor
+#print axioms CFT.DyonNeck.deriv_lapse
+#print axioms CFT.DyonNeck.deriv_radial
+#print axioms CFT.DyonNeck.einSph_const
+#print axioms CFT.DyonNeck.einG_neck
+#print axioms CFT.DyonNeck.pU_neck
+#print axioms CFT.DyonNeck.ym_neck
+#print axioms CFT.DyonNeck.dil_neck
+#print axioms CFT.DyonNeck.ein_neck
+#print axioms CFT.DyonNeck.stationary_iff
+#print axioms CFT.DyonNeck.Veff_at_stationary
+#print axioms CFT.DyonNeck.neck_iff
+#print axioms CFT.DyonNeck.neck_field_unit
+#print axioms CFT.DyonNeck.W_linearized
+#print axioms CFT.DyonNeck.osc_deriv
+#print axioms CFT.DyonNeck.osc_solves
+#print axioms CFT.DyonNeck.osc_zeros
+#print axioms CFT.DyonNeck.bf_violated
+#print axioms CFT.DyonNeck.xi5_headline
 #print axioms CFT.DyonNeck.dydA_realized
 #print axioms CFT.DyonNeck.dyF_eq
 #print axioms CFT.DyonNeck.dyD_eq
