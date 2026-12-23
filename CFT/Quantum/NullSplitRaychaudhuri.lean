@@ -190,6 +190,7 @@ theorem ricci_uu (f p s t P M T : (Fin 4 → ℝ) → ℝ) (x : Fin 4 → ℝ)
     simp only [line_self] at h
     exact h
   refine key.trans ?_
+  beta_reduce
   rw [htr, hE]
   unfold trU trU2
   linear_combination (1 / 2 * pd 0 f x * (P x * pd 0 p x + 2 * (M x * pd 0 s x)
@@ -427,7 +428,7 @@ theorem raychaudhuri (f r β θ m : (Fin 4 → ℝ) → ℝ) (x : Fin 4 → ℝ)
           + 8 * (pd 0 β (Function.update x 0 τ) ^ 2
             + sinh (2 * β (Function.update x 0 τ)) ^ 2 * pd 0 θ (Function.update x 0 τ) ^ 2) := by
     intro τ
-    have hy : (Function.update x 0 τ) 0 = τ := Function.update_same _ _ _
+    have hy : (Function.update x 0 τ) 0 = τ := Function.update_self _ _ _
     have dl : ∀ F : (Fin 4 → ℝ) → ℝ, Differentiable ℝ (fun σ => F (Function.update x 0 σ)) →
         DifferentiableAt ℝ (fun σ => F (Function.update (Function.update x 0 τ) 0 σ))
           ((Function.update x 0 τ) 0) := by

@@ -564,6 +564,7 @@ import CFT.Quantum.SphericalJetRealization
 import CFT.Quantum.SphericalReductionAngleDensity
 import CFT.Quantum.SphericalReductionDerivation
 import CFT.Quantum.SphericalReductionIntegral
+import CFT.Quantum.SpinConnectionConvention
 import CFT.Quantum.SpinCurvatureProduct
 import CFT.Quantum.SpinCurvatureS2
 import CFT.Quantum.SpinCurvatureS3
@@ -9451,6 +9452,15 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ReducedAction.lag2_zero
 #print axioms CFT.ReducedAction.bdry_congr
 #print axioms CFT.ReducedAction.ix10_headline
+#print axioms CFT.FrameDirac.sum_dl_one
+#print axioms CFT.FrameDirac.clifford_compat
+#print axioms CFT.FrameDirac.conn_clifford_compat
+#print axioms CFT.SpinCurvature.koszul_neg
+#print axioms CFT.SpinCurvature.spinConn_neg
+#print axioms CFT.SpinCurvature.spin_curvature_neg
+#print axioms CFT.SpinCurvature.sigma_commutator
+#print axioms CFT.SpinCurvature.gauge_curvature_neg
+#print axioms CFT.SpinCurvature.gauge_flat_iff
 #print axioms CFT.SpinCurvatureProduct.prodSpinConn_sphere
 #print axioms CFT.SpinCurvatureProduct.prodSpinConn_flat
 #print axioms CFT.SpinCurvatureProduct.prodRiemann_sphere

@@ -11,6 +11,9 @@
   スピノル ⊗ アイソスピン、4 次元)を保ち、そこで
     D = 3/2 + λ Σ_a σ_a ⊗ τ_a                       (`reduced_dirac`)
   に還元される。固有値は一重項で 3/2 − 3λ、三重項で 3/2 + λ(`level_singlet`、`level_triplet`)。
+  約束についての注意（2026-12-23）：上の [X_a, X_b] = +2ε と +¼ω の組は、スピン接続の約束としては合わない。還元した
+  D = 3/2 + λ Σσ⊗τ は、[X_a, X_b] = −2ε となる向きの枠（X_a(q) = −q e_a、ω = −ε、S_a = −¼Σωσσ）の式として正しい
+  （`SpinConnectionConvention`）。λ = 0 と 1 が真空なのもこの向きのとき。
   左不変な断面はなめらかな大域的断面なので、D の定義域(H¹)と L²(S³) の状態空間に属する。
 -/
 import CFT.Quantum.HemisphereDiracHeatKernel

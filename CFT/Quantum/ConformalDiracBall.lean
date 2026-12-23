@@ -8,8 +8,9 @@
   `CFT.Wigner.conformal_factor` の因子と同じ（`Om_sq_radial`）。
   正規直交枠 e_a = f⁻¹∂_a と Pauli 行列で `FrameDirac.dirac` を作り、
     D_R(Ω⁻¹ψ) = Ω⁻² D_Q ψ（|x| < 1 の各点、ψ : ℂ² 値で微分可能）
-  を示す（`dirac_hemisphere_massshell`）。したがって零モードは Ω⁻¹ を掛けて一対一に移る。
-  スペクトルが一致するとは言っていない。
+  を示す（`dirac_hemisphere_massshell`）。したがって開球の上の局所的な解 Dψ = 0 は Ω⁻¹ を掛けて対応する。
+  L² 性・境界条件・指数・縮退度・スペクトルが対応するとは言っていない（L² の零モードは対応しない）。
+  |x| < 1 は開半球の全体（赤道を除く）と H³ の全体。
 -/
 import CFT.Quantum.ConformalDiracFrame
 import CFT.Quantum.WignerRotationHolonomy
@@ -278,7 +279,7 @@ theorem Om_sq_radial (ρ : ℝ) {y : Fin 3 → ℝ} (hy : rr y = (sinh (ρ / 2) 
 /-- V.1（共形対応）の見出し（組立て・重）。開球 |x| < 1 で、g^Q = f_S²Σdx²、g^R = f_H²Σdx²、Ω f_S = f_H とする。
     (1) e_a = f⁻¹∂_a はそれぞれの計量の正規直交枠。
     (2) D_R(Ω⁻¹ψ) = Ω⁻² D_Q ψ。
-    (3) 零モードの対応：球の上で微分可能な ψ について、D_R(Ω⁻¹ψ) = 0 ⇔ D_Q ψ = 0。
+    (3) 局所解の対応（L² 性や境界条件は含まない）：球の上で微分可能な ψ について、D_R(Ω⁻¹ψ) = 0 ⇔ D_Q ψ = 0。
     (4) |x| = tanh(ρ/2) で Ω² = 2/cos²χ（`metric_pullback` の因子） -/
 theorem v1_conformal_headline :
     (∀ x, rr x < 1 → ∀ a b, gm fS x (fr fS a x) (fr fS b x) = dl a b ∧ gm fH x (fr fH a x) (fr fH b x) = dl a b) ∧
