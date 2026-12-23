@@ -130,26 +130,26 @@ theorem small_branch_to_neck {Q T0 r1 : ℝ} (hQ : 0 < Q) (hT : 0 < T0) (h1 : Q 
   exact ⟨by positivity, mul_le_mul_of_nonneg_left (pow_le_pow_left₀ p1.le h2.le 3) (by positivity)⟩
 
 /-- 鞍点の割合（定義）：重み e^{−I₁/ħ}, e^{−I₂/ħ} の和に占める一つ目の割合 -/
-noncomputable def saddleShare (I1 I2 ħ : ℝ) : ℝ :=
-  exp (-I1 / ħ) / (exp (-I1 / ħ) + exp (-I2 / ħ))
+noncomputable def saddleShare (I1 I2 hb : ℝ) : ℝ :=
+  exp (-I1 / hb) / (exp (-I1 / hb) + exp (-I2 / hb))
 
 /-- 鞍点支配（定理・中）：I₁ < I₂ なら、ħ → 0+ で一つ目の割合は 1 に近づく -/
 theorem saddle_dominance {I1 I2 : ℝ} (h : I1 < I2) :
     Tendsto (saddleShare I1 I2) (𝓝[>] 0) (𝓝 1) := by
-  have h1 : Tendsto (fun ħ : ℝ => (I2 - I1) * ħ⁻¹) (𝓝[>] 0) atTop :=
+  have h1 : Tendsto (fun hb : ℝ => (I2 - I1) * hb⁻¹) (𝓝[>] 0) atTop :=
     tendsto_inv_zero_atTop.const_mul_atTop (sub_pos.2 h)
-  have h2 : Tendsto (fun ħ : ℝ => exp (-((I2 - I1) * ħ⁻¹))) (𝓝[>] 0) (𝓝 0) :=
+  have h2 : Tendsto (fun hb : ℝ => exp (-((I2 - I1) * hb⁻¹))) (𝓝[>] 0) (𝓝 0) :=
     tendsto_exp_neg_atTop_nhds_zero.comp h1
-  have h3 : Tendsto (fun ħ : ℝ => (1 + exp (-((I2 - I1) * ħ⁻¹)))⁻¹) (𝓝[>] 0) (𝓝 (1 + 0)⁻¹) :=
+  have h3 : Tendsto (fun hb : ℝ => (1 + exp (-((I2 - I1) * hb⁻¹)))⁻¹) (𝓝[>] 0) (𝓝 (1 + 0)⁻¹) :=
     (h2.const_add 1).inv₀ (by norm_num)
   rw [add_zero, inv_one] at h3
-  refine h3.congr fun ħ => ?_
-  have e : exp (-I2 / ħ) = exp (-I1 / ħ) * exp (-((I2 - I1) * ħ⁻¹)) := by
+  refine h3.congr fun hb => ?_
+  have e : exp (-I2 / hb) = exp (-I1 / hb) * exp (-((I2 - I1) * hb⁻¹)) := by
     rw [← exp_add]; congr 1; rw [div_eq_mul_inv, div_eq_mul_inv]; ring1
   unfold saddleShare
   rw [e]
-  have hp := (exp_pos (-I1 / ħ)).ne'
-  have hq : 1 + exp (-((I2 - I1) * ħ⁻¹)) ≠ 0 := by positivity
+  have hp := (exp_pos (-I1 / hb)).ne'
+  have hq : 1 + exp (-((I2 - I1) * hb⁻¹)) ≠ 0 := by positivity
   rw [eq_div_iff (by rw [← mul_one_add]; exact mul_ne_zero hp hq), inv_mul_eq_iff_eq_mul₀ hq]
   ring1
 
@@ -182,7 +182,6 @@ theorem magnetic_energy (g N r W : ℝ) (hN : N ≠ 0) (hr : r ≠ 0) :
           = N ^ 2 * (fW W / r ^ 4) := by
         unfold fW
         field_simp
-        ring1
       have e2 : tTab N r W 0 0 (sin θ) 0 0 = N ^ 2 * (fW W / r ^ 4) := e
       rw [e2, mul_div_cancel_left₀ _ (pow_ne_zero 2 hN)]
       have h4 : r ^ 2 * (r ^ 4)⁻¹ = (r ^ 2)⁻¹ := by
