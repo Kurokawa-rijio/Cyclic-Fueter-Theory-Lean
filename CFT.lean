@@ -516,6 +516,7 @@ import CFT.Quantum.RNExtremalDoubleZero
 import CFT.Quantum.RNExtremalNearHorizon
 import CFT.Quantum.RNHorizons
 import CFT.Quantum.RNLogDerivative
+import CFT.Quantum.ReducedActionFourDim
 import CFT.Quantum.ReducedActionShift
 import CFT.Quantum.ReducedDiracZeroModeAssembly
 import CFT.Quantum.ReducedFirstVariation

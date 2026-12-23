@@ -172,7 +172,7 @@ theorem fl_C1At (hU : IsOpen U) {N A b R : ℝ × ℝ → ℝ} (hN : ContDiffOn 
 theorem partial_contAt {f : ℝ × ℝ → ℝ} {p : ℝ × ℝ} (hf : ContDiffAt ℝ 1 f p) (v : ℝ × ℝ) :
     ContinuousAt (fun q => fderiv ℝ f q v) p := by
   have h : ContDiffAt ℝ 0 (fderiv ℝ f) p := hf.fderiv_right (by norm_num)
-  exact h.continuousAt.clm_apply continuousAt_const
+  exact (ContinuousLinearMap.apply ℝ ℝ v).continuous.continuousAt.comp h.continuousAt
 
 /-- 定理（重）：S₄ = (1/4G)(∫∫𝓛 dxdt + 境界の積分)。
     仮定：場は開集合 U で C² 級、長方形 K ⊆ U の上で N, A, R > 0、G, g ≠ 0、ℓ² = 4πG/g² -/
@@ -579,7 +579,7 @@ theorem first_variation_action (hU : IsOpen U) (G g l : ℝ) (hG : G ≠ 0) (hg 
         t0 t1 x0 x1)
       (1 / (4 * G) * ∫ p in Ioc t0 t1 ×ˢ Ioc x0 x1, varI l A R W n a be r w p) 0 := by
   have c2 : ∀ {f : ℝ × ℝ → ℝ}, IsVar t0 t1 x0 x1 f → ContDiffOn ℝ 2 f U := fun hf =>
-    (hf.smooth.of_le (by exact_mod_cast le_top)).contDiffOn
+    (show ContDiff ℝ 2 _ by exact_mod_cast contDiff_infty.mp hf.smooth 2).contDiffOn
   have hn := c2 vn
   have ha := c2 va
   have hbe := c2 vb
@@ -641,7 +641,7 @@ theorem first_variation_action (hU : IsOpen U) (G g l : ℝ) (hG : G ≠ 0) (hg 
       (fun z hz => (VA z hz).ne') (fun z hz => (VR z hz).ne')
   have hSm : MeasurableSet (Ioc t0 t1 ×ˢ Ioc x0 x1) := measurableSet_Ioc.prod measurableSet_Ioc
   have hSK : Ioc t0 t1 ×ˢ Ioc x0 x1 ⊆ Icc t0 t1 ×ˢ Icc x0 x1 :=
-    prod_mono Ioc_subset_Icc_self Ioc_subset_Icc_self
+    Set.prod_mono Ioc_subset_Icc_self Ioc_subset_Icc_self
   have hKc : IsCompact (Icc t0 t1 ×ˢ Icc x0 x1) := isCompact_Icc.prod isCompact_Icc
   have hder := param_deriv hV hF hKc hSK hSm V0
   -- 被積分関数の値
@@ -675,7 +675,6 @@ theorem first_variation_action (hU : IsOpen U) (G g l : ℝ) (hG : G ≠ 0) (hg 
   have Tz : ∀ p, p ∉ Ioo t0 t1 ×ˢ Ioo x0 x1 → ThT l A R W a r w p = 0 ∧ ThX l A R W n be r w p = 0 := by
     intro p hp
     unfold ThT ThX
-    dsimp only
     rw [zero_at vn p hp, zero_at va p hp, zero_at vb p hp, zero_at vr' p hp, zero_at vw p hp]
     constructor <;> ring1
   have hdiv0 : ∫ p in Ioc t0 t1 ×ˢ Ioc x0 x1, (pE (ThT l A R W a r w) p + pC (ThX l A R W n be r w) p) = 0 := by
@@ -797,8 +796,14 @@ theorem alpha_cont (hU : IsOpen U) (l : ℝ) {A R W : ℝ × ℝ → ℝ} (hA : 
       ContinuousOn (fun q => cA q*cW q^3*ciR q^2 - cA q*cW q*ciR q^2 + cA q*cWtt q + cAt q*cWt q + cAx q*cWx q*ciA q^2 - cWxx q*ciA q) U ∧
       ContinuousOn (fun q => 2*cA q^2*cWt q^2*ciA q^2*ciR q^2*l^2 - 2*cAt q*cRt q*ciA q*ciR q - cAtt q*ciA q - 2*cAx q*cRx q*ciA q^3*ciR q + 2*cRxx q*ciA q^2*ciR q - cW q^4*ciR q^4*l^2 + 2*cW q^2*ciR q^4*l^2 + 2*cWx q^2*ciA q^2*ciR q^2*l^2 - ciR q^4*l^2) U ∧
       ContinuousOn (fun q => -cAt q*cRt q*ciA q*ciR q - cAx q*cR q*cRx q*ciA q^3*ciR q^2 + cR q*cRxx q*ciA q^2*ciR q^2 - cRt q^2*ciR q^2 - cRtt q*ciR q + cRx q^2*ciA q^2*ciR q^2 + cW q^4*ciR q^4*l^2 - 2*cW q^2*ciR q^4*l^2 + ciR q^4*l^2 - ciR q^2) U := by
-    intros
-    refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> fun_prop
+    intro cA cAt cAx cAtt cR cRt cRx cRtt cRtx cRxx cW cWt cWx cWtt cWxx ciA ciR hcA hcAt hcAx hcAtt hcR hcRt hcRx hcRtt hcRtx hcRxx hcW hcWt hcWx hcWtt hcWxx hciA hciR
+    have kc : ∀ c : ℝ, ContinuousOn (fun _ : ℝ × ℝ => c) U := fun c => continuousOn_const
+    refine ⟨?_, ?_, ?_, ?_, ?_⟩
+    · exact ((((((((((((((((((kc (-4)).mul (hcA.pow 2)).mul (hcWt.pow 2)).mul (hciA.pow 2)).mul (hciR.pow 2)).mul ((kc l).pow 2)).add (((((kc 4).mul hcAt).mul hcRt).mul hciA).mul hciR)).add ((((((kc 2).mul hcAx).mul hcR).mul hcRx).mul (hciA.pow 3)).mul (hciR.pow 2))).add (((((kc 2).mul hcAx).mul hcRx).mul (hciA.pow 3)).mul hciR)).sub (((((kc 2).mul hcR).mul hcRxx).mul (hciA.pow 2)).mul (hciR.pow 2))).add (((kc 2).mul (hcRt.pow 2)).mul (hciR.pow 2))).sub ((((kc 2).mul (hcRx.pow 2)).mul (hciA.pow 2)).mul (hciR.pow 2))).sub ((((kc 2).mul hcRxx).mul (hciA.pow 2)).mul hciR)).sub ((((kc 2).mul (hcW.pow 4)).mul (hciR.pow 4)).mul ((kc l).pow 2))).add ((((kc 4).mul (hcW.pow 2)).mul (hciR.pow 4)).mul ((kc l).pow 2))).sub (((((kc 4).mul (hcWx.pow 2)).mul (hciA.pow 2)).mul (hciR.pow 2)).mul ((kc l).pow 2))).sub (((kc 2).mul (hciR.pow 4)).mul ((kc l).pow 2))).add ((kc 2).mul (hciR.pow 2)))
+    · exact (((((((((kc 4).mul hcA).mul hcWt).mul hcWx).mul (hciA.pow 2)).mul (hciR.pow 2)).mul ((kc l).pow 2)).sub (((((kc 2).mul hcAt).mul hcRx).mul (hciA.pow 2)).mul hciR)).add ((((kc 2).mul hcRtx).mul hciA).mul hciR))
+    · exact (((((((hcA.mul (hcW.pow 3)).mul (hciR.pow 2)).sub ((hcA.mul hcW).mul (hciR.pow 2))).add (hcA.mul hcWtt)).add (hcAt.mul hcWt)).add ((hcAx.mul hcWx).mul (hciA.pow 2))).sub (hcWxx.mul hciA))
+    · exact ((((((((((((((kc 2).mul (hcA.pow 2)).mul (hcWt.pow 2)).mul (hciA.pow 2)).mul (hciR.pow 2)).mul ((kc l).pow 2)).sub (((((kc 2).mul hcAt).mul hcRt).mul hciA).mul hciR)).sub (hcAtt.mul hciA)).sub (((((kc 2).mul hcAx).mul hcRx).mul (hciA.pow 3)).mul hciR)).add ((((kc 2).mul hcRxx).mul (hciA.pow 2)).mul hciR)).sub (((hcW.pow 4).mul (hciR.pow 4)).mul ((kc l).pow 2))).add ((((kc 2).mul (hcW.pow 2)).mul (hciR.pow 4)).mul ((kc l).pow 2))).add (((((kc 2).mul (hcWx.pow 2)).mul (hciA.pow 2)).mul (hciR.pow 2)).mul ((kc l).pow 2))).sub ((hciR.pow 4).mul ((kc l).pow 2)))
+    · exact ((((((((((((hcAt.neg.mul hcRt).mul hciA).mul hciR).sub ((((hcAx.mul hcR).mul hcRx).mul (hciA.pow 3)).mul (hciR.pow 2))).add (((hcR.mul hcRxx).mul (hciA.pow 2)).mul (hciR.pow 2))).sub ((hcRt.pow 2).mul (hciR.pow 2))).sub (hcRtt.mul hciR)).add (((hcRx.pow 2).mul (hciA.pow 2)).mul (hciR.pow 2))).add (((hcW.pow 4).mul (hciR.pow 4)).mul ((kc l).pow 2))).sub ((((kc 2).mul (hcW.pow 2)).mul (hciR.pow 4)).mul ((kc l).pow 2))).add ((hciR.pow 4).mul ((kc l).pow 2))).sub (hciR.pow 2))
   have iA : ContinuousOn (fun p => (A p)⁻¹) U := hA.continuousOn.inv₀ fun p hp => (hA0 p hp).ne'
   have iR : ContinuousOn (fun p => (R p)⁻¹) U := hR.continuousOn.inv₀ fun p hp => (hR0 p hp).ne'
   obtain ⟨g1, g2, g3, g4, g5⟩ := gen hA.continuousOn (pE_C1 hU hA).continuousOn (pC_C1 hU hA).continuousOn
@@ -826,7 +831,7 @@ theorem first_variation_iff_alpha (hU : IsOpen U) (G g l : ℝ) (hG : G ≠ 0) (
         t0 t1 x0 x1) 0 0) ↔
     ∀ p ∈ Ioo t0 t1 ×ˢ Ioo x0 x1, AlphaEqs l A R W p := by
   have hOK : Ioo t0 t1 ×ˢ Ioo x0 x1 ⊆ U :=
-    (prod_mono Ioo_subset_Icc_self Ioo_subset_Icc_self).trans hK
+    (Set.prod_mono Ioo_subset_Icc_self Ioo_subset_Icc_self).trans hK
   have hc : 1 / (4 * G) ≠ 0 := one_div_ne_zero (mul_ne_zero four_ne_zero hG)
   constructor
   · intro h

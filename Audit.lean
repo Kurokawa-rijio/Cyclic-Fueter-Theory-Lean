@@ -519,6 +519,7 @@ import CFT.Quantum.RNExtremalDoubleZero
 import CFT.Quantum.RNExtremalNearHorizon
 import CFT.Quantum.RNHorizons
 import CFT.Quantum.RNLogDerivative
+import CFT.Quantum.ReducedActionFourDim
 import CFT.Quantum.ReducedActionShift
 import CFT.Quantum.ReducedDiracZeroModeAssembly
 import CFT.Quantum.ReducedFirstVariation
@@ -8658,6 +8659,14 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.RNLogDeriv.rnLogDeriv_mul_sub_tendsto_two
 #print axioms CFT.RNLogDeriv.wedge_correspondence_rn_logDeriv
 #print axioms CFT.RNLogDeriv.wedge_correspondence_rn_logDeriv_extremal
+#print axioms CFT.ReducedAction.ymK_sync
+#print axioms CFT.ReducedAction.ymT_sync
+#print axioms CFT.ReducedAction.alg_einstein
+#print axioms CFT.ReducedAction.einstein_residual
+#print axioms CFT.ReducedAction.ymUp_eq
+#print axioms CFT.ReducedAction.ym_residual
+#print axioms CFT.ReducedAction.alpha_iff_four_dim
+#print axioms CFT.ReducedAction.ix0_headline
 #print axioms CFT.ReducedAction.part_E0
 #print axioms CFT.ReducedAction.part_F0
 #print axioms CFT.ReducedAction.part_H0
