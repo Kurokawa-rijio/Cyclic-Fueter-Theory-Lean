@@ -21,7 +21,7 @@ import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 import Mathlib.MeasureTheory.Measure.OpenPos
 
-namespace CFT.ReducedAction
+namespace CFT.ReducedAction -- 球対称の縮約（第一変分）
 
 open Real Set Filter Topology MeasureTheory CFT.DAlembert CFT.NeckIsometry
 open scoped ContDiff

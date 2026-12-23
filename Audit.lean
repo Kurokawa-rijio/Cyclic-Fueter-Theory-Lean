@@ -8684,6 +8684,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ReducedAction.ym_residual
 #print axioms CFT.ReducedAction.alpha_iff_four_dim
 #print axioms CFT.ReducedAction.ix0_headline
+#print axioms CFT.ReducedAction.partials_of_fst
+#print axioms CFT.ReducedAction.neck_alpha
 #print axioms CFT.ReducedAction.part_E0
 #print axioms CFT.ReducedAction.part_F0
 #print axioms CFT.ReducedAction.part_H0

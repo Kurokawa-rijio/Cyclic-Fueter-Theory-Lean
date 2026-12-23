@@ -551,4 +551,59 @@ theorem ix0_headline (hU : IsOpen U) (G g l : ℝ) (hG : G ≠ 0) (hg : g ≠ 0)
     first_variation_iff_alpha hU G g l hG hg hl0 hl hA hR hW ht hx hK hA0 hR0,
     fun _ hp => alpha_iff_four_dim hU l hA hR hW hA0 hR0 hp⟩
 
+/-! ### 非空：首は IX.0 の仮定と方程式をみたす -/
+
+/-- 首の同期座標の倍率 A = cos(t/ℓ)（定義） -/
+noncomputable def syncA (l : ℝ) (p : ℝ × ℝ) : ℝ := cos (p.1 / l)
+
+/-- 補題（軽）：t だけの関数 f(t) の偏微分は f′(t) と 0 -/
+theorem partials_of_fst (f : ℝ → ℝ) (d t x : ℝ) (hf : HasDerivAt f d t) :
+    pE (fun q => f q.1) (t, x) = d ∧ pC (fun q => f q.1) (t, x) = 0 := by
+  have hd : DifferentiableAt ℝ (fun q : ℝ × ℝ => f q.1) (t, x) :=
+    DifferentiableAt.comp (f := fun q : ℝ × ℝ => q.1) (g := f) (t, x) hf.differentiableAt differentiableAt_fst
+  have e1 : HasDerivAt (fun s : ℝ => f s) (pE (fun q => f q.1) (t, x)) t := line_pE hd
+  have e2 : HasDerivAt (fun _ : ℝ => f t) (pC (fun q => f q.1) (t, x)) x := line_pC hd
+  exact ⟨e1.unique hf, e2.unique (hasDerivAt_const x (f t))⟩
+
+/-- 定理（中）：首 A = cos(t/ℓ)、R = ℓ、W = 0 は、開集合 cos(t/ℓ) > 0 で IX.0 の仮定（C² 級、A, R > 0）と
+    α の五つの方程式をみたす。したがって IX.0 の定理は空虚ではない。仮定：ℓ > 0 -/
+theorem neck_alpha (l : ℝ) (hl : 0 < l) :
+    IsOpen {p : ℝ × ℝ | 0 < cos (p.1 / l)} ∧ ((0, 0) : ℝ × ℝ) ∈ {p : ℝ × ℝ | 0 < cos (p.1 / l)} ∧
+    ContDiffOn ℝ 2 (syncA l) {p : ℝ × ℝ | 0 < cos (p.1 / l)} ∧
+    ∀ p : ℝ × ℝ, 0 < cos (p.1 / l) →
+      0 < syncA l p ∧ AlphaEqs l (syncA l) (fun _ => l) (fun _ => 0) p ∧
+      FourDimEYM l (syncA l) (fun _ => l) (fun _ => 0) p := by
+  have hc : Continuous fun p : ℝ × ℝ => cos (p.1 / l) := Real.continuous_cos.comp (continuous_fst.div_const l)
+  have hU : IsOpen {p : ℝ × ℝ | 0 < cos (p.1 / l)} := isOpen_lt continuous_const hc
+  have h2 : ContDiff ℝ 2 (syncA l) := Real.contDiff_cos.comp (contDiff_fst.div_const l)
+  have hA := h2.contDiffOn (s := {p : ℝ × ℝ | 0 < cos (p.1 / l)})
+  have hR : ContDiffOn ℝ 2 (fun _ : ℝ × ℝ => l) {p : ℝ × ℝ | 0 < cos (p.1 / l)} := contDiffOn_const
+  have hW : ContDiffOn ℝ 2 (fun _ : ℝ × ℝ => (0 : ℝ)) {p : ℝ × ℝ | 0 < cos (p.1 / l)} := contDiffOn_const
+  refine ⟨hU, ?_, hA, fun p hp => ?_⟩
+  · show 0 < cos ((0 : ℝ) / l)
+    rw [zero_div, cos_zero]
+    exact one_pos
+  have hAl : AlphaEqs l (syncA l) (fun _ => l) (fun _ => 0) p := by
+    have hq : ∀ t : ℝ, HasDerivAt (fun s : ℝ => s / l) (1 / l) t := fun t => (hasDerivAt_id' t).div_const l
+    have d1 : ∀ q : ℝ × ℝ, pE (syncA l) q = -sin (q.1 / l) * (1 / l) ∧ pC (syncA l) q = 0 := fun q =>
+      partials_of_fst (fun s => cos (s / l)) _ q.1 q.2 (hq q.1).cos
+    have a1 : pE (syncA l) = fun q => -sin (q.1 / l) * (1 / l) := funext fun q => (d1 q).1
+    have a2 : pC (syncA l) = fun _ => 0 := funext fun q => (d1 q).2
+    have a3 : pE (fun q : ℝ × ℝ => -sin (q.1 / l) * (1 / l)) p = -(cos (p.1 / l) * (1 / l)) * (1 / l) :=
+      (partials_of_fst (fun s => -sin (s / l) * (1 / l)) _ p.1 p.2 ((hq p.1).sin.neg.mul_const (1 / l))).1
+    have k1 : ∀ c : ℝ, pE (fun _ : ℝ × ℝ => c) = fun _ => 0 := fun c => funext fun q => pE_const c q
+    have k2 : ∀ c : ℝ, pC (fun _ : ℝ × ℝ => c) = fun _ => 0 := fun c => funext fun q => pC_const c q
+    have hv : syncA l p = cos (p.1 / l) := rfl
+    have hj : l * l⁻¹ = 1 := mul_inv_cancel₀ hl.ne'
+    have hi : cos (p.1 / l) * (cos (p.1 / l))⁻¹ = 1 := mul_inv_cancel₀ hp.ne'
+    obtain ⟨u1, u2, u3, u4, u5⟩ := alpha_values hU l hA hR hW hp hp.ne' hl.ne'
+    refine ⟨u1.trans ?_, u2.trans ?_, u3.trans ?_, u4.trans ?_, u5.trans ?_⟩ <;>
+      simp only [a1, a2, a3, k1, k2, hv]
+    · linear_combination (-2 * l⁻¹ ^ 2 * (l * l⁻¹ + 1)) * hj
+    · ring1
+    · ring1
+    · linear_combination (l⁻¹ ^ 2) * hi - (l⁻¹ ^ 2 * (l * l⁻¹ + 1)) * hj
+    · linear_combination (l⁻¹ ^ 2 * (l * l⁻¹ + 1)) * hj
+  exact ⟨hp, hAl, (alpha_iff_four_dim hU l hA hR hW (fun _ h => h) (fun _ _ => hl) hp).mp hAl⟩
+
 end CFT.ReducedAction
