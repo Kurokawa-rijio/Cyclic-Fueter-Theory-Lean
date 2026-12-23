@@ -27,19 +27,19 @@ def pauliL (a : Fin 3) : (Fin 2 → ℂ) →ₗ[ℝ] (Fin 2 → ℂ) := (Matrix.
 theorem pauli_0 (v : Fin 2 → ℂ) : pauliL 0 v = ![v 1, v 0] := by
   show σ1.mulVec v = _
   funext j
-  fin_cases j <;> simp [σ1, Matrix.mulVec, Matrix.dotProduct, Fin.sum_univ_two]
+  fin_cases j <;> simp [σ1, Matrix.mulVec, Matrix.dotProduct, Fin.sum_univ_two] <;> rfl
 
 /-- 計算（軽）：σ₂v = (−iv₂, iv₁) -/
 theorem pauli_1 (v : Fin 2 → ℂ) : pauliL 1 v = ![-Complex.I * v 1, Complex.I * v 0] := by
   show σ2.mulVec v = _
   funext j
-  fin_cases j <;> simp [σ2, Matrix.mulVec, Matrix.dotProduct, Fin.sum_univ_two]
+  fin_cases j <;> simp [σ2, Matrix.mulVec, Matrix.dotProduct, Fin.sum_univ_two] <;> rfl
 
 /-- 計算（軽）：σ₃v = (v₁, −v₂) -/
 theorem pauli_2 (v : Fin 2 → ℂ) : pauliL 2 v = ![v 0, -v 1] := by
   show σ3.mulVec v = _
   funext j
-  fin_cases j <;> simp [σ3, Matrix.mulVec, Matrix.dotProduct, Fin.sum_univ_two]
+  fin_cases j <;> simp [σ3, Matrix.mulVec, Matrix.dotProduct, Fin.sum_univ_two] <;> rfl
 
 /-- 補題（軽）：σ_aσ_a = 1 -/
 theorem pauli_sq (a : Fin 3) (v : Fin 2 → ℂ) : pauliL a (pauliL a v) = v := by
@@ -133,7 +133,7 @@ noncomputable def Om (y : Fin 3 → ℝ) : ℝ := √2 * (1 + rr y) * (1 - rr y)
 def gm (f : (Fin 3 → ℝ) → ℝ) (y u v : Fin 3 → ℝ) : ℝ := f y ^ 2 * (u 0 * v 0 + u 1 * v 1 + u 2 * v 2)
 
 /-- 枠 e_a = f⁻¹∂_a（定義） -/
-noncomputable def fr (f : (Fin 3 → ℝ) → ℝ) (a : Fin 3) (y : Fin 3 → ℝ) : Fin 3 → ℝ := (f y)⁻¹ • Pi.single a 1
+noncomputable def fr (f : (Fin 3 → ℝ) → ℝ) (a : Fin 3) (y : Fin 3 → ℝ) : Fin 3 → ℝ := (f y)⁻¹ • (Pi.single a 1 : Fin 3 → ℝ)
 
 /-- 双対の枠 θ^k = f dx^k（定義） -/
 noncomputable def cofr (f : (Fin 3 → ℝ) → ℝ) (k : Fin 3) (y : Fin 3 → ℝ) : (Fin 3 → ℝ) →L[ℝ] ℝ :=
@@ -256,19 +256,23 @@ theorem Om_sq_radial (ρ : ℝ) {y : Fin 3 → ℝ} (hy : rr y = (sinh (ρ / 2) 
     rw [← Real.sinh_two_mul, mul_div_cancel₀ ρ two_ne_zero]
   have o1 : Om y = √2 * cosh ρ := by
     unfold Om
-    rw [e, hy, c2, div_eq_mul_inv]
+    rw [e, hy, c2, div_eq_mul_inv (sinh (ρ / 2))]
     linear_combination (√2 * sinh (ρ / 2) ^ 2 * (cosh (ρ / 2) * (cosh (ρ / 2))⁻¹ + 1)) * hi
   have h2 : √2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
   refine ⟨o1, ?_, ?_, (cosh (ρ / 2) * (1 / 2) * cosh (ρ / 2) - sinh (ρ / 2) * (sinh (ρ / 2) * (1 / 2))) / cosh (ρ / 2) ^ 2,
     ?_, ?_⟩
   · rw [CFT.Wigner.conformal_factor, o1, mul_pow, h2]
   · unfold fH
-    rw [e, s2, div_eq_mul_inv]
+    rw [e, s2, div_eq_mul_inv (sinh (ρ / 2))]
     linear_combination (2 * sinh (ρ / 2) * cosh (ρ / 2)) * hi
   · have l : HasDerivAt (fun s : ℝ => s / 2) (1 / 2) ρ := (hasDerivAt_id' ρ).div_const 2
-    exact ((Real.hasDerivAt_sinh (ρ / 2)).comp ρ l).div ((Real.hasDerivAt_cosh (ρ / 2)).comp ρ l) hc
+    have a1 : HasDerivAt (fun s : ℝ => sinh (s / 2)) (cosh (ρ / 2) * (1 / 2)) ρ :=
+      HasDerivAt.comp (h₂ := sinh) (h := fun s : ℝ => s / 2) ρ (Real.hasDerivAt_sinh (ρ / 2)) l
+    have a2 : HasDerivAt (fun s : ℝ => cosh (s / 2)) (sinh (ρ / 2) * (1 / 2)) ρ :=
+      HasDerivAt.comp (h₂ := cosh) (h := fun s : ℝ => s / 2) ρ (Real.hasDerivAt_cosh (ρ / 2)) l
+    exact a1.div a2 hc
   · unfold fH
-    rw [e, div_eq_mul_inv, ← inv_pow]
+    rw [e, div_eq_mul_inv _ (cosh (ρ / 2) ^ 2), ← inv_pow]
     linear_combination (cosh (ρ / 2) * (cosh (ρ / 2))⁻¹ + 1) * hi + (cosh (ρ / 2) ^ 2 * (cosh (ρ / 2))⁻¹ ^ 2) * h1
 
 /-- V.1（共形対応）の見出し（組立て・重）。開球 |x| < 1 で、g^Q = f_S²Σdx²、g^R = f_H²Σdx²、Ω f_S = f_H とする。
