@@ -387,6 +387,13 @@ import CFT.Quantum.MinisuperspaceEulerLagrange
 import CFT.Quantum.MinisuperspaceNeckAction
 import CFT.Quantum.MinisuperspaceVariation
 import CFT.Quantum.ModeTimeEvolution
+import CFT.Quantum.MonopoleDiracBase
+import CFT.Quantum.MonopoleDiracGauge
+import CFT.Quantum.MonopoleDiracOperator
+import CFT.Quantum.MonopoleModeAnalysis
+import CFT.Quantum.MonopoleZeroModeComplete
+import CFT.Quantum.MonopoleZeroModeHeadline
+import CFT.Quantum.MonopoleZeroModePoles
 import CFT.Quantum.MonopoleZeroModes
 import CFT.Quantum.NeckDensityPhaseDegreeAssembly
 import CFT.Quantum.NeckExactAssembly
