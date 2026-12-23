@@ -15,7 +15,7 @@ import CFT.Quantum.TwistDirac2D
 import CFT.Quantum.LorentzFrameDirac
 import CFT.Quantum.S3DiracMatrices
 
-namespace CFT.TwistDirac -- 4 次元からの縮約（XV.21、鍵 K2）
+namespace CFT.TwistDirac -- 4 次元からの縮約（XV.21、K2）
 
 open CFT.FrameDirac CFT.BridgeTwist CFT.LorentzDirac
 open CFT.S3Op (sgn sgn_sq)
