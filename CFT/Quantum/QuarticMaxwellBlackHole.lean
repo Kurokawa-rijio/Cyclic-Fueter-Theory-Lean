@@ -21,6 +21,8 @@ import Mathlib.Topology.Order.IntermediateValue
 
 namespace CFT.QuarticMaxwell
 
+set_option maxHeartbeats 0
+
 open CFT.DiagonalMetricCurvature Real Set Filter Topology
 
 /-- 計量関数 f(r) = 1 − 2m/r + p²/r² − k/r⁶（定義）。p2 は p² の値 -/
@@ -469,7 +471,7 @@ theorem exists_extremal_radius (p2 k : ℝ) (hp : 0 < p2) (hk : 135 * k < 4 * p2
   · rw [hs2, hs4]
     have hx2 : x ^ 2 ≠ 0 := pow_ne_zero 2 hx0.ne'
     have e : 5 * k / x ^ 2 = p2 - x := by
-      rw [div_eq_iff hx2]; linear_combination -hxe'
+      rw [div_eq_iff hx2]; linear_combination hxe'
     rw [e]; ring1
   · rw [hs6]
     have h1 : (2 * p2 / 3) ^ 3 ≤ x ^ 3 := pow_le_pow_left₀ (by linarith) hx.1 3
