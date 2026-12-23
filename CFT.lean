@@ -305,6 +305,7 @@ import CFT.Quantum.ConformalKillingGaugeAlgebra
 import CFT.Quantum.ConformalKillingSecondAngular
 import CFT.Quantum.ConformalTraceKey
 import CFT.Quantum.ConformalWignerGaugeAssembly
+import CFT.Quantum.CylinderDiracReduction
 import CFT.Quantum.DiracDecisionConsequences
 import CFT.Quantum.DiracEigenvalueIdentification
 import CFT.Quantum.DiracEndpointAsymptotics

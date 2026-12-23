@@ -28,42 +28,42 @@ noncomputable def tam (a : Fin 3) : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ
 theorem sgm0 (v : V4) : sgm 0 *ᵥ v = fun i => ![v (1, i.2), v (0, i.2)] i.1 := by
   ext ⟨i, j⟩
   fin_cases i <;> fin_cases j <;>
-    simp [sgm, σ, σx, Matrix.mulVec, Matrix.dotProduct, Matrix.kroneckerMap_apply, Matrix.one_apply, Fintype.sum_prod_type,
+    simp [sgm, σ, σx, Matrix.mulVec, dotProduct, Matrix.kroneckerMap_apply, Matrix.one_apply, Fintype.sum_prod_type,
       Fin.sum_univ_two]
 
 /-- 計算（軽）：σ_2 ⊗ 1 の作用 -/
 theorem sgm1 (v : V4) : sgm 1 *ᵥ v = fun i => ![-Complex.I * v (1, i.2), Complex.I * v (0, i.2)] i.1 := by
   ext ⟨i, j⟩
   fin_cases i <;> fin_cases j <;>
-    simp [sgm, σ, σy, Matrix.mulVec, Matrix.dotProduct, Matrix.kroneckerMap_apply, Matrix.one_apply, Fintype.sum_prod_type,
+    simp [sgm, σ, σy, Matrix.mulVec, dotProduct, Matrix.kroneckerMap_apply, Matrix.one_apply, Fintype.sum_prod_type,
       Fin.sum_univ_two]
 
 /-- 計算（軽）：σ_3 ⊗ 1 の作用 -/
 theorem sgm2 (v : V4) : sgm 2 *ᵥ v = fun i => ![v (0, i.2), -v (1, i.2)] i.1 := by
   ext ⟨i, j⟩
   fin_cases i <;> fin_cases j <;>
-    simp [sgm, σ, σz, Matrix.mulVec, Matrix.dotProduct, Matrix.kroneckerMap_apply, Matrix.one_apply, Fintype.sum_prod_type,
+    simp [sgm, σ, σz, Matrix.mulVec, dotProduct, Matrix.kroneckerMap_apply, Matrix.one_apply, Fintype.sum_prod_type,
       Fin.sum_univ_two]
 
 /-- 計算（軽）：1 ⊗ σ_1 の作用 -/
 theorem tam0 (v : V4) : tam 0 *ᵥ v = fun i => ![v (i.1, 1), v (i.1, 0)] i.2 := by
   ext ⟨i, j⟩
   fin_cases i <;> fin_cases j <;>
-    simp [tam, σ, σx, Matrix.mulVec, Matrix.dotProduct, Matrix.kroneckerMap_apply, Matrix.one_apply, Fintype.sum_prod_type,
+    simp [tam, σ, σx, Matrix.mulVec, dotProduct, Matrix.kroneckerMap_apply, Matrix.one_apply, Fintype.sum_prod_type,
       Fin.sum_univ_two]
 
 /-- 計算（軽）：1 ⊗ σ_2 の作用 -/
 theorem tam1 (v : V4) : tam 1 *ᵥ v = fun i => ![-Complex.I * v (i.1, 1), Complex.I * v (i.1, 0)] i.2 := by
   ext ⟨i, j⟩
   fin_cases i <;> fin_cases j <;>
-    simp [tam, σ, σy, Matrix.mulVec, Matrix.dotProduct, Matrix.kroneckerMap_apply, Matrix.one_apply, Fintype.sum_prod_type,
+    simp [tam, σ, σy, Matrix.mulVec, dotProduct, Matrix.kroneckerMap_apply, Matrix.one_apply, Fintype.sum_prod_type,
       Fin.sum_univ_two]
 
 /-- 計算（軽）：1 ⊗ σ_3 の作用 -/
 theorem tam2 (v : V4) : tam 2 *ᵥ v = fun i => ![v (i.1, 0), -v (i.1, 1)] i.2 := by
   ext ⟨i, j⟩
   fin_cases i <;> fin_cases j <;>
-    simp [tam, σ, σz, Matrix.mulVec, Matrix.dotProduct, Matrix.kroneckerMap_apply, Matrix.one_apply, Fintype.sum_prod_type,
+    simp [tam, σ, σz, Matrix.mulVec, dotProduct, Matrix.kroneckerMap_apply, Matrix.one_apply, Fintype.sum_prod_type,
       Fin.sum_univ_two]
 
 /-- 一点での Dirac 作用素の値（定義）：−i Σ_a σ_a(x_a + (i/2)σ_a v + iλτ_a v)。x_a は枠の微分 X_aψ の値、v は ψ の値 -/

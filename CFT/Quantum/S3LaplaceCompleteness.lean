@@ -12,7 +12,7 @@ import CFT.Quantum.S3HaarMean
 import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 import Mathlib.Analysis.SpecialFunctions.Exponential
 
-namespace CFT.S3Op -- S³ の Laplacian の固有値の完全性
+namespace CFT.S3Op -- S³ の Laplacian の固有値の完全性（2）
 
 open Quaternion CFT.S3Dirac
 

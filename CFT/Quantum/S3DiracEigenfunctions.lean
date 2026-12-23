@@ -435,10 +435,10 @@ theorem cap_half_block {ζ : S3 → ℂ} (h : Sm ζ) (hl : ∀ p, lap ζ p = -3 
     exact t
   have m0 : ∀ α β : ℂ, (halfM *ᵥ ![α, β]) 0 = (Real.sqrt 3 : ℂ) * β := by
     intro α β
-    simp [halfM, Matrix.mulVec, Matrix.dotProduct, Fin.sum_univ_two]
+    simp [halfM, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
   have m1 : ∀ α β : ℂ, (halfM *ᵥ ![α, β]) 1 = (Real.sqrt 3 : ℂ) * α := by
     intro α β
-    simp [halfM, Matrix.mulVec, Matrix.dotProduct, Fin.sum_univ_two]
+    simp [halfM, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
   have act : ∀ (α β : ℂ) (p : S3), dirac (1 / 2)
       (fun p => α • tower ζ p + β • ((Real.sqrt 3 : ℂ)⁻¹ • dirac (1 / 2) (tower ζ) p)) p
       = ((Real.sqrt 3 : ℂ) * β) • tower ζ p

@@ -11,7 +11,7 @@
 import CFT.Quantum.S3FrameCalculus
 import CFT.Quantum.S3DiracMatrices
 
-namespace CFT.S3Op -- S³ の上の Dirac 作用素
+namespace CFT.S3Op -- S³ の上の Dirac 作用素（2）
 
 open Quaternion CFT.S3Dirac Matrix
 

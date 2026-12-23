@@ -13,7 +13,7 @@ import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.MeasureTheory.Integral.SetIntegral
 import Mathlib.Analysis.Calculus.ParametricIntegral
 
-namespace CFT.S3Op -- S³ の上の不変な積分
+namespace CFT.S3Op -- S³ の上の不変な積分（2）
 
 open Quaternion CFT.S3Dirac MeasureTheory
 

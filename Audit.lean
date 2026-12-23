@@ -308,6 +308,7 @@ import CFT.Quantum.ConformalKillingGaugeAlgebra
 import CFT.Quantum.ConformalKillingSecondAngular
 import CFT.Quantum.ConformalTraceKey
 import CFT.Quantum.ConformalWignerGaugeAssembly
+import CFT.Quantum.CylinderDiracReduction
 import CFT.Quantum.DiracDecisionConsequences
 import CFT.Quantum.DiracEigenvalueIdentification
 import CFT.Quantum.DiracEndpointAsymptotics
@@ -5817,6 +5818,33 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ConformalWignerGauge.wigner_holonomy_assembly
 #print axioms CFT.ConformalWignerGauge.wigner_transport_connection
 #print axioms CFT.ConformalWignerGauge.berry_fueter_gauge_equivalence
+#print axioms CFT.S3Op.rq_eq
+#print axioms CFT.S3Op.rq_ne
+#print axioms CFT.S3Op.cylE_zero
+#print axioms CFT.S3Op.cylE_succ
+#print axioms CFT.S3Op.inn_comp
+#print axioms CFT.S3Op.cyl_orth
+#print axioms CFT.S3Op.dl_zero_succ
+#print axioms CFT.S3Op.dl_succ_zero
+#print axioms CFT.S3Op.cyl_dual
+#print axioms CFT.S3Op.cyl_metric
+#print axioms CFT.S3Op.cylT_zero
+#print axioms CFT.S3Op.cyl_bracket
+#print axioms CFT.S3Op.cyl_strc
+#print axioms CFT.S3Op.cyl_conn_zero
+#print axioms CFT.S3Op.cyl_conn
+#print axioms CFT.S3Op.tamD_apply
+#print axioms CFT.S3Op.capA_apply
+#print axioms CFT.S3Op.capA_frame
+#print axioms CFT.S3Op.quarter
+#print axioms CFT.S3Op.cyl_spin
+#print axioms CFT.S3Op.cyl_ldirac
+#print axioms CFT.S3Op.ray_ne
+#print axioms CFT.S3Op.ray_deriv
+#print axioms CFT.S3Op.slice_deriv
+#print axioms CFT.S3Op.cyl_reduction
+#print axioms CFT.S3Op.cap_conformal_reduction
+#print axioms CFT.S3Op.massless_dirac_iff
 #print axioms CFT.DiracDecisionConsequences.chiral_angle_unique_mod_pi
 #print axioms CFT.DiracDecisionConsequences.thetaPhase_ne_zero_all_chiral
 #print axioms CFT.DiracDecisionConsequences.thetaPhase_periodic

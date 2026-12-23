@@ -23,12 +23,19 @@ open Quaternion CFT.S3Dirac
 /-- S³（単位四元数の全体、定義） -/
 abbrev S3 : Type := Metric.sphere (0 : ℍ[ℝ]) 1
 
+/-- S³ の群の構造（Mathlib の単位球面の群、定義） -/
+noncomputable instance instGroupS3 : Group S3 := Metric.sphere.group
+
+/-- S³ の単位元（群の単位元、定義） -/
+noncomputable instance instOneS3 : One S3 := instGroupS3.toDivInvMonoid.toMonoid.toOne
+
 /-- C^∞ の次数（定義） -/
 abbrev smo : WithTop ℕ∞ := ((⊤ : ℕ∞) : WithTop ℕ∞)
 
 /-- 補題（軽）：1 ≤ ∞ -/
 theorem one_le_smo : (1 : WithTop ℕ∞) ≤ smo := by
-  exact_mod_cast (le_top : (1 : ℕ∞) ≤ ⊤)
+  show ((1 : ℕ∞) : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞)
+  exact WithTop.coe_le_coe.mpr le_top
 
 /-- 計算（軽）：e_a² = −1 -/
 theorem e_sq (a : Fin 3) : e a * e a = -1 := by
@@ -155,7 +162,7 @@ theorem Sm.continuous {ψ : S3 → V} (h : Sm ψ) : Continuous ψ := by
 /-- 補題（軽）：線形写像との合成 -/
 theorem Sm.clm {ψ : S3 → V} (h : Sm ψ) (L : V →L[ℝ] W) : Sm fun p => L (ψ p) := by
   obtain ⟨F, hF, hψ⟩ := h
-  exact ⟨fun q => L (F q), L.contDiff.comp hF, fun p => by rw [hψ p]⟩
+  exact ⟨fun q => L (F q), L.contDiff.comp hF, fun p => congrArg L (hψ p)⟩
 
 /-- 補題（軽）：X_a(Lψ) = L(X_aψ) -/
 theorem Xd_clm {ψ : S3 → V} (h : Sm ψ) (L : V →L[ℝ] W) (a : Fin 3) (p : S3) :
@@ -181,7 +188,7 @@ theorem Sm.lin (L : ℍ[ℝ] →L[ℝ] V) : Sm fun p : S3 => L (p : ℍ[ℝ]) :=
 theorem Sm.add {ψ φ : S3 → V} (h : Sm ψ) (k : Sm φ) : Sm fun p => ψ p + φ p := by
   obtain ⟨F, hF, hψ⟩ := h
   obtain ⟨G, hG, hφ⟩ := k
-  exact ⟨fun q => F q + G q, hF.add hG, fun p => by rw [hψ p, hφ p]⟩
+  exact ⟨fun q => F q + G q, hF.add hG, fun p => congrArg₂ (· + ·) (hψ p) (hφ p)⟩
 
 /-- 補題（軽）：和の微分 -/
 theorem Xd_add {ψ φ : S3 → V} (h : Sm ψ) (k : Sm φ) (a : Fin 3) (p : S3) :
@@ -220,7 +227,7 @@ end general
 theorem Sm.mul {f g : S3 → ℂ} (h : Sm f) (k : Sm g) : Sm fun p => f p * g p := by
   obtain ⟨F, hF, hψ⟩ := h
   obtain ⟨G, hG, hφ⟩ := k
-  exact ⟨fun q => F q * G q, hF.mul hG, fun p => by rw [hψ p, hφ p]⟩
+  exact ⟨fun q => F q * G q, hF.mul hG, fun p => congrArg₂ (· * ·) (hψ p) (hφ p)⟩
 
 /-- 補題（軽）：積の微分（Leibniz） -/
 theorem Xd_mul {f g : S3 → ℂ} (h : Sm f) (k : Sm g) (a : Fin 3) (p : S3) :
@@ -240,7 +247,7 @@ theorem Xd_cmul {f : S3 → ℂ} (c : ℂ) (h : Sm f) (a : Fin 3) (p : S3) :
 /-- 補題（軽）：冪 -/
 theorem Sm.pow {f : S3 → ℂ} (h : Sm f) (n : ℕ) : Sm fun p => f p ^ n := by
   obtain ⟨F, hF, hψ⟩ := h
-  exact ⟨fun q => F q ^ n, hF.pow n, fun p => by rw [hψ p]⟩
+  exact ⟨fun q => F q ^ n, hF.pow n, fun p => congrArg (· ^ n) (hψ p)⟩
 
 /-- 補題（軽）：冪の微分 X_a(f^(n+1)) = (n + 1) f^n X_af -/
 theorem Xd_pow_succ {f : S3 → ℂ} (h : Sm f) (n : ℕ) (a : Fin 3) (p : S3) :
