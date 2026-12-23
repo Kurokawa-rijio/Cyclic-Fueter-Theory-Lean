@@ -29,12 +29,16 @@ theorem gl_deriv {c : ℝ} {f g f' g' : ℝ → ℝ} {t : ℝ} (hf : t ≤ c →
     have k : gl t f' g' t = f' t := if_pos le_rfl
     have v : gl t f g t = f t := if_pos le_rfl
     rw [k, ← hasDerivWithinAt_univ, ← Iic_union_Ici (a := t)]
-    refine ((hf le_rfl).hasDerivWithinAt.congr (fun s hs => if_pos hs) v).union
-      (((hg le_rfl).congr_deriv e'.symm).hasDerivWithinAt.congr (fun s hs => ?_) (v.trans e))
-    by_cases hst : s ≤ t
-    · have : s = t := le_antisymm hst hs
-      rw [this, v, e]
-    · exact if_neg hst
+    have h1 : HasDerivWithinAt (gl t f g) (f' t) (Iic t) t :=
+      (hf le_rfl).hasDerivWithinAt.congr (fun s (hs : s ≤ t) => if_pos hs) v
+    have h2 : HasDerivWithinAt (gl t f g) (f' t) (Ici t) t := by
+      refine ((hg le_rfl).congr_deriv e'.symm).hasDerivWithinAt.congr (fun s (hs : t ≤ s) => ?_) (v.trans e)
+      by_cases hst : s ≤ t
+      · have q : s = t := le_antisymm hst hs
+        rw [q]
+        exact v.trans e
+      · exact if_neg hst
+    exact h1.union h2
   · have k : gl c f' g' t = g' t := if_neg (not_le.mpr h)
     rw [k]
     refine (hg h.le).congr_of_eventuallyEq ?_
@@ -106,6 +110,7 @@ theorem PD_deriv {L s : ℝ} (hL : 0 ≤ L) (hs : 0 < s) : HasDerivAt (PD L) (rD
         rw [div_pow, add_div, div_self (pow_ne_zero 2 hs0)]
       rw [h2]
       field_simp
+      ring1
     · show Real.pi / 2 + Real.log (Real.exp L) = Real.pi + L - 2 * Real.arctan (Real.exp L / Real.exp L)
       rw [Real.log_exp, div_self hE0.ne', Real.arctan_one]
       ring1
@@ -170,12 +175,15 @@ theorem PD_mem {L s : ℝ} (hL : 0 ≤ L) (hs : 0 < s) : PD L s ∈ Ioo 0 (Real.
     rwa [Real.arctan_zero] at k
   unfold PD gl
   split_ifs with h1 h2
-  · exact ⟨by linarith [a0 hs], by linarith [arctan_le h1, Real.pi_pos]⟩
+  · show 2 * Real.arctan s ∈ Ioo 0 (Real.pi + L)
+    exact ⟨by linarith [a0 hs], by linarith [arctan_le h1, Real.pi_pos]⟩
   · have l0 : 0 < Real.log s := Real.log_pos (not_le.mp h1)
     have l1 : Real.log s ≤ L := (Real.log_le_iff_le_exp hs).mpr h2
+    show Real.pi / 2 + Real.log s ∈ Ioo 0 (Real.pi + L)
     exact ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩
   · have k := a0 (div_pos hE0 hs)
     have k2 := Real.arctan_lt_pi_div_two (Real.exp L / s)
+    show Real.pi + L - 2 * Real.arctan (Real.exp L / s) ∈ Ioo 0 (Real.pi + L)
     exact ⟨by linarith, by linarith⟩
 
 /-- 定理（中）：P は (0, π + L) の上への写像。仮定：L ≥ 0 -/

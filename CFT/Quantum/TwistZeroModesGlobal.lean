@@ -10,7 +10,7 @@
 -/
 import CFT.Quantum.TwistZeroModes
 
-namespace CFT.TwistDirac -- 断面の全体での合成
+namespace CFT.TwistDirac -- 断面の全体での合成（X.12）
 
 open Set CFT.FrameDirac CFT.BridgeTwist
 

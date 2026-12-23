@@ -186,9 +186,16 @@ theorem twist_dirac_partner {r P W : ℝ → ℝ} {g : ℝ → ℂ} {x : Fin 3 �
   congr 1
   have hrC : ((r (P (nr x)) : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hr0
   have hsC : ((nr x : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hs0
+  have hi : ((nr x : ℝ) : ℂ) * ((nr x : ℝ) : ℂ)⁻¹ = 1 := mul_inv_cancel₀ hsC
+  have hj : ((r (P (nr x)) : ℝ) : ℂ) * ((r (P (nr x)) : ℝ) : ℂ)⁻¹ = 1 := mul_inv_cancel₀ hrC
   unfold cf
   push_cast
-  field_simp
-  ring1
+  simp only [div_eq_mul_inv, mul_inv, inv_inv, ← inv_pow]
+  generalize ((nr x : ℝ) : ℂ)⁻¹ = i at hi ⊢
+  generalize ((r (P (nr x)) : ℝ) : ℂ)⁻¹ = j at hj ⊢
+  generalize ((nr x : ℝ) : ℂ) = s at hi ⊢
+  generalize ((r (P (nr x)) : ℝ) : ℂ) = R at hj ⊢
+  linear_combination (g1 * (s * i) ^ 2) * hj
+    + (g1 * (s * i + 1) + g (P (nr x)) * j * (((W (P (nr x)) : ℝ) : ℂ) - s * i + 1)) * hi
 
 end CFT.TwistDirac
