@@ -4,9 +4,9 @@
   `TwistDiracReduction` と同じ断面 dρ² + r²dΩ² とヘッジホッグの場 W の上で、一重項の相方 (x̂·σ)ε への作用を求める：
     D_A(g (x̂·σ)ε) = [g′ + ((r′ + W)/r) g] ε（`twist_dirac_partner`）。
   一重項の式 D_A(f ε) = [f′ + ((r′ − W)/r) f](x̂·σ)ε と合わせ、f = u/r、g = v/r とおくと
-    D_A((u/r) ε) = (1/r)(u′ − mu)(x̂·σ)ε、 D_A((v/r)(x̂·σ)ε) = (1/r)(v′ + mv) ε、 m = W/r（`mass_form`）。
+    D_A((u/r) ε) = (1/r)(u′ − mu)(x̂·σ)ε、 D_A((v/r)(x̂·σ)ε) = (1/r)(v′ + mv) ε、 m = W/r（`TwistDirac2D` の `DA_reduced`）。
   したがって静的な枠 −dη² + dρ² + r²dΩ² の質量のない Weyl 方程式 ∂_ηΨ = −D_AΨ は、Ψ = (uε + v(x̂·σ)ε)/r について
-    u_η = −(v_ρ + mv)、 v_η = −(u_ρ − mu)（`weyl_iff`）：質量 m = W/r の 2 次元の Dirac 方程式。
+    u_η = −(v_ρ + mv)、 v_η = −(u_ρ − mu)（同 `weyl_iff`）：質量 m = W/r の 2 次元の Dirac 方程式。
   微分はすべて実際の微分。|x| > 0。
 -/
 import CFT.Quantum.TwistDiracReduction
