@@ -6647,6 +6647,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.FWStatic.double_comm_static
 #print axioms CFT.FWStatic.had3_first
 #print axioms CFT.FWStatic.had3_second
+#print axioms CFT.FWStatic.eq_transfer
 #print axioms CFT.FWStatic.fw_two_explicit
 #print axioms CFT.FWStatic.pot4_eq
 #print axioms CFT.FWStatic.beta4_pot4
@@ -6666,6 +6667,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.FWStatic.pdC_comm
 #print axioms CFT.FWStatic.pdC_coord
 #print axioms CFT.FWStatic.uniform_field_example
+#print axioms CFT.FWStatic.piE_smooth_apply
 #print axioms CFT.FWStatic.v1_fw_headline_smooth
 #print axioms CFT.FwBetaNeckAssembly.fw_two_steps
 #print axioms CFT.FwBetaNeckAssembly.double_comm_pi_sum
