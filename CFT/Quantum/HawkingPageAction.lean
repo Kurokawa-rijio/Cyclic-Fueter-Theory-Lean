@@ -311,7 +311,8 @@ theorem horizon_mass (m L : ℝ) {h : ℝ} (hh : h ≠ 0) : lamF m (-3 / L ^ 2) 
     rw [h0, zero_mul] at e
     linarith
   · intro h0
-    rw [h0, sub_self, mul_zero] at e
+    have h1 : 2 * (mOf L h - m) = 0 := by rw [h0]; ring1
+    rw [h1] at e
     exact (mul_eq_zero.1 e).resolve_right hh
 
 /-- 計算（中）：f(r) = (r − h)(1 + (r² + rh + h²)/L²)/r > 0（r > h）。仮定：L, h > 0 -/
@@ -424,9 +425,12 @@ theorem bdry_eval {G β fR f1 R : ℝ} (hG : G ≠ 0) (hR : R ≠ 0) (hf : 0 < f
   have hsq : √fR ^ 2 = fR := sq_sqrt hf.le
   have h3 : ∫ θ in (0 : ℝ)..π, sin θ = 2 := by
     rw [integral_sin, cos_zero, cos_pi]; norm_num
-  have h4 : √fR * R ^ 2 * (2 * √fR / R + f1 / (2 * √fR)) = 2 * R * √fR ^ 2 + R ^ 2 * f1 / 2 := by
+  have key : ∀ t : ℝ, t ≠ 0 →
+      t * R ^ 2 * (2 * t / R + f1 / (2 * t)) = 2 * R * t ^ 2 + R ^ 2 * f1 / 2 := by
+    intro t ht
     field_simp
     ring1
+  have h4 := key _ hs
   unfold bdryI
   rw [h3, h4, hsq]
   field_simp
@@ -467,6 +471,7 @@ theorem redshift_limit {m L : ℝ} (hL : 0 < L) (hm : 0 < m)
     rw [lamF_ads]
     have := hL.ne'
     field_simp
+    ring1
   have hfm : lamF m (-3 / L ^ 2) R = lamF 0 (-3 / L ^ 2) R - 2 * m / R := by
     rw [lamF_ads, lamF_ads]; ring1
   have hden : 0 < R⁻¹ ^ 2 + 1 / L ^ 2 := by positivity
