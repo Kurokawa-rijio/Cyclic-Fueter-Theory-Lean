@@ -849,11 +849,11 @@ theorem neck_ricF (S S1 S2 G G1 G2 : ℝ → ℝ) (k : ℝ) (x : Fin 4 → ℝ)
     rw [fGi, (pd_sepF _ _ _ _ _ _ _ _ _ _ a b).2.2.2]
     refine sblk_congr ?_ ?_ ?_ ?_ ?_ a b
     · show deriv (fun θ => -(S θ)⁻¹) (x 2) * (x 1)⁻¹ ^ 2 = _
-      rw [vA]; ring1
+      rw [vA]
     · show deriv (fun θ => k * (S θ)⁻¹) (x 2) * (x 1)⁻¹ = _
       rw [vB]; ring1
     · show deriv (fun θ => (S θ)⁻¹) (x 2) * x 1 ^ 2 = _
-      rw [vC]; ring1
+      rw [vC]
     · show deriv (fun θ => (S θ)⁻¹) (x 2) * 1 = _
       rw [vC]; ring1
     · show deriv (fun θ => (G θ)⁻¹ - k ^ 2 * (S θ)⁻¹) (x 2) * 1 = _
