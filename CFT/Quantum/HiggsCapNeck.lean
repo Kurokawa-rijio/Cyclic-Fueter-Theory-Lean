@@ -15,7 +15,7 @@
 import CFT.Quantum.HiggsReduction
 import Mathlib.Analysis.ODE.PicardLindelof
 
-namespace CFT.HiggsConf
+namespace CFT.HiggsConf -- Higgs 場を入れた帽子と首
 
 open Real Set Filter Topology CFT.DAlembert CFT.ReducedAction CFT.NeckIsometry CFT.TraceKey
   CFT.ConformalEinstein CFT.YMAnsatz CFT.DiagonalMetricCurvature CFT.CapLinear
@@ -26,7 +26,7 @@ open Real Set Filter Topology CFT.DAlembert CFT.ReducedAction CFT.NeckIsometry C
 theorem eqW_cap (g : ℝ) (Ω H : ℝ × ℝ → ℝ) {W : ℝ × ℝ → ℝ} {η χ : ℝ} (hs : sin χ ≠ 0)
     (hW : W =ᶠ[𝓝 (η, χ)] fun q => cos q.2) :
     eqW g Ω W H (η, χ) = g ^ 2 * (Ω (η, χ) ^ 2 * H (η, χ) ^ 2 * cos χ) := by
-  obtain ⟨-, -, -, c8, c9⟩ := cap_partials 1 η χ
+  obtain ⟨-, -, -, c8, c9⟩ := CFT.CapLinear.cap_partials 1 η χ
   obtain ⟨w3, -, w5⟩ := second_of_eventually hW
   have hi : sin χ * (sin χ)⁻¹ = 1 := mul_inv_cancel₀ hs
   have hx := sin_sq_add_cos_sq χ
@@ -210,7 +210,7 @@ theorem cap_symmetric_iff (G g lam v l : ℝ) (hg : g ≠ 0) (hl : l ^ 2 = 4 * �
     (pE_congr e1).trans (partials_of_fst Om1 (Om2 η) η χ (h2 η hη)).1
   have q4 : pE (pC fun p : ℝ × ℝ => Om p.1) (η, χ) = 0 := (pE_congr e2).trans (pE_const 0 _)
   have q5 : pC (pC fun p : ℝ × ℝ => Om p.1) (η, χ) = 0 := (pC_congr e2).trans (pC_const 0 _)
-  obtain ⟨-, c6, c7, -, -⟩ := cap_partials 1 η χ
+  obtain ⟨-, c6, c7, -, -⟩ := CFT.CapLinear.cap_partials 1 η χ
   have b1 : pE (fun _ : ℝ × ℝ => (0 : ℝ)) = fun _ => 0 := funext fun q => pE_const 0 q
   have b2 : pC (fun _ : ℝ × ℝ => (0 : ℝ)) = fun _ => 0 := funext fun q => pC_const 0 q
   have hO0 : Om η ≠ 0 := hO η hη

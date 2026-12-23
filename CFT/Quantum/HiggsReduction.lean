@@ -13,7 +13,7 @@
 -/
 import CFT.Quantum.CapLinearizedEquations
 
-namespace CFT.HiggsConf
+namespace CFT.HiggsConf -- Higgs 場の縮約
 
 open Real Set Filter Topology CFT.DAlembert CFT.ReducedAction CFT.NeckIsometry CFT.TraceKey
   CFT.ConformalEinstein CFT.YMAnsatz CFT.DiagonalMetricCurvature CFT.CapLinear

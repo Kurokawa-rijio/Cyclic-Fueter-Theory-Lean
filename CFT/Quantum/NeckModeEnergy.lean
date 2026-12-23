@@ -9,7 +9,7 @@ import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 import Mathlib.MeasureTheory.Integral.FundThmCalculus
 import Mathlib.Data.Real.Pi.Bounds
 
-namespace CFT.HiggsConf -- 首の揺らぎのエネルギー
+namespace CFT.HiggsConf -- 首の揺らぎのエネルギーの評価
 
 open Real Set Filter Topology MeasureTheory CFT.DAlembert CFT.ReducedAction CFT.NeckIsometry CFT.TraceKey
   CFT.ConformalEinstein CFT.YMAnsatz CFT.DiagonalMetricCurvature CFT.CapLinear

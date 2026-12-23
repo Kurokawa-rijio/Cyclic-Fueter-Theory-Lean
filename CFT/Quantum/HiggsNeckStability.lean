@@ -18,7 +18,7 @@ import CFT.Quantum.HiggsCapNeck
 import CFT.Quantum.HiggsLinearized
 import CFT.Quantum.NeckModeEnergy
 
-namespace CFT.HiggsConf -- 首の安定性
+namespace CFT.HiggsConf -- Higgs 場で支えた首の安定性
 
 open Real Set Filter Topology MeasureTheory CFT.DAlembert CFT.ReducedAction CFT.NeckIsometry CFT.TraceKey
   CFT.ConformalEinstein CFT.YMAnsatz CFT.DiagonalMetricCurvature CFT.CapLinear

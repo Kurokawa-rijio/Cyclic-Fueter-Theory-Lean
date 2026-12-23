@@ -5,7 +5,7 @@
 -/
 import CFT.Quantum.HiggsReduction
 
-namespace CFT.HiggsConf -- 首のまわりの線形化
+namespace CFT.HiggsConf -- 首のまわりの一次の揺らぎ
 
 open Real Set Filter Topology MeasureTheory CFT.DAlembert CFT.ReducedAction CFT.NeckIsometry CFT.TraceKey
   CFT.ConformalEinstein CFT.YMAnsatz CFT.DiagonalMetricCurvature CFT.CapLinear
