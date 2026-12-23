@@ -282,6 +282,8 @@ import CFT.Quantum.CDSectorPotential
 import CFT.Quantum.CanonicalFormalism
 import CFT.Quantum.CapArealRadiusExpansionAssembly
 import CFT.Quantum.CapDiracPartnerAssembly
+import CFT.Quantum.CapOrbitGroup
+import CFT.Quantum.CapOrbitSolutions
 import CFT.Quantum.ClaimAssemblyXV5To9
 import CFT.Quantum.ClosedUniverseSinglets
 import CFT.Quantum.ConformalConstraintsOnStrip
@@ -373,6 +375,7 @@ import CFT.Quantum.NeckDensityPhaseDegreeAssembly
 import CFT.Quantum.NeckExactAssembly
 import CFT.Quantum.NeckFieldSelection
 import CFT.Quantum.NeckInvariantConfiguration
+import CFT.Quantum.NeckKillingFields
 import CFT.Quantum.NeckQuantumStress
 import CFT.Quantum.NeckWDWReducedPhase
 import CFT.Quantum.NeckWModeDimensionAssembly

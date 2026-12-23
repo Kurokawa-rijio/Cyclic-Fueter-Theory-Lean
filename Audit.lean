@@ -285,6 +285,8 @@ import CFT.Quantum.CDSectorPotential
 import CFT.Quantum.CanonicalFormalism
 import CFT.Quantum.CapArealRadiusExpansionAssembly
 import CFT.Quantum.CapDiracPartnerAssembly
+import CFT.Quantum.CapOrbitGroup
+import CFT.Quantum.CapOrbitSolutions
 import CFT.Quantum.ClaimAssemblyXV5To9
 import CFT.Quantum.ClosedUniverseSinglets
 import CFT.Quantum.ConformalConstraintsOnStrip
@@ -376,6 +378,7 @@ import CFT.Quantum.NeckDensityPhaseDegreeAssembly
 import CFT.Quantum.NeckExactAssembly
 import CFT.Quantum.NeckFieldSelection
 import CFT.Quantum.NeckInvariantConfiguration
+import CFT.Quantum.NeckKillingFields
 import CFT.Quantum.NeckQuantumStress
 import CFT.Quantum.NeckWDWReducedPhase
 import CFT.Quantum.NeckWModeDimensionAssembly
@@ -5350,6 +5353,73 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.CapDiracPartner.mass_sign_change_and_peak
 #print axioms CFT.CapDiracPartner.mass_W_over_r_sign
 #print axioms CFT.CapDiracPartner.neck_zero_mode_and_energy
+#print axioms CFT.NeckIsometry.rot_0
+#print axioms CFT.NeckIsometry.rot_1
+#print axioms CFT.NeckIsometry.rot_2
+#print axioms CFT.NeckIsometry.bst1_0
+#print axioms CFT.NeckIsometry.bst1_1
+#print axioms CFT.NeckIsometry.bst1_2
+#print axioms CFT.NeckIsometry.bst2_0
+#print axioms CFT.NeckIsometry.bst2_1
+#print axioms CFT.NeckIsometry.bst2_2
+#print axioms CFT.NeckIsometry.alg_flowO
+#print axioms CFT.NeckIsometry.alg_flowW
+#print axioms CFT.NeckIsometry.flow_general
+#print axioms CFT.NeckIsometry.d_rot
+#print axioms CFT.NeckIsometry.d_bst1
+#print axioms CFT.NeckIsometry.d_bst2
+#print axioms CFT.NeckIsometry.flow_xi0
+#print axioms CFT.NeckIsometry.flow_xi1
+#print axioms CFT.NeckIsometry.flow_xi2
+#print axioms CFT.NeckIsometry.cap_eq
+#print axioms CFT.NeckIsometry.ortho_cap
+#print axioms CFT.NeckIsometry.ortho_rot
+#print axioms CFT.NeckIsometry.ortho_bst1
+#print axioms CFT.NeckIsometry.ortho_bst2
+#print axioms CFT.NeckIsometry.boost_pos
+#print axioms CFT.NeckIsometry.polar
+#print axioms CFT.NeckIsometry.vec_ext
+#print axioms CFT.NeckIsometry.rot_inv
+#print axioms CFT.NeckIsometry.bst1_inv
+#print axioms CFT.NeckIsometry.capOrbit_iff
+#print axioms CFT.NeckIsometry.cap_partials
+#print axioms CFT.NeckIsometry.cap_stabilizer_trivial
+#print axioms CFT.NeckIsometry.neck_eym
+#print axioms CFT.NeckIsometry.xv7_headline
+#print axioms CFT.NeckIsometry.quot1
+#print axioms CFT.NeckIsometry.quot2
+#print axioms CFT.NeckIsometry.wquot1
+#print axioms CFT.NeckIsometry.wquot2
+#print axioms CFT.NeckIsometry.partials_of_lines
+#print axioms CFT.NeckIsometry.Ef_pos
+#print axioms CFT.NeckIsometry.d_al
+#print axioms CFT.NeckIsometry.d_al1
+#print axioms CFT.NeckIsometry.d_linE
+#print axioms CFT.NeckIsometry.d_linC
+#print axioms CFT.NeckIsometry.d_sinC
+#print axioms CFT.NeckIsometry.d_EfE
+#print axioms CFT.NeckIsometry.d_EfC
+#print axioms CFT.NeckIsometry.d_EfEE
+#print axioms CFT.NeckIsometry.d_EfEC
+#print axioms CFT.NeckIsometry.d_EfCC
+#print axioms CFT.NeckIsometry.lin_C2
+#print axioms CFT.NeckIsometry.Ef_C2
+#print axioms CFT.NeckIsometry.orbO_C2
+#print axioms CFT.NeckIsometry.orbW_C2
+#print axioms CFT.NeckIsometry.orbO_partials
+#print axioms CFT.NeckIsometry.orbW_partials
+#print axioms CFT.NeckIsometry.hidden_relations
+#print axioms CFT.NeckIsometry.poly_trace
+#print axioms CFT.NeckIsometry.poly_M
+#print axioms CFT.NeckIsometry.poly_Nplus
+#print axioms CFT.NeckIsometry.poly_Nminus
+#print axioms CFT.NeckIsometry.poly_YM
+#print axioms CFT.NeckIsometry.poly_w
+#print axioms CFT.NeckIsometry.alg_trace
+#print axioms CFT.NeckIsometry.alg_M
+#print axioms CFT.NeckIsometry.alg_N
+#print axioms CFT.NeckIsometry.ortho_al
+#print axioms CFT.NeckIsometry.orbit_eym
 #print axioms CFT.ClaimAssemblyXV.xv5_invariant_regular_zero
 #print axioms CFT.ClaimAssemblyXV.xv7_neck_unique_and_invariant
 #print axioms CFT.ClaimAssemblyXV.xv8_reduced_density_eq_wave
@@ -6607,6 +6677,21 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NeckInvariant.cap_deltaW_xi1
 #print axioms CFT.NeckInvariant.cap_deltaW_xi2
 #print axioms CFT.NeckInvariant.cap_not_invariant
+#print axioms CFT.NeckIsometry.pE_neg
+#print axioms CFT.NeckIsometry.pC_neg
+#print axioms CFT.NeckIsometry.pE_const
+#print axioms CFT.NeckIsometry.pC_const
+#print axioms CFT.NeckIsometry.lie2_conf
+#print axioms CFT.NeckIsometry.line_E
+#print axioms CFT.NeckIsometry.line_C
+#print axioms CFT.NeckIsometry.partials_of_snd
+#print axioms CFT.NeckIsometry.static_iff_system
+#print axioms CFT.NeckIsometry.neck_iff_system
+#print axioms CFT.NeckIsometry.system_second
+#print axioms CFT.NeckIsometry.const_on_strip
+#print axioms CFT.NeckIsometry.system_imp_span
+#print axioms CFT.NeckIsometry.span_imp_system
+#print axioms CFT.NeckIsometry.killing_iff_span
 #print axioms CFT.NeckQuantum.neck_ricci
 #print axioms CFT.NeckQuantum.neck_H3
 #print axioms CFT.NeckQuantum.neck_curvature_invariants
