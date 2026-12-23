@@ -200,8 +200,10 @@ theorem dirac_diff (hA : IsEll A c) (hγ : IsCliff γ) (h : A x ≠ 0) {ψ : E �
   have g : DifferentiableAt ℝ (fun y => γ (nu A y)) x := (γ.hasFDerivAt.comp x (nu_diff h).hasFDerivAt).differentiableAt
   have s : ∀ i, DifferentiableAt ℝ (fun y => γ (stdOrthonormalBasis ℝ E i) (fderiv ℝ ψ y (stdOrthonormalBasis ℝ E i))) x :=
     fun i => (γ (stdOrthonormalBasis ℝ E i)).differentiableAt.comp x (hB.clm_apply (differentiableAt_const _))
+  have m : DifferentiableAt ℝ (fun y => mc A y / 2) x := by
+    simpa only [div_eq_mul_inv] using (mc_diff h).mul_const (2 : ℝ)⁻¹
   exact ((DifferentiableAt.sum fun i _ => s i).sub (g.clm_apply (hB.clm_apply (nu_diff h)))).sub
-    (((mc_diff h).div_const 2).smul (g.clm_apply hP))
+    (m.smul (g.clm_apply hP))
 
 /-- 定理（重）：接ベクトル v の方向の Dψ の微分 -/
 theorem fderiv_dirac (hA : IsEll A c) (hγ : IsCliff γ) (h : A x ≠ 0) {ψ : E → S} (hψ : ContDiffAt ℝ 2 ψ x) {v : E}

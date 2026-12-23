@@ -17,7 +17,7 @@
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 
-namespace CFT.EllipsoidDirac -- 一点での代数
+namespace CFT.EllipsoidDirac -- 一点での線形代数
 
 open Finset
 
