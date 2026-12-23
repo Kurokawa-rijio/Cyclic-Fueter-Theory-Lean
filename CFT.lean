@@ -530,8 +530,10 @@ import CFT.Quantum.SchwarzschildScalarFlat
 import CFT.Quantum.SchwarzschildTemperature
 import CFT.Quantum.SechFourthIntegral
 import CFT.Quantum.SecondLawPhaseTransitions
+import CFT.Quantum.SphericalJetRealization
 import CFT.Quantum.SphericalReductionAngleDensity
 import CFT.Quantum.SphericalReductionDerivation
+import CFT.Quantum.SphericalReductionIntegral
 import CFT.Quantum.SpinCurvatureProduct
 import CFT.Quantum.SpinCurvatureS2
 import CFT.Quantum.SpinCurvatureS3

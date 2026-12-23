@@ -533,8 +533,10 @@ import CFT.Quantum.SchwarzschildScalarFlat
 import CFT.Quantum.SchwarzschildTemperature
 import CFT.Quantum.SechFourthIntegral
 import CFT.Quantum.SecondLawPhaseTransitions
+import CFT.Quantum.SphericalJetRealization
 import CFT.Quantum.SphericalReductionAngleDensity
 import CFT.Quantum.SphericalReductionDerivation
+import CFT.Quantum.SphericalReductionIntegral
 import CFT.Quantum.SpinCurvatureProduct
 import CFT.Quantum.SpinCurvatureS2
 import CFT.Quantum.SpinCurvatureS3
@@ -8804,6 +8806,27 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Second.expansion_cap
 #print axioms CFT.Second.no_trapped_in_cap
 #print axioms CFT.Second.marginal_on_front
+#print axioms CFT.ReducedAction.diff_of_C2
+#print axioms CFT.ReducedAction.diff_of_C1
+#print axioms CFT.ReducedAction.pE_C1
+#print axioms CFT.ReducedAction.pC_C1
+#print axioms CFT.ReducedAction.pE_cont
+#print axioms CFT.ReducedAction.pC_cont
+#print axioms CFT.ReducedAction.line_pE
+#print axioms CFT.ReducedAction.line_pC
+#print axioms CFT.ReducedAction.mixed_symm_open
+#print axioms CFT.ReducedAction.vec4
+#print axioms CFT.ReducedAction.row4
+#print axioms CFT.ReducedAction.sphDh_row0
+#print axioms CFT.ReducedAction.sphDh_row1
+#print axioms CFT.ReducedAction.sphDh_row2
+#print axioms CFT.ReducedAction.sphDdh_tab0
+#print axioms CFT.ReducedAction.sphDdh_tab1
+#print axioms CFT.ReducedAction.sphDdh_tab2
+#print axioms CFT.ReducedAction.sphH_line
+#print axioms CFT.ReducedAction.sphDh_realized
+#print axioms CFT.ReducedAction.sphDh_line
+#print axioms CFT.ReducedAction.sphDdh_realized
 #print axioms CFT.IX10Reduction.angle_integral_const_density
 #print axioms CFT.IX10Reduction.kinetic_term_phi_form
 #print axioms CFT.IX10Reduction.ym_potential_density
@@ -8823,6 +8846,31 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SphericalReductionDerivation.lag_homogeneous_zero
 #print axioms CFT.SphericalReductionDerivation.density_with_ghy_eq_sin_mul_lag
 #print axioms CFT.SphericalReductionDerivation.spherical_reduction_derivation
+#print axioms CFT.ReducedAction.ymK_diag_general
+#print axioms CFT.ReducedAction.ymFsq_general
+#print axioms CFT.ReducedAction.det_sph
+#print axioms CFT.ReducedAction.pE_congr
+#print axioms CFT.ReducedAction.pC_congr
+#print axioms CFT.ReducedAction.partial_sq
+#print axioms CFT.ReducedAction.partial_sq2
+#print axioms CFT.ReducedAction.Phi_C2
+#print axioms CFT.ReducedAction.flux_partials
+#print axioms CFT.ReducedAction.alg_scal2
+#print axioms CFT.ReducedAction.scal2_eq
+#print axioms CFT.ReducedAction.alg_grav
+#print axioms CFT.ReducedAction.alg_ym
+#print axioms CFT.ReducedAction.alg_kin
+#print axioms CFT.ReducedAction.alg_coeff
+#print axioms CFT.ReducedAction.dens4_eq
+#print axioms CFT.ReducedAction.box_integral
+#print axioms CFT.ReducedAction.box_integral_sub
+#print axioms CFT.ReducedAction.cont_expr
+#print axioms CFT.ReducedAction.lag2_cont
+#print axioms CFT.ReducedAction.flux_C1
+#print axioms CFT.ReducedAction.reduced_action
+#print axioms CFT.ReducedAction.lag2_zero
+#print axioms CFT.ReducedAction.bdry_congr
+#print axioms CFT.ReducedAction.ix10_headline
 #print axioms CFT.SpinCurvatureProduct.prodSpinConn_sphere
 #print axioms CFT.SpinCurvatureProduct.prodSpinConn_flat
 #print axioms CFT.SpinCurvatureProduct.prodRiemann_sphere
