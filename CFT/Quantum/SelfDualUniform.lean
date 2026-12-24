@@ -432,6 +432,7 @@ theorem lc_unique_gen {d : Fin 4 → Fin 4 → Fin 4 → ℝ} {E : Fin 4 → Fin
     have k := hE (fun A => eta A * ∑ B, (ω A B c - ω' A B c) * E B b) (fun a => by
       rw [← key a b c]
       refine Finset.sum_congr rfl fun A _ => ?_
+      beta_reduce
       rw [Finset.mul_sum, Finset.sum_mul]
       refine Finset.sum_congr rfl fun B _ => ?_
       ring) A
@@ -867,7 +868,7 @@ theorem cap_phase {l η : ℝ} (hl : 0 < l) (h : η ∈ Set.Ioo (-(π / 2)) (π 
     beta_reduce
     rw [mul_div_mul_left _ _ hl.ne', neg_div]
   have k := CFT.SelfDualPhaseClassification.xii4_neck_phase_arg_abs 1 η one_ne_zero (by rw [div_one]; exact h)
-  rw [div_one] at k
+  simp only [div_one] at k
   rw [e]
   refine ⟨CFT.SelfDual.phase_lemma η hc.ne', ?_, k.2.1⟩
   rw [k.2.2.1, div_mul_eq_div_div, div_self hl.ne']
