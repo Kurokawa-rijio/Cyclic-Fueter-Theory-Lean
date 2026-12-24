@@ -14,7 +14,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Tactic
 
-namespace CFT.SphereVar -- 球面の上の微積分（X.10-B）
+namespace CFT.SphereVar -- 球面の上の微積分（X.10-B）。
 
 open Finset
 

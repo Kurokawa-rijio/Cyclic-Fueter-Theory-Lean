@@ -15,7 +15,7 @@ import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.MeasureTheory.Integral.SetIntegral
 import Mathlib.Analysis.Calculus.ParametricIntegral
 
-namespace CFT.SphereVar -- 球面の上の積分（X.10-B）
+namespace CFT.SphereVar -- 球面の上の積分（X.10-B）。
 
 open Finset MeasureTheory Metric
 
