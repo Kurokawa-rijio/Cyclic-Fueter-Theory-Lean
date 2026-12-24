@@ -1024,6 +1024,7 @@ import CFT.Unification.SelfDualConnection
 import CFT.Unification.SelfDualFormulasL1
 import CFT.Unification.SelfDualPhaseClassification
 import CFT.Unification.SphereBasics
+import CFT.Unification.SphereConformalCurvature
 import CFT.Unification.SphereCurvature
 import CFT.Unification.SphereDivergence
 import CFT.Unification.SphereFirstVariation
@@ -15110,6 +15111,27 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SphereVar.trace_decomp
 #print axioms CFT.SphereVar.sphLap_eq_geodesic
 #print axioms CFT.SphereVar.gradSq_eq_geodesic
+#print axioms CFT.SphereVar.mInv_conf
+#print axioms CFT.SphereVar.mDet_conf
+#print axioms CFT.SphereVar.conf_GG
+#print axioms CFT.SphereVar.jScal_conf
+#print axioms CFT.SphereVar.fderiv_applied
+#print axioms CFT.SphereVar.fderiv_smulB
+#print axioms CFT.SphereVar.fderiv2_smulB
+#print axioms CFT.SphereVar.fderiv_sq
+#print axioms CFT.SphereVar.D2_sq
+#print axioms CFT.SphereVar.KC_apply
+#print axioms CFT.SphereVar.contDiffAt_KC
+#print axioms CFT.SphereVar.jet_KC
+#print axioms CFT.SphereVar.sum_frame_sq
+#print axioms CFT.SphereVar.sum_frame_D2
+#print axioms CFT.SphereVar.conf_scal
+#print axioms CFT.SphereVar.isFr_frameAt
+#print axioms CFT.SphereVar.scalFr_eq
+#print axioms CFT.SphereVar.scalFr_frame
+#print axioms CFT.SphereVar.restr_confU
+#print axioms CFT.SphereVar.scal_confW
+#print axioms CFT.SphereVar.total_scal_confW
 #print axioms CFT.SphereVar.contDiff_mDet
 #print axioms CFT.SphereVar.contDiff_adj
 #print axioms CFT.SphereVar.contDiffAt_mInv

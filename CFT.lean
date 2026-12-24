@@ -1021,6 +1021,7 @@ import CFT.Unification.SelfDualConnection
 import CFT.Unification.SelfDualFormulasL1
 import CFT.Unification.SelfDualPhaseClassification
 import CFT.Unification.SphereBasics
+import CFT.Unification.SphereConformalCurvature
 import CFT.Unification.SphereCurvature
 import CFT.Unification.SphereDivergence
 import CFT.Unification.SphereFirstVariation

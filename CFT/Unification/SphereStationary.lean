@@ -6,7 +6,7 @@
 -/
 import CFT.Unification.SphereFirstVariation
 
-namespace CFT.SphereVar -- 丸い球面の停留性の積分の段（X.10-B）。
+namespace CFT.SphereVar -- 丸い球面の停留性の積分の段（X.10-B、積分）。
 
 open Finset
 
