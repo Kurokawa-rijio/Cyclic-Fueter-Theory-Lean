@@ -15130,6 +15130,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SphereVar.scalFr_eq
 #print axioms CFT.SphereVar.scalFr_frame
 #print axioms CFT.SphereVar.restr_confU
+#print axioms CFT.SphereVar.confW_algebra
 #print axioms CFT.SphereVar.scal_confW
 #print axioms CFT.SphereVar.total_scal_confW
 #print axioms CFT.SphereVar.contDiff_mDet

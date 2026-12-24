@@ -128,7 +128,7 @@ theorem jScal_conf {U : ℝ} (hU : U ≠ 0) (p : Fin n → ℝ) (q : Fin n → F
     unfold chr1
     rw [hH]
     ring
-  let Q : Fin n → Fin n → ℝ := fun x b => w ^ 2 * (U * q x b - p x * p b)
+  obtain ⟨Q, hQd⟩ : ∃ Q : Fin n → Fin n → ℝ, ∀ x b, Q x b = w ^ 2 * (U * q x b - p x * p b) := ⟨_, fun _ _ => rfl⟩
   have hdG : ∀ x a b d, jdG I D H x a b d = Q x b * kd a d + Q x d * kd a b - Q x a * kd b d := by
     intro x a b d
     unfold jdG
@@ -137,8 +137,7 @@ theorem jScal_conf {U : ℝ} (hU : U ≠ 0) (p : Fin n → ℝ) (q : Fin n → F
       rw [hdI]
       ring
     rw [sum_congr rfl fun f _ => h1 f, sum_kd_left a fun f => -(2 * w ^ 3 * p x) * chr1 D f b d, c1]
-    show _ = w ^ 2 * (U * q x b - p x * p b) * kd a d + w ^ 2 * (U * q x d - p x * p d) * kd a b
-      - w ^ 2 * (U * q x a - p x * p a) * kd b d
+    rw [hQd, hQd, hQd]
     linear_combination (-(2 * w ^ 2 * p x) * (p b * kd a d + p d * kd a b - p a * kd b d)) * hwU
   have hRic : ∀ b, jRic I D H b b = 2 * Q b b - ∑ a, Q a a - (n : ℝ) * Q b b
       + ((n : ℝ) * (2 * (w * p b) ^ 2 - ∑ f, (w * p f) ^ 2)
@@ -160,7 +159,7 @@ theorem jScal_conf {U : ℝ} (hU : U ≠ 0) (p : Fin n → ℝ) (q : Fin n → F
   have hQ : ∑ a, Q a a = w ^ 2 * (U * ∑ a, q a a - ∑ a, p a ^ 2) := by
     rw [mul_sum, ← sum_sub_distrib, mul_sum]
     exact sum_congr rfl fun a _ => by
-      show w ^ 2 * (U * q a a - p a * p a) = _
+      rw [hQd]
       ring
   have hP : ∑ f, (w * p f) ^ 2 = w ^ 2 * ∑ a, p a ^ 2 := by
     rw [mul_sum]
@@ -405,6 +404,28 @@ noncomputable def confU (u : V (n + 1) → ℝ) (x a b : V (n + 1)) : ℝ := u x
 /-- 補題（軽）：u²g₀ は `KC u` の制限 -/
 theorem restr_confU (u : V (n + 1) → ℝ) : Restr (confU u) (KC u) := fun x a b _ _ _ => (KC_apply u x a b).symm
 
+/-- 補題（中、計算）：u = w^α、(n−2)α = 2 を代入した式の整理 -/
+theorem confW_algebra {m α W Y L G : ℝ} (hW : W ≠ 0) (hY : Y ≠ 0) (hα : (m - 2) * α = 2) :
+    (m * (m - 1) * Y ^ 2 - 2 * (m - 1) * Y * (α * (Y / W) * L + α * ((α - 1) * (Y / W / W)) * G)
+        - (m - 1) * (m - 4) * ((α * (Y / W)) ^ 2 * G)) / Y ^ 4
+      = (Y ^ 2 * W)⁻¹ * (-(2 * (m - 1) * α) * L + m * (m - 1) * W) := by
+  obtain ⟨T, hT⟩ : ∃ T, Y = T * W ^ 2 := ⟨Y / W ^ 2, (div_mul_cancel₀ _ (pow_ne_zero 2 hW)).symm⟩
+  have h1 : Y / W = T * W := by
+    rw [hT, div_eq_iff hW]
+    ring
+  have h2 : T * W / W = T := mul_div_cancel_right₀ _ hW
+  have h3 : (Y ^ 2 * W)⁻¹ * Y ^ 4 = T ^ 2 * W ^ 3 := by
+    have h4 : Y ^ 2 * W ≠ 0 := mul_ne_zero (pow_ne_zero 2 hY) hW
+    rw [inv_mul_eq_iff_eq_mul₀ h4, hT]
+    ring
+  rw [div_eq_iff (pow_ne_zero 4 hY), h1, h2]
+  have h5 : (Y ^ 2 * W)⁻¹ * (-(2 * (m - 1) * α) * L + m * (m - 1) * W) * Y ^ 4
+      = T ^ 2 * W ^ 3 * (-(2 * (m - 1) * α) * L + m * (m - 1) * W) := by
+    rw [← h3]
+    ring
+  rw [h5, hT]
+  linear_combination (-(m - 1) * α * T ^ 2 * W ^ 2 * G) * hα
+
 /-- 定理（重）：共形な計量のスカラー曲率 R = w^{−(n+2)/(n−2)}(−aΔ_S w + n(n−1)w)、√g = w^p。どの枠の座標でも。 -/
 theorem scal_confW (hn : 3 ≤ n) {w : V (n + 1) → ℝ} {ω : V (n + 1)} (hω : ‖ω‖ = 1) (hw : ContDiffAt ℝ 2 w ω)
     (hpos : ∀ x : V (n + 1), ‖x‖ = 1 → 0 < w x) {b : Fin n → V (n + 1)} (hb : IsFr ω b) :
@@ -485,10 +506,7 @@ theorem scal_confW (hn : 3 ≤ n) {w : V (n + 1) → ℝ} {ω : V (n + 1)} (hω 
   have hs : scalFr (confW n w) ω b
       = w ω ^ (-(((n : ℝ) + 2) / ((n : ℝ) - 2))) * (-(ya n) * sphLap w ω + (n : ℝ) * ((n : ℝ) - 1) * w ω) := by
     rw [a1, c1, gU, lU, hexp, ha, ← hY]
-    have hW' := hW.ne'
-    have hY' := hYpos.ne'
-    field_simp
-    linear_combination (-((n : ℝ) - 1) * α * Y ^ 2 * gradSq w ω * (Y ^ 2 * w ω)) * hαn
+    exact confW_algebra hW.ne' hYpos.ne' hαn
   have hv : volFr (confW n w) ω b = w ω ^ yp n := by
     rw [a2, c2]
     show (w ω ^ α) ^ n = _

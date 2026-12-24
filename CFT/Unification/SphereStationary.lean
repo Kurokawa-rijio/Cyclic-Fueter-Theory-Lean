@@ -96,6 +96,7 @@ theorem first_variation_frame (hb : IsFr ω b) (hs : SymB K) (hK : ContDiff ℝ 
 
 end terms
 
+set_option maxHeartbeats 3200000 in
 /-- 定理（重）：一次の変分は発散の形 -/
 theorem first_variation_eq_div {K : V (n + 1) → BF (n + 1)} {ω : V (n + 1)} {b : Fin n → V (n + 1)}
     (hb : IsFr ω b) (hs : SymB K) (hK : ContDiff ℝ 2 K) :
