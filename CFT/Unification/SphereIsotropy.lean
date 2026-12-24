@@ -13,11 +13,13 @@ import CFT.Unification.SphereYamabe
 import Mathlib.LinearAlgebra.Matrix.Spectrum
 import Mathlib.LinearAlgebra.Matrix.Permutation
 
-namespace CFT.SphereVar -- 二次の係数の等方性（X.10-B）
+namespace CFT.SphereVar -- 二次の係数の等方性（X.10-B）。
 
 open Finset MeasureTheory Metric
 
 section rot
+
+open scoped Pointwise
 
 variable {N : ℕ}
 
@@ -341,9 +343,10 @@ theorem fix_det (i₀ : Fin N) {U : Matrix (Fin N) (Fin N) ℝ} (hU : U * U.tran
     intro d
     have h1 : Matrix.diagonal s * Matrix.diagonal d * Matrix.diagonal s = Matrix.diagonal d := by
       rw [Matrix.diagonal_mul_diagonal, Matrix.diagonal_mul_diagonal]
-      congr 1
-      funext i
-      linear_combination d i * hss i
+      refine congrArg Matrix.diagonal (funext fun i => ?_)
+      show s i * d i * s i = d i
+      calc s i * d i * s i = d i * (s i * s i) := by ring
+        _ = d i := by rw [hss i, mul_one]
     calc U * Matrix.diagonal s * Matrix.diagonal d * (U * Matrix.diagonal s).transpose
         = U * (Matrix.diagonal s * Matrix.diagonal d * Matrix.diagonal s) * U.transpose := by
           rw [Matrix.transpose_mul, Matrix.diagonal_transpose]
@@ -452,7 +455,7 @@ theorem so_invariant_form (hN : 2 ≤ N)
   refine ⟨α - β, fun A hA htA => ?_⟩
   obtain ⟨U, d, hU, hAU⟩ := exists_diag hA
   obtain ⟨W, hW, hWd, hWU⟩ := fix_det i₀ hU
-  have hW' : W.transpose * W = 1 := mul_eq_one_comm.mp hW
+  have hW' : W.transpose * W = 1 := Matrix.mul_eq_one_comm.mp hW
   have hAW : A = W * Matrix.diagonal d * W.transpose := by rw [hWU, ← hAU]
   have htr : ∀ M : Matrix (Fin N) (Fin N) ℝ, (W * M * W.transpose).trace = M.trace := by
     intro M

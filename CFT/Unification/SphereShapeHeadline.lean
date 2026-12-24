@@ -16,7 +16,7 @@
 import CFT.Unification.SphereRadialDeformation
 import CFT.Unification.SphereIsotropy
 
-namespace CFT.SphereVar -- X.10-B の見出し
+namespace CFT.SphereVar -- X.10-B の見出し。
 
 open Finset
 
