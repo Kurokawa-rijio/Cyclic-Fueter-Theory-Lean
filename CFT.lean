@@ -700,6 +700,8 @@ import CFT.Spherical.ELAlphaMatching
 import CFT.Spherical.EYMDCalculus
 import CFT.Spherical.EYMDCurvature
 import CFT.Spherical.EYMDDirac
+import CFT.Spherical.EYMDPropagation
+import CFT.Spherical.EYMDReduction
 import CFT.Spherical.EYMDStress
 import CFT.Spherical.EYMDYangMills
 import CFT.Spherical.EinsteinTensorSphericalMetrics
@@ -930,6 +932,7 @@ import CFT.Spherical.WeylMassMagneticSelfEnergy
 import CFT.Spherical.XV19VolumeAssembly
 import CFT.Spherical.XV24ShapePolarizationAssembly
 import CFT.Spherical.XV25XV26ValidRange
+import CFT.Spherical.XV27Headline
 import CFT.Spherical.XV28HeadlineAssembly
 import CFT.Spherical.XV28ThermoAssembly
 import CFT.SphericalTheory
