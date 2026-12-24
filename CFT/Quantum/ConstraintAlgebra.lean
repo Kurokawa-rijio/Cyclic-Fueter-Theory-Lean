@@ -773,14 +773,14 @@ theorem slice_constraints {U : Set (ℝ × ℝ)} (hU : IsOpen U) (l : ℝ) {N A 
     (hW : ContDiffOn ℝ 1 W U) {t x : ℝ} (hp : ((t, x) : ℝ × ℝ) ∈ U) (hN0 : N (t, x) ≠ 0) :
     Hd l (slc l N A b R W t) x = cH l N A b R W (t, x) ∧ Kd (slc l N A b R W t) x = cX l N A b R W (t, x) := by
   have e1 : ∀ {f : ℝ × ℝ → ℝ} {y : ℝ}, DifferentiableAt ℝ f (t, y) →
-      deriv (fun s => f (t, s)) y = CFT.DAlembert.pC f (t, y) := fun hf => (CFT.NeckIsometry.line_pC hf).deriv
-  have dN := CFT.NeckIsometry.diff_of_C2 hU hN hp
-  have dA := CFT.NeckIsometry.diff_of_C2 hU hA hp
-  have db := CFT.NeckIsometry.diff_of_C2 hU hb hp
-  have dR := CFT.NeckIsometry.diff_of_C2 hU hR hp
-  have dW := CFT.NeckIsometry.diff_of_C1 hU hW hp
-  have dRt := CFT.NeckIsometry.diff_of_C1 hU (CFT.NeckIsometry.pE_C1 hU hR) hp
-  have dRx := CFT.NeckIsometry.diff_of_C1 hU (CFT.NeckIsometry.pC_C1 hU hR) hp
+      deriv (fun s => f (t, s)) y = CFT.DAlembert.pC f (t, y) := fun hf => (CFT.ReducedAction.line_pC hf).deriv
+  have dN := CFT.ReducedAction.diff_of_C2 hU hN hp
+  have dA := CFT.ReducedAction.diff_of_C2 hU hA hp
+  have db := CFT.ReducedAction.diff_of_C2 hU hb hp
+  have dR := CFT.ReducedAction.diff_of_C2 hU hR hp
+  have dW := CFT.ReducedAction.diff_of_C1 hU hW hp
+  have dRt := CFT.ReducedAction.diff_of_C1 hU (CFT.ReducedAction.pE_C1 hU hR) hp
+  have dRx := CFT.ReducedAction.diff_of_C1 hU (CFT.ReducedAction.pC_C1 hU hR) hp
   have dP : DifferentiableAt ℝ (fA N b R) (t, x) := by
     have h : DifferentiableAt ℝ
         (fun q => -(R q * (CFT.DAlembert.pE R q - b q * CFT.DAlembert.pC R q)) * (N q)⁻¹) (t, x) :=
@@ -790,7 +790,7 @@ theorem slice_constraints {U : Set (ℝ × ℝ)} (hU : IsOpen U) (l : ℝ) {N A 
     have hc : Continuous fun s : ℝ => ((t, s) : ℝ × ℝ) := continuous_const.prod_mk continuous_id
     have ev : deriv (fun s => R (t, s)) =ᶠ[𝓝 x] fun s => CFT.DAlembert.pC R (t, s) := by
       filter_upwards [(hU.preimage hc).mem_nhds hp] with s hs
-      exact e1 (CFT.NeckIsometry.diff_of_C2 hU hR hs)
+      exact e1 (CFT.ReducedAction.diff_of_C2 hU hR hs)
     rw [ev.deriv_eq]
     exact e1 dRx
   constructor

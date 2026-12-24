@@ -7,7 +7,7 @@
   * `dP_line`：場を動かしたときの密度の微分 = Σ(勾配)·δ + δn·H + Φ′。
   * `bracket_alg`：二つの拘束の括弧の密度 = 拘束の線形結合 + B′。
   式と linear_combination の係数は SymPy で作った。微分は実際の関数の `HasDerivAt`。
-  汎関数としての主張と見出しは `CFT.Quantum.ConstraintAlgebra` にある。
+  汎関数としての主張と見出しは `CFT.Quantum.ConstraintAlgebra` で述べる。
 -/
 import CFT.Unification.XV12CanonicalMassAssembly
 import Mathlib.Analysis.Calculus.Deriv.Inv
