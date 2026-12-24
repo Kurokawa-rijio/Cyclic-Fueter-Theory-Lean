@@ -1008,6 +1008,13 @@ import CFT.Unification.SelfDualCapAssembly
 import CFT.Unification.SelfDualConnection
 import CFT.Unification.SelfDualFormulasL1
 import CFT.Unification.SelfDualPhaseClassification
+import CFT.Unification.SphereBasics
+import CFT.Unification.SphereDivergence
+import CFT.Unification.SphereHarmonics
+import CFT.Unification.SphereIsotropy
+import CFT.Unification.SphereRadialDeformation
+import CFT.Unification.SphereShapeHeadline
+import CFT.Unification.SphereYamabe
 import CFT.Unification.SpinConnectionUnique
 import CFT.Unification.SpinFrameDerivatives
 import CFT.Unification.StandardEmbeddingBianchi
