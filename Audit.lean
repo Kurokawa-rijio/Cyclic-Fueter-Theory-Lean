@@ -107,6 +107,7 @@ import CFT.Foundations.HeadlineAssemblyYangMillsMassBackreaction
 import CFT.Foundations.InvariantInnerProductUniqueness
 import CFT.Foundations.LichnerowiczIndexZero
 import CFT.Foundations.LinearCharacteristicStability
+import CFT.Foundations.LinearOdeGlobal
 import CFT.Foundations.LinearizedGravity
 import CFT.Foundations.LorentzPolarDecomposition
 import CFT.Foundations.NullFieldNilpotent
@@ -2585,6 +2586,15 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Lichnerowicz.s9_scalar
 #print axioms CFT.LinearStability.linear_rhs_bound
 #print axioms CFT.LinearStability.linear_stability
+#print axioms CFT.LinearOde.vt_cont
+#print axioms CFT.LinearOde.vt_deriv
+#print axioms CFT.LinearOde.vt_bound
+#print axioms CFT.LinearOde.linear_global
+#print axioms CFT.LinearOde.second_order_global
+#print axioms CFT.LinearOde.mono_Ici
+#print axioms CFT.LinearOde.growth
+#print axioms CFT.LinearOde.wronskian_const
+#print axioms CFT.LinearOde.recessive_solution
 #print axioms CFT.LinGrav.d_half
 #print axioms CFT.LinGrav.ric_gauge
 #print axioms CFT.LinGrav.lin_bianchi
