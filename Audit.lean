@@ -284,6 +284,7 @@ import CFT.Quantum.BetaNeckEllipsoidClassification
 import CFT.Quantum.BlackHoleThermodynamics
 import CFT.Quantum.CDClosureSummary
 import CFT.Quantum.CDSectorPotential
+import CFT.Quantum.CanonicalAction
 import CFT.Quantum.CanonicalFormalism
 import CFT.Quantum.CapArealRadiusExpansionAssembly
 import CFT.Quantum.CapDiracPartnerAssembly
@@ -309,6 +310,7 @@ import CFT.Quantum.ConformalKillingSecondAngular
 import CFT.Quantum.ConformalTraceKey
 import CFT.Quantum.ConformalWignerGaugeAssembly
 import CFT.Quantum.ConstantAreaData
+import CFT.Quantum.ConstraintJets
 import CFT.Quantum.CylinderDiracReduction
 import CFT.Quantum.DiracDecisionConsequences
 import CFT.Quantum.DiracEigenvalueIdentification
@@ -5577,6 +5579,12 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.CDSector.parity_cd
 #print axioms CFT.CDSector.uniform_cd
 #print axioms CFT.CDSector.reduced_dimensions
+#print axioms CFT.Canon.quad_deriv
+#print axioms CFT.Canon.momenta
+#print axioms CFT.Canon.legendre_invertible
+#print axioms CFT.Canon.canonical_alg
+#print axioms CFT.Canon.canonical_form
+#print axioms CFT.Canon.four_dim_canonical
 #print axioms CFT.Mini.hamiltonian_legendre
 #print axioms CFT.Mini.constraint_iff_N_equation
 #print axioms CFT.Mini.hcan_eq_zero_iff
@@ -5869,6 +5877,22 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ConstantArea.slice_constraint
 #print axioms CFT.ConstantArea.constant_area_only_neck
 #print axioms CFT.ConstantArea.xv26_headline
+#print axioms CFT.Canon.dP_eq
+#print axioms CFT.Canon.dP_C1
+#print axioms CFT.Canon.dP_cont
+#print axioms CFT.Canon.dP_deriv
+#print axioms CFT.Canon.gL_cont
+#print axioms CFT.Canon.gR_cont
+#print axioms CFT.Canon.gW_cont
+#print axioms CFT.Canon.gA_cont
+#print axioms CFT.Canon.gB_cont
+#print axioms CFT.Canon.gC_cont
+#print axioms CFT.Canon.phi_deriv
+#print axioms CFT.Canon.phi1_cont
+#print axioms CFT.Canon.dP_line
+#print axioms CFT.Canon.bracket_alg
+#print axioms CFT.Canon.flux_deriv
+#print axioms CFT.Canon.flux1_cont
 #print axioms CFT.S3Op.rq_eq
 #print axioms CFT.S3Op.rq_ne
 #print axioms CFT.S3Op.cylE_zero
