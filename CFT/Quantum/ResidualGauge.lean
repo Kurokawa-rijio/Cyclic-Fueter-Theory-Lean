@@ -9,7 +9,7 @@
   * Ω への作用は δΩ = ξ(Ω) + φΩ で、三つの共形 Killing ベクトルの作用だけ。回転は何も変えない（`residual_action`）。
   証明：Ω = 1 から共形 Killing 方程式、Ω = e^η, e^χ から成分 A, B が (η, χ) だけの関数。球面の成分は、θθ 成分から
     C_θ が定数 k で、可積分条件 C_φφ = −C + k sin θ cos θ を二つの θ で比べると k = 0。残りは振動子の解。
-  仮定：ξ の成分は範囲の上で C² 級。極（χ = 0, π と θ = 0, π）での条件は置かない。
+  仮定：ξ の成分は範囲の上で C² 級。極（χ = 0, π と θ = 0, π）での条件は仮定しない。
 -/
 import CFT.Quantum.ConstraintUniqueness
 import CFT.Quantum.ConformalKillingBracket
