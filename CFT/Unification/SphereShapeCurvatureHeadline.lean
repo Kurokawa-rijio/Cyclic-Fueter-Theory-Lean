@@ -13,7 +13,7 @@
 import CFT.Unification.SphereShapeVariation
 import CFT.Unification.SphereHarmonicSmooth
 
-namespace CFT.SphereVar -- X.10-B の見出し（曲率の形）。
+namespace CFT.SphereVar -- X.10-B の見出し（曲率から）。
 
 open Finset Filter Topology
 

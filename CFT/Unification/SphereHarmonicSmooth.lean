@@ -10,6 +10,7 @@ import CFT.Unification.SphereYamabe
 import Mathlib.Analysis.Convolution
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.MeasureTheory.Constructions.HaarToSphere
+import Mathlib.MeasureTheory.Measure.Haar.Unique
 import Mathlib.Analysis.Calculus.MeanValue
 
 namespace CFT.SphereVar -- 調和関数の滑らかさ（X.10-B）。
@@ -138,9 +139,9 @@ theorem integral_polar {g : V (n + 1) → ℝ} (hg : Integrable g volume) :
     intro y
     show g (‖(y : V (n + 1))‖ • (‖(y : V (n + 1))‖⁻¹ • (y : V (n + 1)))) = g y
     rw [smul_smul, mul_inv_cancel₀ (norm_ne_zero_iff.2 y.2), one_smul]
-  have h1 : ∫ y, g y = ∫ y : ({0}ᶜ : Set (V (n + 1))), g y ∂(volume.comap (↑)) := by
+  have h1 : ∫ y, g y = ∫ y : ({0}ᶜ : Set (V (n + 1))), g y ∂((volume : Measure (V (n + 1))).comap Subtype.val) := by
     rw [integral_subtype_comap (measurableSet_singleton _).compl g, restrict_compl_singleton]
-  have h2 : ∫ y : ({0}ᶜ : Set (V (n + 1))), g y ∂(volume.comap (↑))
+  have h2 : ∫ y : ({0}ᶜ : Set (V (n + 1))), g y ∂((volume : Measure (V (n + 1))).comap Subtype.val)
       = ∫ p, F p ∂((sig (n + 1)).prod (Measure.volumeIoiPow (Module.finrank ℝ (V (n + 1)) - 1))) := by
     rw [← hp.integral_comp he F]
     exact integral_congr_ae (Filter.Eventually.of_forall fun y => (hF y).symm)
@@ -174,7 +175,7 @@ theorem harmonic_smooth (hn : 1 ≤ n) (hf : ContDiff ℝ 2 f) (hh : ∀ x, lapE
   have cφ : Continuous (rbump (n := n)) := (contDiff_rbump (m := 0)).continuous
   have hC : 0 < ∫ y, rbump (n := n) y := by
     have hi : Integrable (rbump (n := n)) volume := cφ.integrable_of_hasCompactSupport rbump_compact
-    rw [integral_pos_iff_support_of_nonneg (fun y => Real.smoothTransition.nonneg _) hi]
+    refine (integral_pos_iff_support_of_nonneg (f := rbump (n := n)) (fun y => Real.smoothTransition.nonneg _) hi).2 ?_
     refine IsOpen.measure_pos volume (isOpen_ne_fun cφ continuous_const) ⟨0, ?_⟩
     show rbump (0 : V (n + 1)) ≠ 0
     unfold rbump
