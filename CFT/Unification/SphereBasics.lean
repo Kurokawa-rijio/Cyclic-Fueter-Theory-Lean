@@ -151,7 +151,7 @@ theorem deriv2_circle {f : V N → ℝ} (hf : ContDiff ℝ 2 f) (ω u : V N) :
     ((Real.hasDerivAt_sin 0).neg.smul_const ω).add ((Real.hasDerivAt_cos 0).smul_const u)
   have hL := (hasFDerivAt_D1 hf (Real.cos 0 • ω + Real.sin 0 • u)).comp_hasDerivAt (0 : ℝ) hc
   have h2 := hL.clm_apply hv
-  rw [h2.deriv]
+  refine Eq.trans (HasDerivAt.deriv h2) ?_
   simp [D2]
   ring
 
