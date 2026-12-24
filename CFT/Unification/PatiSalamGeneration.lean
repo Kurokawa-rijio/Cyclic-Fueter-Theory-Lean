@@ -17,7 +17,7 @@ import CFT.Unification.SpinorPatiSalamDecomposition
 import CFT.Unification.EllipsoidSymmetryExp
 import CFT.Unification.SO10ChargeUniqueness
 
-namespace CFT.PatiSalamGeneration -- VII.8（楕円体の対称性と一世代の電荷）
+namespace CFT.PatiSalamGeneration -- VII.8（楕円体の対称性、一世代の電荷）
 
 open Matrix CFT CFT.BlockOrthogonal CFT.PatiSalamLie CFT.SpinLie CFT.Spinor16 CFT.SpinorPatiSalam
 open CFT.EllipsoidSymmetry (patiSalam stab stabEquiv ellipsoid Sph gdist)

@@ -14,7 +14,7 @@
 import CFT.Unification.SpinLieRepresentation
 import Mathlib.LinearAlgebra.Matrix.Hermitian
 
-namespace CFT.PatiSalamLie -- VII.8（楕円体の対称性と一世代の電荷）
+namespace CFT.PatiSalamLie -- VII.8（楕円体の対称性、一世代の電荷）
 
 open Matrix CFT
 

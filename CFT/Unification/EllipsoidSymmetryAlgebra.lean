@@ -15,7 +15,7 @@ import CFT.Unification.PatiSalamLieEquiv
 import CFT.Unification.BlockOrthogonalEquivariance
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 
-namespace CFT.EllipsoidSymmetry -- VII.8（楕円体の対称性と一世代の電荷）
+namespace CFT.EllipsoidSymmetry -- VII.8（楕円体の対称性、一世代の電荷）
 
 open Matrix CFT CFT.BlockOrthogonal CFT.PatiSalamLie CFT.Ellipsoid54
 
@@ -302,7 +302,8 @@ theorem ellipsoid_symmetry_SO {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : ρ ≠ 1) (O : M
   constructor
   · rintro ⟨⟨hO, hd⟩, hE⟩
     obtain ⟨A, hA, B, hB, hAB⟩ := (ellipsoid_symmetry_O hρ hρ1 O).1 ⟨hO, hE⟩
-    rw [det_block A B O hAB] at hd
+    replace hd : A.det * B.det = 1 :=
+      (det_block (i1 := _) (i2 := _) A B O hAB).symm.trans hd
     refine ⟨A, hA, B, hB, ?_, hAB⟩
     rcases orth_det hA with h1 | h1
     · left
@@ -314,7 +315,7 @@ theorem ellipsoid_symmetry_SO {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : ρ ≠ 1) (O : M
   · rintro ⟨A, hA, B, hB, hd, hAB⟩
     have h := (ellipsoid_symmetry_O hρ hρ1 O).2 ⟨A, hA, B, hB, hAB⟩
     refine ⟨⟨h.1, ?_⟩, h.2⟩
-    rw [det_block A B O hAB]
+    refine (det_block (i1 := _) (i2 := _) A B O hAB).trans ?_
     rcases hd with ⟨h1, h2⟩ | ⟨h1, h2⟩
     · rw [h1, h2, one_mul]
     · rw [h1, h2, neg_mul_neg, one_mul]
