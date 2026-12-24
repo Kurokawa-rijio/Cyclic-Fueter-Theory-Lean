@@ -5,6 +5,7 @@
   別名は元の定理とまったく同じ主張をもつ(新しい仮定は加えない)。
 -/
 import CFT.Quantum.ResidualGauge
+import CFT.Quantum.SelfDualUniform
 import CFT.Quantum.SphericalReductionDerivation
 import CFT.Quantum.QuarticMaxwellBlackHole
 import CFT.Quantum.DyonNeckAttractor
@@ -1393,25 +1394,25 @@ alias XII_2_sphere_meets_hyperboloid := CFT.Polar.sphere_meets_hyperboloid
 /-- XII.2(運動学、完（単一）、旧:完):球面と双曲面は頂点(恒等変換 = 静止)だけで交わる。運動学:SU(2) と正の Hermite 行列。作用:—。力学:— -/
 alias XII_2_det_M := CFT.RootDuality.det_M
 
-/-- XII.3(ダンベル、部（推論欠落）、旧:完(外)):自己双対接続 A = Γ + iK で帽子を書く:c = 1 + iȧ、曲率の係数 c² − 2c = −|c|² は実数、Friedmann ⇒ |c|² = (8πG/3)ρa²(Lean は一方向)、位相 = 共形時間 η(c·cos η = e^{−iη})。運動学:帽子 a = ℓ cos η(Γ = 回転、K = ȧ = ブースト)。作用:EH(Ashtekar の自己双対の変数、外部:拘束の同値)+ YM。力学:|c| = ℓ/a、arg c = −η -/
+/-- XII.3(ダンベル、完（連言）、旧:🔒):自己双対接続 A = Γ + iK で帽子を書く:一様等方な計量 a(η)²(−dη² + dΩ₃²) の Levi-Civita のスピン接続(ただ一つ)の自己双対の部分は A^a = c e^a、c = 1 + ia′/a = 1 + iȧ(e^a は S³ の左不変な枠、実部 Γ は回転、虚部 K はブースト)。A の曲率は時空の曲率の自己双対の部分で、空間の成分の係数 c² − 2c = −|c|² は実数。Gauss とベクトルの拘束は恒等的に成り立ち、スカラーの拘束 ⇔ G_00 = 8πGρ ⇔ |c|² = (8πG/3)ρa²(Friedmann)。帽子 a = ℓ cos η では c·cos η = e^{−iη}、つまり |c| = ℓ/a、arg c = −η(|η| < π/2、位相の符号を変えたものが共形時間)。見出しの定理は `CFT.SelfDual4.xii3_headline`。ここは部品 -/
 alias XII_3_curvature_real := CFT.SelfDual.curvature_real
 
-/-- XII.3(ダンベル、部（推論欠落）、旧:完(外)):自己双対接続 A = Γ + iK で帽子を書く:c = 1 + iȧ、曲率の係数 c² − 2c = −|c|² は実数、Friedmann ⇒ |c|² = (8πG/3)ρa²(Lean は一方向)、位相 = 共形時間 η(c·cos η = e^{−iη})。運動学:帽子 a = ℓ cos η(Γ = 回転、K = ȧ = ブースト)。作用:EH(Ashtekar の自己双対の変数、外部:拘束の同値)+ YM。力学:|c| = ℓ/a、arg c = −η -/
+/-- XII.3(ダンベル、完（連言）、旧:🔒):自己双対接続 A = Γ + iK で帽子を書く:一様等方な計量 a(η)²(−dη² + dΩ₃²) の Levi-Civita のスピン接続(ただ一つ)の自己双対の部分は A^a = c e^a、c = 1 + ia′/a = 1 + iȧ(e^a は S³ の左不変な枠、実部 Γ は回転、虚部 K はブースト)。A の曲率は時空の曲率の自己双対の部分で、空間の成分の係数 c² − 2c = −|c|² は実数。Gauss とベクトルの拘束は恒等的に成り立ち、スカラーの拘束 ⇔ G_00 = 8πGρ ⇔ |c|² = (8πG/3)ρa²(Friedmann)。帽子 a = ℓ cos η では c·cos η = e^{−iη}、つまり |c| = ℓ/a、arg c = −η(|η| < π/2、位相の符号を変えたものが共形時間)。見出しの定理は `CFT.SelfDual4.xii3_headline`。ここは部品 -/
 alias XII_3_norm_c := CFT.SelfDual.norm_c
 
-/-- XII.3(ダンベル、部（推論欠落）、旧:完(外)):自己双対接続 A = Γ + iK で帽子を書く:c = 1 + iȧ、曲率の係数 c² − 2c = −|c|² は実数、Friedmann ⇒ |c|² = (8πG/3)ρa²(Lean は一方向)、位相 = 共形時間 η(c·cos η = e^{−iη})。運動学:帽子 a = ℓ cos η(Γ = 回転、K = ȧ = ブースト)。作用:EH(Ashtekar の自己双対の変数、外部:拘束の同値)+ YM。力学:|c| = ℓ/a、arg c = −η -/
+/-- XII.3(ダンベル、完（連言）、旧:🔒):自己双対接続 A = Γ + iK で帽子を書く:一様等方な計量 a(η)²(−dη² + dΩ₃²) の Levi-Civita のスピン接続(ただ一つ)の自己双対の部分は A^a = c e^a、c = 1 + ia′/a = 1 + iȧ(e^a は S³ の左不変な枠、実部 Γ は回転、虚部 K はブースト)。A の曲率は時空の曲率の自己双対の部分で、空間の成分の係数 c² − 2c = −|c|² は実数。Gauss とベクトルの拘束は恒等的に成り立ち、スカラーの拘束 ⇔ G_00 = 8πGρ ⇔ |c|² = (8πG/3)ρa²(Friedmann)。帽子 a = ℓ cos η では c·cos η = e^{−iη}、つまり |c| = ℓ/a、arg c = −η(|η| < π/2、位相の符号を変えたものが共形時間)。見出しの定理は `CFT.SelfDual4.xii3_headline`。ここは部品 -/
 alias XII_3_friedmann_selfdual := CFT.SelfDual.friedmann_selfdual
 
-/-- XII.3(ダンベル、部（推論欠落）、旧:完(外)):自己双対接続 A = Γ + iK で帽子を書く:c = 1 + iȧ、曲率の係数 c² − 2c = −|c|² は実数、Friedmann ⇒ |c|² = (8πG/3)ρa²(Lean は一方向)、位相 = 共形時間 η(c·cos η = e^{−iη})。運動学:帽子 a = ℓ cos η(Γ = 回転、K = ȧ = ブースト)。作用:EH(Ashtekar の自己双対の変数、外部:拘束の同値)+ YM。力学:|c| = ℓ/a、arg c = −η -/
+/-- XII.3(ダンベル、完（連言）、旧:🔒):自己双対接続 A = Γ + iK で帽子を書く:一様等方な計量 a(η)²(−dη² + dΩ₃²) の Levi-Civita のスピン接続(ただ一つ)の自己双対の部分は A^a = c e^a、c = 1 + ia′/a = 1 + iȧ(e^a は S³ の左不変な枠、実部 Γ は回転、虚部 K はブースト)。A の曲率は時空の曲率の自己双対の部分で、空間の成分の係数 c² − 2c = −|c|² は実数。Gauss とベクトルの拘束は恒等的に成り立ち、スカラーの拘束 ⇔ G_00 = 8πGρ ⇔ |c|² = (8πG/3)ρa²(Friedmann)。帽子 a = ℓ cos η では c·cos η = e^{−iη}、つまり |c| = ℓ/a、arg c = −η(|η| < π/2、位相の符号を変えたものが共形時間)。見出しの定理は `CFT.SelfDual4.xii3_headline`。ここは部品 -/
 alias XII_3_phase_lemma := CFT.SelfDual.phase_lemma
 
-/-- XII.3(ダンベル、部（推論欠落）、旧:完(外)):自己双対接続 A = Γ + iK で帽子を書く:c = 1 + iȧ、曲率の係数 c² − 2c = −|c|² は実数、Friedmann ⇒ |c|² = (8πG/3)ρa²(Lean は一方向)、位相 = 共形時間 η(c·cos η = e^{−iη})。運動学:帽子 a = ℓ cos η(Γ = 回転、K = ȧ = ブースト)。作用:EH(Ashtekar の自己双対の変数、外部:拘束の同値)+ YM。力学:|c| = ℓ/a、arg c = −η -/
+/-- XII.3(ダンベル、完（連言）、旧:🔒):自己双対接続 A = Γ + iK で帽子を書く:一様等方な計量 a(η)²(−dη² + dΩ₃²) の Levi-Civita のスピン接続(ただ一つ)の自己双対の部分は A^a = c e^a、c = 1 + ia′/a = 1 + iȧ(e^a は S³ の左不変な枠、実部 Γ は回転、虚部 K はブースト)。A の曲率は時空の曲率の自己双対の部分で、空間の成分の係数 c² − 2c = −|c|² は実数。Gauss とベクトルの拘束は恒等的に成り立ち、スカラーの拘束 ⇔ G_00 = 8πGρ ⇔ |c|² = (8πG/3)ρa²(Friedmann)。帽子 a = ℓ cos η では c·cos η = e^{−iη}、つまり |c| = ℓ/a、arg c = −η(|η| < π/2、位相の符号を変えたものが共形時間)。見出しの定理は `CFT.SelfDual4.xii3_headline`。ここは部品 -/
 alias XII_3_cap_hubble := CFT.SelfDual.cap_hubble
 
-/-- XII.3(ダンベル、部（推論欠落）、旧:完(外)):自己双対接続 A = Γ + iK で帽子を書く:c = 1 + iȧ、曲率の係数 c² − 2c = −|c|² は実数、Friedmann ⇒ |c|² = (8πG/3)ρa²(Lean は一方向)、位相 = 共形時間 η(c·cos η = e^{−iη})。運動学:帽子 a = ℓ cos η(Γ = 回転、K = ȧ = ブースト)。作用:EH(Ashtekar の自己双対の変数、外部:拘束の同値)+ YM。力学:|c| = ℓ/a、arg c = −η -/
+/-- XII.3(ダンベル、完（連言）、旧:🔒):自己双対接続 A = Γ + iK で帽子を書く:一様等方な計量 a(η)²(−dη² + dΩ₃²) の Levi-Civita のスピン接続(ただ一つ)の自己双対の部分は A^a = c e^a、c = 1 + ia′/a = 1 + iȧ(e^a は S³ の左不変な枠、実部 Γ は回転、虚部 K はブースト)。A の曲率は時空の曲率の自己双対の部分で、空間の成分の係数 c² − 2c = −|c|² は実数。Gauss とベクトルの拘束は恒等的に成り立ち、スカラーの拘束 ⇔ G_00 = 8πGρ ⇔ |c|² = (8πG/3)ρa²(Friedmann)。帽子 a = ℓ cos η では c·cos η = e^{−iη}、つまり |c| = ℓ/a、arg c = −η(|η| < π/2、位相の符号を変えたものが共形時間)。見出しの定理は `CFT.SelfDual4.xii3_headline`。ここは部品 -/
 alias XII_3_cap_modulus := CFT.SelfDual.cap_modulus
 
-/-- XII.3(ダンベル、部（推論欠落）、旧:完(外)):自己双対接続 A = Γ + iK で帽子を書く:c = 1 + iȧ、曲率の係数 c² − 2c = −|c|² は実数、Friedmann ⇒ |c|² = (8πG/3)ρa²(Lean は一方向)、位相 = 共形時間 η(c·cos η = e^{−iη})。運動学:帽子 a = ℓ cos η(Γ = 回転、K = ȧ = ブースト)。作用:EH(Ashtekar の自己双対の変数、外部:拘束の同値)+ YM。力学:|c| = ℓ/a、arg c = −η -/
+/-- XII.3(ダンベル、完（連言）、旧:🔒):自己双対接続 A = Γ + iK で帽子を書く:一様等方な計量 a(η)²(−dη² + dΩ₃²) の Levi-Civita のスピン接続(ただ一つ)の自己双対の部分は A^a = c e^a、c = 1 + ia′/a = 1 + iȧ(e^a は S³ の左不変な枠、実部 Γ は回転、虚部 K はブースト)。A の曲率は時空の曲率の自己双対の部分で、空間の成分の係数 c² − 2c = −|c|² は実数。Gauss とベクトルの拘束は恒等的に成り立ち、スカラーの拘束 ⇔ G_00 = 8πGρ ⇔ |c|² = (8πG/3)ρa²(Friedmann)。帽子 a = ℓ cos η では c·cos η = e^{−iη}、つまり |c| = ℓ/a、arg c = −η(|η| < π/2、位相の符号を変えたものが共形時間)。見出しの定理は `CFT.SelfDual4.xii3_headline`。ここは部品 -/
 alias XII_3_cap_rhs := CFT.SelfDual.cap_rhs
 
 /-- XII.4(ダンベル、部（推論欠落）、旧:完(外)):首は「回転(S²)× ブースト(AdS₂)」:S² の向きは単極子 cos θ dφ(回転だけ)、AdS₂ の向きは K^z_z = −tan(t/ℓ)/ℓ(ブーストだけ)、拘束は ³R = 16πGρ(K と Γ の比を位相 t/ℓ と読むのは解釈で、Lean の範囲外)。運動学:首(同期の座標)。作用:EH(自己双対の変数)+ YM。力学:極分解が首の幾何として現れる -/
@@ -2160,7 +2161,7 @@ alias XV_9_xv9_graviton_mode := CFT.ClaimAssemblyXV.xv9_graviton_mode
 /-- XI.6(部（推論欠落）):代表定理 `CFT.XI6Lambda.xi6_phase_in_temperature`。留保:FとTの式の導出と実効宇宙定数の同定が入力 -/
 alias XI_6_xi6_phase_in_temperature := CFT.XI6Lambda.xi6_phase_in_temperature
 
-/-- XII.3(部（推論欠落）):代表定理 `CFT.SelfDualCapAssembly.xii3_cap_selfdual_headline`。留保:自己双対接続への同定と拘束の同値が入力 -/
+/-- XII.3(完（連言）):部品 `CFT.SelfDualCapAssembly.xii3_cap_selfdual_headline`。見出しの定理は `CFT.SelfDual4.xii3_headline` -/
 alias XII_3_xii3_cap_selfdual_headline := CFT.SelfDualCapAssembly.xii3_cap_selfdual_headline
 
 /-- XII.4(部（推論欠落）):代表定理 `CFT.XII4NeckAssembly.xii4_neck_rotation_boost_complete`。留保:首の計量の形と曲率・密度の式が入力 -/
@@ -2373,7 +2374,7 @@ alias XI_4_xi4_bf_bound_equality_minimizer := CFT.XISignEquality.xi4_bf_bound_eq
 /-- XI.6(部（推論欠落）):代表定理 `CFT.SelfDualPhaseClassification.xi6_temperature_transition_complete`。留保:F と T の式の導出と実効的な負の宇宙定数の同定が入力 -/
 alias XI_6_xi6_temperature_transition_complete := CFT.SelfDualPhaseClassification.xi6_temperature_transition_complete
 
-/-- XII.3(部（推論欠落）):代表定理 `CFT.SelfDualPhaseClassification.xii3_friedmann_iff_selfdual`。留保:接続 A=Γ+iK への同定と自己双対変数での拘束の同値が入力 -/
+/-- XII.3(完（連言）):部品 `CFT.SelfDualPhaseClassification.xii3_friedmann_iff_selfdual`。見出しの定理は `CFT.SelfDual4.xii3_headline` -/
 alias XII_3_xii3_friedmann_iff_selfdual := CFT.SelfDualPhaseClassification.xii3_friedmann_iff_selfdual
 
 /-- XII.4(部（推論欠落）):代表定理 `CFT.SelfDualPhaseClassification.xii4_neck_phase_arg_abs`。留保:首の計量の形とスピン接続・Yang–Mills 場の同定が入力 -/
@@ -2675,5 +2676,8 @@ alias XI_5_neck_field_equations := CFT.DyonNeck.xi5_headline
 
 /-- XV.6(完（連言）):残る座標変換の分類と W² の一意性 `CFT.Residual.xv6_headline`。無限小の変換と磁気的な部分に限る -/
 alias XV_6_residual_gauge := CFT.Residual.xv6_headline
+
+/-- XII.3(完（連言）):スピン接続の自己双対の部分と Friedmann の式 `CFT.SelfDual4.xii3_headline`。一様等方な計量に限る -/
+alias XII_3_selfdual_connection := CFT.SelfDual4.xii3_headline
 
 end CFT.Index
