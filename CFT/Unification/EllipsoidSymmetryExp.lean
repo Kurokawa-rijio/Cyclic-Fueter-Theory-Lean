@@ -8,7 +8,7 @@ import CFT.Unification.EllipsoidSymmetryAlgebra
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import Mathlib.Analysis.SpecialFunctions.Exponential
 
-namespace CFT.EllipsoidSymmetry -- VII.8（SO(10) → Pati–Salam、一世代の電荷）
+namespace CFT.EllipsoidSymmetry -- VII.8：SO(10) → Pati–Salam と一世代の電荷
 
 open Matrix CFT CFT.BlockOrthogonal
 
