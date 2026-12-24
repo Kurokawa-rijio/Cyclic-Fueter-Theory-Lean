@@ -4464,6 +4464,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Index.XI_2_action_to_neck
 #print axioms CFT.Index.XI_5_neck_field_equations
 #print axioms CFT.Index.XV_6_residual_gauge
+#print axioms CFT.Index.XII_3_selfdual_connection
 #print axioms CFT.BridgeQ.bridgeQ_conserved
 #print axioms CFT.BridgeQ.cap_Q_zero
 #print axioms CFT.BridgeQ.neck_Q

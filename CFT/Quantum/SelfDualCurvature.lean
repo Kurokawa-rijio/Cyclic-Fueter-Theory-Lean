@@ -256,9 +256,9 @@ theorem vector_constraint {R : Fin 4 → Fin 4 → Fin 4 → Fin 4 → ℝ} (h :
     push_cast at er' ei' ⊢
     linear_combination er' + I * ei'
 
-/-- 種類：定理（Ashtekar の拘束の同値、曲率の形）。密度 ρ と流れ j について、自己双対の変数での
+/-- 種類：定理（Ashtekar の拘束の左辺と G_00・G_0b の恒等式から出る同値。1 点の代数で、位相空間の形式は含まない）。密度 ρ と流れ j について、自己双対の変数での
     スカラーとベクトルの拘束 ⇔ Einstein 方程式の 00 成分と 0b 成分。
-    仮定：R は Riemann テンソルの代数的な対称性をもつ（ねじれのない接続の曲率） -/
+    仮定：R は Riemann テンソルの代数的な対称性をもつ。j_b は T_0b の値（運動量密度とは規約で符号が違いうる） -/
 theorem constraints_iff {R : Fin 4 → Fin 4 → Fin 4 → Fin 4 → ℝ} (h : IsCurv R) (G ρ : ℝ) (j : Fin 3 → ℝ) :
     (sCon (sdR R) = ((-(16 * Real.pi * G * ρ) : ℝ) : ℂ) ∧ ∀ b, vCon (sdR R) b = I * ((8 * Real.pi * G * j b : ℝ) : ℂ)) ↔
       (ein R 0 0 = 8 * Real.pi * G * ρ ∧ ∀ b : Fin 3, ein R 0 b.succ = 8 * Real.pi * G * j b) := by

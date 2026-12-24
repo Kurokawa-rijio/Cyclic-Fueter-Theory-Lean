@@ -432,6 +432,7 @@ theorem lc_unique_gen {d : Fin 4 → Fin 4 → Fin 4 → ℝ} {E : Fin 4 → Fin
     have k := hE (fun A => eta A * ∑ B, (ω A B c - ω' A B c) * E B b) (fun a => by
       rw [← key a b c]
       refine Finset.sum_congr rfl fun A _ => ?_
+      beta_reduce
       rw [Finset.mul_sum, Finset.sum_mul]
       refine Finset.sum_congr rfl fun B _ => ?_
       ring) A
@@ -867,7 +868,7 @@ theorem cap_phase {l η : ℝ} (hl : 0 < l) (h : η ∈ Set.Ioo (-(π / 2)) (π 
     beta_reduce
     rw [mul_div_mul_left _ _ hl.ne', neg_div]
   have k := CFT.SelfDualPhaseClassification.xii4_neck_phase_arg_abs 1 η one_ne_zero (by rw [div_one]; exact h)
-  rw [div_one] at k
+  simp only [div_one] at k
   rw [e]
   refine ⟨CFT.SelfDual.phase_lemma η hc.ne', ?_, k.2.1⟩
   rw [k.2.2.1, div_mul_eq_div_div, div_self hl.ne']
@@ -877,10 +878,11 @@ theorem cap_phase {l η : ℝ} (hl : 0 < l) (h : η ∈ Set.Ioo (-(π / 2)) (π 
 /-- 種類：組立て定理（α-XII.3 の見出し）。計量 Ω(η)²(−dη² + dΩ₃²)、四脚 E⁰ = Ω dη、E^a = Ω e^a について、
     (1) 四脚は計量を与え、ねじれのない接続はただ一つ（stO）。
     (2) その自己双対の部分 Γ + iK は A^a = c e^a、c = 1 + iΩ′/Ω。実部 Γ^a = e^a は回転、虚部 K^a = (Ω′/Ω)e^a はブースト。
-        A の曲率は時空の曲率の自己双対の部分で、空間の成分は (c² − 2c)(e_i × e_j)^a、c² − 2c = c(c − 2) = −|c|²（実数）。
+        A の曲率は時空の曲率の自己双対の部分で、空間の成分は (c² − 2c)(e_i × e_j)^a（時間の成分は実数でない。`cF_eq`）、c² − 2c = c(c − 2) = −|c|²（実数）。
     (3) Gauss とベクトルの拘束は恒等的に成り立つ。スカラーの拘束 ⇔ G_00 = 8πGρ ⇔ |c|² = (8πG/3)ρΩ²（Friedmann）。
     (4) 一般に、Riemann テンソルの対称性をもつ曲率では、自己双対の変数のスカラー・ベクトルの拘束 ⇔
-        Einstein 方程式の 00・0b 成分（Ashtekar の拘束の同値）。
+        Einstein 方程式の 00・0b 成分（1 点の代数。Ashtekar の形式の位相空間や計量の再構成は含まない）。
+        (3) は (4) を使わず、実際の微分から直接示す。sdR が A の曲率であることは一般に `sd_curv`。
     (5) 帽子 Ω = ℓ cos η（f = 0 の Yang–Mills 場と合わせて Einstein–Yang–Mills の解）では c cos η = e^{−iη}：
         |c| = ℓ/Ω、arg c = −η（共形時間）。帽子の Yang–Mills 場は A の実部 Γ。
     Ω′/Ω が固有時での ȧ であることは `proper_time`。仮定：Ω は C² 級、Ω ≠ 0、極を除く -/
