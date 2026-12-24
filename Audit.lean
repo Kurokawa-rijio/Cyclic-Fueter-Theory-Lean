@@ -308,6 +308,7 @@ import CFT.Quantum.ConformalKillingGaugeAlgebra
 import CFT.Quantum.ConformalKillingSecondAngular
 import CFT.Quantum.ConformalTraceKey
 import CFT.Quantum.ConformalWignerGaugeAssembly
+import CFT.Quantum.ConstantAreaData
 import CFT.Quantum.CylinderDiracReduction
 import CFT.Quantum.DiracDecisionConsequences
 import CFT.Quantum.DiracEigenvalueIdentification
@@ -5861,6 +5862,13 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ConformalWignerGauge.wigner_holonomy_assembly
 #print axioms CFT.ConformalWignerGauge.wigner_transport_connection
 #print axioms CFT.ConformalWignerGauge.berry_fueter_gauge_equivalence
+#print axioms CFT.ConstantArea.angle_flow
+#print axioms CFT.ConstantArea.rhs26_factor
+#print axioms CFT.ConstantArea.periodic_profile
+#print axioms CFT.ConstantArea.partials_const
+#print axioms CFT.ConstantArea.slice_constraint
+#print axioms CFT.ConstantArea.constant_area_only_neck
+#print axioms CFT.ConstantArea.xv26_headline
 #print axioms CFT.S3Op.rq_eq
 #print axioms CFT.S3Op.rq_ne
 #print axioms CFT.S3Op.cylE_zero
