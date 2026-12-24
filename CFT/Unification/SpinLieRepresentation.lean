@@ -16,7 +16,7 @@ import Mathlib.Tactic
 import Mathlib.Algebra.Lie.Classical
 import Mathlib.Data.Complex.Module
 
-namespace CFT.SpinLie -- VII.8（楕円体の対称性、一世代の電荷）
+namespace CFT.SpinLie -- VII.8（SO(10) → Pati–Salam、一世代の電荷）
 
 open Matrix Finset
 
