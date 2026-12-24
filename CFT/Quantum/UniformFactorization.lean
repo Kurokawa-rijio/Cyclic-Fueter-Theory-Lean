@@ -6,7 +6,8 @@
     運動方程式は「長さを変えない回転」z′ = iU′z、ζ′ = iV′ζ と同値（`rot_iff`）。
     比べた位相は w = z·conj ζ が w′ = i(U′ − V′)w をみたすことで表せ、ここでは U′ − V′ = 1 + 2f
   * U² − V² = (U + V)(U − V)。一次の組 ε(∂_x + ∂_f)Ψ = (U + V)Φ、ε(∂_x − ∂_f)Φ = (U − V)Ψ から
-    ε²(∂_x² − ∂_f²)Ψ = (U² − V²)Ψ + ε(U′ − V′)Φ。余りの係数も同じ U′ − V′
+    ε²(∂_x² − ∂_f²)Ψ = (U² − V²)Ψ + ε(U′ − V′)Φ。余りの係数も同じ U′ − V′。
+    ただし余りは一次の組の選び方に依る（V → −V なら U′ + V′）。二つはどちらも S の二階微分 S_xx − S_ff
   * S = σ₁A + σ₂B（A′ = U、B′ = V）は S_x² − S_f² = U² − V² の厳密解
   * B = f − f³/3 の f = −1 と 1 の差 4/3 を ε = ħg²/(6π²) で割ると 8π²/(ħg²)
 -/
@@ -99,7 +100,7 @@ theorem factor_step (ε : ℝ) {U V : ℝ → ℝ} {Ψx Ψf Φ : ℝ → ℝ →
   linear_combination (ε : ℂ) * e1 - (ε : ℂ) * e2
 
 /-- 定理（中）：一次の組の解がみたす二階の方程式。
-    ε²(Ψ_xx − Ψ_ff) = (U² − V²)Ψ + ε(U′ − V′)Φ -/
+    ε²(Ψ_xx − Ψ_ff) = (U² − V²)Ψ + ε(U′ − V′)Φ。Ψx, Ψf が Ψ の偏微分であることは使わない。混合微分が等しいこと（m）は仮定 -/
 theorem factor_pair (ε : ℝ) {U V : ℝ → ℝ} {Ψ Ψx Ψf Φ : ℝ → ℝ → ℂ} {x f u1 v1 : ℝ} {Pxx Pff m Φx Φf : ℂ}
     (hU : HasDerivAt U u1 x) (hV : HasDerivAt V v1 f)
     (h1 : ∀ x f, (ε : ℂ) * (Ψx x f + Ψf x f) = ((U x + V f : ℝ) : ℂ) * Φ x f)
@@ -183,7 +184,7 @@ theorem half_sq_deriv (x : ℝ) : HasDerivAt (fun y : ℝ => y ^ 2 / 2) x x := b
   push_cast
   ring
 
-/-- 定理（重）：一様等方な EYM（4 次元の全成分、`UniformEYM`）⇔ 二つの複素数の回転と長さの一致。
+/-- 定理（重）：時刻 η の 1 点で、一様等方な EYM（4 次元の全成分、`UniformEYM`）⇔ 二つの複素数の回転と長さの一致。
     z = Ω′ + iΩ、ζ = f′ + i(1 − f²) として z′ = iz、ζ′ = −2ifζ、|z|² = ℓ²|ζ|²。
     仮定：Ω, f は C² 級、Ω(η) ≠ 0 -/
 theorem uniform_iff_rotation (l : ℝ) {Om f : ℝ → ℝ} (hOm : ContDiff ℝ 2 Om) (hf : ContDiff ℝ 2 f) {η : ℝ}
@@ -251,7 +252,7 @@ theorem one_add_two_f :
     ring
 
 /-- 定理（中）：S = σ₁x²/2 + σ₂(f − f³/3) は S_x² − S_f² = x² − (1 − f²)² の厳密解。
-    e^{S/ε} は量子の方程式を ε(σ₁ + 2σ₂f) の余りを残してみたす -/
+    e^{S/ε} は量子の方程式の解ではなく、ε(σ₁ + 2σ₂f)e^{S/ε} が余る -/
 theorem hj_uniform {ε σ₁ σ₂ : ℝ} (hε : ε ≠ 0) (h1 : σ₁ ^ 2 = 1) (h2 : σ₂ ^ 2 = 1) (x f : ℝ) :
     deriv (fun y => σ₁ * (y ^ 2 / 2) + σ₂ * Bm f) x ^ 2 - deriv (fun y => σ₁ * (x ^ 2 / 2) + σ₂ * Bm y) f ^ 2
       = x ^ 2 - (1 - f ^ 2) ^ 2 ∧
@@ -264,8 +265,8 @@ theorem hj_uniform {ε σ₁ σ₂ : ℝ} (hε : ε ≠ 0) (h1 : σ₁ ^ 2 = 1) 
   unfold Vm
   ring
 
-/-- 定理（中）：自己双対の因子 f′ = 1 − f² の解 tanh は f = −1 と 1 をつなぎ、
-    その上で B は −2/3 から 2/3 へ増える。差 4/3 を ε = ħg²/(6π²) で割ると 8π²/(ħg²)。仮定：ħ ≠ 0、g ≠ 0 -/
+/-- 定理（中）：虚時間の自己双対の方程式 f′ = 1 − f² の解 tanh は f = −1 と 1 をつなぐ（実時間の運動方程式の解ではない）。
+    両端での B の差 4/3 を ε = ħg²/(6π²) で割ると 8π²/(ħg²)。仮定：ħ ≠ 0、g ≠ 0 -/
 theorem instanton_from_factor {h g : ℝ} (hh : h ≠ 0) (hg : g ≠ 0) :
     (∀ τ, HasDerivAt CFT.VISech.th (Vm (CFT.VISech.th τ)) τ) ∧
     Tendsto CFT.VISech.th atBot (𝓝 (-1)) ∧ Tendsto CFT.VISech.th atTop (𝓝 1) ∧
