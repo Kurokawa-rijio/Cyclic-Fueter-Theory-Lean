@@ -281,6 +281,7 @@ import CFT.Quantum.BetaNeckEllipsoidClassification
 import CFT.Quantum.BlackHoleThermodynamics
 import CFT.Quantum.CDClosureSummary
 import CFT.Quantum.CDSectorPotential
+import CFT.Quantum.CanonicalAction
 import CFT.Quantum.CanonicalFormalism
 import CFT.Quantum.CapArealRadiusExpansionAssembly
 import CFT.Quantum.CapDiracPartnerAssembly
@@ -306,6 +307,7 @@ import CFT.Quantum.ConformalKillingSecondAngular
 import CFT.Quantum.ConformalTraceKey
 import CFT.Quantum.ConformalWignerGaugeAssembly
 import CFT.Quantum.ConstantAreaData
+import CFT.Quantum.ConstraintJets
 import CFT.Quantum.CylinderDiracReduction
 import CFT.Quantum.DiracDecisionConsequences
 import CFT.Quantum.DiracEigenvalueIdentification
