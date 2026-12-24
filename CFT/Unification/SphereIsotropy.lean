@@ -13,7 +13,7 @@ import CFT.Unification.SphereYamabe
 import Mathlib.LinearAlgebra.Matrix.Spectrum
 import Mathlib.LinearAlgebra.Matrix.Permutation
 
-namespace CFT.SphereVar -- 二次の係数の等方性（X.10-B）
+namespace CFT.SphereVar -- 二次の係数の等方性（X.10-B）。
 
 open Finset MeasureTheory Metric
 
