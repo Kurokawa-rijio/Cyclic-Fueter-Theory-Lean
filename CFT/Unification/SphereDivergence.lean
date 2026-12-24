@@ -15,9 +15,10 @@ import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.MeasureTheory.Integral.SetIntegral
 import Mathlib.Analysis.Calculus.ParametricIntegral
 
-namespace CFT.SphereVar -- 球面の上の積分（X.10-B）。
+namespace CFT.SphereVar -- 球面の上の積分（X.10-B）
 
 open Finset MeasureTheory Metric
+open scoped Pointwise
 
 /-- 単位球面（定義） -/
 abbrev Sph (N : ℕ) := sphere (0 : V N) 1
@@ -178,13 +179,15 @@ noncomputable def rotE {u v : V N} (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) (huv : 
     { toFun := rotF u v t
       map_add' := by
         intro x y
+        show rotF u v t (x + y) = rotF u v t x + rotF u v t y
         unfold rotF
         rw [ip_add_right, ip_add_right]
         module
       map_smul' := by
         intro c x
+        show rotF u v t (c • x) = c • rotF u v t x
         unfold rotF
-        rw [ip_smul_right, ip_smul_right, RingHom.id_apply]
+        rw [ip_smul_right, ip_smul_right]
         module
       norm_map' := norm_rotF hu hv huv t } rfl
 
@@ -232,14 +235,24 @@ theorem sint_rotDeriv {u v : V N} (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) (huv : i
   have hj : Continuous fun p : ℝ × Sph N => ((p.1, (p.2 : V N)) : ℝ × V N) :=
     continuous_fst.prod_mk (continuous_subtype_val.comp continuous_snd)
   have hF' : Continuous fun p : ℝ × Sph N => fderiv ℝ G (rotF u v p.1 p.2) (rotV u v p.1 p.2) :=
-    ((hG.continuous_fderiv le_rfl).comp ((continuous_rotF u v).comp hj)).clm_apply ((continuous_rotV u v).comp hj)
-  have hF : ∀ t : ℝ, Continuous fun ω : Sph N => G (rotF u v t ω) := fun t =>
-    hG.continuous.comp ((continuous_rotF u v).comp (continuous_const.prod_mk continuous_subtype_val))
+by
+    have k1 : Continuous fun p : ℝ × Sph N => rotF u v p.1 p.2 := (continuous_rotF u v).comp hj
+    have k2 : Continuous fun p : ℝ × Sph N => rotV u v p.1 p.2 := (continuous_rotV u v).comp hj
+    have k3 : Continuous (fderiv ℝ G) := hG.continuous_fderiv le_rfl
+    have k4 : Continuous fun p : ℝ × Sph N => fderiv ℝ G (rotF u v p.1 p.2) := k3.comp k1
+    exact k4.clm_apply k2
+  have hF : ∀ t : ℝ, Continuous fun ω : Sph N => G (rotF u v t ω) := by
+    intro t
+    have k0 : Continuous fun ω : Sph N => ((t, (ω : V N)) : ℝ × V N) := continuous_const.prod_mk continuous_subtype_val
+    have k1 : Continuous fun ω : Sph N => rotF u v t ω := (continuous_rotF u v).comp k0
+    exact hG.continuous.comp k1
+  have hdG : ∀ (t : ℝ) (x : V N), HasDerivAt (fun s => G (rotF u v s x)) (fderiv ℝ G (rotF u v t x) (rotV u v t x)) t :=
+    fun t x => ((hG.differentiable le_rfl) (rotF u v t x)).hasFDerivAt.comp_hasDerivAt t (hasDerivAt_rotF u v t x)
   have h : HasDerivAt (fun t : ℝ => ∫ ω : Sph N, G (rotF u v t ω) ∂(sig N))
       (∫ ω : Sph N, fderiv ℝ G (rotF u v 0 ω) (rotV u v 0 ω) ∂(sig N)) 0 := hasDerivAt_param (sig N) (F := fun t (ω : Sph N) => G (rotF u v t ω))
     (F' := fun t (ω : Sph N) => fderiv ℝ G (rotF u v t ω) (rotV u v t ω)) (t₀ := 0) one_pos
     (fun t _ => hF t) hF'.continuousOn
-    (fun t _ ω => ((hG.differentiable le_rfl) _).hasFDerivAt.comp_hasDerivAt t (hasDerivAt_rotF u v t ω))
+    (fun t _ ω => hdG t ω)
   have hconst : (fun t : ℝ => ∫ ω : Sph N, G (rotF u v t ω) ∂(sig N)) = fun _ => sint G := by
     funext t
     exact sint_rot (rotE hu hv huv t) G
@@ -298,7 +311,7 @@ theorem sint_div {g : Fin N → V N → ℝ} (hg : ∀ b, ContDiff ℝ 1 (g b)) 
     intro a
     have h := (hasFDerivAt_coord a x).mul (((hg b).differentiable le_rfl) x).hasFDerivAt
     rw [h.fderiv]
-    simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, smul_eq_mul, map_sub, map_smul,
+    simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, smul_eq_mul, map_sub, _root_.map_smul, PiLp.sub_apply, PiLp.smul_apply,
       proj_val, e_apply, eq_self_iff_true, if_true]
     split_ifs <;> ring
   have hs : ∑ a, x a * x a = 1 := by rw [sum_sq, hx, one_pow]

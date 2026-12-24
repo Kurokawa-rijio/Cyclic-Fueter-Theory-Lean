@@ -12,7 +12,7 @@ import CFT.Unification.SphereHarmonics
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.Calculus.Deriv.Inv
 
-namespace CFT.SphereVar -- 球面の法線方向の変形（X.10-B）。
+namespace CFT.SphereVar -- 球面の法線方向の変形（X.10-B）
 
 open Finset
 
@@ -184,6 +184,7 @@ theorem ellipsoid_radius (A : Matrix (Fin N) (Fin N) ℝ) {ω : V N} (hω : ‖�
     have h2 := (h1.sqrt (by simp)).inv (by simp)
     convert h2 using 1
     simp
+    ring
 
 end
 
