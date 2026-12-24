@@ -20,13 +20,13 @@ namespace CFT.TwoN.Osc
 /-! ### 1. C^∞ 関数の上の x と ∂ -/
 
 /-- ℝ の上の複素数値の C^∞ 関数の空間（定義） -/
-def SmC : Submodule ℂ (ℝ → ℂ) where
+noncomputable def SmC : Submodule ℂ (ℝ → ℂ) where
   carrier := {f | ∀ k : ℕ, ContDiff ℝ k f}
   add_mem' hf hg k := (hf k).add (hg k)
   zero_mem' _ := contDiff_const
   smul_mem' _ _ hf k := contDiff_const.mul (hf k)
 
-theorem SmC.hasDeriv (f : SmC) (x : ℝ) : HasDerivAt f.1 (deriv f.1 x) x :=
+theorem hasDerivS (f : SmC) (x : ℝ) : HasDerivAt f.1 (deriv f.1 x) x :=
   ((f.2 1).differentiable (by norm_num) x).hasDerivAt
 
 /-- 微分 ∂（定義） -/
@@ -35,8 +35,8 @@ noncomputable def dS : Module.End ℂ SmC where
     have h := f.2 (k + 1)
     push_cast at h
     exact (contDiff_succ_iff_deriv.1 h).2.2⟩
-  map_add' f g := Subtype.ext (funext fun x => ((f.hasDeriv x).add (g.hasDeriv x)).deriv)
-  map_smul' c f := Subtype.ext (funext fun x => ((f.hasDeriv x).const_mul c).deriv)
+  map_add' f g := Subtype.ext (funext fun x => ((hasDerivS f x).add (hasDerivS g x)).deriv)
+  map_smul' c f := Subtype.ext (funext fun x => ((hasDerivS f x).const_mul c).deriv)
 
 /-- x を掛ける作用素（定義） -/
 noncomputable def xS : Module.End ℂ SmC where
@@ -51,7 +51,7 @@ theorem xS_apply (f : SmC) (x : ℝ) : (xS f).1 x = x * f.1 x := rfl
 theorem dx (f : SmC) : dS (xS f) = xS (dS f) + f := by
   refine Subtype.ext (funext fun x => ?_)
   have h : HasDerivAt (fun y : ℝ => (y : ℂ) * f.1 y) (1 * f.1 x + x * deriv f.1 x) x :=
-    (hasDerivAt_id' x).ofReal_comp.mul (f.hasDeriv x)
+    (hasDerivAt_id' x).ofReal_comp.mul (hasDerivS f x)
   refine h.deriv.trans ?_
   show 1 * f.1 x + x * deriv f.1 x = x * deriv f.1 x + f.1 x
   ring
@@ -86,7 +86,7 @@ theorem osc_sl2 (hm : m ≠ 0) : IsSL2 (oP m) oD (oK m) ∧
     ∀ f, cas (oP m) oD (oK m) f = (-3 / 16 : ℂ) • f := by
   have h : (-(I * m / 2)) * (I / (2 * m)) = 1 / 4 := by
     field_simp
-    linear_combination (-4 : ℂ) * Complex.I_sq
+    linear_combination (-4 * m) * Complex.I_sq
   unfold oP oK oD cas
   generalize -(I * m / 2) = a at h ⊢
   generalize I / (2 * m) = b at h ⊢
@@ -217,7 +217,7 @@ theorem ham_phi (hM : 0 < M) (n : ℕ) : ham (M : ℂ) (phi M n) = ((n : ℂ) + 
     rw [dn_psi0 hM.ne', map_zero, smul_zero, zero_add, Nat.cast_zero, zero_add]
     rfl
   | succ n =>
-    rw [dn_phi hM, map_smul, up_phi hM, smul_smul, smul_smul, ← add_smul, sn_sq hM]
+    rw [dn_phi hM, map_smul, up_phi hM, smul_smul, smul_smul, ← add_smul, mul_assoc, sn_sq hM]
     congr 1
     push_cast
     field_simp
@@ -254,7 +254,7 @@ theorem oE_phi (hM : 0 < M) (n : ℕ) : oE (M : ℂ) (phi M n) = ((al n : ℝ) :
   show (1 / (4 * (M : ℂ))) • up (M : ℂ) (up (M : ℂ) (phi M n)) = _
   rw [up_phi hM, map_smul, up_phi hM, smul_smul, smul_smul]
   congr 1
-  rw [h]
+  rw [mul_assoc, h]
   field_simp
 
 theorem oF_phi (hM : 0 < M) (n : ℕ) : oF (M : ℂ) (phi M n) = ((be n : ℝ) : ℂ) • phi M (n - 2) := by
@@ -281,7 +281,7 @@ theorem oF_phi (hM : 0 < M) (n : ℕ) : oF (M : ℂ) (phi M n) = ((be n : ℝ) :
     rw [dn_phi hM, map_smul, dn_phi hM, smul_smul, smul_smul, e]
     show _ = ((al n : ℝ) : ℂ) • phi M n
     congr 1
-    rw [mul_comm ((sn M (n + 1) : ℝ) : ℂ), h]
+    rw [mul_assoc, mul_comm ((sn M (n + 1) : ℝ) : ℂ), h]
     field_simp
 
 /-! ### 4. ユニタリな表現とのつながり -/
