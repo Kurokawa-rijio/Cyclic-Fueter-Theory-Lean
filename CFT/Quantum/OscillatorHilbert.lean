@@ -12,7 +12,7 @@ set_option maxHeartbeats 3000000
 
 open MeasureTheory Polynomial
 
-namespace CFT.TwoN.Osc -- 再+
+namespace CFT.TwoN.Osc
 
 variable {M : ℝ}
 
@@ -205,5 +205,60 @@ theorem phi_orthogonal (hM : 0 < M) (a b : ℕ) :
       · rw [if_neg hab, mul_zero] at h
         rw [if_neg fun e => hab (Nat.succ_injective e)]
         exact (mul_eq_zero.1 h).resolve_left (hs a)
+
+theorem toFun_isPG (hM : M ≠ 0) (x : ℕ →₀ ℂ) : IsPG M (toFun M x) := by
+  refine @Finsupp.induction_linear _ _ _ (fun x => IsPG M (toFun M x)) x ?_ ?_ ?_
+  · beta_reduce
+    rw [_root_.map_zero]
+    exact ⟨0, fun t => by rw [eval_zero, zero_mul]; rfl⟩
+  · intro f g hf hg
+    beta_reduce
+    rw [_root_.map_add]
+    exact hf.add hg
+  · intro n a
+    beta_reduce
+    rw [toFun_single]
+    exact (phi_isPG hM n).smul a
+
+theorem l2_add_right (hM : 0 < M) {f g h : SmC} (hf : IsPG M f) (hg : IsPG M g) (hh : IsPG M h) :
+    l2 f (g + h) = l2 f g + l2 f h := by
+  unfold l2
+  rw [← integral_add (hf.integrable hM hg) (hf.integrable hM hh)]
+  refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
+  show (starRingEnd ℂ) (f.1 x) * (g.1 x + h.1 x) = _
+  exact mul_add _ _ _
+
+/-- 定理（重）：準位の表現の内積は、実際の状態の L² の内積の定数倍 -/
+theorem toFun_isometry (hM : 0 < M) (x y : ℕ →₀ ℂ) :
+    l2 (toFun M x) (toFun M y) = ((√(Real.pi / M) : ℝ) : ℂ) * fip x y := by
+  have hP := toFun_isPG (M := M) hM.ne'
+  have hr : ∀ f : SmC, l2 f 0 = 0 := by
+    intro f
+    have h := l2_smul_right 0 f 0
+    rwa [zero_smul, zero_mul] at h
+  have key : ∀ (a : ℕ) (c : ℂ) (y : ℕ →₀ ℂ), l2 (toFun M (Finsupp.single a c)) (toFun M y)
+      = ((√(Real.pi / M) : ℝ) : ℂ) * fip (Finsupp.single a c) y := by
+    intro a c y
+    refine @Finsupp.induction_linear _ _ _ (fun y => l2 (toFun M (Finsupp.single a c)) (toFun M y)
+      = ((√(Real.pi / M) : ℝ) : ℂ) * fip (Finsupp.single a c) y) y ?_ ?_ ?_
+    · beta_reduce
+      rw [_root_.map_zero, hr, fip_zero_right, mul_zero]
+    · intro f g hf hg
+      beta_reduce at hf hg ⊢
+      rw [_root_.map_add, l2_add_right hM (hP _) (hP _) (hP _), hf, hg, fip_add_right, mul_add]
+    · intro b d
+      beta_reduce
+      rw [toFun_single, toFun_single, l2_smul_right, l2_smul_left, phi_orthogonal hM, fip_single]
+      split_ifs <;> ring
+  refine @Finsupp.induction_linear _ _ _ (fun x => l2 (toFun M x) (toFun M y)
+      = ((√(Real.pi / M) : ℝ) : ℂ) * fip x y) x ?_ ?_ ?_
+  · beta_reduce
+    rw [_root_.map_zero, ← l2_symm, hr, _root_.map_zero, fip_zero_left, mul_zero]
+  · intro f g hf hg
+    beta_reduce at hf hg ⊢
+    rw [_root_.map_add, ← l2_symm, l2_add_right hM (hP _) (hP _) (hP _), _root_.map_add, l2_symm, l2_symm,
+      hf, hg, fip_add_left, mul_add]
+  · intro a c
+    exact key a c y
 
 end CFT.TwoN.Osc

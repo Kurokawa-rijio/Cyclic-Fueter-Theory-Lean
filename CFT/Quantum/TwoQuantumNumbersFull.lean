@@ -13,7 +13,7 @@ set_option maxHeartbeats 3000000
 
 open Complex (I)
 
-namespace CFT.TwoN -- 再+
+namespace CFT.TwoN
 
 /-! ### 1. Casimir −1 の表現は主系列 -/
 
@@ -531,7 +531,7 @@ theorem neck_ym_from_4d (W : ℝ → ℝ) (h0 : ∀ k : ℕ, ContDiff ℝ k W) :
 /-- XIV.7 の見出し（組立て・重）：二つの n は別物。`xiv7_headline`（最低の重さをもつユニタリな表現の Casimir は
     h(h − 1) ≥ −1/4 で −1 でない、首の Killing ベクトル場の Casimir = □、静的な摂動の節の間隔 2π/√3）に加えて
     (1) 量子の n は Ω の振動子の準位 n + ½：`Osc.quantum_n`。φ_n は L²(ℝ) の直交系。
-    (2) 古典の n の側：静的な W の摂動は P で消え、D の固有値が Δ = ½ ± i√3/2。
+    (2) 古典の n の側：静的な W の摂動は P で消え、e^{−Δs} は D の固有関数で固有値は Δ = ½ + i√3/2（複素共役が ½ − i√3/2、`delta_both`）。
     (3) Casimir −1 のユニタリな表現の重さのベクトルは、主系列 ν = √3/2 の表現をつくる。
     (4) 首の W の方程式は 4 次元の Yang–Mills の 12 成分と同値（静的な W）。
     「離散系列」は普遍被覆の意味で、最低の重さ h > 0 の全体を指す。 -/
@@ -574,5 +574,76 @@ theorem xiv7_full {M : ℝ} (hM : 0 < M) :
   · have h := congrArg (fun r : ℝ => (r : ℂ)) om_sq
     push_cast at h
     linear_combination (om : ℂ) ^ 2 * Complex.I_sq - h
+
+/-! ### 5. 一般の重さの主系列の Casimir と、Δ の 3 乗 -/
+
+/-- 定理（中）：重さ n + k（k は任意の実数）の主系列の Casimir は −1/4 − ν² -/
+theorem principal_shift_casimir (k ν : ℝ) (x : ℤ →₀ ℂ) :
+    cas (gP (pH k) (pE k ν) (pF k ν)) (gD (pE k ν) (pF k ν)) (gK (pH k) (pE k ν) (pF k ν)) x
+      = ((-1 / 4 - ν ^ 2 : ℝ) : ℂ) • x := by
+  rw [(real_generators (principal_shift_unitary k ν)).2]
+  refine @Finsupp.induction_linear _ _ _ (fun x => pH k (pH k x) - pH k x - pE k ν (pF k ν x)
+    = ((-1 / 4 - ν ^ 2 : ℝ) : ℂ) • x) x ?_ ?_ ?_
+  · simp
+  · intro f g hf hg
+    beta_reduce at hf hg ⊢
+    simp only [map_add, smul_add, ← hf, ← hg]
+    abel
+  · intro n a
+    beta_reduce
+    unfold pH pE pF
+    have h : ((pa k ν (n - 1) : ℝ) : ℂ) * pa k ν (n - 1)
+        = ((((n : ℝ) + k - 1 / 2) ^ 2 + ν ^ 2 : ℝ) : ℂ) := by
+      rw [← Complex.ofReal_mul, pa, Real.mul_self_sqrt (by positivity)]
+      push_cast
+      ring
+    simp only [sh_single, id, sub_add_cancel, ← Finsupp.single_sub, Finsupp.smul_single, smul_eq_mul]
+    congr 1
+    rw [← mul_assoc ((pa k ν (n - 1) : ℝ) : ℂ), h]
+    push_cast
+    ring
+
+/-- 定理（中）：ν = √3/2 の主系列の Casimir は、どの重さ k でも −1。`minusOne_principal` の仮定はどの k でもみたされる -/
+theorem principal_shift_minusOne (k : ℝ) (x : ℤ →₀ ℂ) :
+    cas (gP (pH k) (pE k om) (pF k om)) (gD (pE k om) (pF k om)) (gK (pH k) (pE k om) (pF k om)) x = -x := by
+  rw [principal_shift_casimir, om_sq, show (-1 / 4 - 3 / 4 : ℝ) = -1 by norm_num]
+  simp
+
+/-- 計算（中）：Δ = ½ ± i√3/2 は Δ² − Δ + 1 = 0 の二つの根で、Δ³ = −1（1 の原始 6 乗根）。
+    (Δ + 1)(Δ² − Δ + 1) = Δ³ + 1、k² + k + 1 = (k + Δ)(k + Δ̄) -/
+theorem delta_both :
+    (∀ Δ : ℂ, Δ * (Δ - 1) = -1 ↔ Δ = 1 / 2 + om * I ∨ Δ = 1 / 2 - om * I) ∧
+    (1 / 2 + (om : ℂ) * I) ^ 3 = -1 ∧ (1 / 2 - (om : ℂ) * I) ^ 3 = -1 ∧
+    (∀ Δ : ℂ, (Δ + 1) * (Δ ^ 2 - Δ + 1) = Δ ^ 3 + 1) ∧
+    ∀ k : ℂ, k ^ 2 + k + 1 = (k + (1 / 2 + om * I)) * (k + (1 / 2 - om * I)) := by
+  have h : (om : ℂ) ^ 2 = 3 / 4 := by
+    have h := congrArg (fun r : ℝ => (r : ℂ)) om_sq
+    push_cast at h
+    exact h
+  have hq : ((om : ℂ) * I) ^ 2 = -(3 / 4) := by
+    rw [mul_pow, h, Complex.I_sq]
+    ring
+  refine ⟨fun Δ => ?_, ?_, ?_, fun Δ => by ring, fun k => ?_⟩
+  · have hf : (Δ - (1 / 2 + om * I)) * (Δ - (1 / 2 - om * I)) = Δ * (Δ - 1) + 1 := by
+      linear_combination -hq
+    rw [← sub_eq_zero (b := (1 / 2 + (om : ℂ) * I)), ← sub_eq_zero (b := (1 / 2 - (om : ℂ) * I)), ← mul_eq_zero, hf]
+    exact eq_neg_iff_add_eq_zero
+  · linear_combination (3 / 2 + (om : ℂ) * I) * hq
+  · linear_combination (3 / 2 - (om : ℂ) * I) * hq
+  · linear_combination hq
+
+/-- 定理（中）：静的な W の摂動は φ‴ = φ をみたす（Δ³ = −1 の現れ。∂³ − 1 = (∂ − 1)(∂² + ∂ + 1)） -/
+theorem static_third_deriv (a b : ℝ) :
+    deriv (deriv (deriv fun s => a * u1 s + b * u2 s)) = fun s => a * u1 s + b * u2 s := by
+  have h : ∀ p q : ℝ, deriv (fun s => p * u1 s + q * u2 s)
+      = fun s => (-(1 / 2) * p + om * q) * u1 s + (-om * p - 1 / 2 * q) * u2 s := by
+    intro p q
+    funext s
+    refine (((u_deriv s).1.const_mul p).add ((u_deriv s).2.const_mul q)).deriv.trans ?_
+    ring
+  rw [h, h, h]
+  funext s
+  have hq := om_sq
+  linear_combination ((3 / 2 * a - om * b) * u1 s + (3 / 2 * b + om * a) * u2 s) * hq
 
 end CFT.TwoN

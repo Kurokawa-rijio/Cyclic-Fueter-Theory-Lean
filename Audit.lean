@@ -7835,6 +7835,9 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.TwoN.Osc.l2_smul_right
 #print axioms CFT.TwoN.Osc.l2_symm
 #print axioms CFT.TwoN.Osc.phi_orthogonal
+#print axioms CFT.TwoN.Osc.toFun_isPG
+#print axioms CFT.TwoN.Osc.l2_add_right
+#print axioms CFT.TwoN.Osc.toFun_isometry
 #print axioms CFT.TwoN.Osc.hasDerivS
 #print axioms CFT.TwoN.Osc.dS_apply
 #print axioms CFT.TwoN.Osc.xS_apply
@@ -10848,6 +10851,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.TwoN.static_weight
 #print axioms CFT.TwoN.neck_ym_from_4d
 #print axioms CFT.TwoN.xiv7_full
+#print axioms CFT.TwoN.principal_shift_casimir
+#print axioms CFT.TwoN.principal_shift_minusOne
+#print axioms CFT.TwoN.delta_both
+#print axioms CFT.TwoN.static_third_deriv
 #print axioms CFT.UniformEYM.dd_uA
 #print axioms CFT.UniformEYM.uF_eq
 #print axioms CFT.UniformEYM.raise_eq
