@@ -16,7 +16,8 @@ import Mathlib.Data.Complex.Basic
 
 namespace CFT.SelfDual4
 
-open Complex CFT.YMAnsatz CFT.NeckSpin
+open Complex hiding eta
+open CFT.YMAnsatz CFT.NeckSpin
 
 /-- 自己双対の部分 M^a₍₊₎ = −½ ε_abc M^b_c + i M^a_0（定義） -/
 noncomputable def sd (M : Fin 4 → Fin 4 → ℝ) : Fin 3 → ℂ :=
