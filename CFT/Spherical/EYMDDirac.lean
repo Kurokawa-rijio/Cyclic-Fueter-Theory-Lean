@@ -17,7 +17,7 @@
 import CFT.Spherical.EYMDYangMills
 import CFT.Quantum.LorentzFrameDirac
 
-namespace CFT.EYMD -- 4 次元の Dirac 場
+namespace CFT.EYMD -- 4 次元の Dirac 場（XV.27、鍵 K2）
 
 open Real Set Filter Topology CFT.FrameDirac CFT.LorentzDirac
 
@@ -331,6 +331,13 @@ theorem lconn_null {r w : ℝ × ℝ → ℝ} {x : X4} (hr : DifferentiableAt �
 
 /-- 球対称な場の形（定義）：ψ₁ = P e₊₋ − Q e₋₊、ψ₂ = Q e₊₋ + P e₋₊ -/
 def pack (P Q : ℂ) : V4 := mk8 0 P (-Q) 0 0 Q P 0
+
+/-- 補題（中）：`pack` の二つのカイラリティは ε = iσ₂ と σ₃ε の組み合わせ（XV.21 の ansatz (uε + v(x̂·σ)ε) で x̂ を第 3 軸にした形）：
+    ψ₁ = ((P + Q)/2)ε + ((P − Q)/2)σ₃ε、ψ₂ = ((Q − P)/2)ε + ((P + Q)/2)σ₃ε -/
+theorem pack_singlet (P Q : ℂ) :
+    pack P Q 0 = ((P + Q) / 2) • ![![0, 1], ![-1, 0]] + ((P - Q) / 2) • ![![0, 1], ![1, 0]] ∧
+    pack P Q 1 = ((Q - P) / 2) • ![![0, 1], ![-1, 0]] + ((P + Q) / 2) • ![![0, 1], ![1, 0]] := by
+  constructor <;> funext i j <;> fin_cases i <;> fin_cases j <;> simp [pack, mk8] <;> ring1
 
 /-- 補題（軽）：`pack` は (P, Q) について線形 -/
 theorem pack_eq (P Q : ℂ) : pack P Q = P • pack 1 0 + Q • pack 0 1 := by

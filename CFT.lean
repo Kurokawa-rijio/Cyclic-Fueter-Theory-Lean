@@ -381,6 +381,7 @@ import CFT.Quantum.HiggsReduction
 import CFT.Quantum.HjWkbSigmaExistence
 import CFT.Quantum.IdempotentRankTrace
 import CFT.Quantum.JTFromReduction
+import CFT.Quantum.JuttnerMaxwell
 import CFT.Quantum.KMSFluctuationDissipation
 import CFT.Quantum.KantowskiSachsWDW
 import CFT.Quantum.KappaMeronZeroPoint

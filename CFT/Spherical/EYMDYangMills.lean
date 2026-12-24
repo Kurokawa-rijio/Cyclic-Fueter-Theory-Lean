@@ -11,7 +11,7 @@
 import CFT.Spherical.EYMDCurvature
 import CFT.Quantum.YangMillsAnsatzStress
 
-namespace CFT.EYMD -- Yang–Mills の側
+namespace CFT.EYMD -- Yang–Mills の側（XV.27、鍵 K2）
 
 open Real Set Filter Topology CFT.YMAnsatz
 

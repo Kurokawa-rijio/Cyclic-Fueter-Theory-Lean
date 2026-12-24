@@ -384,6 +384,7 @@ import CFT.Quantum.HiggsReduction
 import CFT.Quantum.HjWkbSigmaExistence
 import CFT.Quantum.IdempotentRankTrace
 import CFT.Quantum.JTFromReduction
+import CFT.Quantum.JuttnerMaxwell
 import CFT.Quantum.KMSFluctuationDissipation
 import CFT.Quantum.KantowskiSachsWDW
 import CFT.Quantum.KappaMeronZeroPoint
@@ -7122,6 +7123,23 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.JT.delta_roots
 #print axioms CFT.JT.neck_mode_below_BF
 #print axioms CFT.JT.gaussian_negative_mode
+#print axioms CFT.Juttner.sf_ge_one
+#print axioms CFT.Juttner.en_scaled
+#print axioms CFT.Juttner.jw_scaled
+#print axioms CFT.Juttner.javg_scaled
+#print axioms CFT.Juttner.rw'_continuous
+#print axioms CFT.Juttner.rw'_bound
+#print axioms CFT.Juttner.bound_integrable
+#print axioms CFT.Juttner.rw'_limit
+#print axioms CFT.Juttner.weight_integral_limit
+#print axioms CFT.Juttner.gauss_integral
+#print axioms CFT.Juttner.maxw_normalized
+#print axioms CFT.Juttner.juttner_to_maxwell_normalized
+#print axioms CFT.Juttner.normalization_limit
+#print axioms CFT.Juttner.q_coord
+#print axioms CFT.Juttner.q_mean_limit
+#print axioms CFT.Juttner.boost_measure
+#print axioms CFT.Juttner.ix27_headline
 #print axioms CFT.Stat.kms
 #print axioms CFT.Stat.fdt
 #print axioms CFT.Stat.detailed_balance
@@ -11356,6 +11374,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.EYMD.cf_pd
 #print axioms CFT.EYMD.fr_deriv
 #print axioms CFT.EYMD.lconn_null
+#print axioms CFT.EYMD.pack_singlet
 #print axioms CFT.EYMD.pack_eq
 #print axioms CFT.EYMD.pack_D1
 #print axioms CFT.EYMD.ldirac_eq

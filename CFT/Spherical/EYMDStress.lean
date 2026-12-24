@@ -14,7 +14,7 @@
 -/
 import CFT.Spherical.EYMDDirac
 
-namespace CFT.EYMD -- 応力とカレント
+namespace CFT.EYMD -- 応力とカレント（XV.27、鍵 K2）
 
 open Real Set Filter Topology CFT.FrameDirac CFT.LorentzDirac
 

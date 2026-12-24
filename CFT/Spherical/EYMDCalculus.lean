@@ -11,7 +11,7 @@ import CFT.Quantum.SphericalJetRealization
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
-namespace CFT.EYMD -- 球対称な EYM–Dirac 系の縮約（微分の道具）
+namespace CFT.EYMD -- 球対称な EYM–Dirac 系の縮約（微分の道具）（XV.27、鍵 K2）
 
 open Real Set Filter Topology
 
