@@ -24,7 +24,7 @@ variable {n : ℕ}
 structure IsFr (ω : V (n + 1)) (b : Fin n → V (n + 1)) : Prop where
   unit : ‖ω‖ = 1
   orth : ∀ i, ip ω (b i) = 0
-  on : ∀ i j, ip (b i) (b j) = if i = j then 1 else 0
+  ortho : ∀ i j, ip (b i) (b j) = if i = j then 1 else 0
 
 /-- σ(y) = 1/(1 + |y|²/4)（定義） -/
 noncomputable def sg (y : V n) : ℝ := (1 + ip y y / 4)⁻¹
@@ -203,7 +203,7 @@ noncomputable def q3 (u v w : V (n + 1)) : V (n + 1) := (-(1 / 2) : ℝ) • (ip
 theorem P2_zero {ω : V (n + 1)} {b : Fin n → V (n + 1)} (hb : IsFr ω b) (x c : Fin n) :
     P2 ω b x c 0 = q2 ω (b x) (b c) := by
   unfold P2 q2
-  rw [ell_zero, s1_zero, s1_zero, s2_zero, hb.on]
+  rw [ell_zero, s1_zero, s1_zero, s2_zero, hb.ortho]
   by_cases h : c = x
   · subst h
     simp only [eq_self_iff_true, if_true, smul_zero, zero_smul, add_zero]
@@ -219,9 +219,9 @@ theorem hasDerivAt_P2 {ω : V (n + 1)} {b : Fin n → V (n + 1)} (hb : IsFr ω b
     ((((hasDerivAt_s2 z x c).smul (hasDerivAt_ell b 0 z)).add ((hasDerivAt_s1 0 z c).smul_const (b x))).add
       ((hasDerivAt_s1 0 z x).smul_const (b c)))
   refine h.congr_deriv ?_
-  have hxc : ip (b x) (b c) = if c = x then 1 else 0 := by rw [ip_comm, hb.on]
-  have hzc : ip (b z) (b c) = if c = z then 1 else 0 := by rw [ip_comm, hb.on]
-  have hzx : ip (b z) (b x) = if x = z then 1 else 0 := by rw [ip_comm, hb.on]
+  have hxc : ip (b x) (b c) = if c = x then 1 else 0 := by rw [ip_comm, hb.ortho]
+  have hzc : ip (b z) (b c) = if c = z then 1 else 0 := by rw [ip_comm, hb.ortho]
+  have hzx : ip (b z) (b x) = if x = z then 1 else 0 := by rw [ip_comm, hb.ortho]
   simp only [zero_smul, add_zero, s2_zero, ell_zero, mul_zero, smul_zero, zero_add]
   unfold q3
   rw [hxc, hzc, hzx]
@@ -250,7 +250,7 @@ theorem ip_ell_b {ω : V (n + 1)} {b : Fin n → V (n + 1)} (hb : IsFr ω b) (y 
     ip (b c) (ell b y) = y c := by
   have h : ∀ i, @inner ℝ (V (n + 1)) _ (b c) (y i • b i) = if c = i then y i else 0 := by
     intro i
-    have := hb.on c i
+    have := hb.ortho c i
     unfold ip at this
     rw [real_inner_smul_right, this, mul_ite, mul_one, mul_zero]
   unfold ell ip
@@ -295,7 +295,7 @@ theorem Phi_conformal {ω : V (n + 1)} {b : Fin n → V (n + 1)} (hb : IsFr ω b
   have h2 : ∀ c, ip (ell b y) (b c) = y c := fun c => by rw [ip_comm, ip_ell_b hb]
   have h3 : ∀ c, ip (b c) ω = 0 := fun c => by rw [ip_comm, hb.orth]
   unfold P1 s1
-  simp only [ip_add_left, ip_add_r, ip_smul_left, ip_smul_r, h0, h1, h2, h3, hb.orth, hb.on, ip_ell hb, ip_ell_b hb,
+  simp only [ip_add_left, ip_add_r, ip_smul_left, ip_smul_r, h0, h1, h2, h3, hb.orth, hb.ortho, ip_ell hb, ip_ell_b hb,
     ip_ell_ell hb]
   linear_combination (y i * y j * sg y ^ 3) * sg_mul y
 

@@ -232,7 +232,7 @@ theorem param_variation (μ : Measure X) [IsFiniteMeasure μ] (hπ : Continuous 
     rw [i2 0 h00]
     show fderiv ℝ (fderiv ℝ F) (j0 φ + (0 : ℝ) • j1 φ + (0 : ℝ) ^ 2 • j2 φ) (j1 φ + (2 * (0 : ℝ)) • j2 φ)
       (j1 φ + (2 * (0 : ℝ)) • j2 φ) + fderiv ℝ F (j0 φ + (0 : ℝ) • j1 φ + (0 : ℝ) ^ 2 • j2 φ) ((2 : ℝ) • j2 φ) = _
-    rw [z0, z1, map_smul, smul_eq_mul]
+    rw [z0, z1, _root_.map_smul, smul_eq_mul]
   · refine e2.congr_of_eventuallyEq ?_
     filter_upwards [hopen 0 h00] with t ht
     exact (e1 t ht).deriv
