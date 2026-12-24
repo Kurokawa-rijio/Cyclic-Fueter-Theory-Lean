@@ -182,7 +182,7 @@ theorem singlet_inner {x : Fin 3 → ℝ} (hs : 0 < nr x) (a b c d : ℂ) :
     Complex.conj_ofReal, Complex.conj_I]
   linear_combination (2 * (starRingEnd ℂ) b * d) * hqC - (2 * (starRingEnd ℂ) b * d * ((x 1 / nr x : ℝ) : ℂ) ^ 2) * hI
 
-/-- 定理（重）：作用の縮約。Ψ = (uε + v x̂σε)/r、∂_ηΨ = (u_ηε + v_η x̂σε)/r のとき、4 次元の密度
+/-- 定理（重）：作用の縮約。Ψ = (uε + v x̂σε)/r、∂_ηΨ = (u_ηε + v_η x̂σε)/r のとき、一つのカイラリティの密度
     r² tr(Ψ†(i∂_ηΨ + iD_AΨ)) は角度によらず、球面で積分すると
     8π[ū i(u_η + v_ρ + mv) + v̄ i(v_η + u_ρ − mu)]：質量 m = W/r の 2 次元の Dirac 場の作用（全体の係数 8π） -/
 theorem action_reduced {r P W : ℝ → ℝ} {u v : ℝ → ℂ} {x : Fin 3 → ℝ} {r1 : ℝ} {ut vt u1 v1 : ℂ} (hs : 0 < nr x)

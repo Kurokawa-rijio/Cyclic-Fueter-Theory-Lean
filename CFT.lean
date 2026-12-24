@@ -965,6 +965,7 @@ import CFT.Unification.DomainWallZeroModes
 import CFT.Unification.DyonHiggsQuantizationAssembly
 import CFT.Unification.EYMInitialData
 import CFT.Unification.Ellipsoid54Decomposition
+import CFT.Unification.EllipsoidSymmetryAlgebra
 import CFT.Unification.EntropyFunctionAttractor
 import CFT.Unification.EntropyFunctionCritical
 import CFT.Unification.FamousEquationsCheck
@@ -998,6 +999,7 @@ import CFT.Unification.NoetherWkbDegreeBridges
 import CFT.Unification.NoetherWkbNeck
 import CFT.Unification.NonemptyYamabeNeckAssembly
 import CFT.Unification.PatiSalamEmbeddingNeckBridges
+import CFT.Unification.PatiSalamLieEquiv
 import CFT.Unification.PerfectFluidAssembly
 import CFT.Unification.PerfectFluidSmooth
 import CFT.Unification.RelativisticFluidMHD
@@ -1017,6 +1019,9 @@ import CFT.Unification.SphereShapeHeadline
 import CFT.Unification.SphereYamabe
 import CFT.Unification.SpinConnectionUnique
 import CFT.Unification.SpinFrameDerivatives
+import CFT.Unification.SpinLieRepresentation
+import CFT.Unification.SpinorPatiSalamDecomposition
+import CFT.Unification.SpinorSixteen
 import CFT.Unification.StandardEmbeddingBianchi
 import CFT.Unification.StandardEmbeddingEOM
 import CFT.Unification.StringAttractorDilaton

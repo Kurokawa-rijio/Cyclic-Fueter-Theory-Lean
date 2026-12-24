@@ -181,7 +181,6 @@ theorem tau_deriv {l t : ℝ} (hl : l ≠ 0) (hc : 0 < cos (t / l)) :
     ring1
   rw [e]
   field_simp
-  ring1
 
 /-- 補題（軽）：cos(t/ℓ) > 0 は近くでも成り立つ -/
 theorem cos_pos_near {l t : ℝ} (hc : 0 < cos (t / l)) : ∀ᶠ s in 𝓝 t, 0 < cos (s / l) :=
@@ -349,17 +348,16 @@ theorem rays {l σ : ℝ} (hl : l ≠ 0) (hσ : σ ^ 2 = 1) {F1 F2 : ℝ → ℝ
   · generalize sin (T x / l) = s
     generalize cos (T x / l) = c at *
     field_simp
-    linear_combination (-(P ^ 2 * s) * (l * c ^ 3)) * hσ
+    linear_combination (P ^ 2 * s * (l * c ^ 3)) * hσ
   · generalize cos (T x / l) = c at *
     field_simp
-    linear_combination (-(P ^ 2)) * hσ
+    linear_combination (-(P ^ 2 * c ^ 4)) * hσ
   · generalize sin (T x / l) = s
     generalize cos (T x / l) = c at *
     field_simp
-    linear_combination (P ^ 2 * s) * hσ
+    linear_combination (P ^ 2 * s * (l * c ^ 4)) * hσ
   · rw [hf]
     refine h5.congr_deriv ?_
-    rw [hP]
     generalize sin (T x / l) = s
     generalize cos (T x / l) = c at *
     field_simp
@@ -388,9 +386,16 @@ theorem ray_exists {l σ P u0 x : ℝ} (hl : 0 < l) (hσ : σ ^ 2 = 1) (hx : |σ
     have h4 := (hasDerivAt_arcsin h1.ne' h2.ne).comp x h3
     refine (h4.const_mul l).congr_deriv ?_
     rw [e, cos_arcsin]
-    have := (sqrt_pos.2 hq).ne'
-    field_simp
-  refine ⟨hc, hT, ((((tau_deriv hl' hc).comp x hT).const_mul σ).const_add u0).congr_deriv ?_⟩
+    have hw := (sqrt_pos.2 hq).ne'
+    generalize √(1 - (σ * P * x / l) ^ 2) = w at hw ⊢
+    first
+    | (field_simp; done)
+    | (field_simp; ring1)
+  have h5 : HasDerivAt (fun y => tau l (l * arcsin (σ * P * y / l)))
+      (1 / cos (l * arcsin (σ * P * x / l) / l)
+        * (σ * P / cos (l * arcsin (σ * P * x / l) / l))) x :=
+    HasDerivAt.comp (h₂ := tau l) (h := fun y => l * arcsin (σ * P * y / l)) x (tau_deriv hl' hc) hT
+  refine ⟨hc, hT, ((h5.const_mul σ).const_add u0).congr_deriv ?_⟩
   have e2 : σ * (1 / cos (l * arcsin (σ * P * x / l) / l)
       * (σ * P / cos (l * arcsin (σ * P * x / l) / l)))
       = σ ^ 2 * (P / cos (l * arcsin (σ * P * x / l) / l) ^ 2) := by
@@ -438,6 +443,6 @@ theorem x2_headline {l : ℝ} (hl : 0 < l) :
           * (F1 (Z x - σ * tau l (T x)) / cos (T x / l) ^ 2)) x) :=
   ⟨fun hc h1 h2 h3 h4 hA => wkb_iff l hc.ne' h1 h2 h3 h4 hA, fun _ St Sz hc => eikonal_iff_hj hc.ne' St Sz,
     fun hc hσ => fun h1 h2 h3 h4 k => exact_waves hl.ne' hc hσ h1 h2 h3 h4 k,
-    fun hσ => fun hF hc hT hZ => rays hl.ne' hσ hF hc hT hZ⟩
+    fun hσ => fun hF => fun hc hT hZ => rays hl.ne' hσ hF hc hT hZ⟩
 
 end CFT.NeckOptics
