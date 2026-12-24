@@ -21,7 +21,7 @@ namespace CFT.Canon
 open CFT.XV12CanonicalMass
 
 /-- 拘束の密度 nH + ζH_x を、i = 1/Λ、j = 1/r、c = 1/(4ℓ²) の多項式で書いたもの（定義） -/
-def dP (l c i j L L1 r r1 r2 W W1 PL PL1 Pr PW n z : ℝ) : ℝ :=
+noncomputable def dP (l c i j L L1 r r1 r2 W W1 PL PL1 Pr PW n z : ℝ) : ℝ :=
     (-1 / 2 : ℝ) * L * n + (1 : ℝ) * PW * W1 * z + (1 : ℝ) * Pr * r1 * z + (1 / 2 : ℝ) * i * n * r1 * r1 + (-1 :
     ℝ) * L * PL1 * z + (1 : ℝ) * PW * PW * c * i * n + (1 : ℝ) * i * n * r * r2 + ((1 : ℝ) * l ^ 2) * W1 * W1 *
     i * n + (1 / 2 : ℝ) * L * PL * PL * j * j * n + ((1 / 2 : ℝ) * l ^ 2) * L * j * j * n + (-1 : ℝ) * PL * Pr *
@@ -127,7 +127,7 @@ theorem dP_deriv (l c t : ℝ) {i j L L1 r r1 r2 W W1 PL PL1 Pr PW n z : ℝ →
   ring
 
 /-- δ(∫nH + ζH_x)/δΛ（n を止めたもの、定義） -/
-def gL (l c i j L L1 r r1 r2 W W1 W2 PL PL1 Pr Pr1 PW PW1 n n1 n2 z z1 : ℝ) : ℝ :=
+noncomputable def gL (l c i j L L1 r r1 r2 W W1 W2 PL PL1 Pr Pr1 PW PW1 n n1 n2 z z1 : ℝ) : ℝ :=
     (-1 / 2 : ℝ) * n + (-1 : ℝ) * PL1 * z + (1 / 2 : ℝ) * PL * PL * j * j * n + (1 / 2 : ℝ) * i * i * n * r1 *
     r1 + ((1 / 2 : ℝ) * l ^ 2) * j * j * n + (1 : ℝ) * i * i * n1 * r * r1 + ((1 / 2 : ℝ) * l ^ 2) * W * W * W *
     W * j * j * n + (-1 : ℝ) * PW * PW * c * i * i * n + ((-1 : ℝ) * l ^ 2) * W * W * j * j * n + ((-1 : ℝ) * l
@@ -162,7 +162,7 @@ theorem gL_cont (l c : ℝ) {S : Set ℝ} {i j L L1 r r1 r2 W W1 W2 PL PL1 Pr Pr
   exact (((((((((((cc (-1 / 2 : ℝ)).mul hn).add (((cc (-1 : ℝ)).mul hPL1).mul hz)).add ((((((cc (1 / 2 : ℝ)).mul hPL).mul hPL).mul hj).mul hj).mul hn)).add ((((((cc (1 / 2 : ℝ)).mul hi).mul hi).mul hn).mul hr1).mul hr1)).add ((((cc ((1 / 2 : ℝ) * l ^ 2)).mul hj).mul hj).mul hn)).add ((((((cc (1 : ℝ)).mul hi).mul hi).mul hn1).mul hr).mul hr1)).add ((((((((cc ((1 / 2 : ℝ) * l ^ 2)).mul hW).mul hW).mul hW).mul hW).mul hj).mul hj).mul hn)).add (((((((cc (-1 : ℝ)).mul hPW).mul hPW).mul hc).mul hi).mul hi).mul hn)).add ((((((cc ((-1 : ℝ) * l ^ 2)).mul hW).mul hW).mul hj).mul hj).mul hn)).add ((((((cc ((-1 : ℝ) * l ^ 2)).mul hW1).mul hW1).mul hi).mul hi).mul hn))
 
 /-- δ(∫nH + ζH_x)/δr（n を止めたもの、定義） -/
-def gR (l c i j L L1 r r1 r2 W W1 W2 PL PL1 Pr Pr1 PW PW1 n n1 n2 z z1 : ℝ) : ℝ :=
+noncomputable def gR (l c i j L L1 r r1 r2 W W1 W2 PL PL1 Pr Pr1 PW PW1 n n1 n2 z z1 : ℝ) : ℝ :=
     (-1 : ℝ) * Pr * z1 + (-1 : ℝ) * Pr1 * z + (1 : ℝ) * i * n * r2 + (1 : ℝ) * i * n1 * r1 + (1 : ℝ) * i * n2 *
     r + (1 : ℝ) * PL * Pr * j * j * n + (-1 : ℝ) * L * PL * PL * j * j * j * n + ((-1 : ℝ) * l ^ 2) * L * j * j
     * j * n + (-1 : ℝ) * L1 * i * i * n * r1 + (-1 : ℝ) * L1 * i * i * n1 * r + ((-1 : ℝ) * l ^ 2) * L * W * W *
@@ -197,7 +197,7 @@ theorem gR_cont (l c : ℝ) {S : Set ℝ} {i j L L1 r r1 r2 W W1 W2 PL PL1 Pr Pr
   exact ((((((((((((((cc (-1 : ℝ)).mul hPr).mul hz1).add (((cc (-1 : ℝ)).mul hPr1).mul hz)).add ((((cc (1 : ℝ)).mul hi).mul hn).mul hr2)).add ((((cc (1 : ℝ)).mul hi).mul hn1).mul hr1)).add ((((cc (1 : ℝ)).mul hi).mul hn2).mul hr)).add ((((((cc (1 : ℝ)).mul hPL).mul hPr).mul hj).mul hj).mul hn)).add ((((((((cc (-1 : ℝ)).mul hL).mul hPL).mul hPL).mul hj).mul hj).mul hj).mul hn)).add ((((((cc ((-1 : ℝ) * l ^ 2)).mul hL).mul hj).mul hj).mul hj).mul hn)).add ((((((cc (-1 : ℝ)).mul hL1).mul hi).mul hi).mul hn).mul hr1)).add ((((((cc (-1 : ℝ)).mul hL1).mul hi).mul hi).mul hn1).mul hr)).add ((((((((((cc ((-1 : ℝ) * l ^ 2)).mul hL).mul hW).mul hW).mul hW).mul hW).mul hj).mul hj).mul hj).mul hn)).add ((((((((cc ((2 : ℝ) * l ^ 2)).mul hL).mul hW).mul hW).mul hj).mul hj).mul hj).mul hn))
 
 /-- δ(∫nH + ζH_x)/δW（n を止めたもの、定義） -/
-def gW (l c i j L L1 r r1 r2 W W1 W2 PL PL1 Pr Pr1 PW PW1 n n1 n2 z z1 : ℝ) : ℝ :=
+noncomputable def gW (l c i j L L1 r r1 r2 W W1 W2 PL PL1 Pr Pr1 PW PW1 n n1 n2 z z1 : ℝ) : ℝ :=
     (-1 : ℝ) * PW * z1 + (-1 : ℝ) * PW1 * z + ((-2 : ℝ) * l ^ 2) * W1 * i * n1 + ((-2 : ℝ) * l ^ 2) * W2 * i * n
     + ((-2 : ℝ) * l ^ 2) * L * W * j * j * n + ((2 : ℝ) * l ^ 2) * L * W * W * W * j * j * n + ((2 : ℝ) * l ^ 2)
     * L1 * W1 * i * i * n
@@ -231,7 +231,7 @@ theorem gW_cont (l c : ℝ) {S : Set ℝ} {i j L L1 r r1 r2 W W1 W2 PL PL1 Pr Pr
   exact (((((((((cc (-1 : ℝ)).mul hPW).mul hz1).add (((cc (-1 : ℝ)).mul hPW1).mul hz)).add ((((cc ((-2 : ℝ) * l ^ 2)).mul hW1).mul hi).mul hn1)).add ((((cc ((-2 : ℝ) * l ^ 2)).mul hW2).mul hi).mul hn)).add ((((((cc ((-2 : ℝ) * l ^ 2)).mul hL).mul hW).mul hj).mul hj).mul hn)).add ((((((((cc ((2 : ℝ) * l ^ 2)).mul hL).mul hW).mul hW).mul hW).mul hj).mul hj).mul hn)).add ((((((cc ((2 : ℝ) * l ^ 2)).mul hL1).mul hW1).mul hi).mul hi).mul hn))
 
 /-- δ(∫nH + ζH_x)/δP_Λ（n を止めたもの、定義） -/
-def gA (l c i j L L1 r r1 r2 W W1 W2 PL PL1 Pr Pr1 PW PW1 n n1 n2 z z1 : ℝ) : ℝ :=
+noncomputable def gA (l c i j L L1 r r1 r2 W W1 W2 PL PL1 Pr Pr1 PW PW1 n n1 n2 z z1 : ℝ) : ℝ :=
     (1 : ℝ) * L * z1 + (1 : ℝ) * L1 * z + (-1 : ℝ) * Pr * j * n + (1 : ℝ) * L * PL * j * j * n
 
 theorem gA_cont (l c : ℝ) {S : Set ℝ} {i j L L1 r r1 r2 W W1 W2 PL PL1 Pr Pr1 PW PW1 n n1 n2 z z1 : ℝ → ℝ}
@@ -263,7 +263,7 @@ theorem gA_cont (l c : ℝ) {S : Set ℝ} {i j L L1 r r1 r2 W W1 W2 PL PL1 Pr Pr
   exact ((((((cc (1 : ℝ)).mul hL).mul hz1).add (((cc (1 : ℝ)).mul hL1).mul hz)).add ((((cc (-1 : ℝ)).mul hPr).mul hj).mul hn)).add ((((((cc (1 : ℝ)).mul hL).mul hPL).mul hj).mul hj).mul hn))
 
 /-- δ(∫nH + ζH_x)/δP_r（n を止めたもの、定義） -/
-def gB (l c i j L L1 r r1 r2 W W1 W2 PL PL1 Pr Pr1 PW PW1 n n1 n2 z z1 : ℝ) : ℝ :=
+noncomputable def gB (l c i j L L1 r r1 r2 W W1 W2 PL PL1 Pr Pr1 PW PW1 n n1 n2 z z1 : ℝ) : ℝ :=
     (1 : ℝ) * r1 * z + (-1 : ℝ) * PL * j * n
 
 theorem gB_cont (l c : ℝ) {S : Set ℝ} {i j L L1 r r1 r2 W W1 W2 PL PL1 Pr Pr1 PW PW1 n n1 n2 z z1 : ℝ → ℝ}
@@ -295,7 +295,7 @@ theorem gB_cont (l c : ℝ) {S : Set ℝ} {i j L L1 r r1 r2 W W1 W2 PL PL1 Pr Pr
   exact ((((cc (1 : ℝ)).mul hr1).mul hz).add ((((cc (-1 : ℝ)).mul hPL).mul hj).mul hn))
 
 /-- δ(∫nH + ζH_x)/δP_W（n を止めたもの、定義） -/
-def gC (l c i j L L1 r r1 r2 W W1 W2 PL PL1 Pr Pr1 PW PW1 n n1 n2 z z1 : ℝ) : ℝ :=
+noncomputable def gC (l c i j L L1 r r1 r2 W W1 W2 PL PL1 Pr Pr1 PW PW1 n n1 n2 z z1 : ℝ) : ℝ :=
     (1 : ℝ) * W1 * z + (2 : ℝ) * PW * c * i * n
 
 theorem gC_cont (l c : ℝ) {S : Set ℝ} {i j L L1 r r1 r2 W W1 W2 PL PL1 Pr Pr1 PW PW1 n n1 n2 z z1 : ℝ → ℝ}
@@ -327,12 +327,12 @@ theorem gC_cont (l c : ℝ) {S : Set ℝ} {i j L L1 r r1 r2 W W1 W2 PL PL1 Pr Pr
   exact ((((cc (1 : ℝ)).mul hW1).mul hz).add (((((cc (2 : ℝ)).mul hPW).mul hc).mul hi).mul hn))
 
 /-- 第一変分に出る全微分の中身 Φ（定義） -/
-def phiP (l i L r r1 W1 Pr PW n n1 z va vb vb1 vp vw : ℝ) : ℝ :=
+noncomputable def phiP (l i L r r1 W1 Pr PW n n1 z va vb vb1 vp vw : ℝ) : ℝ :=
     (1 : ℝ) * PW * vw * z + (1 : ℝ) * Pr * vb * z + (-1 : ℝ) * L * vp * z + (1 : ℝ) * i * n * r * vb1 + (-1 : ℝ)
     * i * n1 * r * vb + (-1 : ℝ) * i * i * n * r * r1 * va + ((2 : ℝ) * l ^ 2) * W1 * i * n * vw
 
 /-- Φ′（定義） -/
-def phi1P (l i L L1 r r1 r2 W1 W2 Pr Pr1 PW PW1 n n1 n2 z z1 va va1 vb vb1 vb2 vp vp1 vw vw1 : ℝ) : ℝ :=
+noncomputable def phi1P (l i L L1 r r1 r2 W1 W2 Pr Pr1 PW PW1 n n1 n2 z z1 va va1 vb vb1 vb2 vp vp1 vw vw1 : ℝ) : ℝ :=
     (1 : ℝ) * PW * vw * z1 + (1 : ℝ) * PW * vw1 * z + (1 : ℝ) * PW1 * vw * z + (1 : ℝ) * Pr * vb * z1 + (1 : ℝ)
     * Pr * vb1 * z + (1 : ℝ) * Pr1 * vb * z + (-1 : ℝ) * L * vp * z1 + (-1 : ℝ) * L * vp1 * z + (-1 : ℝ) * L1 *
     vp * z + (1 : ℝ) * i * n * r * vb2 + (1 : ℝ) * i * n * r1 * vb1 + (-1 : ℝ) * i * n1 * r1 * vb + (-1 : ℝ) * i
@@ -419,7 +419,7 @@ theorem dP_line (l c nu L L1 r r1 r2 W W1 W2 PL PL1 Pr Pr1 PW PW1 n n1 n2 z z1 v
   ring
 
 /-- 括弧の全微分の中身 B（定義） -/
-def flP (l c i j L r r1 W W1 PL Pr PW n n1 m m1 z y : ℝ) : ℝ :=
+noncomputable def flP (l c i j L r r1 W W1 PL Pr PW n n1 m m1 z y : ℝ) : ℝ :=
     (1 / 2 : ℝ) * L * m * z + (-1 / 2 : ℝ) * L * n * y + (1 : ℝ) * PL * i * m1 * n + (1 / 2 : ℝ) * i * n * r1 *
     r1 * y + (-1 : ℝ) * PL * i * m * n1 + (-1 / 2 : ℝ) * i * m * r1 * r1 * z + (1 : ℝ) * PL * Pr * j * m * z +
     (1 : ℝ) * PW * PW * c * i * n * y + ((1 : ℝ) * l ^ 2) * W1 * W1 * i * m * z + (1 : ℝ) * i * n1 * r * r1 * y
@@ -430,7 +430,7 @@ def flP (l c i j L r r1 W W1 PL Pr PW n n1 m m1 z y : ℝ) : ℝ :=
     ((-1 : ℝ) * l ^ 2) * L * W * W * j * j * n * y + ((-1 / 2 : ℝ) * l ^ 2) * L * W * W * W * W * j * j * m * z
 
 /-- B′（定義） -/
-def fl1P (l c i j L L1 r r1 r2 W W1 W2 PL PL1 Pr Pr1 PW PW1 n n1 n2 m m1 m2 z z1 y y1 : ℝ) : ℝ :=
+noncomputable def fl1P (l c i j L L1 r r1 r2 W W1 W2 PL PL1 Pr Pr1 PW PW1 n n1 n2 m m1 m2 z z1 y y1 : ℝ) : ℝ :=
     (1 / 2 : ℝ) * L * m * z1 + (1 / 2 : ℝ) * L * m1 * z + (1 / 2 : ℝ) * L1 * m * z + (-1 / 2 : ℝ) * L * n * y1 +
     (-1 / 2 : ℝ) * L * n1 * y + (-1 / 2 : ℝ) * L1 * n * y + (1 : ℝ) * PL * i * m2 * n + (1 : ℝ) * PL1 * i * m1 *
     n + (1 / 2 : ℝ) * i * n * r1 * r1 * y1 + (-1 : ℝ) * PL * i * m * n2 + (-1 : ℝ) * PL1 * i * m * n1 + (-3 / 2

@@ -16,6 +16,8 @@ import Mathlib.MeasureTheory.Integral.FundThmCalculus
 
 namespace CFT.ConstantArea
 
+set_option maxHeartbeats 3000000
+
 open Real Set Filter Topology CFT.ReducedAction CFT.DAlembert CFT.XV2526
 
 /-! ### 1. 角度の方程式 β′ = g(β)（g は正の周期関数）の解 -/
@@ -122,7 +124,7 @@ theorem periodic_profile {r0 l : ℝ} (hr : 0 < r0) (hl : 0 < l) (hne : r0 ≠ l
       (contDiff_const.sub (contDiff_const.mul contDiff_sin)).sqrt fun y => (hq y).ne'
     obtain ⟨β, P, hP, hβ0, hβ, hβP, hβ2⟩ := angle_flow (g := fun y => √2 / r0 * √(1 - k * sin y))
       (contDiff_const.mul (hS.of_le (by norm_num))) (fun y => mul_pos (div_pos hs0 hr) (sqrt_pos.2 (hq y)))
-      (T := 2 * π) (by positivity) (fun y => by rw [sin_add_two_pi])
+      (T := 2 * π) (by positivity) (fun y => by beta_reduce; rw [sin_add_two_pi])
     have hd : ∀ t, HasDerivAt (fun t => √(1 - k * sin (β t))) (-(k * cos (β t)) * √2 / (2 * r0)) t := by
       intro t
       have h1 := (((hβ t).sin.const_mul k).const_sub 1).sqrt (hq (β t)).ne'
@@ -155,7 +157,7 @@ theorem periodic_profile {r0 l : ℝ} (hr : 0 < r0) (hl : 0 < l) (hne : r0 ≠ l
       (g := fun y => (√2 * r0)⁻¹ * √(k - 1 + (1 + k) * sin y ^ 2))
       (contDiff_const.mul (hS.of_le (by norm_num)))
       (fun y => mul_pos (inv_pos.2 (mul_pos hs0 hr)) (sqrt_pos.2 (hq y)))
-      (T := 2 * π) (by positivity) (fun y => by rw [sin_add_two_pi])
+      (T := 2 * π) (by positivity) (fun y => by beta_reduce; rw [sin_add_two_pi])
     have hd : ∀ t, HasDerivAt (fun t => √(1 + k) * sin (β t))
         (√(1 + k) * (cos (β t) * ((√2 * r0)⁻¹ * √(k - 1 + (1 + k) * sin (β t) ^ 2)))) t :=
       fun t => (hβ t).sin.const_mul _
@@ -224,7 +226,8 @@ theorem slice_constraint (hU : IsOpen U) {l r0 t0 x : ℝ} (hl : l ≠ 0) {A R W
     exact (line_pC (((pE_C1 hU hR).contDiffAt (hU.mem_nhds hp)).differentiableAt le_rfl)).unique
       ((hasDerivAt_const x (0 : ℝ)).congr_of_eventuallyEq hRt)
   obtain ⟨v1, v2, _, _, v5⟩ := alpha_values hU l hA hR hW hp hA0.ne' (by rw [hR1]; exact hr0.ne')
-  rw [hAt, hWt, hR1, hR2, hR3, hxx] at v1 v5
+  rw [hWt] at v1
+  rw [hAt, hR1, hR2, hR3, hxx] at v1 v5
   rw [hAt, hWt, hR3, htx] at v2
   have hi : r0 * r0⁻¹ = 1 := mul_inv_cancel₀ hr0.ne'
   have hl2 : (2 * l ^ 2) ≠ 0 := mul_ne_zero two_ne_zero (pow_ne_zero 2 hl)
@@ -309,27 +312,63 @@ theorem constant_area_only_neck (hU : IsOpen U) {l r0 : ℝ} (hl : l ≠ 0) (hr0
   rw [hw] at k1
   linear_combination (-(r0 ^ 2)) * k1 + (l ^ 2 * (r0 * r0⁻¹ + 1)) * hi
 
-/-- XV.26 の見出し（組立て・重）：断面積が一定 r₀ > 0 の時間対称な初期データ（ℓ > 0）。
-    (1) 許される W の範囲、折り返し W² = 1 ± r₀/ℓ。
-    (2) r₀ ≠ ℓ では、定数でない周期的な W があり、A = 1、R = r₀ と合わせて二つの拘束を全部の点でみたす初期データになる。
-    (3) r₀ = ℓ では W = 0 と孤立した山 √2/cosh(s/ℓ) があり、定数でない周期解はない。
-    拘束の導出と面積の 2 階微分は `slice_constraint`、一定のままでいられるのが首だけなのは `constant_area_only_neck` -/
-theorem xv26_headline {r0 l : ℝ} (hr : 0 < r0) (hl : 0 < l) :
-    (∀ w, (0 ≤ rhs26 r0 l w ↔ 1 - r0 / l ≤ w ^ 2 ∧ w ^ 2 ≤ 1 + r0 / l) ∧
-      (rhs26 r0 l w = 0 ↔ w ^ 2 = 1 + r0 / l ∨ w ^ 2 = 1 - r0 / l)) ∧
-    (r0 ≠ l → ∃ (W : ℝ → ℝ) (P : ℝ), 0 < P ∧ ContDiff ℝ 2 W ∧ Function.Periodic W P ∧ deriv W 0 ≠ 0 ∧
-      (∀ s, deriv W s ^ 2 = rhs26 r0 l (W s)) ∧
-      ∀ p : ℝ × ℝ, aH l (fun _ => 1) (fun _ => r0) (fun q => W q.2) p = 0 ∧
-        aM l (fun _ => 1) (fun _ => r0) (fun q => W q.2) p = 0) ∧
-    ((∀ x, deriv (fun y => √2 * (cosh (y / l))⁻¹) x ^ 2 = rhs26 l l (√2 * (cosh (x / l))⁻¹)) ∧
-      ∀ (W : ℝ → ℝ) (T : ℝ), 0 < T → Differentiable ℝ W → (∀ x, deriv W x ^ 2 = rhs26 l l (W x)) →
-        Function.Periodic W T → ∃ c, (∀ x, W x = c) ∧ (c = 0 ∨ c ^ 2 = 2)) := by
-  obtain ⟨a1, a2, _⟩ := xv26_headline_assembly r0 l hr hl
-  obtain ⟨_, _, _, _, b5, _, b7⟩ := xv26_headline_assembly l l hl hl
-  refine ⟨fun w => ⟨a1 w, a2 w⟩, fun hne => ?_, b5, b7⟩
-  obtain ⟨W, P, hP, hW, hWd, hWP, hW0⟩ := periodic_profile hr hl hne
-  refine ⟨W, P, hP, hW, hWP, hW0, hWd, ?_⟩
-  rintro ⟨t0, x⟩
+/-- 面積が縮み始めること（定理・重）：時刻 t₀ で時間対称、R = r₀ の初期データが拘束 H と発展方程式をみたし、
+    W が軸に沿って変わる点（W_x ≠ 0）では、t₀ の直後に R(t, x) < r₀。時間反転で t₀ の直前も同じ形。
+    仮定は `slice_constraint` と同じ -/
+theorem area_starts_shrinking (hU : IsOpen U) {l r0 t0 x : ℝ} (hl : l ≠ 0) {A R W : ℝ × ℝ → ℝ}
+    (hA : ContDiffOn ℝ 2 A U) (hR : ContDiffOn ℝ 2 R U) (hW : ContDiffOn ℝ 2 W U)
+    (hp : (t0, x) ∈ U) (hA0 : 0 < A (t0, x)) (hr0 : 0 < r0)
+    (hRc : ∀ᶠ y in 𝓝 x, R (t0, y) = r0) (hRt : ∀ᶠ y in 𝓝 x, pE R (t0, y) = 0)
+    (hAt : pE A (t0, x) = 0) (hWt : pE W (t0, x) = 0)
+    (hH : aH l A R W (t0, x) = 0) (hT : aT l A R W (t0, x) = 0) (hWx : pC W (t0, x) ≠ 0) :
+    pE (pE R) (t0, x) < 0 ∧ ∀ᶠ t in 𝓝[>] t0, R (t, x) < r0 := by
+  have h2 := (slice_constraint hU hl hA hR hW hp hA0 hr0 hRc hRt hAt hWt).2.2.2 hH hT
+  have hR1 : R (t0, x) = r0 := hRc.self_of_nhds
+  have hR2 : pE R (t0, x) = 0 := hRt.self_of_nhds
+  have hpos : 0 < 2 * l ^ 2 * (pC W (t0, x) / A (t0, x)) ^ 2 :=
+    mul_pos (mul_pos two_pos (sq_pos_of_ne_zero hl)) (sq_pos_of_ne_zero (div_ne_zero hWx hA0.ne'))
+  have hneg : pE (pE R) (t0, x) < 0 := by
+    by_contra h
+    have h3 := mul_nonneg hr0.le (not_lt.1 h)
+    rw [hR1] at h2
+    linarith
+  refine ⟨hneg, ?_⟩
+  have hdd : HasDerivAt (fun s => pE R (s, x)) (pE (pE R) (t0, x)) t0 :=
+    line_pE (((pE_C1 hU hR).contDiffAt (hU.mem_nhds hp)).differentiableAt le_rfl)
+  have hs : ∀ᶠ s in 𝓝[>] t0, pE R (s, x) < 0 := by
+    have h3 := (hasDerivAt_iff_tendsto_slope.1 hdd).mono_left
+      (nhdsWithin_mono t0 (show Ioi t0 ⊆ {t0}ᶜ from fun s hs => ne_of_gt hs))
+    filter_upwards [h3.eventually (gt_mem_nhds hneg), self_mem_nhdsWithin] with s h4 h5
+    have h6 : 0 < s - t0 := sub_pos.2 h5
+    rw [slope_def_field, hR2, sub_zero, div_lt_iff₀ h6, zero_mul] at h4
+    exact h4
+  have hin : ∀ᶠ s in 𝓝[>] t0, (s, x) ∈ U :=
+    ((Continuous.Prod.mk_left x).continuousAt.eventually (hU.mem_nhds hp)).filter_mono nhdsWithin_le_nhds
+  obtain ⟨b, hb, hbs⟩ := mem_nhdsGT_iff_exists_Ioo_subset.1 (hs.and hin)
+  filter_upwards [Ioo_mem_nhdsGT hb] with t ht
+  have hd : ∀ s ∈ Icc t0 t, HasDerivAt (fun s => R (s, x)) (pE R (s, x)) s := by
+    intro s hs1
+    have hsU : (s, x) ∈ U := by
+      rcases eq_or_lt_of_le hs1.1 with h7 | h7
+      · rw [← h7]; exact hp
+      · exact (hbs ⟨h7, lt_of_le_of_lt hs1.2 ht.2⟩).2
+    exact line_pE ((hR.contDiffAt (hU.mem_nhds hsU)).differentiableAt (by norm_num))
+  have hanti : StrictAntiOn (fun s => R (s, x)) (Icc t0 t) := by
+    refine strictAntiOn_of_deriv_neg (convex_Icc t0 t)
+      (fun s hs1 => (hd s hs1).continuousAt.continuousWithinAt) fun s hs1 => ?_
+    rw [interior_Icc] at hs1
+    rw [(hd s (Ioo_subset_Icc_self hs1)).deriv]
+    exact (hbs ⟨hs1.1, lt_trans hs1.2 ht.2⟩).1
+  have h8 := hanti (left_mem_Icc.2 ht.1.le) (right_mem_Icc.2 ht.1.le) ht.1
+  simpa only [hR1] using h8
+
+/-- 初期データの構成（定理・中）：拘束の式をみたす C² 級の W はどれも、A = 1、R = r₀ と合わせて、
+    全部の点で二つの拘束をみたす時間対称な初期データになる -/
+theorem profile_data {r0 l : ℝ} (hr : 0 < r0) (hl : 0 < l) {W : ℝ → ℝ} (hW : ContDiff ℝ 2 W)
+    (hWd : ∀ s, deriv W s ^ 2 = rhs26 r0 l (W s)) (p : ℝ × ℝ) :
+    aH l (fun _ => 1) (fun _ => r0) (fun q => W q.2) p = 0 ∧
+      aM l (fun _ => 1) (fun _ => r0) (fun q => W q.2) p = 0 := by
+  obtain ⟨t0, x⟩ := p
   have hWU : ContDiffOn ℝ 2 (fun q : ℝ × ℝ => W q.2) univ := (hW.comp contDiff_snd).contDiffOn
   have hdW : DifferentiableAt ℝ (fun q : ℝ × ℝ => W q.2) (t0, x) :=
     (hWU.contDiffAt univ_mem).differentiableAt (by norm_num)
@@ -345,5 +384,38 @@ theorem xv26_headline {r0 l : ℝ} (hr : 0 < r0) (hl : 0 < l) :
   refine ⟨s1.2 ?_, s2⟩
   rw [w2, div_one]
   exact hWd x
+
+/-- XV.26 の見出し（組立て・重）：断面積が一定 r₀ > 0 の時間対称な初期データ（ℓ > 0）。
+    (1) 許される W の範囲、折り返し W² = 1 ± r₀/ℓ。
+    (2) r₀ ≠ ℓ では、定数でない周期的な W があり、A = 1、R = r₀ と合わせて二つの拘束を全部の点でみたす初期データになる。
+    (3) r₀ = ℓ では W = 0 と孤立した山 √2/cosh(s/ℓ) があり、定数でない周期解はない。
+    拘束の導出と面積の 2 階微分は `slice_constraint`、一定のままでいられるのが首だけなのは `constant_area_only_neck`、
+    面積が縮み始めることは `area_starts_shrinking`、山と首の初期データは `soliton_data` -/
+theorem xv26_headline {r0 l : ℝ} (hr : 0 < r0) (hl : 0 < l) :
+    (∀ w, (0 ≤ rhs26 r0 l w ↔ 1 - r0 / l ≤ w ^ 2 ∧ w ^ 2 ≤ 1 + r0 / l) ∧
+      (rhs26 r0 l w = 0 ↔ w ^ 2 = 1 + r0 / l ∨ w ^ 2 = 1 - r0 / l)) ∧
+    (r0 ≠ l → ∃ (W : ℝ → ℝ) (P : ℝ), 0 < P ∧ ContDiff ℝ 2 W ∧ Function.Periodic W P ∧ deriv W 0 ≠ 0 ∧
+      (∀ s, deriv W s ^ 2 = rhs26 r0 l (W s)) ∧
+      ∀ p : ℝ × ℝ, aH l (fun _ => 1) (fun _ => r0) (fun q => W q.2) p = 0 ∧
+        aM l (fun _ => 1) (fun _ => r0) (fun q => W q.2) p = 0) ∧
+    ((∀ x, deriv (fun y => √2 * (cosh (y / l))⁻¹) x ^ 2 = rhs26 l l (√2 * (cosh (x / l))⁻¹)) ∧
+      ∀ (W : ℝ → ℝ) (T : ℝ), 0 < T → Differentiable ℝ W → (∀ x, deriv W x ^ 2 = rhs26 l l (W x)) →
+        Function.Periodic W T → ∃ c, (∀ x, W x = c) ∧ (c = 0 ∨ c ^ 2 = 2)) := by
+  obtain ⟨a1, a2, _⟩ := xv26_headline_assembly r0 l hr hl
+  obtain ⟨_, _, _, _, b5, _, b7⟩ := xv26_headline_assembly l l hl hl
+  refine ⟨fun w => ⟨a1 w, a2 w⟩, fun hne => ?_, b5, b7⟩
+  obtain ⟨W, P, hP, hW, hWd, hWP, hW0⟩ := periodic_profile hr hl hne
+  exact ⟨W, P, hP, hW, hWP, hW0, hWd, profile_data hr hl hW hWd⟩
+
+/-- 山の初期データ（定理・中）：r₀ = ℓ の孤立した山 W = √2/cosh(s/ℓ) も、首 W = 0 も、全部の点で二つの拘束をみたす -/
+theorem soliton_data {l : ℝ} (hl : 0 < l) (p : ℝ × ℝ) :
+    (aH l (fun _ => 1) (fun _ => l) (fun q => √2 * (cosh (q.2 / l))⁻¹) p = 0 ∧
+      aM l (fun _ => 1) (fun _ => l) (fun q => √2 * (cosh (q.2 / l))⁻¹) p = 0) ∧
+    (aH l (fun _ => 1) (fun _ => l) (fun _ => 0) p = 0 ∧ aM l (fun _ => 1) (fun _ => l) (fun _ => 0) p = 0) := by
+  obtain ⟨_, _, _, b4, b5, _, _⟩ := xv26_headline_assembly l l hl hl
+  refine ⟨profile_data hl hl (W := fun y => √2 * (cosh (y / l))⁻¹) ?_ b5 p,
+    profile_data hl hl (W := fun _ => 0) contDiff_const (b4.2 rfl) p⟩
+  exact contDiff_const.mul ((contDiff_cosh.comp (contDiff_id.div_const l)).inv
+    fun y => (cosh_pos _).ne')
 
 end CFT.ConstantArea

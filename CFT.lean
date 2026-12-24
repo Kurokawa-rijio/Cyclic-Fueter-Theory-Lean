@@ -307,6 +307,7 @@ import CFT.Quantum.ConformalKillingSecondAngular
 import CFT.Quantum.ConformalTraceKey
 import CFT.Quantum.ConformalWignerGaugeAssembly
 import CFT.Quantum.ConstantAreaData
+import CFT.Quantum.ConstraintAlgebra
 import CFT.Quantum.ConstraintJets
 import CFT.Quantum.CylinderDiracReduction
 import CFT.Quantum.DiracDecisionConsequences
@@ -1005,6 +1006,7 @@ import CFT.Unification.NoetherFromLagrangian
 import CFT.Unification.NoetherWkbDegreeBridges
 import CFT.Unification.NoetherWkbNeck
 import CFT.Unification.NonemptyYamabeNeckAssembly
+import CFT.Unification.PatiSalamChargeUnique
 import CFT.Unification.PatiSalamEmbeddingNeckBridges
 import CFT.Unification.PatiSalamGeneration
 import CFT.Unification.PatiSalamLieEquiv

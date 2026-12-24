@@ -310,6 +310,7 @@ import CFT.Quantum.ConformalKillingSecondAngular
 import CFT.Quantum.ConformalTraceKey
 import CFT.Quantum.ConformalWignerGaugeAssembly
 import CFT.Quantum.ConstantAreaData
+import CFT.Quantum.ConstraintAlgebra
 import CFT.Quantum.ConstraintJets
 import CFT.Quantum.CylinderDiracReduction
 import CFT.Quantum.DiracDecisionConsequences
@@ -1008,6 +1009,7 @@ import CFT.Unification.NoetherFromLagrangian
 import CFT.Unification.NoetherWkbDegreeBridges
 import CFT.Unification.NoetherWkbNeck
 import CFT.Unification.NonemptyYamabeNeckAssembly
+import CFT.Unification.PatiSalamChargeUnique
 import CFT.Unification.PatiSalamEmbeddingNeckBridges
 import CFT.Unification.PatiSalamGeneration
 import CFT.Unification.PatiSalamLieEquiv
@@ -5877,7 +5879,38 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ConstantArea.partials_const
 #print axioms CFT.ConstantArea.slice_constraint
 #print axioms CFT.ConstantArea.constant_area_only_neck
+#print axioms CFT.ConstantArea.area_starts_shrinking
+#print axioms CFT.ConstantArea.profile_data
 #print axioms CFT.ConstantArea.xv26_headline
+#print axioms CFT.ConstantArea.soliton_data
+#print axioms CFT.Canon.cd_deriv
+#print axioms CFT.Canon.cd_one
+#print axioms CFT.Canon.jets
+#print axioms CFT.Canon.nF_C3
+#print axioms CFT.Canon.param_deriv1
+#print axioms CFT.Canon.test_end
+#print axioms CFT.Canon.fundamental1
+#print axioms CFT.Canon.grad_unique
+#print axioms CFT.Canon.pb_congr
+#print axioms CFT.Canon.Hd_dP
+#print axioms CFT.Canon.Kd_dP
+#print axioms CFT.Canon.Hd_cont
+#print axioms CFT.Canon.cG_cont
+#print axioms CFT.Canon.con_grad
+#print axioms CFT.Canon.pb_cG
+#print axioms CFT.Canon.nF_zero
+#print axioms CFT.Canon.C3_zero
+#print axioms CFT.Canon.dirac_algebra
+#print axioms CFT.Canon.Tch_eq
+#print axioms CFT.Canon.cG3
+#print axioms CFT.Canon.chiral_general
+#print axioms CFT.Canon.chiral_algebra
+#print axioms CFT.Canon.Tch_grad
+#print axioms CFT.Canon.mass_form
+#print axioms CFT.Canon.riccati_form
+#print axioms CFT.Canon.neck_example
+#print axioms CFT.Canon.cap_example
+#print axioms CFT.Canon.xv12_headline
 #print axioms CFT.Canon.dP_eq
 #print axioms CFT.Canon.dP_C1
 #print axioms CFT.Canon.dP_cont
@@ -14630,6 +14663,15 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonemptyYamabeNeck.yamabe_nat_degree_classification
 #print axioms CFT.NonemptyYamabeNeck.yamabe_common_coefficient_degeneracy
 #print axioms CFT.NonemptyYamabeNeck.neck_temperature_of_dilaton
+#print axioms CFT.PatiSalamGeneration.t3Mat_00
+#print axioms CFT.PatiSalamGeneration.t3Mat_01
+#print axioms CFT.PatiSalamGeneration.t3Mat_10
+#print axioms CFT.PatiSalamGeneration.t3Mat_11
+#print axioms CFT.PatiSalamGeneration.blMat_33'
+#print axioms CFT.PatiSalamGeneration.su2_diag
+#print axioms CFT.PatiSalamGeneration.charge_core
+#print axioms CFT.PatiSalamGeneration.charge_e
+#print axioms CFT.PatiSalamGeneration.charge_generator_unique
 #print axioms CFT.PatiSalamEmbeddingNeck.vii8_commute_iff_cross_block_zero
 #print axioms CFT.PatiSalamEmbeddingNeck.vii8_one_neutrality_not_enough
 #print axioms CFT.PatiSalamEmbeddingNeck.vii8_pati_salam_generation_assembly

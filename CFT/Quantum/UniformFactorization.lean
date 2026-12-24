@@ -14,7 +14,7 @@
 import CFT.Quantum.UniformEinsteinYangMills
 import CFT.Quantum.SechFourthIntegral
 
-namespace CFT.UniformFactor
+namespace CFT.UniformFactor -- 一様な EYM
 
 open Real Filter Topology
 
