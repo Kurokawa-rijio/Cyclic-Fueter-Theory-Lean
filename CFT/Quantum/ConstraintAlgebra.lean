@@ -4,12 +4,13 @@
   場 z = (Λ, r, W, P_Λ, P_r, P_W) は x の C³ 級の実関数で、区間 [x₀, x₁] の上で Λ, r ≠ 0。
   * 拘束を重みをつけて積分した汎関数 `Con`：∫((N + κΛ)H + ζH_x)dx。
   * 汎関数の微分 `IsGrad`：台が内部にあるすべての変分 δ で d/de F(z + eδ) = ∫Σ_k g_k δ_k dx となる連続な g。
-    `con_grad` で存在を、`grad_unique` で一意であることを示す。
+    `con_grad` で存在を、`grad_unique` で区間の内部での一意性を示す。
   * Poisson 括弧 `pb`：∫Σ(δF/δq·δG/δp − δF/δp·δG/δq)dx。
   * 端で重みが 0 のとき、代数は閉じる：
       {H[N], H[M]} = ∫(NM′ − MN′)H_x/Λ²、{H_x[ζ], H[N]} = H[ζN′]、{H_x[ζ], H_x[ξ]} = H_x[ζξ′ − ξζ′]。
   * T_± = (ΛH ± H_x)/2 は互いに可換な二組に分かれる：{T_±[N], T_±[M]} = ±T_±[NM′ − MN′]、{T₊[N], T₋[M]} = 0。
-  範囲：区間の端は動かさない（境界項の寄与は扱わない）。量子化したときの余分な項は扱わない。
+  範囲：実の W だけの磁気的な部分。区間の端は動かさず、極 r = 0 は含めない（境界項の寄与は扱わない）。
+  重みに 1/Λ² が入るので Lie 代数ではない（構造関数）。量子化したときの余分な項は扱わない。
 -/
 import CFT.Quantum.ConstraintJets
 import CFT.Quantum.CanonicalAction
@@ -297,7 +298,7 @@ theorem cG_cont (l : ℝ) {x0 x1 : ℝ} {z : Fld} (G : Good x0 x1 z) {N κ ζ : 
 
 set_option maxHeartbeats 6000000 in
 /-- 種類：定理（重）。拘束の汎関数は微分でき、微分は `cG`。
-    仮定：x₀ < x₁、場は `Good`、重みは C³ 級（端での値の条件はいらない） -/
+    仮定：x₀ ≤ x₁、場は `Good`、重みは C³ 級（端での値の条件はいらない） -/
 theorem con_grad (l : ℝ) {x0 x1 : ℝ} (h01 : x0 ≤ x1) {z : Fld} (G : Good x0 x1 z) {N κ ζ : ℝ → ℝ} (hN : C3 N)
     (hκ : C3 κ) (hζ : C3 ζ) : IsGrad x0 x1 (Con l x0 x1 N κ ζ) z (cG l N κ ζ z) := by
   refine ⟨cG_cont l G hN hκ hζ, fun δ hδ => ?_⟩
@@ -653,7 +654,7 @@ theorem mass_form (l : ℝ) {x0 x1 : ℝ} {z : Fld} (G : Good x0 x1 z) {x : ℝ}
 /-- 光の方向の広がり p_s = P_Λ/r + s r′/Λ（s = ±1、定義） -/
 noncomputable def pn (s : ℝ) (z : Fld) (x : ℝ) : ℝ := z 3 x / z 1 x + s * (deriv (z 1) x / z 0 x)
 
-/-- 種類：定理。質量は積 M = (r/2)(1 + p₊p₋) で、拘束の組は p₋, p₊ の二本の Riccati 方程式：
+/-- 種類：定理。質量は積 M = (r/2)(1 + p₊p₋)。拘束の結合 H ± H_x/Λ は、片方の p だけを含む Riccati の形の恒等式：
     H + sH_x/Λ = −s r p_{−s}′ − P_r p_{−s} + (Λ/2)(p_{−s}² − 1 + ℓ²(1 − W²)²/r²) + (P_W + 2sℓ²W′)²/(4ℓ²Λ)（s = ±1） -/
 theorem riccati_form {l : ℝ} (hl : l ≠ 0) {x0 x1 : ℝ} {z : Fld} (G : Good x0 x1 z) {x : ℝ} (hx : x ∈ Icc x0 x1)
     {s : ℝ} (hs : s ^ 2 = 1) :
@@ -759,17 +760,130 @@ theorem cap_example {l : ℝ} (hl : 0 < l) {x0 x1 : ℝ} (h0 : 0 < x0) (h1 : x1 
     unfold momentumConstraintJet
     ring
 
+/-! ### 作用の側の拘束とのつながり、重みの変分、質量の式だけでは足りないこと -/
+
+/-- 時刻 t の切り口の場の組 (A, R, W, P_A, P_R, P_W)。運動量は作用から出した式（定義） -/
+noncomputable def slc (l : ℝ) (N A b R W : ℝ × ℝ → ℝ) (t : ℝ) : Fld := fun k x =>
+  ![A (t, x), R (t, x), W (t, x), fA N b R (t, x), fR N A b R (t, x), fW l N A b W (t, x)] k
+
+/-- 種類：定理。作用から出した拘束 cH, cX は、切り口の場についての拘束 H, H_x と同じ。
+    仮定：N, A, b, R は開集合 U の上で C² 級、W は C¹ 級、点 (t, x) ∈ U で N ≠ 0 -/
+theorem slice_constraints {U : Set (ℝ × ℝ)} (hU : IsOpen U) (l : ℝ) {N A b R W : ℝ × ℝ → ℝ}
+    (hN : ContDiffOn ℝ 2 N U) (hA : ContDiffOn ℝ 2 A U) (hb : ContDiffOn ℝ 2 b U) (hR : ContDiffOn ℝ 2 R U)
+    (hW : ContDiffOn ℝ 1 W U) {t x : ℝ} (hp : ((t, x) : ℝ × ℝ) ∈ U) (hN0 : N (t, x) ≠ 0) :
+    Hd l (slc l N A b R W t) x = cH l N A b R W (t, x) ∧ Kd (slc l N A b R W t) x = cX l N A b R W (t, x) := by
+  have e1 : ∀ {f : ℝ × ℝ → ℝ} {y : ℝ}, DifferentiableAt ℝ f (t, y) →
+      deriv (fun s => f (t, s)) y = CFT.DAlembert.pC f (t, y) := fun hf => (CFT.NeckIsometry.line_pC hf).deriv
+  have dN := CFT.NeckIsometry.diff_of_C2 hU hN hp
+  have dA := CFT.NeckIsometry.diff_of_C2 hU hA hp
+  have db := CFT.NeckIsometry.diff_of_C2 hU hb hp
+  have dR := CFT.NeckIsometry.diff_of_C2 hU hR hp
+  have dW := CFT.NeckIsometry.diff_of_C1 hU hW hp
+  have dRt := CFT.NeckIsometry.diff_of_C1 hU (CFT.NeckIsometry.pE_C1 hU hR) hp
+  have dRx := CFT.NeckIsometry.diff_of_C1 hU (CFT.NeckIsometry.pC_C1 hU hR) hp
+  have dP : DifferentiableAt ℝ (fA N b R) (t, x) := by
+    have h : DifferentiableAt ℝ
+        (fun q => -(R q * (CFT.DAlembert.pE R q - b q * CFT.DAlembert.pC R q)) * (N q)⁻¹) (t, x) :=
+      ((dR.mul (dRt.sub (db.mul dRx))).neg).mul (dN.inv hN0)
+    exact h
+  have a2 : deriv (deriv fun s => R (t, s)) x = CFT.DAlembert.pC (CFT.DAlembert.pC R) (t, x) := by
+    have hc : Continuous fun s : ℝ => ((t, s) : ℝ × ℝ) := continuous_const.prod_mk continuous_id
+    have ev : deriv (fun s => R (t, s)) =ᶠ[𝓝 x] fun s => CFT.DAlembert.pC R (t, s) := by
+      filter_upwards [(hU.preimage hc).mem_nhds hp] with s hs
+      exact e1 (CFT.NeckIsometry.diff_of_C2 hU hR hs)
+    rw [ev.deriv_eq]
+    exact e1 dRx
+  constructor
+  · show gravHamiltonianJet (R (t, x)) (deriv (fun s => R (t, s)) x) (deriv (deriv fun s => R (t, s)) x) (A (t, x))
+        (deriv (fun s => A (t, s)) x) (fA N b R (t, x)) (fR N A b R (t, x))
+      + matterHamiltonianJet (R (t, x)) (A (t, x)) (fW l N A b W (t, x)) (W (t, x)) (deriv (fun s => W (t, s)) x) l
+      = cH l N A b R W (t, x)
+    rw [a2, e1 dR, e1 dA, e1 dW]
+    rfl
+  · show momentumConstraintJet (deriv (fun s => R (t, s)) x) (A (t, x)) (deriv (fun s => fA N b R (t, s)) x)
+        (fR N A b R (t, x)) (fW l N A b W (t, x)) (deriv (fun s => W (t, s)) x) = cX l N A b R W (t, x)
+    rw [e1 dR, e1 dP, e1 dW]
+    rfl
+
+theorem Kd_cont {x0 x1 : ℝ} {z : Fld} (G : Good x0 x1 z) : ContinuousOn (Kd z) (Icc x0 x1) := by
+  have jz := fun k => jets (G.smooth k)
+  have k0 : ∀ k, ContinuousOn (z k) (Icc x0 x1) := fun k => (jz k).2.2.1.continuousOn
+  have k1 : ∀ k, ContinuousOn (deriv (z k)) (Icc x0 x1) := fun k => (jz k).2.2.2.1.continuousOn
+  have h : ContinuousOn (fun x => z 4 x * deriv (z 1) x - z 0 x * deriv (z 3) x + z 5 x * deriv (z 2) x)
+      (Icc x0 x1) := (((k0 4).mul (k1 1)).sub ((k0 0).mul (k1 3))).add ((k0 5).mul (k1 2))
+  exact h
+
+/-- 種類：定理。重み（ラプス N とシフト ζ）のすべての変分で ∫(NH + ζH_x)dx = 0 ⇔ 内部で H = 0 かつ H_x = 0 -/
+theorem weights_iff (l : ℝ) {x0 x1 : ℝ} (h01 : x0 ≤ x1) {z : Fld} (G : Good x0 x1 z) :
+    (∀ N ζ : ℝ → ℝ, ContDiff ℝ ∞ N → ContDiff ℝ ∞ ζ → tsupport N ⊆ Ioo x0 x1 → tsupport ζ ⊆ Ioo x0 x1 →
+      Con l x0 x1 N (fun _ => 0) ζ z = 0) ↔ ∀ x ∈ Ioo x0 x1, Hd l z x = 0 ∧ Kd z x = 0 := by
+  have ts : tsupport (fun _ : ℝ => (0 : ℝ)) ⊆ Ioo x0 x1 := by
+    have h0 : tsupport (fun _ : ℝ => (0 : ℝ)) = ∅ := by
+      rw [tsupport_eq_empty_iff]; rfl
+    rw [h0]
+    exact empty_subset _
+  constructor
+  · intro h x hx
+    constructor
+    · refine fundamental1 h01 ((Hd_cont l G).mono Ioo_subset_Icc_self) (fun φ hφ hs => ?_) x hx
+      rw [← h φ (fun _ => 0) hφ contDiff_const hs ts]
+      unfold Con
+      refine intervalIntegral.integral_congr fun y _ => ?_
+      beta_reduce
+      ring
+    · refine fundamental1 h01 ((Kd_cont G).mono Ioo_subset_Icc_self) (fun φ hφ hs => ?_) x hx
+      rw [← h (fun _ => 0) φ contDiff_const hφ ts hs]
+      unfold Con
+      refine intervalIntegral.integral_congr fun y _ => ?_
+      beta_reduce
+      ring
+  · intro h N ζ _ _ _ _
+    unfold Con
+    rw [intervalIntegral.integral_of_le h01, integral_Ioc_eq_integral_Ioo]
+    refine setIntegral_eq_zero_of_forall_eq_zero fun x hx => ?_
+    rw [(h x hx).1, (h x hx).2, mul_zero, mul_zero, add_zero]
+
+/-- 円柱 Λ = 1、r = a、W = 0、運動量 0（定義） -/
+def cylZ (a : ℝ) : Fld := fun k _ => ![1, a, 0, 0, 0, 0] k
+
+/-- 種類：反例。円柱 r = a では、質量の式も H_x = 0 も成り立つが、H = (ℓ² − a²)/(2a²)。
+    だから a² ≠ ℓ² なら H ≠ 0 で、質量の式（と H_x = 0）だけでは拘束の組にならない -/
+theorem mass_not_enough (l : ℝ) {a : ℝ} (ha : a ≠ 0) (x : ℝ) :
+    MassEq l (cylZ a) x ∧ Kd (cylZ a) x = 0 ∧ Hd l (cylZ a) x = (l ^ 2 - a ^ 2) / (2 * a ^ 2) := by
+  have d : ∀ k, deriv (cylZ a k) = fun _ => 0 := fun k => funext fun x => deriv_const x _
+  have G : Good x x (cylZ a) := ⟨fun k => contDiff_const, fun x _ => one_ne_zero, fun x _ => ha⟩
+  refine ⟨?_, ?_, ?_⟩
+  · rw [(mass_form l G (x := x) ⟨le_rfl, le_rfl⟩).1, d 1]
+    have h3 : cylZ a 3 x = 0 := rfl
+    rw [h3]
+    simp
+  · unfold Kd
+    simp only [d]
+    show momentumConstraintJet 0 1 0 0 0 0 = 0
+    unfold momentumConstraintJet
+    ring
+  · unfold Hd
+    simp only [d, deriv_const]
+    show gravHamiltonianJet a 0 0 1 0 0 0 + matterHamiltonianJet a 1 0 0 0 l = _
+    unfold gravHamiltonianJet matterHamiltonianJet
+    field_simp
+    ring
+
 /-! ### 見出し -/
 
 /-- 種類：組立て定理（α-XV.12 の見出し）。球対称な EYM の全体、G = 1。
     (1) 4 次元の作用の密度は (sin θ/4π)(P·q̇ − N·H − N^x·H_x + 全微分)。運動量は 𝓛 の速度についての微分で、
         速度と 1 対 1。
     (2) 拘束の代数は閉じる：∫(NH + ζH_x) と ∫(MH + ξH_x) の Poisson 括弧は、また拘束の積分。
-        汎関数の微分は存在して一つに決まり、括弧はその微分から計算する。
+        汎関数の微分は存在して区間の内部で一つに決まり、括弧はその微分から計算する。
     (3) 質量の形：M′ = (r′/Λ)H_m + (P_Λ/(rΛ))P_WW′ ⇔ (r′/Λ)H + (P_Λ/(rΛ))H_x = 0。r′ ≠ 0 のところでは
         拘束の組 ⇔ 質量の式と H_x = 0、P_Λ ≠ 0 のところでは拘束の組 ⇔ 質量の式と H = 0。
     (4) x によらない場合は首の側の拘束の 2 倍に一致し、H_x は 0。
-    仮定：(1) は C² 級で N, A, R > 0、(2)(3) は C³ 級で Λ, r ≠ 0、(2) の重みは区間の端で 0。ℓ ≠ 0 -/
+    (5) 作用から出した拘束は、切り口の場についての (2) の拘束と同じ式。N と N^x のすべての変分で
+        ∫(NH + N^xH_x) = 0 ⇔ 区間の内部で H = H_x = 0。
+    (6) 質量の式と H_x = 0 だけでは H = 0 は出ない（円柱 r = a、a² ≠ ℓ² が反例。r′ = P_Λ = 0 のところ）。
+    仮定：(1) は N, A, N^x, R が C² 級で N, A, R > 0（W の微分可能性は (5) で使う。微分できない点の W では
+    偏微分の既定値 0 が入るので、作用としての意味はない）、(2)(3) は C³ 級で Λ, r ≠ 0、(2) の重みは区間の端で 0。ℓ ≠ 0 -/
 theorem xv12_headline {l : ℝ} (hl : l ≠ 0) :
     (∀ {U : Set (ℝ × ℝ)}, IsOpen U → ∀ {g : ℝ}, g ≠ 0 → l ^ 2 = 4 * Real.pi / g ^ 2 →
       ∀ {N A b R W : ℝ × ℝ → ℝ}, ContDiffOn ℝ 2 N U → ContDiffOn ℝ 2 A U → ContDiffOn ℝ 2 b U →
@@ -802,7 +916,16 @@ theorem xv12_headline {l : ℝ} (hl : l ≠ 0) :
         (z 3 x ≠ 0 → ((Hd l z x = 0 ∧ Kd z x = 0) ↔ (MassEq l z x ∧ Hd l z x = 0))))) ∧
     (∀ r L PL Pr PW W : ℝ, r ≠ 0 → L ≠ 0 →
       (gravHamiltonianJet r 0 0 L 0 PL Pr + matterHamiltonianJet r L PW W 0 l
-        = 2 * neckConstraintJet r L PL Pr PW W l) ∧ momentumConstraintJet 0 L 0 Pr PW 0 = 0) :=
+        = 2 * neckConstraintJet r L PL Pr PW W l) ∧ momentumConstraintJet 0 L 0 Pr PW 0 = 0) ∧
+    (∀ {U : Set (ℝ × ℝ)}, IsOpen U → ∀ {N A b R W : ℝ × ℝ → ℝ}, ContDiffOn ℝ 2 N U → ContDiffOn ℝ 2 A U →
+      ContDiffOn ℝ 2 b U → ContDiffOn ℝ 2 R U → ContDiffOn ℝ 1 W U → ∀ {t x : ℝ}, ((t, x) : ℝ × ℝ) ∈ U →
+      N (t, x) ≠ 0 → Hd l (slc l N A b R W t) x = cH l N A b R W (t, x) ∧
+        Kd (slc l N A b R W t) x = cX l N A b R W (t, x)) ∧
+    (∀ {x0 x1 : ℝ}, x0 ≤ x1 → ∀ {z : Fld}, Good x0 x1 z →
+      ((∀ N ζ : ℝ → ℝ, ContDiff ℝ ∞ N → ContDiff ℝ ∞ ζ → tsupport N ⊆ Ioo x0 x1 → tsupport ζ ⊆ Ioo x0 x1 →
+        Con l x0 x1 N (fun _ => 0) ζ z = 0) ↔ ∀ x ∈ Ioo x0 x1, Hd l z x = 0 ∧ Kd z x = 0)) ∧
+    (∀ {a : ℝ}, a ≠ 0 → ∀ x, MassEq l (cylZ a) x ∧ Kd (cylZ a) x = 0 ∧
+      Hd l (cylZ a) x = (l ^ 2 - a ^ 2) / (2 * a ^ 2)) :=
   ⟨fun hU _ hg hlg _ _ _ _ W hN hA hb hR _ hp hN0 hA0 hR0 θ h0 h1 =>
       four_dim_canonical hU hg hl hlg W hN hA hb hR hp hN0 hA0 hR0 θ h0 h1,
     fun N A b R W Nx At Ax bx Rt Rx Wt Wx => momenta l N A b R W Nx At Ax bx Rt Rx Wt Wx,
@@ -811,6 +934,8 @@ theorem xv12_headline {l : ℝ} (hl : l ≠ 0) :
       fun hg hg' k => grad_unique h01 hg hg' k,
       fun hN hζ hM hξ eN eζ eM eξ _ _ hg hh => dirac_algebra hl h01 G hN hζ hM hξ eN eζ eM eξ hg hh,
       fun x hx => mass_form l G hx⟩,
-    fun r L PL Pr PW W hr hL => xv12_x_independent_neck_match r L PL Pr PW W l hr hL hl⟩
+    fun r L PL Pr PW W hr hL => xv12_x_independent_neck_match r L PL Pr PW W l hr hL hl,
+    fun hU _ _ _ _ _ hN hA hb hR hW _ _ hp hN0 => slice_constraints hU l hN hA hb hR hW hp hN0,
+    fun h01 _ G => weights_iff l h01 G, fun ha x => mass_not_enough l ha x⟩
 
 end CFT.Canon

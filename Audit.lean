@@ -5910,6 +5910,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Canon.riccati_form
 #print axioms CFT.Canon.neck_example
 #print axioms CFT.Canon.cap_example
+#print axioms CFT.Canon.slice_constraints
+#print axioms CFT.Canon.Kd_cont
+#print axioms CFT.Canon.weights_iff
+#print axioms CFT.Canon.mass_not_enough
 #print axioms CFT.Canon.xv12_headline
 #print axioms CFT.Canon.dP_eq
 #print axioms CFT.Canon.dP_C1
