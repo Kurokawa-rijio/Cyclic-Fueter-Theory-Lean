@@ -86,9 +86,10 @@ theorem central_extension_splits {E G : Type*} [LieRing E] [LieAlgebra ℝ E] [L
       map_neg, map_zero, f0, f1, f2, r01, r02, r12, r10, r20, r21]
   refine ⟨{ f with map_lie' := fun {x y} => hf x y }, fun g => ?_⟩
   obtain ⟨u, v, w, rfl⟩ := ex g
+  have e : f (u • b 0 + v • b 1 + w • b 2) = u • y0 + v • y1 + w • y2 := by
+    rw [f.map_add, f.map_add, f.map_smul, f.map_smul, f.map_smul, f0, f1, f2]
   show pr (f (u • b 0 + v • b 1 + w • b 2)) = _
-  rw [map_add, map_add, map_smul, map_smul, map_smul, f0, f1, f2, LieHom.map_add, LieHom.map_add, LieHom.map_smul,
-    LieHom.map_smul, LieHom.map_smul, p0, p1, p2]
+  rw [e, LieHom.map_add, LieHom.map_add, LieHom.map_smul, LieHom.map_smul, LieHom.map_smul, p0, p1, p2]
 
 /-- sl(2,ℝ) の三つの行列（定義）：K₀ = ½(0 1; −1 0)、K₁ = ½(1 0; 0 −1)、K₂ = −½(0 1; 1 0) -/
 noncomputable def kM : Fin 3 → Matrix (Fin 2) (Fin 2) ℝ :=
@@ -150,10 +151,6 @@ theorem slBasis_val (i : Fin 3) : (slBasis i).1 = kM i := by
   have h : slBasis i = slCoord.symm (Pi.single i 1) := by
     rw [slBasis, Basis.coe_ofEquivFun]
     congr 1
-    funext j
-    by_cases hj : j = i
-    · subst hj; simp
-    · simp [hj, Function.update_apply]
   rw [h]
   ext a c
   fin_cases i <;> fin_cases a <;> fin_cases c
