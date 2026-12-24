@@ -73,7 +73,7 @@ theorem xv24_headline :
       ContDiff ℝ 2 (fun τ => r (Function.update x 0 τ)) →
       ContDiff ℝ 2 (fun τ => β (Function.update x 0 τ)) →
       ContDiff ℝ 2 (fun τ => θ (Function.update x 0 τ)) →
-      (∀ y, 0 < r y) → (∀ y, m y ≠ 0) → (∀ y τ, m (Function.update y 0 τ) = m y) →
+      (∀ y, 0 < r y) → m x ≠ 0 → (∀ y τ, m (Function.update y 0 τ) = m y) →
       (einF (shapeG f r β θ m) (shapeGi f r β θ m) (shapeG_symm f r β θ m) x 0 0
           = 2 * l ^ 2 * ymT (shapeG f r β θ m x) (shapeGi f r β θ m x)
               (ymF (W x) (pd 0 W x) (pd 1 W x) (m x) v) 0 0 ↔
