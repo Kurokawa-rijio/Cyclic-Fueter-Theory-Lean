@@ -396,16 +396,18 @@ theorem shapeGi_inv (f r β θ m : (Fin 4 → ℝ) → ℝ) (y : Fin 4 → ℝ) 
   exact nullGi_inv f _ _ _ _ _ _ y h1 h2 h3 h4 i j
 
 /-- Raychaudhuri の式（定理・重）：R_uu = −(2/r)(r_uu − f_u r_u) − 2(β_u² + sinh²(2β) θ_u²)。
-    偏微分は実際の微分。仮定：f, r, β, θ は u の線の上で C²、r > 0、m ≠ 0 は u によらない -/
+    偏微分は実際の微分。仮定：f, r, β, θ は u の線の上で C²、r > 0、m は u によらず、点 x で m ≠ 0
+    （球面の基準 m = sin θ では極以外の点） -/
 theorem raychaudhuri (f r β θ m : (Fin 4 → ℝ) → ℝ) (x : Fin 4 → ℝ)
     (hf : ContDiff ℝ 2 (fun τ => f (Function.update x 0 τ)))
     (hr : ContDiff ℝ 2 (fun τ => r (Function.update x 0 τ)))
     (hβ : ContDiff ℝ 2 (fun τ => β (Function.update x 0 τ)))
     (hθ : ContDiff ℝ 2 (fun τ => θ (Function.update x 0 τ)))
-    (hpos : ∀ y, 0 < r y) (hm0 : ∀ y, m y ≠ 0) (hm : ∀ y τ, m (Function.update y 0 τ) = m y) :
+    (hpos : ∀ y, 0 < r y) (hm0 : m x ≠ 0) (hm : ∀ y τ, m (Function.update y 0 τ) = m y) :
     ricF (shapeG f r β θ m) (shapeGi f r β θ m) (shapeG_symm f r β θ m) x 0 0
       = -(2 / r x) * (pd 0 (pd 0 r) x - pd 0 f x * pd 0 r x)
         - 2 * (pd 0 β x ^ 2 + sinh (2 * β x) ^ 2 * pd 0 θ x ^ 2) := by
+  have hm0' : ∀ τ, m (Function.update x 0 τ) ≠ 0 := fun τ => by rw [hm x τ]; exact hm0
   have one : (1 : WithTop ℕ∞) ≤ 2 := by norm_num
   have hf1 := hf.differentiable one
   have hr1 := hr.differentiable one
@@ -441,7 +443,7 @@ theorem raychaudhuri (f r β θ m : (Fin 4 → ℝ) → ℝ) (x : Fin 4 → ℝ)
     rw [e1, e2, e3]
     exact trace_values (r (Function.update x 0 τ)) (r (Function.update x 0 τ))⁻¹
       (m (Function.update x 0 τ)) (m (Function.update x 0 τ))⁻¹ _ _ _ _ _ _ _
-      (mul_inv_cancel₀ (hpos _).ne') (mul_inv_cancel₀ (hm0 _)) (Real.cosh_sq_sub_sinh_sq _)
+      (mul_inv_cancel₀ (hpos _).ne') (mul_inv_cancel₀ (hm0' _)) (Real.cosh_sq_sub_sinh_sq _)
       (sin_sq_add_cos_sq _)
   have hri : DifferentiableAt ℝ (fun τ => (r (Function.update x 0 τ))⁻¹) (x 0) :=
     (hr1 _).inv (hpos _).ne'
@@ -572,7 +574,7 @@ theorem constraint_uu_general (l : ℝ) (f r β θ m : (Fin 4 → ℝ) → ℝ) 
     (hr : ContDiff ℝ 2 (fun τ => r (Function.update x 0 τ)))
     (hβ : ContDiff ℝ 2 (fun τ => β (Function.update x 0 τ)))
     (hθ : ContDiff ℝ 2 (fun τ => θ (Function.update x 0 τ)))
-    (hpos : ∀ y, 0 < r y) (hm0 : ∀ y, m y ≠ 0) (hm : ∀ y τ, m (Function.update y 0 τ) = m y)
+    (hpos : ∀ y, 0 < r y) (hm0 : m x ≠ 0) (hm : ∀ y τ, m (Function.update y 0 τ) = m y)
     (Tuu : ℝ) :
     einF (shapeG f r β θ m) (shapeGi f r β θ m) (shapeG_symm f r β θ m) x 0 0 = 2 * l ^ 2 * Tuu ↔
       pd 0 (pd 0 r) x - pd 0 f x * pd 0 r x
@@ -599,7 +601,7 @@ theorem constraint_uu (l : ℝ) (f r β θ m W : (Fin 4 → ℝ) → ℝ) (x : F
     (hr : ContDiff ℝ 2 (fun τ => r (Function.update x 0 τ)))
     (hβ : ContDiff ℝ 2 (fun τ => β (Function.update x 0 τ)))
     (hθ : ContDiff ℝ 2 (fun τ => θ (Function.update x 0 τ)))
-    (hpos : ∀ y, 0 < r y) (hm0 : ∀ y, m y ≠ 0) (hm : ∀ y τ, m (Function.update y 0 τ) = m y) :
+    (hpos : ∀ y, 0 < r y) (hm0 : m x ≠ 0) (hm : ∀ y τ, m (Function.update y 0 τ) = m y) :
     (einF (shapeG f r β θ m) (shapeGi f r β θ m) (shapeG_symm f r β θ m) x 0 0
         = 2 * l ^ 2 * ymT (shapeG f r β θ m x) (shapeGi f r β θ m x)
             (ymF (W x) (pd 0 W x) (pd 1 W x) (m x) v) 0 0 ↔
@@ -618,7 +620,7 @@ theorem constraint_uu (l : ℝ) (f r β θ m W : (Fin 4 → ℝ) → ℝ) (x : F
         + (r x * (pd 0 β x ^ 2 + sinh (2 * β x) ^ 2 * pd 0 θ x ^ 2)
           + 2 * l ^ 2 * cosh (2 * β x) * pd 0 W x ^ 2 / r x) = 0 := by
     rw [constraint_uu_general l f r β θ m x hf hr hβ hθ hpos hm0 hm,
-      ymT_uu_ansatz f r β θ m x (hm0 x)]
+      ymT_uu_ansatz f r β θ m x hm0]
     have e : l ^ 2 * r x * (2 * cosh (2 * β x) * pd 0 W x ^ 2 / r x ^ 2)
         = 2 * l ^ 2 * cosh (2 * β x) * pd 0 W x ^ 2 / r x := by
       have := hx.ne'
