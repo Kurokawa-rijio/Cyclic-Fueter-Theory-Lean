@@ -310,6 +310,7 @@ import CFT.Quantum.DiracDecisionConsequences
 import CFT.Quantum.DiracEigenvalueIdentification
 import CFT.Quantum.DiracEndpointAsymptotics
 import CFT.Quantum.DiracFundamentalDecision
+import CFT.Quantum.DiracLimitPoint
 import CFT.Quantum.DiracSphereReduction
 import CFT.Quantum.DiracZeroModeAmplitude
 import CFT.Quantum.DyonNeckAttractor
@@ -380,6 +381,7 @@ import CFT.Quantum.HiggsReduction
 import CFT.Quantum.HjWkbSigmaExistence
 import CFT.Quantum.IdempotentRankTrace
 import CFT.Quantum.JTFromReduction
+import CFT.Quantum.JuttnerMaxwell
 import CFT.Quantum.KMSFluctuationDissipation
 import CFT.Quantum.KantowskiSachsWDW
 import CFT.Quantum.KappaMeronZeroPoint
