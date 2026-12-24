@@ -101,6 +101,7 @@ import CFT.Foundations.HeadlineAssemblyClock
 import CFT.Foundations.HeadlineAssemblyI234
 import CFT.Foundations.HeadlineAssemblySeamCylinderQuantum
 import CFT.Foundations.HeadlineAssemblyYangMillsMassBackreaction
+import CFT.Foundations.HilbertSchmidtOp
 import CFT.Foundations.InvariantInnerProductUniqueness
 import CFT.Foundations.LichnerowiczIndexZero
 import CFT.Foundations.LinearCharacteristicStability

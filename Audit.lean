@@ -104,6 +104,7 @@ import CFT.Foundations.HeadlineAssemblyClock
 import CFT.Foundations.HeadlineAssemblyI234
 import CFT.Foundations.HeadlineAssemblySeamCylinderQuantum
 import CFT.Foundations.HeadlineAssemblyYangMillsMassBackreaction
+import CFT.Foundations.HilbertSchmidtOp
 import CFT.Foundations.InvariantInnerProductUniqueness
 import CFT.Foundations.LichnerowiczIndexZero
 import CFT.Foundations.LinearCharacteristicStability
@@ -2567,6 +2568,13 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.HeadlineAssemblyYangMillsMassBackreaction.x11c_backreaction_assembly
 #print axioms CFT.HeadlineAssemblyYangMillsMassBackreaction.xi7c_monopole_partition_assembly
 #print axioms CFT.HeadlineAssemblyYangMillsMassBackreaction.xiii4d_spin_connection_saturation_assembly
+#print axioms CFT.HSOp.hsOp_apply
+#print axioms CFT.HSOp.hsOp_norm
+#print axioms CFT.HSOp.hsOp_add
+#print axioms CFT.HSOp.hsOp_sub
+#print axioms CFT.HSOp.hsOp_continuous
+#print axioms CFT.HSOp.functional_compact
+#print axioms CFT.HSOp.hsOp_compact
 #print axioms CFT.InvariantInnerProduct.eq_of_forall_inner_eq
 #print axioms CFT.InvariantInnerProduct.exists_smul_of_commute_of_irreducible
 #print axioms CFT.InvariantInnerProduct.exists_real_smul_of_symmetric_commute_of_irreducible

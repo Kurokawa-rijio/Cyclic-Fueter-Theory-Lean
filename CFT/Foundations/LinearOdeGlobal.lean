@@ -49,7 +49,7 @@ theorem vt_bound {A : ℝ → E →L[ℝ] E} (hA : Continuous A) (y0 : E) {R K :
   | succ n ih =>
     intro t ht
     have h1 : ‖vt A y0 (n + 1) t‖ ≤ ∫ s in Ι (0 : ℝ) t, ‖A s (vt A y0 n s)‖ :=
-      intervalIntegral.norm_integral_le_integral_norm_uIoc
+      intervalIntegral.norm_integral_le_integral_norm_Ioc
     have h2 : ∫ s in Ι (0 : ℝ) t, ‖A s (vt A y0 n s)‖
         ≤ ∫ s in Ι (0 : ℝ) t, (‖y0‖ * K ^ (n + 1) / n.factorial) * |s - 0| ^ n := by
       refine setIntegral_mono_on ?_ ?_ measurableSet_uIoc fun s hs => ?_
@@ -70,7 +70,7 @@ theorem vt_bound {A : ℝ → E →L[ℝ] E} (hA : Continuous A) (y0 : E) {R K :
               mul_le_mul (hK s hsR) (ih s hsR) (norm_nonneg _) hK0
           _ = _ := by rw [mul_pow, pow_succ]; ring
     refine (h1.trans h2).trans (le_of_eq ?_)
-    rw [integral_mul_left, intervalIntegral.integral_pow_abs_sub_uIoc, sub_zero, Nat.factorial_succ]
+    rw [integral_mul_left, integral_pow_abs_sub_uIoc, sub_zero, Nat.factorial_succ]
     push_cast
     have hn : ((n : ℝ) + 1) ≠ 0 := by positivity
     have hf : (n.factorial : ℝ) ≠ 0 := by positivity
@@ -91,6 +91,7 @@ theorem linear_global {A : ℝ → E →L[ℝ] E} (hA : Continuous A) (y0 : E) :
     obtain ⟨K, hK0, hK⟩ := hb |t|
     refine Summable.of_norm_bounded (fun n => ‖y0‖ * ((K * |t|) ^ n / n.factorial))
       ((Real.summable_pow_div_factorial _).mul_left _) fun n => ?_
+    beta_reduce
     rw [← mul_div_assoc]
     exact vt_bound hA y0 hK0 hK n t le_rfl
   refine ⟨fun t => ∑' n, vt A y0 n t, ?_, fun t => ?_⟩
@@ -131,17 +132,21 @@ def IsSol (q v w : ℝ → ℝ) : Prop := ∀ x, HasDerivAt v (w x) x ∧ HasDer
 theorem second_order_global {q : ℝ → ℝ} (hq : Continuous q) (a c d : ℝ) :
     ∃ v w : ℝ → ℝ, IsSol q v w ∧ v a = c ∧ w a = d := by
   let A : ℝ → (ℝ × ℝ) →L[ℝ] (ℝ × ℝ) := fun t =>
-    (ContinuousLinearMap.snd ℝ ℝ ℝ).prod (q (t + a) • ContinuousLinearMap.fst ℝ ℝ ℝ)
-  have hA : Continuous A := by
-    have h2 : Continuous fun t : ℝ => q (t + a) • ContinuousLinearMap.fst ℝ ℝ ℝ :=
-      (hq.comp (continuous_id.add continuous_const)).smul continuous_const
-    exact (ContinuousLinearMap.prodₗᵢ ℝ).continuous.comp (continuous_const.prod_mk h2)
+    (ContinuousLinearMap.snd ℝ ℝ ℝ).prod 0 + q (t + a) • (0 : (ℝ × ℝ) →L[ℝ] ℝ).prod (ContinuousLinearMap.fst ℝ ℝ ℝ)
+  have hA : Continuous A := continuous_const.add ((hq.comp (continuous_id.add continuous_const)).smul continuous_const)
+  have eA : ∀ t p, A t p = (p.2, q (t + a) * p.1) := fun t p => by
+    refine Prod.ext ?_ ?_
+    · show p.2 + q (t + a) * 0 = p.2
+      ring
+    · show 0 + q (t + a) * p.1 = q (t + a) * p.1
+      ring
   obtain ⟨y, y0, hy⟩ := linear_global hA (c, d)
   refine ⟨fun x => (y (x - a)).1, fun x => (y (x - a)).2, fun x => ?_, ?_, ?_⟩
   · have h1 : HasDerivAt (fun x => y (x - a)) (A (x - a) (y (x - a))) x := by
       have h := (hy (x - a)).scomp x ((hasDerivAt_id' x).sub_const a)
       rw [one_smul] at h
       exact h
+    rw [eA] at h1
     have h2 := (ContinuousLinearMap.fst ℝ ℝ ℝ).hasFDerivAt.comp_hasDerivAt x h1
     have h3 := (ContinuousLinearMap.snd ℝ ℝ ℝ).hasFDerivAt.comp_hasDerivAt x h1
     refine ⟨h2, h3.congr_deriv ?_⟩
@@ -168,12 +173,16 @@ theorem growth {q v w : ℝ → ℝ} (hs : IsSol q v w) {b : ℝ} (hq : ∀ x, b
     ∀ x, b ≤ x → v b * Real.cosh (x - b) ≤ v x ∧ 0 ≤ w x := by
   have h1 : ∀ x, b ≤ x → 0 ≤ v x * w x := by
     have hm := mono_Ici (f := fun x => v x * w x) (f' := fun x => w x * w x + v x * (q x * v x)) (b := b)
-      (fun x _ => (hs x).1.mul (hs x).2) fun x hx => by nlinarith [hq x hx, mul_self_nonneg (w x), mul_self_nonneg (v x)]
+      (fun x _ => (hs x).1.mul (hs x).2) fun x hx => by
+        beta_reduce
+        nlinarith [mul_self_nonneg (w x), mul_nonneg (zero_le_one.trans (hq x hx)) (mul_self_nonneg (v x))]
     intro x hx
     exact (mul_nonneg hv.le hw).trans (hm left_mem_Ici hx hx)
   have h2 : ∀ x, b ≤ x → v b * v b ≤ v x * v x := by
     have hm := mono_Ici (f := fun x => v x * v x) (f' := fun x => w x * v x + v x * w x) (b := b)
-      (fun x _ => (hs x).1.mul (hs x).1) fun x hx => by nlinarith [h1 x hx]
+      (fun x _ => (hs x).1.mul (hs x).1) fun x hx => by
+        beta_reduce
+        nlinarith [h1 x hx]
     exact fun x hx => hm left_mem_Ici hx hx
   have cv : Continuous v := continuous_iff_continuousAt.2 fun x => (hs x).1.continuousAt
   have h3 : ∀ x, b ≤ x → 0 < v x := by
@@ -195,6 +204,7 @@ theorem growth {q v w : ℝ → ℝ} (hs : IsSol q v w) {b : ℝ} (hq : ∀ x, b
         - (w x * Real.sinh (x - b) + v x * Real.cosh (x - b))) (b := b)
       (fun x _ => ((hs x).2.mul (dc x)).sub ((hs x).1.mul (dsn x))) fun x hx => by
         have := mul_nonneg (mul_nonneg (sub_nonneg.2 (hq x hx)) (h3 x hx).le) (Real.cosh_pos (x - b)).le
+        beta_reduce
         nlinarith
     intro x hx
     have h := hm left_mem_Ici hx hx
@@ -295,7 +305,6 @@ theorem recessive_solution {q : ℝ → ℝ} (hq : Continuous q) {a : ℝ} (h1 :
   have ue : ∀ x, a ≤ x → J * v x - v2 x = v x * (J - v2 x / v x) := fun x hx => by
     have := (vp x hx).ne'
     field_simp
-    ring
   have up : ∀ x, a ≤ x → 0 < J * v x - v2 x := fun x hx => by
     rw [ue x hx]
     exact mul_pos (vp x hx) (sub_pos.2 (J2 x hx))
@@ -322,12 +331,13 @@ theorem recessive_solution {q : ℝ → ℝ} (hq : Continuous q) {a : ℝ} (h1 :
   have m2 := mono_Ici (f := fun y => (J * v y - v2 y) - m * y) (f' := fun y => (J * w y - w2 y) - m * 1) (b := x)
     (fun y _ => (su y).1.sub ((hasDerivAt_id' y).const_mul m)) fun y hy => by
       have h : J * w x - w2 x ≤ J * w y - w2 y := m1 left_mem_Ici hy hy
+      beta_reduce
       rw [mul_one, hm]
       linarith
   have hy : x ≤ x + 1 / m := by linarith [one_div_pos.2 hn']
   have h4 : J * v x - v2 x - m * x ≤ J * v (x + 1 / m) - v2 (x + 1 / m) - m * (x + 1 / m) := m2 left_mem_Ici hy hy
   have h5 : m * (x + 1 / m) = m * x + 1 := by
-    field_simp
+    rw [mul_add, mul_one_div_cancel hn'.ne']
   have h6 := ul (x + 1 / m) (hx.trans hy)
   have h7 : 1 / Real.cosh (x + 1 / m - a) ≤ 1 := by
     rw [div_le_one (Real.cosh_pos _)]
