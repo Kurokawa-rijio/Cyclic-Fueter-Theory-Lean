@@ -450,7 +450,9 @@ theorem static_weight :
         funext fun s => (e1 s).deriv
       have e3 := (((((u_deriv s).1.const_mul (-(1 / 2))).sub ((u_deriv s).2.const_mul om)).const_mul a).add
         ((((u_deriv s).2.const_mul (-(1 / 2))).add ((u_deriv s).1.const_mul om)).const_mul b))
-      have e4 : deriv (deriv φ) s = _ := by
+      have e4 : deriv (deriv φ) s
+          = a * (-(1 / 2) * (-(1 / 2) * u1 s - om * u2 s) - om * (-(1 / 2) * u2 s + om * u1 s))
+            + b * (-(1 / 2) * (-(1 / 2) * u2 s + om * u1 s) + om * (-(1 / 2) * u1 s - om * u2 s)) := by
         rw [e2]
         exact e3.deriv
       rw [e4, e2, hab]
