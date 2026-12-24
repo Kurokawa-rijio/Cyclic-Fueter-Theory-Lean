@@ -1709,13 +1709,13 @@ alias XV_7_oq_neck_invariant := CFT.OQ.oq_neck_invariant
 /-- XV.7(ダンベル、部品完、旧:完):首は sl(2,ℝ) で不変なただ一つの配位:Ω = ℓ/sin χ、W = 0 は三つの生成子すべてで δΩ = 0、δW = 0。逆に、静的で ξ₁ で不変な Ω は定数/sin χ だけ。帽子のゲージの対称性(静的宇宙の共形 Killing)は、ちょうど首 AdS₂ の等長変換。帽子は不変でなく、sl(2,ℝ) の軌道の上を動く。運動学:首と帽子。作用:EH + YM。力学:首 = 不変な配位(真空にあたる)、帽子 = その上の軌道 -/
 alias XV_7_oq_neck_unique := CFT.OQ.oq_neck_unique
 
-/-- XV.8(ダンベル、部（推論欠落）、旧:完(外)):すべてのモードの量子化の結論:球対称に縮約した重力の作用は r の自由な波動(符号は負)。共形平坦・球対称・磁気的な部分では、ゲージが Ω の k = 1、k = 2 と W の n = 0 の 3 つの振動子(位相空間の 6 次元 = 生成子 3 × 2)を除き、残りは拘束が禁じる(線形の剛性):局所の自由度はなく、この部分の量子論は自明(状態は一つ)。一様等方な部分(Ω と f)では Wheeler–DeWitt 方程式が厳密で、解は YM の固有関数と Ω の放物柱関数の積(Ω が時計、既知の構造)。結合定数は量子化されない。運動学:Ω と W のすべてのモード。作用:EH + YM。力学:共形平坦な部分は量子論でも剛い。新しい数には共形平坦の外が要る -/
+/-- XV.8（ダンベル、完（連言））の旧い部品。代表定理は `CFT.CapPhase.xv8_local`・`CFT.UniformStates.uniform_states` -/
 alias XV_8_ol_reduced_action := CFT.OL.ol_reduced_action
 
-/-- XV.8(ダンベル、部（推論欠落）、旧:完(外)):すべてのモードの量子化の結論:球対称に縮約した重力の作用は r の自由な波動(符号は負)。共形平坦・球対称・磁気的な部分では、ゲージが Ω の k = 1、k = 2 と W の n = 0 の 3 つの振動子(位相空間の 6 次元 = 生成子 3 × 2)を除き、残りは拘束が禁じる(線形の剛性):局所の自由度はなく、この部分の量子論は自明(状態は一つ)。一様等方な部分(Ω と f)では Wheeler–DeWitt 方程式が厳密で、解は YM の固有関数と Ω の放物柱関数の積(Ω が時計、既知の構造)。結合定数は量子化されない。運動学:Ω と W のすべてのモード。作用:EH + YM。力学:共形平坦な部分は量子論でも剛い。新しい数には共形平坦の外が要る -/
+/-- XV.8（ダンベル、完（連言））の旧い部品。代表定理は `CFT.CapPhase.xv8_local`・`CFT.UniformStates.uniform_states` -/
 alias XV_8_ol_gauge_k2 := CFT.OL.ol_gauge_k2
 
-/-- XV.8(ダンベル、部（推論欠落）、旧:完(外)):すべてのモードの量子化の結論:球対称に縮約した重力の作用は r の自由な波動(符号は負)。共形平坦・球対称・磁気的な部分では、ゲージが Ω の k = 1、k = 2 と W の n = 0 の 3 つの振動子(位相空間の 6 次元 = 生成子 3 × 2)を除き、残りは拘束が禁じる(線形の剛性):局所の自由度はなく、この部分の量子論は自明(状態は一つ)。一様等方な部分(Ω と f)では Wheeler–DeWitt 方程式が厳密で、解は YM の固有関数と Ω の放物柱関数の積(Ω が時計、既知の構造)。結合定数は量子化されない。運動学:Ω と W のすべてのモード。作用:EH + YM。力学:共形平坦な部分は量子論でも剛い。新しい数には共形平坦の外が要る -/
+/-- XV.8（ダンベル、完（連言））の旧い部品。代表定理は `CFT.CapPhase.xv8_local`・`CFT.UniformStates.uniform_states` -/
 alias XV_8_ol_gauge_count := CFT.OL.ol_gauge_count
 
 /-- XV.9(ダンベル、部品完、旧:完(外)):共形平坦の外の線形の量子化(重力波):帽子の幾何(a″ = −a)の上で、非等方な応力の摂動がないとき、テンソルの摂動 h″ + 2(a′/a)h′ + (n² − 1)h = 0 は μ = a h で μ″ = −n²μ。共形時間で整数の振動数 n ≥ 3 の調和振動子(縮退度 2(n² − 4))で、Fock 空間による量子化ができる。Ω(振動数 1、符号は負)、YM(√((n+2)² − 3))と並ぶ三つ目の系列(テンソルの調和関数の固有値は外部)。運動学:帽子の上のテンソルのモード。作用:EH(二次まで)。力学:重力波は整数の振動数の振動子 -/
@@ -2314,7 +2314,7 @@ alias XI_5_xi5_dyon_neck_assembly := CFT.DyonHiggsQuantization.xi5_dyon_neck_ass
 /-- XI.7(部（推論欠落）):代表定理 `CFT.DyonHiggsQuantization.xi7_higgs_cap_neck_assembly`。留保:場の方程式の導出、首が重力込み厳密解であること、ポテンシャルの宇宙定数としての同定が型外 -/
 alias XI_7_xi7_higgs_cap_neck_assembly := CFT.DyonHiggsQuantization.xi7_higgs_cap_neck_assembly
 
-/-- XV.8(部（推論欠落）):代表定理 `CFT.DyonHiggsQuantization.xv8_reduced_gauge_assembly`。留保:拘束による局所自由度の排除、量子論の状態の一意性、Wheeler–DeWitt 方程式の解の形が型外 -/
+/-- XV.8（完（連言））の部品：縮約した密度とゲージの数え方。代表定理は `CFT.CapPhase.xv8_local`・`CFT.UniformStates.uniform_states` -/
 alias XV_8_xv8_reduced_gauge_assembly := CFT.DyonHiggsQuantization.xv8_reduced_gauge_assembly
 
 /-- XV.10-T(部（推論欠落）):代表定理 `CFT.MixingLevelEndpoint.mixing_selection_assembly`。留保:表現分解、結合消滅とパリティ作用の同定が入力、結合の強さは未計算 -/
