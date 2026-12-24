@@ -605,6 +605,8 @@ import CFT.Quantum.SchwarzschildScalarFlat
 import CFT.Quantum.SchwarzschildTemperature
 import CFT.Quantum.SechFourthIntegral
 import CFT.Quantum.SecondLawPhaseTransitions
+import CFT.Quantum.SelfDualCurvature
+import CFT.Quantum.SelfDualUniform
 import CFT.Quantum.SphericalJetRealization
 import CFT.Quantum.SphericalReductionAngleDensity
 import CFT.Quantum.SphericalReductionDerivation

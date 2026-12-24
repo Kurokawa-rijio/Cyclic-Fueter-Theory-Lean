@@ -608,6 +608,8 @@ import CFT.Quantum.SchwarzschildScalarFlat
 import CFT.Quantum.SchwarzschildTemperature
 import CFT.Quantum.SechFourthIntegral
 import CFT.Quantum.SecondLawPhaseTransitions
+import CFT.Quantum.SelfDualCurvature
+import CFT.Quantum.SelfDualUniform
 import CFT.Quantum.SphericalJetRealization
 import CFT.Quantum.SphericalReductionAngleDensity
 import CFT.Quantum.SphericalReductionDerivation
@@ -10417,6 +10419,64 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Second.expansion_cap
 #print axioms CFT.Second.no_trapped_in_cap
 #print axioms CFT.Second.marginal_on_front
+#print axioms CFT.SelfDual4.sd_eps
+#print axioms CFT.SelfDual4.so_table
+#print axioms CFT.SelfDual4.sd_curv
+#print axioms CFT.SelfDual4.sdR_vals
+#print axioms CFT.SelfDual4.IsCurv.pair
+#print axioms CFT.SelfDual4.ein_00
+#print axioms CFT.SelfDual4.ein_0
+#print axioms CFT.SelfDual4.scalar_constraint
+#print axioms CFT.SelfDual4.vector_constraint
+#print axioms CFT.SelfDual4.constraints_iff
+#print axioms CFT.SelfDual4.eX_chi
+#print axioms CFT.SelfDual4.eX_theta
+#print axioms CFT.SelfDual4.eX_phi
+#print axioms CFT.SelfDual4.dX_curl
+#print axioms CFT.SelfDual4.tt_succ
+#print axioms CFT.SelfDual4.eX_succ
+#print axioms CFT.SelfDual4.eX_orth
+#print axioms CFT.SelfDual4.dd_prod
+#print axioms CFT.SelfDual4.cdd_prod
+#print axioms CFT.SelfDual4.dd_eX
+#print axioms CFT.SelfDual4.dd_neg
+#print axioms CFT.SelfDual4.dd_zero
+#print axioms CFT.SelfDual4.tetrad_metric
+#print axioms CFT.SelfDual4.soT_isSo
+#print axioms CFT.SelfDual4.sd_soT
+#print axioms CFT.SelfDual4.dE_zero
+#print axioms CFT.SelfDual4.stO_lc
+#print axioms CFT.SelfDual4.inj3
+#print axioms CFT.SelfDual4.uE_inj
+#print axioms CFT.SelfDual4.lc_unique_gen
+#print axioms CFT.SelfDual4.lc_iff
+#print axioms CFT.SelfDual4.sd_connection
+#print axioms CFT.SelfDual4.re_im_connection
+#print axioms CFT.SelfDual4.proper_time
+#print axioms CFT.SelfDual4.ccr_real
+#print axioms CFT.SelfDual4.cc_deriv
+#print axioms CFT.SelfDual4.cF_eq
+#print axioms CFT.SelfDual4.dd_stO
+#print axioms CFT.SelfDual4.sd_curvature
+#print axioms CFT.SelfDual4.coeff_factor
+#print axioms CFT.SelfDual4.frame_trE
+#print axioms CFT.SelfDual4.triad_inverse
+#print axioms CFT.SelfDual4.dens_eq
+#print axioms CFT.SelfDual4.gauss_zero
+#print axioms CFT.SelfDual4.cF_space
+#print axioms CFT.SelfDual4.lagrange
+#print axioms CFT.SelfDual4.mixed_zero
+#print axioms CFT.SelfDual4.vector_zero
+#print axioms CFT.SelfDual4.scalC_eq
+#print axioms CFT.SelfDual4.kappa_deriv
+#print axioms CFT.SelfDual4.scalar_eq
+#print axioms CFT.SelfDual4.friedmann_iff
+#print axioms CFT.SelfDual4.ym_eq_re
+#print axioms CFT.SelfDual4.eym_modulus
+#print axioms CFT.SelfDual4.cap_derivs
+#print axioms CFT.SelfDual4.cap_eym
+#print axioms CFT.SelfDual4.cap_phase
+#print axioms CFT.SelfDual4.xii3_headline
 #print axioms CFT.ReducedAction.diff_of_C2
 #print axioms CFT.ReducedAction.diff_of_C1
 #print axioms CFT.ReducedAction.pE_C1
