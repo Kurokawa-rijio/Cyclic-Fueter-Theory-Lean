@@ -1009,6 +1009,7 @@ import CFT.Unification.NoetherFromLagrangian
 import CFT.Unification.NoetherWkbDegreeBridges
 import CFT.Unification.NoetherWkbNeck
 import CFT.Unification.NonemptyYamabeNeckAssembly
+import CFT.Unification.PatiSalamChargeUnique
 import CFT.Unification.PatiSalamEmbeddingNeckBridges
 import CFT.Unification.PatiSalamGeneration
 import CFT.Unification.PatiSalamLieEquiv
@@ -14662,6 +14663,15 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonemptyYamabeNeck.yamabe_nat_degree_classification
 #print axioms CFT.NonemptyYamabeNeck.yamabe_common_coefficient_degeneracy
 #print axioms CFT.NonemptyYamabeNeck.neck_temperature_of_dilaton
+#print axioms CFT.PatiSalamGeneration.t3Mat_00
+#print axioms CFT.PatiSalamGeneration.t3Mat_01
+#print axioms CFT.PatiSalamGeneration.t3Mat_10
+#print axioms CFT.PatiSalamGeneration.t3Mat_11
+#print axioms CFT.PatiSalamGeneration.blMat_33'
+#print axioms CFT.PatiSalamGeneration.su2_diag
+#print axioms CFT.PatiSalamGeneration.charge_core
+#print axioms CFT.PatiSalamGeneration.charge_e
+#print axioms CFT.PatiSalamGeneration.charge_generator_unique
 #print axioms CFT.PatiSalamEmbeddingNeck.vii8_commute_iff_cross_block_zero
 #print axioms CFT.PatiSalamEmbeddingNeck.vii8_one_neutrality_not_enough
 #print axioms CFT.PatiSalamEmbeddingNeck.vii8_pati_salam_generation_assembly
