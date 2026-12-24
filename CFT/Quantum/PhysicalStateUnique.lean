@@ -19,7 +19,7 @@ set_option synthInstance.maxHeartbeats 400000
 open MeasureTheory Set Metric
 open scoped FourierTransform
 
-namespace CFT.PhysState -- 再
+namespace CFT.PhysState
 
 /-- ℝ³（定義） -/
 abbrev E3 := EuclideanSpace ℝ (Fin 3)

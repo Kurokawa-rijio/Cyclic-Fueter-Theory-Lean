@@ -18,7 +18,7 @@ set_option maxHeartbeats 3000000
 open MeasureTheory Set Filter Topology
 open scoped ENNReal ContDiff
 
-namespace CFT.LinearOde -- 再+++
+namespace CFT.LinearOde
 
 /-- L²(ℝ; ℝ)（定義） -/
 noncomputable abbrev L2R := Lp ℝ 2 (volume : Measure ℝ)

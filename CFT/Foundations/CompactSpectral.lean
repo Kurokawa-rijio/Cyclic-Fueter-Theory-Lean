@@ -12,7 +12,7 @@ set_option maxHeartbeats 2000000
 
 open Filter Topology Set
 
-namespace CFT.CompactSpec -- 再+++
+namespace CFT.CompactSpec
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
