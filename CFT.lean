@@ -409,6 +409,7 @@ import CFT.Quantum.MonopoleZeroModes
 import CFT.Quantum.NeckDensityPhaseDegreeAssembly
 import CFT.Quantum.NeckExactAssembly
 import CFT.Quantum.NeckFieldSelection
+import CFT.Quantum.NeckGeometricOptics
 import CFT.Quantum.NeckInvariantConfiguration
 import CFT.Quantum.NeckKillingFields
 import CFT.Quantum.NeckModeEnergy

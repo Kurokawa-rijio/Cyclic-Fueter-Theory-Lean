@@ -412,6 +412,7 @@ import CFT.Quantum.MonopoleZeroModes
 import CFT.Quantum.NeckDensityPhaseDegreeAssembly
 import CFT.Quantum.NeckExactAssembly
 import CFT.Quantum.NeckFieldSelection
+import CFT.Quantum.NeckGeometricOptics
 import CFT.Quantum.NeckInvariantConfiguration
 import CFT.Quantum.NeckKillingFields
 import CFT.Quantum.NeckModeEnergy
@@ -7432,6 +7433,23 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NeckSelection.field_selection
 #print axioms CFT.NeckSelection.xv7_neck_unique_from_field_equations
 #print axioms CFT.NeckSelection.neck_satisfies_selection
+#print axioms CFT.NeckOptics.pw_deriv
+#print axioms CFT.NeckOptics.pw_deriv2
+#print axioms CFT.NeckOptics.cos_deriv
+#print axioms CFT.NeckOptics.wkb_expansion
+#print axioms CFT.NeckOptics.wkb_iff
+#print axioms CFT.NeckOptics.tau_deriv
+#print axioms CFT.NeckOptics.cos_pos_near
+#print axioms CFT.NeckOptics.wave_jet_t
+#print axioms CFT.NeckOptics.wave_jet_z
+#print axioms CFT.NeckOptics.wave_box
+#print axioms CFT.NeckOptics.wave_null
+#print axioms CFT.NeckOptics.exact_waves
+#print axioms CFT.NeckOptics.eikonal_iff_hj
+#print axioms CFT.NeckOptics.ham_partials
+#print axioms CFT.NeckOptics.rays
+#print axioms CFT.NeckOptics.ray_exists
+#print axioms CFT.NeckOptics.x2_headline
 #print axioms CFT.NeckInvariant.deltaOmega_xi0
 #print axioms CFT.NeckInvariant.deltaOmega_xi1
 #print axioms CFT.NeckInvariant.deltaOmega_xi2
