@@ -15,7 +15,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Complex.Basic
 
-namespace CFT.SphereVar -- 球面調和関数の次数と固有値（X.10-B）。
+namespace CFT.SphereVar -- 球面調和関数の次数と固有値（X.10-B）
 
 open Finset
 

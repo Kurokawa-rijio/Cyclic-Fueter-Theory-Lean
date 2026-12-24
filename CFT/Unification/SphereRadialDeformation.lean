@@ -12,7 +12,7 @@ import CFT.Unification.SphereHarmonics
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.Calculus.Deriv.Inv
 
-namespace CFT.SphereVar -- 球面の法線方向の変形（X.10-B）。
+namespace CFT.SphereVar -- 球面の法線方向の変形（X.10-B）
 
 open Finset
 
