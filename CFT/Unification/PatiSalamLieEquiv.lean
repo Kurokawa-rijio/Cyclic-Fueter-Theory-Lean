@@ -528,8 +528,8 @@ theorem f6_g6 {A : Matrix (Fin 4) (Fin 4) ℂ} (hA : A ∈ su 4) : f6 (g6 A) = A
   have ar23 := su_re hA 2 3
   have ai23 := su_im hA 2 3
   have ar33 := su_re hA 3 3
-  have at := congrArg Complex.im hA.2
-  simp only [Matrix.trace, Matrix.diag, Fin.sum_univ_four, Complex.add_im, Complex.zero_im] at at
+  have atr := congrArg Complex.im hA.2
+  simp only [Matrix.trace, Matrix.diag, Fin.sum_univ_four, Complex.add_im, Complex.zero_im] at atr
   ext a b
   revert a b
   refine forall_fin4 ?_ ?_ ?_ ?_ <;> refine forall_fin4 ?_ ?_ ?_ ?_ <;> apply Complex.ext <;>
@@ -571,14 +571,14 @@ theorem fL_g4 {A B : Matrix (Fin 2) (Fin 2) ℂ} (hA : A ∈ su 2) (hB : B ∈ s
   have ar01 := su_re hA 0 1
   have ai01 := su_im hA 0 1
   have ar11 := su_re hA 1 1
-  have at := congrArg Complex.im hA.2
-  simp only [Matrix.trace, Matrix.diag, Fin.sum_univ_two, Complex.add_im, Complex.zero_im] at at
+  have atr := congrArg Complex.im hA.2
+  simp only [Matrix.trace, Matrix.diag, Fin.sum_univ_two, Complex.add_im, Complex.zero_im] at atr
   have br00 := su_re hB 0 0
   have br01 := su_re hB 0 1
   have bi01 := su_im hB 0 1
   have br11 := su_re hB 1 1
-  have bt := congrArg Complex.im hB.2
-  simp only [Matrix.trace, Matrix.diag, Fin.sum_univ_two, Complex.add_im, Complex.zero_im] at bt
+  have btr := congrArg Complex.im hB.2
+  simp only [Matrix.trace, Matrix.diag, Fin.sum_univ_two, Complex.add_im, Complex.zero_im] at btr
   ext a b
   revert a b
   refine forall_fin2 ?_ ?_ <;> refine forall_fin2 ?_ ?_ <;> apply Complex.ext <;>
@@ -592,14 +592,14 @@ theorem fR_g4 {A B : Matrix (Fin 2) (Fin 2) ℂ} (hA : A ∈ su 2) (hB : B ∈ s
   have ar01 := su_re hA 0 1
   have ai01 := su_im hA 0 1
   have ar11 := su_re hA 1 1
-  have at := congrArg Complex.im hA.2
-  simp only [Matrix.trace, Matrix.diag, Fin.sum_univ_two, Complex.add_im, Complex.zero_im] at at
+  have atr := congrArg Complex.im hA.2
+  simp only [Matrix.trace, Matrix.diag, Fin.sum_univ_two, Complex.add_im, Complex.zero_im] at atr
   have br00 := su_re hB 0 0
   have br01 := su_re hB 0 1
   have bi01 := su_im hB 0 1
   have br11 := su_re hB 1 1
-  have bt := congrArg Complex.im hB.2
-  simp only [Matrix.trace, Matrix.diag, Fin.sum_univ_two, Complex.add_im, Complex.zero_im] at bt
+  have btr := congrArg Complex.im hB.2
+  simp only [Matrix.trace, Matrix.diag, Fin.sum_univ_two, Complex.add_im, Complex.zero_im] at btr
   ext a b
   revert a b
   refine forall_fin2 ?_ ?_ <;> refine forall_fin2 ?_ ?_ <;> apply Complex.ext <;>
