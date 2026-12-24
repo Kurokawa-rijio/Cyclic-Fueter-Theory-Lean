@@ -217,11 +217,14 @@ theorem action_sphere_4d {r P W : ℝ → ℝ} {Ω : ℝ × (Fin 3 → ℝ) → 
       unfold cf
       rw [n]
     rw [n, c] at k
-    rw [k, ← mul_assoc, ← mul_assoc, ← Complex.ofReal_mul, ← Complex.ofReal_mul]
-    congr 2
     have s0 := hs.ne'
-    field_simp
-    ring1
+    have q : s ^ 2 * Real.sin θ * ((r (P s) / s) ^ 3 * (2 * (r (P s))⁻¹ ^ 2)) = Real.sin θ * (2 * (r (P s) / s)) := by
+      field_simp
+      ring1
+    have qC : ((s ^ 2 * Real.sin θ : ℝ) : ℂ) * (((r (P s) / s) ^ 3 * (2 * (r (P s))⁻¹ ^ 2) : ℝ) : ℂ)
+        = ((Real.sin θ : ℝ) : ℂ) * ((2 * (r (P s) / s) : ℝ) : ℂ) := by
+      rw [← Complex.ofReal_mul, q, Complex.ofReal_mul]
+    rw [k, ← mul_assoc, qC, mul_assoc]
   simp only [e]
   rw [sphere_const, ← mul_assoc, ← Complex.ofReal_mul]
   congr 2
