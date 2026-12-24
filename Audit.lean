@@ -421,6 +421,7 @@ import CFT.Quantum.NeckFieldSelection
 import CFT.Quantum.NeckGeometricOptics
 import CFT.Quantum.NeckInvariantConfiguration
 import CFT.Quantum.NeckKillingFields
+import CFT.Quantum.NeckLinearModes
 import CFT.Quantum.NeckModeEnergy
 import CFT.Quantum.NeckOpticsRays
 import CFT.Quantum.NeckQuantumStress
@@ -5942,6 +5943,12 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Canon.flux_deriv
 #print axioms CFT.Canon.flux1_cont
 #print axioms CFT.Residual.central_extension_lift
+#print axioms CFT.Residual.central_extension_splits
+#print axioms CFT.Residual.mem_sl2
+#print axioms CFT.Residual.kM_mem
+#print axioms CFT.Residual.slBasis_val
+#print axioms CFT.Residual.slBasis_brackets
+#print axioms CFT.Residual.sl2_central_extension_splits
 #print axioms CFT.Residual.isOpen_strip'
 #print axioms CFT.Residual.same_sources
 #print axioms CFT.Residual.sum_sq_deriv
@@ -5950,6 +5957,9 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Residual.w_sq_unique
 #print axioms CFT.Residual.w_unique_up_to_sign
 #print axioms CFT.Residual.solves_neg
+#print axioms CFT.Residual.neck_solves
+#print axioms CFT.Residual.capDom_sub
+#print axioms CFT.Residual.cap_solves
 #print axioms CFT.Residual.constraints_not_enough
 #print axioms CFT.S3Op.rq_eq
 #print axioms CFT.S3Op.rq_ne
@@ -7603,6 +7613,17 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NeckIsometry.system_imp_span
 #print axioms CFT.NeckIsometry.span_imp_system
 #print axioms CFT.NeckIsometry.killing_iff_span
+#print axioms CFT.Residual.even_deriv
+#print axioms CFT.Residual.neck_linearized
+#print axioms CFT.Residual.kk_sq
+#print axioms CFT.Residual.log_smooth
+#print axioms CFT.Residual.amp_smooth
+#print axioms CFT.Residual.phs_smooth
+#print axioms CFT.Residual.nP_smooth
+#print axioms CFT.Residual.nQ_smooth
+#print axioms CFT.Residual.mode_first
+#print axioms CFT.Residual.neckMode_eq
+#print axioms CFT.Residual.neck_not_rigid
 #print axioms CFT.HiggsConf.slice_integral_deriv
 #print axioms CFT.HiggsConf.eDen_C1
 #print axioms CFT.HiggsConf.energy_conserved
@@ -9852,6 +9873,9 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Residual.standard_hat
 #print axioms CFT.Residual.residual_action
 #print axioms CFT.Residual.residual_iff
+#print axioms CFT.Residual.standard_sphere
+#print axioms CFT.Residual.gauge_action
+#print axioms CFT.Residual.span_independent
 #print axioms CFT.Residual.xv6_headline
 #print axioms CFT.Review.cs_reflection
 #print axioms CFT.Review.cs_on_line
