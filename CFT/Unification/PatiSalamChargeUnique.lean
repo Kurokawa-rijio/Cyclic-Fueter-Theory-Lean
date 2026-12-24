@@ -41,7 +41,7 @@ theorem su2_diag {L : Matrix (Fin 2) (Fin 2) ℂ} (hL : L ∈ su 2) {s : ℝ} (h
   rw [Matrix.trace_fin_two] at ht
   have h2 := congrFun (congrFun hL.1 0) 1
   rw [Matrix.conjTranspose_apply, h1, star_zero, Matrix.neg_apply] at h2
-  have h01 : L 0 1 = 0 := by linear_combination -h2
+  have h01 : L 0 1 = 0 := by linear_combination h2
   have h11 : L 1 1 = -(s * Complex.I) := by linear_combination ht - h0
   ext a b
   revert a b
@@ -77,7 +77,7 @@ theorem charge_core {p : Matrix (Fin 4) (Fin 4) ℂ × (Matrix (Fin 2) (Fin 2) �
     simp [st, Fin.sum_univ_four, Fin.sum_univ_two] at a1 a2 b1 b2
     have l0 : p.2.1 0 0 = (t : ℝ) * Complex.I := by linear_combination a1 - hA
     have hAs : (starRingEnd ℂ) (p.1 3 3) = t * Complex.I := by
-      rw [hA, map_neg, map_mul, Complex.conj_ofReal, Complex.conj_I]
+      rw [hA, _root_.map_neg, _root_.map_mul, Complex.conj_ofReal, Complex.conj_I]
       ring
     rw [hAs] at b1
     have hRt := hR.2
@@ -86,7 +86,7 @@ theorem charge_core {p : Matrix (Fin 4) (Fin 4) ℂ × (Matrix (Fin 2) (Fin 2) �
     have r1 : p.2.2 1 0 = 0 := by
       have h3 := congrFun (congrFun hR.1 1) 0
       rw [Matrix.conjTranspose_apply, b2, star_zero, Matrix.neg_apply] at h3
-      linear_combination -h3
+      linear_combination h3
     refine ⟨2 * t, Prod.ext ?_ (Prod.ext (su2_diag hL l0 a2) (su2_diag hR r0 r1))⟩
     show p.1 = (2 * t) • ((1 / 2 : ℝ) • blMat)
     rw [ht, smul_smul]
@@ -139,11 +139,13 @@ theorem charge_generator_unique {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : ρ ≠ 1) :
     (particle cNu = .nuL ∧ particle cE = .eL ∧ particle cNuc = .nuc) ∧
     (∀ B ∈ su 3, cEmb B ∈ su 4) ∧ ∀ A B : Matrix (Fin 3) (Fin 3) ℂ, cEmb ⁅A, B⁆ = ⁅cEmb A, cEmb B⁆ := by
   obtain ⟨_, _, _, _, _, ⟨Φ, U, hU, hB, hL, hR, _⟩, _, _⟩ := vii8_headline hρ hρ1
+  have ha : ∀ x y, Φ (x + y) = Φ x + Φ y := fun x y => Φ.toLinearEquiv.map_add x y
+  have hs : ∀ (t : ℝ) x, Φ (t • x) = t • Φ x := fun t x => Φ.toLinearEquiv.map_smul t x
   have hQ : (Φ ⟨Qgen, Qgen_mem ρ⟩).1 = ((1 / 2 : ℝ) • blMat, (t3Mat, t3Mat)) := by
     have e : (⟨Qgen, Qgen_mem ρ⟩ : stab ρ) = ⟨T3Lgen, T3Lgen_mem ρ⟩ + ⟨T3Rgen, T3Rgen_mem ρ⟩
         + (1 / 2 : ℝ) • ⟨BLgen, BLgen_mem ρ⟩ := rfl
     have e2 := congrArg Subtype.val (congrArg Φ e)
-    rw [map_add, map_add, map_smul] at e2
+    rw [ha, ha, hs] at e2
     refine e2.trans ?_
     show (Φ ⟨T3Lgen, T3Lgen_mem ρ⟩).1 + (Φ ⟨T3Rgen, T3Rgen_mem ρ⟩).1
       + (1 / 2 : ℝ) • (Φ ⟨BLgen, BLgen_mem ρ⟩).1 = _
@@ -158,7 +160,7 @@ theorem charge_generator_unique {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : ρ ≠ 1) :
   have hmul : ∀ (X : stab ρ) (t : ℝ), X.1 = t • Qgen ↔ (Φ X).1 = t • ((1 / 2 : ℝ) • blMat, (t3Mat, t3Mat)) := by
     intro X t
     have e : (Φ (t • ⟨Qgen, Qgen_mem ρ⟩)).1 = t • ((1 / 2 : ℝ) • blMat, (t3Mat, t3Mat)) := by
-      rw [map_smul, ← hQ]
+      rw [hs, ← hQ]
       rfl
     constructor
     · intro h
