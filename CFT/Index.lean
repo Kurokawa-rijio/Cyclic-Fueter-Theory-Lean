@@ -4,6 +4,7 @@
   力学を出したもの、一般 = 一般の物理を Lean で確かめたもの。判定は docs/CLAIM_STATUS_JA.md の判定（完（単一）/完（連言）/部品完/部/数値）と同じで、旧判定は「旧:」として併記する。完（連言）は主張が式の列挙そのもので部品が一対一に対応する項目、部品完は部品は揃っているが単一の組立て定理がなく「完」に数えない項目である。
   別名は元の定理とまったく同じ主張をもつ(新しい仮定は加えない)。
 -/
+import CFT.Quantum.ResidualGauge
 import CFT.Quantum.SphericalReductionDerivation
 import CFT.Quantum.QuarticMaxwellBlackHole
 import CFT.Quantum.DyonNeckAttractor
@@ -1698,7 +1699,7 @@ alias XV_5_oq_neck_unique := CFT.OQ.oq_neck_unique
 /-- XV.5(ダンベル、部品完、旧:完):状態と境界条件:sl(2,ℝ) で不変な配位は r = Ω sin χ が定数(首)。極で r = 0(正則)なら恒等的に 0。正則な宇宙(帽子)は対称性で不変になれず、必ず軌道の上を動く。首は極が無限遠にある不変な配位。運動学:帽子と首。作用:EH + YM。力学:正則な宇宙は対称性を破る -/
 alias XV_5_oc_invariant_not_regular := CFT.OC.oc_invariant_not_regular
 
-/-- XV.6(ダンベル、部（主張が強い）、2026-12-16 突き合わせで再判定、旧:完(外)):残るゲージの対称性:共形平坦・球対称な部分で、座標の取り直しとして残るのは三つの共形 Killing ベクトルで、交換関係は so(2,1) ≅ sl(2,ℝ)([∂_η, ξ₁] = ξ₂、[∂_η, ξ₂] = −ξ₁、[ξ₁, ξ₂] = −∂_η)。sl(2,ℝ) は中心拡大をもたない(半単純、外部の定理)。局所的な拘束 N±、M は W を Ω から決めてしまい、線形の剛性(X.11)により局所の自由度を残さない。運動学:三つの共形 Killing ベクトル。作用:EH + YM(共形平坦な部分)。力学:残る対称性は sl(2,ℝ) -/
+/-- XV.6(ダンベル、完（連言）、旧:🔒):残るゲージの対称性:共形平坦・球対称な族 {Ω(η,χ)²ĝ} で、座標の取り直しとして残る無限小の変換は、三つの共形 Killing ベクトルの線形結合と球面の回転の和。三つは一次独立で、sl(2,ℝ)(≅ so(2,1))の基底と同じ交換関係をもち([∂_η, ξ₁] = ξ₂、[∂_η, ξ₂] = −ξ₁、[ξ₁, ξ₂] = −∂_η)、sl(2,ℝ) の中心拡大は分裂する。Ω ≠ 0 の開集合の上で、Einstein 方程式(拘束 N±、M を含む)と Yang–Mills の方程式は Ω から W² を決める(W の符号は決まらない。Einstein 方程式だけでは W² は決まらない)。帽子のまわりの線形化した方程式の解は三つの生成子の作用だけ(X.11)で、線形の範囲で局所の自由度は残らない。首のまわりの線形化した方程式には、生成子の作用でない解がある(1 次の主張で、非線形の解の族があるとは言っていない)。見出しの定理は `CFT.Residual.xv6_headline`。ここは三本の交換関係の部品 -/
 alias XV_6_oq_sl2_bracket := CFT.OQ.oq_sl2_bracket
 
 /-- XV.7(ダンベル、部品完、旧:完):首は sl(2,ℝ) で不変なただ一つの配位:Ω = ℓ/sin χ、W = 0 は三つの生成子すべてで δΩ = 0、δW = 0。逆に、静的で ξ₁ で不変な Ω は定数/sin χ だけ。帽子のゲージの対称性(静的宇宙の共形 Killing)は、ちょうど首 AdS₂ の等長変換。帽子は不変でなく、sl(2,ℝ) の軌道の上を動く。運動学:首と帽子。作用:EH + YM。力学:首 = 不変な配位(真空にあたる)、帽子 = その上の軌道 -/
@@ -2186,7 +2187,7 @@ alias XIII_4B_dumbbell_c1_infinite_sequence_assembly := CFT.DumbbellC1Seq.dumbbe
 /-- XV.1(部品完):代表定理 `CFT.ConformalFreeField.conformal_frame_separation`。留保:スカラー曲率の共形変換公式とYM密度の同定が入力 -/
 alias XV_1_conformal_frame_separation := CFT.ConformalFreeField.conformal_frame_separation
 
-/-- XV.6(部（主張が強い）):代表定理 `CFT.ConformalKilling.conformal_killing_ansatz_necessity_assembly`。留保:アンザッツ部門内部で作用するという同定と実際の拘束の導出が残る -/
+/-- XV.6(完（連言）):部品 `CFT.ConformalKilling.conformal_killing_ansatz_necessity_assembly`。見出しの定理は `CFT.Residual.xv6_headline` -/
 alias XV_6_conformal_killing_ansatz_necessity_assembly := CFT.ConformalKilling.conformal_killing_ansatz_necessity_assembly
 
 /-- XV.17(部品完):代表定理 `CFT.XV17Assembly.xv17_first_law_deriv_assembly`。留保:周期の規則から温度が出ることと同定が型外 -/
@@ -2671,5 +2672,8 @@ alias XI_2_action_to_neck := CFT.QuarticMaxwell.xi2_headline
 
 /-- XI.5(完（連言）):dyon の首の場の方程式とアトラクター `CFT.DyonNeck.xi5_headline`。アノマリーの式は外部 -/
 alias XI_5_neck_field_equations := CFT.DyonNeck.xi5_headline
+
+/-- XV.6(完（連言）):残る座標変換の分類と W² の一意性 `CFT.Residual.xv6_headline`。無限小の変換と磁気的な部分に限る -/
+alias XV_6_residual_gauge := CFT.Residual.xv6_headline
 
 end CFT.Index
