@@ -57,6 +57,13 @@ theorem int_eq_inner {χ : ℝ → ℝ} (hχ : Memℒp χ 2 (volume : Measure �
   filter_upwards [hχ.coeFn_toLp] with f hf
   rw [rin, hf]
 
+/-- 補題（軽）：L² の関数の積は可積分 -/
+theorem mul_int {a b : ℝ → ℝ} (ha : Memℒp a 2 (volume : Measure ℝ)) (hb : Memℒp b 2 (volume : Measure ℝ)) :
+    Integrable fun f => a f * b f :=
+  (L2.integrable_inner (𝕜 := ℝ) (ha.toLp a) (hb.toLp b)).congr (by
+    filter_upwards [ha.coeFn_toLp, hb.coeFn_toLp] with f h1 h2
+    rw [rin, h1, h2])
+
 /-- 状態の空間は線形（補題・中） -/
 theorem IsState.add {ε : ℝ} {Ψ Φ : ℝ → L2R} (h1 : IsState ε Ψ) (h2 : IsState ε Φ) : IsState ε fun x => Ψ x + Φ x where
   eq χ χ1 χ2 d1 d2 c2 m1 m2 := by
@@ -209,8 +216,8 @@ theorem uniform_states {ε : ℝ} (hε : 0 < ε) : ∃ (S : Set ℝ) (E : S → 
       rw [e1]
       exact (m2.const_mul _).add (m1.const_mul _)
     have k := domain_symm hq d1 d2 c2 m1 m3 (hφ c) (mem c)
-    have i1 : Integrable fun f => χ f * φ c f := m1.integrable_mul (mem c)
-    have i2 : Integrable fun f => (-χ2 f + qf ε f * χ f) * φ c f := m3.integrable_mul (mem c)
+    have i1 : Integrable fun f => χ f * φ c f := mul_int m1 (mem c)
+    have i2 : Integrable fun f => (-χ2 f + qf ε f * χ f) * φ c f := mul_int m3 (mem c)
     have e2 : ∀ f, (ε ^ 2 * χ2 f - pot f * χ f) * φ c f
         = -(ε ^ 2) * ((-χ2 f + qf ε f * χ f) * φ c f) + sh0 ε * (χ f * φ c f) := fun f => by
       unfold qf
@@ -253,16 +260,18 @@ theorem uniform_states {ε : ℝ} (hε : 0 < ε) : ∃ (S : Set ℝ) (E : S → 
     exact (hφ c f).2
   · field_simp
     ring
-  · refine Finsupp.induction_linear α ?_ ?_ ?_
+  · refine @Finsupp.induction_linear _ _ _ (fun α : S →₀ ℝ => IsState ε fun x => α.sum fun c a => (a * D c x) • e c) α ?_ ?_ ?_
     · simp only [Finsupp.sum_zero_index]
       exact IsState.zero ε
     · intro α β hα hβ
+      beta_reduce at hα hβ ⊢
       have k : (fun x => (α + β).sum fun c a => (a * D c x) • e c)
           = fun x => (α.sum fun c a => (a * D c x) • e c) + β.sum fun c a => (a * D c x) • e c := funext fun x =>
         Finsupp.sum_add_index' (fun c => by rw [zero_mul, zero_smul]) fun c a b => by rw [add_mul, add_smul]
       rw [k]
       exact hα.add hβ
     · intro c a
+      beta_reduce
       have k : (fun x => (Finsupp.single c a).sum fun c a => (a * D c x) • e c) = fun x => (a * D c x) • e c :=
         funext fun x => Finsupp.sum_single_index (by rw [zero_mul, zero_smul])
       rw [k]

@@ -13,7 +13,7 @@ set_option maxHeartbeats 3000000
 open MeasureTheory Set Filter Topology
 open scoped ENNReal
 
-namespace CFT.LinearOde -- 再
+namespace CFT.LinearOde -- 再+
 
 variable {q u u' : ℝ → ℝ}
 

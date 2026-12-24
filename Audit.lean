@@ -11056,6 +11056,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.UniformFactor.cap_rotation
 #print axioms CFT.UniformStates.qf_conf
 #print axioms CFT.UniformStates.int_eq_inner
+#print axioms CFT.UniformStates.mul_int
 #print axioms CFT.UniformStates.IsState.add
 #print axioms CFT.UniformStates.IsState.zero
 #print axioms CFT.UniformStates.pot_ge
