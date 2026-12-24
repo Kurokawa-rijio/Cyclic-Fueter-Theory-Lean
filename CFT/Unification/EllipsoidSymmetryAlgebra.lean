@@ -277,21 +277,44 @@ theorem ellipsoid_symmetry_O {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : ρ ≠ 1) (O : Ma
   · rintro ⟨hO, hE⟩
     exact ⟨hO, (ellipsoid_symmetry_iff hρ hρ1 hO).2 hE⟩
 
-set_option maxRecDepth 20000 in
+theorem orth_det {n : Type*} [Fintype n] [DecidableEq n] {A : Matrix n n ℝ}
+    (hA : A ∈ Matrix.orthogonalGroup n ℝ) : A.det = 1 ∨ A.det = -1 := by
+  have h1 := congrArg Matrix.det (orth_transpose_mul hA)
+  rw [Matrix.det_mul, Matrix.det_transpose, Matrix.det_one] at h1
+  exact mul_self_eq_one_iff.1 h1
+
+theorem det_block (A : Matrix (Fin 4) (Fin 4) ℝ) (B : Matrix (Fin 6) (Fin 6) ℝ) :
+    (Matrix.fromBlocks A 0 0 B : Matrix V V ℝ).det = A.det * B.det :=
+  Matrix.det_fromBlocks_zero₂₁ A 0 B
+
 /-- SO(10) の中の楕円体の対称性は S(O(4) × O(6))：行列式の組は (1, 1) と (−1, −1)。 -/
 theorem ellipsoid_symmetry_SO {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : ρ ≠ 1) (O : Matrix V V ℝ) :
     (O ∈ Matrix.specialOrthogonalGroup V ℝ ∧ ∀ x ∈ ellipsoid ρ, O *ᵥ x ∈ ellipsoid ρ) ↔
       ∃ A ∈ Matrix.orthogonalGroup (Fin 4) ℝ, ∃ B ∈ Matrix.orthogonalGroup (Fin 6) ℝ,
-        ((A.det = 1 ∧ B.det = 1) ∨ (A.det = -1 ∧ B.det = -1)) ∧ O = blockDiag A B := by
-  have h := Set.ext_iff.1 (specialOrth_centralizer_eq (α := Fin 4) (β := Fin 6) hρ1) O
-  refine Iff.trans ?_ h
+        ((A.det = 1 ∧ B.det = 1) ∨ (A.det = -1 ∧ B.det = -1)) ∧
+          O = BlockOrthogonal.blockDiag A B := by
+  rw [Matrix.mem_specialOrthogonalGroup_iff]
   constructor
-  · rintro ⟨hO, hE⟩
-    exact ⟨hO, (ellipsoid_symmetry_iff hρ hρ1
-      (Matrix.mem_specialOrthogonalGroup_iff.1 hO).1).1 hE⟩
-  · rintro ⟨hO, hE⟩
-    exact ⟨hO, (ellipsoid_symmetry_iff hρ hρ1
-      (Matrix.mem_specialOrthogonalGroup_iff.1 hO).1).2 hE⟩
+  · rintro ⟨⟨hO, hd⟩, hE⟩
+    obtain ⟨A, hA, B, hB, hAB⟩ := (ellipsoid_symmetry_O hρ hρ1 O).1 ⟨hO, hE⟩
+    have hAB' : O = Matrix.fromBlocks A 0 0 B := hAB
+    rw [hAB', det_block] at hd
+    refine ⟨A, hA, B, hB, ?_, hAB⟩
+    rcases orth_det hA with h1 | h1
+    · left
+      rw [h1, one_mul] at hd
+      exact ⟨h1, hd⟩
+    · right
+      rw [h1] at hd
+      exact ⟨h1, by linarith⟩
+  · rintro ⟨A, hA, B, hB, hd, hAB⟩
+    have h := (ellipsoid_symmetry_O hρ hρ1 O).2 ⟨A, hA, B, hB, hAB⟩
+    have hAB' : O = Matrix.fromBlocks A 0 0 B := hAB
+    refine ⟨⟨h.1, ?_⟩, h.2⟩
+    rw [hAB', det_block]
+    rcases hd with ⟨h1, h2⟩ | ⟨h1, h2⟩
+    · rw [h1, h2, one_mul]
+    · rw [h1, h2, neg_mul_neg, one_mul]
 
 /-! ### Lie 環の段 -/
 
