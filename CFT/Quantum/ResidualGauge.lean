@@ -277,8 +277,13 @@ theorem lie_fam {Ω : ℝ × ℝ → ℝ} (ξ : Fin 4 → E4 → ℝ) {p : E4} (
   have s2 : ∑ k, fam Ω p i k * dd j (ξ k) p = red Ω p * red Ω p * ∑ k, gh p i k * dd j (ξ k) p := by
     rw [Finset.mul_sum]
     exact Finset.sum_congr rfl fun k _ => by unfold fam; ring
+  have t : ∑ k, ξ k p * dd k (fun q => fam Ω q i j) p
+      = 2 * red Ω p * (ξ 0 p * pE Ω (p 0, p 1) + ξ 1 p * pC Ω (p 0, p 1)) * gh p i j
+        + red Ω p * red Ω p * ∑ k, ξ k p * dd k (fun q => gh q i j) p := by
+    rw [Fin.sum_univ_four, Fin.sum_univ_four, D, D, D, D, r0, r1, r2, r3]
+    ring
   unfold lie4
-  rw [s1, s2, Fin.sum_univ_four, Fin.sum_univ_four, D, D, D, D, r0, r1, r2, r3]
+  rw [t, s1, s2]
   ring
 
 /-! ### 分類 -/
@@ -342,7 +347,7 @@ theorem cot_deriv {x : ℝ} (hx : sin x ≠ 0) :
   refine ((hasDerivAt_cos x).mul ((hasDerivAt_sin x).inv hx)).congr_deriv ?_
   have h := sin_sq_add_cos_sq x
   field_simp
-  linear_combination (-1 : ℝ) * h
+  linear_combination (-(sin x ^ 2)) * h
 
 /-- 種類：定理（重）。球面の方向の成分の分類。C, D が範囲の上で C² 級で、C_η = C_χ = D_η = D_χ = 0、
     C_θ が (η, χ) だけの関数、sin²θ·D_θ + C_φ = 0、sin θ·D_φ = sin θ·C_θ − cos θ·C をみたすなら、
@@ -443,7 +448,7 @@ theorem sphere_part {C D : E4 → ℝ} (hC : ContDiffOn ℝ 2 C dom) (hD : ContD
     rw [q1, q2, sin_pi_div_two, cos_pi_div_two, sin_pi_div_four, cos_pi_div_four] at eZ
     have h2 : √2 * √2 = (2 : ℝ) := mul_self_sqrt (by norm_num)
     have e : k * (π / 4 + 1 / 2) = 0 := by
-      linear_combination eC + eZ + (k / 4) * h2
+      linear_combination (-1 : ℝ) * eC - eZ - (k / 4) * h2
     exact (mul_eq_zero.mp e).resolve_right (by positivity)
   subst hk0
   refine ⟨hk, ?_⟩
@@ -553,7 +558,7 @@ theorem standard_hat {ξ : Fin 4 → E4 → ℝ} {a b c α β γ : ℝ} (h : IsS
     (contDiff_const.mul ((contDiff_cos.comp contDiff_fst).mul (contDiff_sin.comp contDiff_snd))).add
       (contDiff_const.mul ((contDiff_sin.comp contDiff_fst).mul (contDiff_sin.comp contDiff_snd)).neg)
   obtain ⟨s1, s2, s3⟩ := span_imp_system cA.contDiffOn cB.contDiffOn
-    ⟨a, b, c, fun η χ _ _ => ⟨rfl, rfl⟩⟩ (p 0, p 1) hq
+    a b c (fun η χ _ _ => ⟨rfl, rfl⟩) (p 0, p 1) hq
   have hdA := red_partials (p := p) ((cA.differentiable (by norm_num)) (p 0, p 1))
   have hdB := red_partials (p := p) ((cB.differentiable (by norm_num)) (p 0, p 1))
   have eA := fun k => dd_congr (f := ξ 0) (g := red fun q => spanA a b c q.1 q.2) (fun q hq => (h q hq).1) hp k
