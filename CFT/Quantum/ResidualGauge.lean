@@ -13,6 +13,7 @@
 -/
 import CFT.Quantum.ConstraintUniqueness
 import CFT.Quantum.ConformalKillingBracket
+import CFT.Quantum.NeckLinearModes
 
 set_option maxHeartbeats 2000000
 
@@ -830,25 +831,186 @@ theorem residual_iff {ξ : Fin 4 → E4 → ℝ} (hξ : ∀ k, ContDiffOn ℝ 2 
       (b * (cos q.1 * cos q.2) + c * -(sin q.1 * cos q.2)) (pE Ω q) (pC Ω q) (Ω q),
       fun p hp i j => residual_action h hp (diff_of_C2 isOpen_strip' hΩ hp.1) i j⟩
 
+/-! ### ゲージ場への作用 -/
+
+/-- ゲージ場 A^a_i の Lie 微分（定義）：(L_ξA)_i = ξ^k ∂_k A_i + A_k ∂_i ξ^k -/
+noncomputable def lieA (a : E4 → Fin 3 → Fin 4 → ℝ) (ξ : Fin 4 → E4 → ℝ) (p : E4) (m : Fin 3) (i : Fin 4) : ℝ :=
+  (∑ k, ξ k p * dd k (fun q => a q m i) p) + ∑ k, a p m k * dd i (ξ k) p
+
+/-- 磁気的なゲージ場 A¹ = W dθ、A² = W sin θ dφ、A³ = cos θ dφ（定義） -/
+noncomputable def gA (W : ℝ × ℝ → ℝ) (p : E4) : Fin 3 → Fin 4 → ℝ :=
+  CFT.YMAnsatz.ymA (red W p) (sin (p 2)) (cos (p 2))
+
+/-- 回転を補うゲージ変換 λ = (0, 0, C_φ/sin θ)、C_φ = −α sin φ + β cos φ（定義） -/
+noncomputable def lam (α β : ℝ) (p : E4) : Fin 3 → ℝ :=
+  ![0, 0, (sin (p 2))⁻¹ * (-(α * sin (p 3)) + β * cos (p 3))]
+
+/-- 計算（中）：標準形の球面の成分の偏微分 -/
+theorem standard_sphere {ξ : Fin 4 → E4 → ℝ} {a b c α β γ : ℝ} (h : IsStandard ξ a b c α β γ) {p : E4} (hp : p ∈ dom)
+    (k : Fin 4) : dd k (ξ 2) p = (-(α * sin (p 3)) + β * cos (p 3)) * (Pi.single k (1 : ℝ) : E4) 3 ∧
+      dd k (ξ 3) p = cos (p 2) * (sin (p 2))⁻¹ * (-(α * cos (p 3) + β * sin (p 3)) * (Pi.single k (1 : ℝ) : E4) 3)
+        + (-(α * sin (p 3)) + β * cos (p 3)) * (-((sin (p 2))⁻¹ * (sin (p 2))⁻¹) * (Pi.single k (1 : ℝ) : E4) 2) ∧
+      dd k (fun q => (sin (q 2))⁻¹ * (-(α * sin (q 3)) + β * cos (q 3))) p
+        = (sin (p 2))⁻¹ * (-(α * cos (p 3) + β * sin (p 3)) * (Pi.single k (1 : ℝ) : E4) 3)
+        + (-(α * sin (p 3)) + β * cos (p 3))
+          * (-(cos (p 2) * ((sin (p 2))⁻¹ * (sin (p 2))⁻¹)) * (Pi.single k (1 : ℝ) : E4) 2) := by
+  have hs : sin (p 2) ≠ 0 := (sin_pos_of_pos_of_lt_pi hp.2.1 hp.2.2).ne'
+  have cs : dd k (fun q : E4 => α * cos (q 3) + β * sin (q 3)) p
+        = (-(α * sin (p 3)) + β * cos (p 3)) * (Pi.single k (1 : ℝ) : E4) 3 :=
+    (dd_coord (g := fun x => α * cos x + β * sin x) 3 k
+      ((((hasDerivAt_cos (p 3)).const_mul α).add ((hasDerivAt_sin (p 3)).const_mul β)).congr_deriv (by ring))).2
+  obtain ⟨c1, c2⟩ := dd_coord (g := fun x => -(α * sin x) + β * cos x) (d := -(α * cos (p 3) + β * sin (p 3))) 3 k
+      ((((hasDerivAt_sin (p 3)).const_mul α).neg.add ((hasDerivAt_cos (p 3)).const_mul β)).congr_deriv (by ring))
+  obtain ⟨ct1, ct2⟩ := dd_coord 2 k (cot_deriv hs)
+  obtain ⟨i1, i2⟩ := dd_coord (g := fun x => (sin x)⁻¹) (d := -(cos (p 2) * ((sin (p 2))⁻¹ * (sin (p 2))⁻¹))) 2 k
+    (((hasDerivAt_sin (p 2)).inv hs).congr_deriv (by ring))
+  refine ⟨(dd_congr (fun q hq => (h q hq).2.2.1) hp k).trans cs, ?_, ?_⟩
+  · rw [dd_congr (fun q hq => (h q hq).2.2.2) hp k, dd_add (differentiableAt_const γ) (ct1.mul c1), dd_const,
+      dd_mul ct1 c1, ct2, c2, zero_add]
+  · rw [dd_mul i1 c1, i2, c2]
+
+/-- 種類：定理（重）。残る座標変換のゲージ場への作用：L_ξA[W] は、W を δW = ξ(W) だけ動かす変化と、
+    ゲージ変換 D_Aλ = ∂λ + [A, λ] の和。λ は球面の回転だけから出る（α = β = 0 なら λ = 0） -/
+theorem gauge_action {ξ : Fin 4 → E4 → ℝ} {a b c α β γ : ℝ} (h : IsStandard ξ a b c α β γ) {W : ℝ × ℝ → ℝ}
+    {p : E4} (hp : p ∈ dom) (hW : DifferentiableAt ℝ W (p 0, p 1)) (m : Fin 3) (i : Fin 4) :
+    lieA (gA W) ξ p m i
+      = ![![0, 0, deltaW (spanA a b c (p 0) (p 1)) (spanB b c (p 0) (p 1)) (pE W (p 0, p 1)) (pC W (p 0, p 1)), 0],
+          ![0, 0, 0, deltaW (spanA a b c (p 0) (p 1)) (spanB b c (p 0) (p 1)) (pE W (p 0, p 1)) (pC W (p 0, p 1))
+            * sin (p 2)], ![0, 0, 0, 0]] m i
+        + (dd i (fun q => lam α β q m) p + ∑ d, ∑ e, CFT.YMAnsatz.eps m d e * gA W p d i * lam α β p e) := by
+  have hs : sin (p 2) ≠ 0 := (sin_pos_of_pos_of_lt_pi hp.2.1 hp.2.2).ne'
+  have hi : sin (p 2) * (sin (p 2))⁻¹ = 1 := mul_inv_cancel₀ hs
+  have hx := sin_sq_add_cos_sq (p 2)
+  have dr := (red_diff hW 0).1
+  obtain ⟨r0, r1, r2, r3⟩ := red_partials hW
+  have ds := fun k => dd_coord 2 k (hasDerivAt_sin (p 2))
+  have dc := fun k => dd_coord 2 k (hasDerivAt_cos (p 2))
+  -- ゲージ場の成分の偏微分
+  have DA : ∀ k, dd k (fun q => gA W q m i) p
+      = CFT.YMAnsatz.ymdA (red W p) (pE W (p 0, p 1)) (pC W (p 0, p 1)) (sin (p 2)) (cos (p 2)) k m i := by
+    have z : ∀ k, dd k (fun _ : E4 => (0 : ℝ)) p = 0 := fun k => dd_const 0 p k
+    have q1 : ∀ k, dd k (red W) p = ![pE W (p 0, p 1), pC W (p 0, p 1), 0, 0] k := fun k => by
+      fin_cases k
+      · exact r0
+      · exact r1
+      · exact r2
+      · exact r3
+    have q2 : ∀ k, dd k (fun q => red W q * sin (q 2)) p
+        = ![pE W (p 0, p 1) * sin (p 2), pC W (p 0, p 1) * sin (p 2), red W p * cos (p 2), 0] k := fun k => by
+      rw [dd_mul dr (ds k).1, (ds k).2, q1]
+      fin_cases k
+      · show red W p * (cos (p 2) * (Pi.single 0 (1 : ℝ) : E4) 2) + sin (p 2) * pE W (p 0, p 1) = _
+        rw [Pi.single_eq_of_ne (by decide)]
+        show _ = pE W (p 0, p 1) * sin (p 2); ring
+      · show red W p * (cos (p 2) * (Pi.single 1 (1 : ℝ) : E4) 2) + sin (p 2) * pC W (p 0, p 1) = _
+        rw [Pi.single_eq_of_ne (by decide)]
+        show _ = pC W (p 0, p 1) * sin (p 2); ring
+      · show red W p * (cos (p 2) * (Pi.single 2 (1 : ℝ) : E4) 2) + sin (p 2) * 0 = _
+        rw [Pi.single_eq_same]
+        show _ = red W p * cos (p 2); ring
+      · show red W p * (cos (p 2) * (Pi.single 3 (1 : ℝ) : E4) 2) + sin (p 2) * 0 = _
+        rw [Pi.single_eq_of_ne (by decide)]
+        show _ = (0 : ℝ); ring
+    have q3 : ∀ k, dd k (fun q : E4 => cos (q 2)) p = ![0, 0, -sin (p 2), 0] k := fun k => by
+      rw [(dc k).2]
+      fin_cases k
+      · show -sin (p 2) * (Pi.single 0 (1 : ℝ) : E4) 2 = 0; rw [Pi.single_eq_of_ne (by decide)]; ring
+      · show -sin (p 2) * (Pi.single 1 (1 : ℝ) : E4) 2 = 0; rw [Pi.single_eq_of_ne (by decide)]; ring
+      · show -sin (p 2) * (Pi.single 2 (1 : ℝ) : E4) 2 = -sin (p 2); rw [Pi.single_eq_same]; ring
+      · show -sin (p 2) * (Pi.single 3 (1 : ℝ) : E4) 2 = 0; rw [Pi.single_eq_of_ne (by decide)]; ring
+    intro k
+    fin_cases m <;> fin_cases i <;>
+      first
+      | exact (z k).trans (by fin_cases k <;> rfl)
+      | exact (q1 k).trans (by fin_cases k <;> rfl)
+      | exact (q2 k).trans (by fin_cases k <;> rfl)
+      | exact (q3 k).trans (by fin_cases k <;> rfl)
+  have L0 : dd i (fun _ : E4 => (0 : ℝ)) p = 0 := dd_const 0 p i
+  obtain ⟨eC, eD, eL⟩ := standard_sphere h hp i
+  unfold lieA
+  rw [Fin.sum_univ_four, DA, DA, DA, DA, Fin.sum_univ_four]
+  rw [(h p hp).1, (h p hp).2.1, (h p hp).2.2.1, eC, eD]
+  generalize ξ 3 p = X3
+  generalize dd i (ξ 0) p = Y0
+  generalize dd i (ξ 1) p = Y1
+  generalize spanA a b c (p 0) (p 1) = A0
+  generalize spanB b c (p 0) (p 1) = B0
+  generalize hWe : pE W (p 0, p 1) = We
+  generalize hWc : pC W (p 0, p 1) = Wc
+  have gv : gA W p = CFT.YMAnsatz.ymA (red W p) (sin (p 2)) (cos (p 2)) := rfl
+  have lv : lam α β p = ![0, 0, (sin (p 2))⁻¹ * (-(α * sin (p 3)) + β * cos (p 3))] := rfl
+  have l0 : dd i (fun q => lam α β q 0) p = 0 := L0
+  have l1 : dd i (fun q => lam α β q 1) p = 0 := L0
+  have l2 := eL
+  rw [gv, lv]
+  generalize (sin (p 2))⁻¹ = j at hi l2 ⊢
+  generalize red W p = w
+  generalize sin (p 2) = u at hi hx ⊢
+  generalize cos (p 2) = v at hx l2 ⊢
+  generalize hCp : -(α * sin (p 3)) + β * cos (p 3) = P at l2 ⊢
+  generalize hC : α * cos (p 3) + β * sin (p 3) = Q at l2 ⊢
+  fin_cases m
+  · show _ = _ + (dd i (fun q => lam α β q 0) p + _)
+    rw [l0]
+    fin_cases i <;> simp [CFT.YMAnsatz.ymdA, CFT.YMAnsatz.ymA, CFT.YMAnsatz.eps, Fin.sum_univ_three, deltaW]
+    linear_combination (-(w * P)) * hi
+  · show _ = _ + (dd i (fun q => lam α β q 1) p + _)
+    rw [l1]
+    fin_cases i <;> simp [CFT.YMAnsatz.ymdA, CFT.YMAnsatz.ymA, CFT.YMAnsatz.eps, Fin.sum_univ_three, deltaW]
+    · linear_combination (-(w * P * j)) * hi
+    · linear_combination (-(w * v * Q)) * hi
+  · have l2' : dd i (fun q => lam α β q 2) p = _ := l2
+    show _ = _ + (dd i (fun q => lam α β q 2) p + _)
+    rw [l2']
+    fin_cases i <;> simp [CFT.YMAnsatz.ymdA, CFT.YMAnsatz.ymA, CFT.YMAnsatz.eps, Fin.sum_univ_three, deltaW]
+    · ring
+    · linear_combination (Q * u) * hi - Q * j * hx
+
+/-- 種類：定理。三つの共形 Killing ベクトルは一次独立（帯の上で aξ₀ + bξ₁ + cξ₂ = 0 なら a = b = c = 0） -/
+theorem span_independent {a b c : ℝ} (h : ∀ η χ : ℝ, 0 < χ → χ < π → spanA a b c η χ = 0 ∧ spanB b c η χ = 0) :
+    a = 0 ∧ b = 0 ∧ c = 0 := by
+  have hpi := pi_pos
+  have h1 : 0 < π / 2 := by linarith
+  have h2 : π / 2 < π := by linarith
+  have a1 := (h 0 (π / 2) h1 h2).1
+  have b1 := (h 0 (π / 2) h1 h2).2
+  have c1 := (h (π / 2) (π / 2) h1 h2).2
+  unfold spanA at a1
+  unfold spanB at b1 c1
+  rw [cos_pi_div_two] at a1
+  rw [cos_zero, sin_zero, sin_pi_div_two] at b1
+  rw [cos_pi_div_two, sin_pi_div_two] at c1
+  exact ⟨by linarith, by linarith, by linarith⟩
+
 /-! ### 見出し -/
 
 /-- 種類：組立て定理（α-XV.6 の見出し）。
     (1) 共形平坦・球対称な計量の族 {Ω²ĝ} に残る無限小の座標変換は、三つの共形 Killing ベクトルの線形結合と
-        球面の回転。Ω を動かすのは前の三つだけで、回転は族のどの計量も変えない。
-    (2) 三つの交換関係は [ξ₀, ξ₁] = ξ₂、[ξ₀, ξ₂] = −ξ₁、[ξ₁, ξ₂] = −ξ₀。
-    (3) この関係をもつ Lie 環の中心拡大は分裂する。
+        球面の回転。Ω には δΩ = AΩ_η + BΩ_χ + φΩ、W には δW = AW_η + BW_χ（ゲージ変換を除いて）と作用し、
+        回転はどちらも変えない。三つは一次独立。
+    (2) 三つの交換関係は [ξ₀, ξ₁] = ξ₂、[ξ₀, ξ₂] = −ξ₁、[ξ₁, ξ₂] = −ξ₀ で、sl(2,ℝ) の基底 K₀, K₁, K₂ と同じ。
+    (3) sl(2,ℝ) の中心拡大は分裂する（外部の定理は使わない）。
     (4) Einstein–Yang–Mills の解では Ω が W² を決め、W ≠ 0 の連結な所では W は符号を除いて決まる。
         W → −W は解を解に移す。Einstein 方程式（拘束 M, N_±）だけでは W² は決まらない。
-    (5) 帽子のまわりの線形化した方程式の C² 級の解は、(1) の三つの生成子の作用だけ（局所の自由度は残らない）。
-    仮定：ℓ ≠ 0、場とベクトル場は C² 級、(4) は Ω ≠ 0 -/
+    (5) 帽子のまわりの線形化した方程式の C² 級の解は、(1) の三つの生成子の作用だけ。
+    (6) 首のまわりでは、そうならない：Ω を動かさず w が w_ηη − w_χχ = w/sin²χ をみたせば線形化した方程式の解で、
+        帯の全体で C² 級の 0 でない解がある。首は三つの生成子で動かない（XV.7）ので、これはゲージの方向ではない。
+    仮定：ℓ ≠ 0、場とベクトル場は C² 級、(4) は帯の中の開集合 U の上で Ω ≠ 0（帽子は |η| < π/2、首は帯の全体） -/
 theorem xv6_headline {l : ℝ} (hl : l ≠ 0) :
     (∀ ξ : Fin 4 → E4 → ℝ, (∀ k, ContDiffOn ℝ 2 (ξ k) dom) →
       (IsResidual ξ ↔ ∃ a b c α β γ : ℝ, IsStandard ξ a b c α β γ)) ∧
-    (∀ (ξ : Fin 4 → E4 → ℝ) (a b c α β γ : ℝ), IsStandard ξ a b c α β γ → ∀ Ω : ℝ × ℝ → ℝ, ContDiffOn ℝ 2 Ω strip →
-      ∀ p ∈ dom, ∀ i j, lie4 (fam Ω) ξ p i j
+    (∀ (ξ : Fin 4 → E4 → ℝ) (a b c α β γ : ℝ), IsStandard ξ a b c α β γ → ∀ Ω W : ℝ × ℝ → ℝ,
+      ContDiffOn ℝ 2 Ω strip → ContDiffOn ℝ 2 W strip → ∀ p ∈ dom,
+      (∀ i j, lie4 (fam Ω) ξ p i j
         = 2 * red Ω p * deltaOmega (spanA a b c (p 0) (p 1)) (spanB b c (p 0) (p 1))
           (b * (cos (p 0) * cos (p 1)) + c * -(sin (p 0) * cos (p 1))) (pE Ω (p 0, p 1)) (pC Ω (p 0, p 1))
           (Ω (p 0, p 1)) * gh p i j) ∧
+      ∀ m i, lieA (gA W) ξ p m i
+        = ![![0, 0, deltaW (spanA a b c (p 0) (p 1)) (spanB b c (p 0) (p 1)) (pE W (p 0, p 1)) (pC W (p 0, p 1)), 0],
+            ![0, 0, 0, deltaW (spanA a b c (p 0) (p 1)) (spanB b c (p 0) (p 1)) (pE W (p 0, p 1)) (pC W (p 0, p 1))
+              * sin (p 2)], ![0, 0, 0, 0]] m i
+          + (dd i (fun q => lam α β q m) p + ∑ d, ∑ e, CFT.YMAnsatz.eps m d e * gA W p d i * lam α β p e)) ∧
+    (∀ a b c : ℝ, (∀ η χ : ℝ, 0 < χ → χ < π → spanA a b c η χ = 0 ∧ spanB b c η χ = 0) → a = 0 ∧ b = 0 ∧ c = 0) ∧
     (∀ η χ : ℝ, ((CFT.ConformalKilling.bracket CFT.ConformalKilling.xiEta CFT.ConformalKilling.xi1).1 η χ
           = CFT.ConformalKilling.xi2.1 η χ ∧
         (CFT.ConformalKilling.bracket CFT.ConformalKilling.xiEta CFT.ConformalKilling.xi1).2 η χ
@@ -861,29 +1023,36 @@ theorem xv6_headline {l : ℝ} (hl : l ≠ 0) :
           = -(CFT.ConformalKilling.xiEta.1 η χ) ∧
         (CFT.ConformalKilling.bracket CFT.ConformalKilling.xi1 CFT.ConformalKilling.xi2).2 η χ
           = -(CFT.ConformalKilling.xiEta.2 η χ))) ∧
-    (∀ {E G : Type} [LieRing E] [LieAlgebra ℝ E] [LieRing G] [LieAlgebra ℝ G] (pr : E →ₗ⁅ℝ⁆ G),
-      Function.Surjective pr → (∀ c : E, pr c = 0 → ∀ y : E, ⁅c, y⁆ = 0) → ∀ x0 x1 x2 : G,
-      ⁅x0, x1⁆ = x2 → ⁅x0, x2⁆ = -x1 → ⁅x1, x2⁆ = -x0 →
-      ∃ y0 y1 y2 : E, pr y0 = x0 ∧ pr y1 = x1 ∧ pr y2 = x2 ∧
-        ⁅y0, y1⁆ = y2 ∧ ⁅y0, y2⁆ = -y1 ∧ ⁅y1, y2⁆ = -y0) ∧
-    (∀ Ω W1 W2 : ℝ × ℝ → ℝ, ContDiffOn ℝ 2 Ω strip → (∀ p ∈ strip, Ω p ≠ 0) → ContDiffOn ℝ 2 W1 strip →
-      ContDiffOn ℝ 2 W2 strip → SolvesEym l Ω W1 →
-      SolvesEym l Ω (fun q => -W1 q) ∧ (SolvesEym l Ω W2 → (∀ p ∈ strip, W1 p ^ 2 = W2 p ^ 2) ∧
-        ∀ S : Set (ℝ × ℝ), IsPreconnected S → S ⊆ strip → (∀ p ∈ S, W1 p ≠ 0) →
+    (⁅slBasis 0, slBasis 1⁆ = slBasis 2 ∧ ⁅slBasis 0, slBasis 2⁆ = -slBasis 1 ∧
+      ⁅slBasis 1, slBasis 2⁆ = -slBasis 0) ∧
+    (∀ {E : Type} [LieRing E] [LieAlgebra ℝ E] (pr : E →ₗ⁅ℝ⁆ Sl2), Function.Surjective pr →
+      (∀ c : E, pr c = 0 → ∀ y : E, ⁅c, y⁆ = 0) → ∃ σ : Sl2 →ₗ⁅ℝ⁆ E, ∀ g, pr (σ g) = g) ∧
+    (∀ U : Set (ℝ × ℝ), IsOpen U → U ⊆ strip → ∀ Ω W1 W2 : ℝ × ℝ → ℝ, ContDiffOn ℝ 2 Ω U → (∀ p ∈ U, Ω p ≠ 0) →
+      ContDiffOn ℝ 2 W1 U → ContDiffOn ℝ 2 W2 U → SolvesEym U l Ω W1 →
+      SolvesEym U l Ω (fun q => -W1 q) ∧ (SolvesEym U l Ω W2 → (∀ p ∈ U, W1 p ^ 2 = W2 p ^ 2) ∧
+        ∀ S : Set (ℝ × ℝ), IsPreconnected S → S ⊆ U → (∀ p ∈ S, W1 p ≠ 0) →
           (∀ p ∈ S, W2 p = W1 p) ∨ ∀ p ∈ S, W2 p = -W1 p)) ∧
+    (SolvesEym capDom l (fun q => l * cos q.1) (fun q => cos q.2) ∧ SolvesEym strip l (neckO l) (fun _ => 0)) ∧
     (∃ (Ω : ℝ × ℝ → ℝ) (w1 w2 : ℝ), w1 ^ 2 ≠ w2 ^ 2 ∧ (∀ p ∈ strip, Ω p ≠ 0) ∧
       ∀ p ∈ strip, ∀ θ : ℝ, sin θ ≠ 0 → EymFull l Ω (fun _ => w1) p θ ∧ EymFull l Ω (fun _ => w2) p θ) ∧
     (∀ f w : ℝ × ℝ → ℝ, ContDiffOn ℝ 2 f capDom → ContDiffOn ℝ 2 w capDom → (IsLinearSolution l f w ↔
       ∃ a b g : ℝ, ∀ η χ : ℝ, ((η, χ) : ℝ × ℝ) ∈ capDom →
         l * f (η, χ) = deltaOmega (spanA a b g η χ) (spanB b g η χ)
           (b * (cos η * cos χ) + g * -(sin η * cos χ)) (-(l * sin η)) 0 (l * cos η) ∧
-        w (η, χ) = deltaW (spanA a b g η χ) (spanB b g η χ) 0 (-sin χ))) := by
+        w (η, χ) = deltaW (spanA a b g η χ) (spanB b g η χ) 0 (-sin χ))) ∧
+    (∃ w : ℝ × ℝ → ℝ, ContDiffOn ℝ 2 w strip ∧ (∃ p ∈ strip, w p ≠ 0) ∧ ∀ p ∈ strip,
+      (∀ θ : ℝ, sin θ ≠ 0 → ∀ i j, HasDerivAt (fun ε => eymRes l (neckO l) (fun q => ε * w q) p θ i j) 0 0) ∧
+        HasDerivAt (fun ε => wRes (fun q => ε * w q) p) 0 0) := by
   refine ⟨fun ξ h => residual_iff h,
-    fun ξ a b c α β γ h Ω hΩ p hp i j => residual_action h hp (diff_of_C2 isOpen_strip' hΩ hp.1) i j,
-    CFT.ConformalKilling.sl2_bracket_relations,
-    fun pr hs hk x0 x1 x2 h01 h02 h12 => central_extension_lift pr hs hk h01 h02 h12,
-    fun Ω W1 W2 hΩ hne c1 c2 h1 => ⟨solves_neg hΩ hne h1, fun h2 => ⟨w_sq_unique hl hΩ hne c1 c2 h1 h2,
-      fun S hS hSs h0 => w_unique_up_to_sign hl hΩ hne c1 c2 h1 h2 hS hSs h0⟩⟩, ?_, (x11_headline l hl).2.2.2⟩
+    fun ξ a b c α β γ h Ω W hΩ hW p hp => ⟨fun i j => residual_action h hp (diff_of_C2 isOpen_strip' hΩ hp.1) i j,
+      fun m i => gauge_action h hp (diff_of_C2 isOpen_strip' hW hp.1) m i⟩,
+    fun a b c h => span_independent h,
+    CFT.ConformalKilling.sl2_bracket_relations, slBasis_brackets,
+    fun pr hs hk => sl2_central_extension_splits pr hs hk,
+    fun U hU hUs Ω W1 W2 hΩ hne c1 c2 h1 => ⟨solves_neg hU hUs hΩ hne h1,
+      fun h2 => ⟨w_sq_unique hU hUs hl hΩ hne c1 c2 h1 h2,
+        fun S hS hSs h0 => w_unique_up_to_sign hU hUs hl hΩ hne c1 c2 h1 h2 hS hSs h0⟩⟩,
+    ⟨(cap_solves hl).1, neck_solves hl⟩, ?_, (x11_headline l hl).2.2.2, neck_not_rigid hl⟩
   obtain ⟨h, h1, h2, h3, -⟩ := constraints_not_enough hl
   have hk : (3 / 4 : ℝ) ≠ 0 := by norm_num
   exact ⟨neckO (l * (3 / 4)), 1 / 2, √7 / 2, h3,
