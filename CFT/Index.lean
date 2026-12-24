@@ -1641,13 +1641,13 @@ alias XIV_6_throat_mode := CFT.Smooth.throat_mode
 /-- XIV.6(ダンベル、数値、旧:完(外)):BM 列の量子化:1 − M_n ∝ e^{−πn/√3}(比 6.13、n = 8 まで)、喉の長さは 1 段ごとに π/√3 ℓ ずつ伸び、喉の中の節の間隔は 2π/√3 ℓ(数値と XIV.5 の線形解析が一致)。運動学:首。作用:EYM。力学:首の長さが n で量子化される -/
 alias XIV_6_bf_violation := CFT.Smooth.bf_violation
 
-/-- XIV.7(ダンベル、部（推論欠落）、旧:完):二つの n は別物:量子の n は sl(2,ℝ) の離散系列(実のウェイト h、Casimir h(h − 1) ≥ −1/4)の準位。古典の n(YM の節の数)は首の W の Casimir −1(主系列、Δ = ½ ± i√3/2)の対数周期の節で、間隔は 2π/√3。Casimir −1 は離散系列に現れない。運動学:首。作用:—。力学:二つの n は別の種類の表現に属する -/
+/-- XIV.7（ダンベル、完（連言））の旧い部品。代表定理は `CFT.TwoN.xiv7_headline`・`CFT.TwoN.xiv7_full` -/
 alias XIV_7_oc_discrete_casimir := CFT.OC.oc_discrete_casimir
 
-/-- XIV.7(ダンベル、部（推論欠落）、旧:完):二つの n は別物:量子の n は sl(2,ℝ) の離散系列(実のウェイト h、Casimir h(h − 1) ≥ −1/4)の準位。古典の n(YM の節の数)は首の W の Casimir −1(主系列、Δ = ½ ± i√3/2)の対数周期の節で、間隔は 2π/√3。Casimir −1 は離散系列に現れない。運動学:首。作用:—。力学:二つの n は別の種類の表現に属する -/
+/-- XIV.7（ダンベル、完（連言））の旧い部品。代表定理は `CFT.TwoN.xiv7_headline`・`CFT.TwoN.xiv7_full` -/
 alias XIV_7_oc_principal := CFT.OC.oc_principal
 
-/-- XIV.7(ダンベル、部（推論欠落）、旧:完):二つの n は別物:量子の n は sl(2,ℝ) の離散系列(実のウェイト h、Casimir h(h − 1) ≥ −1/4)の準位。古典の n(YM の節の数)は首の W の Casimir −1(主系列、Δ = ½ ± i√3/2)の対数周期の節で、間隔は 2π/√3。Casimir −1 は離散系列に現れない。運動学:首。作用:—。力学:二つの n は別の種類の表現に属する -/
+/-- XIV.7（ダンベル、完（連言））の旧い部品。代表定理は `CFT.TwoN.xiv7_headline`・`CFT.TwoN.xiv7_full` -/
 alias XIV_7_oc_node_spacing := CFT.OC.oc_node_spacing
 
 /-- XIV.8(ダンベル、部（推論欠落）、旧:完):帽子と首の倍率の足し算 Ω = A cos η + B/sin u(AB ≠ 0)は、どの時間帯でも EYM の解にならない:kl 成分から (1 − W²)² = A²S⁴ + 2ABcS + B²、これを微分した式と N₊ − N₋ を合わせると √D の 3 次式になり、開集合の上では成り立たない(定理)。AB cos η > 0 の極の近くではヌルエネルギー条件も破る。運動学:静的宇宙の上の Ω の重ね合わせ。作用:EYM。力学:否定的(定理):Ω の方程式は線形でも、拘束が重ね合わせを禁じる -/
@@ -2336,7 +2336,7 @@ alias IX_29_ix29_general_energy_temperature := CFT.ConvexWzwDensity.ix29_general
 /-- XI.8(部（推論欠落）):代表定理 `CFT.WgcCasimirDirac.xi8_electric_magnetic_wgc_iff`。留保:WGC と Festina Lente は外部の予想、安定条件の導出と宇宙定数の形の同定が入力 -/
 alias XI_8_xi8_electric_magnetic_wgc_iff := CFT.WgcCasimirDirac.xi8_electric_magnetic_wgc_iff
 
-/-- XIV.7(部（推論欠落）):代表定理 `CFT.WgcCasimirDirac.xiv7_casimir_ranges_meet_only_at_boundary`。留保:離散系列・主系列への所属の同定が型外 -/
+/-- XIV.7（完（連言））の部品：二種類の表現の Casimir の範囲は −1/4 だけで出会う。代表定理は `CFT.TwoN.xiv7_headline`・`CFT.TwoN.xiv7_full` -/
 alias XIV_7_xiv7_casimir_ranges_meet_only_at_boundary := CFT.WgcCasimirDirac.xiv7_casimir_ranges_meet_only_at_boundary
 
 /-- XV.27(部（推論欠落）):代表定理 `CFT.WgcCasimirDirac.xv27_tau_coefficient_unique`。留保:4次元から2次元作用への縮約の同定が型外 -/
