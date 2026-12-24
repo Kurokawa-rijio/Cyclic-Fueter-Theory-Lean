@@ -68,6 +68,7 @@ theorem radI_hasFDerivAt {E F : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     have h4 : |t ^ (k + 1)| ≤ 1 := by
       rw [abs_of_pos (pow_pos ht.1 _)]
       exact pow_le_one₀ ht.1.le ht.2
+    show ‖t ^ (k + 1) • _root_.fderiv ℝ f (t • y)‖ ≤ C
     rw [norm_smul, Real.norm_eq_abs]
     calc |t ^ (k + 1)| * ‖_root_.fderiv ℝ f (t • y)‖ ≤ 1 * ‖_root_.fderiv ℝ f (t • y)‖ :=
           mul_le_mul_of_nonneg_right h4 (norm_nonneg _)
@@ -126,7 +127,7 @@ def D3 : Submodule ℂ (E3 → ℂ) where
   carrier := {f | Sm f ∧ HasCompactSupport f}
   zero_mem' := ⟨fun _ => contDiff_const, HasCompactSupport.zero⟩
   add_mem' := fun hf hg => ⟨fun n => (hf.1 n).add (hg.1 n), hf.2.add hg.2⟩
-  smul_mem' := fun c f hf => ⟨fun n => contDiff_const.smul (hf.1 n), hf.2.smul_left (f := fun _ => c)⟩
+  smul_mem' := fun c f hf => ⟨fun n => (contDiff_const (c := c)).mul (hf.1 n), HasCompactSupport.mul_left (f := fun _ => c) hf.2⟩
 
 theorem coord_smooth (i : Fin 3) : Sm fun x : E3 => ((x i : ℝ) : ℂ) := fun _ =>
   Complex.ofRealCLM.contDiff.comp (EuclideanSpace.proj (𝕜 := ℝ) i).contDiff

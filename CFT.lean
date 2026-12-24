@@ -289,6 +289,7 @@ import CFT.Quantum.CapLinearClassification
 import CFT.Quantum.CapLinearizedEquations
 import CFT.Quantum.CapOrbitGroup
 import CFT.Quantum.CapOrbitSolutions
+import CFT.Quantum.CapPhaseGauge
 import CFT.Quantum.CapPhaseSpace
 import CFT.Quantum.ClaimAssemblyXV5To9
 import CFT.Quantum.ClosedUniverseSinglets
