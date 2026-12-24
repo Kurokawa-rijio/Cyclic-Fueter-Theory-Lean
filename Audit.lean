@@ -58,6 +58,7 @@ import CFT.Foundations.ClassicalMechanicsLaws
 import CFT.Foundations.CliffordDiracInputs
 import CFT.Foundations.ClosedMassInversionEntry
 import CFT.Foundations.ConfiningGreen
+import CFT.Foundations.ConfiningOperator
 import CFT.Foundations.ContinuumFieldLaws
 import CFT.Foundations.ContractedBianchiNormal
 import CFT.Foundations.CurvatureJetAlgebra
@@ -1677,6 +1678,26 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.LinearOde.Dec.cont
 #print axioms CFT.LinearOde.one_add_sq_le_cosh_sq
 #print axioms CFT.LinearOde.green_sq_le
+#print axioms CFT.LinearOde.Conf.one_le
+#print axioms CFT.LinearOde.gr_cont
+#print axioms CFT.LinearOde.lor_int
+#print axioms CFT.LinearOde.gr_mem
+#print axioms CFT.LinearOde.l2_norm_sq
+#print axioms CFT.LinearOde.gk_norm
+#print axioms CFT.LinearOde.gk_cont
+#print axioms CFT.LinearOde.gk_mem
+#print axioms CFT.LinearOde.gT_compact
+#print axioms CFT.LinearOde.inner_gk
+#print axioms CFT.LinearOde.gT_apply
+#print axioms CFT.LinearOde.gr_mul_int
+#print axioms CFT.LinearOde.gT_symm
+#print axioms CFT.LinearOde.green_left
+#print axioms CFT.LinearOde.green_right
+#print axioms CFT.LinearOde.green_inverse
+#print axioms CFT.LinearOde.gT_injective
+#print axioms CFT.LinearOde.memℒp_left
+#print axioms CFT.LinearOde.memℒp_right
+#print axioms CFT.LinearOde.eigen_regular
 #print axioms CFT.Continuum.d_half'
 #print axioms CFT.Continuum.navier_stokes
 #print axioms CFT.Continuum.bernoulli
