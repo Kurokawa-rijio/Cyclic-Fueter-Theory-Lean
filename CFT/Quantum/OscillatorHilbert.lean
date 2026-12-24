@@ -12,7 +12,7 @@ set_option maxHeartbeats 3000000
 
 open MeasureTheory Polynomial
 
-namespace CFT.TwoN.Osc
+namespace CFT.TwoN.Osc -- 再
 
 variable {M : ℝ}
 

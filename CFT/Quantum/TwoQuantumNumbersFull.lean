@@ -310,14 +310,16 @@ theorem minusOne_principal (h : UnitaryRep ip H E F) {v : V} (hv : v ≠ 0) {k :
       intro x y
       refine @Finsupp.induction_linear _ _ _ (fun x => ip (Finsupp.linearCombination ℂ (seqZ E F k v) x)
         (Finsupp.linearCombination ℂ (seqZ E F k v) y) = ip v v * fip x y) x ?_ ?_ ?_
-      · rw [map_zero, l0, fip_zero_left, mul_zero]
+      · beta_reduce
+        rw [map_zero, l0, fip_zero_left, mul_zero]
       · intro f g hf hg
         rw [map_add, ip_add_left h, hf, hg, fip_add_left, mul_add]
       · intro a c
         refine @Finsupp.induction_linear _ _ _ (fun y => ip (Finsupp.linearCombination ℂ (seqZ E F k v)
           (Finsupp.single a c)) (Finsupp.linearCombination ℂ (seqZ E F k v) y)
             = ip v v * fip (Finsupp.single a c) y) y ?_ ?_ ?_
-        · rw [map_zero, r0, fip_zero_right, mul_zero]
+        · beta_reduce
+          rw [map_zero, r0, fip_zero_right, mul_zero]
         · intro f g hf hg
           rw [map_add, h.add_right, hf, hg, fip_add_right, mul_add]
         · intro b d
@@ -420,7 +422,7 @@ theorem static_weight :
     ring
   · rw [(hD x).1, (hD x).2]
     push_cast
-    linear_combination (-(om : ℂ) * u2 (x 1)) * Complex.I_sq
+    linear_combination ((om : ℂ) * u2 (x 1)) * Complex.I_sq
   · have hd : ∀ g : ℝ → ℝ, (∀ k : ℕ, ContDiff ℝ k g) →
         (∀ k : ℕ, ContDiff ℝ k (deriv g)) ∧ ∀ s, HasDerivAt g (deriv g s) s := by
       intro g hg
