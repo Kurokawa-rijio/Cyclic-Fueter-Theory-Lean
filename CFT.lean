@@ -55,6 +55,7 @@ import CFT.Foundations.ClassicalMechanicsLaws
 import CFT.Foundations.CliffordDiracInputs
 import CFT.Foundations.ClosedMassInversionEntry
 import CFT.Foundations.CompactSpectral
+import CFT.Foundations.ConfiningDomain
 import CFT.Foundations.ConfiningGreen
 import CFT.Foundations.ConfiningOperator
 import CFT.Foundations.ConfiningSpectrum

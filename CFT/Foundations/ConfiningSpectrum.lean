@@ -154,7 +154,7 @@ theorem confining_spectrum (hq : Conf q) : ∃ (S : Set ℝ) (φ : S → ℝ →
   -- 単位ベクトル
   have hv : ∀ c : S, ∃ v : L2R, ‖v‖ = 1 ∧ gT hq h v = (1 / (c : ℝ)) • v := by
     rintro ⟨c, hc, v, hv, he⟩
-    refine ⟨‖v‖⁻¹ • v, norm_smul_inv_norm' hv, ?_⟩
+    refine ⟨‖v‖⁻¹ • v, by rw [norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ (norm_ne_zero_iff.2 hv)], ?_⟩
     rw [_root_.map_smul, he, smul_comm]
   choose e he1 he2 using hv
   have hF : ∀ c : S, ∃ F F' : ℝ → ℝ, IsSol (fun x => q x - c) F F' ∧ (e c : ℝ → ℝ) =ᵐ[volume] F := by
