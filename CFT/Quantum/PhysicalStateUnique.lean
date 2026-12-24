@@ -14,6 +14,7 @@ import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 
 set_option maxHeartbeats 3000000
+set_option synthInstance.maxHeartbeats 400000
 
 open MeasureTheory Set Metric
 open scoped FourierTransform
@@ -78,7 +79,7 @@ theorem radI_hasFDerivAt {E F : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     have h2 := ((dd (t • y)).hasFDerivAt.comp y h1).const_smul (t ^ k)
     refine h2.congr_fderiv ?_
     ext v
-    simp only [ContinuousLinearMap.smul_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply, map_smul,
+    simp only [ContinuousLinearMap.smul_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply, _root_.map_smul,
       smul_smul, pow_succ]
 
 /-- 補題（重）：`radI` は何回でも微分できる -/
