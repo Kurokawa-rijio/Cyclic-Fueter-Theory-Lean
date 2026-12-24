@@ -209,43 +209,44 @@ theorem hasDerivAt_rotF (u v : V N) (t : ℝ) (x : V N) :
   exact (h1.const_add x).add h2
 
 /-- 補題（軽）：内積は連続 -/
-theorem continuous_ip (u : V N) : Continuous fun p : ℝ × V N => ip u p.2 := continuous_const.inner continuous_snd
+theorem continuous_ip {X : Type*} [TopologicalSpace X] (u : V N) {y : X → V N} (hy : Continuous y) :
+    Continuous fun q => ip u (y q) := continuous_const.inner hy
 
 /-- 補題（中）：回転は (t, x) について連続 -/
-theorem continuous_rotF (u v : V N) : Continuous fun p : ℝ × V N => rotF u v p.1 p.2 := by
-  have c := Real.continuous_cos.comp (continuous_fst (X := ℝ) (Y := V N))
-  have s := Real.continuous_sin.comp (continuous_fst (X := ℝ) (Y := V N))
-  have iu := continuous_ip u
-  have iv := continuous_ip v
-  exact (continuous_snd.add ((((c.sub continuous_const).mul iu).sub (s.mul iv)).smul continuous_const)).add
+theorem continuous_rotF {X : Type*} [TopologicalSpace X] (u v : V N) {t : X → ℝ} {y : X → V N}
+    (ht : Continuous t) (hy : Continuous y) : Continuous fun q => rotF u v (t q) (y q) := by
+  have c : Continuous fun q => Real.cos (t q) := Real.continuous_cos.comp ht
+  have s : Continuous fun q => Real.sin (t q) := Real.continuous_sin.comp ht
+  have iu := continuous_ip u hy
+  have iv := continuous_ip v hy
+  unfold rotF
+  exact (hy.add ((((c.sub continuous_const).mul iu).sub (s.mul iv)).smul continuous_const)).add
     (((s.mul iu).add ((c.sub continuous_const).mul iv)).smul continuous_const)
 
 /-- 補題（中）：回転の速度は (t, x) について連続 -/
-theorem continuous_rotV (u v : V N) : Continuous fun p : ℝ × V N => rotV u v p.1 p.2 := by
-  have c := Real.continuous_cos.comp (continuous_fst (X := ℝ) (Y := V N))
-  have s := Real.continuous_sin.comp (continuous_fst (X := ℝ) (Y := V N))
-  have iu := continuous_ip u
-  have iv := continuous_ip v
+theorem continuous_rotV {X : Type*} [TopologicalSpace X] (u v : V N) {t : X → ℝ} {y : X → V N}
+    (ht : Continuous t) (hy : Continuous y) : Continuous fun q => rotV u v (t q) (y q) := by
+  have c : Continuous fun q => Real.cos (t q) := Real.continuous_cos.comp ht
+  have s : Continuous fun q => Real.sin (t q) := Real.continuous_sin.comp ht
+  have iu := continuous_ip u hy
+  have iv := continuous_ip v hy
+  unfold rotV
   exact (((s.neg.mul iu).sub (c.mul iv)).smul continuous_const).add
     (((c.mul iu).add (s.neg.mul iv)).smul continuous_const)
 
 /-- 定理（重）：回転に沿う微分の積分は 0 -/
 theorem sint_rotDeriv {u v : V N} (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) (huv : ip u v = 0) {G : V N → ℝ}
     (hG : ContDiff ℝ 1 G) : sint (fun x => fderiv ℝ G x (ip u x • v - ip v x • u)) = 0 := by
-  have hj : Continuous fun p : ℝ × Sph N => ((p.1, (p.2 : V N)) : ℝ × V N) :=
-    continuous_fst.prod_mk (continuous_subtype_val.comp continuous_snd)
-  have hF' : Continuous fun p : ℝ × Sph N => fderiv ℝ G (rotF u v p.1 p.2) (rotV u v p.1 p.2) :=
-by
-    have k1 : Continuous fun p : ℝ × Sph N => rotF u v p.1 p.2 := (continuous_rotF u v).comp hj
-    have k2 : Continuous fun p : ℝ × Sph N => rotV u v p.1 p.2 := (continuous_rotV u v).comp hj
-    have k3 : Continuous (fderiv ℝ G) := hG.continuous_fderiv le_rfl
-    have k4 : Continuous fun p : ℝ × Sph N => fderiv ℝ G (rotF u v p.1 p.2) := k3.comp k1
-    exact k4.clm_apply k2
+  have k0 : Continuous fun p : ℝ × Sph N => (p.2 : V N) := continuous_subtype_val.comp continuous_snd
+  have k1 : Continuous fun p : ℝ × Sph N => rotF u v p.1 p.2 := continuous_rotF u v continuous_fst k0
+  have k2 : Continuous fun p : ℝ × Sph N => rotV u v p.1 p.2 := continuous_rotV u v continuous_fst k0
+  have k3 : Continuous (fderiv ℝ G) := hG.continuous_fderiv le_rfl
+  have k4 : Continuous fun p : ℝ × Sph N => fderiv ℝ G (rotF u v p.1 p.2) := k3.comp k1
+  have hF' : Continuous fun p : ℝ × Sph N => fderiv ℝ G (rotF u v p.1 p.2) (rotV u v p.1 p.2) := k4.clm_apply k2
   have hF : ∀ t : ℝ, Continuous fun ω : Sph N => G (rotF u v t ω) := by
     intro t
-    have k0 : Continuous fun ω : Sph N => ((t, (ω : V N)) : ℝ × V N) := continuous_const.prod_mk continuous_subtype_val
-    have k1 : Continuous fun ω : Sph N => rotF u v t ω := (continuous_rotF u v).comp k0
-    exact hG.continuous.comp k1
+    have k5 : Continuous fun ω : Sph N => rotF u v t ω := continuous_rotF u v continuous_const continuous_subtype_val
+    exact hG.continuous.comp k5
   have hdG : ∀ (t : ℝ) (x : V N), HasDerivAt (fun s => G (rotF u v s x)) (fderiv ℝ G (rotF u v t x) (rotV u v t x)) t :=
     fun t x => ((hG.differentiable le_rfl) (rotF u v t x)).hasFDerivAt.comp_hasDerivAt t (hasDerivAt_rotF u v t x)
   have h : HasDerivAt (fun t : ℝ => ∫ ω : Sph N, G (rotF u v t ω) ∂(sig N))

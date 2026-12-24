@@ -116,27 +116,27 @@ theorem real_generators (h : UnitaryRep ip H E F) :
     match_scalars <;>
       first
       | ring1
-      | (ring_nf; rw [Complex.I_sq]; ring1)
+      | (ring_nf; rw [Complex.I_sq]; try ring1)
   · refine LinearMap.ext fun x => ?_
     show gP H E F (gK H E F x) - gK H E F (gP H E F x) = gD E F x + gD E F x
     simp only [gP_apply, gD_apply, gK_apply, map_add, map_sub, map_smul, h.HE, h.HF, h.FE]
     match_scalars <;>
       first
       | ring1
-      | (ring_nf; rw [Complex.I_sq]; ring1)
+      | (ring_nf; rw [Complex.I_sq]; try ring1)
   · refine LinearMap.ext fun x => ?_
     show gD E F (gK H E F x) - gK H E F (gD E F x) = gK H E F x
     simp only [gD_apply, gK_apply, map_add, map_sub, map_smul, h.HE, h.HF, h.FE]
     match_scalars <;>
       first
       | ring1
-      | (ring_nf; rw [Complex.I_sq]; ring1)
+      | (ring_nf; rw [Complex.I_sq]; try ring1)
   · show gD E F (gD E F x) - gD E F x - gK H E F (gP H E F x) = _
     simp only [gP_apply, gD_apply, gK_apply, map_add, map_sub, map_smul, h.HE, h.HF, h.FE]
     match_scalars <;>
       first
       | ring1
-      | (ring_nf; rw [Complex.I_sq]; ring1)
+      | (ring_nf; rw [Complex.I_sq]; try ring1)
 
 theorem ip_add_left (h : UnitaryRep ip H E F) (x y z : V) : ip (x + y) z = ip x z + ip y z := by
   rw [← h.symm z (x + y), h.add_right, map_add, h.symm, h.symm]
@@ -381,6 +381,7 @@ theorem fip_pos (f : ι →₀ ℂ) (hf : f ≠ 0) : 0 < (fip f f).re := by
     unfold fip Finsupp.sum
     rw [Complex.re_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
+    show ((starRingEnd ℂ) (f i) * f i).re = _
     rw [← Complex.normSq_eq_conj_mul_self, Complex.ofReal_re]
   rw [h1]
   exact Finset.sum_pos (fun i hi => Complex.normSq_pos.2 (Finsupp.mem_support_iff.1 hi))
@@ -405,13 +406,16 @@ theorem fip_single (i j : ι) (a b : ℂ) :
 theorem sh_adj (c d : ι → ℝ) (u w : ι → ι)
     (hcd : ∀ i j, (if u i = j then c i else 0) = if i = w j then d j else 0) (x y : ι →₀ ℂ) :
     fip (sh c u x) y = fip x (sh d w y) := by
-  refine Finsupp.induction_linear x ?_ ?_ ?_
-  · rw [map_zero, fip_zero_left, fip_zero_left]
+  refine @Finsupp.induction_linear _ _ _ (fun x => fip (sh c u x) y = fip x (sh d w y)) x ?_ ?_ ?_
+  · beta_reduce
+    rw [map_zero, fip_zero_left, fip_zero_left]
   · intro f g hf hg
     rw [map_add, fip_add_left, fip_add_left, hf, hg]
   · intro i a
-    refine Finsupp.induction_linear y ?_ ?_ ?_
-    · rw [map_zero, fip_zero_right, fip_zero_right]
+    refine @Finsupp.induction_linear _ _ _ (fun y => fip (sh c u (Finsupp.single i a)) y
+      = fip (Finsupp.single i a) (sh d w y)) y ?_ ?_ ?_
+    · beta_reduce
+      rw [map_zero, fip_zero_right, fip_zero_right]
     · intro f g hf hg
       rw [map_add, fip_add_right, fip_add_right, hf, hg]
     · intro j b
@@ -533,12 +537,17 @@ theorem principal_casimir (ν : ℝ) (x : ℤ →₀ ℂ) :
           (sh (fun n : ℤ => √(((n : ℝ) - 1 / 2) ^ 2 + ν ^ 2)) (fun n => n - 1))) x
       = ((-1 / 4 - ν ^ 2 : ℝ) : ℂ) • x := by
   rw [(real_generators (principal_unitary ν)).2]
-  refine Finsupp.induction_linear x ?_ ?_ ?_
+  generalize hHd : sh (fun n : ℤ => (n : ℝ)) id = H
+  generalize hEd : sh (fun n : ℤ => √(((n : ℝ) + 1 / 2) ^ 2 + ν ^ 2)) (fun n => n + 1) = E
+  generalize hFd : sh (fun n : ℤ => √(((n : ℝ) - 1 / 2) ^ 2 + ν ^ 2)) (fun n => n - 1) = F
+  refine @Finsupp.induction_linear _ _ _
+    (fun x => H (H x) - H x - E (F x) = ((-1 / 4 - ν ^ 2 : ℝ) : ℂ) • x) x ?_ ?_ ?_
   · simp
   · intro f g hf hg
     simp only [map_add, smul_add, ← hf, ← hg]
     abel
   · intro n a
+    subst hHd hEd hFd
     simp only [sh_single, id]
     have e : ((n - 1 : ℤ) : ℝ) + 1 / 2 = (n : ℝ) - 1 / 2 := by push_cast; ring
     have hq : ((√(((n : ℝ) - 1 / 2) ^ 2 + ν ^ 2) : ℝ) : ℂ) * √(((n : ℝ) - 1 / 2) ^ 2 + ν ^ 2)
@@ -640,8 +649,10 @@ theorem ep_em : ep * em = 1 := by
   show Real.exp (x 1) * Real.exp (-(x 1)) = 1
   rw [← Real.exp_add, add_neg_cancel, Real.exp_zero]
 
-/-- ベクトル場 a∂_t + b∂_s（C^∞ 関数の環の上の微分） -/
-noncomputable def vf (a b : Sm 2) : Derivation ℤ (Sm 2) (Sm 2) := a • pd 2 0 + b • pd 2 1
+/-- ベクトル場 a∂_t + b∂_s（C^∞ 関数の上の線形写像 f ↦ a f_t + b f_s） -/
+noncomputable def vf (a b : Sm 2) : Module.End ℤ (Sm 2) :=
+  (LinearMap.mulLeft ℤ a).comp (pd 2 0).toLinearMap
+    + (LinearMap.mulLeft ℤ b).comp (pd 2 1).toLinearMap
 
 theorem vf_apply (a b f : Sm 2) : vf a b f = a * pd 2 0 f + b * pd 2 1 f := rfl
 
@@ -656,11 +667,11 @@ noncomputable def boxN (f : Sm 2) : Sm 2 :=
   em * (pd 2 0 (ep * (-(em * em)) * pd 2 0 f) + pd 2 1 (ep * pd 2 1 f))
 
 /-- P = ∂_t -/
-noncomputable def kP : Derivation ℤ (Sm 2) (Sm 2) := vf 1 0
+noncomputable def kP : Module.End ℤ (Sm 2) := vf 1 0
 /-- D = t∂_t − ∂_s -/
-noncomputable def kD : Derivation ℤ (Sm 2) (Sm 2) := vf cT (-1)
+noncomputable def kD : Module.End ℤ (Sm 2) := vf cT (-1)
 /-- K = (t² + e^{−2s})∂_t − 2t∂_s -/
-noncomputable def kK : Derivation ℤ (Sm 2) (Sm 2) := vf (cT * cT + em * em) (-(cT + cT))
+noncomputable def kK : Module.End ℤ (Sm 2) := vf (cT * cT + em * em) (-(cT + cT))
 
 theorem pd_mul (i : Fin 2) (a b : Sm 2) : pd 2 i (a * b) = a * pd 2 i b + b * pd 2 i a := by
   rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul]
@@ -706,9 +717,9 @@ theorem neck_killing :
       simp only [vf_apply, map_neg, map_add, pd_one, cT_s]; ring
 
 /-- C^∞ 関数の上の線形写像とみた三つの Killing ベクトル場 -/
-noncomputable def eP : Module.End ℤ (Sm 2) := kP.toLinearMap
-noncomputable def eD : Module.End ℤ (Sm 2) := kD.toLinearMap
-noncomputable def eK : Module.End ℤ (Sm 2) := kK.toLinearMap
+noncomputable def eP : Module.End ℤ (Sm 2) := kP
+noncomputable def eD : Module.End ℤ (Sm 2) := kD
+noncomputable def eK : Module.End ℤ (Sm 2) := kK
 
 /-- 種類：定理（古典の側の sl(2,ℝ)）。Killing ベクトル場は、C^∞ 関数の上で同じ交換関係をみたし、
     同じ式の Casimir は計量の波動作用素に等しい：C f = □f = f_ss + f_s − e^{−2s}f_tt -/
@@ -759,7 +770,7 @@ noncomputable def ymRes (W : Sm 2) : Sm 2 := boxN W - W * (W * W - 1)
 /-- 種類：定理。W = εw を代入して ε = 0 で微分すると、C w + w が残る（線形化の質量は m²ℓ² = −1） -/
 theorem ym_linearized (w : Sm 2) (x : Fin 2 → ℝ) :
     HasDerivAt (fun ε : ℝ => (ymRes (kc ε * w) : (Fin 2 → ℝ) → ℝ) x)
-      ((cas eP eD eK w + w : Sm 2) : (Fin 2 → ℝ) → ℝ) x) 0 := by
+      (((cas eP eD eK w + w : Sm 2) : (Fin 2 → ℝ) → ℝ) x) 0 := by
   have e1 : ∀ ε : ℝ, ymRes (kc ε * w)
       = kc ε * boxN w - kc ε * w * (kc ε * w * (kc ε * w) - 1) := by
     intro ε
@@ -828,7 +839,7 @@ theorem static_solution (φ φ1 φ2 : ℝ → ℝ) (h1 : ∀ s, HasDerivAt φ (�
   have hω := om_pos.ne'
   have hsq := om_sq
   have dE : ∀ s : ℝ, HasDerivAt (fun y : ℝ => Real.exp (y / 2)) (Real.exp (s / 2) * (1 / 2)) s :=
-    fun s => (Real.hasDerivAt_exp (s / 2)).comp s ((hasDerivAt_id s).div_const 2)
+    fun s => ((hasDerivAt_id' s).div_const 2).exp
   have dl : ∀ s : ℝ, HasDerivAt (fun y : ℝ => om * y) om s := fun s => by
     simpa using (hasDerivAt_id s).const_mul om
   have dC : ∀ s : ℝ, HasDerivAt (fun y : ℝ => Real.cos (om * y)) (-Real.sin (om * s) * om) s :=
@@ -845,7 +856,7 @@ theorem static_solution (φ φ1 φ2 : ℝ → ℝ) (h1 : ∀ s, HasDerivAt φ (�
     beta_reduce
     rw [e2]
     field_simp
-    linear_combination (-(4 * Real.exp (s / 2) * φ s * Real.sin (om * s))) * hsq
+    linear_combination (-(8 * om * Real.exp (s / 2) * φ s * Real.sin (om * s))) * hsq
   have dB : ∀ s, HasDerivAt (fun y => Real.exp (y / 2)
       * (φ y * Real.sin (om * y) + (φ1 y + φ y / 2) / om * Real.cos (om * y))) 0 s := by
     intro s
@@ -854,14 +865,15 @@ theorem static_solution (φ φ1 φ2 : ℝ → ℝ) (h1 : ∀ s, HasDerivAt φ (�
     beta_reduce
     rw [e2]
     field_simp
-    linear_combination (4 * Real.exp (s / 2) * φ s * Real.cos (om * s)) * hsq
+    linear_combination (8 * om * Real.exp (s / 2) * φ s * Real.cos (om * s)) * hsq
   have cA := is_const_of_deriv_eq_zero (fun s => (dA s).differentiableAt) (fun s => (dA s).deriv)
   have cB := is_const_of_deriv_eq_zero (fun s => (dB s).differentiableAt) (fun s => (dB s).deriv)
-  refine ⟨_, _, fun s => ?_⟩
-  rotate_left
+  refine ⟨Real.exp ((0 : ℝ) / 2)
+      * (φ 0 * Real.cos (om * 0) - (φ1 0 + φ 0 / 2) / om * Real.sin (om * 0)),
+    Real.exp ((0 : ℝ) / 2)
+      * (φ 0 * Real.sin (om * 0) + (φ1 0 + φ 0 / 2) / om * Real.cos (om * 0)), fun s => ?_⟩
   · have hA := cA s 0
     have hB := cB s 0
-    beta_reduce at hA hB
     rw [← hA, ← hB]
     have hx : Real.exp (-(s / 2)) * Real.exp (s / 2) = 1 := by
       rw [← Real.exp_add, neg_add_cancel, Real.exp_zero]
@@ -904,7 +916,7 @@ theorem static_nodes (φ φ1 φ2 : ℝ → ℝ) (h1 : ∀ s, HasDerivAt φ (φ1 
   rw [hz, key, mul_eq_zero, or_iff_right hl, Real.sin_eq_zero_iff]
   have h3 : (√3 : ℝ) ≠ 0 := by positivity
   have e1 : 2 * Real.pi / √3 = Real.pi / om := by
-    unfold om; field_simp
+    unfold om; field_simp; ring
   rw [e1]
   constructor
   · rintro ⟨k, hk⟩
@@ -957,7 +969,7 @@ theorem xiv7_headline :
         ∧ ∀ n : ℕ, (E ^ n) (Finsupp.single 0 1) ≠ 0)
     ∧ (IsSL2 eP eD eK ∧ (∀ f, cas eP eD eK f = boxN f)
         ∧ ∀ w x, HasDerivAt (fun ε : ℝ => (ymRes (kc ε * w) : (Fin 2 → ℝ) → ℝ) x)
-          ((cas eP eD eK w + w : CFT.SmoothBridge.Sm 2) : (Fin 2 → ℝ) → ℝ) x) 0)
+          (((cas eP eD eK w + w : CFT.SmoothBridge.Sm 2) : (Fin 2 → ℝ) → ℝ) x) 0)
     ∧ (∀ (φ φ1 φ2 : ℝ → ℝ) (h0 : ∀ k : ℕ, ContDiff ℝ k φ), (∀ s, HasDerivAt φ (φ1 s) s) →
         (∀ s, HasDerivAt φ1 (φ2 s) s) → (∃ s, φ s ≠ 0) →
         cas eP eD eK (lift1 φ h0) = -lift1 φ h0 →

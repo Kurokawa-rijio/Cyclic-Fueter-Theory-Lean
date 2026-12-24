@@ -50,6 +50,8 @@ theorem J_deriv {f g : V N → ℝ} (hf : CS f) (hg : CS g) {δ : ℝ}
     (hpos : ∀ t : ℝ, |t| < δ → ∀ x : V N, ‖x‖ = 1 → 0 < 1 + t * f x) (s : ℝ) {t : ℝ} (ht : |t| < δ) :
     HasDerivAt (J f s g) (s * J f (s - 1) (fun x => f x * g x) t) t := by
   have hd : 0 < δ - |t| := by linarith
+  have hf' : Continuous fun ω : Sph N => f ω := hf
+  have hg' : Continuous fun ω : Sph N => g ω := hg
   have hball : ∀ r ∈ ball t (δ - |t|), |r| < δ := by
     intro r hr
     rw [mem_ball, Real.dist_eq] at hr
@@ -64,9 +66,9 @@ theorem J_deriv {f g : V N → ℝ} (hf : CS f) (hg : CS g) {δ : ℝ}
   have hF' : ContinuousOn (fun q : ℝ × Sph N => s * ((1 + q.1 * f q.2) ^ (s - 1) * (f q.2 * g q.2)))
       (closedBall t ((δ - |t|) / 2) ×ˢ Set.univ) := by
     have h1 : Continuous fun q : ℝ × Sph N => 1 + q.1 * f q.2 :=
-      continuous_const.add (continuous_fst.mul (Continuous.comp hf continuous_snd))
+      continuous_const.add (continuous_fst.mul (hf'.comp continuous_snd))
     have h2 : Continuous fun q : ℝ × Sph N => f q.2 * g q.2 :=
-      (Continuous.comp hf continuous_snd).mul (Continuous.comp hg continuous_snd)
+      (hf'.comp continuous_snd).mul (hg'.comp continuous_snd)
     exact continuousOn_const.mul ((h1.continuousOn.rpow_const fun q hq =>
       Or.inl (hpos q.1 (hcb q.1 hq.1) q.2 (norm_sph q.2)).ne').mul h2.continuousOn)
   have h : HasDerivAt (fun r : ℝ => ∫ ω : Sph N, (1 + r * f ω) ^ s * g ω ∂(sig N))
@@ -108,7 +110,7 @@ theorem second_quot {E E1 I I1 : ℝ → ℝ} {E2 I2 δ q : ℝ} (hδ : 0 < δ)
       HasDerivAt (deriv fun t => E t * I t ^ (-q)) (E2 * I 0 ^ (-q) - q * E 0 * I2 * I 0 ^ (-q - 1)) 0 := by
   have h00 : |(0 : ℝ)| < δ := by rwa [abs_zero]
   have hev : ∀ᶠ t in 𝓝 (0 : ℝ), |t| < δ := by
-    have := (continuous_abs (α := ℝ)).tendsto 0
+    have := (continuous_abs : Continuous fun x : ℝ => |x|).tendsto 0
     exact this.eventually (gt_mem_nhds h00)
   have hev2 : ∀ᶠ t in 𝓝 (0 : ℝ), 0 < I t := (hI 0 h00).continuousAt.eventually (lt_mem_nhds hI0)
   have hD : ∀ t, |t| < δ → 0 < I t → HasDerivAt (fun t => E t * I t ^ (-q))
@@ -238,7 +240,7 @@ theorem curve_data (hf : ContDiff ℝ 2 f) (m : ℝ) : ∃ (δ : ℝ) (E1 I1 : �
   obtain ⟨δ, hδ, hpos⟩ := exists_delta (CS.of hf.continuous)
   have h00 : |(0 : ℝ)| < δ := by rwa [abs_zero]
   have hopen : ∀ t : ℝ, |t| < δ → ∀ᶠ s in 𝓝 t, |s| < δ := fun t ht =>
-    ((continuous_abs (α := ℝ)).tendsto t).eventually (gt_mem_nhds ht)
+    ((continuous_abs : Continuous fun x : ℝ => |x|).tendsto t).eventually (gt_mem_nhds ht)
   have cf : CS f := CS.of hf.continuous
   have cg : CS (gradSq f) := CS.of (continuous_gradSq hf)
   have c1 : CS fun _ : V (n + 1) => (1 : ℝ) := CS.of continuous_const
@@ -346,7 +348,7 @@ theorem ehLam_second (hn : 3 ≤ n) (hf : ContDiff ℝ 2 f) (m : ℝ) :
   obtain ⟨hp, hA, _⟩ := yp_facts hn
   have h00 : |(0 : ℝ)| < δ := by rwa [abs_zero]
   have hev : ∀ᶠ t in 𝓝 (0 : ℝ), |t| < δ :=
-    ((continuous_abs (α := ℝ)).tendsto 0).eventually (gt_mem_nhds h00)
+    ((continuous_abs : Continuous fun x : ℝ => |x|).tendsto 0).eventually (gt_mem_nhds h00)
   have hD : ∀ t, |t| < δ → HasDerivAt (fun t => ehLam n (wCurve f m t))
       (E1 t - ((n : ℝ) - 1) * ((n : ℝ) - 2) * I1 t) t := fun t ht =>
     (hE t ht).sub ((hI t ht).const_mul _)
