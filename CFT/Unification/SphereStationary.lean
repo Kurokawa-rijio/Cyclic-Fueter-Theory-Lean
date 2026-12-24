@@ -135,8 +135,8 @@ theorem first_variation_eq_div {K : V (n + 1) → BF (n + 1)} {ω : V (n + 1)} {
     trace_split hb (β := fun u v => T p q u v) (fun v => T3 _ _ _) (fun u => T4 _ _ _)
   have tT4 := trace_split hb (β := fun p q => T p q ω ω) (fun q => T1 _ _ _) (fun p => T2 _ _ _)
   beta_reduce at tA tT1 tT2 tT3 tT4
-  simp only [tT1'] at tT1
-  simp only [tT3'] at tT3
+  simp only [tT1', sum_add_distrib] at tT1
+  simp only [tT3', sum_add_distrib] at tT3
   have eA : ∑ a, L (e a) (e a) ω = L ω ω ω + ∑ j, L (b j) ω (b j) := by
     rw [← tA]
     exact sum_congr rfl fun a _ => sL _ _ _
@@ -156,9 +156,8 @@ theorem first_variation_eq_div {K : V (n + 1) → BF (n + 1)} {ω : V (n + 1)} {
         - ((T ω ω ω ω + ∑ i, T (b i) ω ω (b i)) + (L ω ω ω + ∑ j, L (b j) ω (b j))
           + (L ω ω ω + ∑ j, L ω (b j) (b j)))
         - ((n : ℝ) + 1) * ((L ω ω ω + ∑ j, L (b j) ω (b j)) + (K ω ω ω + ∑ j, K ω (b j) (b j))) := by
-    simp only [fY, tT1']
-    rw [sum_sub_distrib, sum_sub_distrib, sum_add_distrib, sum_add_distrib, ← mul_sum, sum_add_distrib, tT1, tT2, tA,
-      tLω, tK]
+    simp only [fY, tT1', sum_add_distrib, sum_sub_distrib, ← mul_sum]
+    linear_combination tT1 - tT2 - tA - tLω - ((n : ℝ) + 1) * (tA + tK)
   have R2 : ∑ k, ω k * divY K k ω = (L ω ω ω + ∑ j, L (b j) ω (b j)) - L ω ω ω - ((n : ℝ) + 1) * K ω ω ω := by
     have h1 : ∀ k, ω k * divY K k ω = ω k * (∑ a, L (e a) (e a) (e k)) - ω k * L ω ω (e k)
         - ((n : ℝ) + 1) * (ω k * K ω ω (e k)) := fun k => by
@@ -191,8 +190,8 @@ theorem first_variation_eq_div {K : V (n + 1) → BF (n + 1)} {ω : V (n + 1)} {
         - ((T ω ω ω ω + ∑ i, T (b i) (b i) ω ω) + 2 * ((L ω ω ω + ∑ j, L (b j) ω (b j))
           + (L ω ω ω + ∑ j, L (b j) ω (b j))) + 2 * (K ω ω ω + ∑ j, K ω (b j) (b j))) := by
       unfold lapE
-      simp only [fD, tT3']
-      rw [sum_sub_distrib, sum_add_distrib, sum_add_distrib, ← mul_sum, ← mul_sum, sum_add_distrib, tT3, tT4, eA, tA, tK]
+      simp only [fD, tT3', sum_add_distrib, sum_sub_distrib, ← mul_sum]
+      linear_combination tT3 - tT4 - 2 * eA - 2 * tA - 2 * tK
     unfold sphLap
     rw [h1, fD, fderiv_trS hK, hL, tLω, tT3']
     rw [sum_add_distrib]

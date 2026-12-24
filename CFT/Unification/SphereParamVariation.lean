@@ -95,7 +95,8 @@ theorem param_variation (μ : Measure X) [IsFiniteMeasure μ] (hπ : Continuous 
       ∧ (∀ φ, G1 (π φ) = fderiv ℝ F (j0 φ) (j1 φ))
       ∧ (∀ φ, G2 (π φ) = fderiv ℝ (fderiv ℝ F) (j0 φ) (j1 φ) (j1 φ) + 2 * fderiv ℝ F (j0 φ) (j2 φ))
       ∧ HasDerivAt (fun t => ∫ x, s t x ∂μ) (∫ x, G1 x ∂μ) 0
-      ∧ HasDerivAt (deriv fun t => ∫ x, s t x ∂μ) (∫ x, G2 x ∂μ) 0 := by
+      ∧ HasDerivAt (deriv fun t => ∫ x, s t x ∂μ) (∫ x, G2 x ∂μ) 0
+      ∧ ∀ᶠ t in 𝓝 (0 : ℝ), DifferentiableAt ℝ (fun t => ∫ x, s t x ∂μ) t := by
   have cc : Continuous fun p : ℝ × Fr => j0 p.2 + p.1 • j1 p.2 + p.1 ^ 2 • j2 p.2 :=
     ((c0.comp continuous_snd).add (continuous_fst.smul (c1.comp continuous_snd))).add
       ((continuous_fst.pow 2).smul (c2.comp continuous_snd))
@@ -221,7 +222,8 @@ theorem param_variation (μ : Measure X) [IsFiniteMeasure μ] (hπ : Continuous 
   have z0 : ∀ φ, j0 φ + (0 : ℝ) • j1 φ + (0 : ℝ) ^ 2 • j2 φ = j0 φ := fun φ => by simp
   have z1 : ∀ φ, j1 φ + (2 * (0 : ℝ)) • j2 φ = j1 φ := fun φ => by simp
   refine ⟨fun x => f1 0 (σ x), fun x => f2 0 (σ x), slice (h := fun p : ℝ × X => f1 p.1 (σ p.2)) h00 m1,
-    slice (h := fun p : ℝ × X => f2 p.1 (σ p.2)) h00 m2, ?_, ?_, e1 0 h00, ?_⟩
+    slice (h := fun p : ℝ × X => f2 p.1 (σ p.2)) h00 m2, ?_, ?_, e1 0 h00, ?_,
+    (hopen 0 h00).mono fun t ht => (e1 t ht).differentiableAt⟩
   · intro φ
     show f1 0 (σ (π φ)) = _
     rw [i1 0 h00]

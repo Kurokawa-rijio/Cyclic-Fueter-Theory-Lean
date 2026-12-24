@@ -1035,6 +1035,7 @@ import CFT.Unification.SphereIsotropy
 import CFT.Unification.SphereParamVariation
 import CFT.Unification.SphereRadialDeformation
 import CFT.Unification.SphereShapeHeadline
+import CFT.Unification.SphereShapeVariation
 import CFT.Unification.SphereStationary
 import CFT.Unification.SphereStereoChart
 import CFT.Unification.SphereYamabe
@@ -15343,6 +15344,37 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SphereVar.ya_pos
 #print axioms CFT.SphereVar.x10b_headline
 #print axioms CFT.SphereVar.x10b_S9
+#print axioms CFT.SphereVar.fderiv_lin
+#print axioms CFT.SphereVar.fderiv2_lin
+#print axioms CFT.SphereVar.jet_lin
+#print axioms CFT.SphereVar.continuous_jet
+#print axioms CFT.SphereVar.contDiff_Kcurve
+#print axioms CFT.SphereVar.jet_Kcurve
+#print axioms CFT.SphereVar.j0_pos
+#print axioms CFT.SphereVar.jetInt_variation
+#print axioms CFT.SphereVar.frInv_Fdens
+#print axioms CFT.SphereVar.contDiffAt_Vdens
+#print axioms CFT.SphereVar.frInv_Vdens
+#print axioms CFT.SphereVar.tot_eq_jetInt
+#print axioms CFT.SphereVar.round_critical
+#print axioms CFT.SphereVar.dfdf_apply
+#print axioms CFT.SphereVar.contDiff_dfdf
+#print axioms CFT.SphereVar.contDiff_Kone
+#print axioms CFT.SphereVar.contDiff_Ktwo
+#print axioms CFT.SphereVar.restr_shape
+#print axioms CFT.SphereVar.restr_conf
+#print axioms CFT.SphereVar.pull_indMetric
+#print axioms CFT.SphereVar.conf_action
+#print axioms CFT.SphereVar.conf_curve_action
+#print axioms CFT.SphereVar.compare_curves
+#print axioms CFT.SphereVar.shape_eventually
+#print axioms CFT.SphereVar.SecondVar.congr
+#print axioms CFT.SphereVar.symB_dfdf
+#print axioms CFT.SphereVar.dfdf_critical
+#print axioms CFT.SphereVar.ya_m
+#print axioms CFT.SphereVar.shape_second_variation
+#print axioms CFT.SphereVar.secondVar_quot
+#print axioms CFT.SphereVar.shape_second_variation_normalized
 #print axioms CFT.SphereVar.clm_trace
 #print axioms CFT.SphereVar.tau2_ac
 #print axioms CFT.SphereVar.tau2_aa

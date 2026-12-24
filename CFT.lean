@@ -1032,6 +1032,7 @@ import CFT.Unification.SphereIsotropy
 import CFT.Unification.SphereParamVariation
 import CFT.Unification.SphereRadialDeformation
 import CFT.Unification.SphereShapeHeadline
+import CFT.Unification.SphereShapeVariation
 import CFT.Unification.SphereStationary
 import CFT.Unification.SphereStereoChart
 import CFT.Unification.SphereYamabe
