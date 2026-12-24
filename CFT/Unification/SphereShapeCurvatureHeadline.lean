@@ -303,21 +303,36 @@ theorem x10b_curvature_S9 :
     have h := (shape_second_variation (n := 9) (by norm_num) hk h3).1
     refine ⟨h.1, h.2.congr_deriv ?_⟩
     norm_num
-    ring
   · -- 対称性だけから c·tr(A²)、定数の符号は積分の値から
     obtain ⟨c, hc⟩ := so_invariant_form (N := 10) (by norm_num) (shapeB 9) (fun R hR _ A A' h1 h2 h3 h4 =>
       shapeB_invariant (n := 9) (by norm_num) hR ⟨h1, h2⟩ ⟨h3, h4⟩)
     refine ⟨c, ?_, fun A hA => hc A hA.1 hA.2⟩
-    let D : Matrix (Fin 10) (Fin 10) ℝ := Matrix.diagonal fun i => if i = 0 then 1 else if i = 1 then -1 else 0
-    have hD1 : D.transpose = D := Matrix.diagonal_transpose _
+    let d : Fin 10 → ℝ := fun i => (if i = 0 then 1 else 0) - (if i = 1 then 1 else 0)
+    let D : Matrix (Fin 10) (Fin 10) ℝ := Matrix.diagonal d
+    have hD1 : D.transpose = D := Matrix.diagonal_transpose d
     have hD2 : D.trace = 0 := by
-      show (Matrix.diagonal _).trace = 0
-      rw [Matrix.trace_diagonal]
-      simp [Fin.sum_univ_succ]
+      have h : D.trace = ∑ i, d i := Matrix.trace_diagonal d
+      rw [h]
+      show ∑ i : Fin 10, ((if i = 0 then (1 : ℝ) else 0) - (if i = 1 then 1 else 0)) = 0
+      rw [sum_sub_distrib, sum_ite_eq' univ (0 : Fin 10), sum_ite_eq' univ (1 : Fin 10), if_pos (mem_univ _),
+        if_pos (mem_univ _), sub_self]
     have hD3 : (D * D).trace = 2 := by
-      show (Matrix.diagonal _ * Matrix.diagonal _).trace = 2
-      rw [Matrix.diagonal_mul_diagonal, Matrix.trace_diagonal]
-      simp [Fin.sum_univ_succ]
+      have h0 : D * D = Matrix.diagonal fun i => d i * d i := Matrix.diagonal_mul_diagonal d d
+      have h : (D * D).trace = ∑ i, d i * d i := by rw [h0]; exact Matrix.trace_diagonal _
+      have h2 : ∀ i : Fin 10, d i * d i = (if i = 0 then (1 : ℝ) else 0) + (if i = 1 then 1 else 0) := by
+        intro i
+        show ((if i = 0 then (1 : ℝ) else 0) - (if i = 1 then 1 else 0))
+          * ((if i = 0 then (1 : ℝ) else 0) - (if i = 1 then 1 else 0)) = _
+        have h01 : (0 : Fin 10) ≠ 1 := by decide
+        by_cases a : i = 0
+        · subst a
+          simp [h01]
+        · by_cases b : i = 1
+          · subst b
+            simp
+          · simp [a, b]
+      rw [h, sum_congr rfl fun i _ => h2 i, sum_add_distrib, sum_ite_eq' univ (0 : Fin 10),
+        sum_ite_eq' univ (1 : Fin 10), if_pos (mem_univ _), if_pos (mem_univ _)]
       norm_num
     have h1 := hc D hD1 hD2
     have h2 : shapeB 9 D D = 2 * ((9 : ℕ) - 1 : ℝ) * ((9 : ℕ) - 2 : ℝ) * ((9 : ℕ) + 2 : ℝ)
