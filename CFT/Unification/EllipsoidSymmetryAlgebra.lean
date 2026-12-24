@@ -15,7 +15,7 @@ import CFT.Unification.PatiSalamLieEquiv
 import CFT.Unification.BlockOrthogonalEquivariance
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 
-namespace CFT.EllipsoidSymmetry -- VII.8（SO(10) → Pati–Salam、一世代の電荷）
+namespace CFT.EllipsoidSymmetry -- VII.8：SO(10) → Pati–Salam と一世代の電荷
 
 open Matrix CFT CFT.BlockOrthogonal CFT.PatiSalamLie CFT.Ellipsoid54
 
@@ -283,14 +283,14 @@ theorem orth_det {n : Type*} [Fintype n] [DecidableEq n] {A : Matrix n n ℝ}
   rw [Matrix.det_mul, Matrix.det_transpose, Matrix.det_one] at h1
   exact mul_self_eq_one_iff.1 h1
 
-/-- ブロック対角行列の行列式（添字の有限性と判定の証拠をどう選んでも成り立つ形）。 -/
-theorem det_block {m n : Type*} [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n]
-    {i1 : Fintype (m ⊕ n)} {i2 : DecidableEq (m ⊕ n)} (A : Matrix m m ℝ) (B : Matrix n n ℝ)
-    (O : Matrix (m ⊕ n) (m ⊕ n) ℝ) (hO : O = Matrix.fromBlocks A 0 0 B) :
+/-- ブロック対角行列の行列式。大きいほうの添字 ι は m ⊕ n と同一視できる任意の型で、
+有限性と等号判定の証拠を ι のものだけで述べる。 -/
+theorem det_block {ι m n : Type*} [Fintype ι] [DecidableEq ι] [Fintype m] [Fintype n]
+    [DecidableEq m] [DecidableEq n] (e : m ⊕ n ≃ ι) (A : Matrix m m ℝ) (B : Matrix n n ℝ)
+    (O : Matrix ι ι ℝ) (hO : ∀ i j, O (e i) (e j) = Matrix.fromBlocks A 0 0 B i j) :
     O.det = A.det * B.det := by
-  subst hO
-  have h := Matrix.det_fromBlocks_zero₂₁ A 0 B
-  convert h
+  have h1 : O.submatrix e e = Matrix.fromBlocks A 0 0 B := Matrix.ext hO
+  rw [← Matrix.det_submatrix_equiv_self e O, h1, Matrix.det_fromBlocks_zero₂₁]
 
 /-- SO(10) の中の楕円体の対称性は S(O(4) × O(6))：行列式の組は (1, 1) と (−1, −1)。 -/
 theorem ellipsoid_symmetry_SO {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : ρ ≠ 1) (O : Matrix V V ℝ) :
@@ -302,8 +302,10 @@ theorem ellipsoid_symmetry_SO {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : ρ ≠ 1) (O : M
   constructor
   · rintro ⟨⟨hO, hd⟩, hE⟩
     obtain ⟨A, hA, B, hB, hAB⟩ := (ellipsoid_symmetry_O hρ hρ1 O).1 ⟨hO, hE⟩
-    replace hd : A.det * B.det = 1 :=
-      (det_block A B O hAB).symm.trans hd
+    have hdet : O.det = A.det * B.det :=
+      det_block (ι := V) (m := Fin 4) (n := Fin 6) (Equiv.refl V) A B O
+        fun i j => congrFun (congrFun hAB i) j
+    rw [hdet] at hd
     refine ⟨A, hA, B, hB, ?_, hAB⟩
     rcases orth_det hA with h1 | h1
     · left
@@ -315,7 +317,10 @@ theorem ellipsoid_symmetry_SO {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : ρ ≠ 1) (O : M
   · rintro ⟨A, hA, B, hB, hd, hAB⟩
     have h := (ellipsoid_symmetry_O hρ hρ1 O).2 ⟨A, hA, B, hB, hAB⟩
     refine ⟨⟨h.1, ?_⟩, h.2⟩
-    refine (det_block A B O hAB).trans ?_
+    have hdet : O.det = A.det * B.det :=
+      det_block (ι := V) (m := Fin 4) (n := Fin 6) (Equiv.refl V) A B O
+        fun i j => congrFun (congrFun hAB i) j
+    rw [hdet]
     rcases hd with ⟨h1, h2⟩ | ⟨h1, h2⟩
     · rw [h1, h2, one_mul]
     · rw [h1, h2, neg_mul_neg, one_mul]
