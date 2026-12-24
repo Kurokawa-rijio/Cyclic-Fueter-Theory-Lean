@@ -7,6 +7,7 @@
   * `jet K ω b` から作るスカラー曲率と行列式は枠によらない（`Fdens_frame`）
 -/
 import CFT.Unification.SphereStereoChart
+import CFT.Unification.SphereDivergence
 
 namespace CFT.SphereVar -- 枠の選び方によらないこと（X.10-B、曲率）。
 
@@ -108,41 +109,41 @@ def Lin (φ : V N → ℝ) : Prop := (∀ u v, φ (u + v) = φ u + φ v) ∧ ∀
 
 /-- 補題（軽）：和 -/
 theorem Lin.add {φ ψ : V N → ℝ} (h : Lin φ) (k : Lin ψ) : Lin fun u => φ u + ψ u :=
-  ⟨fun u v => by rw [h.1, k.1]; ring, fun c u => by rw [h.2, k.2]; ring⟩
+  ⟨fun u v => by beta_reduce; rw [h.1, k.1]; ring, fun c u => by beta_reduce; rw [h.2, k.2]; ring⟩
 
 /-- 補題（軽）：差 -/
 theorem Lin.sub {φ ψ : V N → ℝ} (h : Lin φ) (k : Lin ψ) : Lin fun u => φ u - ψ u :=
-  ⟨fun u v => by rw [h.1, k.1]; ring, fun c u => by rw [h.2, k.2]; ring⟩
+  ⟨fun u v => by beta_reduce; rw [h.1, k.1]; ring, fun c u => by beta_reduce; rw [h.2, k.2]; ring⟩
 
 /-- 補題（軽）：符号 -/
 theorem Lin.neg {φ : V N → ℝ} (h : Lin φ) : Lin fun u => -φ u :=
-  ⟨fun u v => by rw [h.1]; ring, fun c u => by rw [h.2]; ring⟩
+  ⟨fun u v => by beta_reduce; rw [h.1]; ring, fun c u => by beta_reduce; rw [h.2]; ring⟩
 
 /-- 補題（軽）：右からの定数倍 -/
 theorem Lin.mul_const {φ : V N → ℝ} (h : Lin φ) (c : ℝ) : Lin fun u => φ u * c :=
-  ⟨fun u v => by rw [h.1]; ring, fun d u => by rw [h.2]; ring⟩
+  ⟨fun u v => by beta_reduce; rw [h.1]; ring, fun d u => by beta_reduce; rw [h.2]; ring⟩
 
 /-- 補題（軽）：左からの定数倍 -/
 theorem Lin.const_mul {φ : V N → ℝ} (c : ℝ) (h : Lin φ) : Lin fun u => c * φ u :=
-  ⟨fun u v => by rw [h.1]; ring, fun d u => by rw [h.2]; ring⟩
+  ⟨fun u v => by beta_reduce; rw [h.1]; ring, fun d u => by beta_reduce; rw [h.2]; ring⟩
 
 /-- 補題（軽）：定数で割る -/
 theorem Lin.div_const {φ : V N → ℝ} (h : Lin φ) (c : ℝ) : Lin fun u => φ u / c :=
-  ⟨fun u v => by rw [h.1]; ring, fun d u => by rw [h.2]; ring⟩
+  ⟨fun u v => by beta_reduce; rw [h.1]; ring, fun d u => by beta_reduce; rw [h.2]; ring⟩
 
 /-- 補題（軽）：有限和 -/
 theorem Lin.sum {ι : Type*} (s : Finset ι) {φ : ι → V N → ℝ} (h : ∀ i, Lin (φ i)) : Lin fun u => ∑ i ∈ s, φ i u :=
-  ⟨fun u v => by rw [← sum_add_distrib]; exact sum_congr rfl fun i _ => (h i).1 u v,
-    fun c u => by rw [mul_sum]; exact sum_congr rfl fun i _ => (h i).2 c u⟩
+  ⟨fun u v => by beta_reduce; rw [← sum_add_distrib]; exact sum_congr rfl fun i _ => (h i).1 u v,
+    fun c u => by beta_reduce; rw [mul_sum]; exact sum_congr rfl fun i _ => (h i).2 c u⟩
 
 /-- 補題（軽）：連続な線形写像 -/
 theorem lin_clm (L : V N →L[ℝ] ℝ) : Lin fun u => L u :=
-  ⟨fun u v => map_add L u v, fun c u => by rw [map_smul, smul_eq_mul]⟩
+  ⟨fun u v => map_add L u v, fun c u => by beta_reduce; rw [map_smul, smul_eq_mul]⟩
 
 /-- 補題（軽）：線形な関数と線形写像の合成 -/
 theorem Lin.comp {φ : V N → ℝ} (h : Lin φ) {A : V N → V N} (h1 : ∀ u v, A (u + v) = A u + A v)
     (h2 : ∀ (c : ℝ) (u : V N), A (c • u) = c • A u) : Lin fun u => φ (A u) :=
-  ⟨fun u v => by rw [h1, h.1], fun c u => by rw [h2, h.2]⟩
+  ⟨fun u v => by beta_reduce; rw [h1, h.1], fun c u => by beta_reduce; rw [h2, h.2]⟩
 
 /-- 補題（軽）：内積は線形 -/
 theorem lin_ip_left (v : V N) : Lin fun u => ip u v := ⟨fun a b => ip_add_left a b v, fun c a => ip_smul_left a v c⟩
@@ -192,6 +193,7 @@ theorem frame_expand {n : ℕ} {ω : V (n + 1)} {b b' : Fin n → V (n + 1)} (hb
     {φ : V (n + 1) → ℝ} (h : Lin φ) (a : Fin n) : φ (b' a) = ∑ c, ip (b c) (b' a) * φ (b c) := by
   have h1 := trace_split hb (β := fun u v => ip u (b' a) * φ v) (fun v => (lin_ip_left _).mul_const _)
     (fun u => h.const_mul _)
+  beta_reduce at h1
   rw [hb'.orth, zero_mul, zero_add] at h1
   rw [← h1, h.expand]
   exact sum_congr rfl fun k _ => by rw [ip_e]
