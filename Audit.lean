@@ -1033,6 +1033,7 @@ import CFT.Unification.SphereIsotropy
 import CFT.Unification.SphereParamVariation
 import CFT.Unification.SphereRadialDeformation
 import CFT.Unification.SphereShapeHeadline
+import CFT.Unification.SphereStationary
 import CFT.Unification.SphereStereoChart
 import CFT.Unification.SphereYamabe
 import CFT.Unification.SpinConnectionUnique
@@ -15306,6 +15307,12 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SphereVar.ya_pos
 #print axioms CFT.SphereVar.x10b_headline
 #print axioms CFT.SphereVar.x10b_S9
+#print axioms CFT.SphereVar.clm_trace
+#print axioms CFT.SphereVar.tau2_ac
+#print axioms CFT.SphereVar.tau2_aa
+#print axioms CFT.SphereVar.first_variation_frame
+#print axioms CFT.SphereVar.first_variation_eq_div
+#print axioms CFT.SphereVar.round_stationary
 #print axioms CFT.SphereVar.line_coord
 #print axioms CFT.SphereVar.hasDerivAt_lineCoord
 #print axioms CFT.SphereVar.one_add_pos

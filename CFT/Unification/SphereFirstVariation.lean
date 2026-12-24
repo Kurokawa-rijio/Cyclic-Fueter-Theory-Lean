@@ -11,7 +11,7 @@
 import CFT.Unification.SphereFrameInvariance
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 
-namespace CFT.SphereVar -- 丸い球面の停留性（X.10-B、曲率）。
+namespace CFT.SphereVar -- 丸い球面の停留性（X.10-B）。
 
 open Finset Filter Topology
 
