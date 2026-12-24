@@ -5878,7 +5878,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ConstantArea.partials_const
 #print axioms CFT.ConstantArea.slice_constraint
 #print axioms CFT.ConstantArea.constant_area_only_neck
+#print axioms CFT.ConstantArea.area_starts_shrinking
+#print axioms CFT.ConstantArea.profile_data
 #print axioms CFT.ConstantArea.xv26_headline
+#print axioms CFT.ConstantArea.soliton_data
 #print axioms CFT.Canon.cd_deriv
 #print axioms CFT.Canon.cd_one
 #print axioms CFT.Canon.jets
