@@ -54,8 +54,10 @@ import CFT.Foundations.ClaimReinforcement
 import CFT.Foundations.ClassicalMechanicsLaws
 import CFT.Foundations.CliffordDiracInputs
 import CFT.Foundations.ClosedMassInversionEntry
+import CFT.Foundations.CompactSpectral
 import CFT.Foundations.ConfiningGreen
 import CFT.Foundations.ConfiningOperator
+import CFT.Foundations.ConfiningSpectrum
 import CFT.Foundations.ContinuumFieldLaws
 import CFT.Foundations.ContractedBianchiNormal
 import CFT.Foundations.CurvatureJetAlgebra

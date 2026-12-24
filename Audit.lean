@@ -57,8 +57,10 @@ import CFT.Foundations.ClaimReinforcement
 import CFT.Foundations.ClassicalMechanicsLaws
 import CFT.Foundations.CliffordDiracInputs
 import CFT.Foundations.ClosedMassInversionEntry
+import CFT.Foundations.CompactSpectral
 import CFT.Foundations.ConfiningGreen
 import CFT.Foundations.ConfiningOperator
+import CFT.Foundations.ConfiningSpectrum
 import CFT.Foundations.ContinuumFieldLaws
 import CFT.Foundations.ContractedBianchiNormal
 import CFT.Foundations.CurvatureJetAlgebra
@@ -1666,6 +1668,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ClosedMassInversionEntry.spherical_entry_all_departments
 #print axioms CFT.ClosedMassInversionEntry.spherical_entry_iff_conjunction
 #print axioms CFT.ClosedMassInversionEntry.xv29_spherical_entry_assembly
+#print axioms CFT.CompactSpec.exists_eigen
+#print axioms CFT.CompactSpec.eigen_complete
 #print axioms CFT.LinearOde.IsSol.reflect
 #print axioms CFT.LinearOde.exists_dec
 #print axioms CFT.LinearOde.Dec.rate
@@ -1699,6 +1703,11 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.LinearOde.memℒp_left
 #print axioms CFT.LinearOde.memℒp_right
 #print axioms CFT.LinearOde.eigen_regular
+#print axioms CFT.LinearOde.basis_exists
+#print axioms CFT.LinearOde.cramer
+#print axioms CFT.LinearOde.l2_multiple
+#print axioms CFT.LinearOde.l2_not_finite
+#print axioms CFT.LinearOde.confining_spectrum
 #print axioms CFT.Continuum.d_half'
 #print axioms CFT.Continuum.navier_stokes
 #print axioms CFT.Continuum.bernoulli
