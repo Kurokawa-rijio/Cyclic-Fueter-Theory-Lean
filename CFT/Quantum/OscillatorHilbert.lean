@@ -33,6 +33,7 @@ theorem poly_gauss_integrable (hM : 0 < M) (p : ℂ[X]) :
       integrable_rpow_mul_exp_neg_mul_sq hM (lt_of_lt_of_le (by norm_num) (Nat.cast_nonneg n))
     refine (h.ofReal.const_mul a).congr (Filter.Eventually.of_forall fun x => ?_)
     show a * ((x ^ (n : ℝ) * Real.exp (-M * x ^ 2) : ℝ) : ℂ) = _
+    beta_reduce
     rw [eval_monomial, Real.rpow_natCast, Complex.ofReal_mul, Complex.ofReal_pow, mul_assoc]
 
 /-- 補題（軽）：係数の複素共役 -/

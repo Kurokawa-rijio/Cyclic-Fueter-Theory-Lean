@@ -13,7 +13,7 @@ set_option maxHeartbeats 3000000
 
 open Complex (I)
 
-namespace CFT.TwoN -- 再
+namespace CFT.TwoN -- 再+
 
 /-! ### 1. Casimir −1 の表現は主系列 -/
 
