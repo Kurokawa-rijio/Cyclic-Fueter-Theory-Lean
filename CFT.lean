@@ -414,6 +414,7 @@ import CFT.Quantum.NeckGeometricOptics
 import CFT.Quantum.NeckInvariantConfiguration
 import CFT.Quantum.NeckKillingFields
 import CFT.Quantum.NeckModeEnergy
+import CFT.Quantum.NeckOpticsRays
 import CFT.Quantum.NeckQuantumStress
 import CFT.Quantum.NeckSpinConnection
 import CFT.Quantum.NeckUniqueOnStrip
