@@ -150,7 +150,6 @@ noncomputable def slBasis : Basis (Fin 3) ℝ Sl2 := Basis.ofEquivFun slCoord
 theorem slBasis_val (i : Fin 3) : (slBasis i).1 = kM i := by
   have h : slBasis i = slCoord.symm (Pi.single i 1) := by
     rw [slBasis, Basis.coe_ofEquivFun]
-    congr 1
   rw [h]
   ext a c
   fin_cases i <;> fin_cases a <;> fin_cases c
