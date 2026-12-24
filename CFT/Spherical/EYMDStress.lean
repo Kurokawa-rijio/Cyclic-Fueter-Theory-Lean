@@ -28,12 +28,14 @@ noncomputable def pairL (Ψ : V4) : V4 →ₗ[ℝ] ℝ where
     have h : inn Ψ (gam 0 M + gam 0 N) = inn Ψ (gam 0 M) + inn Ψ (gam 0 N) := by
       unfold inn
       simp only [Pi.add_apply, mul_add, Finset.sum_add_distrib]
+    show -(Complex.I * inn Ψ (gam 0 (M + N))).re = -(Complex.I * inn Ψ (gam 0 M)).re + -(Complex.I * inn Ψ (gam 0 N)).re
     rw [map_add, h, mul_add, Complex.add_re, neg_add]
   map_smul' s M := by
     have h : inn Ψ (s • gam 0 M) = (s : ℂ) * inn Ψ (gam 0 M) := by
       unfold inn
       simp only [Pi.smul_apply, Complex.real_smul, Finset.mul_sum, mul_left_comm]
-    rw [map_smul, h, mul_left_comm, Complex.re_ofReal_mul, RingHom.id_apply, smul_eq_mul, mul_neg]
+    show -(Complex.I * inn Ψ (gam 0 (s • M))).re = s * -(Complex.I * inn Ψ (gam 0 M)).re
+    rw [map_smul, h, mul_left_comm, Complex.re_ofReal_mul, mul_neg]
 
 /-- Dirac 場の Lagrangian 密度 𝓛 = Re[iΨ†(−γ⁰)Σ_aγ^aD_aΨ]（定義） -/
 noncomputable def lagD (Ψ : V4) (D : Fin 4 → V4) : ℝ := pairL Ψ (∑ a, gam a (D a))
@@ -51,8 +53,13 @@ noncomputable def curD (Ψ : V4) (a : Fin 3) (k : Fin 4) : ℝ := pairL Ψ (gam 
 /-- 定理（中）：カレントは 𝓛 のゲージ場による微分：D_k を D_k + Σ_a δA^a_kT_a に変えると 𝓛 は Σ δA^a_kJ^{ak} だけ変わる -/
 theorem current_variation (Ψ : V4) (D : Fin 4 → V4) (δ : Fin 3 → Fin 4 → ℝ) :
     lagD Ψ (fun k => D k + ∑ a, δ a k • gen a Ψ) = lagD Ψ D + ∑ k, ∑ a, δ a k * curD Ψ a k := by
+  have e : ∀ k, pairL Ψ (gam k (D k + ∑ a, δ a k • gen a Ψ))
+      = pairL Ψ (gam k (D k)) + ∑ a, δ a k * pairL Ψ (gam k (gen a Ψ)) := by
+    intro k
+    simp only [Fin.sum_univ_three, map_add, map_smul, smul_eq_mul]
   unfold lagD curD
-  simp only [map_add, map_sum, map_smul, Finset.sum_add_distrib, smul_eq_mul]
+  rw [map_sum, map_sum, ← Finset.sum_add_distrib]
+  exact Finset.sum_congr rfl fun k _ => e k
 
 /-! ### 枠の成分の表 -/
 
