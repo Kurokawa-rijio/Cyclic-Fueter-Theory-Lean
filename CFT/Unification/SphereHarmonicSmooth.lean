@@ -53,7 +53,7 @@ theorem radial_identity (hf : ContDiff ℝ 2 f) (hh : ∀ x, lapE f x = 0) (x : 
       have h2 := (((contDiff_partial hf (e b)).differentiable le_rfl) (x + r • y)).hasFDerivAt.comp y h1
       have h3 : fderiv ℝ (fun y : V (n + 1) => fderiv ℝ f (x + r • y) (e b)) y = _ := h2.fderiv
       rw [h3, ContinuousLinearMap.comp_apply, ContinuousLinearMap.smul_apply, ContinuousLinearMap.id_apply,
-        map_smul, smul_eq_mul, fderiv_partial hf]
+        _root_.map_smul, smul_eq_mul, fderiv_partial hf]
     have s1 : ∑ b, y b * fderiv ℝ f (x + r • y) (e b) = fderiv ℝ f (x + r • y) y := clm_sum _ y
     have s2 : ∑ b, y b * D2 f (x + r • y) y (e b) = D2 f (x + r • y) y y :=
       clm_sum (fderiv ℝ (fderiv ℝ f) (x + r • y) y) y
@@ -69,7 +69,9 @@ theorem radial_identity (hf : ContDiff ℝ 2 f) (hh : ∀ x, lapE f x = 0) (x : 
       ring
     rw [sum_congr rfl fun b _ => hR b, sum_sub_distrib, sum_sub_distrib, ← mul_sum, ← mul_sum, ← mul_sum, s1, s2, s3]
     ring
-  rw [sint_add (continuous_const.mul q1) (continuous_const.mul q2), sint_cmul, sint_cmul] at h
+  have q3 : CS fun w : V (n + 1) => -(n : ℝ) * fderiv ℝ f (x + r • w) w := Continuous.mul continuous_const q1
+  have q4 : CS fun w : V (n + 1) => -r * D2 f (x + r • w) w w := Continuous.mul continuous_const q2
+  rw [sint_add q3 q4, sint_cmul, sint_cmul] at h
   linarith
 
 /-- 定理（重）：平均値の性質 -/

@@ -1035,6 +1035,7 @@ import CFT.Unification.SphereHarmonics
 import CFT.Unification.SphereIsotropy
 import CFT.Unification.SphereParamVariation
 import CFT.Unification.SphereRadialDeformation
+import CFT.Unification.SphereShapeCurvatureHeadline
 import CFT.Unification.SphereShapeHeadline
 import CFT.Unification.SphereShapeVariation
 import CFT.Unification.SphereStationary
@@ -15343,6 +15344,24 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SphereVar.translated_sphere
 #print axioms CFT.SphereVar.conformal_killing
 #print axioms CFT.SphereVar.ellipsoid_radius
+#print axioms CFT.SphereVar.Harm.contDiff3
+#print axioms CFT.SphereVar.ip_iso
+#print axioms CFT.SphereVar.IsFr.rot
+#print axioms CFT.SphereVar.ell_rot
+#print axioms CFT.SphereVar.Phi_rot
+#print axioms CFT.SphereVar.P1_rot
+#print axioms CFT.SphereVar.pull_rot
+#print axioms CFT.SphereVar.shape_frame
+#print axioms CFT.SphereVar.totAct_rot
+#print axioms CFT.SphereVar.SecondVar.unique
+#print axioms CFT.SphereVar.round_scal
+#print axioms CFT.SphereVar.shapeB_symm
+#print axioms CFT.SphereVar.shapeB_second
+#print axioms CFT.SphereVar.ST.conj
+#print axioms CFT.SphereVar.ST.add
+#print axioms CFT.SphereVar.shapeB_invariant
+#print axioms CFT.SphereVar.x10b_curvature_headline
+#print axioms CFT.SphereVar.x10b_curvature_S9
 #print axioms CFT.SphereVar.harm_eigen_geodesic
 #print axioms CFT.SphereVar.harm_eigen'
 #print axioms CFT.SphereVar.harm_mean_zero
