@@ -653,6 +653,7 @@ import CFT.Quantum.TwoQuantumNumbers
 import CFT.Quantum.TwoQuantumNumbersFull
 import CFT.Quantum.UniformEinsteinYangMills
 import CFT.Quantum.UniformFactorization
+import CFT.Quantum.UniformModeStates
 import CFT.Quantum.UniformSphaleron
 import CFT.Quantum.UnstartedLayersAssembly
 import CFT.Quantum.V2LevelsAssembly
@@ -11053,6 +11054,13 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.UniformFactor.hj_uniform
 #print axioms CFT.UniformFactor.instanton_from_factor
 #print axioms CFT.UniformFactor.cap_rotation
+#print axioms CFT.UniformStates.qf_conf
+#print axioms CFT.UniformStates.int_eq_inner
+#print axioms CFT.UniformStates.IsState.add
+#print axioms CFT.UniformStates.IsState.zero
+#print axioms CFT.UniformStates.pot_ge
+#print axioms CFT.UniformStates.clock_solution
+#print axioms CFT.UniformStates.uniform_states
 #print axioms CFT.UniformEYM.energy_const
 #print axioms CFT.UniformEYM.omega_solution
 #print axioms CFT.UniformEYM.linearized_rate

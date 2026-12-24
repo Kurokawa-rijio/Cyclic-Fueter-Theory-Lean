@@ -650,6 +650,7 @@ import CFT.Quantum.TwoQuantumNumbers
 import CFT.Quantum.TwoQuantumNumbersFull
 import CFT.Quantum.UniformEinsteinYangMills
 import CFT.Quantum.UniformFactorization
+import CFT.Quantum.UniformModeStates
 import CFT.Quantum.UniformSphaleron
 import CFT.Quantum.UnstartedLayersAssembly
 import CFT.Quantum.V2LevelsAssembly
