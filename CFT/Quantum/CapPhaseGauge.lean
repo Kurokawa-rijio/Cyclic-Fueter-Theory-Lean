@@ -262,29 +262,29 @@ theorem gauge_lagrangian {l η : ℝ} (hl : l ≠ 0) (hc : cos η ≠ 0) :
       (mul_eq_zero.1 ((om6_eq l A B).symm.trans (h B))).resolve_left hpl
     funext i
     fin_cases i
-    · have k := v ![0, 0, 0, 1, 0, 0]
+    · have k : -(3 / 2) * (A 3 * 0 - 1 * A 0) - 3 / 8 * (A 4 * 0 - 0 * A 1)
+        + 3 / 4 * (A 5 * 0 - 0 * A 2) = 0 := v ![0, 0, 0, 1, 0, 0]
       show A 0 = 0
-      simp [Matrix.cons_val_zero, Fin.isValue] at k
       linarith
-    · have k := v ![0, 0, 0, 0, 1, 0]
+    · have k : -(3 / 2) * (A 3 * 0 - 0 * A 0) - 3 / 8 * (A 4 * 0 - 1 * A 1)
+        + 3 / 4 * (A 5 * 0 - 0 * A 2) = 0 := v ![0, 0, 0, 0, 1, 0]
       show A 1 = 0
-      simp at k
       linarith
-    · have k := v ![0, 0, 0, 0, 0, 1]
+    · have k : -(3 / 2) * (A 3 * 0 - 0 * A 0) - 3 / 8 * (A 4 * 0 - 0 * A 1)
+        + 3 / 4 * (A 5 * 0 - 1 * A 2) = 0 := v ![0, 0, 0, 0, 0, 1]
       show A 2 = 0
-      simp at k
       linarith
-    · have k := v ![1, 0, 0, 0, 0, 0]
+    · have k : -(3 / 2) * (A 3 * 1 - 0 * A 0) - 3 / 8 * (A 4 * 0 - 0 * A 1)
+        + 3 / 4 * (A 5 * 0 - 0 * A 2) = 0 := v ![1, 0, 0, 0, 0, 0]
       show A 3 = 0
-      simp at k
       linarith
-    · have k := v ![0, 1, 0, 0, 0, 0]
+    · have k : -(3 / 2) * (A 3 * 0 - 0 * A 0) - 3 / 8 * (A 4 * 1 - 0 * A 1)
+        + 3 / 4 * (A 5 * 0 - 0 * A 2) = 0 := v ![0, 1, 0, 0, 0, 0]
       show A 4 = 0
-      simp at k
       linarith
-    · have k := v ![0, 0, 1, 0, 0, 0]
+    · have k : -(3 / 2) * (A 3 * 0 - 0 * A 0) - 3 / 8 * (A 4 * 0 - 0 * A 1)
+        + 3 / 4 * (A 5 * 1 - 0 * A 2) = 0 := v ![0, 0, 1, 0, 0, 0]
       show A 5 = 0
-      simp at k
       linarith
 
 end CFT.CapPhase

@@ -69,7 +69,8 @@ theorem radI_hasFDerivAt {E F : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
       rw [abs_of_pos (pow_pos ht.1 _)]
       exact pow_le_one₀ ht.1.le ht.2
     show ‖t ^ (k + 1) • _root_.fderiv ℝ f (t • y)‖ ≤ C
-    rw [norm_smul, Real.norm_eq_abs]
+    refine (norm_smul_le _ _).trans ?_
+    rw [Real.norm_eq_abs]
     calc |t ^ (k + 1)| * ‖_root_.fderiv ℝ f (t • y)‖ ≤ 1 * ‖_root_.fderiv ℝ f (t • y)‖ :=
           mul_le_mul_of_nonneg_right h4 (norm_nonneg _)
       _ ≤ C := by rw [one_mul]; exact h3
@@ -123,7 +124,7 @@ theorem hadamard {f : E3 → ℂ} (hf : Sm f) (h0 : f 0 = 0) (x : E3) : f x = ra
 /-! ### 2. 試験関数と拘束 -/
 
 /-- 試験関数の空間 𝒟 = C_c^∞(ℝ³; ℂ)（定義） -/
-def D3 : Submodule ℂ (E3 → ℂ) where
+noncomputable def D3 : Submodule ℂ (E3 → ℂ) where
   carrier := {f | Sm f ∧ HasCompactSupport f}
   zero_mem' := ⟨fun _ => contDiff_const, HasCompactSupport.zero⟩
   add_mem' := fun hf hg => ⟨fun n => (hf.1 n).add (hg.1 n), hf.2.add hg.2⟩
@@ -133,7 +134,7 @@ theorem coord_smooth (i : Fin 3) : Sm fun x : E3 => ((x i : ℝ) : ℂ) := fun _
   Complex.ofRealCLM.contDiff.comp (EuclideanSpace.proj (𝕜 := ℝ) i).contDiff
 
 /-- 拘束の演算子 x_i（定義） -/
-def mulX (i : Fin 3) : D3 →ₗ[ℂ] D3 where
+noncomputable def mulX (i : Fin 3) : D3 →ₗ[ℂ] D3 where
   toFun f := ⟨fun x => ((x i : ℝ) : ℂ) * f.1 x, fun n => (coord_smooth i n).mul (f.2.1 n), f.2.2.mul_left⟩
   map_add' f g := Subtype.ext (funext fun x => mul_add _ _ _)
   map_smul' c f := Subtype.ext (funext fun x => by
@@ -148,11 +149,11 @@ noncomputable def momD (h : ℝ) (i : Fin 3) : D3 →ₗ[ℂ] D3 where
   map_add' f g := Subtype.ext (funext fun x => by
     have hf := (f.2.1 1).differentiable (by norm_num) x
     have hg := (g.2.1 1).differentiable (by norm_num) x
-    show -(Complex.I * h) * _root_.fderiv ℝ (f.1 + g.1) x _ = _ + _
+    show -(Complex.I * h) * _root_.fderiv ℝ (fun y => f.1 y + g.1 y) x _ = _ + _
     rw [fderiv_add hf hg, ContinuousLinearMap.add_apply, mul_add])
   map_smul' c f := Subtype.ext (funext fun x => by
     have hf := (f.2.1 1).differentiable (by norm_num) x
-    show -(Complex.I * h) * _root_.fderiv ℝ (c • f.1) x _ = c * (-(Complex.I * h) * _root_.fderiv ℝ f.1 x _)
+    show -(Complex.I * h) * _root_.fderiv ℝ (fun y => c • f.1 y) x _ = c * (-(Complex.I * h) * _root_.fderiv ℝ f.1 x _)
     rw [fderiv_const_smul hf, ContinuousLinearMap.smul_apply, smul_eq_mul]
     ring)
 
