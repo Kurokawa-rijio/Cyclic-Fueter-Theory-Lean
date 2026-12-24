@@ -14,7 +14,7 @@ import CFT.Unification.SphereDivergence
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 
-namespace CFT.SphereVar -- 山辺の汎関数の第二変分（X.10-B）。
+namespace CFT.SphereVar -- 山辺の汎関数の第二変分（X.10-B）
 
 open Finset MeasureTheory Metric Filter Topology
 

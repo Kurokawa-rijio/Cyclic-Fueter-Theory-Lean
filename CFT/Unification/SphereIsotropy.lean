@@ -13,7 +13,7 @@ import CFT.Unification.SphereYamabe
 import Mathlib.LinearAlgebra.Matrix.Spectrum
 import Mathlib.LinearAlgebra.Matrix.Permutation
 
-namespace CFT.SphereVar -- 二次の係数の等方性（X.10-B）。
+namespace CFT.SphereVar -- 二次の係数の等方性（X.10-B）
 
 open Finset MeasureTheory Metric
 
@@ -484,11 +484,11 @@ theorem so_invariant_form (hN : 2 ≤ N)
   have k1 : ∀ X, B (∑ i, d i • Matrix.diagonal (pv i)) X = ∑ i, d i * B (Matrix.diagonal (pv i)) X := by
     intro X
     rw [map_sum, LinearMap.sum_apply]
-    exact sum_congr rfl fun i _ => by rw [map_smul, LinearMap.smul_apply, smul_eq_mul]
+    exact sum_congr rfl fun i _ => by rw [_root_.map_smul, LinearMap.smul_apply, smul_eq_mul]
   have k2 : ∀ Y, B Y (∑ i, d i • Matrix.diagonal (pv i)) = ∑ i, d i * B Y (Matrix.diagonal (pv i)) := by
     intro Y
     rw [map_sum]
-    exact sum_congr rfl fun i _ => by rw [map_smul, smul_eq_mul]
+    exact sum_congr rfl fun i _ => by rw [_root_.map_smul, smul_eq_mul]
   have h1 : B A A = B (Matrix.diagonal d) (Matrix.diagonal d) := by
     have h := hB W hW hWd (Matrix.diagonal d) (Matrix.diagonal d) (hPs d) ?_ (hPs d) ?_
     · rw [← hAW] at h
