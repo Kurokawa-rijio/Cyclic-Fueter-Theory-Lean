@@ -309,6 +309,7 @@ import CFT.Quantum.ConformalWignerGaugeAssembly
 import CFT.Quantum.ConstantAreaData
 import CFT.Quantum.ConstraintAlgebra
 import CFT.Quantum.ConstraintJets
+import CFT.Quantum.ConstraintUniqueness
 import CFT.Quantum.CylinderDiracReduction
 import CFT.Quantum.DiracDecisionConsequences
 import CFT.Quantum.DiracEigenvalueIdentification

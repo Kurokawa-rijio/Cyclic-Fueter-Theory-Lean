@@ -312,6 +312,7 @@ import CFT.Quantum.ConformalWignerGaugeAssembly
 import CFT.Quantum.ConstantAreaData
 import CFT.Quantum.ConstraintAlgebra
 import CFT.Quantum.ConstraintJets
+import CFT.Quantum.ConstraintUniqueness
 import CFT.Quantum.CylinderDiracReduction
 import CFT.Quantum.DiracDecisionConsequences
 import CFT.Quantum.DiracEigenvalueIdentification
@@ -5933,6 +5934,16 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Canon.bracket_alg
 #print axioms CFT.Canon.flux_deriv
 #print axioms CFT.Canon.flux1_cont
+#print axioms CFT.Residual.central_extension_lift
+#print axioms CFT.Residual.isOpen_strip'
+#print axioms CFT.Residual.same_sources
+#print axioms CFT.Residual.sum_sq_deriv
+#print axioms CFT.Residual.factor_zero
+#print axioms CFT.Residual.const_field_zero
+#print axioms CFT.Residual.w_sq_unique
+#print axioms CFT.Residual.w_unique_up_to_sign
+#print axioms CFT.Residual.solves_neg
+#print axioms CFT.Residual.constraints_not_enough
 #print axioms CFT.S3Op.rq_eq
 #print axioms CFT.S3Op.rq_ne
 #print axioms CFT.S3Op.cylE_zero
