@@ -16,6 +16,8 @@ import Mathlib.MeasureTheory.Integral.FundThmCalculus
 
 namespace CFT.ConstantArea
 
+set_option maxHeartbeats 3000000
+
 open Real Set Filter Topology CFT.ReducedAction CFT.DAlembert CFT.XV2526
 
 /-! ### 1. 角度の方程式 β′ = g(β)（g は正の周期関数）の解 -/
@@ -122,7 +124,7 @@ theorem periodic_profile {r0 l : ℝ} (hr : 0 < r0) (hl : 0 < l) (hne : r0 ≠ l
       (contDiff_const.sub (contDiff_const.mul contDiff_sin)).sqrt fun y => (hq y).ne'
     obtain ⟨β, P, hP, hβ0, hβ, hβP, hβ2⟩ := angle_flow (g := fun y => √2 / r0 * √(1 - k * sin y))
       (contDiff_const.mul (hS.of_le (by norm_num))) (fun y => mul_pos (div_pos hs0 hr) (sqrt_pos.2 (hq y)))
-      (T := 2 * π) (by positivity) (fun y => by rw [sin_add_two_pi])
+      (T := 2 * π) (by positivity) (fun y => by beta_reduce; rw [sin_add_two_pi])
     have hd : ∀ t, HasDerivAt (fun t => √(1 - k * sin (β t))) (-(k * cos (β t)) * √2 / (2 * r0)) t := by
       intro t
       have h1 := (((hβ t).sin.const_mul k).const_sub 1).sqrt (hq (β t)).ne'
@@ -155,7 +157,7 @@ theorem periodic_profile {r0 l : ℝ} (hr : 0 < r0) (hl : 0 < l) (hne : r0 ≠ l
       (g := fun y => (√2 * r0)⁻¹ * √(k - 1 + (1 + k) * sin y ^ 2))
       (contDiff_const.mul (hS.of_le (by norm_num)))
       (fun y => mul_pos (inv_pos.2 (mul_pos hs0 hr)) (sqrt_pos.2 (hq y)))
-      (T := 2 * π) (by positivity) (fun y => by rw [sin_add_two_pi])
+      (T := 2 * π) (by positivity) (fun y => by beta_reduce; rw [sin_add_two_pi])
     have hd : ∀ t, HasDerivAt (fun t => √(1 + k) * sin (β t))
         (√(1 + k) * (cos (β t) * ((√2 * r0)⁻¹ * √(k - 1 + (1 + k) * sin (β t) ^ 2)))) t :=
       fun t => (hβ t).sin.const_mul _
@@ -224,7 +226,8 @@ theorem slice_constraint (hU : IsOpen U) {l r0 t0 x : ℝ} (hl : l ≠ 0) {A R W
     exact (line_pC (((pE_C1 hU hR).contDiffAt (hU.mem_nhds hp)).differentiableAt le_rfl)).unique
       ((hasDerivAt_const x (0 : ℝ)).congr_of_eventuallyEq hRt)
   obtain ⟨v1, v2, _, _, v5⟩ := alpha_values hU l hA hR hW hp hA0.ne' (by rw [hR1]; exact hr0.ne')
-  rw [hAt, hWt, hR1, hR2, hR3, hxx] at v1 v5
+  rw [hWt] at v1
+  rw [hAt, hR1, hR2, hR3, hxx] at v1 v5
   rw [hAt, hWt, hR3, htx] at v2
   have hi : r0 * r0⁻¹ = 1 := mul_inv_cancel₀ hr0.ne'
   have hl2 : (2 * l ^ 2) ≠ 0 := mul_ne_zero two_ne_zero (pow_ne_zero 2 hl)
