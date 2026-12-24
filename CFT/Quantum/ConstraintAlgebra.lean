@@ -540,7 +540,7 @@ theorem Tch_eq (l x0 x1 s : ℝ) (N : ℝ → ℝ) (z : Fld) :
 theorem cG3 (l : ℝ) (N κ ζ : ℝ → ℝ) (z : Fld) (x : ℝ) : cG l N κ ζ z 3 x
     = nF N κ z x * (z 0 x * z 3 x * ((z 1 x)⁻¹ * (z 1 x)⁻¹) - z 4 x * (z 1 x)⁻¹)
       + deriv ζ x * z 0 x + ζ x * deriv (z 0) x := by
-  show gA l _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ = _
+  show gA l (1 / (4 * l ^ 2)) (z 0 x)⁻¹ (z 1 x)⁻¹ (z 0 x) (deriv (z 0) x) (z 1 x) (deriv (z 1) x) (deriv (deriv (z 1)) x) (z 2 x) (deriv (z 2) x) (deriv (deriv (z 2)) x) (z 3 x) (deriv (z 3) x) (z 4 x) (deriv (z 4) x) (z 5 x) (deriv (z 5) x) ((nF N κ z) x) (deriv (nF N κ z) x) (deriv (deriv (nF N κ z)) x) (ζ x) (deriv ζ x) = _
   unfold gA
   ring
 
