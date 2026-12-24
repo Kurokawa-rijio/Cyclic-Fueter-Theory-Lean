@@ -994,10 +994,10 @@ alias X_1_cyclic_from_noether := CFT.FixUnify.cyclic_from_noether
 /-- X.1(一般、部（推論欠落）、旧:完(橋)):Noether の定理を作用から一般に。運動学:有限自由度。作用:L(q, q̇)。力学:Σ p_iK_i の保存 -/
 alias X_1_charge_conservation := CFT.Unify.charge_conservation
 
-/-- X.2(ダンベル、部（推論欠落）、旧:完(橋)):幾何光学 = HJ = WKB(首の波面)。運動学:首 −dt² + cos²(t/ℓ)dz²。作用:波動の作用。力学:アイコナール = 質量ゼロの HJ -/
+/-- X.2(ダンベル、完（連言）、旧:完(橋)):幾何光学 = HJ = WKB(首の波面)。運動学:首 −dt² + cos²(t/ℓ)dz²。作用:波動の作用。力学:アイコナール = 質量ゼロの HJ -/
 alias X_2_wkb_2d := CFT.FixUnify.wkb_2d
 
-/-- X.2(ダンベル、部（推論欠落）、旧:完(橋)):幾何光学 = HJ = WKB(首の波面)。運動学:首 −dt² + cos²(t/ℓ)dz²。作用:波動の作用。力学:アイコナール = 質量ゼロの HJ -/
+/-- X.2(ダンベル、完（連言）、旧:完(橋)):幾何光学 = HJ = WKB(首の波面)。運動学:首 −dt² + cos²(t/ℓ)dz²。作用:波動の作用。力学:アイコナール = 質量ゼロの HJ -/
 alias X_2_neck_eikonal := CFT.FixUnify.neck_eikonal
 
 /-- X.3(一般、部品完、旧:完(橋)):ゲージ場 = 接続、力 = 曲率。運動学:U(1)、SU(2)、重力。作用:—。力学:— -/
@@ -2294,7 +2294,7 @@ alias IX_34_hedgehog_winding_degree := CFT.NoetherWkbDegree.hedgehog_winding_deg
 /-- X.1(部品完):代表定理 `CFT.NoetherWkbDegree.noether_charge_constant`。留保:対称性条件を作用・ラグランジアンの不変性から導く段と p=∂L/∂q̇ の同定が型外 -/
 alias X_1_noether_charge_constant := CFT.NoetherWkbDegree.noether_charge_constant
 
-/-- X.2(部（推論欠落）):代表定理 `CFT.NoetherWkbDegree.neck_wavefront_wkb_data`。留保:抽象微分体の実偏微分への実現、輸送方程式の解、質量ゼロ HJ との同定が型外 -/
+/-- X.2(完（連言）):部品 `CFT.NoetherWkbDegree.neck_wavefront_wkb_data`。見出しを述べる定理は `CFT.NeckOptics.x2_full` -/
 alias X_2_neck_wavefront_wkb_data := CFT.NoetherWkbDegree.neck_wavefront_wkb_data
 
 /-- X.6(部（推論欠落、旧:完）):代表定理 `CFT.NonemptyYamabeNeck.nonempty_color_explicit_witness`。留保:「すべての最終定理」という範囲と証人の対応付けの同定が型外 -/
