@@ -32,9 +32,8 @@ theorem poly_gauss_integrable (hM : 0 < M) (p : ℂ[X]) :
     have h : Integrable fun x : ℝ => x ^ (n : ℝ) * Real.exp (-M * x ^ 2) :=
       integrable_rpow_mul_exp_neg_mul_sq hM (lt_of_lt_of_le (by norm_num) (Nat.cast_nonneg n))
     refine (h.ofReal.const_mul a).congr (Filter.Eventually.of_forall fun x => ?_)
-    simp only [eval_monomial, Real.rpow_natCast]
-    push_cast
-    ring
+    show a * ((x ^ (n : ℝ) * Real.exp (-M * x ^ 2) : ℝ) : ℂ) = _
+    rw [eval_monomial, Real.rpow_natCast, Complex.ofReal_mul, Complex.ofReal_pow, mul_assoc]
 
 /-- 補題（軽）：係数の複素共役 -/
 theorem conj_eval (p : ℂ[X]) (x : ℝ) :
@@ -95,8 +94,9 @@ theorem IsPG.add {f g : SmC} (hf : IsPG M f) (hg : IsPG M g) : IsPG M (f + g) :=
   ring
 
 theorem up_eq (f : SmC) : up (M : ℂ) f = (-1 : ℂ) • dS f + (M : ℂ) • xS f := by
-  unfold up
-  simp only [LinearMap.add_apply, LinearMap.neg_apply, LinearMap.smul_apply, neg_one_smul]
+  refine Subtype.ext (funext fun x => ?_)
+  show -(dS f).1 x + (M : ℂ) * ((x : ℂ) * f.1 x) = (-1 : ℂ) * (dS f).1 x + (M : ℂ) * ((x : ℂ) * f.1 x)
+  ring
 
 theorem IsPG.up (hM : M ≠ 0) {f : SmC} (hf : IsPG M f) : IsPG M (up (M : ℂ) f) := by
   rw [up_eq]
@@ -171,8 +171,9 @@ theorem phi_orthogonal (hM : 0 < M) (a b : ℕ) :
     rwa [zero_smul, zero_mul] at h
   have h00 : l2 (phi M 0) (phi M 0) = ((√(Real.pi / M) : ℝ) : ℂ) := by
     unfold l2
-    rw [← integral_gaussian M, ← integral_ofReal]
-    refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
+    rw [← integral_gaussian M]
+    refine Eq.trans (integral_congr_ae (Filter.Eventually.of_forall fun x => ?_))
+      (integral_ofReal (𝕜 := ℂ) (f := fun x : ℝ => Real.exp (-M * x ^ 2)))
     show (starRingEnd ℂ) ((Real.exp (-(M * x ^ 2) / 2) : ℝ) : ℂ) * ((Real.exp (-(M * x ^ 2) / 2) : ℝ) : ℂ) = _
     rw [Complex.conj_ofReal, gauss_sq]
     rfl
