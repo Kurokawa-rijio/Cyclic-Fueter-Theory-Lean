@@ -393,7 +393,8 @@ theorem ray_exists {l σ P u0 x : ℝ} (hl : 0 < l) (hσ : σ ^ 2 = 1) (hx : |σ
     | (field_simp; ring1)
   have h5 : HasDerivAt (fun y => tau l (l * arcsin (σ * P * y / l)))
       (1 / cos (l * arcsin (σ * P * x / l) / l)
-        * (σ * P / cos (l * arcsin (σ * P * x / l) / l))) x := (tau_deriv hl' hc).comp x hT
+        * (σ * P / cos (l * arcsin (σ * P * x / l) / l))) x :=
+    HasDerivAt.comp (h₂ := tau l) (h := fun y => l * arcsin (σ * P * y / l)) x (tau_deriv hl' hc) hT
   refine ⟨hc, hT, ((h5.const_mul σ).const_add u0).congr_deriv ?_⟩
   have e2 : σ * (1 / cos (l * arcsin (σ * P * x / l) / l)
       * (σ * P / cos (l * arcsin (σ * P * x / l) / l)))
