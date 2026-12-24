@@ -1030,6 +1030,7 @@ import CFT.Unification.SphereCurvature
 import CFT.Unification.SphereDivergence
 import CFT.Unification.SphereFirstVariation
 import CFT.Unification.SphereFrameInvariance
+import CFT.Unification.SphereHarmonicSmooth
 import CFT.Unification.SphereHarmonics
 import CFT.Unification.SphereIsotropy
 import CFT.Unification.SphereParamVariation
@@ -15260,6 +15261,14 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SphereVar.mlin_tau
 #print axioms CFT.SphereVar.jet_frame
 #print axioms CFT.SphereVar.Fdens_frame
+#print axioms CFT.SphereVar.hasDerivAt_radial
+#print axioms CFT.SphereVar.hasDerivAt_radial2
+#print axioms CFT.SphereVar.radial_identity
+#print axioms CFT.SphereVar.mean_value
+#print axioms CFT.SphereVar.integral_polar
+#print axioms CFT.SphereVar.contDiff_rbump
+#print axioms CFT.SphereVar.rbump_compact
+#print axioms CFT.SphereVar.harmonic_smooth
 #print axioms CFT.SphereVar.hasDerivAt_ray
 #print axioms CFT.SphereVar.Harm.ray
 #print axioms CFT.SphereVar.Harm.euler1

@@ -1027,6 +1027,7 @@ import CFT.Unification.SphereCurvature
 import CFT.Unification.SphereDivergence
 import CFT.Unification.SphereFirstVariation
 import CFT.Unification.SphereFrameInvariance
+import CFT.Unification.SphereHarmonicSmooth
 import CFT.Unification.SphereHarmonics
 import CFT.Unification.SphereIsotropy
 import CFT.Unification.SphereParamVariation
