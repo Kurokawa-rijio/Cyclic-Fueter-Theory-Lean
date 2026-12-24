@@ -388,7 +388,7 @@ theorem profile_data {r0 l : ℝ} (hr : 0 < r0) (hl : 0 < l) {W : ℝ → ℝ} (
 /-- XV.26 の見出し（組立て・重）：断面積が一定 r₀ > 0 の時間対称な初期データ（ℓ > 0）。
     (1) 許される W の範囲、折り返し W² = 1 ± r₀/ℓ。
     (2) r₀ ≠ ℓ では、定数でない周期的な W があり、A = 1、R = r₀ と合わせて二つの拘束を全部の点でみたす初期データになる。
-    (3) r₀ = ℓ では W = 0 と孤立した山 √2/cosh(s/ℓ) があり、定数でない周期解はない。
+    (3) r₀ = ℓ では孤立した山 √2/cosh(s/ℓ) があり（W = 0 も初期データになることは `soliton_data`）、定数でない周期解はない。
     拘束の導出と面積の 2 階微分は `slice_constraint`、一定のままでいられるのが首だけなのは `constant_area_only_neck`、
     面積が縮み始めることは `area_starts_shrinking`、山と首の初期データは `soliton_data` -/
 theorem xv26_headline {r0 l : ℝ} (hr : 0 < r0) (hl : 0 < l) :
