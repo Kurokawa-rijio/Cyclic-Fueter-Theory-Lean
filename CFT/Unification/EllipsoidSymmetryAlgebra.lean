@@ -30,7 +30,8 @@ abbrev Sph (ι : Type*) [Fintype ι] : Type _ := {x : ι → ℝ // x ⬝ᵥ x =
 noncomputable def gdist (x y : Sph ι) : ℝ := Real.arccos (x.1 ⬝ᵥ y.1)
 
 theorem mulVec_e (M : Matrix ι ι ℝ) (k l : ι) : (M *ᵥ Pi.single l 1) k = M k l := by
-  rw [Matrix.mulVec_single, mul_one]
+  rw [Matrix.mulVec_single]
+  exact mul_one _
 
 theorem e_unit (l : ι) : (Pi.single l 1 : ι → ℝ) ⬝ᵥ Pi.single l 1 = 1 := by
   rw [dotProduct_single, Pi.single_eq_same, mul_one]
@@ -64,7 +65,9 @@ theorem sphere_isometry_iff (f : Sph ι → Sph ι) :
       have h1 := hd ⟨Pi.single k 1, e_unit k⟩ ⟨Pi.single l 1, e_unit l⟩
       have h2 : (Oᵀ * O) k l = (f ⟨Pi.single k 1, e_unit k⟩).1 ⬝ᵥ (f ⟨Pi.single l 1, e_unit l⟩).1 :=
         rfl
-      rw [h2, h1, dotProduct_single, mul_one, Matrix.one_apply, Pi.single_apply]
+      rw [h2, h1, dotProduct_single, mul_one, Matrix.one_apply]
+      show (Pi.single k 1 : ι → ℝ) l = _
+      rw [Pi.single_apply]
       by_cases hkl : k = l
       · rw [if_pos hkl, if_pos hkl.symm]
       · rw [if_neg hkl, if_neg (Ne.symm hkl)]
@@ -149,14 +152,18 @@ noncomputable def bf (ρ : ℝ) (x y : V → ℝ) : ℝ := ∑ k, wt ρ k * x k 
 
 theorem mem_ellipsoid_iff (ρ : ℝ) (x : V → ℝ) : x ∈ ellipsoid ρ ↔ bf ρ x x = 1 := by
   have h : bf ρ x x = (∑ i, x (Sum.inl i) ^ 2) / ρ ^ 2 + ∑ j, x (Sum.inr j) ^ 2 := by
-    rw [bf, Fintype.sum_sum_type, Finset.sum_div]
-    congr 1
-    · refine Finset.sum_congr rfl fun i _ => ?_
+    have a1 : ∑ i : Fin 4, wt ρ (Sum.inl i) * x (Sum.inl i) * x (Sum.inl i)
+        = (∑ i, x (Sum.inl i) ^ 2) / ρ ^ 2 := by
+      rw [Finset.sum_div]
+      refine Finset.sum_congr rfl fun i _ => ?_
       show 1 / ρ ^ 2 * x (Sum.inl i) * x (Sum.inl i) = _
       ring
-    · refine Finset.sum_congr rfl fun i _ => ?_
+    have a2 : ∑ i : Fin 6, wt ρ (Sum.inr i) * x (Sum.inr i) * x (Sum.inr i)
+        = ∑ i, x (Sum.inr i) ^ 2 := by
+      refine Finset.sum_congr rfl fun i _ => ?_
       show 1 * x (Sum.inr i) * x (Sum.inr i) = _
       ring
+    rw [bf, Fintype.sum_sum_type, a1, a2]
   rw [h]
   rfl
 
@@ -270,6 +277,7 @@ theorem ellipsoid_symmetry_O {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : ρ ≠ 1) (O : Ma
   · rintro ⟨hO, hE⟩
     exact ⟨hO, (ellipsoid_symmetry_iff hρ hρ1 hO).2 hE⟩
 
+set_option maxRecDepth 20000 in
 /-- SO(10) の中の楕円体の対称性は S(O(4) × O(6))：行列式の組は (1, 1) と (−1, −1)。 -/
 theorem ellipsoid_symmetry_SO {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : ρ ≠ 1) (O : Matrix V V ℝ) :
     (O ∈ Matrix.specialOrthogonalGroup V ℝ ∧ ∀ x ∈ ellipsoid ρ, O *ᵥ x ∈ ellipsoid ρ) ↔
@@ -311,7 +319,8 @@ theorem mem_stab (ρ : ℝ) (X : Matrix V V ℝ) : X ∈ stab ρ ↔ Xᵀ = -X �
 theorem blockDiag_mem_stab (ρ : ℝ) {P : Matrix (Fin 4) (Fin 4) ℝ} {M : Matrix (Fin 6) (Fin 6) ℝ}
     (hP : Pᵀ = -P) (hM : Mᵀ = -M) : blockDiag P M ∈ stab ρ := by
   refine ⟨?_, blockDiag_commute_ellipsoidDeform ρ P M⟩
-  rw [blockDiag_transpose, hP, hM, blockDiag, blockDiag, Matrix.fromBlocks_neg, neg_zero, neg_zero]
+  rw [BlockOrthogonal.blockDiag_transpose, hP, hM, BlockOrthogonal.blockDiag,
+    BlockOrthogonal.blockDiag, Matrix.fromBlocks_neg, neg_zero, neg_zero]
 
 theorem stab_block {ρ : ℝ} (hρ1 : ρ ≠ 1) {X : Matrix V V ℝ} (hX : X ∈ stab ρ) :
     X = blockDiag X.toBlocks₁₁ X.toBlocks₂₂ := by
@@ -345,8 +354,13 @@ theorem stab_iff_block {ρ : ℝ} (hρ1 : ρ ≠ 1) (X : Matrix V V ℝ) :
 /-- 反対称化 A ↦ A − Aᵀ -/
 def skewMap (ι : Type*) : Matrix ι ι ℝ →ₗ[ℝ] Matrix ι ι ℝ where
   toFun A := A - Aᵀ
-  map_add' A B := by rw [Matrix.transpose_add]; abel
-  map_smul' c A := by rw [Matrix.transpose_smul, RingHom.id_apply, smul_sub]
+  map_add' A B := by
+    show A + B - (A + B)ᵀ = (A - Aᵀ) + (B - Bᵀ)
+    rw [Matrix.transpose_add]
+    abel
+  map_smul' c A := by
+    show c • A - (c • A)ᵀ = c • (A - Aᵀ)
+    rw [Matrix.transpose_smul, smul_sub]
 
 /-- so(n) の次元 + 対称行列の次元 = n²。 -/
 theorem finrank_so_add (ι : Type*) [Fintype ι] [DecidableEq ι] :
