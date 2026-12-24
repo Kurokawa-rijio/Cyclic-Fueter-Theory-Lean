@@ -37,7 +37,7 @@ theorem xC_eq {l η : ℝ} (hl : l ≠ 0) (hc : cos η ≠ 0) (A : V6) :
     rw [Cxi_eq_om6 hl hc, om6_eq]
     rfl
   refine ⟨(v 1 0 0).trans ?_, (v 0 1 0).trans ?_, (v 0 0 1).trans ?_⟩ <;>
-  · unfold K0 K1 K2
+  · simp only [K0, K1, K2]
     ring
 
 /-- 正準座標（定理・重）：ω(A, B) = Σ_i (y_i(A) x_i(B) − y_i(B) x_i(A))。三つの拘束を位置とする正準座標がある。
@@ -119,9 +119,13 @@ theorem opQ_comm {l η : ℝ} (hl : l ≠ 0) (hc : cos η ≠ 0) (h : ℝ) (B B'
   generalize xC l η B' = u'
   generalize yC η B' = v'
   simp only [Fin.sum_univ_three, _root_.map_add, _root_.map_sub, _root_.map_smul, hc1, p10, p20, p21, x10, x20, x21]
-  rw [if_pos rfl, if_pos rfl, if_pos rfl, if_neg (by decide : ¬(0 : Fin 3) = 1), if_neg (by decide : ¬(0 : Fin 3) = 2),
-    if_neg (by decide : ¬(1 : Fin 3) = 0), if_neg (by decide : ¬(1 : Fin 3) = 2), if_neg (by decide : ¬(2 : Fin 3) = 0),
-    if_neg (by decide : ¬(2 : Fin 3) = 1)]
+  have n01 : (((0 : Fin 3)) = 1) = False := eq_false (by decide)
+  have n02 : (((0 : Fin 3)) = 2) = False := eq_false (by decide)
+  have n10 : (((1 : Fin 3)) = 0) = False := eq_false (by decide)
+  have n12 : (((1 : Fin 3)) = 2) = False := eq_false (by decide)
+  have n20 : (((2 : Fin 3)) = 0) = False := eq_false (by decide)
+  have n21 : (((2 : Fin 3)) = 1) = False := eq_false (by decide)
+  simp only [eq_self_iff_true, if_true, n01, n02, n10, n12, n20, n21, if_false]
   push_cast
   module
 
@@ -153,7 +157,7 @@ theorem solutions_isotropic {l : ℝ} (hl : l ≠ 0) {f w f' w' : ℝ × ℝ →
   obtain ⟨a', b', g', k'⟩ := (cap_linear_rigidity l hl hf' hw').1 h'
   have loc : ∀ {u v : ℝ × ℝ → ℝ} {p : ℝ × ℝ}, p ∈ capDom → (∀ q ∈ capDom, u q = v q) → pE u p = pE v p := by
     intro u v p hp huv
-    exact pE_congr (Filter.eventually_of_mem (isOpen_capDom.mem_nhds hp) huv)
+    exact CFT.ReducedAction.pE_congr (Filter.eventually_of_mem (isOpen_capDom.mem_nhds hp) huv)
   rw [← (gauge_lagrangian hl hc).2.1 a b g a' b' g']
   unfold omSol om6
   refine intervalIntegral.integral_congr_ae ?_

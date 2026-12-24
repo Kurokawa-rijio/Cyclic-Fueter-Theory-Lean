@@ -17,7 +17,7 @@ set_option maxHeartbeats 3000000
 open Real Set MeasureTheory
 open CFT.DAlembert CFT.CapLinear CFT.Canon CFT.NeckIsometry
 
-namespace CFT.CapPhase -- 再++
+namespace CFT.CapPhase -- 再+++
 
 /-- 切り口のデータ (q₀, q₁, q₂, p₀, p₁, p₂) の空間（定義） -/
 abbrev V6 := Fin 6 → ℝ
