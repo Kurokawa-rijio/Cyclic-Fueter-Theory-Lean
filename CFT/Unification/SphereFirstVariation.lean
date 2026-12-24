@@ -137,7 +137,7 @@ theorem hasDerivAt_mDet_kd (k : Fin n → Fin n → ℝ) :
     HasDerivAt (fun t : ℝ => mDet fun a b => kd a b + t * k a b) (∑ a, k a a) 0 := by
   obtain ⟨p, hp⟩ : ∃ p : Polynomial ℝ, ∀ t : ℝ,
       mDet (fun a b => kd a b + t * k a b) = 1 + (∑ a, k a a) * t + p.eval t * t ^ 2 := by
-    refine ⟨_, fun t => ?_⟩
+    refine ⟨(Matrix.det (1 + (Polynomial.X : Polynomial ℝ) • (Matrix.of k).map Polynomial.C)).divX.divX, fun t => ?_⟩
     have h := Matrix.det_one_add_smul t (Matrix.of k)
     have h1 : (Matrix.of fun a b => kd a b + t * k a b) = 1 + t • Matrix.of k := by
       ext i j
@@ -175,7 +175,7 @@ theorem first_variation_sum (k : Fin n → Fin n → ℝ) {H : Fin n → Fin n �
       rw [sum_add_distrib, sum_kd_left]
       congr 1
       · refine sum_congr rfl fun f _ => ?_
-        rw [chr1_H0, chr1_H0, kd_self, kd_comm b a, kd_comm b f]
+        rw [chr1_H0, chr1_H0, kd_self, kd_comm b a, kd_comm b f, kd_comm f a]
         ring
       · unfold chr1
         ring
@@ -351,6 +351,7 @@ theorem fderiv_Fdens_round (k : Fin n → Fin n → ℝ) (D : Fin n → Fin n �
       rw [hM0, mDet_kd]
       exact one_ne_zero)
     refine h.congr_deriv ?_
+    show (∑ a, k a a) / (2 * Real.sqrt (mDet (M 0))) = _
     rw [hM0, mDet_kd, Real.sqrt_one, mul_one]
   have h2 : HasDerivAt (fun t => Fdens c0 (M t, Dt t, Ht t))
       ((∑ a, ∑ b, (H a b a b - H a a b b) - 2 * ((n : ℝ) - 1) * ∑ a, k a a) * Real.sqrt (mDet (M 0))
@@ -367,6 +368,7 @@ theorem fderiv_Fdens_round (k : Fin n → Fin n → ℝ) (D : Fin n → Fin n �
 end algebra
 
 set_option synthInstance.maxHeartbeats 200000
+set_option maxSynthPendingDepth 3
 
 section stationary
 
@@ -386,10 +388,11 @@ theorem ipB_apply {N : ℕ} (u v : V N) : ipB N u v = ip u v := by
 /-- 定理（中）：丸い球面の (g, ∂g, ∂∂g) は (δ, 0, −δδ) -/
 theorem jet_round {ω : V (n + 1)} {b : Fin n → V (n + 1)} (hb : IsFr ω b) :
     jet (fun _ => ipB (n + 1)) ω b = j0 n := by
-  have d1 : fderiv ℝ (fun _ : V (n + 1) => ipB (n + 1)) = fun _ => 0 := funext fun x => (hasFDerivAt_const _ x).fderiv
+  have d1 : fderiv ℝ (fun _ : V (n + 1) => ipB (n + 1)) = fun _ => 0 := funext fun x =>
+    (hasFDerivAt_const (𝕜 := ℝ) (F := BF (n + 1)) (ipB (n + 1)) x).fderiv
   have d2 : fderiv ℝ (fderiv ℝ (fun _ : V (n + 1) => ipB (n + 1))) ω = 0 := by
     rw [d1]
-    exact (hasFDerivAt_const _ ω).fderiv
+    exact (hasFDerivAt_const (𝕜 := ℝ) (F := V (n + 1) →L[ℝ] BF (n + 1)) 0 ω).fderiv
   have h0 : ip ω ω = 1 := by rw [ip_self, hb.unit, one_pow]
   have h1 : ∀ i, ip (b i) ω = 0 := fun i => by rw [ip_comm, hb.orth]
   have hkd : ∀ i j, ip (b i) (b j) = kd i j := hb.ortho

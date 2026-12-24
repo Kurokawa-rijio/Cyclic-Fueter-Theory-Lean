@@ -11,6 +11,7 @@ namespace CFT.SphereVar -- 丸い球面の停留性の積分の段（X.10-B）�
 open Finset
 
 set_option synthInstance.maxHeartbeats 200000
+set_option maxSynthPendingDepth 3
 
 variable {n : ℕ}
 
