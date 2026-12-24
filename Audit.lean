@@ -576,6 +576,7 @@ import CFT.Quantum.ReducedFirstVariation
 import CFT.Quantum.ReducedNeckAssembly
 import CFT.Quantum.ReducedVariationConverse
 import CFT.Quantum.ReissnerNordstromTemperature
+import CFT.Quantum.ResidualGauge
 import CFT.Quantum.ReviewFollowups
 import CFT.Quantum.RotatingNeckCurvature
 import CFT.Quantum.RotatingNeckGeometry
@@ -9770,6 +9771,44 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Thermo.rn_temperature_Q
 #print axioms CFT.Thermo.rn_temperature_first_law
 #print axioms CFT.Thermo.rn_hawking
+#print axioms CFT.Residual.dom_open
+#print axioms CFT.Residual.dom_convex
+#print axioms CFT.Residual.dd_congr
+#print axioms CFT.Residual.dd_const
+#print axioms CFT.Residual.dd_mul
+#print axioms CFT.Residual.dd_add
+#print axioms CFT.Residual.dd_sub
+#print axioms CFT.Residual.dd_coord
+#print axioms CFT.Residual.red_diff
+#print axioms CFT.Residual.red_partials
+#print axioms CFT.Residual.diff_dom
+#print axioms CFT.Residual.dd_C1
+#print axioms CFT.Residual.diff_dd
+#print axioms CFT.Residual.dd_symm
+#print axioms CFT.Residual.const_dom
+#print axioms CFT.Residual.sin_coord
+#print axioms CFT.Residual.gd_diff
+#print axioms CFT.Residual.gh_diag
+#print axioms CFT.Residual.gh_off
+#print axioms CFT.Residual.gh_diff
+#print axioms CFT.Residual.sum_left
+#print axioms CFT.Residual.sum_right
+#print axioms CFT.Residual.hat_diag
+#print axioms CFT.Residual.hat_off
+#print axioms CFT.Residual.lie_fam
+#print axioms CFT.Residual.emb_mem
+#print axioms CFT.Residual.emb_smooth
+#print axioms CFT.Residual.pt_mem
+#print axioms CFT.Residual.pt_theta
+#print axioms CFT.Residual.pt_phi
+#print axioms CFT.Residual.along_theta
+#print axioms CFT.Residual.along_phi
+#print axioms CFT.Residual.cot_deriv
+#print axioms CFT.Residual.sphere_part
+#print axioms CFT.Residual.standard_hat
+#print axioms CFT.Residual.residual_action
+#print axioms CFT.Residual.residual_iff
+#print axioms CFT.Residual.xv6_headline
 #print axioms CFT.Review.cs_reflection
 #print axioms CFT.Review.cs_on_line
 #print axioms CFT.Review.im_cs_strictMono
