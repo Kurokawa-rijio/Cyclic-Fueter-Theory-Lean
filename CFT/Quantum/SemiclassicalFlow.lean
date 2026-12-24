@@ -92,7 +92,9 @@ theorem hat_dy {b : E × E → ℂ} (hb : Test O b) (q v : E) (P : E →L[ℝ] �
   have dc : ∀ y, fderiv ℝ (fun y => b (q, y)) y v = fderiv ℝ b (q, y) (0, v) := fun y => by
     have h1 : HasFDerivAt (fun y : E => ((q, y) : E × E)) ((0 : E →L[ℝ] E).prod (ContinuousLinearMap.id ℝ E)) y :=
       (hasFDerivAt_const q y).prod (hasFDerivAt_id y)
-    rw [((b1.differentiable le_rfl (q, y)).hasFDerivAt.comp y h1).fderiv]
+    have h2 : HasFDerivAt (fun y => b (q, y)) ((fderiv ℝ b (q, y)).comp ((0 : E →L[ℝ] E).prod (ContinuousLinearMap.id ℝ E))) y :=
+      (b1.differentiable le_rfl (q, y)).hasFDerivAt.comp y h1
+    rw [h2.fderiv]
     rfl
   let J : E →L[ℝ] ℂ := Complex.ofRealCLM.comp P
   have dR : ∀ y, HasFDerivAt (fun y => Complex.exp (Complex.I * P y)) (Complex.exp (Complex.I * P y) • (Complex.I • J)) y :=
@@ -102,7 +104,7 @@ theorem hat_dy {b : E × E → ℂ} (hb : Test O b) (q v : E) (P : E →L[ℝ] �
     ((exp_cont P).smul continuous_const).continuousOn v
   have e1 : hat μ (dd (0, v) b) q P = ∫ y, fderiv ℝ (fun y => b (q, y)) y v * Complex.exp (Complex.I * P y) ∂μ :=
     integral_congr_ae (Eventually.of_forall fun y => by
-      show fderiv ℝ b (q, y) (0, v) * _ = _
+      show fderiv ℝ b (q, y) (0, v) * _ = fderiv ℝ (fun y => b (q, y)) y v * _
       rw [dc])
   rw [e1, ← neg_eq_iff_eq_neg.2 k]
   unfold hat
@@ -178,6 +180,7 @@ theorem hat_flow (hO : IsOpen O) (hU : ∀ n : ℕ, ContDiffOn ℝ n U O) {b : E
     have h4 := (h3.ofReal_comp.const_mul Complex.I).cexp
     refine (h2.mul h4).congr_deriv ?_
     show _ = (_ + _) * _
+    simp only [Function.comp_apply]
     ring
   have hz : ∀ η y, y ∉ Prod.snd '' tsupport b → F' η y = 0 := fun η y hy => by
     have hn : ((q η, y) : E × E) ∉ tsupport b := fun hh => hy ⟨_, hh, rfl⟩
@@ -195,7 +198,7 @@ theorem hat_flow (hO : IsOpen O) (hU : ∀ n : ℕ, ContDiffOn ℝ n U O) {b : E
   have cvel : ContinuousAt (fun η => vel e G (P η)) η0 := by
     unfold vel
     refine ContinuousAt.neg (tendsto_finset_sum _ fun A _ => tendsto_finset_sum _ fun B _ => ?_)
-    exact ((continuousAt_const.mul ((cP η0).clm_apply continuousAt_const)).smul continuousAt_const)
+    exact ((continuousAt_const.mul (((ContinuousLinearMap.apply ℝ ℝ (e B)).continuous.continuousAt).comp (cP η0))).smul continuousAt_const)
   -- P′ の値は連続とはかぎらないので、q(η₀) ∈ O のときだけ使う。O の外では b = 0
   by_cases hq0 : q η0 ∈ Prod.fst '' tsupport b
   · have hqO : q η0 ∈ O := by
@@ -310,7 +313,9 @@ where
         refine Finset.sum_congr rfl fun B _ => ?_
         unfold hat
         rw [integral_mul_left, integral_mul_left]
-      rw [← k1, ← integral_add (i0 (vel e G (P η0), 0)) i2]
+      have i4 : Integrable (fun y => fderiv ℝ b (q η0, y) (vel e G (P η0), 0) * Complex.exp (Complex.I * P η0 y)) μ :=
+        i0 (vel e G (P η0), 0)
+      rw [← k1, ← integral_add i4 i2]
       exact integral_congr_ae (Eventually.of_forall fun y => add_mul _ _ _)
     have e5 : hat μ (fun p : E × E => b p * ((-(fderiv ℝ U p.1 p.2 / 2) : ℝ) : ℂ)) (q η0) (P η0)
         = Complex.I * ∫ y, b (q η0, y) * (Complex.I * ((1 / 2 * fderiv ℝ U (q η0) y : ℝ) : ℂ)) * Complex.exp (Complex.I * P η0 y) ∂μ := by
@@ -332,17 +337,17 @@ where
 /-- 半古典測度の意味（定理・重）：極限が m(b) = ∫ b̂ dν の形なら、(i) は ∫ h b̂ dν = 0、
     (ii) は、流れ Φ（−h/2 の Hamilton の流れ）に沿う微分の積分 ∫ (d/dη)|₀ b̂∘Φ_η dν = 0 -/
 theorem measure_meaning (hO : IsOpen O) (hU : ∀ n : ℕ, ContDiffOn ℝ n U O) {X : Type} [MeasurableSpace X] {ν : Measure X}
-    {Q : X → E} {Π : X → E →L[ℝ] ℝ} {m : (E × E → ℂ) → ℂ} (hm : ∀ b, Test O b → m b = ∫ x, hat μ b (Q x) (Π x) ∂ν)
-    (Φq : X → ℝ → E) (ΦP : X → ℝ → E →L[ℝ] ℝ) (h0 : ∀ x, Φq x 0 = Q x ∧ ΦP x 0 = Π x) (hΦ : ∀ x, Flow e G U (Φq x) (ΦP x))
+    {Q : X → E} {R : X → E →L[ℝ] ℝ} {m : (E × E → ℂ) → ℂ} (hm : ∀ b, Test O b → m b = ∫ x, hat μ b (Q x) (R x) ∂ν)
+    (Φq : X → ℝ → E) (ΦP : X → ℝ → E →L[ℝ] ℝ) (h0 : ∀ x, Φq x 0 = Q x ∧ ΦP x 0 = R x) (hΦ : ∀ x, Flow e G U (Φq x) (ΦP x))
     {b : E × E → ℂ} (hb : Test O b) :
-    (m (shellOp e G U b) = 0 ↔ ∫ x, (sym e G U (Q x) (Π x) : ℂ) * hat μ b (Q x) (Π x) ∂ν = 0) ∧
+    (m (shellOp e G U b) = 0 ↔ ∫ x, (sym e G U (Q x) (R x) : ℂ) * hat μ b (Q x) (R x) ∂ν = 0) ∧
     (m (flowOp e G U b) = 0 ↔ ∫ x, deriv (fun η => hat μ b (Φq x η) (ΦP x η)) 0 ∂ν = 0) := by
   constructor
   · rw [hm _ (shell_test hO hU hb)]
     simp only [hat_shell hO hU hb, neg_mul]
     rw [integral_neg, neg_eq_zero]
   · rw [hm _ (flow_test hO hU hb)]
-    have k : ∀ x, hat μ (flowOp e G U b) (Q x) (Π x) = Complex.I * deriv (fun η => hat μ b (Φq x η) (ΦP x η)) 0 := fun x => by
+    have k : ∀ x, hat μ (flowOp e G U b) (Q x) (R x) = Complex.I * deriv (fun η => hat μ b (Φq x η) (ΦP x η)) 0 := fun x => by
       obtain ⟨d, h1, h2⟩ := hat_flow (μ := μ) hO hU hb (hΦ x) 0
       rw [← (h0 x).1, ← (h0 x).2, h2, h1.deriv]
     simp only [k]
@@ -383,7 +388,12 @@ theorem uniform_flow {q : ℝ → ℝ × ℝ} {P : ℝ → ℝ × ℝ →L[ℝ] 
       + (4 * (q η).2 * (1 - (q η).2 ^ 2)) • ContinuousLinearMap.snd ℝ ℝ ℝ) (q η) := by
     have h1 : HasFDerivAt (fun q : ℝ × ℝ => q.1) (ContinuousLinearMap.fst ℝ ℝ ℝ) (q η) := hasFDerivAt_fst
     have h2 : HasFDerivAt (fun q : ℝ × ℝ => q.2) (ContinuousLinearMap.snd ℝ ℝ ℝ) (q η) := hasFDerivAt_snd
-    have h3 := (h1.pow 2).sub (((h2.pow 2).const_sub 1).pow 2)
+    have h4 := (h2.mul h2).const_sub 1
+    have h3 := (h1.mul h1).sub (h4.mul h4)
+    have eU : U2 = fun q : ℝ × ℝ => q.1 * q.1 - (1 - q.2 * q.2) * (1 - q.2 * q.2) := funext fun q => by
+      unfold U2
+      ring
+    rw [eU]
     refine h3.congr_fderiv ?_
     ext <;> simp <;> ring
   have dp : ∀ v, HasDerivAt (fun η => P η v) (1 / 2 * fderiv ℝ U2 (q η) v) η := fun v => by
