@@ -11,7 +11,7 @@
     したがって、自己双対の変数でのスカラーの拘束 ⇔ |c|² = (8πG/3)ρa² ⇔ Friedmann の式（`friedmann_iff`）。
   * 帽子 Ω = ℓ cos η では c cos η = e^{−iη}：大きさは |c| = ℓ/a、位相は共形時間 arg c = −η（`cap_phase`）。
     帽子の Yang–Mills 場は、自己双対接続の実部 Γ（`ym_eq_re`）。
-  種類：定理。微分はすべて実際の偏微分。外部の定理は使わない。
+  種類：定理。微分はすべて実際の偏微分。外部の定理は使わない。土台は `SelfDualCurvature`。
 -/
 import CFT.Quantum.SelfDualCurvature
 import CFT.Unification.SelfDualPhaseClassification
