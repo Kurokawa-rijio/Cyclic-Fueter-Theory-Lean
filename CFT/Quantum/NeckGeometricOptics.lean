@@ -14,7 +14,7 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 
-namespace CFT.NeckOptics
+namespace CFT.NeckOptics -- X.2
 
 set_option maxHeartbeats 3000000
 

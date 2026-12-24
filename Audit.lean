@@ -417,6 +417,7 @@ import CFT.Quantum.NeckGeometricOptics
 import CFT.Quantum.NeckInvariantConfiguration
 import CFT.Quantum.NeckKillingFields
 import CFT.Quantum.NeckModeEnergy
+import CFT.Quantum.NeckOpticsRays
 import CFT.Quantum.NeckQuantumStress
 import CFT.Quantum.NeckSpinConnection
 import CFT.Quantum.NeckUniqueOnStrip
@@ -7515,6 +7516,14 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.HiggsConf.no_exponential_mode
 #print axioms CFT.HiggsConf.standing_wave
 #print axioms CFT.HiggsConf.planck_threshold
+#print axioms CFT.NeckOptics.boxR_eq
+#print axioms CFT.NeckOptics.dT_dZ
+#print axioms CFT.NeckOptics.wave_solves
+#print axioms CFT.NeckOptics.neckGam_val
+#print axioms CFT.NeckOptics.ray_velocity
+#print axioms CFT.NeckOptics.ray_laws
+#print axioms CFT.NeckOptics.ray_family
+#print axioms CFT.NeckOptics.x2_full
 #print axioms CFT.NeckQuantum.neck_ricci
 #print axioms CFT.NeckQuantum.neck_H3
 #print axioms CFT.NeckQuantum.neck_curvature_invariants
