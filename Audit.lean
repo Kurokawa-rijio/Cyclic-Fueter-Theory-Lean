@@ -1022,6 +1022,7 @@ import CFT.Unification.SelfDualPhaseClassification
 import CFT.Unification.SphereBasics
 import CFT.Unification.SphereCurvature
 import CFT.Unification.SphereDivergence
+import CFT.Unification.SphereFirstVariation
 import CFT.Unification.SphereFrameInvariance
 import CFT.Unification.SphereHarmonics
 import CFT.Unification.SphereIsotropy
@@ -15079,6 +15080,39 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SphereVar.continuous_sphLap
 #print axioms CFT.SphereVar.sint_sphLap
 #print axioms CFT.SphereVar.sint_ibp
+#print axioms CFT.SphereVar.kd_comm
+#print axioms CFT.SphereVar.sum_kd_left
+#print axioms CFT.SphereVar.sum_kd_right
+#print axioms CFT.SphereVar.sum_kd_left'
+#print axioms CFT.SphereVar.kd_self
+#print axioms CFT.SphereVar.sum_const_fin
+#print axioms CFT.SphereVar.mInv_kd
+#print axioms CFT.SphereVar.mDet_kd
+#print axioms CFT.SphereVar.chr1_zero
+#print axioms CFT.SphereVar.chr1_H0
+#print axioms CFT.SphereVar.jRic_zeroD
+#print axioms CFT.SphereVar.jRic_round
+#print axioms CFT.SphereVar.sum_kd_self
+#print axioms CFT.SphereVar.jScal_round
+#print axioms CFT.SphereVar.einstein_round
+#print axioms CFT.SphereVar.hasDerivAt_mDet_kd
+#print axioms CFT.SphereVar.first_variation_sum
+#print axioms CFT.SphereVar.fderiv_Fdens_round
+#print axioms CFT.SphereVar.ipB_apply
+#print axioms CFT.SphereVar.jet_round
+#print axioms CFT.SphereVar.contDiff_DK
+#print axioms CFT.SphereVar.hasFDerivAt_K
+#print axioms CFT.SphereVar.hasFDerivAt_DK
+#print axioms CFT.SphereVar.contDiff_divY
+#print axioms CFT.SphereVar.fderiv_line
+#print axioms CFT.SphereVar.hasDerivAt_line
+#print axioms CFT.SphereVar.fderiv_divY
+#print axioms CFT.SphereVar.contDiff_trS
+#print axioms CFT.SphereVar.fderiv_trS
+#print axioms CFT.SphereVar.D2_trS
+#print axioms CFT.SphereVar.SymB.d1
+#print axioms CFT.SphereVar.SymB.d2
+#print axioms CFT.SphereVar.SymB.jet
 #print axioms CFT.SphereVar.finrank_perp
 #print axioms CFT.SphereVar.IsFr.exists_basis
 #print axioms CFT.SphereVar.isFr_of_basis
@@ -15230,6 +15264,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SphereVar.Phi_tangent
 #print axioms CFT.SphereVar.Phi_conformal
 #print axioms CFT.SphereVar.pull_congr
+#print axioms CFT.SphereVar.comp_line
 #print axioms CFT.SphereVar.chain2
 #print axioms CFT.SphereVar.chain3
 #print axioms CFT.SphereVar.scalC_pull

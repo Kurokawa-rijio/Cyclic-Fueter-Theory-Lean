@@ -1019,6 +1019,7 @@ import CFT.Unification.SelfDualPhaseClassification
 import CFT.Unification.SphereBasics
 import CFT.Unification.SphereCurvature
 import CFT.Unification.SphereDivergence
+import CFT.Unification.SphereFirstVariation
 import CFT.Unification.SphereFrameInvariance
 import CFT.Unification.SphereHarmonics
 import CFT.Unification.SphereIsotropy
