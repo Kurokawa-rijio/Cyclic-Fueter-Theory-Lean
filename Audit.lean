@@ -15170,6 +15170,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SphereVar.first_variation_sum
 #print axioms CFT.SphereVar.fderiv_Fdens_round
 #print axioms CFT.SphereVar.ipB_apply
+#print axioms CFT.SphereVar.fderiv_const_line
+#print axioms CFT.SphereVar.fderiv2_const_line
 #print axioms CFT.SphereVar.jet_round
 #print axioms CFT.SphereVar.contDiff_DK
 #print axioms CFT.SphereVar.hasFDerivAt_K

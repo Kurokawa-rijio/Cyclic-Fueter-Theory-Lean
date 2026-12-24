@@ -385,14 +385,23 @@ theorem ipB_apply {N : ℕ} (u v : V N) : ipB N u v = ip u v := by
   simp only [Matrix.one_apply, ite_mul, one_mul, zero_mul]
   rw [sum_ite_eq, if_pos (mem_univ i)]
 
+/-- 補題（軽）：定数の微分 -/
+theorem fderiv_const_line {N : ℕ} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] (c : F) (x : V N) :
+    fderiv ℝ (fun _ : V N => c) x = 0 := (hasFDerivAt_const c x).fderiv
+
+/-- 補題（軽）：定数の二階微分 -/
+theorem fderiv2_const_line {N : ℕ} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] (c : F) (x w : V N) :
+    fderiv ℝ (fderiv ℝ (fun _ : V N => c)) x w = 0 := by
+  have h : fderiv ℝ (fun _ : V N => c) = fun _ => 0 := funext fun y => fderiv_const_line c y
+  rw [h, fderiv_const_line]
+  rfl
+
 /-- 定理（中）：丸い球面の (g, ∂g, ∂∂g) は (δ, 0, −δδ) -/
 theorem jet_round {ω : V (n + 1)} {b : Fin n → V (n + 1)} (hb : IsFr ω b) :
     jet (fun _ => ipB (n + 1)) ω b = j0 n := by
-  have d1 : fderiv ℝ (fun _ : V (n + 1) => ipB (n + 1)) = fun _ => 0 := funext fun x =>
-    (hasFDerivAt_const (𝕜 := ℝ) (F := BF (n + 1)) (ipB (n + 1)) x).fderiv
-  have d2 : fderiv ℝ (fderiv ℝ (fun _ : V (n + 1) => ipB (n + 1))) ω = 0 := by
-    rw [d1]
-    exact (hasFDerivAt_const (𝕜 := ℝ) (F := V (n + 1) →L[ℝ] BF (n + 1)) 0 ω).fderiv
+  have d1 : fderiv ℝ (fun _ : V (n + 1) => ipB (n + 1)) ω = 0 := fderiv_const_line (ipB (n + 1)) ω
+  have d2 : ∀ x : V (n + 1), fderiv ℝ (fderiv ℝ (fun _ : V (n + 1) => ipB (n + 1))) ω x = 0 :=
+    fderiv2_const_line (ipB (n + 1)) ω
   have h0 : ip ω ω = 1 := by rw [ip_self, hb.unit, one_pow]
   have h1 : ∀ i, ip (b i) ω = 0 := fun i => by rw [ip_comm, hb.orth]
   have hkd : ∀ i j, ip (b i) (b j) = kd i j := hb.ortho
@@ -411,7 +420,7 @@ theorem jet_round {ω : V (n + 1)} {b : Fin n → V (n + 1)} (hb : IsFr ω b) :
   · funext x c i j
     show tau2 (fun _ => ipB (n + 1)) ω (b x) (b c) (b i) (b j) = -(kd x c * kd i j)
     unfold tau2
-    rw [d2, d1]
+    rw [d2 (b x), d1]
     simp only [ContinuousLinearMap.zero_apply, ipB_apply]
     unfold q2 q3
     simp only [ip_smul_left, ip_smul_r, ip_add_left, ip_add_r, h0, hkd]
