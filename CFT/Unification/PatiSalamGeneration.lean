@@ -17,7 +17,7 @@ import CFT.Unification.SpinorPatiSalamDecomposition
 import CFT.Unification.EllipsoidSymmetryExp
 import CFT.Unification.SO10ChargeUniqueness
 
-namespace CFT.PatiSalamGeneration -- VII.8（SO(10) → Pati–Salam、一世代の電荷）
+namespace CFT.PatiSalamGeneration -- VII.8：SO(10) → Pati–Salam と一世代の電荷
 
 open Matrix CFT CFT.BlockOrthogonal CFT.PatiSalamLie CFT.SpinLie CFT.Spinor16 CFT.SpinorPatiSalam
 open CFT.EllipsoidSymmetry (patiSalam stab stabEquiv ellipsoid Sph gdist)
@@ -42,7 +42,7 @@ theorem J_inl_mem (ρ : ℝ) (i j : Fin 4) : J (Sum.inl i) (Sum.inl j) ∈ stab 
       = blockDiag (J (Sum.inl i) (Sum.inl j) : Matrix V V ℝ).toBlocks₁₁ (J (Sum.inl i) (Sum.inl j) : Matrix V V ℝ).toBlocks₂₂ := by
     refine eq_blockDiag_of_cross_zero ?_ ?_ <;>
       (ext a b
-       simp [J, stdBasisMatrix, Matrix.toBlocks₁₂, Matrix.toBlocks₂₁])
+       simp [SpinLie.J, stdBasisMatrix, Matrix.toBlocks₁₂, Matrix.toBlocks₂₁])
   refine ⟨hs, ?_⟩
   rw [h]
   exact blockDiag_commute_ellipsoidDeform ρ _ _
@@ -53,7 +53,7 @@ theorem J_inr_mem (ρ : ℝ) (i j : Fin 6) : J (Sum.inr i) (Sum.inr j) ∈ stab 
       = blockDiag (J (Sum.inr i) (Sum.inr j) : Matrix V V ℝ).toBlocks₁₁ (J (Sum.inr i) (Sum.inr j) : Matrix V V ℝ).toBlocks₂₂ := by
     refine eq_blockDiag_of_cross_zero ?_ ?_ <;>
       (ext a b
-       simp [J, stdBasisMatrix, Matrix.toBlocks₁₂, Matrix.toBlocks₂₁])
+       simp [SpinLie.J, stdBasisMatrix, Matrix.toBlocks₁₂, Matrix.toBlocks₂₁])
   refine ⟨hs, ?_⟩
   rw [h]
   exact blockDiag_commute_ellipsoidDeform ρ _ _
@@ -81,193 +81,193 @@ noncomputable def t3Mat : Matrix (Fin 2) (Fin 2) ℂ := cmat 0 !![1 / 2, 0; 0, -
 
 theorem BLgen_l01 : BLgen.toBlocks₁₁ 0 1 = 0 := by
   show BLgen (Sum.inl 0) (Sum.inl 1) = _
-  simp [BLgen, Jp, px, py, J, stdBasisMatrix]
+  simp [BLgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem BLgen_l02 : BLgen.toBlocks₁₁ 0 2 = 0 := by
   show BLgen (Sum.inl 0) (Sum.inl 2) = _
-  simp [BLgen, Jp, px, py, J, stdBasisMatrix]
+  simp [BLgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem BLgen_l03 : BLgen.toBlocks₁₁ 0 3 = 0 := by
   show BLgen (Sum.inl 0) (Sum.inl 3) = _
-  simp [BLgen, Jp, px, py, J, stdBasisMatrix]
+  simp [BLgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem BLgen_l12 : BLgen.toBlocks₁₁ 1 2 = 0 := by
   show BLgen (Sum.inl 1) (Sum.inl 2) = _
-  simp [BLgen, Jp, px, py, J, stdBasisMatrix]
+  simp [BLgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem BLgen_l13 : BLgen.toBlocks₁₁ 1 3 = 0 := by
   show BLgen (Sum.inl 1) (Sum.inl 3) = _
-  simp [BLgen, Jp, px, py, J, stdBasisMatrix]
+  simp [BLgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem BLgen_l23 : BLgen.toBlocks₁₁ 2 3 = 0 := by
   show BLgen (Sum.inl 2) (Sum.inl 3) = _
-  simp [BLgen, Jp, px, py, J, stdBasisMatrix]
+  simp [BLgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem BLgen_r01 : BLgen.toBlocks₂₂ 0 1 = -(2 / 3) := by
   show BLgen (Sum.inr 0) (Sum.inr 1) = _
-  simp [BLgen, Jp, px, py, J, stdBasisMatrix]
+  simp [BLgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem BLgen_r02 : BLgen.toBlocks₂₂ 0 2 = 0 := by
   show BLgen (Sum.inr 0) (Sum.inr 2) = _
-  simp [BLgen, Jp, px, py, J, stdBasisMatrix]
+  simp [BLgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem BLgen_r03 : BLgen.toBlocks₂₂ 0 3 = 0 := by
   show BLgen (Sum.inr 0) (Sum.inr 3) = _
-  simp [BLgen, Jp, px, py, J, stdBasisMatrix]
+  simp [BLgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem BLgen_r04 : BLgen.toBlocks₂₂ 0 4 = 0 := by
   show BLgen (Sum.inr 0) (Sum.inr 4) = _
-  simp [BLgen, Jp, px, py, J, stdBasisMatrix]
+  simp [BLgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem BLgen_r05 : BLgen.toBlocks₂₂ 0 5 = 0 := by
   show BLgen (Sum.inr 0) (Sum.inr 5) = _
-  simp [BLgen, Jp, px, py, J, stdBasisMatrix]
+  simp [BLgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem BLgen_r12 : BLgen.toBlocks₂₂ 1 2 = 0 := by
   show BLgen (Sum.inr 1) (Sum.inr 2) = _
-  simp [BLgen, Jp, px, py, J, stdBasisMatrix]
+  simp [BLgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem BLgen_r13 : BLgen.toBlocks₂₂ 1 3 = 0 := by
   show BLgen (Sum.inr 1) (Sum.inr 3) = _
-  simp [BLgen, Jp, px, py, J, stdBasisMatrix]
+  simp [BLgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem BLgen_r14 : BLgen.toBlocks₂₂ 1 4 = 0 := by
   show BLgen (Sum.inr 1) (Sum.inr 4) = _
-  simp [BLgen, Jp, px, py, J, stdBasisMatrix]
+  simp [BLgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem BLgen_r15 : BLgen.toBlocks₂₂ 1 5 = 0 := by
   show BLgen (Sum.inr 1) (Sum.inr 5) = _
-  simp [BLgen, Jp, px, py, J, stdBasisMatrix]
+  simp [BLgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem BLgen_r23 : BLgen.toBlocks₂₂ 2 3 = -(2 / 3) := by
   show BLgen (Sum.inr 2) (Sum.inr 3) = _
-  simp [BLgen, Jp, px, py, J, stdBasisMatrix]
+  simp [BLgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem BLgen_r24 : BLgen.toBlocks₂₂ 2 4 = 0 := by
   show BLgen (Sum.inr 2) (Sum.inr 4) = _
-  simp [BLgen, Jp, px, py, J, stdBasisMatrix]
+  simp [BLgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem BLgen_r25 : BLgen.toBlocks₂₂ 2 5 = 0 := by
   show BLgen (Sum.inr 2) (Sum.inr 5) = _
-  simp [BLgen, Jp, px, py, J, stdBasisMatrix]
+  simp [BLgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem BLgen_r34 : BLgen.toBlocks₂₂ 3 4 = 0 := by
   show BLgen (Sum.inr 3) (Sum.inr 4) = _
-  simp [BLgen, Jp, px, py, J, stdBasisMatrix]
+  simp [BLgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem BLgen_r35 : BLgen.toBlocks₂₂ 3 5 = 0 := by
   show BLgen (Sum.inr 3) (Sum.inr 5) = _
-  simp [BLgen, Jp, px, py, J, stdBasisMatrix]
+  simp [BLgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem BLgen_r45 : BLgen.toBlocks₂₂ 4 5 = -(2 / 3) := by
   show BLgen (Sum.inr 4) (Sum.inr 5) = _
-  simp [BLgen, Jp, px, py, J, stdBasisMatrix]
+  simp [BLgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem T3Lgen_l01 : T3Lgen.toBlocks₁₁ 0 1 = 1 / 2 := by
   show T3Lgen (Sum.inl 0) (Sum.inl 1) = _
-  simp [T3Lgen, Jp, px, py, J, stdBasisMatrix]
+  simp [T3Lgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem T3Lgen_l02 : T3Lgen.toBlocks₁₁ 0 2 = 0 := by
   show T3Lgen (Sum.inl 0) (Sum.inl 2) = _
-  simp [T3Lgen, Jp, px, py, J, stdBasisMatrix]
+  simp [T3Lgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem T3Lgen_l03 : T3Lgen.toBlocks₁₁ 0 3 = 0 := by
   show T3Lgen (Sum.inl 0) (Sum.inl 3) = _
-  simp [T3Lgen, Jp, px, py, J, stdBasisMatrix]
+  simp [T3Lgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem T3Lgen_l12 : T3Lgen.toBlocks₁₁ 1 2 = 0 := by
   show T3Lgen (Sum.inl 1) (Sum.inl 2) = _
-  simp [T3Lgen, Jp, px, py, J, stdBasisMatrix]
+  simp [T3Lgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem T3Lgen_l13 : T3Lgen.toBlocks₁₁ 1 3 = 0 := by
   show T3Lgen (Sum.inl 1) (Sum.inl 3) = _
-  simp [T3Lgen, Jp, px, py, J, stdBasisMatrix]
+  simp [T3Lgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem T3Lgen_l23 : T3Lgen.toBlocks₁₁ 2 3 = 1 / 2 := by
   show T3Lgen (Sum.inl 2) (Sum.inl 3) = _
-  simp [T3Lgen, Jp, px, py, J, stdBasisMatrix]
+  simp [T3Lgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem T3Lgen_r01 : T3Lgen.toBlocks₂₂ 0 1 = 0 := by
   show T3Lgen (Sum.inr 0) (Sum.inr 1) = _
-  simp [T3Lgen, Jp, px, py, J, stdBasisMatrix]
+  simp [T3Lgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem T3Lgen_r02 : T3Lgen.toBlocks₂₂ 0 2 = 0 := by
   show T3Lgen (Sum.inr 0) (Sum.inr 2) = _
-  simp [T3Lgen, Jp, px, py, J, stdBasisMatrix]
+  simp [T3Lgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem T3Lgen_r03 : T3Lgen.toBlocks₂₂ 0 3 = 0 := by
   show T3Lgen (Sum.inr 0) (Sum.inr 3) = _
-  simp [T3Lgen, Jp, px, py, J, stdBasisMatrix]
+  simp [T3Lgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem T3Lgen_r04 : T3Lgen.toBlocks₂₂ 0 4 = 0 := by
   show T3Lgen (Sum.inr 0) (Sum.inr 4) = _
-  simp [T3Lgen, Jp, px, py, J, stdBasisMatrix]
+  simp [T3Lgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem T3Lgen_r05 : T3Lgen.toBlocks₂₂ 0 5 = 0 := by
   show T3Lgen (Sum.inr 0) (Sum.inr 5) = _
-  simp [T3Lgen, Jp, px, py, J, stdBasisMatrix]
+  simp [T3Lgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem T3Lgen_r12 : T3Lgen.toBlocks₂₂ 1 2 = 0 := by
   show T3Lgen (Sum.inr 1) (Sum.inr 2) = _
-  simp [T3Lgen, Jp, px, py, J, stdBasisMatrix]
+  simp [T3Lgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem T3Lgen_r13 : T3Lgen.toBlocks₂₂ 1 3 = 0 := by
   show T3Lgen (Sum.inr 1) (Sum.inr 3) = _
-  simp [T3Lgen, Jp, px, py, J, stdBasisMatrix]
+  simp [T3Lgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem T3Lgen_r14 : T3Lgen.toBlocks₂₂ 1 4 = 0 := by
   show T3Lgen (Sum.inr 1) (Sum.inr 4) = _
-  simp [T3Lgen, Jp, px, py, J, stdBasisMatrix]
+  simp [T3Lgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem T3Lgen_r15 : T3Lgen.toBlocks₂₂ 1 5 = 0 := by
   show T3Lgen (Sum.inr 1) (Sum.inr 5) = _
-  simp [T3Lgen, Jp, px, py, J, stdBasisMatrix]
+  simp [T3Lgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem T3Lgen_r23 : T3Lgen.toBlocks₂₂ 2 3 = 0 := by
   show T3Lgen (Sum.inr 2) (Sum.inr 3) = _
-  simp [T3Lgen, Jp, px, py, J, stdBasisMatrix]
+  simp [T3Lgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem T3Lgen_r24 : T3Lgen.toBlocks₂₂ 2 4 = 0 := by
   show T3Lgen (Sum.inr 2) (Sum.inr 4) = _
-  simp [T3Lgen, Jp, px, py, J, stdBasisMatrix]
+  simp [T3Lgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem T3Lgen_r25 : T3Lgen.toBlocks₂₂ 2 5 = 0 := by
   show T3Lgen (Sum.inr 2) (Sum.inr 5) = _
-  simp [T3Lgen, Jp, px, py, J, stdBasisMatrix]
+  simp [T3Lgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem T3Lgen_r34 : T3Lgen.toBlocks₂₂ 3 4 = 0 := by
   show T3Lgen (Sum.inr 3) (Sum.inr 4) = _
-  simp [T3Lgen, Jp, px, py, J, stdBasisMatrix]
+  simp [T3Lgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem T3Lgen_r35 : T3Lgen.toBlocks₂₂ 3 5 = 0 := by
   show T3Lgen (Sum.inr 3) (Sum.inr 5) = _
-  simp [T3Lgen, Jp, px, py, J, stdBasisMatrix]
+  simp [T3Lgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem T3Lgen_r45 : T3Lgen.toBlocks₂₂ 4 5 = 0 := by
   show T3Lgen (Sum.inr 4) (Sum.inr 5) = _
-  simp [T3Lgen, Jp, px, py, J, stdBasisMatrix]
+  simp [T3Lgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem T3Rgen_l01 : T3Rgen.toBlocks₁₁ 0 1 = 1 / 2 := by
   show T3Rgen (Sum.inl 0) (Sum.inl 1) = _
-  simp [T3Rgen, Jp, px, py, J, stdBasisMatrix]
+  simp [T3Rgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem T3Rgen_l02 : T3Rgen.toBlocks₁₁ 0 2 = 0 := by
   show T3Rgen (Sum.inl 0) (Sum.inl 2) = _
-  simp [T3Rgen, Jp, px, py, J, stdBasisMatrix]
+  simp [T3Rgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem T3Rgen_l03 : T3Rgen.toBlocks₁₁ 0 3 = 0 := by
   show T3Rgen (Sum.inl 0) (Sum.inl 3) = _
-  simp [T3Rgen, Jp, px, py, J, stdBasisMatrix]
+  simp [T3Rgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem T3Rgen_l12 : T3Rgen.toBlocks₁₁ 1 2 = 0 := by
   show T3Rgen (Sum.inl 1) (Sum.inl 2) = _
-  simp [T3Rgen, Jp, px, py, J, stdBasisMatrix]
+  simp [T3Rgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem T3Rgen_l13 : T3Rgen.toBlocks₁₁ 1 3 = 0 := by
   show T3Rgen (Sum.inl 1) (Sum.inl 3) = _
-  simp [T3Rgen, Jp, px, py, J, stdBasisMatrix]
+  simp [T3Rgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem T3Rgen_l23 : T3Rgen.toBlocks₁₁ 2 3 = -(1 / 2) := by
   show T3Rgen (Sum.inl 2) (Sum.inl 3) = _
-  simp [T3Rgen, Jp, px, py, J, stdBasisMatrix]
+  simp [T3Rgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem T3Rgen_r01 : T3Rgen.toBlocks₂₂ 0 1 = 0 := by
   show T3Rgen (Sum.inr 0) (Sum.inr 1) = _
-  simp [T3Rgen, Jp, px, py, J, stdBasisMatrix]
+  simp [T3Rgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem T3Rgen_r02 : T3Rgen.toBlocks₂₂ 0 2 = 0 := by
   show T3Rgen (Sum.inr 0) (Sum.inr 2) = _
-  simp [T3Rgen, Jp, px, py, J, stdBasisMatrix]
+  simp [T3Rgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem T3Rgen_r03 : T3Rgen.toBlocks₂₂ 0 3 = 0 := by
   show T3Rgen (Sum.inr 0) (Sum.inr 3) = _
-  simp [T3Rgen, Jp, px, py, J, stdBasisMatrix]
+  simp [T3Rgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem T3Rgen_r04 : T3Rgen.toBlocks₂₂ 0 4 = 0 := by
   show T3Rgen (Sum.inr 0) (Sum.inr 4) = _
-  simp [T3Rgen, Jp, px, py, J, stdBasisMatrix]
+  simp [T3Rgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem T3Rgen_r05 : T3Rgen.toBlocks₂₂ 0 5 = 0 := by
   show T3Rgen (Sum.inr 0) (Sum.inr 5) = _
-  simp [T3Rgen, Jp, px, py, J, stdBasisMatrix]
+  simp [T3Rgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem T3Rgen_r12 : T3Rgen.toBlocks₂₂ 1 2 = 0 := by
   show T3Rgen (Sum.inr 1) (Sum.inr 2) = _
-  simp [T3Rgen, Jp, px, py, J, stdBasisMatrix]
+  simp [T3Rgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem T3Rgen_r13 : T3Rgen.toBlocks₂₂ 1 3 = 0 := by
   show T3Rgen (Sum.inr 1) (Sum.inr 3) = _
-  simp [T3Rgen, Jp, px, py, J, stdBasisMatrix]
+  simp [T3Rgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem T3Rgen_r14 : T3Rgen.toBlocks₂₂ 1 4 = 0 := by
   show T3Rgen (Sum.inr 1) (Sum.inr 4) = _
-  simp [T3Rgen, Jp, px, py, J, stdBasisMatrix]
+  simp [T3Rgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem T3Rgen_r15 : T3Rgen.toBlocks₂₂ 1 5 = 0 := by
   show T3Rgen (Sum.inr 1) (Sum.inr 5) = _
-  simp [T3Rgen, Jp, px, py, J, stdBasisMatrix]
+  simp [T3Rgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem T3Rgen_r23 : T3Rgen.toBlocks₂₂ 2 3 = 0 := by
   show T3Rgen (Sum.inr 2) (Sum.inr 3) = _
-  simp [T3Rgen, Jp, px, py, J, stdBasisMatrix]
+  simp [T3Rgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem T3Rgen_r24 : T3Rgen.toBlocks₂₂ 2 4 = 0 := by
   show T3Rgen (Sum.inr 2) (Sum.inr 4) = _
-  simp [T3Rgen, Jp, px, py, J, stdBasisMatrix]
+  simp [T3Rgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem T3Rgen_r25 : T3Rgen.toBlocks₂₂ 2 5 = 0 := by
   show T3Rgen (Sum.inr 2) (Sum.inr 5) = _
-  simp [T3Rgen, Jp, px, py, J, stdBasisMatrix]
+  simp [T3Rgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem T3Rgen_r34 : T3Rgen.toBlocks₂₂ 3 4 = 0 := by
   show T3Rgen (Sum.inr 3) (Sum.inr 4) = _
-  simp [T3Rgen, Jp, px, py, J, stdBasisMatrix]
+  simp [T3Rgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem T3Rgen_r35 : T3Rgen.toBlocks₂₂ 3 5 = 0 := by
   show T3Rgen (Sum.inr 3) (Sum.inr 5) = _
-  simp [T3Rgen, Jp, px, py, J, stdBasisMatrix]
+  simp [T3Rgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 theorem T3Rgen_r45 : T3Rgen.toBlocks₂₂ 4 5 = 0 := by
   show T3Rgen (Sum.inr 4) (Sum.inr 5) = _
-  simp [T3Rgen, Jp, px, py, J, stdBasisMatrix]
+  simp [T3Rgen, Jp, px, py, SpinLie.J, stdBasisMatrix]
 
 theorem f6_BLgen : f6 BLgen.toBlocks₂₂ = blMat := by
   ext a b
@@ -397,7 +397,13 @@ def clist : List C :=
     Sum.inl (3, 0), Sum.inl (3, 1), Sum.inr (0, 0), Sum.inr (0, 1), Sum.inr (1, 0), Sum.inr (1, 1),
     Sum.inr (2, 0), Sum.inr (2, 1), Sum.inr (3, 0), Sum.inr (3, 1)]
 
-theorem clist_complete : clist.Nodup ∧ ∀ c : C, c ∈ clist := by decide +kernel
+theorem clist_complete : clist.Nodup ∧ ∀ c : C, c ∈ clist := by
+  constructor
+  · first
+      | decide +kernel
+      | simp [clist]
+  · rintro (⟨a, b⟩ | ⟨a, b⟩) <;> revert a b <;> refine forall_fin4 ?_ ?_ ?_ ?_ <;>
+      refine forall_fin2 ?_ ?_ <;> simp [clist]
 
 /-- 既存の 16 個の符号 `signs` は、カイラリティ +1 の状態の重みである。 -/
 theorem signs_perm : (clist.map fun c => el (code c)).Perm CFT.SO10.signs := by decide +kernel
@@ -798,18 +804,18 @@ theorem BL_unique {A : Matrix (Fin 4) (Fin 4) ℂ} (hA : A ∈ su 4)
     元としてレプトンの値 −1 の規格化で一意。
 粒子の名前（`Particle`）は電荷の値による定義である。 -/
 theorem vii8_headline {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : ρ ≠ 1) :
-    (∀ f : Sph V → Sph V, (∀ x y, gdist (f x) (f y) = gdist x y) ↔
-      ∃! O : Matrix V V ℝ, O ∈ Matrix.orthogonalGroup V ℝ ∧ ∀ x, (f x).1 = O *ᵥ x.1) ∧
-    (∀ O : Matrix V V ℝ,
-      (O ∈ Matrix.specialOrthogonalGroup V ℝ ∧ ∀ x ∈ ellipsoid ρ, O *ᵥ x ∈ ellipsoid ρ) ↔
+    (∀ f : Sph EllipsoidSymmetry.V → Sph EllipsoidSymmetry.V, (∀ x y, gdist (f x) (f y) = gdist x y) ↔
+      ∃! O : Matrix EllipsoidSymmetry.V EllipsoidSymmetry.V ℝ, O ∈ Matrix.orthogonalGroup EllipsoidSymmetry.V ℝ ∧ ∀ x, (f x).1 = O *ᵥ x.1) ∧
+    (∀ O : Matrix EllipsoidSymmetry.V EllipsoidSymmetry.V ℝ,
+      (O ∈ Matrix.specialOrthogonalGroup EllipsoidSymmetry.V ℝ ∧ ∀ x ∈ ellipsoid ρ, O *ᵥ x ∈ ellipsoid ρ) ↔
         ∃ A ∈ Matrix.orthogonalGroup (Fin 4) ℝ, ∃ B ∈ Matrix.orthogonalGroup (Fin 6) ℝ,
           ((A.det = 1 ∧ B.det = 1) ∨ (A.det = -1 ∧ B.det = -1)) ∧ O = blockDiag A B) ∧
-    ((∀ X : Matrix V V ℝ, X ∈ stab ρ ↔
-        ∀ t : ℝ, NormedSpace.exp ℝ (t • X) ∈ Matrix.orthogonalGroup V ℝ ∧
+    ((∀ X : Matrix EllipsoidSymmetry.V EllipsoidSymmetry.V ℝ, X ∈ stab ρ ↔
+        ∀ t : ℝ, NormedSpace.exp ℝ (t • X) ∈ Matrix.orthogonalGroup EllipsoidSymmetry.V ℝ ∧
           ∀ x ∈ ellipsoid ρ, NormedSpace.exp ℝ (t • X) *ᵥ x ∈ ellipsoid ρ) ∧
-      (∀ X : Matrix V V ℝ, X ∈ stab ρ ↔ ∃ P ∈ LieAlgebra.Orthogonal.so (Fin 4) ℝ,
+      (∀ X : Matrix EllipsoidSymmetry.V EllipsoidSymmetry.V ℝ, X ∈ stab ρ ↔ ∃ P ∈ LieAlgebra.Orthogonal.so (Fin 4) ℝ,
         ∃ M ∈ LieAlgebra.Orthogonal.so (Fin 6) ℝ, X = blockDiag P M) ∧
-      Module.finrank ℝ (LieAlgebra.Orthogonal.so V ℝ) = 45 ∧ Module.finrank ℝ (stab ρ) = 21) ∧
+      Module.finrank ℝ (LieAlgebra.Orthogonal.so EllipsoidSymmetry.V ℝ) = 45 ∧ Module.finrank ℝ (stab ρ) = 21) ∧
     (Nonempty (LieAlgebra.Orthogonal.so (Fin 6) ℝ ≃ₗ⁅ℝ⁆ su 4) ∧
       Nonempty (LieAlgebra.Orthogonal.so (Fin 4) ℝ ≃ₗ⁅ℝ⁆ su2su2)) ∧
     (IsClifford G ∧ Function.Injective (spinHom isClifford_G) ∧
