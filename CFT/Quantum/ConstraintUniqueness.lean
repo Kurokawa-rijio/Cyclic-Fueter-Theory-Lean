@@ -36,18 +36,18 @@ theorem central_extension_lift {E G : Type*} [LieRing E] [LieAlgebra ℝ E] [Lie
   obtain ⟨X0, e0⟩ := hs x0
   obtain ⟨X1, e1⟩ := hs x1
   obtain ⟨X2, e2⟩ := hs x2
-  have c1 : pr (⁅X0, X1⁆ - X2) = 0 := by rw [map_sub, LieHom.map_lie, e0, e1, e2, h01, sub_self]
-  have c2 : pr (⁅X0, X2⁆ + X1) = 0 := by rw [map_add, LieHom.map_lie, e0, e1, e2, h02, neg_add_cancel]
-  have c3 : pr (⁅X1, X2⁆ + X0) = 0 := by rw [map_add, LieHom.map_lie, e0, e1, e2, h12, neg_add_cancel]
+  have c1 : pr (⁅X0, X1⁆ - X2) = 0 := by rw [LieHom.map_sub, LieHom.map_lie, e0, e1, e2, h01, sub_self]
+  have c2 : pr (⁅X0, X2⁆ + X1) = 0 := by rw [LieHom.map_add, LieHom.map_lie, e0, e1, e2, h02, neg_add_cancel]
+  have c3 : pr (⁅X1, X2⁆ + X0) = 0 := by rw [LieHom.map_add, LieHom.map_lie, e0, e1, e2, h12, neg_add_cancel]
   have hk' : ∀ c : E, pr c = 0 → ∀ y : E, ⁅y, c⁆ = 0 := fun c hc y => by
     rw [← lie_skew, hk c hc y, neg_zero]
   generalize hC1 : ⁅X0, X1⁆ - X2 = C1 at c1
   generalize hC2 : ⁅X0, X2⁆ + X1 = C2 at c2
   generalize hC3 : ⁅X1, X2⁆ + X0 = C3 at c3
   refine ⟨X0 - C3, X1 - C2, X2 + C1, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · rw [map_sub, c3, sub_zero, e0]
-  · rw [map_sub, c2, sub_zero, e1]
-  · rw [map_add, c1, add_zero, e2]
+  · rw [LieHom.map_sub, c3, sub_zero, e0]
+  · rw [LieHom.map_sub, c2, sub_zero, e1]
+  · rw [LieHom.map_add, c1, add_zero, e2]
   · rw [lie_sub, sub_lie, sub_lie, hk C3 c3, hk C3 c3, hk' C2 c2, ← hC1]
     abel
   · rw [lie_add, sub_lie, sub_lie, hk C3 c3, hk C3 c3, hk' C1 c1, ← hC2]
