@@ -618,6 +618,7 @@ import CFT.Quantum.SechFourthIntegral
 import CFT.Quantum.SecondLawPhaseTransitions
 import CFT.Quantum.SelfDualCurvature
 import CFT.Quantum.SelfDualUniform
+import CFT.Quantum.SemiclassicalWigner
 import CFT.Quantum.SphericalJetRealization
 import CFT.Quantum.SphericalReductionAngleDensity
 import CFT.Quantum.SphericalReductionDerivation
@@ -10556,6 +10557,23 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SelfDual4.cap_eym
 #print axioms CFT.SelfDual4.cap_phase
 #print axioms CFT.SelfDual4.xii3_headline
+#print axioms CFT.Semiclassical.mul_cont
+#print axioms CFT.Semiclassical.mul_int
+#print axioms CFT.Semiclassical.ibp
+#print axioms CFT.Semiclassical.Test.dd
+#print axioms CFT.Semiclassical.Test.add
+#print axioms CFT.Semiclassical.Test.smul
+#print axioms CFT.Semiclassical.Test.zero
+#print axioms CFT.Semiclassical.Test.sum
+#print axioms CFT.Semiclassical.Test.mul
+#print axioms CFT.Semiclassical.ptL_apply
+#print axioms CFT.Semiclassical.pt_deriv
+#print axioms CFT.Semiclassical.pt_cont
+#print axioms CFT.Semiclassical.Sol.conj
+#print axioms CFT.Semiclassical.dom_open
+#print axioms CFT.Semiclassical.ibp2
+#print axioms CFT.Semiclassical.two2_qy
+#print axioms CFT.Semiclassical.two2_yy
 #print axioms CFT.ReducedAction.diff_of_C2
 #print axioms CFT.ReducedAction.diff_of_C1
 #print axioms CFT.ReducedAction.pE_C1
