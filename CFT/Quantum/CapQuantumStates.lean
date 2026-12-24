@@ -232,7 +232,9 @@ theorem constraint_phases {l η : ℝ} (hl : l ≠ 0) (hc : cos η ≠ 0) (A : V
   constructor
   · rw [h0, he]
     unfold K0
-    simp
+    simp only [Complex.add_re, Complex.mul_re, Complex.add_im, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im,
+      Complex.I_re, Complex.I_im]
+    ring
   · rw [h1, h2, he]
     unfold K1 K2
     push_cast [-Complex.ofReal_cos, -Complex.ofReal_sin]

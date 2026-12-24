@@ -137,8 +137,7 @@ theorem uniform_action {G g l : ℝ} (hG : G ≠ 0) (hg : g ≠ 0) (hl : 0 < l) 
   rw [e, sphere_volume]
   have hg2 : g ^ 2 ≠ 0 := pow_ne_zero 2 hg
   have hk : l ^ 2 / G = 4 * π / g ^ 2 := by
-    rw [hs]
-    field_simp
+    rw [hs, div_div, mul_comm (g ^ 2) G, mul_comm (4 * π) G, mul_div_mul_left _ _ hG]
   have hp : π ≠ 0 := pi_ne_zero
   have e2 : (6 * (l * x η) ^ 2 + 6 * (l * x η) * (l * deriv (deriv x) η)) / (16 * π * G)
       = l ^ 2 / G * (6 * (x η ^ 2 + x η * deriv (deriv x) η) / (16 * π)) := by
@@ -198,8 +197,7 @@ theorem wdw_from_action {g : ℝ} (hg : g ≠ 0) (h : ℝ) (Ψ : ℝ → ℝ →
   have hp : π ≠ 0 := pi_ne_zero
   have hb : 3 * π ^ 2 / g ^ 2 ≠ 0 := div_ne_zero (mul_ne_zero three_ne_zero (pow_ne_zero 2 hp)) (pow_ne_zero 2 hg)
   have e1 : h * g ^ 2 / (6 * π ^ 2) = h / (2 * (3 * π ^ 2 / g ^ 2)) := by
-    field_simp
-    ring
+    rw [show 2 * (3 * π ^ 2 / g ^ 2) = 6 * π ^ 2 / g ^ 2 by ring, div_div_eq_mul_div]
   refine ⟨e1, ?_⟩
   rw [e1]
   unfold hOp CFT.UniformStates.pot
