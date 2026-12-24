@@ -10,7 +10,7 @@
     H と H_x は台帳の式（`gravHamiltonianJet` + `matterHamiltonianJet`、`momentumConstraintJet`）。
   * 4 次元の作用の密度 = (sin θ/4π)·(P·q̇ − N·H − b·H_x + 全微分)（`four_dim_canonical`）。
   N, A, b, R は開集合の上の C² 級の実関数、微分は実際の偏微分。W には仮定を置かないが、微分できない点では
-  偏微分の既定値 0 が入り、作用としての意味はない。種類：定理。
+  偏微分の既定値 0 が入るので、作用としての意味はない。種類：定理。
 -/
 import CFT.Quantum.ReducedFirstVariation
 import CFT.Unification.XV12CanonicalMassAssembly
