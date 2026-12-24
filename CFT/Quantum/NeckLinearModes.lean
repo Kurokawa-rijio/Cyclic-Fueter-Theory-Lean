@@ -7,7 +7,7 @@
       w = e^{−kη + ½ log sin χ} cos(η/2 + k log sin χ)
   は帯の全体で w_ηη − w_χχ = w/sin²χ をみたし、0 でない（`neckMode_eq`）。
   したがって、帽子のまわりの剛性（X.11）は首のまわりでは成り立たない（`neck_not_rigid`）。
-  種類：定理。微分は実際の偏微分。
+  種類：定理。微分は実際の偏微分で、残差は X.11 の `eymRes`・`wRes`。
 -/
 import CFT.Quantum.ConstraintUniqueness
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
