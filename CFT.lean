@@ -966,6 +966,7 @@ import CFT.Unification.DyonHiggsQuantizationAssembly
 import CFT.Unification.EYMInitialData
 import CFT.Unification.Ellipsoid54Decomposition
 import CFT.Unification.EllipsoidSymmetryAlgebra
+import CFT.Unification.EllipsoidSymmetryExp
 import CFT.Unification.EntropyFunctionAttractor
 import CFT.Unification.EntropyFunctionCritical
 import CFT.Unification.FamousEquationsCheck
@@ -999,6 +1000,7 @@ import CFT.Unification.NoetherWkbDegreeBridges
 import CFT.Unification.NoetherWkbNeck
 import CFT.Unification.NonemptyYamabeNeckAssembly
 import CFT.Unification.PatiSalamEmbeddingNeckBridges
+import CFT.Unification.PatiSalamGeneration
 import CFT.Unification.PatiSalamLieEquiv
 import CFT.Unification.PerfectFluidAssembly
 import CFT.Unification.PerfectFluidSmooth
