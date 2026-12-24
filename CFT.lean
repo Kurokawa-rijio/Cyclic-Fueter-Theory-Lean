@@ -442,6 +442,7 @@ import CFT.Quantum.PhysicalInnerProductAssembly
 import CFT.Quantum.PhysicalInnerProductIntegral
 import CFT.Quantum.PhysicalInnerProductStates
 import CFT.Quantum.PhysicalInnerProductUniquenessAssembly
+import CFT.Quantum.PhysicalStateUnique
 import CFT.Quantum.Q1CanonicalCommutator
 import CFT.Quantum.Q2SchrodingerLimit
 import CFT.Quantum.Q3AprimaAssembly

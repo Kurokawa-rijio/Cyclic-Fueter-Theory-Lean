@@ -445,6 +445,7 @@ import CFT.Quantum.PhysicalInnerProductAssembly
 import CFT.Quantum.PhysicalInnerProductIntegral
 import CFT.Quantum.PhysicalInnerProductStates
 import CFT.Quantum.PhysicalInnerProductUniquenessAssembly
+import CFT.Quantum.PhysicalStateUnique
 import CFT.Quantum.Q1CanonicalCommutator
 import CFT.Quantum.Q2SchrodingerLimit
 import CFT.Quantum.Q3AprimaAssembly
@@ -7914,6 +7915,17 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PhysInnerUniqueness.standard_realization_full
 #print axioms CFT.PhysInnerUniqueness.conditional_uniqueness_full
 #print axioms CFT.PhysInnerUniqueness.physical_inner_product_uniqueness_assembly
+#print axioms CFT.PhysState.Sm.fderiv
+#print axioms CFT.PhysState.radI_hasFDerivAt
+#print axioms CFT.PhysState.radI_smooth
+#print axioms CFT.PhysState.hadamard
+#print axioms CFT.PhysState.coord_smooth
+#print axioms CFT.PhysState.ccr
+#print axioms CFT.PhysState.cutoff
+#print axioms CFT.PhysState.vanish_decomp
+#print axioms CFT.PhysState.physical_state_unique
+#print axioms CFT.PhysState.group_average
+#print axioms CFT.PhysState.group_average_pos
 #print axioms CFT.Q1.q1_rho_one
 #print axioms CFT.Q1.q1_rho_neg_one
 #print axioms CFT.Q1.q1_rho_neg

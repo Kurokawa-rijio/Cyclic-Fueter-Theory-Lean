@@ -81,17 +81,17 @@ theorem capS_from_action (l η : ℝ) (A : V6) (e x : ℝ) (hO : Om l η A e x �
     rw [hOm]
   · show cos x + e * ((A 2 + A 5 * (η - η)) * sin x ^ 2) = cos x + e * (A 2 * sin x ^ 2)
     ring
-  · show fA _ _ _ (η, x) = -(Od l η A e x * sin x ^ 2)
+  · show fA (famO l (famf η A) e) (fun _ => 0) (fun p => famO l (famf η A) e p * sin p.2) (η, x) = -(Od l η A e x * sin x ^ 2)
     unfold fA pA
     simp only [e2, hOm]
     field_simp
     ring
-  · show fR _ _ _ _ (η, x) = -(2 * Od l η A e x * sin x)
+  · show fR (famO l (famf η A) e) (famO l (famf η A) e) (fun _ => 0) (fun p => famO l (famf η A) e p * sin p.2) (η, x) = -(2 * Od l η A e x * sin x)
     unfold fR pR
     simp only [e1, e2, e4, hOm]
     field_simp
     ring
-  · show fW _ _ _ _ _ (η, x) = 2 * l ^ 2 * (e * (A 5 * sin x ^ 2))
+  · show fW l (famO l (famf η A) e) (famO l (famf η A) e) (fun _ => 0) (famW (famw η A) e) (η, x) = 2 * l ^ 2 * (e * (A 5 * sin x ^ 2))
     unfold fW pW
     simp only [e3, hOm]
     field_simp
@@ -219,6 +219,7 @@ theorem constraints_linearized {l η : ℝ} (hl : l ≠ 0) (hc : cos η ≠ 0) (
       ring
     · refine Filter.Eventually.of_forall fun e => ?_
       obtain ⟨-, d1, -, d3, d4⟩ := capS_derivs l η A e
+      beta_reduce
       unfold Kd
       rw [d1, d3, d4]
       show CFT.XV12CanonicalMass.momentumConstraintJet _ (Om l η A e x) _ (-(2 * Od l η A e x * sin x))
