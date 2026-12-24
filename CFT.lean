@@ -1015,11 +1015,15 @@ import CFT.Unification.SelfDualConnection
 import CFT.Unification.SelfDualFormulasL1
 import CFT.Unification.SelfDualPhaseClassification
 import CFT.Unification.SphereBasics
+import CFT.Unification.SphereCurvature
 import CFT.Unification.SphereDivergence
+import CFT.Unification.SphereFrameInvariance
 import CFT.Unification.SphereHarmonics
 import CFT.Unification.SphereIsotropy
+import CFT.Unification.SphereParamVariation
 import CFT.Unification.SphereRadialDeformation
 import CFT.Unification.SphereShapeHeadline
+import CFT.Unification.SphereStereoChart
 import CFT.Unification.SphereYamabe
 import CFT.Unification.SpinConnectionUnique
 import CFT.Unification.SpinFrameDerivatives
