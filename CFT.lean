@@ -433,6 +433,7 @@ import CFT.Quantum.NullSplitRaychaudhuri
 import CFT.Quantum.NumericCertificationAssembly
 import CFT.Quantum.OddDiracIndexMonopoleZeroMode
 import CFT.Quantum.OmegaQuantumGeometry
+import CFT.Quantum.OscillatorHilbert
 import CFT.Quantum.OscillatorSl2
 import CFT.Quantum.PhysicalBranchAffine
 import CFT.Quantum.PhysicalInnerProductAssembly
@@ -632,6 +633,7 @@ import CFT.Quantum.TwistZeroModes
 import CFT.Quantum.TwistZeroModesGlobal
 import CFT.Quantum.TwoBetaIdentity
 import CFT.Quantum.TwoQuantumNumbers
+import CFT.Quantum.TwoQuantumNumbersFull
 import CFT.Quantum.UniformEinsteinYangMills
 import CFT.Quantum.UniformFactorization
 import CFT.Quantum.UniformSphaleron
