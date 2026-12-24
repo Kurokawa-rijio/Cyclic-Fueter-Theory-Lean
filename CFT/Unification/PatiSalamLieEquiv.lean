@@ -14,7 +14,7 @@
 import CFT.Unification.SpinLieRepresentation
 import Mathlib.LinearAlgebra.Matrix.Hermitian
 
-namespace CFT.PatiSalamLie -- VII.8：SO(10) → Pati–Salam と一世代の電荷
+namespace CFT.PatiSalamLie -- VII.8（SO(10) → Pati–Salam、一世代の電荷）
 
 open Matrix CFT
 

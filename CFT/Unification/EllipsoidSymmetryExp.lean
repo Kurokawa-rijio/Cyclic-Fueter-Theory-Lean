@@ -8,7 +8,7 @@ import CFT.Unification.EllipsoidSymmetryAlgebra
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import Mathlib.Analysis.SpecialFunctions.Exponential
 
-namespace CFT.EllipsoidSymmetry -- VII.8：SO(10) → Pati–Salam と一世代の電荷
+namespace CFT.EllipsoidSymmetry -- VII.8（SO(10) → Pati–Salam、一世代の電荷）
 
 open Matrix CFT CFT.BlockOrthogonal
 
@@ -60,7 +60,8 @@ theorem mem_stab_iff_exp {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : ρ ≠ 1) (X : Matrix
   · rintro ⟨hX, cX⟩ t
     have hO : NormedSpace.exp ℝ (t • X) ∈ Matrix.orthogonalGroup V ℝ := by
       rw [orth_iff_transpose_mul, ← Matrix.exp_transpose, Matrix.transpose_smul, hX, smul_neg,
-        ← Matrix.exp_add_of_commute _ _ (Commute.neg_left (Commute.refl _)), neg_add_cancel,
+        ← Matrix.exp_add_of_commute ℝ (-(t • X)) (t • X) (Commute.neg_left (Commute.refl _)),
+        neg_add_cancel,
         NormedSpace.exp_zero]
     refine ⟨hO, (ellipsoid_symmetry_iff hρ hρ1 hO).2 ?_⟩
     have hc : Commute (D ρ) (t • X) := Commute.smul_right cX.symm t
