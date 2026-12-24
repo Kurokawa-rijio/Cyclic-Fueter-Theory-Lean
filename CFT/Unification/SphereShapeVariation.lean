@@ -331,7 +331,7 @@ theorem conf_action (hn : 3 ≤ n) {u : V (n + 1) → ℝ} (hu : ContDiff ℝ 2 
     have hp := hpos x hx
     have h2 := (hd x).hasFDerivAt.rpow_const (p := (((k + 3 : ℕ) : ℝ) - 2) / 2) (Or.inl hp.ne')
     have h3 := gradSq_of_fderiv (w := fun x => u x ^ ((((k + 3 : ℕ) : ℝ) - 2) / 2)) (f := u) h2.fderiv
-    rw [h3, mul_pow, Real.rpow_sub_one hp.ne', div_pow, w2 x hx, hk1]
+    rw [h3, Real.rpow_sub_one hp.ne', mul_pow, div_pow (u x ^ ((((k + 3 : ℕ) : ℝ) - 2) / 2)) (u x), w2 x hx, hk1]
     have := hp.ne'
     field_simp
     ring
@@ -628,8 +628,13 @@ theorem shape_second_variation_normalized (hn : 3 ≤ n) {k : ℕ} (hk1 : 1 ≤ 
       exact ContinuousAt.comp (g := Φ) (hΦ _ (h3 _ _ φ.2)).continuousAt
         (continuous_jet (contDiff_Kcurve k1 k3 t)).continuousAt
     unfold jetInt
-    rw [← sint_cmul, ← sint_add (cj (fun j hj => contDiffAt_Fdens _ hj) (frInv_Fdens _))
-      (continuous_const.mul (cj (fun j hj => contDiffAt_Vdens hj) frInv_Vdens))]
+    have q1 : CS fun x : V (n + 1) => Fdens c (jet (Kcurve (Kone f) (Kshape f) t) x (frameAt x)) :=
+      cj (fun j hj => contDiffAt_Fdens c hj) (frInv_Fdens c)
+    have q2 : CS fun x : V (n + 1) => Vdens (jet (Kcurve (Kone f) (Kshape f) t) x (frameAt x)) :=
+      cj (fun j hj => contDiffAt_Vdens hj) frInv_Vdens
+    have q3 : CS fun x : V (n + 1) => c * Vdens (jet (Kcurve (Kone f) (Kshape f) t) x (frameAt x)) :=
+      Continuous.mul continuous_const q2
+    rw [← sint_cmul, ← sint_add q1 q3]
     refine sint_congr fun x _ => ?_
     unfold Fdens Vdens
     ring
