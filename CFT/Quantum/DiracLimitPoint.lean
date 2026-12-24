@@ -93,7 +93,7 @@ theorem mul_ac {F f : ℝ → ℂ} {μ μ' : ℝ → ℝ} {a b : ℝ} (hab : a �
         linarith [ht.1]
       have m2 : ‖F x - F t‖ ≤ ∫ t in x..y, ‖f t‖ := by
         rw [norm_sub_rev, eF t ht']
-        refine (norm_integral_le_integral_norm ht'.1).trans ?_
+        refine (intervalIntegral.norm_integral_le_integral_norm ht'.1).trans ?_
         have hx' : x ∈ Icc a b := hx
         have s := integral_add_adjacent_intervals (hn.mono_set (sub hx (sxy ht'))) (hn.mono_set (sub (sxy ht') hy'))
         have p : 0 ≤ ∫ t in t..y, ‖f t‖ := integral_nonneg ht'.2 fun t _ => norm_nonneg _
@@ -294,6 +294,7 @@ theorem F_bound {δ κ : ℝ} (hδ : 0 < δ) (hκ : 1 / 2 ≤ κ) {F k : ℝ →
       calc c ^ 2 ≤ (a ^ κ * ‖F a‖) ^ 2 := pow_le_pow_left c0.le l 2
         _ = (a ^ κ) ^ 2 * ‖F a‖ ^ 2 := by ring1
         _ ≤ a * ‖F a‖ ^ 2 := mul_le_mul_of_nonneg_right sqa (sq_nonneg _)
+    beta_reduce
     rw [Real.norm_eq_abs, abs_of_pos (inv_pos.mpr ha.1), inv_mul_eq_div, le_div_iff₀ (pow_pos c0 2), inv_mul_eq_div,
       div_le_iff₀ ha.1]
     linarith

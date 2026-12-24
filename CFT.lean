@@ -311,6 +311,7 @@ import CFT.Quantum.DiracEigenvalueIdentification
 import CFT.Quantum.DiracEndpointAsymptotics
 import CFT.Quantum.DiracFundamentalDecision
 import CFT.Quantum.DiracLimitPoint
+import CFT.Quantum.DiracLimitPointCap
 import CFT.Quantum.DiracSphereReduction
 import CFT.Quantum.DiracZeroModeAmplitude
 import CFT.Quantum.DyonNeckAttractor
