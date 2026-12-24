@@ -14,7 +14,7 @@ import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.Deriv.Pi
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 
-namespace CFT.SphereVar -- 座標の計量のスカラー曲率（X.10-B）。
+namespace CFT.SphereVar -- 座標の計量のスカラー曲率（X.10-B、曲率）。
 
 open Finset Filter Topology
 

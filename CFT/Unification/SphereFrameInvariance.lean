@@ -8,7 +8,7 @@
 -/
 import CFT.Unification.SphereStereoChart
 
-namespace CFT.SphereVar -- 枠の選び方によらないこと（X.10-B）。
+namespace CFT.SphereVar -- 枠の選び方によらないこと（X.10-B、曲率）。
 
 open Finset
 
