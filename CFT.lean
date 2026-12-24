@@ -433,6 +433,7 @@ import CFT.Quantum.NullSplitRaychaudhuri
 import CFT.Quantum.NumericCertificationAssembly
 import CFT.Quantum.OddDiracIndexMonopoleZeroMode
 import CFT.Quantum.OmegaQuantumGeometry
+import CFT.Quantum.OscillatorSl2
 import CFT.Quantum.PhysicalBranchAffine
 import CFT.Quantum.PhysicalInnerProductAssembly
 import CFT.Quantum.PhysicalInnerProductIntegral

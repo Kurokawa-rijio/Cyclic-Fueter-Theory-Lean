@@ -436,6 +436,7 @@ import CFT.Quantum.NullSplitRaychaudhuri
 import CFT.Quantum.NumericCertificationAssembly
 import CFT.Quantum.OddDiracIndexMonopoleZeroMode
 import CFT.Quantum.OmegaQuantumGeometry
+import CFT.Quantum.OscillatorSl2
 import CFT.Quantum.PhysicalBranchAffine
 import CFT.Quantum.PhysicalInnerProductAssembly
 import CFT.Quantum.PhysicalInnerProductIntegral
@@ -7794,6 +7795,30 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.OQ.oq_neck_invariant
 #print axioms CFT.OQ.oq_neck_unique
 #print axioms CFT.OQ.oq_potential_shift
+#print axioms CFT.TwoN.Osc.SmC.hasDeriv
+#print axioms CFT.TwoN.Osc.dS_apply
+#print axioms CFT.TwoN.Osc.xS_apply
+#print axioms CFT.TwoN.Osc.dx
+#print axioms CFT.TwoN.Osc.osc_sl2
+#print axioms CFT.TwoN.Osc.dn_up
+#print axioms CFT.TwoN.Osc.ham_factor
+#print axioms CFT.TwoN.Osc.osc_generators
+#print axioms CFT.TwoN.Osc.dn_psi0
+#print axioms CFT.TwoN.Osc.psi0_ne
+#print axioms CFT.TwoN.Osc.sn_pos
+#print axioms CFT.TwoN.Osc.sn_sq
+#print axioms CFT.TwoN.Osc.up_phi
+#print axioms CFT.TwoN.Osc.dn_phi
+#print axioms CFT.TwoN.Osc.ham_phi
+#print axioms CFT.TwoN.Osc.phi_ne
+#print axioms CFT.TwoN.Osc.sn_mul
+#print axioms CFT.TwoN.Osc.oE_phi
+#print axioms CFT.TwoN.Osc.oF_phi
+#print axioms CFT.TwoN.Osc.level_unitary
+#print axioms CFT.TwoN.Osc.toFun_single
+#print axioms CFT.TwoN.Osc.toFun_intertwines
+#print axioms CFT.TwoN.Osc.flip_unitary
+#print axioms CFT.TwoN.Osc.quantum_n
 #print axioms CFT.Phys2.physical_branch
 #print axioms CFT.Phys2.K_minus_min
 #print axioms CFT.Phys2.K_gt_min
