@@ -14,7 +14,7 @@ import CFT.Unification.SphereConformalCurvature
 import CFT.Unification.SphereParamVariation
 import CFT.Unification.SphereShapeHeadline
 
-namespace CFT.SphereVar -- 形の変形の第二変分（X.10-B）。
+namespace CFT.SphereVar -- 形の変形の第二変分（X.10-B）。監査ずみの組。
 
 open Finset Filter Topology MeasureTheory
 

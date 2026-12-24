@@ -13,7 +13,7 @@ import Mathlib.MeasureTheory.Constructions.HaarToSphere
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import Mathlib.Analysis.Calculus.MeanValue
 
-namespace CFT.SphereVar -- 調和関数の滑らかさ（X.10-B）。
+namespace CFT.SphereVar -- 調和関数の滑らかさ（X.10-B）。監査ずみの組。
 
 open Finset MeasureTheory Metric Filter Topology
 

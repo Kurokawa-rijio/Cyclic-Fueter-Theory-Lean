@@ -10,7 +10,7 @@
 import CFT.Unification.SphereFirstVariation
 import CFT.Unification.SphereYamabe
 
-namespace CFT.SphereVar -- 共形な計量のスカラー曲率（X.10-B、定理 A）。
+namespace CFT.SphereVar -- 共形な計量のスカラー曲率（X.10-B、定理 A）。監査ずみの組。
 
 open Finset Filter Topology
 

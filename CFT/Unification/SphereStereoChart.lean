@@ -12,7 +12,7 @@
 import CFT.Unification.SphereCurvature
 import CFT.Unification.SphereRadialDeformation
 
-namespace CFT.SphereVar -- 立体射影の座標（X.10-B）。
+namespace CFT.SphereVar -- 立体射影の座標（X.10-B）。監査ずみの組。
 
 open Finset Filter Topology
 

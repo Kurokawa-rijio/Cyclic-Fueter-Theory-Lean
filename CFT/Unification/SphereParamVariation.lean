@@ -11,7 +11,7 @@
 import CFT.Unification.SphereDivergence
 import Mathlib.Topology.Maps.Proper.Basic
 
-namespace CFT.SphereVar -- 積分の第二変分の一般の形（X.10-B、曲率）。
+namespace CFT.SphereVar -- 積分の第二変分の一般の形（X.10-B、曲率）。監査ずみの組。
 
 open Finset MeasureTheory Metric Filter Topology
 
