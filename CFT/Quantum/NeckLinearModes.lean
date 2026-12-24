@@ -225,7 +225,7 @@ theorem neck_not_rigid {l : ℝ} (hl : l ≠ 0) :
   refine ⟨nP, nP_smooth, ⟨(0, π / 2), ⟨by show 0 < π / 2; linarith, by show π / 2 < π; linarith⟩, ?_⟩, fun p hp => ?_⟩
   · have h : nP (0, π / 2) = 1 := by
       show exp (-(kk * 0) + 1 / 2 * log (sin (π / 2))) * cos (0 / 2 + kk * log (sin (π / 2))) = 1
-      rw [sin_pi_div_two, log_one, mul_zero, mul_zero, mul_zero, neg_zero, zero_add, zero_div, zero_add, exp_zero,
+      rw [sin_pi_div_two, log_one, mul_zero, mul_zero, neg_zero, zero_add, zero_div, zero_add, exp_zero,
         cos_zero, mul_one]
     rw [h]
     exact one_ne_zero

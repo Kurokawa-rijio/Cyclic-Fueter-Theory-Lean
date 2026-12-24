@@ -871,7 +871,7 @@ theorem standard_sphere {ξ : Fin 4 → E4 → ℝ} {a b c α β γ : ℝ} (h : 
   · rw [dd_mul i1 c1, i2, c2]
 
 /-- 種類：定理（重）。残る座標変換のゲージ場への作用：L_ξA[W] は、W を δW = ξ(W) だけ動かす変化と、
-    ゲージ変換 D_Aλ = ∂λ + [A, λ] の和。λ は球面の回転だけから出る（α = β = 0 なら λ = 0） -/
+    ゲージ変換 D_Aλ = ∂λ + [A, λ] の和。λ は球面の回転 α, β だけから出る（α = β = 0 なら λ = 0） -/
 theorem gauge_action {ξ : Fin 4 → E4 → ℝ} {a b c α β γ : ℝ} (h : IsStandard ξ a b c α β γ) {W : ℝ × ℝ → ℝ}
     {p : E4} (hp : p ∈ dom) (hW : DifferentiableAt ℝ W (p 0, p 1)) (m : Fin 3) (i : Fin 4) :
     lieA (gA W) ξ p m i
