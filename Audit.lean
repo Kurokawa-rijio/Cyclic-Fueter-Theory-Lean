@@ -15288,7 +15288,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SphereVar.Phi_tangent
 #print axioms CFT.SphereVar.Phi_conformal
 #print axioms CFT.SphereVar.pull_congr
-#print axioms CFT.SphereVar.comp_line
+#print axioms CFT.SphereVar.chain1
 #print axioms CFT.SphereVar.chain2
 #print axioms CFT.SphereVar.chain3
 #print axioms CFT.SphereVar.scalC_pull
