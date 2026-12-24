@@ -261,7 +261,7 @@ theorem op_sub (X Y : Matrix V V ℝ) : op (X - Y) = op X - op Y := by
 
 theorem op_smul_apply (c : ℝ) (X : Matrix V V ℝ) (ψ : S → ℂ) (s : S) :
     op (c • X) ψ s = (c : ℂ) * op X ψ s := by
-  rw [op, op, map_smul]
+  rw [op, op, _root_.map_smul]
   simp only [LinearMap.smul_apply, Pi.smul_apply, Complex.real_smul, smul_eq_mul]
   ring
 

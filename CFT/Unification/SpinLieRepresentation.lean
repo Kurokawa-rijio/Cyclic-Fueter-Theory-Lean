@@ -64,7 +64,7 @@ noncomputable def spinLin (g : ι → A) : Matrix ι ι ℝ →ₗ[ℝ] A where
   map_add' X Y := by
     simp only [Matrix.add_apply, add_smul, Finset.sum_add_distrib, smul_add]
   map_smul' c X := by
-    simp only [Matrix.smul_apply, smul_eq_mul, mul_smul, RingHom.id_apply, ← Finset.smul_sum]
+    simp only [Matrix.smul_apply, smul_eq_mul, MulAction.mul_smul, RingHom.id_apply, ← Finset.smul_sum]
     rw [smul_comm]
 
 theorem spinLin_apply (g : ι → A) (X : Matrix ι ι ℝ) :
@@ -178,7 +178,8 @@ theorem spinHom_apply {g : ι → A} (hg : IsClifford g) (X : LieAlgebra.Orthogo
 /-- スピノル表現は忠実（単射）。 -/
 theorem spinHom_injective [Nontrivial A] {g : ι → A} (hg : IsClifford g) :
     Function.Injective (spinHom hg) := by
-  rw [injective_iff_map_eq_zero]
+  suffices h : Function.Injective ((spinHom hg : LieAlgebra.Orthogonal.so ι ℝ →ₗ[ℝ] A)) from h
+  rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
   intro X h0
   have hX : (X.1)ᵀ = -X.1 := (LieAlgebra.Orthogonal.mem_so ι ℝ X.1).1 X.2
   have h0' : spinLin g X.1 = 0 := h0
@@ -234,6 +235,6 @@ theorem spin_J_comm {g : ι → A} (hg : IsClifford g) (i j k l : ι) :
         - (if i = k then (1 : ℝ) else 0) • spinLin g (J j l)
         + (if i = l then (1 : ℝ) else 0) • spinLin g (J j k) := by
   rw [spin_lie hg ((LieAlgebra.Orthogonal.mem_so ι ℝ _).1 (J_mem i j)), J_comm]
-  simp only [map_add, map_sub, map_smul]
+  simp only [map_add, map_sub, _root_.map_smul]
 
 end CFT.SpinLie

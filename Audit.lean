@@ -969,6 +969,7 @@ import CFT.Unification.DyonHiggsQuantizationAssembly
 import CFT.Unification.EYMInitialData
 import CFT.Unification.Ellipsoid54Decomposition
 import CFT.Unification.EllipsoidSymmetryAlgebra
+import CFT.Unification.EllipsoidSymmetryExp
 import CFT.Unification.EntropyFunctionAttractor
 import CFT.Unification.EntropyFunctionCritical
 import CFT.Unification.FamousEquationsCheck
@@ -1002,6 +1003,7 @@ import CFT.Unification.NoetherWkbDegreeBridges
 import CFT.Unification.NoetherWkbNeck
 import CFT.Unification.NonemptyYamabeNeckAssembly
 import CFT.Unification.PatiSalamEmbeddingNeckBridges
+import CFT.Unification.PatiSalamGeneration
 import CFT.Unification.PatiSalamLieEquiv
 import CFT.Unification.PerfectFluidAssembly
 import CFT.Unification.PerfectFluidSmooth
@@ -14231,6 +14233,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.EllipsoidSymmetry.toBlocks₂₂_blockDiag
 #print axioms CFT.EllipsoidSymmetry.lie_blocks
 #print axioms CFT.EllipsoidSymmetry.stabEquiv_apply
+#print axioms CFT.EllipsoidSymmetry.hasDerivAt_exp_zero
+#print axioms CFT.EllipsoidSymmetry.mem_stab_iff_exp
 #print axioms CFT.Attractor.f_deriv_e
 #print axioms CFT.Attractor.f_deriv_v1
 #print axioms CFT.Attractor.f_deriv_v2
@@ -14506,6 +14510,155 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PatiSalamEmbeddingNeck.ix15_real_dimension_iff
 #print axioms CFT.PatiSalamEmbeddingNeck.ix15_complex_dimension_classification
 #print axioms CFT.PatiSalamEmbeddingNeck.ix15_neck_dimension_assembly
+#print axioms CFT.PatiSalamGeneration.J_inl_mem
+#print axioms CFT.PatiSalamGeneration.J_inr_mem
+#print axioms CFT.PatiSalamGeneration.BLgen_mem
+#print axioms CFT.PatiSalamGeneration.T3Lgen_mem
+#print axioms CFT.PatiSalamGeneration.T3Rgen_mem
+#print axioms CFT.PatiSalamGeneration.Qgen_mem
+#print axioms CFT.PatiSalamGeneration.BLgen_l01
+#print axioms CFT.PatiSalamGeneration.BLgen_l02
+#print axioms CFT.PatiSalamGeneration.BLgen_l03
+#print axioms CFT.PatiSalamGeneration.BLgen_l12
+#print axioms CFT.PatiSalamGeneration.BLgen_l13
+#print axioms CFT.PatiSalamGeneration.BLgen_l23
+#print axioms CFT.PatiSalamGeneration.BLgen_r01
+#print axioms CFT.PatiSalamGeneration.BLgen_r02
+#print axioms CFT.PatiSalamGeneration.BLgen_r03
+#print axioms CFT.PatiSalamGeneration.BLgen_r04
+#print axioms CFT.PatiSalamGeneration.BLgen_r05
+#print axioms CFT.PatiSalamGeneration.BLgen_r12
+#print axioms CFT.PatiSalamGeneration.BLgen_r13
+#print axioms CFT.PatiSalamGeneration.BLgen_r14
+#print axioms CFT.PatiSalamGeneration.BLgen_r15
+#print axioms CFT.PatiSalamGeneration.BLgen_r23
+#print axioms CFT.PatiSalamGeneration.BLgen_r24
+#print axioms CFT.PatiSalamGeneration.BLgen_r25
+#print axioms CFT.PatiSalamGeneration.BLgen_r34
+#print axioms CFT.PatiSalamGeneration.BLgen_r35
+#print axioms CFT.PatiSalamGeneration.BLgen_r45
+#print axioms CFT.PatiSalamGeneration.T3Lgen_l01
+#print axioms CFT.PatiSalamGeneration.T3Lgen_l02
+#print axioms CFT.PatiSalamGeneration.T3Lgen_l03
+#print axioms CFT.PatiSalamGeneration.T3Lgen_l12
+#print axioms CFT.PatiSalamGeneration.T3Lgen_l13
+#print axioms CFT.PatiSalamGeneration.T3Lgen_l23
+#print axioms CFT.PatiSalamGeneration.T3Lgen_r01
+#print axioms CFT.PatiSalamGeneration.T3Lgen_r02
+#print axioms CFT.PatiSalamGeneration.T3Lgen_r03
+#print axioms CFT.PatiSalamGeneration.T3Lgen_r04
+#print axioms CFT.PatiSalamGeneration.T3Lgen_r05
+#print axioms CFT.PatiSalamGeneration.T3Lgen_r12
+#print axioms CFT.PatiSalamGeneration.T3Lgen_r13
+#print axioms CFT.PatiSalamGeneration.T3Lgen_r14
+#print axioms CFT.PatiSalamGeneration.T3Lgen_r15
+#print axioms CFT.PatiSalamGeneration.T3Lgen_r23
+#print axioms CFT.PatiSalamGeneration.T3Lgen_r24
+#print axioms CFT.PatiSalamGeneration.T3Lgen_r25
+#print axioms CFT.PatiSalamGeneration.T3Lgen_r34
+#print axioms CFT.PatiSalamGeneration.T3Lgen_r35
+#print axioms CFT.PatiSalamGeneration.T3Lgen_r45
+#print axioms CFT.PatiSalamGeneration.T3Rgen_l01
+#print axioms CFT.PatiSalamGeneration.T3Rgen_l02
+#print axioms CFT.PatiSalamGeneration.T3Rgen_l03
+#print axioms CFT.PatiSalamGeneration.T3Rgen_l12
+#print axioms CFT.PatiSalamGeneration.T3Rgen_l13
+#print axioms CFT.PatiSalamGeneration.T3Rgen_l23
+#print axioms CFT.PatiSalamGeneration.T3Rgen_r01
+#print axioms CFT.PatiSalamGeneration.T3Rgen_r02
+#print axioms CFT.PatiSalamGeneration.T3Rgen_r03
+#print axioms CFT.PatiSalamGeneration.T3Rgen_r04
+#print axioms CFT.PatiSalamGeneration.T3Rgen_r05
+#print axioms CFT.PatiSalamGeneration.T3Rgen_r12
+#print axioms CFT.PatiSalamGeneration.T3Rgen_r13
+#print axioms CFT.PatiSalamGeneration.T3Rgen_r14
+#print axioms CFT.PatiSalamGeneration.T3Rgen_r15
+#print axioms CFT.PatiSalamGeneration.T3Rgen_r23
+#print axioms CFT.PatiSalamGeneration.T3Rgen_r24
+#print axioms CFT.PatiSalamGeneration.T3Rgen_r25
+#print axioms CFT.PatiSalamGeneration.T3Rgen_r34
+#print axioms CFT.PatiSalamGeneration.T3Rgen_r35
+#print axioms CFT.PatiSalamGeneration.T3Rgen_r45
+#print axioms CFT.PatiSalamGeneration.f6_BLgen
+#print axioms CFT.PatiSalamGeneration.fL_BLgen
+#print axioms CFT.PatiSalamGeneration.fR_BLgen
+#print axioms CFT.PatiSalamGeneration.f6_T3Lgen
+#print axioms CFT.PatiSalamGeneration.fL_T3Lgen
+#print axioms CFT.PatiSalamGeneration.fR_T3Lgen
+#print axioms CFT.PatiSalamGeneration.f6_T3Rgen
+#print axioms CFT.PatiSalamGeneration.fL_T3Rgen
+#print axioms CFT.PatiSalamGeneration.fR_T3Rgen
+#print axioms CFT.PatiSalamGeneration.clist_complete
+#print axioms CFT.PatiSalamGeneration.signs_perm
+#print axioms CFT.PatiSalamGeneration.charges_particle
+#print axioms CFT.PatiSalamGeneration.particle_perm
+#print axioms CFT.PatiSalamGeneration.charges_el
+#print axioms CFT.PatiSalamGeneration.op_BL
+#print axioms CFT.PatiSalamGeneration.op_T3L
+#print axioms CFT.PatiSalamGeneration.op_T3R
+#print axioms CFT.PatiSalamGeneration.op_Q
+#print axioms CFT.PatiSalamGeneration.op_Q_eq
+#print axioms CFT.PatiSalamGeneration.W_diag
+#print axioms CFT.PatiSalamGeneration.charge_table
+#print axioms CFT.PatiSalamGeneration.cEmb_00
+#print axioms CFT.PatiSalamGeneration.cEmb_01
+#print axioms CFT.PatiSalamGeneration.cEmb_02
+#print axioms CFT.PatiSalamGeneration.cEmb_03
+#print axioms CFT.PatiSalamGeneration.cEmb_10
+#print axioms CFT.PatiSalamGeneration.cEmb_11
+#print axioms CFT.PatiSalamGeneration.cEmb_12
+#print axioms CFT.PatiSalamGeneration.cEmb_13
+#print axioms CFT.PatiSalamGeneration.cEmb_20
+#print axioms CFT.PatiSalamGeneration.cEmb_21
+#print axioms CFT.PatiSalamGeneration.cEmb_22
+#print axioms CFT.PatiSalamGeneration.cEmb_23
+#print axioms CFT.PatiSalamGeneration.cEmb_30
+#print axioms CFT.PatiSalamGeneration.cEmb_31
+#print axioms CFT.PatiSalamGeneration.cEmb_32
+#print axioms CFT.PatiSalamGeneration.cEmb_33
+#print axioms CFT.PatiSalamGeneration.cEmb_mem
+#print axioms CFT.PatiSalamGeneration.cEmb_lie
+#print axioms CFT.PatiSalamGeneration.color_action
+#print axioms CFT.PatiSalamGeneration.b01_00
+#print axioms CFT.PatiSalamGeneration.b01_01
+#print axioms CFT.PatiSalamGeneration.b01_02
+#print axioms CFT.PatiSalamGeneration.b01_10
+#print axioms CFT.PatiSalamGeneration.b01_11
+#print axioms CFT.PatiSalamGeneration.b01_12
+#print axioms CFT.PatiSalamGeneration.b01_20
+#print axioms CFT.PatiSalamGeneration.b01_21
+#print axioms CFT.PatiSalamGeneration.b01_22
+#print axioms CFT.PatiSalamGeneration.b01_mem
+#print axioms CFT.PatiSalamGeneration.b12_00
+#print axioms CFT.PatiSalamGeneration.b12_01
+#print axioms CFT.PatiSalamGeneration.b12_02
+#print axioms CFT.PatiSalamGeneration.b12_10
+#print axioms CFT.PatiSalamGeneration.b12_11
+#print axioms CFT.PatiSalamGeneration.b12_12
+#print axioms CFT.PatiSalamGeneration.b12_20
+#print axioms CFT.PatiSalamGeneration.b12_21
+#print axioms CFT.PatiSalamGeneration.b12_22
+#print axioms CFT.PatiSalamGeneration.b12_mem
+#print axioms CFT.PatiSalamGeneration.blMat_00
+#print axioms CFT.PatiSalamGeneration.blMat_01
+#print axioms CFT.PatiSalamGeneration.blMat_02
+#print axioms CFT.PatiSalamGeneration.blMat_03
+#print axioms CFT.PatiSalamGeneration.blMat_10
+#print axioms CFT.PatiSalamGeneration.blMat_11
+#print axioms CFT.PatiSalamGeneration.blMat_12
+#print axioms CFT.PatiSalamGeneration.blMat_13
+#print axioms CFT.PatiSalamGeneration.blMat_20
+#print axioms CFT.PatiSalamGeneration.blMat_21
+#print axioms CFT.PatiSalamGeneration.blMat_22
+#print axioms CFT.PatiSalamGeneration.blMat_23
+#print axioms CFT.PatiSalamGeneration.blMat_30
+#print axioms CFT.PatiSalamGeneration.blMat_31
+#print axioms CFT.PatiSalamGeneration.blMat_32
+#print axioms CFT.PatiSalamGeneration.blMat_33
+#print axioms CFT.PatiSalamGeneration.blMat_mem
+#print axioms CFT.PatiSalamGeneration.color_centralizer
+#print axioms CFT.PatiSalamGeneration.BL_unique
+#print axioms CFT.PatiSalamGeneration.vii8_headline
 #print axioms CFT.PatiSalamLie.mem_su
 #print axioms CFT.PatiSalamLie.skew_diag
 #print axioms CFT.PatiSalamLie.su_re
