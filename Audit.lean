@@ -1678,6 +1678,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.LinearOde.Dec.cont
 #print axioms CFT.LinearOde.one_add_sq_le_cosh_sq
 #print axioms CFT.LinearOde.green_sq_le
+#print axioms CFT.LinearOde.rin
 #print axioms CFT.LinearOde.Conf.one_le
 #print axioms CFT.LinearOde.gr_cont
 #print axioms CFT.LinearOde.lor_int

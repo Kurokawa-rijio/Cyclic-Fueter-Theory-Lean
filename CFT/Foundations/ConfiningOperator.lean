@@ -21,7 +21,7 @@ open scoped ENNReal ContDiff
 namespace CFT.LinearOde
 
 /-- L²(ℝ; ℝ)（定義） -/
-abbrev L2R := Lp ℝ 2 (volume : Measure ℝ)
+noncomputable abbrev L2R := Lp ℝ 2 (volume : Measure ℝ)
 
 /-- 閉じ込めの条件（定義）：q は連続な偶関数で q ≥ 1 + x² -/
 structure Conf (q : ℝ → ℝ) : Prop where
@@ -30,6 +30,13 @@ structure Conf (q : ℝ → ℝ) : Prop where
   ge : ∀ x, 1 + x ^ 2 ≤ q x
 
 variable {q u u' : ℝ → ℝ}
+
+/-- 補題（軽）：ℝ の内積は積 -/
+theorem rin (a b : ℝ) : (inner a b : ℝ) = a * b := by
+  first
+    | rfl
+    | exact mul_comm _ _
+    | simp [mul_comm]
 
 theorem Conf.one_le (hq : Conf q) (x : ℝ) : 1 ≤ q x := le_trans (by nlinarith [sq_nonneg x]) (hq.ge x)
 
@@ -125,7 +132,7 @@ theorem inner_gk (hq : Conf q) (h : Dec q u u') (f : L2R) (x : ℝ) :
   rw [L2.inner_def]
   refine integral_congr_ae ?_
   filter_upwards [(gr_mem hq h x).coeFn_toLp] with y hy
-  show gk hq h x y * f y = _
+  rw [rin, mul_comm]
   unfold gk
   rw [hy]
 
@@ -138,7 +145,7 @@ theorem gT_apply (hq : Conf q) (h : Dec q u u') (f : L2R) :
 theorem gr_mul_int (hq : Conf q) (h : Dec q u u') (f : L2R) (x : ℝ) : Integrable fun y => green u u' x y * f y :=
   (L2.integrable_inner (𝕜 := ℝ) f (gk hq h x)).congr (by
     filter_upwards [(gr_mem hq h x).coeFn_toLp] with y hy
-    show gk hq h x y * f y = _
+    rw [rin, mul_comm]
     unfold gk
     rw [hy])
 
@@ -154,7 +161,7 @@ theorem gT_symm (hq : Conf q) (h : Dec q u u') : (gT hq h : L2R →ₗ[ℝ] L2R)
     refine (integrable_prod_iff hm).2 ⟨Eventually.of_forall fun x => (gr_mul_int hq h f x).mul_const (g x), ?_⟩
     have h1 : Integrable fun x => gT hq h |f| x * |g| x := by
       refine (L2.integrable_inner (𝕜 := ℝ) |g| (gT hq h |f|)).congr (Eventually.of_forall fun x => ?_)
-      rfl
+      exact (rin _ _).trans (mul_comm _ _)
     refine h1.congr ?_
     filter_upwards [gT_apply hq h |f|, Lp.coeFn_abs g] with x h2 h3
     rw [h2, h3, ← integral_mul_right]
@@ -167,14 +174,12 @@ theorem gT_symm (hq : Conf q) (h : Dec q u u') : (gT hq h : L2R →ₗ[ℝ] L2R)
   calc ∫ x, inner (gT hq h f x) (g x) = ∫ x, ∫ y, Φ x y := by
         refine integral_congr_ae ?_
         filter_upwards [gT_apply hq h f] with x hx
-        show g x * gT hq h f x = _
-        rw [hx, mul_comm, ← integral_mul_right]
+        rw [rin, hx, ← integral_mul_right]
     _ = ∫ y, ∫ x, Φ x y := integral_integral_swap hi
     _ = ∫ y, inner (f y) (gT hq h g y) := by
         refine integral_congr_ae ?_
         filter_upwards [gT_apply hq h g] with y hy
-        show _ = gT hq h g y * f y
-        rw [hy, ← integral_mul_right]
+        rw [rin, hy, mul_comm (f y), ← integral_mul_right]
         refine integral_congr_ae (Eventually.of_forall fun x => ?_)
         show green u u' x y * f y * g x = green u u' y x * g x * f y
         rw [green_symm]
@@ -255,7 +260,7 @@ theorem green_inverse (hq : Conf q) (h : Dec q u u') {g g1 g2 : ℝ → ℝ} (d1
 theorem gT_injective (hq : Conf q) (h : Dec q u u') {f : L2R} (hf : gT hq h f = 0) : f = 0 := by
   refine (Lp.eq_zero_iff_ae_eq_zero).2 ?_
   refine ae_eq_zero_of_integral_contDiff_smul_eq_zero ((Lp.memℒp f).locallyIntegrable (by norm_num)) fun g hg hs => ?_
-  have c1 : ContDiff ℝ 2 g := hg.of_le (by exact_mod_cast le_top)
+  have c1 : ContDiff ℝ 2 g := by exact_mod_cast contDiff_infty.1 hg 2
   have k1 := (contDiff_succ_iff_deriv (n := 1)).1 (by exact_mod_cast c1)
   have k2 := (contDiff_one_iff_deriv).1 k1.2.2
   have d1 : ∀ x, HasDerivAt g (deriv g x) x := fun x => (k1.1 x).hasDerivAt
@@ -287,8 +292,7 @@ theorem gT_injective (hq : Conf q) (h : Dec q u u') {f : L2R} (hf : gT hq h f = 
   rw [← e]
   refine integral_congr_ae ?_
   filter_upwards [gT_apply hq h (hF.toLp _)] with x hx
-  show g x * f x = gT hq h (hF.toLp _) x * f x
-  rw [hx]
+  rw [rin, hx, smul_eq_mul, mul_comm]
   congr 1
   rw [← green_inverse hq h d1 d2 k2.2 z x]
   refine integral_congr_ae ?_
@@ -300,7 +304,7 @@ theorem gT_injective (hq : Conf q) (h : Dec q u u') {f : L2R} (hf : gT hq h f = 
 theorem memℒp_left (hq : Conf q) (h : Dec q u u') (f : L2R) (x : ℝ) : IntegrableOn (fun y => u (-y) * f y) (Iic x) := by
   have hW := (h.wr_pos hq.one_le).ne'
   have k := ((gr_mul_int hq h f x).integrableOn (s := Iic x)).const_mul (wr u u' / u x)
-  refine k.congr_fun (fun y hy => ?_) measurableSet_Iic
+  refine IntegrableOn.congr_fun k (fun y hy => ?_) measurableSet_Iic
   show wr u u' / u x * (green u u' x y * f y) = _
   rw [green_left hy]
   have := (h.pos x).ne'
@@ -310,7 +314,7 @@ theorem memℒp_left (hq : Conf q) (h : Dec q u u') (f : L2R) (x : ℝ) : Integr
 theorem memℒp_right (hq : Conf q) (h : Dec q u u') (f : L2R) (x : ℝ) : IntegrableOn (fun y => u y * f y) (Ioi x) := by
   have hW := (h.wr_pos hq.one_le).ne'
   have k := ((gr_mul_int hq h f x).integrableOn (s := Ioi x)).const_mul (wr u u' / u (-x))
-  refine k.congr_fun (fun y hy => ?_) measurableSet_Ioi
+  refine IntegrableOn.congr_fun k (fun y hy => ?_) measurableSet_Ioi
   show wr u u' / u (-x) * (green u u' x y * f y) = _
   rw [green_right (le_of_lt hy)]
   have := (h.pos (-x)).ne'
@@ -397,11 +401,7 @@ theorem eigen_regular (hq : Conf q) (h : Dec q u u') {φ : L2R} {m : ℝ} (hm : 
   have hr := h.sol.reflect hq.even
   refine ⟨F, fun x => (1 / m) * ((u' x * P x + -u' (-x) * Q x) / wr u u'), fun x => ⟨?_, ?_⟩, ae⟩
   · have d := ((((h.sol x).1.mul (dP x)).add ((hr x).1.mul (dQ x))).div_const (wr u u')).const_mul (1 / m)
-    have e : F = fun x => (1 / m) * ((u x * P x + u (-x) * Q x) / wr u u') := funext eF
-    rw [e]
-    beta_reduce at d ⊢
-    rw [← e] at d
-    refine d.congr_deriv ?_
+    refine (d.congr_deriv ?_).congr_of_eventuallyEq (Eventually.of_forall eF)
     ring
   · have d := ((((h.sol x).2.mul (dP x)).add ((hr x).2.mul (dQ x))).div_const (wr u u')).const_mul (1 / m)
     refine d.congr_deriv ?_
