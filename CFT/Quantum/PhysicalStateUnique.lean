@@ -69,7 +69,7 @@ theorem radI_hasFDerivAt {E F : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
       rw [abs_of_pos (pow_pos ht.1 _)]
       exact pow_le_one₀ ht.1.le ht.2
     show ‖t ^ (k + 1) • _root_.fderiv ℝ f (t • y)‖ ≤ C
-    refine (norm_smul_le _ _).trans ?_
+    refine (norm_smul_le (t ^ (k + 1)) (_root_.fderiv ℝ f (t • y))).trans ?_
     rw [Real.norm_eq_abs]
     calc |t ^ (k + 1)| * ‖_root_.fderiv ℝ f (t • y)‖ ≤ 1 * ‖_root_.fderiv ℝ f (t • y)‖ :=
           mul_le_mul_of_nonneg_right h4 (norm_nonneg _)

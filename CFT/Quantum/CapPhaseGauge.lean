@@ -9,7 +9,7 @@ set_option maxHeartbeats 3000000
 open Real Set MeasureTheory
 open CFT.DAlembert CFT.CapLinear CFT.Canon CFT.NeckIsometry
 
-namespace CFT.CapPhase
+namespace CFT.CapPhase -- 再
 
 /-! ### 3. シンプレクティック形式とゲージの方向 -/
 

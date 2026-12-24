@@ -291,6 +291,7 @@ import CFT.Quantum.CapOrbitGroup
 import CFT.Quantum.CapOrbitSolutions
 import CFT.Quantum.CapPhaseGauge
 import CFT.Quantum.CapPhaseSpace
+import CFT.Quantum.CapQuantumStates
 import CFT.Quantum.ClaimAssemblyXV5To9
 import CFT.Quantum.ClosedUniverseSinglets
 import CFT.Quantum.ConformalConstraintsOnStrip

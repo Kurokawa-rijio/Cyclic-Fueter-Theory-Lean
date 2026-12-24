@@ -294,6 +294,7 @@ import CFT.Quantum.CapOrbitGroup
 import CFT.Quantum.CapOrbitSolutions
 import CFT.Quantum.CapPhaseGauge
 import CFT.Quantum.CapPhaseSpace
+import CFT.Quantum.CapQuantumStates
 import CFT.Quantum.ClaimAssemblyXV5To9
 import CFT.Quantum.ClosedUniverseSinglets
 import CFT.Quantum.ConformalConstraintsOnStrip
@@ -5735,6 +5736,13 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.CapPhase.numer_H
 #print axioms CFT.CapPhase.capS_derivs
 #print axioms CFT.CapPhase.constraints_linearized
+#print axioms CFT.CapPhase.xC_eq
+#print axioms CFT.CapPhase.canonical_coords
+#print axioms CFT.CapPhase.momD_comm
+#print axioms CFT.CapPhase.opQ_comm
+#print axioms CFT.CapPhase.opQ_constraint
+#print axioms CFT.CapPhase.solutions_isotropic
+#print axioms CFT.CapPhase.xv8_local
 #print axioms CFT.ClaimAssemblyXV.xv5_invariant_regular_zero
 #print axioms CFT.ClaimAssemblyXV.xv7_neck_unique_and_invariant
 #print axioms CFT.ClaimAssemblyXV.xv8_reduced_density_eq_wave
