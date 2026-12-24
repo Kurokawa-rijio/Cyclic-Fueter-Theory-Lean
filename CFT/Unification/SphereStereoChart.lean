@@ -337,7 +337,8 @@ noncomputable def jet (K : V (n + 1) → BF (n + 1)) (ω : V (n + 1)) (b : Fin n
 theorem chain2 {N : ℕ} {K : V N → BF N} {K' : V N →L[ℝ] BF N} {p a b : ℝ → V N} {p' a' b' : V N}
     (hK : HasFDerivAt K K' (p 0)) (hp : HasDerivAt p p' 0) (ha : HasDerivAt a a' 0) (hb : HasDerivAt b b' 0) :
     HasDerivAt (fun s => K (p s) (a s) (b s)) (K' p' (a 0) (b 0) + K (p 0) a' (b 0) + K (p 0) (a 0) b') 0 := by
-  have h1 : HasDerivAt (fun s => K (p s)) (K' p') 0 := hK.comp_hasDerivAt 0 hp
+  have h0 := HasFDerivAt.comp_hasDerivAt (l := K) (l' := K') (f := p) (0 : ℝ) hK hp
+  have h1 : HasDerivAt (fun s => K (p s)) (K' p') 0 := h0
   exact (h1.clm_apply ha).clm_apply hb
 
 /-- 補題（中）：L(p(s))(c(s), a(s), b(s)) の微分 -/
@@ -346,7 +347,8 @@ theorem chain3 {N : ℕ} {L : V N → V N →L[ℝ] BF N} {L' : V N →L[ℝ] V 
     (ha : HasDerivAt a a' 0) (hb : HasDerivAt b b' 0) :
     HasDerivAt (fun s => L (p s) (c s) (a s) (b s))
       (L' p' (c 0) (a 0) (b 0) + L (p 0) c' (a 0) (b 0) + L (p 0) (c 0) a' (b 0) + L (p 0) (c 0) (a 0) b') 0 := by
-  have h1 : HasDerivAt (fun s => L (p s)) (L' p') 0 := hL.comp_hasDerivAt 0 hp
+  have h0 := HasFDerivAt.comp_hasDerivAt (l := L) (l' := L') (f := p) (0 : ℝ) hL hp
+  have h1 : HasDerivAt (fun s => L (p s)) (L' p') 0 := h0
   exact ((h1.clm_apply hc).clm_apply ha).clm_apply hb
 
 /-- 定理（重）：y = 0 でのスカラー曲率は `jet K ω b` の代数的な式 -/
