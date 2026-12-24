@@ -648,6 +648,7 @@ import CFT.Quantum.TwistZeroModesGlobal
 import CFT.Quantum.TwoBetaIdentity
 import CFT.Quantum.TwoQuantumNumbers
 import CFT.Quantum.TwoQuantumNumbersFull
+import CFT.Quantum.UniformActionWdw
 import CFT.Quantum.UniformEinsteinYangMills
 import CFT.Quantum.UniformFactorization
 import CFT.Quantum.UniformModeStates

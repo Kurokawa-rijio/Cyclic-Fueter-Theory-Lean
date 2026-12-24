@@ -215,4 +215,29 @@ theorem xv8_local {l η : ℝ} (hl : l ≠ 0) (hc : cos η ≠ 0) (h : ℝ) :
     rw [opQ_constraint hl hc, _root_.map_add, _root_.map_add, _root_.map_smul, _root_.map_smul, _root_.map_smul, k, k, k]
     simp
 
+/-- 三つの振動子（計算・中）：C_{ξ₀} = −(3π/2)ℓ² Re[e^{iη}(q₀ + ip₀)]、
+    C_{ξ₂} + iC_{ξ₁} = −(3π/8)ℓ²[e^{2iη}(2q₁ + ip₁) + 2e^{iη}(q₂ + ip₂)]。
+    振動数 1（Ω の一様なモード）、2（Ω の k = 2）、1（W の n = 0）が指数に現れる。仮定：ℓ ≠ 0、cos η ≠ 0 -/
+theorem constraint_phases {l η : ℝ} (hl : l ≠ 0) (hc : cos η ≠ 0) (A : V6) :
+    Cxi l η 1 0 0 A = -(3 / 2) * π * l ^ 2 * (Complex.exp (η * Complex.I) * (A 0 + A 3 * Complex.I)).re ∧
+    ((Cxi l η 0 0 1 A : ℝ) : ℂ) + Cxi l η 0 1 0 A * Complex.I = -(3 / 8) * π * l ^ 2
+      * (Complex.exp (η * Complex.I) ^ 2 * (2 * A 1 + A 4 * Complex.I) + 2 * Complex.exp (η * Complex.I) * (A 2 + A 5 * Complex.I)) := by
+  obtain ⟨x0, x1, x2⟩ := xC_eq hl hc A
+  have h0 : Cxi l η 1 0 0 A = -(3 / 2) * π * l ^ 2 * K0 η A := x0
+  have h1 : Cxi l η 0 1 0 A = -(3 / 8) * π * l ^ 2 * (sin η * K1 η A + cos η * K2 η A) := x1
+  have h2 : Cxi l η 0 0 1 A = -(3 / 8) * π * l ^ 2 * (cos η * K1 η A - sin η * K2 η A) := x2
+  have he : Complex.exp (η * Complex.I) = (cos η : ℂ) + sin η * Complex.I := by
+    rw [Complex.exp_mul_I, Complex.ofReal_cos, Complex.ofReal_sin]
+  have hη : ((cos η : ℝ) : ℂ) ^ 2 + ((sin η : ℝ) : ℂ) ^ 2 = 1 := by exact_mod_cast cos_sq_add_sin_sq η
+  constructor
+  · rw [h0, he]
+    unfold K0
+    simp
+  · rw [h1, h2, he]
+    unfold K1 K2
+    push_cast [-Complex.ofReal_cos, -Complex.ofReal_sin]
+    generalize ((cos η : ℝ) : ℂ) = C at hη ⊢
+    generalize ((sin η : ℝ) : ℂ) = S at hη ⊢
+    linear_combination ((-2*C*(-(3 / 8) * (π : ℂ) * (l : ℂ) ^ 2)*S*(A 4 : ℂ) - Complex.I*(-(3 / 8) * (π : ℂ) * (l : ℂ) ^ 2)*S^2*(A 4 : ℂ) - 2*(-(3 / 8) * (π : ℂ) * (l : ℂ) ^ 2)*S^2*(A 1 : ℂ) - 2*(-(3 / 8) * (π : ℂ) * (l : ℂ) ^ 2)*S*(A 5 : ℂ)) : ℂ) * Complex.I_sq
+
 end CFT.CapPhase

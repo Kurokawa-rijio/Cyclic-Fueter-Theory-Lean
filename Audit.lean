@@ -651,6 +651,7 @@ import CFT.Quantum.TwistZeroModesGlobal
 import CFT.Quantum.TwoBetaIdentity
 import CFT.Quantum.TwoQuantumNumbers
 import CFT.Quantum.TwoQuantumNumbersFull
+import CFT.Quantum.UniformActionWdw
 import CFT.Quantum.UniformEinsteinYangMills
 import CFT.Quantum.UniformFactorization
 import CFT.Quantum.UniformModeStates
@@ -5814,6 +5815,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.CapPhase.opQ_constraint
 #print axioms CFT.CapPhase.solutions_isotropic
 #print axioms CFT.CapPhase.xv8_local
+#print axioms CFT.CapPhase.constraint_phases
 #print axioms CFT.ClaimAssemblyXV.xv5_invariant_regular_zero
 #print axioms CFT.ClaimAssemblyXV.xv7_neck_unique_and_invariant
 #print axioms CFT.ClaimAssemblyXV.xv8_reduced_density_eq_wave
@@ -11022,6 +11024,13 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.TwoN.principal_shift_minusOne
 #print axioms CFT.TwoN.delta_both
 #print axioms CFT.TwoN.static_third_deriv
+#print axioms CFT.UniformEYM.ymFsq_uniform
+#print axioms CFT.UniformEYM.dens_eq
+#print axioms CFT.UniformEYM.sphere_volume
+#print axioms CFT.UniformEYM.uniform_action
+#print axioms CFT.UniformEYM.uniform_hamiltonian
+#print axioms CFT.UniformEYM.wdw_from_action
+#print axioms CFT.UniformEYM.gravity_free_wave_negative
 #print axioms CFT.UniformEYM.dd_uA
 #print axioms CFT.UniformEYM.uF_eq
 #print axioms CFT.UniformEYM.raise_eq
