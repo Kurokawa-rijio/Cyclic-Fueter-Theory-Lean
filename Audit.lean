@@ -292,6 +292,7 @@ import CFT.Quantum.CapLinearClassification
 import CFT.Quantum.CapLinearizedEquations
 import CFT.Quantum.CapOrbitGroup
 import CFT.Quantum.CapOrbitSolutions
+import CFT.Quantum.CapPhaseSpace
 import CFT.Quantum.ClaimAssemblyXV5To9
 import CFT.Quantum.ClosedUniverseSinglets
 import CFT.Quantum.ConformalConstraintsOnStrip
@@ -5716,6 +5717,21 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NeckIsometry.alg_N
 #print axioms CFT.NeckIsometry.ortho_al
 #print axioms CFT.NeckIsometry.orbit_eym
+#print axioms CFT.CapPhase.pE_of
+#print axioms CFT.CapPhase.pC_of
+#print axioms CFT.CapPhase.capS_from_action
+#print axioms CFT.CapPhase.deriv_eps
+#print axioms CFT.CapPhase.H_conformal
+#print axioms CFT.CapPhase.numer_H
+#print axioms CFT.CapPhase.capS_derivs
+#print axioms CFT.CapPhase.constraints_linearized
+#print axioms CFT.CapPhase.dZ_is_deriv
+#print axioms CFT.CapPhase.trig_integral
+#print axioms CFT.CapPhase.om6_eq
+#print axioms CFT.CapPhase.gv_is_mode
+#print axioms CFT.CapPhase.Cxi_eq_om6
+#print axioms CFT.CapPhase.constraint_iff_gauge
+#print axioms CFT.CapPhase.gauge_lagrangian
 #print axioms CFT.ClaimAssemblyXV.xv5_invariant_regular_zero
 #print axioms CFT.ClaimAssemblyXV.xv7_neck_unique_and_invariant
 #print axioms CFT.ClaimAssemblyXV.xv8_reduced_density_eq_wave
