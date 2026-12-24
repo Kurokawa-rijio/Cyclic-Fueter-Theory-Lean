@@ -958,7 +958,7 @@ theorem gauge_action {ξ : Fin 4 → E4 → ℝ} {a b c α β γ : ℝ} (h : IsS
   · show _ = _ + (dd i (fun q => lam α β q 1) p + _)
     rw [l1]
     fin_cases i <;> simp [CFT.YMAnsatz.ymdA, CFT.YMAnsatz.ymA, CFT.YMAnsatz.eps, Fin.sum_univ_three, deltaW]
-    · linear_combination (-(w * P * j)) * hi
+    · linear_combination (w * P * j) * hi
     · linear_combination (-(w * v * Q)) * hi
   · have l2' : dd i (fun q => lam α β q 2) p = _ := l2
     show _ = _ + (dd i (fun q => lam α β q 2) p + _)
