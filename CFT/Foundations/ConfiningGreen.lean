@@ -81,7 +81,7 @@ theorem Dec.rate (h : Dec q u u') {m x : ℝ} (hm : 0 < m) (hx : 0 ≤ x) (hq : 
   have k : Real.exp (-(m * (x - x))) * (u' x + m * u x) ≤ Real.exp (-(m * (y - x))) * (u' y + m * u y) :=
     hmono left_mem_Ici h1 h1
   rw [sub_self, mul_zero, neg_zero, Real.exp_zero, one_mul, ← hd] at k
-  have hp : 0 < u' y + m * u y := pos_of_mul_pos_of_pos_left (hn.trans_le k) (Real.exp_pos _).le
+  have hp : 0 < u' y + m * u y := (mul_pos_iff_of_pos_left (Real.exp_pos _)).1 (hn.trans_le k)
   have k2 : d ≤ m * u y := by
     have h3 : Real.exp (-(m * (y - x))) ≤ 1 := by
       rw [Real.exp_le_one_iff, neg_nonpos]

@@ -14,7 +14,7 @@ set_option maxHeartbeats 2000000
 open MeasureTheory Set
 open scoped ENNReal
 
-namespace CFT.HSOp
+namespace CFT.HSOp -- 再
 
 variable {α H : Type*} [MeasurableSpace α] {μ : Measure α} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
