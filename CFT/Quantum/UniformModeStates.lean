@@ -192,7 +192,7 @@ theorem uniform_states {ε : ℝ} (hε : 0 < ε) : ∃ (S : Set ℝ) (E : S → 
     filter_upwards [(mem d).coeFn_toLp] with f hf
     show φ c f * (mem d).toLp _ f = _
     rw [hf]
-  have on : Orthonormal ℝ e := orthonormal_iff_ite.2 oe
+  have hon : Orthonormal ℝ e := orthonormal_iff_ite.2 oe
   have cm : ∀ g : L2R, (∀ c, (inner (e c) g : ℝ) = 0) → g = 0 := fun g hg =>
     (Lp.eq_zero_iff_ae_eq_zero).2 (hc g (Lp.memℒp g) fun c => by rw [← ip, hg])
   -- 定義域の関数と φ_c の対
@@ -239,7 +239,7 @@ theorem uniform_states {ε : ℝ} (hε : 0 < ε) : ∃ (S : Set ℝ) (E : S → 
       · rw [ev m1, ev m2, pair c χ χ1 χ2 d1 d2 c2 m1 m2]
         field_simp
         ring
-    · have k : ∀ x, ‖(a * D c x) • e c‖ = |a * D c x| := fun x => by rw [norm_smul, on.1 c, mul_one, Real.norm_eq_abs]
+    · have k : ∀ x, ‖(a * D c x) • e c‖ = |a * D c x| := fun x => by rw [norm_smul, hon.1 c, mul_one, Real.norm_eq_abs]
       simp_rw [k]
       have t := ((Dt c).const_mul a).abs
       rw [mul_zero, abs_zero] at t
@@ -304,15 +304,15 @@ theorem uniform_states {ε : ℝ} (hε : 0 < ε) : ∃ (S : Set ℝ) (E : S → 
         refine squeeze_zero_norm (fun x => ?_) hΨ.decay
         rw [← ip]
         refine (norm_inner_le_norm _ _).trans (le_of_eq ?_)
-        rw [on.1 c, one_mul]
+        rw [hon.1 c, one_mul]
       obtain ⟨α, hα⟩ := Du c _ a1 h2 t0
       exact ⟨α, fun x hx => by rw [ip, hα x hx]⟩
     choose α hα using co
     refine ⟨α, fun x hx => ?_, fun β hβ => funext fun c => ?_⟩
     · have hsp : (Submodule.span ℝ (range e))ᗮ = ⊥ := (Submodule.eq_bot_iff _).2 fun g hg =>
         cm g fun c => (Submodule.mem_orthogonal _ g).1 hg (e c) (Submodule.subset_span ⟨c, rfl⟩)
-      let b : HilbertBasis S ℝ L2R := HilbertBasis.mkOfOrthogonalEqBot on hsp
-      have hb : (b : S → L2R) = e := HilbertBasis.coe_mkOfOrthogonalEqBot on hsp
+      let b : HilbertBasis S ℝ L2R := HilbertBasis.mkOfOrthogonalEqBot hon hsp
+      have hb : (b : S → L2R) = e := HilbertBasis.coe_mkOfOrthogonalEqBot hon hsp
       have k := b.hasSum_repr (Ψ x)
       have k5 : (fun c => b.repr (Ψ x) c • b c) = fun c => (α c * D c x) • e c := funext fun c => by
         rw [HilbertBasis.repr_apply_apply, hb, hα c x hx]
