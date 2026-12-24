@@ -85,7 +85,8 @@ theorem javg_scaled (β : ℝ) (j : ℕ) {m : ℝ} (hm : 0 < m) (φ : Mom → �
   have e1 : ∀ q : Mom, φ ((√m)⁻¹ • √m • q) * jw β j m (√m • q)
       = ((m ^ j)⁻¹ * exp (-(β * m))) * (φ q * rw' β j m q) := fun q => by
     rw [smul_smul, inv_mul_cancel₀ hR, one_smul, jw_scaled β j hm]; ring1
-  simp only [e1, jw_scaled β j hm, smul_eq_mul] at h1 h2
+  simp only [e1, smul_eq_mul] at h1
+  simp only [jw_scaled β j hm, smul_eq_mul] at h2
   rw [integral_mul_left] at h1 h2
   unfold javg
   rw [← mul_div_mul_left _ _ hK, ← h1, ← h2, mul_div_mul_left _ _ hc]
@@ -278,7 +279,6 @@ theorem q_coord (β : ℝ) {m : ℝ} (hm : 0 < m) (p : Mom) :
     have h : ‖p‖ ^ 2 = en m p ^ 2 - m ^ 2 := by rw [hE2]; ring1
     rw [h]
     field_simp
-    ring1
   · rw [en_scaled hm, ← div_div, div_self hm.ne']
     rfl
 
@@ -297,6 +297,7 @@ theorem q_mean_limit {β : ℝ} (hβ : 0 < β) (j : ℕ) :
     rw [pow_succ, mul_inv]
     ring1
   simp only [e1] at hj
+  show (∫ q, rw' β (j + 1) m q) / ∫ q, rw' β j m q = _
   rw [← hj]
   unfold javg
   congr 1
