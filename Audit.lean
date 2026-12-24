@@ -626,6 +626,7 @@ import CFT.Quantum.TwistDumbbellExample
 import CFT.Quantum.TwistZeroModes
 import CFT.Quantum.TwistZeroModesGlobal
 import CFT.Quantum.TwoBetaIdentity
+import CFT.Quantum.TwoQuantumNumbers
 import CFT.Quantum.UniformEinsteinYangMills
 import CFT.Quantum.UniformSphaleron
 import CFT.Quantum.UnstartedLayersAssembly
@@ -10563,6 +10564,63 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.TwoBeta.g_sq_of_betaQ_pi_half
 #print axioms CFT.TwoBeta.br_matching_incompatible
 #print axioms CFT.TwoBeta.g_sq_eq_of_betaQ
+#print axioms CFT.TwoN.cas_central
+#print axioms CFT.TwoN.gP_apply
+#print axioms CFT.TwoN.gD_apply
+#print axioms CFT.TwoN.gK_apply
+#print axioms CFT.TwoN.real_generators
+#print axioms CFT.TwoN.ip_add_left
+#print axioms CFT.TwoN.ip_smul_left
+#print axioms CFT.TwoN.adjF
+#print axioms CFT.TwoN.real_generators_skew
+#print axioms CFT.TwoN.weight_real
+#print axioms CFT.TwoN.levels
+#print axioms CFT.TwoN.lowest_weight
+#print axioms CFT.TwoN.minusOne_step
+#print axioms CFT.TwoN.minusOne_two_sided
+#print axioms CFT.TwoN.sh_single
+#print axioms CFT.TwoN.fip_union
+#print axioms CFT.TwoN.fip_add_right
+#print axioms CFT.TwoN.fip_smul_right
+#print axioms CFT.TwoN.fip_symm
+#print axioms CFT.TwoN.fip_pos
+#print axioms CFT.TwoN.fip_add_left
+#print axioms CFT.TwoN.fip_zero_right
+#print axioms CFT.TwoN.fip_zero_left
+#print axioms CFT.TwoN.fip_single
+#print axioms CFT.TwoN.sh_adj
+#print axioms CFT.TwoN.model_unitary
+#print axioms CFT.TwoN.discrete_unitary
+#print axioms CFT.TwoN.principal_unitary
+#print axioms CFT.TwoN.principal_casimir
+#print axioms CFT.TwoN.lift1_t
+#print axioms CFT.TwoN.lift1_s
+#print axioms CFT.TwoN.cT_t
+#print axioms CFT.TwoN.cT_s
+#print axioms CFT.TwoN.exp_smooth
+#print axioms CFT.TwoN.expneg_smooth
+#print axioms CFT.TwoN.ep_t
+#print axioms CFT.TwoN.em_t
+#print axioms CFT.TwoN.ep_s
+#print axioms CFT.TwoN.em_s
+#print axioms CFT.TwoN.ep_em
+#print axioms CFT.TwoN.vf_apply
+#print axioms CFT.TwoN.pd_mul
+#print axioms CFT.TwoN.pd_one
+#print axioms CFT.TwoN.kP_apply
+#print axioms CFT.TwoN.kD_apply
+#print axioms CFT.TwoN.kK_apply
+#print axioms CFT.TwoN.neck_killing
+#print axioms CFT.TwoN.neck_sl2
+#print axioms CFT.TwoN.pd_kc
+#print axioms CFT.TwoN.ym_linearized
+#print axioms CFT.TwoN.om_pos
+#print axioms CFT.TwoN.om_sq
+#print axioms CFT.TwoN.static_iff
+#print axioms CFT.TwoN.static_solution
+#print axioms CFT.TwoN.static_nodes
+#print axioms CFT.TwoN.weight_roots
+#print axioms CFT.TwoN.xiv7_headline
 #print axioms CFT.UniformEYM.dd_uA
 #print axioms CFT.UniformEYM.uF_eq
 #print axioms CFT.UniformEYM.raise_eq
