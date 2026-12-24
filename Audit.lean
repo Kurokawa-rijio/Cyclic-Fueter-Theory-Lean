@@ -618,6 +618,7 @@ import CFT.Quantum.SechFourthIntegral
 import CFT.Quantum.SecondLawPhaseTransitions
 import CFT.Quantum.SelfDualCurvature
 import CFT.Quantum.SelfDualUniform
+import CFT.Quantum.SemiclassicalLimit
 import CFT.Quantum.SemiclassicalWigner
 import CFT.Quantum.SphericalJetRealization
 import CFT.Quantum.SphericalReductionAngleDensity
@@ -10557,6 +10558,27 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SelfDual4.cap_eym
 #print axioms CFT.SelfDual4.cap_phase
 #print axioms CFT.SelfDual4.xii3_headline
+#print axioms CFT.Semiclassical.room
+#print axioms CFT.Semiclassical.pt_mem
+#print axioms CFT.Semiclassical.taylor
+#print axioms CFT.Semiclassical.two_cont
+#print axioms CFT.Semiclassical.shift_int
+#print axioms CFT.Semiclassical.wig_bound
+#print axioms CFT.Semiclassical.Family.bound
+#print axioms CFT.Semiclassical.Family.small
+#print axioms CFT.Semiclassical.wig_int
+#print axioms CFT.Semiclassical.quad_test
+#print axioms CFT.Semiclassical.quad_supp
+#print axioms CFT.Semiclassical.wig_quad
+#print axioms CFT.Semiclassical.flow_test
+#print axioms CFT.Semiclassical.shell_test
+#print axioms CFT.Semiclassical.mul_small
+#print axioms CFT.Semiclassical.Test.bdd
+#print axioms CFT.Semiclassical.flow_tendsto
+#print axioms CFT.Semiclassical.shell_tendsto
+#print axioms CFT.Semiclassical.exists_limit
+#print axioms CFT.Semiclassical.time_emergence
+#print axioms CFT.Semiclassical.tsupport_dir
 #print axioms CFT.Semiclassical.mul_cont
 #print axioms CFT.Semiclassical.mul_int
 #print axioms CFT.Semiclassical.ibp

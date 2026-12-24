@@ -32,6 +32,16 @@ section Ibp
 
 variable {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
+/-- 補題（軽）：方向微分の台は、もとの関数の台に入る -/
+theorem tsupport_dir (b : V → ℂ) (w : V) : tsupport (fun p => fderiv ℝ b p w) ⊆ tsupport b := by
+  refine closure_minimal (fun x hx => ?_) (isClosed_tsupport b)
+  by_contra hn
+  refine hx ?_
+  show fderiv ℝ b x w = 0
+  rw [(not_mem_tsupport_iff_eventuallyEq.1 hn).fderiv_eq]
+  have h : fderiv ℝ (0 : V → ℂ) x = 0 := fderiv_const_apply (0 : ℂ)
+  rw [h, ContinuousLinearMap.zero_apply]
+
 /-- 補題（中）：台が Ω の中にある関数 c と、Ω で連続な R の積は連続 -/
 theorem mul_cont {Ω : Set V} (hΩ : IsOpen Ω) {c R : V → ℂ} (hc : Continuous c) (hs : tsupport c ⊆ Ω)
     (hR : ContinuousOn R Ω) : Continuous fun p => c p * R p := by
@@ -58,7 +68,7 @@ theorem ibp {Ω : Set V} (hΩ : IsOpen Ω) {c R : V → ℂ} {R' : V → V →L[
   have cR' : ContinuousOn (fun p => R' p w) Ω := hR'.clm_apply continuousOn_const
   have c1 : Continuous fun p => fderiv ℝ c p w := (hc.continuous_fderiv le_rfl).clm_apply continuous_const
   have k1 : HasCompactSupport fun p => fderiv ℝ c p w := hk.fderiv_apply (𝕜 := ℝ) w
-  have s1 : tsupport (fun p => fderiv ℝ c p w) ⊆ Ω := (tsupport_fderiv_apply_subset ℝ w).trans hs
+  have s1 : tsupport (fun p => fderiv ℝ c p w) ⊆ Ω := (tsupport_dir _ w).trans hs
   have i1 : Integrable (fun p => fderiv ℝ c p w * R p) ν := mul_int hΩ c1 k1 s1 cR
   have i2 : Integrable (fun p => c p * R' p w) ν := mul_int hΩ hc.continuous hk hs cR'
   have i3 : Integrable (fun p => c p * R p) ν := mul_int hΩ hc.continuous hk hs cR
@@ -110,7 +120,7 @@ theorem Test.dd {O : Set E} {b : E × E → ℂ} (h : Test O b) (w : E × E) : T
     push_cast at h1
     exact ((contDiff_succ_iff_fderiv.1 h1).2.2).clm_apply contDiff_const
   cpt := h.cpt.fderiv_apply (𝕜 := ℝ) w
-  sub := (tsupport_fderiv_apply_subset ℝ w).trans h.sub
+  sub := (tsupport_dir _ w).trans h.sub
 
 theorem Test.add {O : Set E} {a b : E × E → ℂ} (ha : Test O a) (hb : Test O b) : Test O fun p => a p + b p where
   smooth n := (ha.smooth n).add (hb.smooth n)
@@ -284,7 +294,7 @@ theorem ibp2 [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {μ : 
   have hb1 : ContDiff ℝ 1 b := by exact_mod_cast hb.smooth 1
   have hb2 : ContDiff ℝ 1 (dd w b) := by exact_mod_cast (hb.dd w).smooth 1
   have i1 := ibp (ν := μ.prod μ) hΩ hb1 hb.cpt hs h2 hR2 w
-  have i2 := ibp (ν := μ.prod μ) hΩ hb2 (hb.dd w).cpt ((tsupport_fderiv_apply_subset ℝ w).trans hs) h1 hR1 z
+  have i2 := ibp (ν := μ.prod μ) hΩ hb2 (hb.dd w).cpt ((tsupport_dir _ w).trans hs) h1 hR1 z
   simp only [e2] at i1
   simp only [e1] at i2
   rw [i1]

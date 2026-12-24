@@ -615,6 +615,7 @@ import CFT.Quantum.SechFourthIntegral
 import CFT.Quantum.SecondLawPhaseTransitions
 import CFT.Quantum.SelfDualCurvature
 import CFT.Quantum.SelfDualUniform
+import CFT.Quantum.SemiclassicalLimit
 import CFT.Quantum.SemiclassicalWigner
 import CFT.Quantum.SphericalJetRealization
 import CFT.Quantum.SphericalReductionAngleDensity
