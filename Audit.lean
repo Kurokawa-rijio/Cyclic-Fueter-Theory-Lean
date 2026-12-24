@@ -11337,6 +11337,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.EYMD.cf_pd
 #print axioms CFT.EYMD.fr_deriv
 #print axioms CFT.EYMD.lconn_null
+#print axioms CFT.EYMD.pack_singlet
 #print axioms CFT.EYMD.pack_eq
 #print axioms CFT.EYMD.pack_D1
 #print axioms CFT.EYMD.ldirac_eq

@@ -15,7 +15,7 @@ import CFT.Spherical.EYMDReduction
 import CFT.Spherical.SphericalDiracThermoClose
 import Mathlib.Analysis.Calculus.MeanValue
 
-namespace CFT.EYMD -- 縮約した系の整合性
+namespace CFT.EYMD -- 縮約した系の整合性（XV.27、鍵 K2）
 
 open Real Set Filter Topology
 

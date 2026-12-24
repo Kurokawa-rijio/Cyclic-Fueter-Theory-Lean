@@ -12,7 +12,7 @@
 -/
 import CFT.Spherical.EYMDCalculus
 
-namespace CFT.EYMD -- 二重ヌルの計量の曲率
+namespace CFT.EYMD -- 二重ヌルの計量の曲率（XV.27、鍵 K2）
 
 open Real Set Filter Topology
 

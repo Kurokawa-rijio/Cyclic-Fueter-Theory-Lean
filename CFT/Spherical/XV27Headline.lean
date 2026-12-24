@@ -22,7 +22,7 @@
 -/
 import CFT.Spherical.EYMDPropagation
 
-namespace CFT.EYMD -- XV.27 の見出し
+namespace CFT.EYMD -- XV.27 の見出し（XV.27、鍵 K2）
 
 open Real Set Filter Topology CFT.LorentzDirac
 

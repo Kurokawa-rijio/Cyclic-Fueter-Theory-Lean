@@ -17,7 +17,7 @@
 -/
 import CFT.Spherical.EYMDStress
 
-namespace CFT.EYMD -- 4 次元の方程式と 2 次元の系の同値
+namespace CFT.EYMD -- 4 次元の方程式と 2 次元の系の同値（XV.27、鍵 K2）
 
 open Real Set Filter Topology CFT.FrameDirac CFT.LorentzDirac CFT.YMAnsatz
 
