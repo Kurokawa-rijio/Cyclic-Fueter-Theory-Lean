@@ -313,6 +313,7 @@ import CFT.Quantum.DiracDecisionConsequences
 import CFT.Quantum.DiracEigenvalueIdentification
 import CFT.Quantum.DiracEndpointAsymptotics
 import CFT.Quantum.DiracFundamentalDecision
+import CFT.Quantum.DiracLimitPoint
 import CFT.Quantum.DiracSphereReduction
 import CFT.Quantum.DiracZeroModeAmplitude
 import CFT.Quantum.DyonNeckAttractor
@@ -5951,6 +5952,16 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.DiracDecision.global_anomaly_sign_even
 #print axioms CFT.DiracDecision.global_anomaly_sign_odd
 #print axioms CFT.DiracDecision.decision_assembly
+#print axioms CFT.LimitPoint.mul_ac
+#print axioms CFT.LimitPoint.weight_ac
+#print axioms CFT.LimitPoint.tail_small
+#print axioms CFT.LimitPoint.part_le
+#print axioms CFT.LimitPoint.G_small
+#print axioms CFT.LimitPoint.F_bound
+#print axioms CFT.LimitPoint.l2_l1
+#print axioms CFT.LimitPoint.bdd_l1
+#print axioms CFT.LimitPoint.endpoint_zero
+#print axioms CFT.LimitPoint.limitPoint_of_half_le
 #print axioms CFT.DiracSphereReduction.azimuthalMode_shift
 #print axioms CFT.DiracSphereReduction.phaseFactor_add
 #print axioms CFT.DiracSphereReduction.phaseFactor_eq_one_iff
