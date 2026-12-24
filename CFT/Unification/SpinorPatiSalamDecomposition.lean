@@ -12,7 +12,7 @@
 import CFT.Unification.EllipsoidSymmetryAlgebra
 import CFT.Unification.SpinorSixteen
 
-namespace CFT.SpinorPatiSalam -- VII.8（楕円体の対称性、一世代の電荷）
+namespace CFT.SpinorPatiSalam -- VII.8（SO(10) → Pati–Salam、一世代の電荷）
 
 open Matrix CFT CFT.BlockOrthogonal CFT.PatiSalamLie CFT.SpinLie CFT.Spinor16
 open CFT.EllipsoidSymmetry (patiSalam)

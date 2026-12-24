@@ -629,6 +629,7 @@ import CFT.Quantum.TwistZeroModesGlobal
 import CFT.Quantum.TwoBetaIdentity
 import CFT.Quantum.TwoQuantumNumbers
 import CFT.Quantum.UniformEinsteinYangMills
+import CFT.Quantum.UniformFactorization
 import CFT.Quantum.UniformSphaleron
 import CFT.Quantum.UnstartedLayersAssembly
 import CFT.Quantum.V2LevelsAssembly
@@ -10650,6 +10651,22 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.UniformEYM.einstein_uniform
 #print axioms CFT.UniformEYM.alg_uniform
 #print axioms CFT.UniformEYM.uniform_eym_iff
+#print axioms CFT.UniformFactor.cz_normSq
+#print axioms CFT.UniformFactor.rot_iff
+#print axioms CFT.UniformFactor.rot_const
+#print axioms CFT.UniformFactor.phase_diff
+#print axioms CFT.UniformFactor.factor_step
+#print axioms CFT.UniformFactor.factor_pair
+#print axioms CFT.UniformFactor.exp_jet
+#print axioms CFT.UniformFactor.hj_exact
+#print axioms CFT.UniformFactor.Vm_deriv
+#print axioms CFT.UniformFactor.Bm_deriv
+#print axioms CFT.UniformFactor.half_sq_deriv
+#print axioms CFT.UniformFactor.uniform_iff_rotation
+#print axioms CFT.UniformFactor.one_add_two_f
+#print axioms CFT.UniformFactor.hj_uniform
+#print axioms CFT.UniformFactor.instanton_from_factor
+#print axioms CFT.UniformFactor.cap_rotation
 #print axioms CFT.UniformEYM.energy_const
 #print axioms CFT.UniformEYM.omega_solution
 #print axioms CFT.UniformEYM.linearized_rate
