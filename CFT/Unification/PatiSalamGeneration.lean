@@ -17,7 +17,7 @@ import CFT.Unification.SpinorPatiSalamDecomposition
 import CFT.Unification.EllipsoidSymmetryExp
 import CFT.Unification.SO10ChargeUniqueness
 
-namespace CFT.PatiSalamGeneration -- VII.8
+namespace CFT.PatiSalamGeneration -- VII.8（楕円体の対称性と一世代の電荷）
 
 open Matrix CFT CFT.BlockOrthogonal CFT.PatiSalamLie CFT.SpinLie CFT.Spinor16 CFT.SpinorPatiSalam
 open CFT.EllipsoidSymmetry (patiSalam stab stabEquiv ellipsoid Sph gdist)
@@ -32,6 +32,9 @@ noncomputable def T3Lgen : Matrix V V ℝ := (1 / 2 : ℝ) • (Jp 3 + Jp 4)
 noncomputable def T3Rgen : Matrix V V ℝ := (1 / 2 : ℝ) • (Jp 3 - Jp 4)
 /-- Q = T₃L + T₃R + (B − L)/2 の生成元 -/
 noncomputable def Qgen : Matrix V V ℝ := T3Lgen + T3Rgen + (1 / 2 : ℝ) • BLgen
+
+/-- 超電荷 Y = T₃R + (B − L)/2 の生成元 -/
+noncomputable def Ygen : Matrix V V ℝ := T3Rgen + (1 / 2 : ℝ) • BLgen
 
 theorem J_inl_mem (ρ : ℝ) (i j : Fin 4) : J (Sum.inl i) (Sum.inl j) ∈ stab ρ := by
   have hs := (LieAlgebra.Orthogonal.mem_so V ℝ _).1 (J_mem (Sum.inl i) (Sum.inl j))
@@ -441,12 +444,32 @@ theorem op_Q (ψ : S → ℂ) (s : S) :
 theorem op_Q_eq (ψ : S → ℂ) :
     op Qgen ψ = op T3Lgen ψ + op T3Rgen ψ + (1 / 2 : ℂ) • op BLgen ψ := by
   funext s
-  rw [Qgen, op_add, op_add, LinearMap.add_apply, LinearMap.add_apply, Pi.add_apply, Pi.add_apply,
-    op_smul_apply, Pi.add_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [Qgen, op_add, LinearMap.add_apply, Pi.add_apply, op_smul_apply, Pi.smul_apply,
+    smul_eq_mul]
   first
     | (push_cast; done)
     | (push_cast; rfl)
     | (push_cast; ring)
+
+theorem op_Y (ψ : S → ℂ) (s : S) :
+    op Ygen ψ s = (((CFT.SO10.charges (el s)).2.2.2 : ℂ) / 4
+      + ((CFT.SO10.charges (el s)).2.1 : ℂ) / 6) * ψ s := by
+  rw [Ygen, op_add, LinearMap.add_apply, Pi.add_apply, op_smul_apply, op_T3R, op_BL]
+  push_cast
+  ring
+
+/-- Y = T₃R + (B − L)/2、Q = T₃L + Y（作用素の等式）。 -/
+theorem op_Y_eq (ψ : S → ℂ) :
+    op Ygen ψ = op T3Rgen ψ + (1 / 2 : ℂ) • op BLgen ψ ∧ op Qgen ψ = op T3Lgen ψ + op Ygen ψ := by
+  have h : op Ygen ψ = op T3Rgen ψ + (1 / 2 : ℂ) • op BLgen ψ := by
+    funext s
+    simp only [Ygen, op_add, LinearMap.add_apply, Pi.add_apply, op_smul_apply, Pi.smul_apply,
+      smul_eq_mul]
+    first
+      | (push_cast; done)
+      | (push_cast; rfl)
+      | (push_cast; ring)
+  exact ⟨h, by rw [op_Q_eq, h, add_assoc]⟩
 
 /-- 作用素 −iσ(X) は 16 を保つ。 -/
 theorem op_mem (X : Matrix V V ℝ) {ψ : S → ℂ} (hψ : ψ ∈ sixteen) : op X ψ ∈ sixteen :=
@@ -468,6 +491,45 @@ theorem charge_table (ψ : S → ℂ) (c : C) :
     W_diag (v := fun s => ((CFT.SO10.charges (el s)).2.1 : ℂ) / 3) op_BL ψ c,
     W_diag (v := fun s => ((CFT.SO10.charges (el s)).2.2.1 : ℂ) / 4) op_T3L ψ c,
     W_diag (v := fun s => ((CFT.SO10.charges (el s)).2.2.2 : ℂ) / 4) op_T3R ψ c⟩
+
+/-- 標準模型の一世代の電荷の表 (T₃L, T₃R, B − L, Y, Q)（左手 Weyl 場、c は反粒子） -/
+def Particle.qn : Particle → ℚ × ℚ × ℚ × ℚ × ℚ
+  | .uL => (1 / 2, 0, 1 / 3, 1 / 6, 2 / 3)
+  | .dL => (-1 / 2, 0, 1 / 3, 1 / 6, -1 / 3)
+  | .nuL => (1 / 2, 0, -1, -1 / 2, 0)
+  | .eL => (-1 / 2, 0, -1, -1 / 2, -1)
+  | .dc => (0, 1 / 2, -1 / 3, 1 / 3, 1 / 3)
+  | .uc => (0, -1 / 2, -1 / 3, -2 / 3, -2 / 3)
+  | .ec => (0, 1 / 2, 1, 1, 1)
+  | .nuc => (0, -1 / 2, 1, 0, 0)
+
+theorem qn_charges (p : Particle) :
+    p.qn = ((p.charges.2.2.1 : ℚ) / 4, (p.charges.2.2.2 : ℚ) / 4, (p.charges.2.1 : ℚ) / 3,
+      (p.charges.2.2.2 : ℚ) / 4 + (p.charges.2.1 : ℚ) / 6, (p.charges.1 : ℚ) / 6) := by
+  cases p <;> norm_num [Particle.qn, Particle.charges]
+
+/-- 五つの電荷の作用素の固有値の表：so(10) の元の作用から計算した値が `Particle.qn` に等しい。 -/
+theorem charge_table_qn (ψ : S → ℂ) (c : C) :
+    W (op T3Lgen ψ) c = ((particle c).qn.1 : ℂ) * W ψ c ∧
+    W (op T3Rgen ψ) c = ((particle c).qn.2.1 : ℂ) * W ψ c ∧
+    W (op BLgen ψ) c = ((particle c).qn.2.2.1 : ℂ) * W ψ c ∧
+    W (op Ygen ψ) c = ((particle c).qn.2.2.2.1 : ℂ) * W ψ c ∧
+    W (op Qgen ψ) c = ((particle c).qn.2.2.2.2 : ℂ) * W ψ c := by
+  obtain ⟨hQ, hB, hL, hR⟩ := charge_table ψ c
+  have hY := W_diag (v := fun s => ((CFT.SO10.charges (el s)).2.2.2 : ℂ) / 4
+    + ((CFT.SO10.charges (el s)).2.1 : ℂ) / 6) op_Y ψ c
+  have hY' : W (op Ygen ψ) c = (((particle c).charges.2.2.2 : ℂ) / 4
+      + ((particle c).charges.2.1 : ℂ) / 6) * W ψ c := by
+    rw [← charges_particle]
+    exact hY
+  have q1 : (particle c).qn.1 = ((particle c).charges.2.2.1 : ℚ) / 4 := by rw [qn_charges]
+  have q2 : (particle c).qn.2.1 = ((particle c).charges.2.2.2 : ℚ) / 4 := by rw [qn_charges]
+  have q3 : (particle c).qn.2.2.1 = ((particle c).charges.2.1 : ℚ) / 3 := by rw [qn_charges]
+  have q4 : (particle c).qn.2.2.2.1 = ((particle c).charges.2.2.2 : ℚ) / 4
+    + ((particle c).charges.2.1 : ℚ) / 6 := by rw [qn_charges]
+  have q5 : (particle c).qn.2.2.2.2 = ((particle c).charges.1 : ℚ) / 6 := by rw [qn_charges]
+  rw [hL, hR, hB, hY', hQ, q1, q2, q3, q4, q5]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> (push_cast; try ring)
 
 /-! ### 色の su(3) と B − L の一意性 -/
 
@@ -730,7 +792,8 @@ theorem BL_unique {A : Matrix (Fin 4) (Fin 4) ℂ} (hA : A ∈ su 4)
 (6) 一つの Lie 環の同型 Φ : stab ≅ su(4) ⊕ su(2)_L ⊕ su(2)_R と一つの線形同型 U のもとで、
     16 = (4, 2, 1) ⊕ (4̄, 1, 2)。
 (7) B − L、T₃L、T₃R の生成元は Φ で i·diag(1/3,1/3,1/3,−1)、(i/2)diag(1,−1) に移り、
-    Q = T₃L + T₃R + (B − L)/2 の作用素を含む四つの電荷の同時固有値は一世代の表に一致する。
+    Y = T₃R + (B − L)/2、Q = T₃L + Y の作用素を含む五つの電荷の同時固有値は一世代の表
+    `Particle.qn` に一致する。
 (8) 色の su(3) の作用で、クォークは 3、反クォークは 3̄、レプトンは 1。B − L は色と可換な su(4) の
     元としてレプトンの値 −1 の規格化で一意。
 粒子の名前（`Particle`）は電荷の値による定義である。 -/
@@ -763,11 +826,14 @@ theorem vii8_headline {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : ρ ≠ 1) :
       (Φ ⟨T3Lgen, T3Lgen_mem ρ⟩).1 = (0, (t3Mat, 0)) ∧
       (Φ ⟨T3Rgen, T3Rgen_mem ρ⟩).1 = (0, (0, t3Mat)) ∧
       ∀ (ψ : sixteen) (c : C),
-        U ⟨op Qgen ψ.1, op_mem Qgen ψ.2⟩ c = ((particle c).charges.1 : ℂ) / 6 * U ψ c ∧
-        U ⟨op BLgen ψ.1, op_mem BLgen ψ.2⟩ c = ((particle c).charges.2.1 : ℂ) / 3 * U ψ c ∧
-        U ⟨op T3Lgen ψ.1, op_mem T3Lgen ψ.2⟩ c = ((particle c).charges.2.2.1 : ℂ) / 4 * U ψ c ∧
-        U ⟨op T3Rgen ψ.1, op_mem T3Rgen ψ.2⟩ c = ((particle c).charges.2.2.2 : ℂ) / 4 * U ψ c) ∧
+        U ⟨op T3Lgen ψ.1, op_mem T3Lgen ψ.2⟩ c = ((particle c).qn.1 : ℂ) * U ψ c ∧
+        U ⟨op T3Rgen ψ.1, op_mem T3Rgen ψ.2⟩ c = ((particle c).qn.2.1 : ℂ) * U ψ c ∧
+        U ⟨op BLgen ψ.1, op_mem BLgen ψ.2⟩ c = ((particle c).qn.2.2.1 : ℂ) * U ψ c ∧
+        U ⟨op Ygen ψ.1, op_mem Ygen ψ.2⟩ c = ((particle c).qn.2.2.2.1 : ℂ) * U ψ c ∧
+        U ⟨op Qgen ψ.1, op_mem Qgen ψ.2⟩ c = ((particle c).qn.2.2.2.2 : ℂ) * U ψ c) ∧
     ((∀ ψ, op Qgen ψ = op T3Lgen ψ + op T3Rgen ψ + (1 / 2 : ℂ) • op BLgen ψ) ∧
+      (∀ ψ, op Ygen ψ = op T3Rgen ψ + (1 / 2 : ℂ) • op BLgen ψ ∧
+        op Qgen ψ = op T3Lgen ψ + op Ygen ψ) ∧
       (clist.map fun c => (particle c).charges).Perm CFT.SO10.oneGeneration) ∧
     ((∀ (B : Matrix (Fin 3) (Fin 3) ℂ) (Ψ : C → ℂ) (b : Fin 2),
       (∀ a : Fin 3, rep (cEmb B, (0, 0)) Ψ (Sum.inl (a.castSucc, b))
@@ -783,8 +849,8 @@ theorem vii8_headline {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : ρ ≠ 1) :
     ⟨⟨so6EquivSu4⟩, ⟨so4EquivSu2Su2⟩⟩,
     ⟨isClifford_G, spinHom_injective isClifford_G, finrank_sixteen,
       fun X ψ hψ => sixteen_invariant X hψ, ?_, signs_perm⟩,
-    ⟨stabEquiv hρ1, sixteenEquiv, ?_, ?_, ?_, ?_, fun ψ c => charge_table ψ.1 c⟩,
-    ⟨op_Q_eq, particle_perm⟩, ⟨color_action, ?_⟩⟩
+    ⟨stabEquiv hρ1, sixteenEquiv, ?_, ?_, ?_, ?_, fun ψ c => charge_table_qn ψ.1 c⟩,
+    ⟨op_Q_eq, op_Y_eq, particle_perm⟩, ⟨color_action, ?_⟩⟩
   · intro ψ hψ h0 w hw
     obtain ⟨s, h1, h2, h3⟩ := weight_spaces h0 w hw
     refine ⟨s, ?_, h1, h2⟩

@@ -14294,6 +14294,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.EllipsoidSymmetry.lie_blocks
 #print axioms CFT.EllipsoidSymmetry.stabEquiv_apply
 #print axioms CFT.EllipsoidSymmetry.hasDerivAt_exp_zero
+#print axioms CFT.EllipsoidSymmetry.add_eq_zero_of_exp
+#print axioms CFT.EllipsoidSymmetry.commute_of_exp
+#print axioms CFT.EllipsoidSymmetry.matrix_add_eq_zero_of_exp
+#print axioms CFT.EllipsoidSymmetry.matrix_commute_of_exp
 #print axioms CFT.EllipsoidSymmetry.mem_stab_iff_exp
 #print axioms CFT.Attractor.f_deriv_e
 #print axioms CFT.Attractor.f_deriv_v1
@@ -14658,9 +14662,13 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PatiSalamGeneration.op_T3R
 #print axioms CFT.PatiSalamGeneration.op_Q
 #print axioms CFT.PatiSalamGeneration.op_Q_eq
+#print axioms CFT.PatiSalamGeneration.op_Y
+#print axioms CFT.PatiSalamGeneration.op_Y_eq
 #print axioms CFT.PatiSalamGeneration.op_mem
 #print axioms CFT.PatiSalamGeneration.W_diag
 #print axioms CFT.PatiSalamGeneration.charge_table
+#print axioms CFT.PatiSalamGeneration.qn_charges
+#print axioms CFT.PatiSalamGeneration.charge_table_qn
 #print axioms CFT.PatiSalamGeneration.cEmb_00
 #print axioms CFT.PatiSalamGeneration.cEmb_01
 #print axioms CFT.PatiSalamGeneration.cEmb_02

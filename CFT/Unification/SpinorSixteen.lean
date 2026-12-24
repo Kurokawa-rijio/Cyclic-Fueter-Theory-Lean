@@ -15,7 +15,7 @@
 import CFT.Unification.SpinLieRepresentation
 import Mathlib.LinearAlgebra.Eigenspace.Basic
 
-namespace CFT.Spinor16 -- VII.8
+namespace CFT.Spinor16 -- VII.8（楕円体の対称性と一世代の電荷）
 
 open Matrix Finset CFT.SpinLie
 

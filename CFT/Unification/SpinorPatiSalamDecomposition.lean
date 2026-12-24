@@ -12,7 +12,7 @@
 import CFT.Unification.EllipsoidSymmetryAlgebra
 import CFT.Unification.SpinorSixteen
 
-namespace CFT.SpinorPatiSalam -- VII.8
+namespace CFT.SpinorPatiSalam -- VII.8（楕円体の対称性と一世代の電荷）
 
 open Matrix CFT CFT.BlockOrthogonal CFT.PatiSalamLie CFT.SpinLie CFT.Spinor16
 open CFT.EllipsoidSymmetry (patiSalam)
@@ -153,7 +153,10 @@ theorem sixteenEquiv_apply (ψ : sixteen) : sixteenEquiv ψ = W ψ.1 := rfl
 /-- カイラリティ +1 の空間は 16 次元。 -/
 theorem finrank_sixteen : Module.finrank ℂ sixteen = 16 := by
   rw [sixteenEquiv.finrank_eq, Module.finrank_pi]
-  decide
+  first
+    | rfl
+    | decide
+    | simp
 
 /-- (4, 2, 1) ⊕ (4̄, 1, 2) の上の su(4) ⊕ su(2)_L ⊕ su(2)_R の作用 -/
 noncomputable def rep (p : Matrix (Fin 4) (Fin 4) ℂ ×
@@ -341,7 +344,7 @@ theorem intertwine {P : Matrix (Fin 4) (Fin 4) ℝ} {M : Matrix (Fin 6) (Fin 6) 
     revert a b
     refine forall_fin4 ?_ ?_ ?_ ?_ <;> refine forall_fin2 ?_ ?_ <;>
       (simp only [Fin.sum_univ_four, Fin.sum_univ_two, W_apply, Q4, Q6, f6, fL, fR, cmat_val,
-        Complex.star_def, map_add, map_mul, Complex.conj_ofReal, Complex.conj_I,
+        Complex.star_def, _root_.map_add, _root_.map_mul, Complex.conj_ofReal, Complex.conj_I,
         qp_r00, qp_r01, qp_r10, qp_r11, qp_r20, qp_r21, qp_r30, qp_r31,
         code_r00, code_r01, code_r10, code_r11, code_r20, code_r21, code_r30, code_r31,
         gp6_0, gf6_0, gp6_1, gf6_1, gp6_2, gf6_2, gp6_3, gf6_3, gp6_4, gf6_4, gp6_5, gf6_5, gp4_0, gf4_0, gp4_1, gf4_1, gp4_2, gf4_2, gp4_3, gf4_3,
