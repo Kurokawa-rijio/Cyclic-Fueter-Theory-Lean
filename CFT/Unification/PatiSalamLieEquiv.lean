@@ -14,7 +14,7 @@
 import CFT.Unification.SpinLieRepresentation
 import Mathlib.LinearAlgebra.Matrix.Hermitian
 
-namespace CFT.PatiSalamLie
+namespace CFT.PatiSalamLie -- VII.8
 
 open Matrix CFT
 

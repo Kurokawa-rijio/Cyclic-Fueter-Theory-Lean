@@ -17,7 +17,7 @@ import CFT.Unification.SpinorPatiSalamDecomposition
 import CFT.Unification.EllipsoidSymmetryExp
 import CFT.Unification.SO10ChargeUniqueness
 
-namespace CFT.PatiSalamGeneration
+namespace CFT.PatiSalamGeneration -- VII.8
 
 open Matrix CFT CFT.BlockOrthogonal CFT.PatiSalamLie CFT.SpinLie CFT.Spinor16 CFT.SpinorPatiSalam
 open CFT.EllipsoidSymmetry (patiSalam stab stabEquiv ellipsoid Sph gdist)
@@ -448,6 +448,10 @@ theorem op_Q_eq (ψ : S → ℂ) :
     | (push_cast; rfl)
     | (push_cast; ring)
 
+/-- 作用素 −iσ(X) は 16 を保つ。 -/
+theorem op_mem (X : Matrix V V ℝ) {ψ : S → ℂ} (hψ : ψ ∈ sixteen) : op X ψ ∈ sixteen :=
+  sixteen.smul_mem _ (sixteen_invariant X hψ)
+
 theorem W_diag {X : Matrix V V ℝ} {v : S → ℂ} (h : ∀ ψ s, op X ψ s = v s * ψ s) (ψ : S → ℂ) (c : C) :
     W (op X ψ) c = v (code c) * W ψ c := by
   rw [W_apply, W_apply, h]
@@ -759,10 +763,10 @@ theorem vii8_headline {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : ρ ≠ 1) :
       (Φ ⟨T3Lgen, T3Lgen_mem ρ⟩).1 = (0, (t3Mat, 0)) ∧
       (Φ ⟨T3Rgen, T3Rgen_mem ρ⟩).1 = (0, (0, t3Mat)) ∧
       ∀ (ψ : sixteen) (c : C),
-        W (op Qgen ψ.1) c = ((particle c).charges.1 : ℂ) / 6 * U ψ c ∧
-        W (op BLgen ψ.1) c = ((particle c).charges.2.1 : ℂ) / 3 * U ψ c ∧
-        W (op T3Lgen ψ.1) c = ((particle c).charges.2.2.1 : ℂ) / 4 * U ψ c ∧
-        W (op T3Rgen ψ.1) c = ((particle c).charges.2.2.2 : ℂ) / 4 * U ψ c) ∧
+        U ⟨op Qgen ψ.1, op_mem Qgen ψ.2⟩ c = ((particle c).charges.1 : ℂ) / 6 * U ψ c ∧
+        U ⟨op BLgen ψ.1, op_mem BLgen ψ.2⟩ c = ((particle c).charges.2.1 : ℂ) / 3 * U ψ c ∧
+        U ⟨op T3Lgen ψ.1, op_mem T3Lgen ψ.2⟩ c = ((particle c).charges.2.2.1 : ℂ) / 4 * U ψ c ∧
+        U ⟨op T3Rgen ψ.1, op_mem T3Rgen ψ.2⟩ c = ((particle c).charges.2.2.2 : ℂ) / 4 * U ψ c) ∧
     ((∀ ψ, op Qgen ψ = op T3Lgen ψ + op T3Rgen ψ + (1 / 2 : ℂ) • op BLgen ψ) ∧
       (clist.map fun c => (particle c).charges).Perm CFT.SO10.oneGeneration) ∧
     ((∀ (B : Matrix (Fin 3) (Fin 3) ℂ) (Ψ : C → ℂ) (b : Fin 2),

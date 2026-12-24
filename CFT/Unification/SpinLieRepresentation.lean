@@ -16,7 +16,7 @@ import Mathlib.Tactic
 import Mathlib.Algebra.Lie.Classical
 import Mathlib.Data.Complex.Module
 
-namespace CFT.SpinLie
+namespace CFT.SpinLie -- VII.8
 
 open Matrix Finset
 
