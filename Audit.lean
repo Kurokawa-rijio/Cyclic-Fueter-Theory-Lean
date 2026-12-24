@@ -310,6 +310,7 @@ import CFT.Quantum.ConformalKillingSecondAngular
 import CFT.Quantum.ConformalTraceKey
 import CFT.Quantum.ConformalWignerGaugeAssembly
 import CFT.Quantum.ConstantAreaData
+import CFT.Quantum.ConstraintAlgebra
 import CFT.Quantum.ConstraintJets
 import CFT.Quantum.CylinderDiracReduction
 import CFT.Quantum.DiracDecisionConsequences
@@ -5878,6 +5879,34 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ConstantArea.slice_constraint
 #print axioms CFT.ConstantArea.constant_area_only_neck
 #print axioms CFT.ConstantArea.xv26_headline
+#print axioms CFT.Canon.cd_deriv
+#print axioms CFT.Canon.cd_one
+#print axioms CFT.Canon.jets
+#print axioms CFT.Canon.nF_C3
+#print axioms CFT.Canon.param_deriv1
+#print axioms CFT.Canon.test_end
+#print axioms CFT.Canon.fundamental1
+#print axioms CFT.Canon.grad_unique
+#print axioms CFT.Canon.pb_congr
+#print axioms CFT.Canon.Hd_dP
+#print axioms CFT.Canon.Kd_dP
+#print axioms CFT.Canon.Hd_cont
+#print axioms CFT.Canon.cG_cont
+#print axioms CFT.Canon.con_grad
+#print axioms CFT.Canon.pb_cG
+#print axioms CFT.Canon.nF_zero
+#print axioms CFT.Canon.C3_zero
+#print axioms CFT.Canon.dirac_algebra
+#print axioms CFT.Canon.Tch_eq
+#print axioms CFT.Canon.cG3
+#print axioms CFT.Canon.chiral_general
+#print axioms CFT.Canon.chiral_algebra
+#print axioms CFT.Canon.Tch_grad
+#print axioms CFT.Canon.mass_form
+#print axioms CFT.Canon.riccati_form
+#print axioms CFT.Canon.neck_example
+#print axioms CFT.Canon.cap_example
+#print axioms CFT.Canon.xv12_headline
 #print axioms CFT.Canon.dP_eq
 #print axioms CFT.Canon.dP_C1
 #print axioms CFT.Canon.dP_cont

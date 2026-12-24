@@ -69,11 +69,11 @@ theorem legendre_invertible {l N A R : ℝ} (b Ax bx Rx Wx : ℝ) (hl : l ≠ 0)
   refine ⟨(Ax * b + A * bx - (N * Q + A * (-(N * P) / R)) / R, b * Rx - N * P / R,
     b * Wx + N * S / (2 * l ^ 2 * A)), ⟨?_, ?_, ?_⟩, ?_⟩
   · show pA N b R (b * Rx - N * P / R) Rx = P
-    unfold pA; field_simp
+    unfold pA; field_simp; ring
   · show pR N A b R (Ax * b + A * bx - (N * Q + A * (-(N * P) / R)) / R) Ax bx (b * Rx - N * P / R) Rx = Q
     unfold pR; field_simp; ring
   · show pW l N A b (b * Wx + N * S / (2 * l ^ 2 * A)) Wx = S
-    unfold pW; field_simp
+    unfold pW; field_simp; ring
   · rintro ⟨v1, v2, v3⟩ ⟨h1, h2, h3⟩
     have g1 : pA N b R v2 Rx = P := h1
     have g2 : pR N A b R v1 Ax bx v2 Rx = Q := h2
