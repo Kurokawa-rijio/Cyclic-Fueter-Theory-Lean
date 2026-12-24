@@ -14275,6 +14275,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.EllipsoidSymmetry.bf_eq_zero
 #print axioms CFT.EllipsoidSymmetry.ellipsoid_symmetry_iff
 #print axioms CFT.EllipsoidSymmetry.ellipsoid_symmetry_O
+#print axioms CFT.EllipsoidSymmetry.orth_det
+#print axioms CFT.EllipsoidSymmetry.det_block
 #print axioms CFT.EllipsoidSymmetry.ellipsoid_symmetry_SO
 #print axioms CFT.EllipsoidSymmetry.mem_stab
 #print axioms CFT.EllipsoidSymmetry.blockDiag_mem_stab
