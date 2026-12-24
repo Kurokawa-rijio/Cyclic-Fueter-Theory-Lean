@@ -43,7 +43,7 @@ theorem exists_eigen {T : H →L[ℝ] H} (hc : IsCompactOperator T) (hs : ∀ x 
     have b : ∀ n, ‖T (T (x n)) - (L ^ 2) • x n‖ ≤ √(2 * L ^ 2 * (L ^ 2 - ‖T (x n)‖ ^ 2)) := fun n => by
       refine Real.le_sqrt_of_sq_le ?_
       rw [@norm_sub_sq_real, real_inner_smul_right, norm_smul, Real.norm_eq_abs, abs_of_nonneg (sq_nonneg L),
-        hs, ← hs (T (x n)) , ← hs, real_inner_self_eq_norm_sq]
+        hs (T (x n)) (x n), real_inner_self_eq_norm_sq]
       have h1 : ‖T (T (x n))‖ ≤ L * ‖T (x n)‖ := by rw [hL]; exact T.le_opNorm _
       have h2 : ‖T (T (x n))‖ ≤ L ^ 2 := h1.trans (by nlinarith [hle n])
       have h3 : ‖T (T (x n))‖ ^ 2 ≤ (L ^ 2) ^ 2 := pow_le_pow_left (norm_nonneg _) h2 2
