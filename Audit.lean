@@ -284,6 +284,7 @@ import CFT.Quantum.BetaNeckEllipsoidClassification
 import CFT.Quantum.BlackHoleThermodynamics
 import CFT.Quantum.CDClosureSummary
 import CFT.Quantum.CDSectorPotential
+import CFT.Quantum.CanonicalAction
 import CFT.Quantum.CanonicalFormalism
 import CFT.Quantum.CapArealRadiusExpansionAssembly
 import CFT.Quantum.CapDiracPartnerAssembly
@@ -309,6 +310,7 @@ import CFT.Quantum.ConformalKillingSecondAngular
 import CFT.Quantum.ConformalTraceKey
 import CFT.Quantum.ConformalWignerGaugeAssembly
 import CFT.Quantum.ConstantAreaData
+import CFT.Quantum.ConstraintJets
 import CFT.Quantum.CylinderDiracReduction
 import CFT.Quantum.DiracDecisionConsequences
 import CFT.Quantum.DiracEigenvalueIdentification
@@ -1022,6 +1024,7 @@ import CFT.Unification.SelfDualPhaseClassification
 import CFT.Unification.SphereBasics
 import CFT.Unification.SphereCurvature
 import CFT.Unification.SphereDivergence
+import CFT.Unification.SphereFirstVariation
 import CFT.Unification.SphereFrameInvariance
 import CFT.Unification.SphereHarmonics
 import CFT.Unification.SphereIsotropy
@@ -5577,6 +5580,12 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.CDSector.parity_cd
 #print axioms CFT.CDSector.uniform_cd
 #print axioms CFT.CDSector.reduced_dimensions
+#print axioms CFT.Canon.quad_deriv
+#print axioms CFT.Canon.momenta
+#print axioms CFT.Canon.legendre_invertible
+#print axioms CFT.Canon.canonical_alg
+#print axioms CFT.Canon.canonical_form
+#print axioms CFT.Canon.four_dim_canonical
 #print axioms CFT.Mini.hamiltonian_legendre
 #print axioms CFT.Mini.constraint_iff_N_equation
 #print axioms CFT.Mini.hcan_eq_zero_iff
@@ -5869,6 +5878,22 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ConstantArea.slice_constraint
 #print axioms CFT.ConstantArea.constant_area_only_neck
 #print axioms CFT.ConstantArea.xv26_headline
+#print axioms CFT.Canon.dP_eq
+#print axioms CFT.Canon.dP_C1
+#print axioms CFT.Canon.dP_cont
+#print axioms CFT.Canon.dP_deriv
+#print axioms CFT.Canon.gL_cont
+#print axioms CFT.Canon.gR_cont
+#print axioms CFT.Canon.gW_cont
+#print axioms CFT.Canon.gA_cont
+#print axioms CFT.Canon.gB_cont
+#print axioms CFT.Canon.gC_cont
+#print axioms CFT.Canon.phi_deriv
+#print axioms CFT.Canon.phi1_cont
+#print axioms CFT.Canon.dP_line
+#print axioms CFT.Canon.bracket_alg
+#print axioms CFT.Canon.flux_deriv
+#print axioms CFT.Canon.flux1_cont
 #print axioms CFT.S3Op.rq_eq
 #print axioms CFT.S3Op.rq_ne
 #print axioms CFT.S3Op.cylE_zero
@@ -15079,6 +15104,39 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SphereVar.continuous_sphLap
 #print axioms CFT.SphereVar.sint_sphLap
 #print axioms CFT.SphereVar.sint_ibp
+#print axioms CFT.SphereVar.kd_comm
+#print axioms CFT.SphereVar.sum_kd_left
+#print axioms CFT.SphereVar.sum_kd_right
+#print axioms CFT.SphereVar.sum_kd_left'
+#print axioms CFT.SphereVar.kd_self
+#print axioms CFT.SphereVar.sum_const_fin
+#print axioms CFT.SphereVar.mInv_kd
+#print axioms CFT.SphereVar.mDet_kd
+#print axioms CFT.SphereVar.chr1_zero
+#print axioms CFT.SphereVar.chr1_H0
+#print axioms CFT.SphereVar.jRic_zeroD
+#print axioms CFT.SphereVar.jRic_round
+#print axioms CFT.SphereVar.sum_kd_self
+#print axioms CFT.SphereVar.jScal_round
+#print axioms CFT.SphereVar.einstein_round
+#print axioms CFT.SphereVar.hasDerivAt_mDet_kd
+#print axioms CFT.SphereVar.first_variation_sum
+#print axioms CFT.SphereVar.fderiv_Fdens_round
+#print axioms CFT.SphereVar.ipB_apply
+#print axioms CFT.SphereVar.jet_round
+#print axioms CFT.SphereVar.contDiff_DK
+#print axioms CFT.SphereVar.hasFDerivAt_K
+#print axioms CFT.SphereVar.hasFDerivAt_DK
+#print axioms CFT.SphereVar.contDiff_divY
+#print axioms CFT.SphereVar.fderiv_line
+#print axioms CFT.SphereVar.hasDerivAt_line
+#print axioms CFT.SphereVar.fderiv_divY
+#print axioms CFT.SphereVar.contDiff_trS
+#print axioms CFT.SphereVar.fderiv_trS
+#print axioms CFT.SphereVar.D2_trS
+#print axioms CFT.SphereVar.SymB.d1
+#print axioms CFT.SphereVar.SymB.d2
+#print axioms CFT.SphereVar.SymB.jet
 #print axioms CFT.SphereVar.finrank_perp
 #print axioms CFT.SphereVar.IsFr.exists_basis
 #print axioms CFT.SphereVar.isFr_of_basis
@@ -15230,6 +15288,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SphereVar.Phi_tangent
 #print axioms CFT.SphereVar.Phi_conformal
 #print axioms CFT.SphereVar.pull_congr
+#print axioms CFT.SphereVar.comp_line
 #print axioms CFT.SphereVar.chain2
 #print axioms CFT.SphereVar.chain3
 #print axioms CFT.SphereVar.scalC_pull
