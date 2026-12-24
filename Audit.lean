@@ -57,6 +57,7 @@ import CFT.Foundations.ClaimReinforcement
 import CFT.Foundations.ClassicalMechanicsLaws
 import CFT.Foundations.CliffordDiracInputs
 import CFT.Foundations.ClosedMassInversionEntry
+import CFT.Foundations.ConfiningGreen
 import CFT.Foundations.ContinuumFieldLaws
 import CFT.Foundations.ContractedBianchiNormal
 import CFT.Foundations.CurvatureJetAlgebra
@@ -1664,6 +1665,18 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ClosedMassInversionEntry.spherical_entry_all_departments
 #print axioms CFT.ClosedMassInversionEntry.spherical_entry_iff_conjunction
 #print axioms CFT.ClosedMassInversionEntry.xv29_spherical_entry_assembly
+#print axioms CFT.LinearOde.IsSol.reflect
+#print axioms CFT.LinearOde.exists_dec
+#print axioms CFT.LinearOde.Dec.rate
+#print axioms CFT.LinearOde.Dec.off
+#print axioms CFT.LinearOde.Dec.wr_eq
+#print axioms CFT.LinearOde.Dec.wr_pos
+#print axioms CFT.LinearOde.Dec.diag
+#print axioms CFT.LinearOde.green_symm
+#print axioms CFT.LinearOde.green_cont
+#print axioms CFT.LinearOde.Dec.cont
+#print axioms CFT.LinearOde.one_add_sq_le_cosh_sq
+#print axioms CFT.LinearOde.green_sq_le
 #print axioms CFT.Continuum.d_half'
 #print axioms CFT.Continuum.navier_stokes
 #print axioms CFT.Continuum.bernoulli

@@ -22,9 +22,13 @@ variable {α H : Type*} [MeasurableSpace α] {μ : Measure α} [NormedAddCommGro
 noncomputable def hsOp (k : Lp H 2 μ) : H →L[ℝ] Lp ℝ 2 μ :=
   LinearMap.mkContinuous
     { toFun := fun f => (innerSL ℝ f).compLp k
-      map_add' := fun f g => by rw [_root_.map_add, ContinuousLinearMap.add_compLp]
+      map_add' := fun f g => by
+        show (innerSL ℝ (f + g)).compLp k = (innerSL ℝ f).compLp k + (innerSL ℝ g).compLp k
+        rw [_root_.map_add, ContinuousLinearMap.add_compLp]
       map_smul' := fun c f => by
-        rw [_root_.map_smulₛₗ, RCLike.conj_to_real, ContinuousLinearMap.smul_compLp, RingHom.id_apply] } ‖k‖ fun f => by
+        have e : innerSL ℝ (c • f) = c • innerSL ℝ f := ContinuousLinearMap.ext fun x => real_inner_smul_left f x c
+        show (innerSL ℝ (c • f)).compLp k = c • (innerSL ℝ f).compLp k
+        rw [e, ContinuousLinearMap.smul_compLp] } ‖k‖ fun f => by
     refine (ContinuousLinearMap.norm_compLp_le _ _).trans ?_
     rw [innerSL_apply_norm, mul_comm]
 
