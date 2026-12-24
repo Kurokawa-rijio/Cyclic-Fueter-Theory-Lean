@@ -33,7 +33,7 @@ theorem room {O : Set E} (hO : IsOpen O) {Q : Set (E × E)} (hQ : IsCompact Q) (
   · have h := hR ⟨p, hp, rfl⟩
     rw [mem_closedBall_zero_iff] at h
     linarith [le_abs_self R]
-  · exact closedBall_subset_cthickening ⟨p, hp, rfl⟩ δ
+  · exact closedBall_subset_cthickening (mem_image_of_mem Prod.fst hp) δ
 
 theorem pt_mem {p : E × E} {K : Set E} {R δ s : ℝ} (h : ‖p.2‖ ≤ R ∧ closedBall p.1 δ ⊆ K) (hs : |s| * R ≤ δ) : pt s p ∈ K := by
   refine h.2 ?_
@@ -94,6 +94,7 @@ theorem taylor {O : Set E} (hO : IsOpen O) {U : E → ℝ} (hU : ContDiffOn ℝ 
       mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (hp p hpQ).1 e0.le) (div_pos hη hR).le
     have h6 : η / R * (ε * R) = η * ε := by
       field_simp
+      ring
     nlinarith [mul_pos hη e0]
   · have a1 := h2 _ (hB m1) p.1 (hB m0) (lt_of_le_of_lt m1 dd2)
     have a2 := h2 _ (hB m2) p.1 (hB m0) (lt_of_le_of_lt m2 dd2)
@@ -445,9 +446,7 @@ theorem shell_tendsto (hO : IsOpen O) (hU : ∀ n : ℕ, ContDiffOn ℝ n U O) (
       have h3 := hU1.continuousOn.comp (pt_cont (-(ε k / 2))).continuousOn (fun p (hp : p ∈ dom O (ε k / 2) ∩ O ×ˢ univ) => hp.1.2)
       exact Complex.continuous_ofReal.comp_continuousOn (((h2.add h3).div_const 2).sub h1)
     have := mul_int (ν := μ.prod μ) hΩ (hb.smooth 0).continuous hb.cpt hsΩ (cv.mul (cT.mono inter_subset_left))
-    refine this.congr (Eventually.of_forall fun p => ?_)
-    show b p * ((v k p : ℂ) * _) = _
-    ring
+    simpa only [mul_assoc] using this
   rw [e1, wig_quad hO (h.sol k) hb hs, wig_quad hO (h.sol k) hb hs, ← integral_mul_left]
   show (∫ p, b p * (v k p : ℂ) * two (ε k / 2) (Ψ k) (fun q => (starRingEnd ℂ) (Ψ k q)) p ∂(μ.prod μ)) - _ = _
   rw [← integral_sub iv ((i3 _ _).const_mul _), ← integral_add (i3 _ _) i2]
@@ -497,8 +496,10 @@ theorem exists_limit (hO : IsOpen O) (h : Family μ O e G U ε Ψ) :
   -- 可算な稠密な集合
   let S : ℕ → Set C(E × E, ℂ) := fun n => {f | Test O f ∧ tsupport f ⊆ Kn n}
   have hD : ∀ n, ∃ t : Set C(E × E, ℂ), t.Countable ∧ t ⊆ S n ∧ S n ⊆ closure t := fun n => by
-    obtain ⟨t, h1, h2, h3⟩ := (TopologicalSpace.IsSeparable.of_separableSpace (S n)).exists_countable_dense_subset' 
-    exact ⟨t, h2, h1, h3⟩
+    obtain ⟨t, h1, h2⟩ := TopologicalSpace.exists_countable_dense (S n)
+    refine ⟨Subtype.val '' t, h1.image _, ?_, Subtype.dense_iff.1 h2⟩
+    rintro _ ⟨x, -, rfl⟩
+    exact x.2
   choose t ht1 ht2 ht3 using hD
   let D : Set C(E × E, ℂ) := ⋃ n, t n
   haveI : Countable D := (countable_iUnion ht1).to_subtype
@@ -579,6 +580,7 @@ theorem exists_limit (hO : IsOpen O) (h : Family μ O e G U ε Ψ) :
     refine (add_le_add_right (norm_add_le _ _) _).trans_lt ?_
     linarith
   refine ⟨φ, fun b => if hb : Test O b then (conv b hb).choose else 0, hφ, fun b hb => ?_⟩
+  beta_reduce
   rw [dif_pos hb]
   exact (conv b hb).choose_spec
 

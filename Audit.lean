@@ -618,6 +618,7 @@ import CFT.Quantum.SechFourthIntegral
 import CFT.Quantum.SecondLawPhaseTransitions
 import CFT.Quantum.SelfDualCurvature
 import CFT.Quantum.SelfDualUniform
+import CFT.Quantum.SemiclassicalFlow
 import CFT.Quantum.SemiclassicalLimit
 import CFT.Quantum.SemiclassicalWigner
 import CFT.Quantum.SphericalJetRealization
@@ -10558,6 +10559,20 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SelfDual4.cap_eym
 #print axioms CFT.SelfDual4.cap_phase
 #print axioms CFT.SelfDual4.xii3_headline
+#print axioms CFT.Semiclassical.flow_conserves
+#print axioms CFT.Semiclassical.slice_cpt
+#print axioms CFT.Semiclassical.exp_cont
+#print axioms CFT.Semiclassical.hat_int
+#print axioms CFT.Semiclassical.hat_dy
+#print axioms CFT.Semiclassical.hat_add
+#print axioms CFT.Semiclassical.hat_quad
+#print axioms CFT.Semiclassical.hat_shell
+#print axioms CFT.Semiclassical.hat_flow
+#print axioms CFT.Semiclassical.measure_meaning
+#print axioms CFT.Semiclassical.G2_symm
+#print axioms CFT.Semiclassical.U2_smooth
+#print axioms CFT.Semiclassical.uniform_flow
+#print axioms CFT.Semiclassical.lapse_reparam
 #print axioms CFT.Semiclassical.room
 #print axioms CFT.Semiclassical.pt_mem
 #print axioms CFT.Semiclassical.taylor
