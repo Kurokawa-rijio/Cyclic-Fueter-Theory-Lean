@@ -7795,7 +7795,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.OQ.oq_neck_invariant
 #print axioms CFT.OQ.oq_neck_unique
 #print axioms CFT.OQ.oq_potential_shift
-#print axioms CFT.TwoN.Osc.SmC.hasDeriv
+#print axioms CFT.TwoN.Osc.hasDerivS
 #print axioms CFT.TwoN.Osc.dS_apply
 #print axioms CFT.TwoN.Osc.xS_apply
 #print axioms CFT.TwoN.Osc.dx
