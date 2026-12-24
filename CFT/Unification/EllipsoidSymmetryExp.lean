@@ -8,7 +8,7 @@ import CFT.Unification.EllipsoidSymmetryAlgebra
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import Mathlib.Analysis.SpecialFunctions.Exponential
 
-namespace CFT.EllipsoidSymmetry
+namespace CFT.EllipsoidSymmetry -- VII.8
 
 open Matrix CFT CFT.BlockOrthogonal
 

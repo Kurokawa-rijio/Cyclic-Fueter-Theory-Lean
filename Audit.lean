@@ -14656,6 +14656,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PatiSalamGeneration.op_T3R
 #print axioms CFT.PatiSalamGeneration.op_Q
 #print axioms CFT.PatiSalamGeneration.op_Q_eq
+#print axioms CFT.PatiSalamGeneration.op_mem
 #print axioms CFT.PatiSalamGeneration.W_diag
 #print axioms CFT.PatiSalamGeneration.charge_table
 #print axioms CFT.PatiSalamGeneration.cEmb_00

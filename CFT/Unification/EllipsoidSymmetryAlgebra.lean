@@ -15,7 +15,7 @@ import CFT.Unification.PatiSalamLieEquiv
 import CFT.Unification.BlockOrthogonalEquivariance
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 
-namespace CFT.EllipsoidSymmetry
+namespace CFT.EllipsoidSymmetry -- VII.8
 
 open Matrix CFT CFT.BlockOrthogonal CFT.PatiSalamLie CFT.Ellipsoid54
 

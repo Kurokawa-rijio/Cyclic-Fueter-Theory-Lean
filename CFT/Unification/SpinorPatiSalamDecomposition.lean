@@ -12,7 +12,7 @@
 import CFT.Unification.EllipsoidSymmetryAlgebra
 import CFT.Unification.SpinorSixteen
 
-namespace CFT.SpinorPatiSalam
+namespace CFT.SpinorPatiSalam -- VII.8
 
 open Matrix CFT CFT.BlockOrthogonal CFT.PatiSalamLie CFT.SpinLie CFT.Spinor16
 open CFT.EllipsoidSymmetry (patiSalam)

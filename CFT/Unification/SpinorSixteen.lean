@@ -15,7 +15,7 @@
 import CFT.Unification.SpinLieRepresentation
 import Mathlib.LinearAlgebra.Eigenspace.Basic
 
-namespace CFT.Spinor16
+namespace CFT.Spinor16 -- VII.8
 
 open Matrix Finset CFT.SpinLie
 
