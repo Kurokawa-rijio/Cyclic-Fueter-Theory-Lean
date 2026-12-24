@@ -25,21 +25,21 @@ open Real Set Filter Topology CFT.DAlembert CFT.ConformalEinstein CFT.ReducedAct
 
 /-! ### 中心拡大 -/
 
-/-- 種類：定理。π : E → 𝔤 が Lie 環の全射で核が中心に入るとき、𝔤 の三つの元が
+/-- 種類：定理。pr : E → 𝔤 が Lie 環の全射で核が中心に入るとき、𝔤 の三つの元が
     [x₀, x₁] = x₂、[x₀, x₂] = −x₁、[x₁, x₂] = −x₀ をみたせば、同じ関係をみたす持ち上げがある。
     半単純性の一般定理は使わない -/
 theorem central_extension_lift {E G : Type*} [LieRing E] [LieAlgebra ℝ E] [LieRing G] [LieAlgebra ℝ G]
-    (π : E →ₗ⁅ℝ⁆ G) (hs : Function.Surjective π) (hk : ∀ c : E, π c = 0 → ∀ y : E, ⁅c, y⁆ = 0) {x0 x1 x2 : G}
+    (pr : E →ₗ⁅ℝ⁆ G) (hs : Function.Surjective pr) (hk : ∀ c : E, pr c = 0 → ∀ y : E, ⁅c, y⁆ = 0) {x0 x1 x2 : G}
     (h01 : ⁅x0, x1⁆ = x2) (h02 : ⁅x0, x2⁆ = -x1) (h12 : ⁅x1, x2⁆ = -x0) :
-    ∃ y0 y1 y2 : E, π y0 = x0 ∧ π y1 = x1 ∧ π y2 = x2 ∧
+    ∃ y0 y1 y2 : E, pr y0 = x0 ∧ pr y1 = x1 ∧ pr y2 = x2 ∧
       ⁅y0, y1⁆ = y2 ∧ ⁅y0, y2⁆ = -y1 ∧ ⁅y1, y2⁆ = -y0 := by
   obtain ⟨X0, e0⟩ := hs x0
   obtain ⟨X1, e1⟩ := hs x1
   obtain ⟨X2, e2⟩ := hs x2
-  have c1 : π (⁅X0, X1⁆ - X2) = 0 := by rw [map_sub, LieHom.map_lie, e0, e1, e2, h01, sub_self]
-  have c2 : π (⁅X0, X2⁆ + X1) = 0 := by rw [map_add, LieHom.map_lie, e0, e1, e2, h02, neg_add_cancel]
-  have c3 : π (⁅X1, X2⁆ + X0) = 0 := by rw [map_add, LieHom.map_lie, e0, e1, e2, h12, neg_add_cancel]
-  have hk' : ∀ c : E, π c = 0 → ∀ y : E, ⁅y, c⁆ = 0 := fun c hc y => by
+  have c1 : pr (⁅X0, X1⁆ - X2) = 0 := by rw [map_sub, LieHom.map_lie, e0, e1, e2, h01, sub_self]
+  have c2 : pr (⁅X0, X2⁆ + X1) = 0 := by rw [map_add, LieHom.map_lie, e0, e1, e2, h02, neg_add_cancel]
+  have c3 : pr (⁅X1, X2⁆ + X0) = 0 := by rw [map_add, LieHom.map_lie, e0, e1, e2, h12, neg_add_cancel]
+  have hk' : ∀ c : E, pr c = 0 → ∀ y : E, ⁅y, c⁆ = 0 := fun c hc y => by
     rw [← lie_skew, hk c hc y, neg_zero]
   generalize hC1 : ⁅X0, X1⁆ - X2 = C1 at c1
   generalize hC2 : ⁅X0, X2⁆ + X1 = C2 at c2
@@ -145,7 +145,11 @@ theorem w_sq_unique {l : ℝ} (hl : l ≠ 0) {Ω W1 W2 : ℝ × ℝ → ℝ} (h�
   have ev : ∀ᶠ q in 𝓝 p, q ∈ strip ∧ W1 q ^ 2 ≠ W2 q ^ 2 := by
     have a1 : ContinuousAt W1 p := (diff_of_C2 hO c1 hp).continuousAt
     have a2 : ContinuousAt W2 p := (diff_of_C2 hO c2 hp).continuousAt
-    exact (hO.mem_nhds hp : ∀ᶠ q in 𝓝 p, q ∈ strip).and ((a1.pow 2).eventually_ne' (a2.pow 2) hcon)
+    have b1 : ∀ᶠ q in 𝓝 p, q ∈ strip := hO.mem_nhds hp
+    have b2 : ContinuousAt (fun q => W1 q ^ 2 - W2 q ^ 2) p := (a1.pow 2).sub (a2.pow 2)
+    have b3 : ∀ᶠ q in 𝓝 p, W1 q ^ 2 - W2 q ^ 2 ≠ 0 := b2.eventually_ne (sub_ne_zero.mpr hcon)
+    filter_upwards [b1, b3] with q h1 h2
+    exact ⟨h1, sub_ne_zero.mp h2⟩
   have sum2 : ∀ q ∈ strip, W1 q ^ 2 ≠ W2 q ^ 2 → W1 q ^ 2 + W2 q ^ 2 = 2 := by
     intro q hq hn
     have e : (W2 q ^ 2 - W1 q ^ 2) * (2 - W1 q ^ 2 - W2 q ^ 2) = 0 := by linear_combination (src q hq).1
@@ -235,7 +239,7 @@ theorem constraints_not_enough {l : ℝ} (hl : l ≠ 0) :
     · beta_reduce; rw [hw]; ring
     · beta_reduce; rw [hw]; ring
   · rw [div_pow, h7]; norm_num
-  · rw [div_pow, h7]; norm_num
+  · rw [div_pow (√7), h7]; norm_num
   · intro w hw p hp h
     exact hw (const_field_zero hp (Eventually.of_forall fun q => pE_const w q)
       (Eventually.of_forall fun q => pC_const w q) h)

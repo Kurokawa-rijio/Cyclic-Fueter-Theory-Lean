@@ -573,6 +573,7 @@ import CFT.Quantum.ReducedFirstVariation
 import CFT.Quantum.ReducedNeckAssembly
 import CFT.Quantum.ReducedVariationConverse
 import CFT.Quantum.ReissnerNordstromTemperature
+import CFT.Quantum.ResidualGauge
 import CFT.Quantum.ReviewFollowups
 import CFT.Quantum.RotatingNeckCurvature
 import CFT.Quantum.RotatingNeckGeometry
