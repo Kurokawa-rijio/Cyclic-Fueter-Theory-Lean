@@ -613,6 +613,7 @@ import CFT.Quantum.TolmanEhrenfestComponentForm
 import CFT.Quantum.TolmanEhrenfestDerivation
 import CFT.Quantum.TraceAnomalyFRWDensity
 import CFT.Quantum.TwistDirac2D
+import CFT.Quantum.TwistDiracAction
 import CFT.Quantum.TwistDiracAssembly
 import CFT.Quantum.TwistDiracLevels
 import CFT.Quantum.TwistDiracPartner
@@ -10387,6 +10388,13 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.TwistDirac.singlet_inner
 #print axioms CFT.TwistDirac.action_reduced
 #print axioms CFT.TwistDirac.sphere_area
+#print axioms CFT.TwistDirac.coframe_det
+#print axioms CFT.TwistDirac.trIn_smul
+#print axioms CFT.TwistDirac.trIn_neg
+#print axioms CFT.TwistDirac.action_density_4d
+#print axioms CFT.TwistDirac.partials2
+#print axioms CFT.TwistDirac.density_sph
+#print axioms CFT.TwistDirac.action_sphere_4d
 #print axioms CFT.TwistDirac.nr_pt
 #print axioms CFT.TwistDirac.sphere_const
 #print axioms CFT.TwistDirac.action_sphere

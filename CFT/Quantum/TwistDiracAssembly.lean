@@ -1,7 +1,8 @@
 /-
   鍵 K2（XV.21）の組立て：作用の球面積分、帽子の準位と Weyl 方程式、ダンベルのただ一つのゼロモード。
 
-  1. `action_sphere`：4 次元の作用の密度を半径 s の球面の上で実際に積分する（|x| = s の点は s(sin θ cos φ, sin θ sin φ, cos θ)）：
+  1. `action_sphere`：一つのカイラリティの密度 r² tr(Ψ†(i∂_ηΨ + iD_AΨ)) を半径 s の球面の上で実際に積分する（4 次元の作用の
+     密度 −√−g ψ†γ⁰(iDψ) そのものからの縮約は `TwistDiracAction` の `action_sphere_4d`）（|x| = s の点は s(sin θ cos φ, sin θ sin φ, cos θ)）：
      ∫₀^π∫₀^{2π} r² sin θ tr(Ψ†(i∂_ηΨ + iD_AΨ)) dφdθ = 8π[ū i(u_η + v_ρ + mv) + v̄ i(v_η + u_ρ − mu)]。
   2. `cap_weyl_iff`：r = sin χ、W = cos χ（χ = 2 arctan|x|）で、Ψ = e^{−iEη}(uε + v x̂σε)/sin χ が Weyl 方程式 ∂_ηΨ = −D_AΨ をすべての点で
      みたす ⇔ u′ = iEv + cot χ·u、v′ = iEu − cot χ·v（`CapSol`）。
@@ -47,7 +48,7 @@ theorem sphere_const (K : ℂ) :
   push_cast
   ring1
 
-/-- 定理（重）：4 次元の作用の密度の球面積分は、係数 8π の 2 次元の Dirac 場の作用の密度。仮定：s > 0、ほかは `DA_reduced` と同じ -/
+/-- 定理（重）：密度 r² tr(Ψ†(i∂_ηΨ + iD_AΨ)) の球面積分は、係数 8π の 2 次元の Dirac 場の作用の密度。仮定：s > 0、ほかは `DA_reduced` と同じ -/
 theorem action_sphere {r P W : ℝ → ℝ} {u v : ℝ → ℂ} {s r1 : ℝ} {ut vt u1 v1 : ℂ} (hs : 0 < s) (hr0 : r (P s) ≠ 0)
     (hP : HasDerivAt P (r (P s) / s) s) (hr : HasDerivAt r r1 (P s)) (hu : HasDerivAt u u1 (P s)) (hv : HasDerivAt v v1 (P s)) :
     ∫ θ in (0 : ℝ)..Real.pi, ∫ φ in (0 : ℝ)..(2 * Real.pi), ((r (P s) ^ 2 * Real.sin θ : ℝ) : ℂ) *
@@ -200,7 +201,7 @@ open Dumbbell in
 /-- XV.21 の見出しの全体（組立て・重）。`xv21_headline` に、4 次元の作用素からの段を加えたもの。
     (1) 計量 Ω²(−dη² + dρ² + r²dΩ²)、ヘッジホッグの場 W の上の 4 次元の質量のない Dirac 方程式 D(Ω^{−3/2}(χ₁, χ₂)) = 0 は、
         χ₁ = (uε − v x̂σε)/r、χ₂ = (aε + b x̂σε)/r のとき、質量 m = W/r の 2 次元の Dirac 方程式二組と同値。
-    (2) 作用の密度の球面積分は、係数 8π の 2 次元の Dirac 場の密度。
+    (2) 密度 r² tr(Ψ†(i∂_ηΨ + iD_AΨ)) の球面積分は、係数 8π の 2 次元の Dirac 場の密度（4 次元の作用からは `action_sphere_4d`）。
     (3) 帽子 r = sin χ、W = cos χ（m = cot χ）で、e^{−iEη} の形の Weyl 方程式 ⇔ `CapSol`。
     (4) 両方の極で 0 に近づく 0 でない解があるのは E² = n² − 1（n = 1, 2, …）のときに限り、u = c sin nχ。
     (5) ダンベルの静的な解で v が左の極で 0 に近づくものは u = c r、v = 0 に限る。m は左の帽子で正、首で 0、右の帽子で負で、
