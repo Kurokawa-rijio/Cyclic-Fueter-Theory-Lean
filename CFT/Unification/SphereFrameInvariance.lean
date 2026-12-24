@@ -32,7 +32,7 @@ theorem IsFr.exists_basis {ω : V (n + 1)} {b : Fin n → V (n + 1)} (hb : IsFr 
   have hv : Orthonormal ℝ v := by
     rw [orthonormal_iff_ite]
     intro i j
-    exact hb.on i j
+    exact hb.ortho i j
   have hs : ⊤ ≤ Submodule.span ℝ (Set.range v) :=
     (hv.linearIndependent.span_eq_top_of_card_eq_finrank' (by rw [Fintype.card_fin, finrank_perp hb.unit])).ge
   refine ⟨OrthonormalBasis.mk hv hs, fun i => ?_⟩
@@ -43,7 +43,7 @@ theorem isFr_of_basis {ω : V (n + 1)} (hω : ‖ω‖ = 1) (B : OrthonormalBasi
     IsFr ω fun i => (B i : V (n + 1)) where
   unit := hω
   orth i := Submodule.mem_orthogonal_singleton_iff_inner_right.mp (B i).2
-  on i j := by
+  ortho i j := by
     have h := orthonormal_iff_ite.mp B.orthonormal i j
     exact h
 
@@ -66,7 +66,7 @@ instance compactSpace_Fr (n : ℕ) : CompactSpace (Fr n) := by
           ∩ ⋂ i, ⋂ j, {p | ip (p.2 i) (p.2 j) = if i = j then 1 else 0}) := by
       ext p
       simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_iInter]
-      exact ⟨fun h => ⟨h.unit, h.orth, h.on⟩, fun h => ⟨h.1, h.2.1, h.2.2⟩⟩
+      exact ⟨fun h => ⟨h.unit, h.orth, h.ortho⟩, fun h => ⟨h.1, h.2.1, h.2.2⟩⟩
     have c2 : ∀ i, Continuous fun p : V (n + 1) × (Fin n → V (n + 1)) => p.2 i := fun i =>
       (continuous_apply i).comp continuous_snd
     rw [h1]
@@ -79,7 +79,7 @@ instance compactSpace_Fr (n : ℕ) : CompactSpace (Fr n) := by
     have hp' : IsFr p.1 p.2 := hp
     rw [mem_closedBall_zero_iff, Prod.norm_def]
     refine max_le hp'.unit.le ((pi_norm_le_iff_of_nonneg zero_le_one).mpr fun i => ?_)
-    have h2 : ‖p.2 i‖ ^ 2 = 1 := by rw [← ip_self, hp'.on, if_pos rfl]
+    have h2 : ‖p.2 i‖ ^ 2 = 1 := by rw [← ip_self, hp'.ortho, if_pos rfl]
     nlinarith [norm_nonneg (p.2 i)]
   exact isCompact_iff_compactSpace.mp (Metric.isCompact_of_isClosed_isBounded hc hb)
 
@@ -217,7 +217,7 @@ theorem amb_lin_right (M : Fin n → Fin n → ℝ) (u : V (n + 1)) : Lin (amb b
 /-- 補題（軽）：枠の上の値は行列の成分 -/
 theorem amb_frame (hb : IsFr ω b) (M : Fin n → Fin n → ℝ) (i j : Fin n) : amb b M (b i) (b j) = M i j := by
   unfold amb
-  simp only [hb.on, ite_mul, mul_ite, one_mul, zero_mul, mul_one, mul_zero, sum_ite_eq, mem_univ, if_true]
+  simp only [hb.ortho, ite_mul, mul_ite, one_mul, zero_mul, mul_one, mul_zero, sum_ite_eq, mem_univ, if_true]
 
 /-- 定理（重）：双線形形式の行列式と逆行列は枠の取り替えで合う -/
 theorem frame_matrix (hb : IsFr ω b) (hb' : IsFr ω b') {κ : V (n + 1) → V (n + 1) → ℝ}
@@ -231,7 +231,7 @@ theorem frame_matrix (hb : IsFr ω b) (hb' : IsFr ω b') {κ : V (n + 1) → V (
     rw [Matrix.mul_apply, Matrix.one_apply]
     have h := frame_expand hb hb' (lin_ip_left (b' d)) a
     beta_reduce at h
-    rw [hb'.on] at h
+    rw [hb'.ortho] at h
     rw [h]
     refine sum_congr rfl fun c _ => ?_
     show ip (b' a) (b c) * ip (b' d) (b c) = _
