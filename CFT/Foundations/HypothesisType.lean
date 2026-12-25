@@ -141,7 +141,7 @@ def propTacs (hd : Option Name) : TermElabM (List Syntax) := do
   | none => return base
   | some n =>
     let i := mkIdent n
-    return base ++ [
+    let more : List Syntax := [
       ← `(tactic| simp [$i:ident]),
       ← `(tactic| (intros; simp [$i:ident])),
       ← `(tactic| norm_num [$i:ident, one_lt_pi, half_lt_pi, half_lt_pi_half]),
@@ -149,6 +149,7 @@ def propTacs (hd : Option Name) : TermElabM (List Syntax) := do
       ← `(tactic| (unfold $i:ident; refine ⟨?_, ?_⟩ <;> intros <;> first | fun_prop | norm_num)),
       ← `(tactic| (unfold $i:ident; refine ⟨?_, ?_, ?_⟩ <;> intros <;> first | fun_prop | norm_num)),
       ← `(tactic| (unfold $i:ident; intros; norm_num))]
+    return base ++ more
 
 /-- 一つのタクティクで閉じる。閉じなければ失敗する -/
 def close (g : MVarId) (tac : Syntax) : TacticM Unit := do
@@ -242,10 +243,13 @@ def prove (q : MVarId) : TacticM Unit := do
     let f := b.getAppFn
     let some n := f.constName? | return none
     if n == ``Eq || n == ``Ne || n == ``Membership.mem then
-      let some a := b.getAppArgs.find? fun a => match a.getAppFn.constName? with
+      let isCft : Expr → Bool := fun a =>
+        match a.getAppFn.constName? with
         | some m => m.getRoot == `CFT
-        | none => false | return none
-      return a.getAppFn.constName?
+        | none => false
+      match b.getAppArgs.find? isCft with
+      | some a => return a.getAppFn.constName?
+      | none => return none
     if n.getRoot == `CFT then return some n else return none
   for tac in ← propTacs hd do
     let st ← saveState
