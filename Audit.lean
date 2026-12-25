@@ -637,6 +637,7 @@ import CFT.Quantum.Stage1QuantizationRules
 import CFT.Quantum.Stage4GeometryProofs
 import CFT.Quantum.StationaryPhaseConditions
 import CFT.Quantum.SuperpositionNoGo
+import CFT.Quantum.TTTensorSpectrum
 import CFT.Quantum.ThetaZeroConsequences
 import CFT.Quantum.ThetaZeroDefinition
 import CFT.Quantum.TolmanEhrenfestComponentForm
@@ -10863,6 +10864,85 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Superposition.null_component_algebra
 #print axioms CFT.Superposition.violates_null_energy
 #print axioms CFT.Superposition.xiv8_superposition_headline
+#print axioms CFT.TTS3.fin3
+#print axioms CFT.TTS3.ec000
+#print axioms CFT.TTS3.ec001
+#print axioms CFT.TTS3.ec002
+#print axioms CFT.TTS3.ec010
+#print axioms CFT.TTS3.ec011
+#print axioms CFT.TTS3.ec012
+#print axioms CFT.TTS3.ec020
+#print axioms CFT.TTS3.ec021
+#print axioms CFT.TTS3.ec022
+#print axioms CFT.TTS3.ec100
+#print axioms CFT.TTS3.ec101
+#print axioms CFT.TTS3.ec102
+#print axioms CFT.TTS3.ec110
+#print axioms CFT.TTS3.ec111
+#print axioms CFT.TTS3.ec112
+#print axioms CFT.TTS3.ec120
+#print axioms CFT.TTS3.ec121
+#print axioms CFT.TTS3.ec122
+#print axioms CFT.TTS3.ec200
+#print axioms CFT.TTS3.ec201
+#print axioms CFT.TTS3.ec202
+#print axioms CFT.TTS3.ec210
+#print axioms CFT.TTS3.ec211
+#print axioms CFT.TTS3.ec212
+#print axioms CFT.TTS3.ec220
+#print axioms CFT.TTS3.ec221
+#print axioms CFT.TTS3.ec222
+#print axioms CFT.TTS3.conn_unique
+#print axioms CFT.TTS3.div_eq
+#print axioms CFT.TTS3.Xd_lc
+#print axioms CFT.TTS3.sm_lc
+#print axioms CFT.TTS3.Xd_diff
+#print axioms CFT.TTS3.sm_diff
+#print axioms CFT.TTS3.Xd_zero_of
+#print axioms CFT.TTS3.IsTT.dtr
+#print axioms CFT.TTS3.IsTT.ddiv
+#print axioms CFT.TTS3.dT0
+#print axioms CFT.TTS3.dT1
+#print axioms CFT.TTS3.dT2
+#print axioms CFT.TTS3.dT_sm
+#print axioms CFT.TTS3.curl_eq
+#print axioms CFT.TTS3.dT_tt
+#print axioms CFT.TTS3.lap_three
+#print axioms CFT.TTS3.dT_sq
+#print axioms CFT.TTS3.IsTT.lc
+#print axioms CFT.TTS3.dT_lc
+#print axioms CFT.TTS3.curl_fun
+#print axioms CFT.TTS3.curl_tt
+#print axioms CFT.TTS3.curl_lc
+#print axioms CFT.TTS3.curl_sq
+#print axioms CFT.TTS3.lap_component
+#print axioms CFT.TTS3.Xd_nab
+#print axioms CFT.TTS3.lapT_frame
+#print axioms CFT.TTS3.lapT_eq
+#print axioms CFT.TTS3.bar_sm
+#print axioms CFT.TTS3.Xd_bar
+#print axioms CFT.TTS3.mean_sum
+#print axioms CFT.TTS3.cont_sum
+#print axioms CFT.TTS3.mean_nonneg
+#print axioms CFT.TTS3.sT_sm
+#print axioms CFT.TTS3.sT_eq_nab
+#print axioms CFT.TTS3.div_sT
+#print axioms CFT.TTS3.sT_proj
+#print axioms CFT.TTS3.norm_identity
+#print axioms CFT.TTS3.bar_mul
+#print axioms CFT.TTS3.curl_bound
+#print axioms CFT.TTS3.qP_tt
+#print axioms CFT.TTS3.nu_sm
+#print axioms CFT.TTS3.nu_null
+#print axioms CFT.TTS3.Xd_nu
+#print axioms CFT.TTS3.grad_nu
+#print axioms CFT.TTS3.qM_tt
+#print axioms CFT.TTS3.wf_one
+#print axioms CFT.TTS3.qP_ne
+#print axioms CFT.TTS3.qM_ne
+#print axioms CFT.TTS3.curl_eigenvalue
+#print axioms CFT.TTS3.curl_spectrum
+#print axioms CFT.TTS3.lapT_spectrum
 #print axioms CFT.ThetaZeroConsequences.half_period_phase_eq_one_iff
 #print axioms CFT.ThetaZeroConsequences.c0_not_unique
 #print axioms CFT.ThetaZeroConsequences.shift_by_two_same_sector
