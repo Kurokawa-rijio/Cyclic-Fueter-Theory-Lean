@@ -11596,6 +11596,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Coupled.Path.zero
 #print axioms CFT.Coupled.Path.sq
 #print axioms CFT.Coupled.cap_path
+#print axioms CFT.Coupled.cpl
+#print axioms CFT.Coupled.bgi
 #print axioms CFT.Coupled.pull_ne
 #print axioms CFT.Coupled.parity_solution
 #print axioms CFT.Coupled.cap_equations

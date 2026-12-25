@@ -42,6 +42,19 @@ theorem cap_path (l : ℝ) (η : ℝ) : Path (fun s => ((l * Real.cos s : ℝ) :
 
 variable {h h1 h2 φ φ1 φ2 f f1 f2 O O1 O2 : ℝ → ℂ} {q : T3}
 
+/-- `coupled_equations` を `Path` で書いたもの -/
+theorem cpl {U U1 U2 : ℝ → ℂ} {c κ : ℂ} (hq : q ∈ eigC c) (hne : ∃ a b p, q a b p ≠ 0) {η : ℝ} (u : Path U U1 U2 η) (u0 : U η ≠ 0)
+    (hh : Path h h1 h2 η) (hf : Path f f1 f2 η) (hp : Path φ φ1 φ2 η) (hbg : BackgroundE κ U h f φ q η) :
+    LinearEYM κ U h f φ q η ↔ eqφ c (f η) (f1 η) (f2 η) (h η) (h1 η) (φ η) (φ2 η) = 0 ∧
+      eqh c (U1 η / U η) (2 * κ / U η) (f η) (f1 η) (h η) (h1 η) (h2 η) (φ η) (φ1 η) = 0 :=
+  coupled_equations (U2 := U2) (h2 := h2) (f2 := f2) (φ2 := φ2) hq hne u.d1 u.d2 hh.d1 hh.d2 u0 hf.d1 hf.d2 hp.d1 hp.d2 hbg
+
+/-- `background_iff` を `Path` で書いたもの -/
+theorem bgi {κ : ℂ} (H : IsTT q) {η : ℝ} (o : Path O O1 O2 η) (o0 : O η ≠ 0) (hh : Path h h1 h2 η) (hf : Path f f1 f2 η)
+    (hp : Path φ φ1 φ2 η) : BackgroundE κ (fun s => O s * O s) h f φ q η ↔
+      O2 η = -O η ∧ O1 η ^ 2 + O η ^ 2 = κ / 2 * (f1 η ^ 2 + (1 - f η ^ 2) ^ 2) :=
+  background_iff (O2 := O2) (h2 := h2) (f2 := f2) (φ2 := φ2) H o.d1 o.d2 o0 hh.d1 hh.d2 hf.d1 hf.d2 hp.d1 hp.d2
+
 theorem pull_ne (H : IsTT q) (hne : ∃ a b p, q a b p ≠ 0) : ∃ a b p, pull q a b p ≠ 0 := by
   by_contra k
   push_neg at k
@@ -58,15 +71,13 @@ theorem parity_solution {c κ : ℂ} (hq : q ∈ eigC c) (hne : ∃ a b p, q a b
       (LinearEYM κ (fun s => O s * O s) h f φ q η ↔
         LinearEYM κ (fun s => O s * O s) h (fun s => -f s) (fun s => -φ s) (pull q) η) := by
   have hb : BackgroundE κ (fun s => O s * O s) h (fun s => -f s) (fun s => -φ s) (pull q) η := by
-    rw [background_iff (pull_tt hq.1) o.d1 o.d2 o0 hh.d1 hh.d2 hf.neg.d1 hf.neg.d2 hp.neg.d1 hp.neg.d2]
-    have k := (background_iff hq.1 o.d1 o.d2 o0 hh.d1 hh.d2 hf.d1 hf.d2 hp.d1 hp.d2).mp hbg
+    rw [bgi (pull_tt hq.1) o o0 hh hf.neg hp.neg]
+    have k := (bgi hq.1 o o0 hh hf hp).mp hbg
     refine ⟨k.1, ?_⟩
     rw [k.2]
     ring
   refine ⟨hb, ?_⟩
-  rw [coupled_equations hq hne o.sq.d1 o.sq.d2 hh.d1 hh.d2 (mul_ne_zero o0 o0) hf.d1 hf.d2 hp.d1 hp.d2 hbg,
-    coupled_equations (pull_mem hq) (pull_ne hq.1 hne) o.sq.d1 o.sq.d2 hh.d1 hh.d2 (mul_ne_zero o0 o0) hf.neg.d1 hf.neg.d2
-      hp.neg.d1 hp.neg.d2 hb]
+  rw [cpl hq hne o.sq (mul_ne_zero o0 o0) hh hf hp hbg, cpl (pull_mem hq) (pull_ne hq.1 hne) o.sq (mul_ne_zero o0 o0) hh hf.neg hp.neg hb]
   obtain ⟨p1, p2⟩ := parity_equations c ((O1 η * O η + O η * O1 η) / (O η * O η)) (2 * κ / (O η * O η)) (f η) (f1 η) (f2 η)
     (h η) (h1 η) (h2 η) (φ η) (φ1 η) (φ2 η)
   rw [p1, p2, neg_eq_zero]
@@ -84,7 +95,7 @@ theorem cap_equations {c : ℂ} (hq : q ∈ eigC c) (hne : ∃ a b p, q a b p �
   have u0 : ((l * Real.cos η : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (mul_ne_zero hl hc)
   have o := (cap_path l η).sq
   have z := Path.zero η
-  rw [coupled_equations hq hne o.d1 o.d2 hh.d1 hh.d2 (mul_ne_zero u0 u0) z.d1 z.d2 hp.d1 hp.d2
+  rw [cpl hq hne o (mul_ne_zero u0 u0) hh z hp
     (cap_background hl hq.1 hc hh.d1 hh.d2 hp.d1 hp.d2)]
   have x : (((l * -Real.sin η : ℝ) : ℂ) * ((l * Real.cos η : ℝ) : ℂ) + ((l * Real.cos η : ℝ) : ℂ) * ((l * -Real.sin η : ℝ) : ℂ))
       / (((l * Real.cos η : ℝ) : ℂ) * ((l * Real.cos η : ℝ) : ℂ)) = 2 * (-Real.sin η : ℂ) / (Real.cos η : ℂ) := by
@@ -178,11 +189,11 @@ theorem xv10t_headline :
     rw [k, Nat.add_sub_cancel]
     ring
   · intro c κ q hq hne O O1 O2 f f1 f2 h h1 h2 φ φ1 φ2 η o o0 hf hh hp
-    refine ⟨background_iff hq.1 o.d1 o.d2 o0 hh.d1 hh.d2 hf.d1 hf.d2 hp.d1 hp.d2, fun hbg => ⟨?_, parity_solution hq hne o o0 hh hf hp hbg⟩⟩
+    refine ⟨bgi hq.1 o o0 hh hf hp, fun hbg => ⟨?_, parity_solution hq hne o o0 hh hf hp hbg⟩⟩
     have x : (O1 η * O η + O η * O1 η) / (O η * O η) = 2 * O1 η / O η := by
       rw [div_eq_div_iff (mul_ne_zero o0 o0) o0]
       ring
-    rw [coupled_equations hq hne o.sq.d1 o.sq.d2 hh.d1 hh.d2 (mul_ne_zero o0 o0) hf.d1 hf.d2 hp.d1 hp.d2 hbg, x, pow_two (O η)]
+    rw [cpl hq hne o.sq (mul_ne_zero o0 o0) hh hf hp hbg, x, pow_two (O η)]
   · intro c q hq hne l η hl hc h h1 h2 φ φ1 φ2 hh hp
     have b := cap_background hl hq.1 hc hh.d1 hh.d2 hp.d1 hp.d2
     refine ⟨b, fun s hs => cap_equations hq hne hl hc hh hp hs, ?_⟩
