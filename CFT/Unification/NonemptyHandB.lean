@@ -91,7 +91,7 @@ theorem e0_wt (k : Fin 5) : CFT.Spinor16.op (CFT.Spinor16.Jp k) e0 = w0 k • e0
   · simp [e0, h]
 
 theorem isEll_id : CFT.EllipsoidDirac.IsEll (ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 3))) 1 :=
-  ⟨one_pos, fun _ _ => rfl, fun v => by simp [real_inner_self_eq_norm_sq]⟩
+  ⟨one_pos, fun _ _ => rfl, fun v => by rw [one_mul]; exact (real_inner_self_eq_norm_sq v).ge⟩
 theorem single_ne : ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 3)) (EuclideanSpace.single 0 1) ≠ 0 := by
   intro h
   simpa using congrArg norm h
@@ -109,15 +109,13 @@ theorem nv_SmoothBridge_static_S3_YM_impossible_smooth : hypExcept% CFT.SmoothBr
   exact ⟨1, one_ne_zero, 0, 0, trivial⟩
 
 theorem nv_WKB2_wdw_exact_of : hyp% CFT.WKB2.wdw_exact_of := by
-  refine ⟨1 / 2, 1, 1, fun y => 1 - 1 / 2 * (y - 1), fun y => 1 + 1 / 2 * (y - 1), 1, by norm_num, by norm_num,
-    3, 1, 1, 1, 1 / 2, -(1 / 2), by norm_num, by norm_num [CFT.WKB.Q], by norm_num, by norm_num, ?_, ?_, by norm_num,
-    by norm_num, _, _, CFT.WKB.hasDerivAt_Psia_a _ _ _ _ _, CFT.WKB.hasDerivAt_Psia_b _ _ _ _ _ _ _ ?_ ?_, trivial⟩
-  · simpa using (((hasDerivAt_id (1 : ℝ)).sub_const 1).const_mul (1 / 2)).const_add 1
-  · simpa using (((hasDerivAt_id (1 : ℝ)).sub_const 1).const_mul (1 / 2)).const_sub 1
-  · exact -(1 / 2)
-  · exact 1 / 2
-  · simpa using (((hasDerivAt_id (1 : ℝ)).sub_const 1).const_mul (1 / 2)).const_sub 1
-  · simpa using (((hasDerivAt_id (1 : ℝ)).sub_const 1).const_mul (1 / 2)).const_add 1
+  have hs : HasDerivAt (fun y : ℝ => 1 + 1 / 2 * (y - 1)) (1 / 2) 1 := by
+    simpa using (((hasDerivAt_id (1 : ℝ)).sub_const 1).const_mul (1 / 2)).const_add 1
+  have hA : HasDerivAt (fun y : ℝ => 1 - 1 / 2 * (y - 1)) (-(1 / 2)) 1 := by
+    simpa using (((hasDerivAt_id (1 : ℝ)).sub_const 1).const_mul (1 / 2)).const_sub 1
+  exact ⟨1 / 2, 1, 1, fun y => 1 - 1 / 2 * (y - 1), fun y => 1 + 1 / 2 * (y - 1), 1, by norm_num, by norm_num,
+    3, 1, 1, 1, 1 / 2, -(1 / 2), by norm_num, by norm_num [CFT.WKB.Q], by norm_num, by norm_num, hs, hA, by norm_num,
+    by norm_num, _, _, CFT.WKB.hasDerivAt_Psia_a _ _ _ _ _, CFT.WKB.hasDerivAt_Psia_b _ _ _ _ _ _ _ hA hs, trivial⟩
 
 theorem nv_WKB2_wdw_exact_neg : hyp% CFT.WKB2.wdw_exact_neg := by
   refine ⟨1 / 2, 1, 1, 1, by norm_num, by norm_num, 3, 1, 1, Qpos, _, _, CFT.WKB.hasDerivAt_Psia_a _ _ _ _ _,
@@ -178,7 +176,8 @@ theorem nv_PatiSalamGeneration_vii8_headline : hyp% CFT.PatiSalamGeneration.vii8
   · exact ⟨2, by norm_num, by norm_num, 0, zero_mem _, trivial⟩
 
 theorem nv_PatiSalamGeneration_charge_generator_unique : hyp% CFT.PatiSalamGeneration.charge_generator_unique := by
-  exact ⟨2, by norm_num, by norm_num, 0, zero_mem _, trivial⟩
+  nonvac_split
+  · exact ⟨2, by norm_num, by norm_num, 0, zero_mem _, trivial⟩
 
 theorem nv_PatiSalamGeneration_BL_unique : hyp% CFT.PatiSalamGeneration.BL_unique := by
   exact ⟨CFT.PatiSalamGeneration.blMat, CFT.PatiSalamGeneration.blMat_mem,
@@ -207,7 +206,8 @@ theorem nv_EllipsoidDirac_vii8c_headline : hyp% CFT.EllipsoidDirac.vii8c_headlin
     EuclideanSpace.single 0 1, by simp [CFT.EllipsoidDirac.ellC, EuclideanSpace.single_apply], trivial⟩
 
 theorem nv_EllipsoidDirac_vii8c_S9 : hyp% CFT.EllipsoidDirac.vii8c_S9 := by
-  exact ⟨fun _ => 1, by norm_num, EuclideanSpace.single 0 1, by simp [CFT.EllipsoidDirac.ellC, EuclideanSpace.single_apply],
+  nonvac_split
+  · exact ⟨fun _ => 1, by norm_num, EuclideanSpace.single 0 1, by simp [CFT.EllipsoidDirac.ellC, EuclideanSpace.single_apply],
     trivial⟩
 
 theorem nv_EllipsoidDirac_lichnerowicz_bochner : hyp% CFT.EllipsoidDirac.lichnerowicz_bochner := by
@@ -239,6 +239,6 @@ theorem nv_AssemblyVIIVIII_attractor_entropy_veff : hyp% CFT.AssemblyVIIVIII.att
 
 theorem nv_AssemblyVIIVIII_witten_wzw_level_quarter : hyp% CFT.AssemblyVIIVIII.witten_wzw_level_quarter := by
   have hp := Real.pi_ne_zero
-  exact ⟨1 / 4 * (1 ^ 2 / (4 * Real.pi)) * 4, 1, 1 / 4, 1, 4, by norm_num, by norm_num, rfl, by norm_num, by field_simp, trivial⟩
+  exact ⟨1 / 4 * (1 ^ 2 / (4 * Real.pi)) * 4, 1, 1 / 4, 1, 4, by norm_num, by norm_num, rfl, by norm_num, by field_simp <;> ring, trivial⟩
 
 end CFT.NonemptyHandB

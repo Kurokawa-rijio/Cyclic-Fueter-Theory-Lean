@@ -444,6 +444,7 @@ import CFT.Quantum.NeckModeEnergy
 import CFT.Quantum.NeckOpticsRays
 import CFT.Quantum.NeckQuantumStress
 import CFT.Quantum.NeckSpinConnection
+import CFT.Quantum.NeckTemperatureSigns
 import CFT.Quantum.NeckUniqueOnStrip
 import CFT.Quantum.NeckWDWReducedPhase
 import CFT.Quantum.NeckWModeDimensionAssembly
@@ -642,6 +643,7 @@ import CFT.Quantum.Sl2Multiplicity
 import CFT.Quantum.SphericalJetRealization
 import CFT.Quantum.SphericalReductionAngleDensity
 import CFT.Quantum.SphericalReductionDerivation
+import CFT.Quantum.SphericalReductionField
 import CFT.Quantum.SphericalReductionIntegral
 import CFT.Quantum.SpinConnectionConvention
 import CFT.Quantum.SpinConnectionPullback

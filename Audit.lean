@@ -447,6 +447,7 @@ import CFT.Quantum.NeckModeEnergy
 import CFT.Quantum.NeckOpticsRays
 import CFT.Quantum.NeckQuantumStress
 import CFT.Quantum.NeckSpinConnection
+import CFT.Quantum.NeckTemperatureSigns
 import CFT.Quantum.NeckUniqueOnStrip
 import CFT.Quantum.NeckWDWReducedPhase
 import CFT.Quantum.NeckWModeDimensionAssembly
@@ -645,6 +646,7 @@ import CFT.Quantum.Sl2Multiplicity
 import CFT.Quantum.SphericalJetRealization
 import CFT.Quantum.SphericalReductionAngleDensity
 import CFT.Quantum.SphericalReductionDerivation
+import CFT.Quantum.SphericalReductionField
 import CFT.Quantum.SphericalReductionIntegral
 import CFT.Quantum.SpinConnectionConvention
 import CFT.Quantum.SpinConnectionPullback
@@ -8281,6 +8283,9 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NeckSpin.neckRho_eq
 #print axioms CFT.NeckSpin.constraint_iff
 #print axioms CFT.NeckSpin.xii4_headline
+#print axioms CFT.NeckTemperatureSigns.accel_sq
+#print axioms CFT.NeckTemperatureSigns.neck_temperature_signs
+#print axioms CFT.NeckTemperatureSigns.signs_nonempty
 #print axioms CFT.NeckIsometry.diff_strip
 #print axioms CFT.NeckIsometry.const_on_Ioo
 #print axioms CFT.NeckIsometry.second_congr
@@ -11336,6 +11341,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SphericalReductionDerivation.lag_homogeneous_zero
 #print axioms CFT.SphericalReductionDerivation.density_with_ghy_eq_sin_mul_lag
 #print axioms CFT.SphericalReductionDerivation.spherical_reduction_derivation
+#print axioms CFT.SphericalReductionField.spherical_reduction_density_field
+#print axioms CFT.SphericalReductionField.reduction_nonempty
 #print axioms CFT.ReducedAction.ymK_diag_general
 #print axioms CFT.ReducedAction.ymFsq_general
 #print axioms CFT.ReducedAction.det_sph
