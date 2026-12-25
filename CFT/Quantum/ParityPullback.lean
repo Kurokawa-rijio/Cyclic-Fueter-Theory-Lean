@@ -20,7 +20,7 @@ open Quaternion CFT.S3Dirac CFT.S3Op CFT.TTS3
 
 /-! ### 回転行列 M -/
 
-local instance starMod : StarModule ℝ ℍ[ℝ] := ⟨fun s a => by rw [Quaternion.star_smul, star_trivial]⟩
+local instance starMod : StarModule ℝ ℍ[ℝ] := ⟨fun s a => by rw [Quaternion.star_smul, star_trivial s]⟩
 
 theorem e0v : e 0 = ⟨0, 1, 0, 0⟩ := rfl
 theorem e1v : e 1 = ⟨0, 0, 1, 0⟩ := rfl
