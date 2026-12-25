@@ -5,6 +5,7 @@
   別名は元の定理とまったく同じ主張をもつ(新しい仮定は加えない)。
 -/
 import CFT.Quantum.GravitonHeadline
+import CFT.Quantum.TensorMixingHeadline
 import CFT.Quantum.ResidualGauge
 import CFT.Quantum.SelfDualUniform
 import CFT.Quantum.SphericalReductionDerivation
@@ -1761,13 +1762,13 @@ alias XV_9I_id_inv_kinetic := CFT.ID.id_inv_kinetic
 /-- XV.9-I(ダンベル、部品完、旧:完（単一）/完):反転 r → ℓ²/r、a → a r/ℓ の古典的な作用:KS の運動項は −(ℓ³/r³) 倍、ポテンシャルは −(r³/ℓ³) 倍。ラプスを N → Nℓ³/r³ と取り直すと作用は符号だけ変わるので、解は解に写る(RN の内部では二つの地平線の入れ替え)。W ≠ 0 では成り立たず、W = 0 の部分だけの対称性。sl(2,ℝ) との関係は KS の切り方では問いとして立たない。運動学:首と RN の内部。作用:EH + YM(ミニ超空間)。力学:反転は作用の符号を変える対称性 -/
 alias XV_9I_id_inv_potential := CFT.ID.id_inv_potential
 
-/-- XV.10-T(ダンベル、部（推論欠落）、旧:完(外)):重力波とゲージ場の混合の選択則:S³ = SU(2) の上で TT テンソルは SU(2)_L × SU(2)_R の表現 (j ± 1, j ∓ 1)(個数 2(n² − 4)、n = 2j + 1)。背景の YM は SU(2)_L と、SU(2)_R とゲージの対角の部分で不変で、ゲージ場の摂動は同じ量子数の多重項をちょうど一つずつ含む:混合はヘリシティごとに 2 × 2。パリティは f → −f にあたり、帽子 f = 0 はパリティで不変なので、帽子の上では左右のヘリシティに差は出ない(f ≠ 0 に転がると差が出る)。結合の強さは未計算(表現の分解は外部)。運動学:帽子の上のテンソルのモード。作用:EH + YM(二次まで)。力学:混合は一対一、帽子では左右対称 -/
+/-- XV.10-T(ダンベル、完（連言）、旧:🔒):旧い部品（縮退度の数の算術）。見出しは `XV_10_T_mixing_headline` -/
 alias XV_10T_id_tt_count := CFT.ID.id_tt_count
 
-/-- XV.10-T(ダンベル、部（推論欠落）、旧:完(外)):重力波とゲージ場の混合の選択則:S³ = SU(2) の上で TT テンソルは SU(2)_L × SU(2)_R の表現 (j ± 1, j ∓ 1)(個数 2(n² − 4)、n = 2j + 1)。背景の YM は SU(2)_L と、SU(2)_R とゲージの対角の部分で不変で、ゲージ場の摂動は同じ量子数の多重項をちょうど一つずつ含む:混合はヘリシティごとに 2 × 2。パリティは f → −f にあたり、帽子 f = 0 はパリティで不変なので、帽子の上では左右のヘリシティに差は出ない(f ≠ 0 に転がると差が出る)。結合の強さは未計算(表現の分解は外部)。運動学:帽子の上のテンソルのモード。作用:EH + YM(二次まで)。力学:混合は一対一、帽子では左右対称 -/
+/-- XV.10-T(ダンベル、完（連言）、旧:🔒):旧い部品（パリティの代数）。見出しは `XV_10_T_mixing_headline` -/
 alias XV_10T_id_parity := CFT.ID.id_parity
 
-/-- XV.10-T(ダンベル、部（推論欠落）、旧:完(外)):重力波とゲージ場の混合の選択則:S³ = SU(2) の上で TT テンソルは SU(2)_L × SU(2)_R の表現 (j ± 1, j ∓ 1)(個数 2(n² − 4)、n = 2j + 1)。背景の YM は SU(2)_L と、SU(2)_R とゲージの対角の部分で不変で、ゲージ場の摂動は同じ量子数の多重項をちょうど一つずつ含む:混合はヘリシティごとに 2 × 2。パリティは f → −f にあたり、帽子 f = 0 はパリティで不変なので、帽子の上では左右のヘリシティに差は出ない(f ≠ 0 に転がると差が出る)。結合の強さは未計算(表現の分解は外部)。運動学:帽子の上のテンソルのモード。作用:EH + YM(二次まで)。力学:混合は一対一、帽子では左右対称 -/
+/-- XV.10-T(ダンベル、完（連言）、旧:🔒):旧い部品（ポテンシャルが f → −f で変わらないことの代数）。見出しは `XV_10_T_mixing_headline` -/
 alias XV_10T_id_even := CFT.ID.id_even
 
 /-- XV.11(ダンベル、完（連言）の部品):理論の完成・段階 1(作用 → 運動方程式):球対称な EYM の縮約した作用 S = (1/4G)∫d²x √−h { r²R_h + 2(∇r)² + 2 − 4ℓ²(∇W)² − 2ℓ²(1 − W²)²/r² }。共形ゲージで ω、W、r について変分した三つの Euler–Lagrange の式は、Goursat の形の三つの運動方程式で 0 になる。拘束は h_uu、h_vv の変分で、運動方程式で保たれる(既存の constraint_prop_u)。変分の計算そのものは手計算(標準)。運動学:球対称な EYM の全体。作用:EH + YM(縮約)。力学:一つの作用から運動方程式が出る -/
@@ -2318,7 +2319,7 @@ alias XI_7_xi7_higgs_cap_neck_assembly := CFT.DyonHiggsQuantization.xi7_higgs_ca
 /-- XV.8（完（連言））の部品：縮約した密度とゲージの数え方。代表定理は `CFT.CapPhase.xv8_local`・`CFT.UniformStates.uniform_states` -/
 alias XV_8_xv8_reduced_gauge_assembly := CFT.DyonHiggsQuantization.xv8_reduced_gauge_assembly
 
-/-- XV.10-T(部（推論欠落）):代表定理 `CFT.MixingLevelEndpoint.mixing_selection_assembly`。留保:表現分解、結合消滅とパリティ作用の同定が入力、結合の強さは未計算 -/
+/-- XV.10-T:旧い部品 `CFT.MixingLevelEndpoint.mixing_selection_assembly`（表現の分解と結合の消滅を入力とする）。見出しは `XV_10_T_mixing_headline` -/
 alias XV_10_T_mixing_selection_assembly := CFT.MixingLevelEndpoint.mixing_selection_assembly
 
 /-- V.2(部（推論欠落）):代表定理 `CFT.MixingLevelEndpoint.levels_assembly`。留保:還元作用素と S³ 上 Dirac 作用素の制限との同定、定義域と L² 帰属が型外 -/
@@ -2648,7 +2649,7 @@ alias VII_7_dirac_charge_quantization := CFT.DiracSphereReduction.dirac_charge_q
 /-- X.10(部（推論欠落）):表現の既約性の組立て `CFT.RepresentationIrreducibility.representation_irreducibility_assembly`。留保:SO(6) ≅ SU(4) 等の同定は含めない -/
 alias X_10_representation_irreducibility := CFT.RepresentationIrreducibility.representation_irreducibility_assembly
 
-/-- XV.10-T(🔒):等変写像に対する Schur 型の結論 `CFT.RepresentationIrreducibility.equivariant_eq_zero_or_bijective`。留保:TT テンソルとゲージ場の多重項分解は入力として明示 -/
+/-- XV.10-T:旧い部品、等変写像に対する Schur 型の結論 `CFT.RepresentationIrreducibility.equivariant_eq_zero_or_bijective`。見出しは `XV_10_T_mixing_headline` -/
 alias XV_10_T_equivariant_schur := CFT.RepresentationIrreducibility.equivariant_eq_zero_or_bijective
 
 /-- IV.1(部（推論欠落）):ODE の局所存在 `CFT.OdeWellPosedness.exists_local_solution`。留保:拘束の伝播と拘束をみたす解の存在は含めない -/
@@ -2683,5 +2684,8 @@ alias XII_3_selfdual_connection := CFT.SelfDual4.xii3_headline
 
 /-- XV.9(完（連言）):帽子の上の重力波 `CFT.Graviton.xv9_headline`。非等方な応力の摂動がない場合に限る -/
 alias XV_9_graviton_headline := CFT.Graviton.xv9_headline
+
+/-- XV.10-T(完（連言）):重力波とゲージ場の混合 `CFT.Coupled.xv10t_headline`。線形の運動方程式の範囲 -/
+alias XV_10_T_mixing_headline := CFT.Coupled.xv10t_headline
 
 end CFT.Index
