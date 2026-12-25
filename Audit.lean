@@ -767,6 +767,7 @@ import CFT.Spherical.DumbbellShapeAssembly
 import CFT.Spherical.DumbbellShapeBasics
 import CFT.Spherical.DumbbellShapeCircle
 import CFT.Spherical.DumbbellShapeConstraintC1
+import CFT.Spherical.DumbbellShapeHeadline
 import CFT.Spherical.ELAlphaMatching
 import CFT.Spherical.EYMDCalculus
 import CFT.Spherical.EYMDCurvature
@@ -12876,6 +12877,14 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.DumbbellC1.capNeck_hasDeriv
 #print axioms CFT.DumbbellC1.capNeckDeriv_continuous
 #print axioms CFT.DumbbellC1.capNeckDeriv_not_hasDeriv
+#print axioms CFT.DumbbellClock.times_step
+#print axioms CFT.DumbbellClock.necks_realized
+#print axioms CFT.DumbbellClock.slice_exists
+#print axioms CFT.DumbbellClock.not_c2
+#print axioms CFT.DumbbellClock.direction_form
+#print axioms CFT.DumbbellClock.quad_dir
+#print axioms CFT.DumbbellClock.direction_iff_disc
+#print axioms CFT.DumbbellClock.xiii4b_headline
 #print axioms CFT.S2.match_N
 #print axioms CFT.S2.match_b
 #print axioms CFT.S2.match_W

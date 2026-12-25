@@ -80,7 +80,6 @@ theorem ext_solution (hl : 0 < l) (h : IsClosedSlice l S r rp) : IsC1Solution l 
     refine ((((hasDerivAt_id x).div_const l).sin).const_mul l).congr_deriv ?_
     simp only [id_eq]
     field_simp
-    ring
   have dr : ∀ x, HasDerivAt (fun x => l * sin ((S - x) / l)) (-cos ((S - x) / l)) x := fun x => by
     refine ((((((hasDerivAt_id x).const_sub S).div_const l).sin)).const_mul l).congr_deriv ?_
     simp only [id_eq]
@@ -100,7 +99,7 @@ theorem ext_solution (hl : 0 < l) (h : IsClosedSlice l S r rp) : IsC1Solution l 
       rw [e]
       refine glue_at ((dl 0).hasDerivWithinAt.congr_deriv (by rw [zero_div, Real.cos_zero])) ?_ (by
         rw [if_pos Sp.le, zero_div, Real.sin_zero, mul_zero, h.left])
-      have n : Icc 0 S ∈ 𝓝[Ici 0] (0 : ℝ) := Icc_mem_nhdsWithin_Ici ⟨le_rfl, Sp⟩
+      have n : Icc 0 S ∈ 𝓝[Ici 0] (0 : ℝ) := Icc_mem_nhdsGE_of_mem ⟨le_rfl, Sp⟩
       have d := (h.der 0 ⟨le_rfl, Sp.le⟩).mono_of_mem_nhdsWithin n
       rw [r0] at d
       refine d.congr_of_eventuallyEq ?_ (if_pos Sp.le)
@@ -118,7 +117,7 @@ theorem ext_solution (hl : 0 < l) (h : IsClosedSlice l S r rp) : IsC1Solution l 
         rw [if_pos le_rfl, clamp x ⟨k.le, le_rfl⟩, rS]
         refine glue_at ?_ ((dr x).hasDerivWithinAt.congr_deriv (by rw [sub_self, zero_div, Real.cos_zero])) (by
           rw [sub_self, zero_div, Real.sin_zero, mul_zero, h.right])
-        have d := (h.der x ⟨k.le, le_rfl⟩).mono_of_mem_nhdsWithin (Icc_mem_nhdsWithin_Iic ⟨k, le_rfl⟩)
+        have d := (h.der x ⟨k.le, le_rfl⟩).mono_of_mem_nhdsWithin (Icc_mem_nhdsLE_of_mem ⟨k, le_rfl⟩)
         rwa [rS] at d
       · rw [if_neg (not_le.mpr j)]
         refine (dr x).congr_of_eventuallyEq ?_

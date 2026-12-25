@@ -764,6 +764,7 @@ import CFT.Spherical.DumbbellShapeAssembly
 import CFT.Spherical.DumbbellShapeBasics
 import CFT.Spherical.DumbbellShapeCircle
 import CFT.Spherical.DumbbellShapeConstraintC1
+import CFT.Spherical.DumbbellShapeHeadline
 import CFT.Spherical.ELAlphaMatching
 import CFT.Spherical.EYMDCalculus
 import CFT.Spherical.EYMDCurvature
