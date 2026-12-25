@@ -84,9 +84,10 @@ theorem frullani {g : ℝ → ℝ} (gc : ContinuousOn g (Ici 0)) (ga : AntitoneO
   have val : ∀ R : ℝ, ∫ u in (-R)..R, f u
       = (∫ u in (-R + Real.log a)..(-R + Real.log b), h u) - ∫ u in (R + Real.log a)..(R + Real.log b), h u := fun R => by
     have i : ∀ p q : ℝ, IntervalIntegrable h volume p q := fun p q => hc.intervalIntegrable p q
+    have ii : ∀ c : ℝ, IntervalIntegrable (fun u => h (u + c)) volume (-R) R := fun c =>
+      (hc.comp (continuous_id.add continuous_const)).intervalIntegrable _ _
     simp only [fe]
-    rw [intervalIntegral.integral_sub ((hc.comp (continuous_id.add continuous_const)).intervalIntegrable _ _)
-      ((hc.comp (continuous_id.add continuous_const)).intervalIntegrable _ _), intervalIntegral.integral_comp_add_right,
+    rw [intervalIntegral.integral_sub (ii (Real.log a)) (ii (Real.log b)), intervalIntegral.integral_comp_add_right,
       intervalIntegral.integral_comp_add_right]
     have x := intervalIntegral.integral_add_adjacent_intervals (i (-R + Real.log a) (-R + Real.log b)) (i (-R + Real.log b) (R + Real.log b))
     have y := intervalIntegral.integral_add_adjacent_intervals (i (-R + Real.log a) (R + Real.log a)) (i (R + Real.log a) (R + Real.log b))
@@ -143,8 +144,7 @@ theorem diag_frullani (x : H) {a b : ℝ} (ha : 0 < a) (ab : a ≤ b) :
       = fun u => ((g (a * rexp u) - g (b * rexp u) : ℝ) : ℂ) := funext fun u => by
     have p : 0 ≤ rexp u := (Real.exp_pos u).le
     rw [ContinuousLinearMap.sub_apply, inner_sub_left, form_eq R (mul_nonneg ha.le p), form_eq R (mul_nonneg hb.le p)]
-    push_cast
-    rfl
+    exact (Complex.ofReal_sub _ _).symm
   rw [e]
   refine ⟨i.ofReal, ?_⟩
   have g0 : ((g 0 : ℝ) : ℂ) = inner x x := by
@@ -152,7 +152,8 @@ theorem diag_frullani (x : H) {a b : ℝ} (ha : 0 < a) (ab : a ≤ b) :
     rw [zero_div, R.T_zero, inner_self_eq_norm_sq_to_K]
     push_cast
     rfl
-  rw [integral_ofReal, v, Complex.ofReal_mul, g0]
+  have w : ∫ u, ((g (a * rexp u) - g (b * rexp u) : ℝ) : ℂ) = ((∫ u, (g (a * rexp u) - g (b * rexp u)) : ℝ) : ℂ) := integral_ofReal
+  rw [w, v, Complex.ofReal_mul, g0]
 
 theorem pol_frullani (x y : H) {a b : ℝ} (ha : 0 < a) (ab : a ≤ b) :
     Integrable (fun u => (inner ((R.T (a * rexp u) - R.T (b * rexp u)) y) x : ℂ)) ∧
@@ -160,19 +161,24 @@ theorem pol_frullani (x y : H) {a b : ℝ} (ha : 0 < a) (ab : a ≤ b) :
   have p : ∀ A : H →L[ℂ] H, (inner (A y) x : ℂ) = (inner (A (x + y)) (x + y) - inner (A (x - y)) (x - y)
       + Complex.I * inner (A (x + Complex.I • y)) (x + Complex.I • y) - Complex.I * inner (A (x - Complex.I • y)) (x - Complex.I • y)) / 4 :=
     fun A => inner_map_polarization (A : H →ₗ[ℂ] H) x y
-  obtain ⟨i1, v1⟩ := diag_frullani R (x + y) ha ab
-  obtain ⟨i2, v2⟩ := diag_frullani R (x - y) ha ab
-  obtain ⟨i3, v3⟩ := diag_frullani R (x + Complex.I • y) ha ab
-  obtain ⟨i4, v4⟩ := diag_frullani R (x - Complex.I • y) ha ab
-  have i := (((i1.sub i2).add (i3.const_mul Complex.I)).sub (i4.const_mul Complex.I)).div_const 4
-  have e : (fun u => (inner ((R.T (a * rexp u) - R.T (b * rexp u)) y) x : ℂ)) = _ := funext fun u => p (R.T (a * rexp u) - R.T (b * rexp u))
+  set F : H → ℝ → ℂ := fun z u => inner ((R.T (a * rexp u) - R.T (b * rexp u)) z) z
+  have d : ∀ z, Integrable (F z) ∧ ∫ u, F z u = Real.log (b / a) * inner z z := fun z => diag_frullani R z ha ab
+  obtain ⟨i1, v1⟩ := d (x + y)
+  obtain ⟨i2, v2⟩ := d (x - y)
+  obtain ⟨i3, v3⟩ := d (x + Complex.I • y)
+  obtain ⟨i4, v4⟩ := d (x - Complex.I • y)
+  have i3' : Integrable (fun u => Complex.I * F (x + Complex.I • y) u) := i3.const_mul _
+  have i4' : Integrable (fun u => Complex.I * F (x - Complex.I • y) u) := i4.const_mul _
+  have i12 : Integrable (fun u => F (x + y) u - F (x - y) u) := i1.sub i2
+  have i123 : Integrable (fun u => F (x + y) u - F (x - y) u + Complex.I * F (x + Complex.I • y) u) := i12.add i3'
+  have i : Integrable (fun u => (F (x + y) u - F (x - y) u + Complex.I * F (x + Complex.I • y) u - Complex.I * F (x - Complex.I • y) u) / 4) :=
+    (i123.sub i4').div_const 4
+  have e : (fun u => (inner ((R.T (a * rexp u) - R.T (b * rexp u)) y) x : ℂ)) = fun u =>
+      (F (x + y) u - F (x - y) u + Complex.I * F (x + Complex.I • y) u - Complex.I * F (x - Complex.I • y) u) / 4 :=
+    funext fun u => p (R.T (a * rexp u) - R.T (b * rexp u))
   rw [e]
   refine ⟨i, ?_⟩
-  have i12 := i1.sub i2
-  have i3' := i3.const_mul Complex.I
-  have i4' := i4.const_mul Complex.I
-  rw [integral_div, integral_sub (i12.add i3') i4', integral_add i12 i3', integral_sub i1 i2, integral_mul_left, integral_mul_left,
-    v1, v2, v3, v4]
+  rw [integral_div, integral_sub i123 i4', integral_add i12 i3', integral_sub i1 i2, integral_mul_left, integral_mul_left, v1, v2, v3, v4]
   have q := p 1
   simp only [ContinuousLinearMap.one_apply] at q
   rw [q]
