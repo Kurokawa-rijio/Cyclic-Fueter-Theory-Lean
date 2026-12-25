@@ -379,12 +379,14 @@ import CFT.Quantum.FoldyWouthuysenExact
 import CFT.Quantum.FoldyWouthuysenExpansion
 import CFT.Quantum.FoldyWouthuysenSecond
 import CFT.Quantum.FoldyWouthuysenStaticField
+import CFT.Quantum.FrameEinsteinAttr
 import CFT.Quantum.FrameEinsteinLinear
 import CFT.Quantum.FwBetaNeckAssembly
 import CFT.Quantum.GaugeCurvature
 import CFT.Quantum.GaugeFieldRealization
 import CFT.Quantum.GaugeInvariantL0
 import CFT.Quantum.GeometryRederivation
+import CFT.Quantum.GravitonFock
 import CFT.Quantum.GravitonModeGeneralSolution
 import CFT.Quantum.H1BilocalAction
 import CFT.Quantum.H1MatterCoupling
@@ -642,7 +644,9 @@ import CFT.Quantum.Stage4GeometryProofs
 import CFT.Quantum.StationaryPhaseConditions
 import CFT.Quantum.SuperpositionNoGo
 import CFT.Quantum.TTTensorMultiplicity
+import CFT.Quantum.TTTensorReal
 import CFT.Quantum.TTTensorSpectrum
+import CFT.Quantum.TensorPerturbation
 import CFT.Quantum.ThetaZeroConsequences
 import CFT.Quantum.ThetaZeroDefinition
 import CFT.Quantum.TolmanEhrenfestComponentForm
@@ -7129,10 +7133,23 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.FWStatic.v1_fw_headline_smooth
 #print axioms CFT.FrameEin.fin4
 #print axioms CFT.FrameEin.koszul_ok
-#print axioms CFT.FrameEin.st_all
-#print axioms CFT.FrameEin.mm_all
-#print axioms CFT.FrameEin.tz_all
-#print axioms CFT.FrameEin.Spatial.all
+#print axioms CFT.FrameEin.st_v0
+#print axioms CFT.FrameEin.st_v1
+#print axioms CFT.FrameEin.st_v2
+#print axioms CFT.FrameEin.st_v3
+#print axioms CFT.FrameEin.mm_v
+#print axioms CFT.FrameEin.tz_v
+#print axioms CFT.FrameEin.sy_v
+#print axioms CFT.FrameEin.lapL_v
+#print axioms CFT.FrameEin.pj_gi
+#print axioms CFT.FrameEin.pj_g
+#print axioms CFT.FrameEin.pj_dg
+#print axioms CFT.FrameEin.pj_ddg
+#print axioms CFT.FrameEin.pj_inv0
+#print axioms CFT.FrameEin.pj_inv1
+#print axioms CFT.FrameEin.pj_inv2
+#print axioms CFT.FrameEin.pj_inv3
+#print axioms CFT.FrameEin.pj_inv
 #print axioms CFT.FrameEin.low_v00
 #print axioms CFT.FrameEin.low_v01
 #print axioms CFT.FrameEin.low_v02
@@ -7169,22 +7186,16 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.FrameEin.dlow_v001
 #print axioms CFT.FrameEin.dlow_v002
 #print axioms CFT.FrameEin.dlow_v003
-#print axioms CFT.FrameEin.dlow_v010
 #print axioms CFT.FrameEin.dlow_v011
 #print axioms CFT.FrameEin.dlow_v012
 #print axioms CFT.FrameEin.dlow_v013
-#print axioms CFT.FrameEin.dlow_v020
 #print axioms CFT.FrameEin.dlow_v021
 #print axioms CFT.FrameEin.dlow_v022
 #print axioms CFT.FrameEin.dlow_v023
-#print axioms CFT.FrameEin.dlow_v030
 #print axioms CFT.FrameEin.dlow_v031
 #print axioms CFT.FrameEin.dlow_v032
 #print axioms CFT.FrameEin.dlow_v033
 #print axioms CFT.FrameEin.dlow_v100
-#print axioms CFT.FrameEin.dlow_v101
-#print axioms CFT.FrameEin.dlow_v102
-#print axioms CFT.FrameEin.dlow_v103
 #print axioms CFT.FrameEin.dlow_v110
 #print axioms CFT.FrameEin.dlow_v111
 #print axioms CFT.FrameEin.dlow_v112
@@ -7198,9 +7209,6 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.FrameEin.dlow_v132
 #print axioms CFT.FrameEin.dlow_v133
 #print axioms CFT.FrameEin.dlow_v200
-#print axioms CFT.FrameEin.dlow_v201
-#print axioms CFT.FrameEin.dlow_v202
-#print axioms CFT.FrameEin.dlow_v203
 #print axioms CFT.FrameEin.dlow_v210
 #print axioms CFT.FrameEin.dlow_v211
 #print axioms CFT.FrameEin.dlow_v212
@@ -7214,9 +7222,6 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.FrameEin.dlow_v232
 #print axioms CFT.FrameEin.dlow_v233
 #print axioms CFT.FrameEin.dlow_v300
-#print axioms CFT.FrameEin.dlow_v301
-#print axioms CFT.FrameEin.dlow_v302
-#print axioms CFT.FrameEin.dlow_v303
 #print axioms CFT.FrameEin.dlow_v310
 #print axioms CFT.FrameEin.dlow_v311
 #print axioms CFT.FrameEin.dlow_v312
@@ -7229,42 +7234,39 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.FrameEin.dlow_v331
 #print axioms CFT.FrameEin.dlow_v332
 #print axioms CFT.FrameEin.dlow_v333
-#print axioms CFT.FrameEin.dup_v00
-#print axioms CFT.FrameEin.dup_v01
-#print axioms CFT.FrameEin.dup_v02
-#print axioms CFT.FrameEin.dup_v03
-#print axioms CFT.FrameEin.dup_v10
-#print axioms CFT.FrameEin.dup_v11
-#print axioms CFT.FrameEin.dup_v12
-#print axioms CFT.FrameEin.dup_v13
-#print axioms CFT.FrameEin.dup_v20
-#print axioms CFT.FrameEin.dup_v21
-#print axioms CFT.FrameEin.dup_v22
-#print axioms CFT.FrameEin.dup_v23
-#print axioms CFT.FrameEin.dup_v30
-#print axioms CFT.FrameEin.dup_v31
-#print axioms CFT.FrameEin.dup_v32
-#print axioms CFT.FrameEin.dup_v33
-#print axioms CFT.FrameEin.ric_v00
-#print axioms CFT.FrameEin.ric_v01
-#print axioms CFT.FrameEin.ric_v02
-#print axioms CFT.FrameEin.ric_v03
-#print axioms CFT.FrameEin.ric_v10
-#print axioms CFT.FrameEin.ric_v11
-#print axioms CFT.FrameEin.ric_v12
-#print axioms CFT.FrameEin.ric_v13
-#print axioms CFT.FrameEin.ric_v20
-#print axioms CFT.FrameEin.ric_v21
-#print axioms CFT.FrameEin.ric_v22
-#print axioms CFT.FrameEin.ric_v23
-#print axioms CFT.FrameEin.ric_v30
-#print axioms CFT.FrameEin.ric_v31
-#print axioms CFT.FrameEin.ric_v32
-#print axioms CFT.FrameEin.ric_v33
+#print axioms CFT.FrameEin.dup_v000
+#print axioms CFT.FrameEin.dup_v001
+#print axioms CFT.FrameEin.dup_v002
+#print axioms CFT.FrameEin.dup_v003
+#print axioms CFT.FrameEin.dup_v011
+#print axioms CFT.FrameEin.dup_v022
+#print axioms CFT.FrameEin.dup_v033
+#print axioms CFT.FrameEin.dup_v100
+#print axioms CFT.FrameEin.dup_v110
+#print axioms CFT.FrameEin.dup_v111
+#print axioms CFT.FrameEin.dup_v112
+#print axioms CFT.FrameEin.dup_v113
+#print axioms CFT.FrameEin.dup_v122
+#print axioms CFT.FrameEin.dup_v133
+#print axioms CFT.FrameEin.dup_v200
+#print axioms CFT.FrameEin.dup_v211
+#print axioms CFT.FrameEin.dup_v220
+#print axioms CFT.FrameEin.dup_v221
+#print axioms CFT.FrameEin.dup_v222
+#print axioms CFT.FrameEin.dup_v223
+#print axioms CFT.FrameEin.dup_v233
+#print axioms CFT.FrameEin.dup_v300
+#print axioms CFT.FrameEin.dup_v311
+#print axioms CFT.FrameEin.dup_v322
+#print axioms CFT.FrameEin.dup_v330
+#print axioms CFT.FrameEin.dup_v331
+#print axioms CFT.FrameEin.dup_v332
+#print axioms CFT.FrameEin.dup_v333
+#print axioms CFT.FrameEin.ric_v0
+#print axioms CFT.FrameEin.ric_v1
+#print axioms CFT.FrameEin.ric_v2
+#print axioms CFT.FrameEin.ric_v3
 #print axioms CFT.FrameEin.scal_lin
-#print axioms CFT.FrameEin.lapL1
-#print axioms CFT.FrameEin.lapL2
-#print axioms CFT.FrameEin.lapL3
 #print axioms CFT.FrameEin.ein00
 #print axioms CFT.FrameEin.ein01
 #print axioms CFT.FrameEin.ein02
@@ -7281,6 +7283,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.FrameEin.ein31
 #print axioms CFT.FrameEin.ein32
 #print axioms CFT.FrameEin.ein33
+#print axioms CFT.FrameEin.ein_all
 #print axioms CFT.FwBetaNeckAssembly.fw_two_steps
 #print axioms CFT.FwBetaNeckAssembly.double_comm_pi_sum
 #print axioms CFT.FwBetaNeckAssembly.beta_density_running
@@ -7315,6 +7318,63 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.GeoRe.zeta_scaling
 #print axioms CFT.GeoRe.euler_integral_algebra
 #print axioms CFT.GeoRe.potential_comparison
+#print axioms CFT.GravFock.ann_add'
+#print axioms CFT.GravFock.ann_smul'
+#print axioms CFT.GravFock.ann_sub'
+#print axioms CFT.GravFock.cre_add'
+#print axioms CFT.GravFock.cre_sub'
+#print axioms CFT.GravFock.cre_smul'
+#print axioms CFT.GravFock.ann_cre_self
+#print axioms CFT.GravFock.ann_cre_ne
+#print axioms CFT.GravFock.ann_ann
+#print axioms CFT.GravFock.cre_cre
+#print axioms CFT.GravFock.coeff_ann
+#print axioms CFT.GravFock.coeff_cre_succ
+#print axioms CFT.GravFock.coeff_cre_zero
+#print axioms CFT.GravFock.exists_pred
+#print axioms CFT.GravFock.succ_apply
+#print axioms CFT.GravFock.wt_pos
+#print axioms CFT.GravFock.wt_succ
+#print axioms CFT.GravFock.bf_eq
+#print axioms CFT.GravFock.bf_add_left
+#print axioms CFT.GravFock.bf_monomial
+#print axioms CFT.GravFock.bf_add_right
+#print axioms CFT.GravFock.bf_smul_right
+#print axioms CFT.GravFock.bf_conj
+#print axioms CFT.GravFock.bf_smul_left
+#print axioms CFT.GravFock.bf_pos
+#print axioms CFT.GravFock.bf_ann
+#print axioms CFT.GravFock.bf_cre
+#print axioms CFT.GravFock.pc_ph
+#print axioms CFT.GravFock.ph_conj
+#print axioms CFT.GravFock.pc_conj
+#print axioms CFT.GravFock.sn_conj
+#print axioms CFT.GravFock.sn_sq
+#print axioms CFT.GravFock.ccr_same
+#print axioms CFT.GravFock.ccr_diff
+#print axioms CFT.GravFock.mu_comm
+#print axioms CFT.GravFock.pi_comm
+#print axioms CFT.GravFock.mu_herm
+#print axioms CFT.GravFock.pi_herm
+#print axioms CFT.GravFock.coeff_mu
+#print axioms CFT.GravFock.coeff_pi
+#print axioms CFT.GravFock.ph_deriv
+#print axioms CFT.GravFock.pc_deriv
+#print axioms CFT.GravFock.mu_deriv
+#print axioms CFT.GravFock.pi_deriv
+#print axioms CFT.GravFock.mode_energy
+#print axioms CFT.GravFock.coeff_ham
+#print axioms CFT.GravFock.en_succ
+#print axioms CFT.GravFock.ham_monomial
+#print axioms CFT.GravFock.ham_number
+#print axioms CFT.GravFock.ham_cre
+#print axioms CFT.GravFock.ham_ann
+#print axioms CFT.GravFock.ham_add
+#print axioms CFT.GravFock.ham_smul
+#print axioms CFT.GravFock.heisenberg
+#print axioms CFT.GravFock.vacuum_iff
+#print axioms CFT.GravFock.ham_vacuum
+#print axioms CFT.GravFock.ham_one
 #print axioms CFT.XV9Graviton.mode_equation_iff
 #print axioms CFT.XV9Graviton.oscillator_unique
 #print axioms CFT.XV9Graviton.oscillator_general_solution
@@ -11151,6 +11211,16 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.TTS3.eigL_eq
 #print axioms CFT.TTS3.finrank_eigL
 #print axioms CFT.TTS3.eigL_finite
+#print axioms CFT.TTS3.finrank_of_real_form
+#print axioms CFT.TTS3.bar_lap
+#print axioms CFT.TTS3.dT_bar
+#print axioms CFT.TTS3.barT_tt
+#print axioms CFT.TTS3.lapT_bar
+#print axioms CFT.TTS3.barT_mem
+#print axioms CFT.TTS3.re_mem
+#print axioms CFT.TTS3.im_mem
+#print axioms CFT.TTS3.finrank_eigR_eq
+#print axioms CFT.TTS3.finrank_eigR
 #print axioms CFT.TTS3.fin3
 #print axioms CFT.TTS3.ec000
 #print axioms CFT.TTS3.ec001
@@ -11230,6 +11300,51 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.TTS3.curl_eigenvalue
 #print axioms CFT.TTS3.curl_spectrum
 #print axioms CFT.TTS3.lapT_spectrum
+#print axioms CFT.TensorPert.J1.add
+#print axioms CFT.TensorPert.J1.sub
+#print axioms CFT.TensorPert.J1.mul
+#print axioms CFT.TensorPert.J1.inl
+#print axioms CFT.TensorPert.J1.int
+#print axioms CFT.TensorPert.J1.id
+#print axioms CFT.TensorPert.J1.sum
+#print axioms CFT.TensorPert.J1.uniq
+#print axioms CFT.TensorPert.JJ.low
+#print axioms CFT.TensorPert.JJ.dlow
+#print axioms CFT.TensorPert.JJ.up
+#print axioms CFT.TensorPert.JJ.dup
+#print axioms CFT.TensorPert.JJ.ric
+#print axioms CFT.TensorPert.JJ.scal
+#print axioms CFT.TensorPert.JJ.ein
+#print axioms CFT.TensorPert.det_diff
+#print axioms CFT.TensorPert.inv_diff
+#print axioms CFT.TensorPert.inv_J1
+#print axioms CFT.TensorPert.jetOf_inv
+#print axioms CFT.TensorPert.emb_zero
+#print axioms CFT.TensorPert.emb_succ
+#print axioms CFT.TensorPert.Ed_fl0
+#print axioms CFT.TensorPert.Ed_fls
+#print axioms CFT.TensorPert.sy_map
+#print axioms CFT.TensorPert.fin6
+#print axioms CFT.TensorPert.sm_cm
+#print axioms CFT.TensorPert.sm_emb
+#print axioms CFT.TensorPert.Xd_zero
+#print axioms CFT.TensorPert.XXd_zero
+#print axioms CFT.TensorPert.tz_zero
+#print axioms CFT.TensorPert.tz_succ
+#print axioms CFT.TensorPert.metric_eq
+#print axioms CFT.TensorPert.jet_pj
+#print axioms CFT.TensorPert.ttrel
+#print axioms CFT.TensorPert.ttrel_map
+#print axioms CFT.TensorPert.lapL_map
+#print axioms CFT.TensorPert.lin1_map
+#print axioms CFT.TensorPert.bgc_map
+#print axioms CFT.TensorPert.ι_apply
+#print axioms CFT.TensorPert.ctx_dual
+#print axioms CFT.TensorPert.ctx_zero
+#print axioms CFT.TensorPert.pj_J1
+#print axioms CFT.TensorPert.einT_deriv
+#print axioms CFT.TensorPert.lin1_succ
+#print axioms CFT.TensorPert.linear_einstein
 #print axioms CFT.ThetaZeroConsequences.half_period_phase_eq_one_iff
 #print axioms CFT.ThetaZeroConsequences.c0_not_unique
 #print axioms CFT.ThetaZeroConsequences.shift_by_two_same_sector
