@@ -27,7 +27,7 @@ abbrev Fock (σ : Type*) := MvPolynomial σ ℂ
 /-! ### 線形性と交換関係 -/
 
 theorem ann_add' (i : σ) (p q : Fock σ) : ann i (p + q) = ann i p + ann i q := map_add _ _ _
-theorem ann_smul' (i : σ) (c : ℂ) (p : Fock σ) : ann i (c • p) = c • ann i p := map_smul _ _ _
+theorem ann_smul' (i : σ) (c : ℂ) (p : Fock σ) : ann i (c • p) = c • ann i p := (pderiv i).map_smul c p
 theorem ann_sub' (i : σ) (p q : Fock σ) : ann i (p - q) = ann i p - ann i q := map_sub _ _ _
 theorem cre_add' (i : σ) (p q : Fock σ) : cre i (p + q) = cre i p + cre i q := mul_add _ _ _
 theorem cre_sub' (i : σ) (p q : Fock σ) : cre i (p - q) = cre i p - cre i q := mul_sub _ _ _
@@ -39,7 +39,7 @@ theorem ann_cre_self (i : σ) (p : Fock σ) : ann i (cre i p) = cre i (ann i p) 
 
 theorem ann_cre_ne {i j : σ} (h : i ≠ j) (p : Fock σ) : ann i (cre j p) = cre j (ann i p) := sub_eq_zero.mp (ccr_ne h p)
 
-theorem ann_ann (i j : σ) (p : Fock σ) : ann i (ann j p) = ann j (ann i p) := sub_eq_zero.mp (ann_comm i j p)
+theorem ann_ann (i j : σ) (p : Fock σ) : ann i (ann j p) = ann j (ann i p) := ann_comm i j p
 
 theorem cre_cre (i j : σ) (p : Fock σ) : cre i (cre j p) = cre j (cre i p) := mul_left_comm _ _ _
 
@@ -82,7 +82,7 @@ theorem coeff_cre_zero {i : σ} {u : σ →₀ ℕ} (h : u i = 0) (p : Fock σ) 
 theorem exists_pred {i : σ} {u : σ →₀ ℕ} (h : u i ≠ 0) : ∃ t : σ →₀ ℕ, u = t + Finsupp.single i 1 :=
   ⟨u - Finsupp.single i 1, (tsub_add_cancel_of_le (Finsupp.single_le_iff.mpr (Nat.one_le_iff_ne_zero.mpr h))).symm⟩
 
-theorem succ_apply (t : σ →₀ ℕ) (i : σ) : (t + Finsupp.single i 1) i = t i + 1 := by
+theorem succ_apply (t : σ →₀ ℕ) (i : σ) : (t + Finsupp.single i 1 : σ →₀ ℕ) i = t i + 1 := by
   rw [Finsupp.add_apply, Finsupp.single_eq_same]
 
 /-! ### 内積 -/
