@@ -386,6 +386,7 @@ import CFT.Quantum.GaugeCurvature
 import CFT.Quantum.GaugeFieldRealization
 import CFT.Quantum.GaugeInvariantL0
 import CFT.Quantum.GeometryRederivation
+import CFT.Quantum.GravitonFock
 import CFT.Quantum.GravitonModeGeneralSolution
 import CFT.Quantum.H1BilocalAction
 import CFT.Quantum.H1MatterCoupling
@@ -643,6 +644,7 @@ import CFT.Quantum.Stage4GeometryProofs
 import CFT.Quantum.StationaryPhaseConditions
 import CFT.Quantum.SuperpositionNoGo
 import CFT.Quantum.TTTensorMultiplicity
+import CFT.Quantum.TTTensorReal
 import CFT.Quantum.TTTensorSpectrum
 import CFT.Quantum.TensorPerturbation
 import CFT.Quantum.ThetaZeroConsequences
@@ -7311,6 +7313,63 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.GeoRe.zeta_scaling
 #print axioms CFT.GeoRe.euler_integral_algebra
 #print axioms CFT.GeoRe.potential_comparison
+#print axioms CFT.GravFock.ann_add'
+#print axioms CFT.GravFock.ann_smul'
+#print axioms CFT.GravFock.ann_sub'
+#print axioms CFT.GravFock.cre_add'
+#print axioms CFT.GravFock.cre_sub'
+#print axioms CFT.GravFock.cre_smul'
+#print axioms CFT.GravFock.ann_cre_self
+#print axioms CFT.GravFock.ann_cre_ne
+#print axioms CFT.GravFock.ann_ann
+#print axioms CFT.GravFock.cre_cre
+#print axioms CFT.GravFock.coeff_ann
+#print axioms CFT.GravFock.coeff_cre_succ
+#print axioms CFT.GravFock.coeff_cre_zero
+#print axioms CFT.GravFock.exists_pred
+#print axioms CFT.GravFock.succ_apply
+#print axioms CFT.GravFock.wt_pos
+#print axioms CFT.GravFock.wt_succ
+#print axioms CFT.GravFock.bf_eq
+#print axioms CFT.GravFock.bf_add_left
+#print axioms CFT.GravFock.bf_monomial
+#print axioms CFT.GravFock.bf_add_right
+#print axioms CFT.GravFock.bf_smul_right
+#print axioms CFT.GravFock.bf_conj
+#print axioms CFT.GravFock.bf_smul_left
+#print axioms CFT.GravFock.bf_pos
+#print axioms CFT.GravFock.bf_ann
+#print axioms CFT.GravFock.bf_cre
+#print axioms CFT.GravFock.pc_ph
+#print axioms CFT.GravFock.ph_conj
+#print axioms CFT.GravFock.pc_conj
+#print axioms CFT.GravFock.sn_conj
+#print axioms CFT.GravFock.sn_sq
+#print axioms CFT.GravFock.ccr_same
+#print axioms CFT.GravFock.ccr_diff
+#print axioms CFT.GravFock.mu_comm
+#print axioms CFT.GravFock.pi_comm
+#print axioms CFT.GravFock.mu_herm
+#print axioms CFT.GravFock.pi_herm
+#print axioms CFT.GravFock.coeff_mu
+#print axioms CFT.GravFock.coeff_pi
+#print axioms CFT.GravFock.ph_deriv
+#print axioms CFT.GravFock.pc_deriv
+#print axioms CFT.GravFock.mu_deriv
+#print axioms CFT.GravFock.pi_deriv
+#print axioms CFT.GravFock.mode_energy
+#print axioms CFT.GravFock.coeff_ham
+#print axioms CFT.GravFock.en_succ
+#print axioms CFT.GravFock.ham_monomial
+#print axioms CFT.GravFock.ham_number
+#print axioms CFT.GravFock.ham_cre
+#print axioms CFT.GravFock.ham_ann
+#print axioms CFT.GravFock.ham_add
+#print axioms CFT.GravFock.ham_smul
+#print axioms CFT.GravFock.heisenberg
+#print axioms CFT.GravFock.vacuum_iff
+#print axioms CFT.GravFock.ham_vacuum
+#print axioms CFT.GravFock.ham_one
 #print axioms CFT.XV9Graviton.mode_equation_iff
 #print axioms CFT.XV9Graviton.oscillator_unique
 #print axioms CFT.XV9Graviton.oscillator_general_solution
@@ -11147,6 +11206,16 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.TTS3.eigL_eq
 #print axioms CFT.TTS3.finrank_eigL
 #print axioms CFT.TTS3.eigL_finite
+#print axioms CFT.TTS3.finrank_of_real_form
+#print axioms CFT.TTS3.bar_lap
+#print axioms CFT.TTS3.dT_bar
+#print axioms CFT.TTS3.barT_tt
+#print axioms CFT.TTS3.lapT_bar
+#print axioms CFT.TTS3.barT_mem
+#print axioms CFT.TTS3.re_mem
+#print axioms CFT.TTS3.im_mem
+#print axioms CFT.TTS3.finrank_eigR_eq
+#print axioms CFT.TTS3.finrank_eigR
 #print axioms CFT.TTS3.fin3
 #print axioms CFT.TTS3.ec000
 #print axioms CFT.TTS3.ec001
