@@ -4,6 +4,7 @@
   力学を出したもの、一般 = 一般の物理を Lean で確かめたもの。判定は docs/CLAIM_STATUS_JA.md の判定（完（単一）/完（連言）/部品完/部/数値）と同じで、旧判定は「旧:」として併記する。完（連言）は主張が式の列挙そのもので部品が一対一に対応する項目、部品完は部品は揃っているが単一の組立て定理がなく「完」に数えない項目である。
   別名は元の定理とまったく同じ主張をもつ(新しい仮定は加えない)。
 -/
+import CFT.Quantum.GravitonHeadline
 import CFT.Quantum.ResidualGauge
 import CFT.Quantum.SelfDualUniform
 import CFT.Quantum.SphericalReductionDerivation
@@ -1718,10 +1719,10 @@ alias XV_8_ol_gauge_k2 := CFT.OL.ol_gauge_k2
 /-- XV.8（ダンベル、完（連言））の旧い部品。代表定理は `CFT.CapPhase.xv8_local`・`CFT.UniformStates.uniform_states` -/
 alias XV_8_ol_gauge_count := CFT.OL.ol_gauge_count
 
-/-- XV.9(ダンベル、部品完、旧:完(外)):共形平坦の外の線形の量子化(重力波):帽子の幾何(a″ = −a)の上で、非等方な応力の摂動がないとき、テンソルの摂動 h″ + 2(a′/a)h′ + (n² − 1)h = 0 は μ = a h で μ″ = −n²μ。共形時間で整数の振動数 n ≥ 3 の調和振動子(縮退度 2(n² − 4))で、Fock 空間による量子化ができる。Ω(振動数 1、符号は負)、YM(√((n+2)² − 3))と並ぶ三つ目の系列(テンソルの調和関数の固有値は外部)。運動学:帽子の上のテンソルのモード。作用:EH(二次まで)。力学:重力波は整数の振動数の振動子 -/
+/-- XV.9(ダンベル、完（連言）、旧:🔒):旧い部品（h の式から μ″ = −n²μ を出す点ごとの代数）。見出しは `XV_9_graviton_headline` -/
 alias XV_9_os_graviton := CFT.OS.os_graviton
 
-/-- XV.9(ダンベル、部品完、旧:完(外)):共形平坦の外の線形の量子化(重力波):帽子の幾何(a″ = −a)の上で、非等方な応力の摂動がないとき、テンソルの摂動 h″ + 2(a′/a)h′ + (n² − 1)h = 0 は μ = a h で μ″ = −n²μ。共形時間で整数の振動数 n ≥ 3 の調和振動子(縮退度 2(n² − 4))で、Fock 空間による量子化ができる。Ω(振動数 1、符号は負)、YM(√((n+2)² − 3))と並ぶ三つ目の系列(テンソルの調和関数の固有値は外部)。運動学:帽子の上のテンソルのモード。作用:EH(二次まで)。力学:重力波は整数の振動数の振動子 -/
+/-- XV.9(ダンベル、完（連言）、旧:🔒):旧い部品（縮退度の数の算術）。見出しは `XV_9_graviton_headline` -/
 alias XV_9_os_graviton_count := CFT.OS.os_graviton_count
 
 /-- XV.9-K(ダンベル、部品完、旧:完):首の側の量子重力の方程式(Kantowski–Sachs 型のミニ超空間 a(t)、r(t)、W(t)):拘束は −p_a p_r/(2r) + a p_a²/(4r²) + p_W²/(8ℓ²a) = c² a(1 − ℓ²(1 − W²)²/r²) で、p_r について 1 次(r が時計)。W = 0 の部分は σ = a²r/2、θ = −(r + ℓ²/r)/2 で ∂_σ∂_θΨ = −4c²Ψ(平坦な 2 次元の Klein–Gordon、厳密に解ける。演算子の順序を一つ選んだ場合)。反転 r → ℓ²/r、a → a r/ℓ は対称性で、θ ≤ −ℓ、等号は r = ℓ だけ:首はミニ超空間の折り目にあり、波動関数は反転について偶か奇かの境界条件を要する。W の方向は W = 0 で逆さの振動子(首の不安定性 XI.1 の量子版)。RN の内部の KS 型の WDW は先行研究がある(要確認)。運動学:首と RN の内部。作用:EH + YM(ミニ超空間)。力学:首はミニ超空間の折り目 -/
@@ -2155,7 +2156,7 @@ alias XV_5_xv5_invariant_regular_zero := CFT.ClaimAssemblyXV.xv5_invariant_regul
 /-- XV.7(部品完):代表定理 `CFT.ClaimAssemblyXV.xv7_neck_unique_and_invariant`。留保:不変性の点ごとの微分の消滅が入力。首の形の一意性と不変性まで -/
 alias XV_7_xv7_neck_unique_and_invariant := CFT.ClaimAssemblyXV.xv7_neck_unique_and_invariant
 
-/-- XV.9(部品完):代表定理 `CFT.ClaimAssemblyXV.xv9_graviton_mode`。留保:モード方程式への帰着が入力。μ″ = −n²μ と縮退度の下界まで -/
+/-- XV.9:旧い部品 `CFT.ClaimAssemblyXV.xv9_graviton_mode`。すべての時刻で a ≠ 0 と a″ = −a を同時に仮定していて、みたす a がない。見出しは `XV_9_graviton_headline` -/
 alias XV_9_xv9_graviton_mode := CFT.ClaimAssemblyXV.xv9_graviton_mode
 
 /-- XI.6(部（推論欠落）):代表定理 `CFT.XI6Lambda.xi6_phase_in_temperature`。留保:FとTの式の導出と実効宇宙定数の同定が入力 -/
@@ -2278,7 +2279,7 @@ alias XV_5_invariant_regular_omega_eq_zero := CFT.NeckInvariant.invariant_regula
 /-- XV.7(部品完):代表定理 `CFT.NeckInvariant.invariant_omega_eq_neck`。留保:W=0 と a=ℓ は不変性では決まらず場の方程式側の選択が型外、有限の流れと AdS₂ 等長変換の同定も型外 -/
 alias XV_7_invariant_omega_eq_neck := CFT.NeckInvariant.invariant_omega_eq_neck
 
-/-- XV.9(部品完):代表定理 `CFT.XV9Graviton.xv9_graviton_general_solution`。留保:テンソル調和関数の固有値と縮退度そのものの導出、Fock 空間による量子化が型外 -/
+/-- XV.9:旧い部品 `CFT.XV9Graviton.xv9_graviton_general_solution`。すべての時刻で a ≠ 0 と a″ = −a を同時に仮定していて、みたす a がない。見出しは `XV_9_graviton_headline` -/
 alias XV_9_graviton_general_solution := CFT.XV9Graviton.xv9_graviton_general_solution
 
 /-- IX.10(部（推論欠落）):代表定理 `CFT.IX10Reduction.spherical_reduction_density_phi`。留保:密度が角度によらない量×sinθ の形であることの導出、全微分を境界項として落とす境界条件が型外 -/
@@ -2679,5 +2680,8 @@ alias XV_6_residual_gauge := CFT.Residual.xv6_headline
 
 /-- XII.3(完（連言）):スピン接続の自己双対の部分と Friedmann の式 `CFT.SelfDual4.xii3_headline`。一様等方な計量に限る -/
 alias XII_3_selfdual_connection := CFT.SelfDual4.xii3_headline
+
+/-- XV.9(完（連言）):帽子の上の重力波 `CFT.Graviton.xv9_headline`。非等方な応力の摂動がない場合に限る -/
+alias XV_9_graviton_headline := CFT.Graviton.xv9_headline
 
 end CFT.Index
