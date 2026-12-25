@@ -41,7 +41,7 @@ import CFT.Unification.SpinConnectionUnique
 # 台帳の「完」の定理の仮定をみたす例（I〜V、個別に作るもの）
 -/
 
-namespace CFT.NonemptyRestA
+namespace CFT.NonemptyRestA -- 再
 
 set_option format.width 100000
 set_option maxHeartbeats 0

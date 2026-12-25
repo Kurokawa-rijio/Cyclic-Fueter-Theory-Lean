@@ -88,7 +88,7 @@ import CFT.Unification.XV15BirkhoffRNAssembly
 # 台帳の「完」の定理の仮定をみたす例（XI〜XV、個別に作るもの）
 -/
 
-namespace CFT.NonemptyRestD
+namespace CFT.NonemptyRestD -- 再
 
 set_option format.width 100000
 set_option maxHeartbeats 0
