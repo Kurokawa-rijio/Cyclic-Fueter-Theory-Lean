@@ -140,7 +140,7 @@ theorem commY01 {f : S3 → ℂ} (h : Sm f) (p : S3) : Yd 0 (Yd 1 f) p - Yd 1 (Y
   have k : (e 1 * e 0 - e 0 * e 1) * (p : ℍ[ℝ]) = (2 : ℝ) • -(e 2 * (p : ℍ[ℝ])) := by
     rw [t1, t4, sub_mul, neg_mul]
     module
-  rw [e1, e2, k, map_smul, Complex.real_smul]
+  rw [e1, e2, k, _root_.map_smul, Complex.real_smul]
   push_cast
   ring
 
@@ -150,7 +150,7 @@ theorem commY12 {f : S3 → ℂ} (h : Sm f) (p : S3) : Yd 1 (Yd 2 f) p - Yd 2 (Y
   have k : (e 2 * e 1 - e 1 * e 2) * (p : ℍ[ℝ]) = (2 : ℝ) • -(e 0 * (p : ℍ[ℝ])) := by
     rw [t2, t5, sub_mul, neg_mul]
     module
-  rw [e1, e2, k, map_smul, Complex.real_smul]
+  rw [e1, e2, k, _root_.map_smul, Complex.real_smul]
   push_cast
   ring
 
@@ -160,7 +160,7 @@ theorem commY20 {f : S3 → ℂ} (h : Sm f) (p : S3) : Yd 2 (Yd 0 f) p - Yd 0 (Y
   have k : (e 0 * e 2 - e 2 * e 0) * (p : ℍ[ℝ]) = (2 : ℝ) • -(e 1 * (p : ℍ[ℝ])) := by
     rw [t3, t6, sub_mul, neg_mul]
     module
-  rw [e1, e2, k, map_smul, Complex.real_smul]
+  rw [e1, e2, k, _root_.map_smul, Complex.real_smul]
   push_cast
   ring
 
@@ -197,7 +197,7 @@ theorem lapY_eq {ψ : S3 → ℂ} (h : Sm ψ) (p : S3) :
   generalize (p : ℍ[ℝ]) = q
   obtain ⟨⟨a0, a1, a2⟩, ⟨b0, b1, b2⟩⟩ := fld_comp q
   rw [a0, a1, a2, b0, b1, b2]
-  simp only [map_add, map_sub, map_smul, ContinuousLinearMap.add_apply, ContinuousLinearMap.sub_apply,
+  simp only [map_add, map_sub, _root_.map_smul, ContinuousLinearMap.add_apply, ContinuousLinearMap.sub_apply,
     ContinuousLinearMap.smul_apply, Complex.real_smul]
   ring
 

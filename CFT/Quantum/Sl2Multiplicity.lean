@@ -147,6 +147,8 @@ theorem Triple.step [FiniteDimensional ℂ V] (h : Triple E F H d) {m : ℕ} (hm
   have hle : LinearMap.ker (E ^ m) ≤ LinearMap.ker (E ^ (m + 1)) := fun v hv => by
     rw [LinearMap.mem_ker] at hv ⊢
     rw [pow_succ', LinearMap.mul_apply, hv, map_zero]
+  have pow_app : ∀ (n : ℕ) (x : V), (E ^ (n + 1)) x = E ((E ^ n) x) := fun n x => by
+    rw [pow_succ', LinearMap.mul_apply]
   let φ : LinearMap.ker (E ^ (m + 1)) →ₗ[ℂ] V := (E ^ m).comp (LinearMap.ker (E ^ (m + 1))).subtype
   have r := φ.finrank_range_add_finrank_ker
   have hr : LinearMap.range φ = LinearMap.ker E := by
@@ -154,8 +156,8 @@ theorem Triple.step [FiniteDimensional ℂ V] (h : Triple E F H d) {m : ℕ} (hm
     constructor
     · rintro ⟨v, rfl⟩
       have hv : (E ^ (m + 1)) (v : V) = 0 := LinearMap.mem_ker.mp v.2
-      rw [pow_succ', LinearMap.mul_apply] at hv
-      exact LinearMap.mem_ker.mpr hv
+      have e1 : (E ^ (m + 1)) (v : V) = E ((E ^ m) (v : V)) := pow_app m v
+      exact LinearMap.mem_ker.mpr (e1.symm.trans hv)
     · intro hw
       have hw0 := LinearMap.mem_ker.mp hw
       obtain ⟨c, hc, e⟩ := h.up_down hw0 m hm

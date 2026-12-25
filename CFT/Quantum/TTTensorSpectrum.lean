@@ -9,7 +9,8 @@
     (c² − 9)/3·‖q‖² なので（`norm_identity`）|c| ≥ 3。
   * 明示の固有テンソル：z^(n−3) m_a m_b（m = (1, i, 0)）は C = n、z^(n−3) ν_a ν_b（ν は右不変なヌルベクトル）は C = −n。
   * 結論：C の固有値の全体は ±n（n ≥ 3）、∇² の固有値の全体は −(n² − 3)（n ≥ 3）（`curl_spectrum`・`lapT_spectrum`）。
-  テンソルの調和関数の一般論や Peter–Weyl の定理は仮定しない。
+  テンソルの調和関数の一般論や Peter–Weyl の定理は仮定しない。重力波の式に入るのは −∇² + 2 の固有値 n² − 1。
+  範囲：固有値の集合だけ。縮退度は `TTTensorMultiplicity`。固有テンソルによる展開、線形化した Einstein 方程式は含まない。
 -/
 import CFT.Quantum.S3DiracSpectrum
 import CFT.Quantum.S3DiracEigenfunctions
@@ -163,7 +164,7 @@ structure IsTT (q : Fin 3 → Fin 3 → S3 → ℂ) : Prop where
   tr : ∀ p, q 0 0 p + q 1 1 p + q 2 2 p = 0
   div : ∀ b p, Xd 0 (q 0 b) p + Xd 1 (q 1 b) p + Xd 2 (q 2 b) p = 0
 
-/-- 種類：定理。対称でトレース 0 なら、共変な発散 Σ_a ∇_a q_ab は Σ_a X_a q_ab -/
+/-- 種類：定理。対称なら、共変な発散 Σ_a ∇_a q_ab は Σ_a X_a q_ab -/
 theorem div_eq {q : Fin 3 → Fin 3 → S3 → ℂ} (hs : ∀ a b, q a b = q b a) (b : Fin 3) (p : S3) :
     ∑ a, nab a q a b p = Xd 0 (q 0 b) p + Xd 1 (q 1 b) p + Xd 2 (q 2 b) p := by
   unfold nab
