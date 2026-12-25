@@ -197,8 +197,8 @@ def useMore (ps : Array MVarId) : TacticM Unit := do
               G.mvarId!.assign (← mkAppM ``HDiv.hDiv #[← mkAppM ``HMul.hMul #[l2, g2], k])
     -- 導関数が変数のときは 0 とする
     let hd ← withReducible <| forallTelescope t fun _ b => do
-      if b.isAppOf ``HasDerivAt && b.getAppNumArgs == 8 then
-        let h := (b.getArg! 6).getAppFn
+      if b.isAppOf ``HasDerivAt && b.getAppNumArgs ≥ 2 then
+        let h := b.appFn!.appArg!.getAppFn
         if h.isMVar then return some h.mvarId! else return none
       else return none
     if let some h := hd then
@@ -288,7 +288,6 @@ theorem sample_more (l g G χ : ℝ) (f f1 : ℝ → ℝ) (_ : g ≠ 0) (_ : l ^
     (_ : 0 < χ) (_ : χ < Real.pi) (_ : ∀ x, HasDerivAt f (f1 x) x) (_ : f 0 ≠ 0) :
     0 ≤ l ^ 2 := sq_nonneg l
 
-set_option trace.Meta.debug true in
 theorem sample_more_nonempty : hyp% sample_more := by nonvac
 
 theorem sample_nonempty : hyp% sample := by nonvac
