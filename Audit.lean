@@ -2644,6 +2644,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.HSOp.hsOp_compact
 #print axioms CFT.HypothesisType.sample
 #print axioms CFT.HypothesisType.sample_statement
+#print axioms CFT.HypothesisType.sample_eq
+#print axioms CFT.HypothesisType.sample_eq_nonempty
 #print axioms CFT.HypothesisType.sample_nonempty
 #print axioms CFT.HypothesisType.sample_empty
 #print axioms CFT.HypothesisType.sample_empty_detected

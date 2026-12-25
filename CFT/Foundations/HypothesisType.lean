@@ -55,7 +55,11 @@ def dataTac (s i : Nat) : TermElabM Syntax := do
     | 2 => `(1 / 2)
     | 3 => `($a)
     | 4 => `(1 / $a)
-    | _ => `(2)
+    | 5 => `(2)
+    | 6 => if i = 0 then `(1) else `(0)
+    | 7 => if i % 2 = 0 then `(1) else `(0)
+    | 8 => if i % 2 = 0 then `(0) else `(1)
+    | _ => `(-1)
   `(tactic| first
     | infer_instance
     | exact ($c : ℝ)
@@ -63,8 +67,10 @@ def dataTac (s i : Nat) : TermElabM Syntax := do
     | exact (1 : ℤ)
     | exact fun _ => ($c : ℝ)
     | exact fun _ _ => ($c : ℝ)
+    | exact fun _ _ _ => ($c : ℝ)
     | exact ℝ
     | exact Fin 1
+    | exact ($c : ℂ)
     | exact 1
     | exact 0
     | exact default
@@ -74,6 +80,8 @@ def dataTac (s i : Nat) : TermElabM Syntax := do
 def propTac : TermElabM Syntax :=
   `(tactic| first
     | assumption
+    | infer_instance
+    | rfl
     | positivity
     | (norm_num; done)
     | (simp; done)
@@ -81,28 +89,59 @@ def propTac : TermElabM Syntax :=
     | (intros; norm_num; done)
     | fun_prop
     | (intros; simpa using hasDerivAt_const _ _)
-    | (intros; fun_prop))
+    | (intros; fun_prop)
+    | (field_simp; done)
+    | (field_simp; ring)
+    | (constructor <;> norm_num; done)
+    | nlinarith [Real.pi_gt_three, Real.pi_lt_four])
 
-/-- ∃ の列を前から順に埋める -/
-partial def fill (s i : Nat) (g : MVarId) : TacticM Unit := g.withContext do
+/-- 一つのタクティクで閉じる。閉じなければ失敗する -/
+def close (g : MVarId) (tac : Syntax) : TacticM Unit := do
+  let gs ← Tactic.withoutRecover <| Term.withoutErrToSorry <| Tactic.run g (evalTactic tac)
+  unless gs.isEmpty do throwError "left"
+
+/-- ∃ の列を開き、変数をメタ変数に、仮定をゴールにする -/
+partial def openAll (g : MVarId) (ds ps : Array MVarId) : TacticM (Array MVarId × Array MVarId) :=
+  g.withContext do
   let t := (← instantiateMVars (← g.getType)).consumeMData.headBeta
   if t.isConstOf ``True then
     g.assign (mkConst ``True.intro)
-  else if t.isAppOfArity ``And 2 then
-    for h in ← g.apply (mkConst ``And.intro) do fill s i h
+    return (ds, ps)
   else if t.isAppOfArity ``Exists 2 then
     let α := t.appFn!.appArg!
     let p := t.appArg!
-    let m ← mkFreshExprSyntheticOpaqueMVar α
     let isP ← isProp α
-    let tac ← if isP then propTac else dataTac s i
-    let gs ← Tactic.run m.mvarId! (evalTactic tac)
-    unless gs.isEmpty do throwError "left"
-    let v ← instantiateMVars m
-    let b ← mkFreshExprSyntheticOpaqueMVar (p.beta #[v])
-    g.assign (mkApp4 (mkConst ``Exists.intro t.getAppFn.constLevels!) α p v b)
-    fill s (if isP then i else i + 1) b.mvarId!
+    let m ← if isP then mkFreshExprSyntheticOpaqueMVar α else mkFreshExprMVar α
+    let mut ds := ds
+    let mut ps := ps
+    if isP then ps := ps.push m.mvarId!
+    else if α.isSort || (← isClass? α).isSome then close m.mvarId! (← dataTac 0 0)
+    else ds := ds.push m.mvarId!
+    let b ← mkFreshExprSyntheticOpaqueMVar (p.beta #[← instantiateMVars m])
+    g.assign (mkApp4 (mkConst ``Exists.intro t.getAppFn.constLevels!) α p m b)
+    openAll b.mvarId! ds ps
   else throwError "nonvac: {t}"
+
+/-- 変数 x についての仮定 x = e（e に x が現れない）があれば、x を e に決める -/
+def useEqs (ps : Array MVarId) : TacticM Unit := do
+  for q in ps do
+    let t := (← instantiateMVars (← q.getType)).consumeMData
+    if t.isAppOfArity ``Eq 3 then
+      for (x, e) in [(t.appFn!.appArg!, t.appArg!), (t.appArg!, t.appFn!.appArg!)] do
+        if x.isMVar && !(← x.mvarId!.isAssigned) then
+          let e ← instantiateMVars e
+          unless (e.findMVar? (· == x.mvarId!)).isSome do x.mvarId!.assign e
+
+/-- `s` 番目の値で全部の仮定を確かめる。`eqs` のときは等式を先に使う -/
+def fill (s : Nat) (eqs : Bool) (g : MVarId) : TacticM Unit := do
+  let (ds, ps) ← openAll g #[] #[]
+  if eqs then useEqs ps
+  let mut i := 0
+  for d in ds do
+    unless ← d.isAssigned do
+      close d (← dataTac s i)
+      i := i + 1
+  for q in ps do close q (← propTac)
 
 /-- 失敗しても止まらずに試す -/
 def attempt (x : TacticM Unit) : TacticM Bool := do
@@ -111,15 +150,17 @@ def attempt (x : TacticM Unit) : TacticM Bool := do
     st.restore
     return false
 
-/-- 六通りの値を順に試す。連言は枝ごとに別の値でよい -/
+/-- 値を順に試す。連言は枝ごとに別の値でよい -/
 partial def solve (g : MVarId) : TacticM Bool := g.withContext do
   let t := (← instantiateMVars (← g.getType)).consumeMData
   if t.isAppOfArity ``And 2 then
     let mut r := true
     for h in ← g.apply (mkConst ``And.intro) do r := (← solve h) && r
     return r
-  for s in [0, 1, 2, 3, 4, 5] do
-    if ← attempt (fill s 0 g) then return true
+  for s in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] do
+    if ← attempt (fill s true g) then return true
+  for s in [0, 1, 7] do
+    if ← attempt (fill s false g) then return true
   return false
 
 /-- 簡単な値を入れて仮定を確かめる -/
@@ -156,6 +197,12 @@ theorem sample (l : ℝ) (hl : 0 < l) :
 theorem sample_statement :
     (hyp% sample) = ((∃ l : ℝ, ∃ _ : 0 < l, True) ∧
       ∃ l : ℝ, ∃ _ : 0 < l, ∃ k : ℕ, ∃ _ : k ≠ 0, True) := rfl
+
+/-- 等式の仮定から値を決める例 -/
+theorem sample_eq (m2 l μ : ℝ) (hl : l ≠ 0) (h : μ = m2 * l ^ 2) : m2 = μ / l ^ 2 := by
+  rw [h]; field_simp
+
+theorem sample_eq_nonempty : hyp% sample_eq := by nonvac
 
 theorem sample_nonempty : hyp% sample := by nonvac
 
