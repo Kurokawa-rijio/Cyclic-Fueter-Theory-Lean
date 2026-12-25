@@ -9,7 +9,7 @@
   * `parity_equations`：(f, c, φ) → (−f, −c, −φ) で連立は不変。帽子 f = 0 では c = n の解と c = −n の解が φ → −φ で移り合う。
   * `helicity_split`：f ≠ 0 では φ の係数が c = n と c = −n で 4nf だけ違う。
   * `parity_background`：反転 p → p⁻¹ と、ゲージ変換 g = p で、背景のゲージ場は f → −f に移る。帽子 f = 0 は不変。
-  範囲：複素数値の摂動、TT の部分だけ。宇宙項は入れない。
+  範囲：複素数値の摂動、計量とゲージ場の TT の部分だけ。宇宙項は入れない。一つの時刻 η ごとの主張。
 -/
 import CFT.Quantum.FrameStressLinear
 import CFT.Quantum.GaugePerturbation
