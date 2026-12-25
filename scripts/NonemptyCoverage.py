@@ -1,0 +1,69 @@
+"""X.6：台帳の「完」の行の定理名の欄にある定理と、仮定をみたす例の証明の対応表を作る。
+使い方：リポジトリの一番上で  python3 scripts/NonemptyCoverage.py"""
+import collections
+import glob
+import re
+
+HEAD = r"^\| [IVX]+\."
+STATE = r"^(完|部|数値|未着手|🔒)"
+audit = [l.split()[2] for l in open("Audit.lean", encoding="utf-8") if l.startswith("#print axioms")]
+full, by = set(audit), collections.defaultdict(list)
+for a in audit:
+    p = a.split(".")
+    for i in range(len(p)):
+        by[".".join(p[i:])].append(a)
+
+ex = collections.defaultdict(list)
+for f in sorted(glob.glob("CFT/**/*.lean", recursive=True)):
+    if f.endswith(("HypothesisType.lean", "HypothesisTypeBranch.lean")):
+        continue
+    ns = ""
+    text = open(f, encoding="utf-8").read()
+    for m in re.finditer(r"^namespace (\S+)|^theorem (\S+)[^\n]*?:\s*\n?\s*(hyp%|hypExcept%|hypExceptIn%) (\S+)([ \d]*)", text, re.M):
+        if m[1]:
+            ns = m[1]
+            continue
+        parts, t = ns.split("."), None
+        for i in range(len(parts), -1, -1):
+            c = ".".join(parts[:i] + [m[4]])
+            if c in full:
+                t = c
+                break
+        if t:
+            ex[t].append((f"{ns}.{m[2]}", m[3], m[5].strip()))
+
+rows, bad = [], []
+for l in open("docs/CLAIM_STATUS_JA.md", encoding="utf-8"):
+    if not re.match(HEAD, l):
+        continue
+    r = [c.strip() for c in l.strip().strip("|").split(" | ")]
+    k = next((i for i, c in enumerate(r) if i >= 2 and re.match(STATE, c)), None)
+    if k is None or not r[k].startswith("完"):
+        continue
+    names = []
+    for t in dict.fromkeys(re.findall(r"`([^`\s]+)`", r[k + 1])):
+        names += [t] if t in full else by.get(t, [])
+    names = [t for t in dict.fromkeys(names) if ".Nonempty" not in t]
+    miss = [t for t in names if t not in ex]
+    bad += [(r[0], t) for t in miss]
+    rows.append((r[0], names, miss))
+
+allt = {t for _, ns, _ in rows for t in ns}
+part = sorted(t for t in allt if t in ex and all(k != "hyp%" for _, k, _ in ex[t]))
+out = ["# X.6：仮定をみたす例の対応表", "",
+       "`scripts/NonemptyCoverage.py` で作る。範囲は、台帳の「完」の行の**定理名の欄**にある定理。", "",
+       f"- 項目 {len(rows)}、定理 {len(allt)}、例の証明があるもの {len(allt) - len({t for _, t in bad})}、ないもの {len({t for _, t in bad})}",
+       "- 例は、定理の型の表に出た仮定（∧ の枝ごと、宇宙 0。↔・∃・¬・≠・∀ᶠ の内側と定義の中は開かない）をみたす値。定数や 0 のこともある", "",
+       "## 仮定を一つだけ外した残りについて示したもの", "",
+       "「存在しない」ことを述べる定理と、背理法の途中の補題。全部の仮定をみたす値はない（そのことが定理の内容）。", "",
+       "| 定理 | 外した仮定（番号） | 例 |", "|---|---|---|"]
+for t in part:
+    for n, k, a in ex[t]:
+        out.append(f"| `{t}` | {a}（{k}） | `{n}` |")
+out += ["", "## 項目ごと", "", "| 項目 | 定理 → 例 |", "|---|---|"]
+for i, ns, miss in rows:
+    out.append(f"| {i} | " + "<br>".join(f"`{t}` → " + (f"`{ex[t][0][0]}`" if t in ex else "**なし**") for t in ns) + " |")
+open("docs/NONEMPTY_COVERAGE_JA.md", "w", encoding="utf-8").write("\n".join(out) + "\n")
+print("items", len(rows), "theorems", len(allt), "missing", len(bad))
+for b in bad:
+    print(*b)
