@@ -60,6 +60,37 @@ elab "hyp% " T:ident : term => do
   let some l := ls.back? | throwError "no leaf"
   return ls.pop.foldr (fun a b => mkAnd a b) l
 
+/-- `leaves` と同じだが、通し番号 `k`（1 から）の仮定を外す。`i` はいままでに通った仮定の数 -/
+partial def leavesDrop (drop : Nat) (e : Expr) (i : Nat) (k : Expr → MetaM Expr) : MetaM (Array Expr) := do
+  match e with
+  | .mdata _ e => leavesDrop drop e i k
+  | .letE _ _ v b _ => leavesDrop drop (b.instantiate1 v) i k
+  | .forallE n t b bi =>
+    let isP ← isProp t
+    if isP && i + 1 == drop then
+      if b.hasLooseBVars then throwError "the dropped hypothesis is used later"
+      leavesDrop drop b (i + 1) k
+    else
+      withLocalDecl n bi t fun x =>
+        leavesDrop drop (b.instantiate1 x).headBeta (if isP then i + 1 else i) fun r => do
+          k (← mkAppM ``Exists #[← mkLambdaFVars #[x] r])
+  | _ =>
+    if e.isAppOfArity ``And 2 then
+      return (← leavesDrop drop e.appFn!.appArg! i k) ++ (← leavesDrop drop e.appArg! i k)
+    else
+      return #[← k (mkConst ``True)]
+
+/-- 「存在しない」ことを述べる定理のための命題：T の `k` 番目の仮定（1 から数える）だけを外し、
+    残りの仮定をみたす例があること -/
+elab "hypExcept% " T:ident k:num : term => do
+  let T ← realizeGlobalConstNoOverloadWithInfo T
+  let c ← getConstInfo T
+  let ty := c.type.instantiateLevelParams c.levelParams (c.levelParams.map fun _ => levelZero)
+  let ls ← leavesDrop k.getNat ty 0 pure
+  let ls := ls.foldl (fun a l => if a.contains l then a else a.push l) #[]
+  let some l := ls.back? | throwError "no leaf"
+  return ls.pop.foldr (fun a b => mkAnd a b) l
+
 /-- 変数の値の候補。`s` は試す種類、`i` は変数の番号 -/
 def dataTac (s i : Nat) : TermElabM Syntax := do
   let a := Syntax.mkNumLit (toString (i + 1))
@@ -417,6 +448,9 @@ theorem sample_empty (x : ℝ) (h : x < x) : x = 0 := absurd h (lt_irrefl x)
 theorem sample_empty_detected : ¬ hyp% sample_empty := by
   rintro ⟨x, h, -⟩
   exact lt_irrefl x h
+
+/-- 仮定を一つ外せば例がある -/
+theorem sample_empty_except : hypExcept% sample_empty 1 := ⟨0, trivial⟩
 
 #hyp_survey sample sample_three sample_empty
 

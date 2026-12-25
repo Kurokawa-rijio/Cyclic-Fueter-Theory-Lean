@@ -17,7 +17,7 @@ namespace CFT.TrigField
 /-- E₀, …, E₃ の多項式環（定義） -/
 abbrev P := MvPolynomial (Fin 4) ℂ
 
-/-- K は P の分数体 -/
+/-! K は P の分数体 -/
 variable (K : Type) [Field K] [Algebra P K] [IsFractionRing P K]
 
 /-! ### 微分を分数体に延ばす -/
@@ -31,16 +31,19 @@ noncomputable def phi (δ : Derivation ℂ P P) : P →+* TrivSqZeroExt K K wher
     ext
     · simp
     · simp [TrivSqZeroExt.snd_mul, op_smul_eq_smul]
+      rw [Algebra.smul_def, Algebra.smul_def]; ring
   map_add' a b := by
     ext
     · simp
     · simp
+      rw [Algebra.smul_def, Algebra.smul_def]; ring
 
 theorem phi_fst (δ : Derivation ℂ P P) (a : P) : (phi K δ a).fst = algebraMap P K a := by
   simp [phi]
 
 theorem phi_snd (δ : Derivation ℂ P P) (a : P) : (phi K δ a).snd = algebraMap P K (δ a) := by
   simp [phi]
+  rw [Algebra.smul_def, mul_one]
 
 theorem phi_unit (δ : Derivation ℂ P P) (y : nonZeroDivisors P) : IsUnit (phi K δ y) := by
   rw [TrivSqZeroExt.isUnit_iff_isUnit_fst, phi_fst K]
@@ -55,11 +58,11 @@ theorem Phi_map (δ : Derivation ℂ P P) (a : P) : Phi K δ (algebraMap P K a) 
 
 /-- 第一成分をとる環準同型（定義） -/
 def fstR : TrivSqZeroExt K K →+* K where
-  toFun := TrivSqZeroExt.fst
-  map_one' := TrivSqZeroExt.fst_one
-  map_mul' := TrivSqZeroExt.fst_mul
-  map_zero' := TrivSqZeroExt.fst_zero
-  map_add' := TrivSqZeroExt.fst_add
+  toFun x := x.fst
+  map_one' := by simp
+  map_mul' x y := by simp
+  map_zero' := by simp
+  map_add' x y := by simp
 
 theorem Phi_fst (δ : Derivation ℂ P P) (x : K) : (Phi K δ x).fst = x := by
   have h : (fstR K).comp (Phi K δ) = RingHom.id K := by
@@ -178,7 +181,7 @@ theorem d_si (j k : Fin 4) : d K j (si K k) = if k = j then co K k else 0 := by
   split_ifs
   · have h : cst K (1 / 2) = cst K (-Complex.I / 2) * cst K Complex.I := by
       rw [← map_mul]; congr 1
-      linear_combination (-1 / 2 : ℂ) * Complex.I_mul_I
+      linear_combination (1 / 2 : ℂ) * Complex.I_mul_I
     rw [co, h]; ring
   · simp
 

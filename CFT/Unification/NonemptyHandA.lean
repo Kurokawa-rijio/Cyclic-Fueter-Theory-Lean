@@ -92,8 +92,7 @@ theorem maxDom0 : CFT.LimitPoint.MaxDom 1 1 (fun _ => 1) (fun _ => 1) (fun _ => 
     (fun _ => 0) (fun _ => 0) (fun _ => 0) (fun _ => 0) := by
   constructor <;> first
     | exact MeasureTheory.zero_mem_ℒp'
-    | simp
-    | (intro a b _ _ _; simp)
+    | (intro a b _ _ _; simp; done)
 
 theorem isSol0 : CFT.LimitPoint.IsSol 1 1 (fun _ => 1) (fun _ => 1) (fun _ => 1) 0
     (fun _ => 0) (fun _ => 0) := by
