@@ -761,6 +761,7 @@ import CFT.Spherical.DumbbellC1InfiniteSequence
 import CFT.Spherical.DumbbellC1SequenceReconstruction
 import CFT.Spherical.DumbbellClock
 import CFT.Spherical.DumbbellClockLift
+import CFT.Spherical.DumbbellClockSequence
 import CFT.Spherical.DumbbellShapeAssembly
 import CFT.Spherical.DumbbellShapeBasics
 import CFT.Spherical.DumbbellShapeCircle
@@ -12803,6 +12804,27 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.DumbbellClock.sq_eq_one_iff_of_side
 #print axioms CFT.DumbbellClock.lift_one
 #print axioms CFT.DumbbellClock.solution_iff_clock
+#print axioms CFT.DumbbellClock.ereal_eq
+#print axioms CFT.DumbbellClock.add_le_of_real
+#print axioms CFT.DumbbellClock.sin_ne
+#print axioms CFT.DumbbellClock.run
+#print axioms CFT.DumbbellClock.run_back
+#print axioms CFT.DumbbellClock.floor_cases
+#print axioms CFT.DumbbellClock.follows_unique
+#print axioms CFT.DumbbellClock.clock_to_seq
+#print axioms CFT.DumbbellClock.adm_step
+#print axioms CFT.DumbbellClock.up_lower
+#print axioms CFT.DumbbellClock.real_above
+#print axioms CFT.DumbbellClock.real_below
+#print axioms CFT.DumbbellClock.up_bdd
+#print axioms CFT.DumbbellClock.up_ne
+#print axioms CFT.DumbbellClock.clk_mono
+#print axioms CFT.DumbbellClock.clk_follows
+#print axioms CFT.DumbbellClock.clk_deriv
+#print axioms CFT.DumbbellClock.clk_clock
+#print axioms CFT.DumbbellClock.eq_clk
+#print axioms CFT.DumbbellClock.seq_to_clock
+#print axioms CFT.DumbbellClock.neck_iff
 #print axioms CFT.DumbbellAssembly.circle_and_branch
 #print axioms CFT.DumbbellAssembly.cap_reaches_neck_point
 #print axioms CFT.DumbbellAssembly.w_deriv_jump_at_junction
