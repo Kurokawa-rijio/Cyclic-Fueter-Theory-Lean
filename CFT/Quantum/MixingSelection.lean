@@ -266,6 +266,53 @@ theorem mult_iff {c : ℂ} (c0 : c ≠ 0) (c1 : c ≠ 1) (c2 : c ≠ -1) (q : T3
 
 /-! ### Schur の補題 -/
 
+section generic
+
+variable {V : Type*} [AddCommGroup V] [Module ℂ V]
+
+/-- 三つ組は不変な部分空間に制限できる -/
+theorem triple_restrict {A B H : End ℂ V} {d : ℕ} (t : Triple (eOp A B) (fOp A B) H d) {K : Submodule ℂ V}
+    (hA : ∀ v ∈ K, A v ∈ K) (hB : ∀ v ∈ K, B v ∈ K) (hH : ∀ v ∈ K, H v ∈ K) :
+    Triple (eOp (A.restrict hA) (B.restrict hB)) (fOp (A.restrict hA) (B.restrict hB)) (H.restrict hH) d where
+  he v := Subtype.ext (t.he v.1)
+  hf v := Subtype.ext (t.hf v.1)
+  ef v := Subtype.ext (t.ef v.1)
+  cas v := Subtype.ext (t.cas v.1)
+
+/-- 種類：定理（重、線形代数）。可換な二組の sl(2) が作用する空間で dim V = (d + 1)(d′ + 1) なら（既約）、
+    0 でない不変な部分空間は全体だけ -/
+theorem invariant_top [FiniteDimensional ℂ V] {β : V → V → ℂ} {A₁ B₁ H₁ A₂ B₂ H₂ : End ℂ V} {d d' : ℕ}
+    (t₁ : Triple (eOp A₁ B₁) (fOp A₁ B₁) H₁ d) (t₂ : Triple (eOp A₂ B₂) (fOp A₂ B₂) H₂ d') (h : HForm β)
+    (a₁ : ∀ u v, β (A₁ u) v = -β u (A₁ v)) (b₁ : ∀ u v, β (B₁ u) v = β u (B₁ v))
+    (a₂ : ∀ u v, β (A₂ u) v = -β u (A₂ v)) (b₂ : ∀ u v, β (B₂ u) v = β u (B₂ v))
+    (cAA : ∀ v, A₂ (A₁ v) = A₁ (A₂ v)) (cAB : ∀ v, A₂ (B₁ v) = B₁ (A₂ v)) (cBA : ∀ v, B₂ (A₁ v) = A₁ (B₂ v))
+    (cBB : ∀ v, B₂ (B₁ v) = B₁ (B₂ v)) (cHA : ∀ v, H₂ (A₁ v) = A₁ (H₂ v)) (cHB : ∀ v, H₂ (B₁ v) = B₁ (H₂ v))
+    (hf : finrank ℂ V = (d + 1) * (d' + 1)) (K : Submodule ℂ V) (iA₁ : ∀ v ∈ K, A₁ v ∈ K) (iB₁ : ∀ v ∈ K, B₁ v ∈ K)
+    (iH₁ : ∀ v ∈ K, H₁ v ∈ K) (iA₂ : ∀ v ∈ K, A₂ v ∈ K) (iB₂ : ∀ v ∈ K, B₂ v ∈ K) (iH₂ : ∀ v ∈ K, H₂ v ∈ K)
+    {u : V} (hu : u ∈ K) (u0 : u ≠ 0) : K = ⊤ := by
+  haveI : Nontrivial K := ⟨⟨⟨u, hu⟩, 0, fun e => u0 (congrArg Subtype.val e)⟩⟩
+  have form : HForm (V := K) fun u v => β u.1 v.1 :=
+    ⟨fun u v w => h.add_left u.1 v.1 w.1, fun t u v => h.smul_left t u.1 v.1, fun u v w => h.add_right u.1 v.1 w.1,
+      fun t u v => h.smul_right t u.1 v.1, fun v e => Subtype.ext (h.pos v.1 e)⟩
+  have key := finrank_double (triple_restrict t₁ iA₁ iB₁ iH₁) (triple_restrict t₂ iA₂ iB₂ iH₂) form
+    (fun u v => a₁ u.1 v.1) (fun u v => b₁ u.1 v.1) (fun u v => a₂ u.1 v.1) (fun u v => b₂ u.1 v.1)
+    (fun v => Subtype.ext (cAA v.1)) (fun v => Subtype.ext (cAB v.1)) (fun v => Subtype.ext (cBA v.1))
+    (fun v => Subtype.ext (cBB v.1)) (fun v => Subtype.ext (cHA v.1)) (fun v => Subtype.ext (cHB v.1))
+  have pos : 0 < finrank ℂ K := finrank_pos
+  refine Submodule.eq_top_of_finrank_eq (le_antisymm (Submodule.finrank_le K) ?_)
+  rw [hf]
+  generalize finrank ℂ (LinearMap.ker (eOp (A₁.restrict iA₁) (B₁.restrict iB₁)) ⊓
+    LinearMap.ker (eOp (A₂.restrict iA₂) (B₂.restrict iB₂)) : Submodule ℂ K) = m at key
+  have hm : 1 ≤ m := by
+    rcases Nat.eq_zero_or_pos m with h | h
+    · rw [h, mul_zero, mul_zero] at key
+      omega
+    · exact h
+  rw [key]
+  exact Nat.mul_le_mul_left _ (Nat.le_mul_of_pos_right _ hm)
+
+end generic
+
 /-- 種類：定理（重）。V_c（c = ±n、n ≥ 3 を含む）の上の線形作用素が 𝒥_k と Y_k に可換なら、定数倍 -/
 theorem schur_of {c : ℂ} {d N : ℕ} (hd : (c + 1) * (c + 3) = (d : ℂ) * ((d : ℂ) + 2))
     (hN : (c - 1) * (c - 3) = (N : ℂ) * ((N : ℂ) + 2)) (hf : finrank ℂ (eigC c) = (d + 1) * (N + 1))
@@ -288,59 +335,28 @@ theorem schur_of {c : ℂ} {d N : ℕ} (hd : (c + 1) * (c + 3) = (d : ℂ) * ((d
   have iS : ∀ (x : ℂ) (T : End ℂ (eigC c)), (∀ v ∈ K, T v ∈ K) → ∀ v ∈ K, (x • T) v ∈ K := fun x T h v hv => K.smul_mem x (h v hv)
   obtain ⟨u, hu⟩ := hμ.exists_hasEigenvector
   have uK : u ∈ K := (mK u).mpr hu.apply_eq_smul
-  haveI : Nontrivial K := ⟨⟨⟨u, uK⟩, 0, fun e => hu.2 (congrArg Subtype.val e)⟩⟩
-  let A1 : End ℂ K := (opJ c 0).restrict (iJ 0)
-  let B1 : End ℂ K := (Complex.I • opJ c 1).restrict (iS Complex.I _ (iJ 1))
-  let H1 : End ℂ K := (-Complex.I • opJ c 2).restrict (iS (-Complex.I) _ (iJ 2))
-  let A2 : End ℂ K := (opY c 1).restrict (iY 1)
-  let B2 : End ℂ K := (Complex.I • opY c 0).restrict (iS Complex.I _ (iY 0))
-  let H2 : End ℂ K := (-Complex.I • opY c 2).restrict (iS (-Complex.I) _ (iY 2))
-  have tJ := tripleJ hd
-  have tY := tripleY hN
-  have t1 : Triple (eOp A1 B1) (fOp A1 B1) H1 d :=
-    ⟨fun v => Subtype.ext (tJ.he v.1), fun v => Subtype.ext (tJ.hf v.1), fun v => Subtype.ext (tJ.ef v.1),
-      fun v => Subtype.ext (tJ.cas v.1)⟩
-  have t2 : Triple (eOp A2 B2) (fOp A2 B2) H2 N :=
-    ⟨fun v => Subtype.ext (tY.he v.1), fun v => Subtype.ext (tY.hf v.1), fun v => Subtype.ext (tY.ef v.1),
-      fun v => Subtype.ext (tY.cas v.1)⟩
-  have F := formV c
-  have form : HForm (V := K) fun u v => pr u.1.1 v.1.1 :=
-    ⟨fun u v w => F.add_left u.1 v.1 w.1, fun t u v => F.smul_left t u.1 v.1, fun u v w => F.add_right u.1 v.1 w.1,
-      fun t u v => F.smul_right t u.1 v.1, fun v h => Subtype.ext (F.pos v.1 h)⟩
   have aJ := adjJ c
   have aY := adjY c
   have co : ∀ (k l : Fin 3) (v : eigC c), opY c l (opJ c k v) = opJ c k (opY c l v) := fun k l v =>
     eigC_ext fun a b p => (jd_yd v.2.1 k l a b p).symm
-  have key := finrank_double t1 t2 form (fun u v => aJ.1 u.1 v.1) (fun u v => aJ.2 u.1 v.1) (fun u v => aY.1 u.1 v.1)
-    (fun u v => aY.2 u.1 v.1)
-    (fun v => Subtype.ext (co 0 1 v.1))
-    (fun v => Subtype.ext (by
-      show opY c 1 (Complex.I • opJ c 1 v.1) = Complex.I • opJ c 1 (opY c 1 v.1)
-      rw [map_smul, co]))
-    (fun v => Subtype.ext (by
-      show Complex.I • opY c 0 (opJ c 0 v.1) = opJ c 0 (Complex.I • opY c 0 v.1)
-      rw [map_smul, co]))
-    (fun v => Subtype.ext (by
-      show Complex.I • opY c 0 (Complex.I • opJ c 1 v.1) = Complex.I • opJ c 1 (Complex.I • opY c 0 v.1)
-      rw [map_smul, map_smul, co]))
-    (fun v => Subtype.ext (by
-      show -Complex.I • opY c 2 (opJ c 0 v.1) = opJ c 0 (-Complex.I • opY c 2 v.1)
-      rw [map_smul, co]))
-    (fun v => Subtype.ext (by
-      show -Complex.I • opY c 2 (Complex.I • opJ c 1 v.1) = Complex.I • opJ c 1 (-Complex.I • opY c 2 v.1)
-      rw [map_smul, map_smul, co, smul_comm]))
-  have pos : 0 < finrank ℂ K := finrank_pos
-  have top : K = ⊤ := by
-    refine Submodule.eq_top_of_finrank_eq (le_antisymm (Submodule.finrank_le K) ?_)
-    rw [hf]
-    generalize finrank ℂ (LinearMap.ker (eOp A1 B1) ⊓ LinearMap.ker (eOp A2 B2) : Submodule ℂ K) = m at key
-    have hm : 1 ≤ m := by
-      rcases Nat.eq_zero_or_pos m with h | h
-      · rw [h, mul_zero, mul_zero] at key
-        omega
-      · exact h
-    rw [key]
-    exact Nat.mul_le_mul_left _ (Nat.le_mul_of_pos_right _ hm)
+  have top : K = ⊤ := invariant_top (tripleJ hd) (tripleY hN) (formV c) aJ.1 aJ.2 aY.1 aY.2
+    (fun v => co 0 1 v)
+    (fun v => by
+      show opY c 1 (Complex.I • opJ c 1 v) = Complex.I • opJ c 1 (opY c 1 v)
+      rw [map_smul, co])
+    (fun v => by
+      show Complex.I • opY c 0 (opJ c 0 v) = opJ c 0 (Complex.I • opY c 0 v)
+      rw [map_smul, co])
+    (fun v => by
+      show Complex.I • opY c 0 (Complex.I • opJ c 1 v) = Complex.I • opJ c 1 (Complex.I • opY c 0 v)
+      rw [map_smul, map_smul, co])
+    (fun v => by
+      show -Complex.I • opY c 2 (opJ c 0 v) = opJ c 0 (-Complex.I • opY c 2 v)
+      rw [map_smul, co])
+    (fun v => by
+      show -Complex.I • opY c 2 (Complex.I • opJ c 1 v) = Complex.I • opJ c 1 (-Complex.I • opY c 2 v)
+      rw [map_smul, map_smul, co, smul_comm])
+    hf K (iJ 0) (iS Complex.I _ (iJ 1)) (iS (-Complex.I) _ (iJ 2)) (iY 1) (iS Complex.I _ (iY 0)) (iS (-Complex.I) _ (iY 2)) uK hu.2
   intro v
   exact (mK v).mp (by rw [top]; exact Submodule.mem_top)
 

@@ -7793,6 +7793,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Mixing.casJ_eq
 #print axioms CFT.Mixing.vec_zero
 #print axioms CFT.Mixing.mult_iff
+#print axioms CFT.Mixing.triple_restrict
+#print axioms CFT.Mixing.invariant_top
 #print axioms CFT.Mixing.schur_of
 #print axioms CFT.Mixing.dims
 #print axioms CFT.Mixing.yd_sm
