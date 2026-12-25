@@ -187,7 +187,10 @@ theorem dsin (x : ℝ) : HasDerivAt (fun x => -Real.sin x) (-Real.cos x) x := (R
 /-! 共形 Killing ベクトル ∂_η + ∂_φ -/
 theorem ck0 : CFT.ConformalKilling.IsGeneralConformalKilling4 (fun _ _ _ _ => 1) (fun _ _ _ _ => 0) (fun _ _ _ _ => 0)
     (fun _ _ _ _ => 1) := by
-  constructor <;> intros <;> first | (simp; done) | fun_prop
+  constructor <;> intros <;> first
+    | (simp; done)
+    | exact (show Continuous fun _ : ℝ => (0 : ℝ) from continuous_const).congr fun _ => by simp
+    | fun_prop
 
 /-! 値が一定の流れの弱い形（飛びは m = cp − cm） -/
 theorem weakc (cm cp m a u b : ℝ) (hm : m = cp - cm) (φ φ' : ℝ → ℝ) (h : ∀ x, HasDerivAt φ (φ' x) x) (hc : Continuous φ')

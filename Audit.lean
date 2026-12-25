@@ -17505,6 +17505,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonemptyTextHandC.v3
 #print axioms CFT.NonemptyTextHandC.Nxx
 #print axioms CFT.NonemptyTextHandC.sphS
+#print axioms CFT.NonemptyTextHandC.exS
 #print axioms CFT.NonemptyTextHandC.pos1
 #print axioms CFT.NonemptyTextHandC.dn0
 #print axioms CFT.NonemptyTextHandC.posq
@@ -17539,6 +17540,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonemptyTextHandC.dOO
 #print axioms CFT.NonemptyTextHandC.liou
 #print axioms CFT.NonemptyTextHandC.sphL
+#print axioms CFT.NonemptyTextHandC.exL
 #print axioms CFT.NonemptyTextHandC.nv_NeckExactAssembly_neck_ricci_eigenvalues
 #print axioms CFT.NonemptyTextHandC.nv_NullSplit_split_existsUnique
 #print axioms CFT.NonemptyTextHandC.nv_NullSplit_split_iff

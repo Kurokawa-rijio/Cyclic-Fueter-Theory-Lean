@@ -169,7 +169,8 @@ theorem gradE : CFT.LovelockFourD.gradR gE hE 1 = -1 := by
   unfold CFT.LovelockFourD.gradR
   simp only [dRicE, gE, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, if_true]
   simp only [Fin.sum_univ_four, hE]
-  norm_num
+  norm_num [show (2 : Fin 4) ≠ 1 by decide, show (2 : Fin 4) ≠ 0 by decide, show (3 : Fin 4) ≠ 1 by decide,
+    show (3 : Fin 4) ≠ 0 by decide]
 theorem divE (d : Fin 4) : CFT.LovelockLinear.linDiv 1 (-1 / 2) (CFT.LovelockFourD.divRic gE hE)
     (CFT.LovelockFourD.gradR gE hE) d = 0 := by
   unfold CFT.LovelockLinear.linDiv
