@@ -142,6 +142,7 @@ import CFT.Foundations.RayleighSchrodingerPerturbation
 import CFT.Foundations.RealFormsQuantumMetric
 import CFT.Foundations.RiccatiFocusing
 import CFT.Foundations.SelfDualTwoForms
+import CFT.Foundations.Sl2Strings
 import CFT.Foundations.SmoothFunctionDerivations
 import CFT.Foundations.SmoothFunctionRationalAlgebra
 import CFT.Foundations.SmoothOnOpenSet
@@ -3188,6 +3189,25 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SelfDual4.decomp
 #print axioms CFT.SelfDual4.selfDual_of_right_zero
 #print axioms CFT.SelfDual4.antiSelfDual_of_left_zero
+#print axioms CFT.Sl2Strings.Rep.h_f
+#print axioms CFT.Sl2Strings.Rep.e_f
+#print axioms CFT.Sl2Strings.cas_apply
+#print axioms CFT.Sl2Strings.Rep.cas_f
+#print axioms CFT.Sl2Strings.string_h
+#print axioms CFT.Sl2Strings.string_e
+#print axioms CFT.Sl2Strings.string_cas
+#print axioms CFT.Sl2Strings.string_ne
+#print axioms CFT.Sl2Strings.cas_scalar
+#print axioms CFT.Sl2Strings.joint_independent
+#print axioms CFT.Sl2Strings.tot_tmul
+#print axioms CFT.Sl2Strings.tot_rep
+#print axioms CFT.Sl2Strings.tmul_ne
+#print axioms CFT.Sl2Strings.coef_ne
+#print axioms CFT.Sl2Strings.coef_rec
+#print axioms CFT.Sl2Strings.top_prim
+#print axioms CFT.Sl2Strings.top_cas
+#print axioms CFT.Sl2Strings.count
+#print axioms CFT.Sl2Strings.decomposition
 #print axioms CFT.SmoothBridge.mem_smooth
 #print axioms CFT.SmoothBridge.contDiff_of
 #print axioms CFT.SmoothBridge.diffAt

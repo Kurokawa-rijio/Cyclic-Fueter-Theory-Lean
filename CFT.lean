@@ -139,6 +139,7 @@ import CFT.Foundations.RayleighSchrodingerPerturbation
 import CFT.Foundations.RealFormsQuantumMetric
 import CFT.Foundations.RiccatiFocusing
 import CFT.Foundations.SelfDualTwoForms
+import CFT.Foundations.Sl2Strings
 import CFT.Foundations.SmoothFunctionDerivations
 import CFT.Foundations.SmoothFunctionRationalAlgebra
 import CFT.Foundations.SmoothOnOpenSet
