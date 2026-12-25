@@ -1,14 +1,17 @@
 /-
   鍵 K3（XV.10-T の選択則）：重力波の TT テンソルと同じ量子数をもつゲージ場の摂動は、ちょうど一つ。
 
-  左不変な枠で、ゲージ場の摂動 δA^i = φ_ia θ^a は添字 2 個の場 φ_ia。背景のゲージ場 A^i = −(1 + f)θ^i を保つ回転は
+  左不変な枠で、ゲージ場の摂動 δA^i = φ_ia θ^a は添字 2 個の場 φ_ia。使う回転は
   * Y_k：反対側の枠の微分（左不変な枠と可換）
   * 𝒥_k：X_k に、枠の添字とゲージの添字を一緒に回す項を足したもの（`TTS3.jd`）
-  の二組で、重力波 q_ab への作用とまったく同じ形になる。
+  の二組。背景のゲージ場 A^i = −(1 + f)θ^i（f は時間だけの関数）と背景の計量はこの二組で不変（`background_invariant`）で、
+  φ_ia への作用は重力波 q_ab への作用と同じ形になる。
   * `mult_iff`：なめらかな添字 2 個の場（対称性、トレース、発散について何も仮定しない）で、二つの Casimir の値が
     ΣY_k² = −(c − 1)(c − 3)、Σ𝒥_k² = −(c + 1)(c + 3) であるもの ⇔ TT テンソルで Cq = cq（c ≠ 0, ±1）。
-  * `schur`：𝒥_k と Y_k に可換な線形作用素は、V_c = {TT, Cq = cq}（c = ±n、n ≥ 3）の上で定数倍。
-  * `selection_rule`：(h, φ) の組に作用する線形作用素が回転と可換なら、V_c ごとに 2 × 2 の数の行列で書ける。c = n と c = −n は混ざらない。
+  * `same_numbers`：c = ±n（n ≥ 3）では、その全体の次元は (n − 2)(n + 2)、つまり多重項一つ分。
+  * `lower_index_none`：添字 0 個・1 個の場（ラプス、シフト、δA^i_0、ゲージ変換のパラメータ）は、この量子数の成分を含まない。
+  * `selection_rule`：(h, φ) の組に作用する線形作用素が回転と可換なら、V_c = {TT, Cq = cq} ごとに 2 × 2 の数の行列で書ける。
+  線形化した Einstein–Yang–Mills の方程式そのものは次のモジュールで扱う。
   表現の分解の一般論（Peter–Weyl、Clebsch–Gordan）は使わない。
 -/
 import CFT.Quantum.TTTensorMultiplicity
@@ -31,7 +34,7 @@ theorem lap_Xd {f : S3 → ℂ} (h : Sm f) (a : Fin 3) (p : S3) : lap (Xd a f) p
   rw [← lapY_eq (h.xd a), e, e, e, l, Xd_add ((Sm.yd (Sm.yd h 0) 0).add (Sm.yd (Sm.yd h 1) 1)) (Sm.yd (Sm.yd h 2) 2),
     Xd_add (Sm.yd (Sm.yd h 0) 0) (Sm.yd (Sm.yd h 1) 1)]
 
-theorem dT_sm {q : T3} (h : ∀ a b, Sm (q a b)) (a b : Fin 3) : Sm (dT q a b) := by
+theorem frame_curl_sm {q : T3} (h : ∀ a b, Sm (q a b)) (a b : Fin 3) : Sm (dT q a b) := by
   have k : ∀ {f g : S3 → ℂ}, Sm f → Sm g → Sm fun p => f p - g p := fun {f g} hf hg => by
     rw [show (fun p => f p - g p) = fun p => f p + (-1) * g p from funext fun p => by ring]
     exact hf.add (hg.cmul (-1))
@@ -206,7 +209,7 @@ theorem mult_iff {c : ℂ} (c0 : c ≠ 0) (c1 : c ≠ 1) (c2 : c ≠ -1) (q : T3
     show Xd k (fun p => (Xd 0 (q 0 b) p + Xd 1 (q 1 b) p) + Xd 2 (q 2 b) p) p = _
     rw [Xd_add (((hs 0 b).xd 0).add ((hs 1 b).xd 1)) ((hs 2 b).xd 2), Xd_add ((hs 0 b).xd 0) ((hs 1 b).xd 1)]
   have dE : ∀ k a b p, Xd k (dT q a b) p + Xd k (dT q b a) p = (2 * c - 6) * Xd k (q a b) p := fun k a b p => by
-    rw [← Xd_add (dT_sm hs a b) (dT_sm hs b a), ← Xd_cmul (2 * c - 6) (hs a b),
+    rw [← Xd_add (frame_curl_sm hs a b) (frame_curl_sm hs b a), ← Xd_cmul (2 * c - 6) (hs a b),
       show (fun p => dT q a b p + dT q b a p) = fun p => (2 * c - 6) * q a b p from funext (F a b)]
   have d0 : ∀ k b p, Xd k (dT q 0 b) p = Xd k (Xd 1 (q 2 b)) p - Xd k (Xd 2 (q 1 b)) p := fun k b p =>
     Xd_diff ((hs 2 b).xd 1) ((hs 1 b).xd 2) k p
@@ -381,49 +384,177 @@ theorem dims {n : ℕ} (hn : 3 ≤ n) {c : ℂ} (hc : c = n ∨ c = -(n : ℂ)) 
       fun h => n1 (neg_injective h)⟩
     rw [e, finrank_minus]
 
+/-- 種類：定理（重、同じ量子数の多重項はちょうど一つ）。c = ±n（n ≥ 3）と同じ Casimir の値をもつ、添字 2 個の
+    なめらかな場の全体は V_c = {TT, Cq = cq} に等しく、その次元は (n − 2)(n + 2)（一つの既約な多重項の次元） -/
+theorem same_numbers {n : ℕ} (hn : 3 ≤ n) {c : ℂ} (hc : c = n ∨ c = -(n : ℂ)) :
+    {q : T3 | (∀ a b, Sm (q a b)) ∧
+      (∀ a b p, Yd 0 (Yd 0 (q a b)) p + Yd 1 (Yd 1 (q a b)) p + Yd 2 (Yd 2 (q a b)) p = -((c - 1) * (c - 3)) * q a b p) ∧
+      ∀ a b p, jd 0 (jd 0 q) a b p + jd 1 (jd 1 q) a b p + jd 2 (jd 2 q) a b p = -((c + 1) * (c + 3)) * q a b p}
+      = (eigC c : Set T3) ∧ finrank ℂ (eigC c) = (n - 2) * (n + 2) := by
+  obtain ⟨-, -, -, -, -, c0, c1, c2⟩ := dims hn hc
+  refine ⟨Set.ext fun q => mult_iff c0 c1 c2 q, ?_⟩
+  obtain ⟨e1, e2, e3⟩ := finrank_eigC hn
+  rcases hc with rfl | rfl
+  · rw [e1, e3]
+  · rw [e2, e3]
+
+/-! ### 背景と、添字 0 個・1 個の場 -/
+
+/-- 種類：定理。背景のゲージ場 A^i = α θ^i（α は S³ の上で定数、α = −(1 + f)）と、背景の計量 δ_ab は、𝒥_k と Y_k で不変 -/
+theorem background_invariant (α : ℂ) (k : Fin 3) :
+    jd k (fun a b _ => if a = b then α else 0) = 0 ∧ yd k (fun a b _ => if a = b then α else 0) = 0 := by
+  have n01 : ¬ (0 : Fin 3) = 1 := by decide
+  have n02 : ¬ (0 : Fin 3) = 2 := by decide
+  have n10 : ¬ (1 : Fin 3) = 0 := by decide
+  have n12 : ¬ (1 : Fin 3) = 2 := by decide
+  have n20 : ¬ (2 : Fin 3) = 0 := by decide
+  have n21 : ¬ (2 : Fin 3) = 1 := by decide
+  refine ⟨funext fun a => funext fun b => funext fun p => ?_, funext fun a => funext fun b => funext fun p => Yd_const _ k p⟩
+  show jd k (fun a b _ => if a = b then α else 0) a b p = 0
+  rw [jd_exp, show Xd k ((fun (a b : Fin 3) (_ : S3) => if a = b then α else 0) a b) p = 0 from Xd_const _ k p]
+  rcases fin3 k with rfl | rfl | rfl <;> rcases fin3 a with rfl | rfl | rfl <;> rcases fin3 b with rfl | rfl | rfl <;>
+    simp only [ec000, ec001, ec002, ec010, ec011, ec012, ec020, ec021, ec022, ec100, ec101, ec102, ec110, ec111, ec112, ec120, ec121, ec122, ec200, ec201, ec202, ec210, ec211, ec212, ec220, ec221, ec222, n01, n02, n10, n12, n20, n21, if_true, if_false] <;> ring
+
+/-- 添字 1 個の場への 𝒥_k（定義）：X_k v_a + 2ε_kad v_d -/
+noncomputable def jv (k : Fin 3) (v : Fin 3 → S3 → ℂ) (a : Fin 3) (p : S3) : ℂ :=
+  Xd k (v a) p + 2 * (ec k a 0 * v 0 p + ec k a 1 * v 1 p + ec k a 2 * v 2 p)
+
+/-- 種類：定理（重）。添字 1 個の場（シフト N^a、ゲージ場の時間成分 δA^i_0、ゲージ変換のパラメータ）と、添字 0 個の場（ラプス）は、
+    重力波の c = ±n（n ≥ 3）と同じ量子数の成分を含まない -/
+theorem lower_index_none {n : ℕ} (hn : 3 ≤ n) {c : ℂ} (hc : c = n ∨ c = -(n : ℂ)) :
+    (∀ v : Fin 3 → S3 → ℂ, (∀ a, Sm (v a)) →
+      (∀ a p, Yd 0 (Yd 0 (v a)) p + Yd 1 (Yd 1 (v a)) p + Yd 2 (Yd 2 (v a)) p = -((c - 1) * (c - 3)) * v a p) →
+      (∀ a p, jv 0 (jv 0 v) a p + jv 1 (jv 1 v) a p + jv 2 (jv 2 v) a p = -((c + 1) * (c + 3)) * v a p) → v = 0) ∧
+    ∀ u : S3 → ℂ, Sm u → (∀ p, Yd 0 (Yd 0 u) p + Yd 1 (Yd 1 u) p + Yd 2 (Yd 2 u) p = -((c - 1) * (c - 3)) * u p) →
+      (∀ p, Xd 0 (Xd 0 u) p + Xd 1 (Xd 1 u) p + Xd 2 (Xd 2 u) p = -((c + 1) * (c + 3)) * u p) → u = 0 := by
+  obtain ⟨-, -, -, -, -, c0, c1, c2⟩ := dims hn hc
+  constructor
+  · intro v hs hY hJ
+    have hl : ∀ a p, lap (v a) p = -((c - 1) * (c - 3)) * v a p := fun a p => by rw [← lapY_eq (hs a), hY]
+    have X : ∀ l k a p, Xd l (jv k v a) p = Xd l (Xd k (v a)) p
+        + 2 * (ec k a 0 * Xd l (v 0) p + ec k a 1 * Xd l (v 1) p + ec k a 2 * Xd l (v 2) p) := fun l k a p => by
+      show Xd l (fun p => Xd k (v a) p + 2 * (ec k a 0 * v 0 p + ec k a 1 * v 1 p + ec k a 2 * v 2 p)) p = _
+      rw [Xd_add ((hs a).xd k) (sm3 (hs 0) (hs 1) (hs 2) _ _ _), Xd3 (hs 0) (hs 1) (hs 2)]
+    have u : ∀ k (w : Fin 3 → S3 → ℂ) a p, jv k w a p
+        = Xd k (w a) p + 2 * (ec k a 0 * w 0 p + ec k a 1 * w 1 p + ec k a 2 * w 2 p) := fun _ _ _ _ => rfl
+    have C0 : ∀ p, jv 0 (jv 0 v) 0 p + jv 1 (jv 1 v) 0 p + jv 2 (jv 2 v) 0 p
+        = lap (v 0) p - 4 * (Xd 1 (v 2) p - Xd 2 (v 1) p) - 8 * v 0 p := fun p => by
+      rw [u 0 (jv 0 v), u 1 (jv 1 v), u 2 (jv 2 v), X, X, X, lap_three]
+      simp only [u, ec000, ec001, ec002, ec010, ec011, ec012, ec020, ec021, ec022, ec100, ec101, ec102, ec110, ec111, ec112, ec120, ec121, ec122, ec200, ec201, ec202, ec210, ec211, ec212, ec220, ec221, ec222]
+      ring
+    have C1 : ∀ p, jv 0 (jv 0 v) 1 p + jv 1 (jv 1 v) 1 p + jv 2 (jv 2 v) 1 p
+        = lap (v 1) p - 4 * (Xd 2 (v 0) p - Xd 0 (v 2) p) - 8 * v 1 p := fun p => by
+      rw [u 0 (jv 0 v), u 1 (jv 1 v), u 2 (jv 2 v), X, X, X, lap_three]
+      simp only [u, ec000, ec001, ec002, ec010, ec011, ec012, ec020, ec021, ec022, ec100, ec101, ec102, ec110, ec111, ec112, ec120, ec121, ec122, ec200, ec201, ec202, ec210, ec211, ec212, ec220, ec221, ec222]
+      ring
+    have C2 : ∀ p, jv 0 (jv 0 v) 2 p + jv 1 (jv 1 v) 2 p + jv 2 (jv 2 v) 2 p
+        = lap (v 2) p - 4 * (Xd 0 (v 1) p - Xd 1 (v 0) p) - 8 * v 2 p := fun p => by
+      rw [u 0 (jv 0 v), u 1 (jv 1 v), u 2 (jv 2 v), X, X, X, lap_three]
+      simp only [u, ec000, ec001, ec002, ec010, ec011, ec012, ec020, ec021, ec022, ec100, ec101, ec102, ec110, ec111, ec112, ec120, ec121, ec122, ec200, ec201, ec202, ec210, ec211, ec212, ec220, ec221, ec222]
+      ring
+    funext a p
+    refine vec_zero c0 c1 c2 hs (fun p => ?_) (fun p => ?_) (fun p => ?_) hl a p
+    · have k := C0 p
+      rw [hJ, hl] at k
+      linear_combination (1 / 4 : ℂ) * k
+    · have k := C1 p
+      rw [hJ, hl] at k
+      linear_combination (1 / 4 : ℂ) * k
+    · have k := C2 p
+      rw [hJ, hl] at k
+      linear_combination (1 / 4 : ℂ) * k
+  · intro u hs hY hX
+    funext p
+    have k1 := hX p
+    rw [← lap_three, ← lapY_eq hs, hY] at k1
+    have k : (8 * c) * u p = 0 := by linear_combination k1
+    exact (mul_eq_zero.mp k).resolve_left (mul_ne_zero (by norm_num) c0)
+
 /-! ### 選択則 -/
 
-/-- 回転と可換な線形作用素（定義）：なめらかな場をなめらかな場に移し、その上で 𝒥_k と Y_k に可換 -/
-structure Equivariant (L : T3 →ₗ[ℂ] T3) : Prop where
-  sm : ∀ q, (∀ a b, Sm (q a b)) → ∀ a b, Sm (L q a b)
-  hJ : ∀ q, (∀ a b, Sm (q a b)) → ∀ k, L (jd k q) = jd k (L q)
-  hY : ∀ q, (∀ a b, Sm (q a b)) → ∀ k, L (yd k q) = yd k (L q)
+/-- 添字 2 個のなめらかな場の空間（定義） -/
+def SmT : Submodule ℂ T3 where
+  carrier := {q | ∀ a b, Sm (q a b)}
+  zero_mem' := fun _ _ => Sm.const 0
+  add_mem' := fun h k a b => (h a b).add (k a b)
+  smul_mem' := fun t _ h a b => (h a b).cmul t
 
-theorem yd_sm {q : T3} (h : ∀ a b, Sm (q a b)) (k a b : Fin 3) : Sm (yd k q a b) := Sm.yd (h a b) k
+/-- なめらかな場の空間の上の 𝒥_k（定義） -/
+noncomputable def jS (k : Fin 3) : SmT →ₗ[ℂ] SmT where
+  toFun q := ⟨jd k q.1, jd_sm q.2 k⟩
+  map_add' q r := Subtype.ext (funext fun a => funext fun b => funext fun p => by
+    show jd k (q.1 + r.1) a b p = jd k q.1 a b p + jd k r.1 a b p
+    rw [jd_exp, jd_exp, jd_exp, show Xd k ((q.1 + r.1) a b) p = Xd k (q.1 a b) p + Xd k (r.1 a b) p from Xd_add (q.2 a b) (r.2 a b) k p]
+    simp only [Pi.add_apply]
+    ring)
+  map_smul' t q := Subtype.ext (funext fun a => funext fun b => funext fun p => by
+    show jd k (t • q.1) a b p = t * jd k q.1 a b p
+    rw [jd_exp, jd_exp, show Xd k ((t • q.1) a b) p = t * Xd k (q.1 a b) p from Xd_cmul t (q.2 a b) k p]
+    simp only [Pi.smul_apply, smul_eq_mul]
+    ring)
+
+/-- なめらかな場の空間の上の Y_k（定義） -/
+noncomputable def yS (k : Fin 3) : SmT →ₗ[ℂ] SmT where
+  toFun q := ⟨yd k q.1, fun a b => Sm.yd (q.2 a b) k⟩
+  map_add' q r := Subtype.ext (funext fun a => funext fun b => funext fun p => Yd_add (q.2 a b) (r.2 a b) k p)
+  map_smul' t q := Subtype.ext (funext fun a => funext fun b => funext fun p => Yd_cmul t (q.2 a b) k p)
+
+/-- 回転と可換な線形作用素（定義）：なめらかな場の空間の上で 𝒥_k と Y_k に可換 -/
+structure Equivariant (L : SmT →ₗ[ℂ] SmT) : Prop where
+  hJ : ∀ k q, L (jS k q) = jS k (L q)
+  hY : ∀ k q, L (yS k q) = yS k (L q)
+
+/-- V_c の元をなめらかな場とみる（定義） -/
+def inc (c : ℂ) : eigC c →ₗ[ℂ] SmT where
+  toFun q := ⟨q.1, q.2.1.sm⟩
+  map_add' _ _ := rfl
+  map_smul' _ _ := rfl
 
 /-- 種類：定理（重）。回転と可換な線形作用素は V_c（c = ±n）を V_c に移し、その上で定数倍 -/
-theorem equivariant_scalar {n : ℕ} (hn : 3 ≤ n) {c : ℂ} (hc : c = n ∨ c = -(n : ℂ)) {L : T3 →ₗ[ℂ] T3} (hL : Equivariant L) :
-    ∃ μ : ℂ, ∀ q ∈ eigC c, L q = μ • q := by
+theorem equivariant_scalar {n : ℕ} (hn : 3 ≤ n) {c : ℂ} (hc : c = n ∨ c = -(n : ℂ)) {L : SmT →ₗ[ℂ] SmT} (hL : Equivariant L) :
+    ∃ μ : ℂ, ∀ q : SmT, q.1 ∈ eigC c → L q = μ • q := by
   obtain ⟨d, N, hd, hN, hf, c0, c1, c2⟩ := dims hn hc
-  have pres : ∀ q ∈ eigC c, L q ∈ eigC c := fun q hq => by
-    obtain ⟨hs, y, j⟩ := (mult_iff c0 c1 c2 q).mpr hq
-    have ey : yd 0 (yd 0 q) + yd 1 (yd 1 q) + yd 2 (yd 2 q) = (-((c - 1) * (c - 3))) • q :=
-      funext fun a => funext fun b => funext fun p => y a b p
-    have ej : jd 0 (jd 0 q) + jd 1 (jd 1 q) + jd 2 (jd 2 q) = (-((c + 1) * (c + 3))) • q :=
-      funext fun a => funext fun b => funext fun p => j a b p
+  have pres : ∀ q : SmT, q.1 ∈ eigC c → (L q).1 ∈ eigC c := fun q hq => by
+    obtain ⟨-, y, j⟩ := (mult_iff c0 c1 c2 q.1).mpr hq
+    have ey : yS 0 (yS 0 q) + yS 1 (yS 1 q) + yS 2 (yS 2 q) = (-((c - 1) * (c - 3))) • q :=
+      Subtype.ext (funext fun a => funext fun b => funext fun p => y a b p)
+    have ej : jS 0 (jS 0 q) + jS 1 (jS 1 q) + jS 2 (jS 2 q) = (-((c + 1) * (c + 3))) • q :=
+      Subtype.ext (funext fun a => funext fun b => funext fun p => j a b p)
     have ky := congrArg L ey
     have kj := congrArg L ej
-    simp only [map_add, map_smul, hL.hY _ (yd_sm hs _), hL.hY _ hs] at ky
-    simp only [map_add, map_smul, hL.hJ _ (jd_sm hs _), hL.hJ _ hs] at kj
-    exact (mult_iff c0 c1 c2 (L q)).mp ⟨hL.sm q hs, fun a b p => congrFun (congrFun (congrFun ky a) b) p,
-      fun a b p => congrFun (congrFun (congrFun kj a) b) p⟩
-  obtain ⟨μ, h⟩ := schur_of hd hN hf (L.restrict pres) (fun k v => Subtype.ext (hL.hJ v.1 v.2.1.sm k))
-    (fun k v => Subtype.ext (hL.hY v.1 v.2.1.sm k))
-  exact ⟨μ, fun q hq => congrArg Subtype.val (h ⟨q, hq⟩)⟩
+    rw [map_add, map_add, map_smul, hL.hY, hL.hY, hL.hY, hL.hY, hL.hY, hL.hY] at ky
+    rw [map_add, map_add, map_smul, hL.hJ, hL.hJ, hL.hJ, hL.hJ, hL.hJ, hL.hJ] at kj
+    exact (mult_iff c0 c1 c2 (L q).1).mp ⟨(L q).2,
+      fun a b p => congrFun (congrFun (congrFun (congrArg Subtype.val ky) a) b) p,
+      fun a b p => congrFun (congrFun (congrFun (congrArg Subtype.val kj) a) b) p⟩
+  let A : End ℂ (eigC c) :=
+    { toFun := fun v => ⟨(L (inc c v)).1, pres _ v.2⟩
+      map_add' := fun u v => Subtype.ext (by
+        show (L (inc c (u + v))).1 = (L (inc c u)).1 + (L (inc c v)).1
+        rw [map_add, map_add]
+        rfl)
+      map_smul' := fun t v => Subtype.ext (by
+        show (L (inc c (t • v))).1 = t • (L (inc c v)).1
+        rw [map_smul, map_smul]
+        rfl) }
+  obtain ⟨μ, h⟩ := schur_of hd hN hf A (fun k v => Subtype.ext (congrArg Subtype.val (hL.hJ k (inc c v))))
+    (fun k v => Subtype.ext (congrArg Subtype.val (hL.hY k (inc c v))))
+  exact ⟨μ, fun q hq => Subtype.ext (congrArg Subtype.val (h ⟨q.1, hq⟩))⟩
 
-/-- 種類：定理（重、混合の選択則）。(重力波, ゲージ場) の組 (q₁, q₂) に線形に作用し、回転と可換な作用素
-    (L₁₁q₁ + L₁₂q₂, L₂₁q₁ + L₂₂q₂) は、V_c（c = n または −n）の上で 2 × 2 の数の行列 M になる：
-    V_c の元 q について (xq, yq) ↦ ((M₀₀x + M₀₁y)q, (M₁₀x + M₁₁y)q)。混合は c（ヘリシティ）ごとで、相手は同じ q だけ -/
-theorem selection_rule {n : ℕ} (hn : 3 ≤ n) {c : ℂ} (hc : c = n ∨ c = -(n : ℂ)) {L : Fin 2 → Fin 2 → T3 →ₗ[ℂ] T3}
+/-- 種類：定理（重、混合の選択則）。(重力波, ゲージ場) の組 (q₀, q₁) に線形に作用し、回転と可換な作用素 (Σ_j L_0j q_j, Σ_j L_1j q_j) は、
+    V_c（c = n または −n）の元の組の上で 2 × 2 の数の行列 M になる。どちらの成分も V_c に戻るので、混合はヘリシティ c ごと -/
+theorem selection_rule {n : ℕ} (hn : 3 ≤ n) {c : ℂ} (hc : c = n ∨ c = -(n : ℂ)) {L : Fin 2 → Fin 2 → SmT →ₗ[ℂ] SmT}
     (hL : ∀ i j, Equivariant (L i j)) :
-    ∃ M : Matrix (Fin 2) (Fin 2) ℂ, ∀ q ∈ eigC c, ∀ x : Fin 2 → ℂ, ∀ i, ∑ j, L i j (x j • q) = (∑ j, M i j * x j) • q := by
+    ∃ M : Matrix (Fin 2) (Fin 2) ℂ, ∀ q : Fin 2 → SmT, (∀ j, (q j).1 ∈ eigC c) →
+      ∀ i, ∑ j, L i j (q j) = ∑ j, M i j • q j ∧ (∑ j, L i j (q j)).1 ∈ eigC c := by
   choose M hM using fun i j => equivariant_scalar hn hc (hL i j)
-  refine ⟨M, fun q hq x i => ?_⟩
-  rw [Finset.sum_smul]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  rw [map_smul, hM i j q hq, smul_smul, mul_comm]
+  refine ⟨M, fun q hq i => ?_⟩
+  have e : ∑ j, L i j (q j) = ∑ j, M i j • q j := Finset.sum_congr rfl fun j _ => hM i j (q j) (hq j)
+  refine ⟨e, ?_⟩
+  rw [e, Fin.sum_univ_two]
+  exact (eigC c).add_mem ((eigC c).smul_mem _ (hq 0)) ((eigC c).smul_mem _ (hq 1))
 
-/-- 種類：定理。c = n と c = −n の空間は 0 しか共有しないので、二つのヘリシティは混ざらない -/
+/-- 種類：定理。c = n と c = −n の空間は 0 しか共有しない（作用素が V_c を V_c に移すことは `selection_rule`） -/
 theorem helicity_disjoint {n : ℕ} (hn : 3 ≤ n) {q : T3} (h1 : q ∈ eigC (n : ℂ)) (h2 : q ∈ eigC (-(n : ℂ))) : q = 0 := by
   have n0 : (n : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
   funext a b p

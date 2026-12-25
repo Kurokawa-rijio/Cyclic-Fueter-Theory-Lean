@@ -7789,7 +7789,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Mini.L_a
 #print axioms CFT.Mini.L_b
 #print axioms CFT.Mixing.lap_Xd
-#print axioms CFT.Mixing.dT_sm
+#print axioms CFT.Mixing.frame_curl_sm
 #print axioms CFT.Mixing.casJ_eq
 #print axioms CFT.Mixing.vec_zero
 #print axioms CFT.Mixing.mult_iff
@@ -7797,7 +7797,9 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Mixing.invariant_top
 #print axioms CFT.Mixing.schur_of
 #print axioms CFT.Mixing.dims
-#print axioms CFT.Mixing.yd_sm
+#print axioms CFT.Mixing.same_numbers
+#print axioms CFT.Mixing.background_invariant
+#print axioms CFT.Mixing.lower_index_none
 #print axioms CFT.Mixing.equivariant_scalar
 #print axioms CFT.Mixing.selection_rule
 #print axioms CFT.Mixing.helicity_disjoint
