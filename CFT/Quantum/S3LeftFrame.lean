@@ -17,7 +17,7 @@ namespace CFT.TTS3
 
 open Quaternion CFT.S3Dirac CFT.S3Op MeasureTheory
 
-attribute [local instance] CFT.S3Op.instMeasS3 CFT.S3Op.instBorelS3
+attribute [local instance] CFT.S3Op.instMeasS3 CFT.S3Op.instBorelS3 CFT.S3Op.instDivS3 CFT.S3Op.instInvS3
 
 /-! ### 左からの回転 -/
 
@@ -219,7 +219,7 @@ theorem hm_right : hm.IsMulRightInvariant := by
     have k2 : ((Measure.haarScalarFactor (Measure.map (· * g) hm) hm : NNReal) : ENNReal) * hm Set.univ = 1 * hm Set.univ := by
       rw [one_mul]
       exact k1.symm
-    exact (ENNReal.mul_left_inj u0 u1).mp k2
+    exact (ENNReal.mul_eq_mul_right u0 u1).mp k2
   have c2 : Measure.haarScalarFactor (Measure.map (· * g) hm) hm = 1 := ENNReal.coe_eq_one.mp c1
   rw [c2, one_smul] at k
   exact k
@@ -298,7 +298,7 @@ theorem zero_of_moment {ψ : S3 → ℂ} (hψ : Sm ψ) (N : ℕ) (hl : ∀ p, la
       rw [z, lap_const]
     rw [e1, mean_cmul, zero_mul] at t
     rw [Nat.cast_zero, zero_mul, sub_zero]
-    linear_combination -t
+    linear_combination t
   have step1 : mean (fun p => ln u p ^ 1 * ψ p) = 0 := by
     refine use 1 ?_
     have t := ib (fun p => ln u p ^ 1) (hs.pow 1)
@@ -307,7 +307,7 @@ theorem zero_of_moment {ψ : S3 → ℂ} (hψ : Sm ψ) (N : ℕ) (hl : ∀ p, la
       rw [z, lap_ln, pow_one, mul_assoc]
     rw [e1, mean_cmul] at t
     rw [Nat.cast_one]
-    linear_combination -t
+    linear_combination t
   have step : ∀ n : ℕ, mean (fun p => ln u p ^ n * ψ p) = 0 → mean (fun p => ln u p ^ (n + 2) * ψ p) = 0 := by
     intro n hn
     refine use (n + 2) ?_
@@ -321,7 +321,7 @@ theorem zero_of_moment {ψ : S3 → ℂ} (hψ : Sm ψ) (N : ℕ) (hl : ∀ p, la
     rw [e1, mean_add (Sm.cmul _ ((hs.pow (n + 2)).mul hψ)).continuous (Sm.cmul _ ((hs.pow n).mul hψ)).continuous,
       mean_cmul, mean_cmul, hn, mul_zero, add_zero] at t
     push_cast
-    linear_combination -t
+    linear_combination t
   have both : ∀ n : ℕ, mean (fun p => ln u p ^ n * ψ p) = 0 ∧ mean (fun p => ln u p ^ (n + 1) * ψ p) = 0 := by
     intro n
     induction n with
@@ -387,10 +387,8 @@ theorem mean_ln_mono {f : S3 → ℂ} (hf : Sm f) (u : ℍ[ℝ]) : ∀ (N a b c 
         = fun p => ((x * (ln u p ^ N * (mono (a + 1) b c d p * f p)) + y * (ln u p ^ N * (mono a (b + 1) c d p * f p)))
           + x' * (ln u p ^ N * (mono a b (c + 1) d p * f p))) + y' * (ln u p ^ N * (mono a b c (d + 1) p * f p)) := funext fun p => by
       rw [pow_succ]
-      conv_lhs => rw [hu p]
-      rw [← hu p]
       unfold mono
-      ring
+      linear_combination (ln u p ^ N * (zf p ^ a * wf p ^ b * bar zf p ^ c * bar wf p ^ d * f p)) * hu p
     rw [e, mean_add (((Sm.cmul x (co _ _ _ _)).add (Sm.cmul y (co _ _ _ _))).add (Sm.cmul x' (co _ _ _ _))).continuous
         (Sm.cmul y' (co _ _ _ _)).continuous,
       mean_add ((Sm.cmul x (co _ _ _ _)).add (Sm.cmul y (co _ _ _ _))).continuous (Sm.cmul x' (co _ _ _ _)).continuous,
@@ -462,11 +460,11 @@ theorem Y2_zw (p : S3) : Yd 2 zf p = Complex.I * zf p ∧ Yd 2 wf p = Complex.I 
   · rw [ez, Yd_lc (s1 _) (s1 _), Yd_cof, Yd_cof]
     simp only [cof_eq]
     simp [e]
-    linear_combination (-((p : ℍ[ℝ]).imK : ℂ)) * hI
+    linear_combination ((p : ℍ[ℝ]).imK : ℂ) * hI
   · rw [ew, Yd_lc (s1 _) (s1 _), Yd_cof, Yd_cof]
     simp only [cof_eq]
     simp [e]
-    linear_combination (-((p : ℍ[ℝ]).imJ : ℂ)) * hI
+    linear_combination ((p : ℍ[ℝ]).imJ : ℂ) * hI
 
 /-- 種類：定理。単項式の重み：X₃ は i(a − b − c + d)、Y₃ は i(a + b − c − d) -/
 theorem mono_weight (a b c d : ℕ) (p : S3) :
@@ -536,6 +534,6 @@ theorem zero_of_weight {f : S3 → ℂ} (hf : Sm f) (N : ℕ) (α : ℂ) (hl : �
   have ab0 : 2 * (a + b) = 0 := Nat.cast_eq_zero.mp ab
   obtain rfl : a = 0 := by omega
   obtain rfl : b = 0 := by omega
-  exact hne (h c d (by omega) (by push_cast at x; linear_combination x))
+  exact hne (h c d (by omega) (by push_cast at x; linear_combination -x))
 
 end CFT.TTS3
