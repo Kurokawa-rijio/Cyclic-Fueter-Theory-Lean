@@ -146,6 +146,7 @@ import CFT.Foundations.SmoothFunctionRationalAlgebra
 import CFT.Foundations.SmoothOnOpenSet
 import CFT.Foundations.SpecialRelativityLaws
 import CFT.Foundations.SphereHyperboloidDuality
+import CFT.Foundations.TrigFunctionField
 import CFT.Foundations.VariationMethod
 import CFT.Foundations.VariationalFundamentalLemma
 import CFT.Foundations.VariationalMulticomponent
@@ -3178,6 +3179,28 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.RootDuality.hemisphere_deriv
 #print axioms CFT.RootDuality.hemisphere_conformal
 #print axioms CFT.RootDuality.equator_at_infinity
+#print axioms CFT.TrigField.phi_fst
+#print axioms CFT.TrigField.phi_snd
+#print axioms CFT.TrigField.phi_unit
+#print axioms CFT.TrigField.Phi_map
+#print axioms CFT.TrigField.Phi_fst
+#print axioms CFT.TrigField.ext_map
+#print axioms CFT.TrigField.eq_zero_of_map
+#print axioms CFT.TrigField.del_X
+#print axioms CFT.TrigField.del_C
+#print axioms CFT.TrigField.del_comm
+#print axioms CFT.TrigField.d_comm
+#print axioms CFT.TrigField.E_ne
+#print axioms CFT.TrigField.d_cst
+#print axioms CFT.TrigField.d_E
+#print axioms CFT.TrigField.d_Einv
+#print axioms CFT.TrigField.d_co
+#print axioms CFT.TrigField.d_si
+#print axioms CFT.TrigField.si_sq_add_co_sq
+#print axioms CFT.TrigField.si_ne
+#print axioms CFT.TrigField.co_ne
+#print axioms CFT.TrigField.cap_sphD
+#print axioms CFT.TrigField.neck_sphD
 #print axioms CFT.Variation.hasVariation_iff
 #print axioms CFT.Variation.varDeriv_eq
 #print axioms CFT.Variation.hasVariation_varDeriv
