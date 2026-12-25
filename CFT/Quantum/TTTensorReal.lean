@@ -325,10 +325,7 @@ theorem dT_symm {q r : T3} (hq : IsTT q) (hr : IsTT r) : pr (dT q) r = pr q (dT 
   have r1 : ∀ b, mean (fun p => q 1 b p * bar (dT r 1 b) p) = M 2 1 0 b - M 0 1 2 b := fun b => R 2 0 1 b
   have r2 : ∀ b, mean (fun p => q 2 b p * bar (dT r 2 b) p) = M 0 2 1 b - M 1 2 0 b := fun b => R 0 1 2 b
   unfold pr
-  rw [Fin.sum_univ_three, Fin.sum_univ_three, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib,
-    ← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun b _ => ?_
-  rw [l0, l1, l2, r0, r1, r2]
+  simp only [Fin.sum_univ_three, l0, l1, l2, r0, r1, r2]
   ring
 
 /-- 種類：定理。固有値（実数）の違う TT の固有テンソルは直交する -/
