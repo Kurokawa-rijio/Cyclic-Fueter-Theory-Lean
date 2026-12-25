@@ -57,10 +57,10 @@ set_option maxHeartbeats 0
 /-- E_j の有理関数の体（定義） -/
 abbrev K := FractionRing CFT.TrigField.P
 
-theorem dWpot : -1 = -deriv (fun W : ℝ => W * (1 - W ^ 2)) 0 := by
-  have h : HasDerivAt (fun W : ℝ => W * (1 - W ^ 2)) (1 * (1 - 0 ^ 2) + 0 * -((2 : ℕ) * 0 ^ (2 - 1))) 0 :=
-    (hasDerivAt_id' (0 : ℝ)).mul ((hasDerivAt_pow 2 (0 : ℝ)).const_sub 1)
-  rw [h.deriv]; norm_num
+theorem dWpot : (-1 : ℝ) = -deriv (fun W : ℝ => W * (1 - W ^ 2)) 0 := by
+  have h := (hasDerivAt_id' (0 : ℝ)).mul ((hasDerivAt_pow 2 (0 : ℝ)).const_sub 1)
+  have h2 : deriv (fun W : ℝ => W * (1 - W ^ 2)) 0 = _ := h.deriv
+  rw [h2]; norm_num
 
 theorem mg1 : 4 * Real.pi * (49 / 120) * ((1 / 5 - (1 / 7) ^ 2 / (1 / 5)) / (4 * Real.pi * (1 / 5) ^ 2)) = 1 := by
   have := Real.pi_ne_zero
@@ -94,6 +94,8 @@ theorem ray0 : CFT.NeckOptics.IsRay 1 1 (fun _ => 0) (fun _ => 0) (fun _ => 0) S
 noncomputable def om : CFT.SphereVar.V 4 := EuclideanSpace.single 0 1
 noncomputable def v1 : CFT.SphereVar.V 4 := EuclideanSpace.single 1 1
 theorem om1 : ‖om‖ = 1 := by simp [om]
+noncomputable def onb : OrthonormalBasis (Fin 3) ℝ ↥(Submodule.span ℝ {om})ᗮ :=
+  (stdOrthonormalBasis ℝ ↥(Submodule.span ℝ {om})ᗮ).reindex (finCongr (CFT.SphereVar.finrank_perp om1))
 theorem ip0 : CFT.SphereVar.ip om v1 = 0 := by simp [CFT.SphereVar.ip, om, v1]
 /-- 1 次の調和多項式 x₀（定義） -/
 noncomputable def f1 : CFT.SphereVar.V 4 → ℝ := CFT.SphereVar.ip om
@@ -114,18 +116,20 @@ noncomputable def fq : CFT.SphereVar.V 10 → ℝ := CFT.SphereVar.quad tA
 theorem fq_mem : fq ∈ CFT.SphereVar.harm2 10 := (CFT.SphereVar.mem_harm2 fq).2 (CFT.SphereVar.harm_quad tA_tr)
 
 theorem mF : ContDiffOn ℝ 2 (CFT.CapLinear.modeF 1 1 1) CFT.CapLinear.capDom := by
-  unfold CFT.CapLinear.modeF
-  exact ContDiff.contDiffOn (by fun_prop)
+  obtain ⟨h1, -, -⟩ := CFT.CapLinear.mode_partials 1 1 1
+  exact h1.contDiffOn
 theorem mW : ContDiffOn ℝ 2 (CFT.CapLinear.modeW 1 1) CFT.CapLinear.capDom := by
-  unfold CFT.CapLinear.modeW
-  exact ContDiff.contDiffOn (by fun_prop)
+  obtain ⟨-, h2, -⟩ := CFT.CapLinear.mode_partials 1 1 1
+  exact h2.contDiffOn
 theorem cdom : ((0, 1) : ℝ × ℝ) ∈ CFT.CapLinear.capDom :=
   ⟨⟨by linarith [Real.pi_pos], by positivity⟩, one_pos, CFT.HypothesisType.one_lt_pi⟩
 
 /-- 帽子の角 χ = 2 arctan s（定義） -/
 noncomputable def capPf (s : ℝ) : ℝ := 2 * Real.arctan s
 theorem capI {s : ℝ} (hs : 0 < s) : capPf s ∈ Set.Ioo 0 Real.pi := by
-  have h1 := Real.arctan_pos.mpr hs
+  have h1 : 0 < Real.arctan s := by
+    have := Real.arctan_strictMono hs
+    rwa [Real.arctan_zero] at this
   have h2 := Real.arctan_lt_pi_div_two s
   exact ⟨by unfold capPf; linarith, by unfold capPf; linarith⟩
 theorem capR {s : ℝ} (hs : 0 < s) : Real.sin (capPf s) ≠ 0 :=
@@ -236,7 +240,7 @@ theorem nv_Assembly_fdt_coth : hyp% CFT.Assembly.fdt_coth := by
     norm_num [CFT.FixThermo.hω, Fin.sum_univ_two]
   have h2 : CFT.FixThermo.gω ![0, 1] 1 (fun _ _ => 1) 1 = Real.exp (-1) := by
     norm_num [CFT.FixThermo.gω, Fin.sum_univ_two]
-  have h3 : Real.exp (-1) < 1 := Real.exp_lt_one (by norm_num)
+  have h3 : Real.exp (-1) < 1 := (Real.exp_strictMono (show (-1 : ℝ) < 0 by norm_num)).trans_eq Real.exp_zero
   exact ⟨2, ![0, 1], 1, fun _ _ => 1, 1, by rw [h1, h2]; exact (sub_pos.mpr h3).ne',
     (Real.sinh_pos_iff.mpr (by norm_num)).ne', by rw [h1]; exact one_ne_zero,
     by rw [one_mul]; exact (sub_pos.mpr h3).ne', trivial⟩
@@ -351,7 +355,7 @@ theorem nv_SphereVar_x10b_headline : hyp% CFT.SphereVar.x10b_headline := by
   nonvac_split
   · exact ⟨3, le_rfl, 1, f1, h1, om, v1, v1, om1, ip0, ip0, trivial⟩
   · exact ⟨3, le_rfl, 1, f1, h1, om, v1, v1, om1, ip0, ip0, 1, trivial⟩
-  · exact ⟨3, le_rfl, 1, f1, h1, om, om1, b, trivial⟩
+  · exact ⟨3, le_rfl, 1, f1, h1, om, om1, onb, trivial⟩
   · exact ⟨3, le_rfl, 1, f1, h1, 1, trivial⟩
   · exact ⟨3, le_rfl, 1, f1, h1, 1, le_rfl, trivial⟩
   · exact ⟨3, le_rfl, 1, f1, h1, 1, ⟨om, om1, f1om⟩, trivial⟩
@@ -418,7 +422,8 @@ theorem nv_TwistDirac_twist_cap_localization : hyp% CFT.TwistDirac.twist_cap_loc
     fun _ _ => by norm_num, fun _ _ => by norm_num, 1 / 2, 5 / 2, by norm_num, by norm_num, trivial⟩
 
 theorem nv_TwistDirac_Dumbbell_dumbbell_zero_modes : hyp% CFT.TwistDirac.Dumbbell.dumbbell_zero_modes := by
-  exact ⟨1, 1, by norm_num, by norm_num, fun _ => 1, fun _ => 1, fun _ _ => differentiableAt_const _, fun _ _ => differentiableAt_const _,
+  nonvac_split
+  · exact ⟨1, 1, by norm_num, by norm_num, fun _ => 1, fun _ => 1, fun _ _ => differentiableAt_const _, fun _ _ => differentiableAt_const _,
     1, ⟨one_pos, CFT.HypothesisType.one_lt_pi_half.le⟩, Real.pi / 2 + 1, ⟨le_rfl, by linarith [Real.pi_pos]⟩, trivial⟩
 
 theorem nv_BridgeTwist_chi_deriv : hyp% CFT.BridgeTwist.chi_deriv := by
