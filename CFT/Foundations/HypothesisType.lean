@@ -132,7 +132,7 @@ def propTac : TermElabM Syntax :=
 
 /-- 一つのタクティクで閉じる。閉じなければ失敗する -/
 def close (g : MVarId) (tac : Syntax) : TacticM Unit := do
-  let gs ← Tactic.withoutRecover <| Term.withoutErrToSorry <| Tactic.run g (evalTactic tac)
+  let gs ← Term.withoutErrToSorry <| Tactic.run g (Tactic.withoutRecover (evalTactic tac))
   unless gs.isEmpty do throwError "left"
 
 /-- ∃ の列を開き、変数をメタ変数に、仮定をゴールにする -/
@@ -163,9 +163,10 @@ def useEqs (ps : Array MVarId) : TacticM Unit := do
     let t := (← instantiateMVars (← q.getType)).consumeMData
     if t.isAppOfArity ``Eq 3 then
       for (x, e) in [(t.appFn!.appArg!, t.appArg!), (t.appArg!, t.appFn!.appArg!)] do
-        if x.isMVar && !(← x.mvarId!.isAssigned) then
-          let e ← instantiateMVars e
-          unless (e.findMVar? (· == x.mvarId!)).isSome do x.mvarId!.assign e
+        if x.isMVar then
+          unless ← x.mvarId!.isAssigned do
+            let e ← instantiateMVars e
+            unless (e.findMVar? (· == x.mvarId!)).isSome do x.mvarId!.assign e
 
 /-- 下限・結合定数の関係・微分の仮定から値を決める -/
 def useMore (ps : Array MVarId) : TacticM Unit := do
@@ -174,8 +175,9 @@ def useMore (ps : Array MVarId) : TacticM Unit := do
     -- 自然数の下限 e ≤ ?n
     if t.isAppOfArity ``LE.le 4 then
       let x := t.appArg!
-      if x.isMVar && (← isDefEq (← inferType x) (mkConst ``Nat)) then
-        unless ← x.mvarId!.isAssigned do x.mvarId!.assign t.appFn!.appArg!
+      if x.isMVar then
+        if ← isDefEq (← inferType x) (mkConst ``Nat) then
+          unless ← x.mvarId!.isAssigned do x.mvarId!.assign t.appFn!.appArg!
     -- l² = 4πG/g² は G について解く
     if t.isAppOfArity ``Eq 3 then
       let l2 := t.appFn!.appArg!
