@@ -641,6 +641,7 @@ import CFT.Quantum.StationaryPhaseConditions
 import CFT.Quantum.SuperpositionNoGo
 import CFT.Quantum.TTTensorMultiplicity
 import CFT.Quantum.TTTensorSpectrum
+import CFT.Quantum.TensorPerturbation
 import CFT.Quantum.ThetaZeroConsequences
 import CFT.Quantum.ThetaZeroDefinition
 import CFT.Quantum.TolmanEhrenfestComponentForm

@@ -153,7 +153,8 @@ def lapL (P : Fin 6 → R) (D : Fin 4 → Fin 6 → R) (DD : Fin 4 → Fin 4 →
 
 /-! ### 表 -/
 
-@[frame_ein] theorem st_v0 (R : Type*) [CommRing R] :
+@[frame_ein]
+theorem st_v0 (R : Type*) [CommRing R] :
     (((st 0 0 0 : ℤ) : R) = 0) ∧
     (((st 0 0 1 : ℤ) : R) = 0) ∧
     (((st 0 0 2 : ℤ) : R) = 0) ∧
@@ -187,7 +188,8 @@ def lapL (P : Fin 6 → R) (D : Fin 4 → Fin 6 → R) (DD : Fin 4 → Fin 4 →
     (congrArg (Int.cast : ℤ → R) (by decide : st 0 3 2 = 0)).trans (by norm_num),
     (congrArg (Int.cast : ℤ → R) (by decide : st 0 3 3 = 0)).trans (by norm_num)⟩
 
-@[frame_ein] theorem st_v1 (R : Type*) [CommRing R] :
+@[frame_ein]
+theorem st_v1 (R : Type*) [CommRing R] :
     (((st 1 0 0 : ℤ) : R) = 0) ∧
     (((st 1 0 1 : ℤ) : R) = 0) ∧
     (((st 1 0 2 : ℤ) : R) = 0) ∧
@@ -221,7 +223,8 @@ def lapL (P : Fin 6 → R) (D : Fin 4 → Fin 6 → R) (DD : Fin 4 → Fin 4 →
     (congrArg (Int.cast : ℤ → R) (by decide : st 1 3 2 = 2)).trans (by norm_num),
     (congrArg (Int.cast : ℤ → R) (by decide : st 1 3 3 = 0)).trans (by norm_num)⟩
 
-@[frame_ein] theorem st_v2 (R : Type*) [CommRing R] :
+@[frame_ein]
+theorem st_v2 (R : Type*) [CommRing R] :
     (((st 2 0 0 : ℤ) : R) = 0) ∧
     (((st 2 0 1 : ℤ) : R) = 0) ∧
     (((st 2 0 2 : ℤ) : R) = 0) ∧
@@ -255,7 +258,8 @@ def lapL (P : Fin 6 → R) (D : Fin 4 → Fin 6 → R) (DD : Fin 4 → Fin 4 →
     (congrArg (Int.cast : ℤ → R) (by decide : st 2 3 2 = 0)).trans (by norm_num),
     (congrArg (Int.cast : ℤ → R) (by decide : st 2 3 3 = 0)).trans (by norm_num)⟩
 
-@[frame_ein] theorem st_v3 (R : Type*) [CommRing R] :
+@[frame_ein]
+theorem st_v3 (R : Type*) [CommRing R] :
     (((st 3 0 0 : ℤ) : R) = 0) ∧
     (((st 3 0 1 : ℤ) : R) = 0) ∧
     (((st 3 0 2 : ℤ) : R) = 0) ∧
@@ -289,7 +293,8 @@ def lapL (P : Fin 6 → R) (D : Fin 4 → Fin 6 → R) (DD : Fin 4 → Fin 4 →
     (congrArg (Int.cast : ℤ → R) (by decide : st 3 3 2 = 0)).trans (by norm_num),
     (congrArg (Int.cast : ℤ → R) (by decide : st 3 3 3 = 0)).trans (by norm_num)⟩
 
-@[frame_ein] theorem mm_v (R : Type*) [CommRing R] :
+@[frame_ein]
+theorem mm_v (R : Type*) [CommRing R] :
     (((mm 0 0 : ℤ) : R) = -1) ∧
     (((mm 0 1 : ℤ) : R) = 0) ∧
     (((mm 0 2 : ℤ) : R) = 0) ∧
@@ -323,7 +328,8 @@ def lapL (P : Fin 6 → R) (D : Fin 4 → Fin 6 → R) (DD : Fin 4 → Fin 4 →
     (congrArg (Int.cast : ℤ → R) (by decide : mm 3 2 = 0)).trans (by norm_num),
     (congrArg (Int.cast : ℤ → R) (by decide : mm 3 3 = 1)).trans (by norm_num)⟩
 
-@[frame_ein] theorem tz_v (R : Type*) [CommRing R] :
+@[frame_ein]
+theorem tz_v (R : Type*) [CommRing R] :
     (((tz 0 : ℤ) : R) = 1) ∧
     (((tz 1 : ℤ) : R) = 0) ∧
     (((tz 2 : ℤ) : R) = 0) ∧
@@ -333,7 +339,8 @@ def lapL (P : Fin 6 → R) (D : Fin 4 → Fin 6 → R) (DD : Fin 4 → Fin 4 →
     (congrArg (Int.cast : ℤ → R) (by decide : tz 2 = 0)).trans (by norm_num),
     (congrArg (Int.cast : ℤ → R) (by decide : tz 3 = 0)).trans (by norm_num)⟩
 
-@[frame_ein] theorem sy_v (p : Fin 6 → R) :
+@[frame_ein]
+theorem sy_v (p : Fin 6 → R) :
     sy p 0 0 = 0 ∧
     sy p 0 1 = 0 ∧
     sy p 0 2 = 0 ∧
@@ -352,7 +359,8 @@ def lapL (P : Fin 6 → R) (D : Fin 4 → Fin 6 → R) (DD : Fin 4 → Fin 4 →
     sy p 3 3 = p 5 :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-@[frame_ein] theorem lapL_v (P : Fin 6 → R) (D : Fin 4 → Fin 6 → R) (DD : Fin 4 → Fin 4 → Fin 6 → R) :
+@[frame_ein]
+theorem lapL_v (P : Fin 6 → R) (D : Fin 4 → Fin 6 → R) (DD : Fin 4 → Fin 4 → Fin 6 → R) :
     lapL P D DD 0 = DD 1 1 0 + DD 2 2 0 + DD 3 3 0 - 4 * (D 2 2 - D 3 1) - 6 * P 0 ∧
     lapL P D DD 1 = DD 1 1 1 + DD 2 2 1 + DD 3 3 1 - 4 * (D 2 4 - D 3 3) - 6 * P 1 ∧
     lapL P D DD 2 = DD 1 1 2 + DD 2 2 2 + DD 3 3 2 - 4 * (D 2 5 - D 3 4) - 6 * P 2 ∧
@@ -367,11 +375,15 @@ variable {U Ui U1 U2 e hf : R} {P : Fin 6 → R} {D : Fin 4 → Fin 6 → R} {DD
 
 local notation "PJ" => pj U Ui U1 U2 e P D DD
 
-@[frame_ein] theorem pj_gi (i j : Fin 4) : (PJ).gi i j = Ui * ((mm i j : R) - e * sy P i j) := rfl
-@[frame_ein] theorem pj_g (i j : Fin 4) : (PJ).g i j = U * ((mm i j : R) + e * sy P i j) := rfl
-@[frame_ein] theorem pj_dg (k i j : Fin 4) :
+@[frame_ein]
+theorem pj_gi (i j : Fin 4) : (PJ).gi i j = Ui * ((mm i j : R) - e * sy P i j) := rfl
+@[frame_ein]
+theorem pj_g (i j : Fin 4) : (PJ).g i j = U * ((mm i j : R) + e * sy P i j) := rfl
+@[frame_ein]
+theorem pj_dg (k i j : Fin 4) :
     (PJ).dg k i j = (tz k : R) * U1 * (mm i j : R) + e * ((tz k : R) * U1 * sy P i j + U * sy (D k) i j) := rfl
-@[frame_ein] theorem pj_ddg (k l i j : Fin 4) :
+@[frame_ein]
+theorem pj_ddg (k l i j : Fin 4) :
     (PJ).ddg k l i j = (tz k : R) * (tz l : R) * U2 * (mm i j : R)
       + e * ((tz k : R) * (tz l : R) * U2 * sy P i j + (tz k : R) * U1 * sy (D l) i j + (tz l : R) * U1 * sy (D k) i j
         + U * sy (DD k l) i j) := rfl
@@ -384,9 +396,66 @@ local macro "fr_calc" d:ident "using" t:term : tactic =>
 
 section tables
 
+/-- 種類：定理。`pj` の gi は g の逆行列（e² = 0 のもと） -/
+theorem pj_inv0 [c : Ctx U Ui e hf] :
+    ∑ k, (PJ).g 0 k * (PJ).gi k 0 = 1 ∧
+    ∑ k, (PJ).g 0 k * (PJ).gi k 1 = 0 ∧
+    ∑ k, (PJ).g 0 k * (PJ).gi k 2 = 0 ∧
+    ∑ k, (PJ).g 0 k * (PJ).gi k 3 = 0 := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · simp only [Fin.sum_univ_four, frame_ein] <;> linear_combination ((1) * c.hU)
+  · simp only [Fin.sum_univ_four, frame_ein] <;> linear_combination ((0 : R) * c.hU)
+  · simp only [Fin.sum_univ_four, frame_ein] <;> linear_combination ((0 : R) * c.hU)
+  · simp only [Fin.sum_univ_four, frame_ein] <;> linear_combination ((0 : R) * c.hU)
+
+theorem pj_inv1 [c : Ctx U Ui e hf] :
+    ∑ k, (PJ).g 1 k * (PJ).gi k 0 = 0 ∧
+    ∑ k, (PJ).g 1 k * (PJ).gi k 1 = 1 ∧
+    ∑ k, (PJ).g 1 k * (PJ).gi k 2 = 0 ∧
+    ∑ k, (PJ).g 1 k * (PJ).gi k 3 = 0 := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · simp only [Fin.sum_univ_four, frame_ein] <;> linear_combination ((0 : R) * c.hU)
+  · simp only [Fin.sum_univ_four, frame_ein] <;> linear_combination ((1) * c.hU + (-P 0 * P 0 * U * Ui - P 1 * P 1 * U * Ui - P 2 * P 2 * U * Ui) * c.he)
+  · simp only [Fin.sum_univ_four, frame_ein] <;> linear_combination ((-P 0 * P 1 * U * Ui - P 1 * P 3 * U * Ui - P 2 * P 4 * U * Ui) * c.he)
+  · simp only [Fin.sum_univ_four, frame_ein] <;> linear_combination ((-P 0 * P 2 * U * Ui - P 1 * P 4 * U * Ui - P 2 * P 5 * U * Ui) * c.he)
+
+theorem pj_inv2 [c : Ctx U Ui e hf] :
+    ∑ k, (PJ).g 2 k * (PJ).gi k 0 = 0 ∧
+    ∑ k, (PJ).g 2 k * (PJ).gi k 1 = 0 ∧
+    ∑ k, (PJ).g 2 k * (PJ).gi k 2 = 1 ∧
+    ∑ k, (PJ).g 2 k * (PJ).gi k 3 = 0 := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · simp only [Fin.sum_univ_four, frame_ein] <;> linear_combination ((0 : R) * c.hU)
+  · simp only [Fin.sum_univ_four, frame_ein] <;> linear_combination ((-P 0 * P 1 * U * Ui - P 1 * P 3 * U * Ui - P 2 * P 4 * U * Ui) * c.he)
+  · simp only [Fin.sum_univ_four, frame_ein] <;> linear_combination ((1) * c.hU + (-P 1 * P 1 * U * Ui - P 3 * P 3 * U * Ui - P 4 * P 4 * U * Ui) * c.he)
+  · simp only [Fin.sum_univ_four, frame_ein] <;> linear_combination ((-P 1 * P 2 * U * Ui - P 3 * P 4 * U * Ui - P 4 * P 5 * U * Ui) * c.he)
+
+theorem pj_inv3 [c : Ctx U Ui e hf] :
+    ∑ k, (PJ).g 3 k * (PJ).gi k 0 = 0 ∧
+    ∑ k, (PJ).g 3 k * (PJ).gi k 1 = 0 ∧
+    ∑ k, (PJ).g 3 k * (PJ).gi k 2 = 0 ∧
+    ∑ k, (PJ).g 3 k * (PJ).gi k 3 = 1 := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · simp only [Fin.sum_univ_four, frame_ein] <;> linear_combination ((0 : R) * c.hU)
+  · simp only [Fin.sum_univ_four, frame_ein] <;> linear_combination ((-P 0 * P 2 * U * Ui - P 1 * P 4 * U * Ui - P 2 * P 5 * U * Ui) * c.he)
+  · simp only [Fin.sum_univ_four, frame_ein] <;> linear_combination ((-P 1 * P 2 * U * Ui - P 3 * P 4 * U * Ui - P 4 * P 5 * U * Ui) * c.he)
+  · simp only [Fin.sum_univ_four, frame_ein] <;> linear_combination ((1) * c.hU + (-P 2 * P 2 * U * Ui - P 4 * P 4 * U * Ui - P 5 * P 5 * U * Ui) * c.he)
+
+/-- 種類：定理。Σ_k g_ik g^kj = δ_ij -/
+theorem pj_inv [c : Ctx U Ui e hf] (i j : Fin 4) : ∑ k, (PJ).g i k * (PJ).gi k j = if i = j then 1 else 0 := by
+  obtain ⟨a0, a1, a2, a3⟩ := pj_inv0 (U1 := U1) (U2 := U2) (P := P) (D := D) (DD := DD) (c := c)
+  obtain ⟨b0, b1, b2, b3⟩ := pj_inv1 (U1 := U1) (U2 := U2) (P := P) (D := D) (DD := DD) (c := c)
+  obtain ⟨c0, c1, c2, c3⟩ := pj_inv2 (U1 := U1) (U2 := U2) (P := P) (D := D) (DD := DD) (c := c)
+  obtain ⟨d0, d1, d2, d3⟩ := pj_inv3 (U1 := U1) (U2 := U2) (P := P) (D := D) (DD := DD) (c := c)
+  rcases fin4 i with rfl | rfl | rfl | rfl <;> rcases fin4 j with rfl | rfl | rfl | rfl <;>
+    first
+    | exact a0 | exact a1 | exact a2 | exact a3 | exact b0 | exact b1 | exact b2 | exact b3
+    | exact c0 | exact c1 | exact c2 | exact c3 | exact d0 | exact d1 | exact d2 | exact d3
+
 /-! Koszul の公式の値 -/
 
-@[frame_ein] theorem low_v00 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem low_v00 [c : Ctx U Ui e hf] :
     low hf PJ 0 0 0 = -U1 * hf ∧
     low hf PJ 0 0 1 = 0 ∧
     low hf PJ 0 0 2 = 0 ∧
@@ -397,7 +466,8 @@ section tables
   · fr_calc low using (0 : R) * c.hU
   · fr_calc low using (0 : R) * c.hU
 
-@[frame_ein] theorem low_v01 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem low_v01 [c : Ctx U Ui e hf] :
     low hf PJ 0 1 0 = 0 ∧
     low hf PJ 0 1 1 = -D 0 0 * U * e * hf - P 0 * U1 * e * hf - U1 * hf ∧
     low hf PJ 0 1 2 = -D 0 1 * U * e * hf - P 1 * U1 * e * hf ∧
@@ -408,7 +478,8 @@ section tables
   · fr_calc low using (0 : R) * c.hU
   · fr_calc low using (0 : R) * c.hU
 
-@[frame_ein] theorem low_v02 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem low_v02 [c : Ctx U Ui e hf] :
     low hf PJ 0 2 0 = 0 ∧
     low hf PJ 0 2 1 = -D 0 1 * U * e * hf - P 1 * U1 * e * hf ∧
     low hf PJ 0 2 2 = -D 0 3 * U * e * hf - P 3 * U1 * e * hf - U1 * hf ∧
@@ -419,7 +490,8 @@ section tables
   · fr_calc low using (0 : R) * c.hU
   · fr_calc low using (0 : R) * c.hU
 
-@[frame_ein] theorem low_v03 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem low_v03 [c : Ctx U Ui e hf] :
     low hf PJ 0 3 0 = 0 ∧
     low hf PJ 0 3 1 = -D 0 2 * U * e * hf - P 2 * U1 * e * hf ∧
     low hf PJ 0 3 2 = -D 0 4 * U * e * hf - P 4 * U1 * e * hf ∧
@@ -430,7 +502,8 @@ section tables
   · fr_calc low using (0 : R) * c.hU
   · fr_calc low using (0 : R) * c.hU
 
-@[frame_ein] theorem low_v10 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem low_v10 [c : Ctx U Ui e hf] :
     low hf PJ 1 0 0 = 0 ∧
     low hf PJ 1 0 1 = D 0 0 * U * e * hf + P 0 * U1 * e * hf + U1 * hf ∧
     low hf PJ 1 0 2 = D 0 1 * U * e * hf + P 1 * U1 * e * hf ∧
@@ -441,7 +514,8 @@ section tables
   · fr_calc low using (0 : R) * c.hU
   · fr_calc low using (0 : R) * c.hU
 
-@[frame_ein] theorem low_v11 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem low_v11 [c : Ctx U Ui e hf] :
     low hf PJ 1 1 0 = D 0 0 * U * e * hf + P 0 * U1 * e * hf + U1 * hf ∧
     low hf PJ 1 1 1 = D 1 0 * U * e * hf ∧
     low hf PJ 1 1 2 = D 2 0 * U * e * hf - 2 * P 2 * U * e ∧
@@ -452,7 +526,8 @@ section tables
   · fr_calc low using (-2 * P 2 * U * e) * c.hh
   · fr_calc low using (2 * P 1 * U * e) * c.hh
 
-@[frame_ein] theorem low_v12 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem low_v12 [c : Ctx U Ui e hf] :
     low hf PJ 1 2 0 = D 0 1 * U * e * hf + P 1 * U1 * e * hf ∧
     low hf PJ 1 2 1 = D 2 0 * U * e * hf ∧
     low hf PJ 1 2 2 = D 2 1 * U * e - 2 * P 4 * U * e - D 1 3 * U * e * hf ∧
@@ -463,7 +538,8 @@ section tables
   · fr_calc low using (D 2 1 * U * e - 2 * P 4 * U * e) * c.hh
   · fr_calc low using (P 3 * U * e - P 0 * U * e - P 5 * U * e - U) * c.hh
 
-@[frame_ein] theorem low_v13 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem low_v13 [c : Ctx U Ui e hf] :
     low hf PJ 1 3 0 = D 0 2 * U * e * hf + P 2 * U1 * e * hf ∧
     low hf PJ 1 3 1 = D 3 0 * U * e * hf ∧
     low hf PJ 1 3 2 = D 2 2 * U * e * hf + D 3 1 * U * e * hf + P 0 * U * e + P 3 * U * e + U - D 1 4 * U * e * hf - P 5 * U * e ∧
@@ -474,7 +550,8 @@ section tables
   · fr_calc low using (P 0 * U * e + P 3 * U * e + U - P 5 * U * e) * c.hh
   · fr_calc low using (2 * P 4 * U * e + D 3 2 * U * e) * c.hh
 
-@[frame_ein] theorem low_v20 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem low_v20 [c : Ctx U Ui e hf] :
     low hf PJ 2 0 0 = 0 ∧
     low hf PJ 2 0 1 = D 0 1 * U * e * hf + P 1 * U1 * e * hf ∧
     low hf PJ 2 0 2 = D 0 3 * U * e * hf + P 3 * U1 * e * hf + U1 * hf ∧
@@ -485,7 +562,8 @@ section tables
   · fr_calc low using (0 : R) * c.hU
   · fr_calc low using (0 : R) * c.hU
 
-@[frame_ein] theorem low_v21 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem low_v21 [c : Ctx U Ui e hf] :
     low hf PJ 2 1 0 = D 0 1 * U * e * hf + P 1 * U1 * e * hf ∧
     low hf PJ 2 1 1 = 2 * P 2 * U * e + D 1 1 * U * e - D 2 0 * U * e * hf ∧
     low hf PJ 2 1 2 = D 1 3 * U * e * hf ∧
@@ -496,7 +574,8 @@ section tables
   · fr_calc low using (0 : R) * c.hU
   · fr_calc low using (P 3 * U * e + P 5 * U * e + U - P 0 * U * e) * c.hh
 
-@[frame_ein] theorem low_v22 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem low_v22 [c : Ctx U Ui e hf] :
     low hf PJ 2 2 0 = D 0 3 * U * e * hf + P 3 * U1 * e * hf + U1 * hf ∧
     low hf PJ 2 2 1 = 2 * P 4 * U * e + D 1 3 * U * e * hf ∧
     low hf PJ 2 2 2 = D 2 3 * U * e * hf ∧
@@ -507,7 +586,8 @@ section tables
   · fr_calc low using (0 : R) * c.hU
   · fr_calc low using (-2 * P 1 * U * e) * c.hh
 
-@[frame_ein] theorem low_v23 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem low_v23 [c : Ctx U Ui e hf] :
     low hf PJ 2 3 0 = D 0 4 * U * e * hf + P 4 * U1 * e * hf ∧
     low hf PJ 2 3 1 = D 1 4 * U * e * hf + D 3 1 * U * e * hf + P 5 * U * e - D 2 2 * U * e * hf - P 0 * U * e - P 3 * U * e - U ∧
     low hf PJ 2 3 2 = D 3 3 * U * e * hf ∧
@@ -518,7 +598,8 @@ section tables
   · fr_calc low using (0 : R) * c.hU
   · fr_calc low using (D 3 4 * U * e - 2 * P 2 * U * e) * c.hh
 
-@[frame_ein] theorem low_v30 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem low_v30 [c : Ctx U Ui e hf] :
     low hf PJ 3 0 0 = 0 ∧
     low hf PJ 3 0 1 = D 0 2 * U * e * hf + P 2 * U1 * e * hf ∧
     low hf PJ 3 0 2 = D 0 4 * U * e * hf + P 4 * U1 * e * hf ∧
@@ -529,7 +610,8 @@ section tables
   · fr_calc low using (0 : R) * c.hU
   · fr_calc low using (0 : R) * c.hU
 
-@[frame_ein] theorem low_v31 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem low_v31 [c : Ctx U Ui e hf] :
     low hf PJ 3 1 0 = D 0 2 * U * e * hf + P 2 * U1 * e * hf ∧
     low hf PJ 3 1 1 = D 1 2 * U * e - 2 * P 1 * U * e - D 3 0 * U * e * hf ∧
     low hf PJ 3 1 2 = D 1 4 * U * e * hf + D 2 2 * U * e * hf + P 0 * U * e - D 3 1 * U * e * hf - P 3 * U * e - P 5 * U * e - U ∧
@@ -540,7 +622,8 @@ section tables
   · fr_calc low using (P 0 * U * e - P 3 * U * e - P 5 * U * e - U) * c.hh
   · fr_calc low using (0 : R) * c.hU
 
-@[frame_ein] theorem low_v32 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem low_v32 [c : Ctx U Ui e hf] :
     low hf PJ 3 2 0 = D 0 4 * U * e * hf + P 4 * U1 * e * hf ∧
     low hf PJ 3 2 1 = D 1 4 * U * e * hf + D 2 2 * U * e * hf + P 0 * U * e + P 5 * U * e + U - D 3 1 * U * e * hf - P 3 * U * e ∧
     low hf PJ 3 2 2 = 2 * P 1 * U * e + D 2 4 * U * e - D 3 3 * U * e * hf ∧
@@ -551,7 +634,8 @@ section tables
   · fr_calc low using (2 * P 1 * U * e + D 2 4 * U * e) * c.hh
   · fr_calc low using (0 : R) * c.hU
 
-@[frame_ein] theorem low_v33 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem low_v33 [c : Ctx U Ui e hf] :
     low hf PJ 3 3 0 = D 0 5 * U * e * hf + P 5 * U1 * e * hf + U1 * hf ∧
     low hf PJ 3 3 1 = D 1 5 * U * e * hf - 2 * P 4 * U * e ∧
     low hf PJ 3 3 2 = 2 * P 2 * U * e + D 2 5 * U * e * hf ∧
@@ -564,7 +648,8 @@ section tables
 
 /-! 接続の係数の値 -/
 
-@[frame_ein] theorem up_v00 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem up_v00 [c : Ctx U Ui e hf] :
     up hf PJ 0 0 0 = U1 * Ui * hf ∧
     up hf PJ 0 0 1 = 0 ∧
     up hf PJ 0 0 2 = 0 ∧
@@ -575,7 +660,8 @@ section tables
   · fr_calc up using (0 : R) * c.hU
   · fr_calc up using (0 : R) * c.hU
 
-@[frame_ein] theorem up_v01 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem up_v01 [c : Ctx U Ui e hf] :
     up hf PJ 0 1 0 = 0 ∧
     up hf PJ 0 1 1 = D 0 0 * e * hf + P 0 * U1 * Ui * e * hf + U1 * Ui * hf ∧
     up hf PJ 0 1 2 = D 0 1 * e * hf + P 1 * U1 * Ui * e * hf ∧
@@ -586,7 +672,8 @@ section tables
   · fr_calc up using (D 0 1 * e * hf) * c.hU
   · fr_calc up using (D 0 2 * e * hf) * c.hU
 
-@[frame_ein] theorem up_v02 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem up_v02 [c : Ctx U Ui e hf] :
     up hf PJ 0 2 0 = 0 ∧
     up hf PJ 0 2 1 = D 0 1 * e * hf + P 1 * U1 * Ui * e * hf ∧
     up hf PJ 0 2 2 = D 0 3 * e * hf + P 3 * U1 * Ui * e * hf + U1 * Ui * hf ∧
@@ -597,7 +684,8 @@ section tables
   · fr_calc up using (D 0 3 * e * hf) * c.hU
   · fr_calc up using (D 0 4 * e * hf) * c.hU
 
-@[frame_ein] theorem up_v03 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem up_v03 [c : Ctx U Ui e hf] :
     up hf PJ 0 3 0 = 0 ∧
     up hf PJ 0 3 1 = D 0 2 * e * hf + P 2 * U1 * Ui * e * hf ∧
     up hf PJ 0 3 2 = D 0 4 * e * hf + P 4 * U1 * Ui * e * hf ∧
@@ -608,7 +696,8 @@ section tables
   · fr_calc up using (D 0 4 * e * hf) * c.hU
   · fr_calc up using (D 0 5 * e * hf) * c.hU
 
-@[frame_ein] theorem up_v10 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem up_v10 [c : Ctx U Ui e hf] :
     up hf PJ 1 0 0 = 0 ∧
     up hf PJ 1 0 1 = D 0 0 * e * hf + U1 * Ui * hf ∧
     up hf PJ 1 0 2 = D 0 1 * e * hf ∧
@@ -619,7 +708,8 @@ section tables
   · fr_calc up using (D 0 1 * e * hf) * c.hU + (-D 0 1 * P 0 * U * Ui * hf - D 0 3 * P 1 * U * Ui * hf - D 0 4 * P 2 * U * Ui * hf - P 0 * P 1 * U1 * Ui * hf - P 1 * P 3 * U1 * Ui * hf - P 2 * P 4 * U1 * Ui * hf) * c.he
   · fr_calc up using (D 0 2 * e * hf) * c.hU + (-D 0 2 * P 0 * U * Ui * hf - D 0 4 * P 1 * U * Ui * hf - D 0 5 * P 2 * U * Ui * hf - P 0 * P 2 * U1 * Ui * hf - P 1 * P 4 * U1 * Ui * hf - P 2 * P 5 * U1 * Ui * hf) * c.he
 
-@[frame_ein] theorem up_v11 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem up_v11 [c : Ctx U Ui e hf] :
     up hf PJ 1 1 0 = D 0 0 * e * hf + U1 * Ui * hf ∧
     up hf PJ 1 1 1 = D 1 0 * e * hf ∧
     up hf PJ 1 1 2 = D 2 0 * e * hf - P 2 * e ∧
@@ -630,7 +720,8 @@ section tables
   · fr_calc up using (D 2 0 * e * hf - P 2 * e) * c.hU + (D 3 1 * P 2 * U * Ui * hf + P 0 * P 2 * U * Ui + P 2 * P 3 * U * Ui + P 2 * P 5 * U * Ui - D 1 3 * P 1 * U * Ui * hf - D 1 4 * P 2 * U * Ui * hf - D 2 0 * P 0 * U * Ui * hf - D 2 2 * P 2 * U * Ui * hf) * c.he
   · fr_calc up using (D 3 0 * e * hf + P 1 * e) * c.hU + (D 2 2 * P 1 * U * Ui * hf - D 1 4 * P 1 * U * Ui * hf - D 1 5 * P 2 * U * Ui * hf - D 3 0 * P 0 * U * Ui * hf - D 3 1 * P 1 * U * Ui * hf - P 0 * P 1 * U * Ui - P 1 * P 3 * U * Ui - P 1 * P 5 * U * Ui) * c.he
 
-@[frame_ein] theorem up_v12 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem up_v12 [c : Ctx U Ui e hf] :
     up hf PJ 1 2 0 = D 0 1 * e * hf ∧
     up hf PJ 1 2 1 = D 2 0 * e * hf - P 2 * e ∧
     up hf PJ 1 2 2 = D 2 1 * e - 2 * P 4 * e - D 1 3 * e * hf ∧
@@ -641,7 +732,8 @@ section tables
   · fr_calc up using (D 2 1 * e - 2 * P 4 * e - D 1 3 * e * hf) * c.hU + (2 * P 0 * P 4 * U * Ui + D 1 3 * P 0 * U * Ui * hf + D 3 3 * P 2 * U * Ui * hf - 2 * P 1 * P 2 * U * Ui - D 2 1 * P 0 * U * Ui - D 2 3 * P 1 * U * Ui * hf - D 2 4 * P 2 * U * Ui) * c.he
   · fr_calc up using (D 2 2 * e * hf + D 3 1 * e * hf + P 3 * e - 1 - D 1 4 * e * hf - P 5 * e) * c.hU + (2 * P 1 * P 1 * U * Ui + D 1 4 * P 0 * U * Ui * hf + P 0 * P 0 * U * Ui + P 0 * P 5 * U * Ui - D 2 2 * P 0 * U * Ui * hf - D 2 5 * P 2 * U * Ui * hf - D 3 1 * P 0 * U * Ui * hf - D 3 3 * P 1 * U * Ui * hf - P 0 * P 3 * U * Ui) * c.he
 
-@[frame_ein] theorem up_v13 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem up_v13 [c : Ctx U Ui e hf] :
     up hf PJ 1 3 0 = D 0 2 * e * hf ∧
     up hf PJ 1 3 1 = D 3 0 * e * hf + P 1 * e ∧
     up hf PJ 1 3 2 = 1 + D 2 2 * e * hf + D 3 1 * e * hf + P 3 * e - D 1 4 * e * hf - P 5 * e ∧
@@ -652,7 +744,8 @@ section tables
   · fr_calc up using (1 + D 2 2 * e * hf + D 3 1 * e * hf + P 3 * e - D 1 4 * e * hf - P 5 * e) * c.hU + (D 1 4 * P 0 * U * Ui * hf + P 0 * P 5 * U * Ui - 2 * P 2 * P 2 * U * Ui - D 2 2 * P 0 * U * Ui * hf - D 2 5 * P 2 * U * Ui * hf - D 3 1 * P 0 * U * Ui * hf - D 3 3 * P 1 * U * Ui * hf - P 0 * P 0 * U * Ui - P 0 * P 3 * U * Ui) * c.he
   · fr_calc up using (2 * P 4 * e + D 3 2 * e - D 1 5 * e * hf) * c.hU + (2 * P 1 * P 2 * U * Ui + D 1 5 * P 0 * U * Ui * hf + D 2 5 * P 1 * U * Ui * hf - 2 * P 0 * P 4 * U * Ui - D 3 2 * P 0 * U * Ui - D 3 4 * P 1 * U * Ui - D 3 5 * P 2 * U * Ui * hf) * c.he
 
-@[frame_ein] theorem up_v20 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem up_v20 [c : Ctx U Ui e hf] :
     up hf PJ 2 0 0 = 0 ∧
     up hf PJ 2 0 1 = D 0 1 * e * hf ∧
     up hf PJ 2 0 2 = D 0 3 * e * hf + U1 * Ui * hf ∧
@@ -663,7 +756,8 @@ section tables
   · fr_calc up using (D 0 3 * e * hf) * c.hU + (-D 0 1 * P 1 * U * Ui * hf - D 0 3 * P 3 * U * Ui * hf - D 0 4 * P 4 * U * Ui * hf - P 1 * P 1 * U1 * Ui * hf - P 3 * P 3 * U1 * Ui * hf - P 4 * P 4 * U1 * Ui * hf) * c.he
   · fr_calc up using (D 0 4 * e * hf) * c.hU + (-D 0 2 * P 1 * U * Ui * hf - D 0 4 * P 3 * U * Ui * hf - D 0 5 * P 4 * U * Ui * hf - P 1 * P 2 * U1 * Ui * hf - P 3 * P 4 * U1 * Ui * hf - P 4 * P 5 * U1 * Ui * hf) * c.he
 
-@[frame_ein] theorem up_v21 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem up_v21 [c : Ctx U Ui e hf] :
     up hf PJ 2 1 0 = D 0 1 * e * hf ∧
     up hf PJ 2 1 1 = 2 * P 2 * e + D 1 1 * e - D 2 0 * e * hf ∧
     up hf PJ 2 1 2 = D 1 3 * e * hf + P 4 * e ∧
@@ -674,7 +768,8 @@ section tables
   · fr_calc up using (D 1 3 * e * hf + P 4 * e) * c.hU + (2 * P 1 * P 2 * U * Ui + D 3 1 * P 4 * U * Ui * hf + P 3 * P 4 * U * Ui + P 4 * P 5 * U * Ui - D 1 3 * P 3 * U * Ui * hf - D 1 4 * P 4 * U * Ui * hf - D 2 0 * P 1 * U * Ui * hf - D 2 2 * P 4 * U * Ui * hf - P 0 * P 4 * U * Ui) * c.he
   · fr_calc up using (1 + D 1 4 * e * hf + D 3 1 * e * hf + P 5 * e - D 2 2 * e * hf - P 0 * e) * c.hU + (D 2 2 * P 3 * U * Ui * hf + P 0 * P 3 * U * Ui - 2 * P 1 * P 1 * U * Ui - D 1 4 * P 3 * U * Ui * hf - D 1 5 * P 4 * U * Ui * hf - D 3 0 * P 1 * U * Ui * hf - D 3 1 * P 3 * U * Ui * hf - P 3 * P 3 * U * Ui - P 3 * P 5 * U * Ui) * c.he
 
-@[frame_ein] theorem up_v22 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem up_v22 [c : Ctx U Ui e hf] :
     up hf PJ 2 2 0 = D 0 3 * e * hf + U1 * Ui * hf ∧
     up hf PJ 2 2 1 = D 1 3 * e * hf + P 4 * e ∧
     up hf PJ 2 2 2 = D 2 3 * e * hf ∧
@@ -685,7 +780,8 @@ section tables
   · fr_calc up using (D 2 3 * e * hf) * c.hU + (D 1 3 * P 1 * U * Ui * hf + D 3 3 * P 4 * U * Ui * hf - D 2 1 * P 1 * U * Ui - D 2 3 * P 3 * U * Ui * hf - D 2 4 * P 4 * U * Ui) * c.he
   · fr_calc up using (D 3 3 * e * hf - P 1 * e) * c.hU + (D 1 4 * P 1 * U * Ui * hf + P 0 * P 1 * U * Ui + P 1 * P 3 * U * Ui + P 1 * P 5 * U * Ui - D 2 2 * P 1 * U * Ui * hf - D 2 5 * P 4 * U * Ui * hf - D 3 1 * P 1 * U * Ui * hf - D 3 3 * P 3 * U * Ui * hf) * c.he
 
-@[frame_ein] theorem up_v23 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem up_v23 [c : Ctx U Ui e hf] :
     up hf PJ 2 3 0 = D 0 4 * e * hf ∧
     up hf PJ 2 3 1 = D 1 4 * e * hf + D 3 1 * e * hf + P 5 * e - 1 - D 2 2 * e * hf - P 0 * e ∧
     up hf PJ 2 3 2 = D 3 3 * e * hf - P 1 * e ∧
@@ -696,7 +792,8 @@ section tables
   · fr_calc up using (D 3 3 * e * hf - P 1 * e) * c.hU + (D 1 4 * P 1 * U * Ui * hf + P 1 * P 5 * U * Ui - 2 * P 2 * P 4 * U * Ui - D 2 2 * P 1 * U * Ui * hf - D 2 5 * P 4 * U * Ui * hf - D 3 1 * P 1 * U * Ui * hf - D 3 3 * P 3 * U * Ui * hf - P 0 * P 1 * U * Ui - P 1 * P 3 * U * Ui) * c.he
   · fr_calc up using (D 3 4 * e - 2 * P 2 * e - D 2 5 * e * hf) * c.hU + (2 * P 2 * P 3 * U * Ui + D 1 5 * P 1 * U * Ui * hf + D 2 5 * P 3 * U * Ui * hf - 2 * P 1 * P 4 * U * Ui - D 3 2 * P 1 * U * Ui - D 3 4 * P 3 * U * Ui - D 3 5 * P 4 * U * Ui * hf) * c.he
 
-@[frame_ein] theorem up_v30 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem up_v30 [c : Ctx U Ui e hf] :
     up hf PJ 3 0 0 = 0 ∧
     up hf PJ 3 0 1 = D 0 2 * e * hf ∧
     up hf PJ 3 0 2 = D 0 4 * e * hf ∧
@@ -707,7 +804,8 @@ section tables
   · fr_calc up using (D 0 4 * e * hf) * c.hU + (-D 0 1 * P 2 * U * Ui * hf - D 0 3 * P 4 * U * Ui * hf - D 0 4 * P 5 * U * Ui * hf - P 1 * P 2 * U1 * Ui * hf - P 3 * P 4 * U1 * Ui * hf - P 4 * P 5 * U1 * Ui * hf) * c.he
   · fr_calc up using (D 0 5 * e * hf) * c.hU + (-D 0 2 * P 2 * U * Ui * hf - D 0 4 * P 4 * U * Ui * hf - D 0 5 * P 5 * U * Ui * hf - P 2 * P 2 * U1 * Ui * hf - P 4 * P 4 * U1 * Ui * hf - P 5 * P 5 * U1 * Ui * hf) * c.he
 
-@[frame_ein] theorem up_v31 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem up_v31 [c : Ctx U Ui e hf] :
     up hf PJ 3 1 0 = D 0 2 * e * hf ∧
     up hf PJ 3 1 1 = D 1 2 * e - 2 * P 1 * e - D 3 0 * e * hf ∧
     up hf PJ 3 1 2 = D 1 4 * e * hf + D 2 2 * e * hf + P 0 * e - 1 - D 3 1 * e * hf - P 3 * e ∧
@@ -718,7 +816,8 @@ section tables
   · fr_calc up using (D 1 4 * e * hf + D 2 2 * e * hf + P 0 * e - 1 - D 3 1 * e * hf - P 3 * e) * c.hU + (2 * P 2 * P 2 * U * Ui + D 3 1 * P 5 * U * Ui * hf + P 3 * P 5 * U * Ui + P 5 * P 5 * U * Ui - D 1 3 * P 4 * U * Ui * hf - D 1 4 * P 5 * U * Ui * hf - D 2 0 * P 2 * U * Ui * hf - D 2 2 * P 5 * U * Ui * hf - P 0 * P 5 * U * Ui) * c.he
   · fr_calc up using (D 1 5 * e * hf - P 4 * e) * c.hU + (D 2 2 * P 4 * U * Ui * hf + P 0 * P 4 * U * Ui - 2 * P 1 * P 2 * U * Ui - D 1 4 * P 4 * U * Ui * hf - D 1 5 * P 5 * U * Ui * hf - D 3 0 * P 2 * U * Ui * hf - D 3 1 * P 4 * U * Ui * hf - P 3 * P 4 * U * Ui - P 4 * P 5 * U * Ui) * c.he
 
-@[frame_ein] theorem up_v32 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem up_v32 [c : Ctx U Ui e hf] :
     up hf PJ 3 2 0 = D 0 4 * e * hf ∧
     up hf PJ 3 2 1 = 1 + D 1 4 * e * hf + D 2 2 * e * hf + P 0 * e - D 3 1 * e * hf - P 3 * e ∧
     up hf PJ 3 2 2 = 2 * P 1 * e + D 2 4 * e - D 3 3 * e * hf ∧
@@ -729,7 +828,8 @@ section tables
   · fr_calc up using (2 * P 1 * e + D 2 4 * e - D 3 3 * e * hf) * c.hU + (2 * P 2 * P 4 * U * Ui + D 1 3 * P 2 * U * Ui * hf + D 3 3 * P 5 * U * Ui * hf - 2 * P 1 * P 5 * U * Ui - D 2 1 * P 2 * U * Ui - D 2 3 * P 4 * U * Ui * hf - D 2 4 * P 5 * U * Ui) * c.he
   · fr_calc up using (D 2 5 * e * hf + P 2 * e) * c.hU + (2 * P 1 * P 4 * U * Ui + D 1 4 * P 2 * U * Ui * hf + P 0 * P 2 * U * Ui + P 2 * P 5 * U * Ui - D 2 2 * P 2 * U * Ui * hf - D 2 5 * P 5 * U * Ui * hf - D 3 1 * P 2 * U * Ui * hf - D 3 3 * P 4 * U * Ui * hf - P 2 * P 3 * U * Ui) * c.he
 
-@[frame_ein] theorem up_v33 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem up_v33 [c : Ctx U Ui e hf] :
     up hf PJ 3 3 0 = D 0 5 * e * hf + U1 * Ui * hf ∧
     up hf PJ 3 3 1 = D 1 5 * e * hf - P 4 * e ∧
     up hf PJ 3 3 2 = D 2 5 * e * hf + P 2 * e ∧
@@ -742,7 +842,8 @@ section tables
 
 /-! Koszul の公式の値の微分 -/
 
-@[frame_ein] theorem dlow_v000 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v000 [c : Ctx U Ui e hf] :
     dlow hf PJ 0 0 0 0 = -U2 * hf ∧
     dlow hf PJ 0 0 0 1 = 0 ∧
     dlow hf PJ 0 0 0 2 = 0 ∧
@@ -753,7 +854,8 @@ section tables
   · fr_calc dlow using (0 : R) * c.hU
   · fr_calc dlow using (0 : R) * c.hU
 
-@[frame_ein] theorem dlow_v001 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v001 [c : Ctx U Ui e hf] :
     dlow hf PJ 0 0 1 0 = 0 ∧
     dlow hf PJ 0 0 1 1 = -D 0 0 * U1 * e - DD 0 0 0 * U * e * hf - P 0 * U2 * e * hf - U2 * hf ∧
     dlow hf PJ 0 0 1 2 = -D 0 1 * U1 * e - DD 0 0 1 * U * e * hf - P 1 * U2 * e * hf ∧
@@ -764,7 +866,8 @@ section tables
   · fr_calc dlow using (-D 0 1 * U1 * e) * c.hh
   · fr_calc dlow using (-D 0 2 * U1 * e) * c.hh
 
-@[frame_ein] theorem dlow_v002 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v002 [c : Ctx U Ui e hf] :
     dlow hf PJ 0 0 2 0 = 0 ∧
     dlow hf PJ 0 0 2 1 = -D 0 1 * U1 * e - DD 0 0 1 * U * e * hf - P 1 * U2 * e * hf ∧
     dlow hf PJ 0 0 2 2 = -D 0 3 * U1 * e - DD 0 0 3 * U * e * hf - P 3 * U2 * e * hf - U2 * hf ∧
@@ -775,7 +878,8 @@ section tables
   · fr_calc dlow using (-D 0 3 * U1 * e) * c.hh
   · fr_calc dlow using (-D 0 4 * U1 * e) * c.hh
 
-@[frame_ein] theorem dlow_v003 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v003 [c : Ctx U Ui e hf] :
     dlow hf PJ 0 0 3 0 = 0 ∧
     dlow hf PJ 0 0 3 1 = -D 0 2 * U1 * e - DD 0 0 2 * U * e * hf - P 2 * U2 * e * hf ∧
     dlow hf PJ 0 0 3 2 = -D 0 4 * U1 * e - DD 0 0 4 * U * e * hf - P 4 * U2 * e * hf ∧
@@ -786,7 +890,8 @@ section tables
   · fr_calc dlow using (-D 0 4 * U1 * e) * c.hh
   · fr_calc dlow using (-D 0 5 * U1 * e) * c.hh
 
-@[frame_ein] theorem dlow_v011 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v011 [c : Ctx U Ui e hf] :
     dlow hf PJ 0 1 1 0 = D 0 0 * U1 * e + DD 0 0 0 * U * e * hf + P 0 * U2 * e * hf + U2 * hf ∧
     dlow hf PJ 0 1 1 1 = D 1 0 * U1 * e * hf + DD 0 1 0 * U * e * hf ∧
     dlow hf PJ 0 1 1 2 = D 2 0 * U1 * e * hf + DD 0 2 0 * U * e * hf - 2 * D 0 2 * U * e - 2 * P 2 * U1 * e ∧
@@ -797,7 +902,8 @@ section tables
   · fr_calc dlow using (-2 * D 0 2 * U * e - 2 * P 2 * U1 * e) * c.hh
   · fr_calc dlow using (2 * D 0 1 * U * e + 2 * P 1 * U1 * e) * c.hh
 
-@[frame_ein] theorem dlow_v012 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v012 [c : Ctx U Ui e hf] :
     dlow hf PJ 0 1 2 0 = D 0 1 * U1 * e + DD 0 0 1 * U * e * hf + P 1 * U2 * e * hf ∧
     dlow hf PJ 0 1 2 1 = D 2 0 * U1 * e * hf + DD 0 2 0 * U * e * hf ∧
     dlow hf PJ 0 1 2 2 = D 2 1 * U1 * e + DD 0 2 1 * U * e - 2 * D 0 4 * U * e - 2 * P 4 * U1 * e - D 1 3 * U1 * e * hf - DD 0 1 3 * U * e * hf ∧
@@ -808,7 +914,8 @@ section tables
   · fr_calc dlow using (D 2 1 * U1 * e + DD 0 2 1 * U * e - 2 * D 0 4 * U * e - 2 * P 4 * U1 * e) * c.hh
   · fr_calc dlow using (D 0 3 * U * e + P 3 * U1 * e - D 0 0 * U * e - D 0 5 * U * e - P 0 * U1 * e - P 5 * U1 * e - U1) * c.hh
 
-@[frame_ein] theorem dlow_v013 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v013 [c : Ctx U Ui e hf] :
     dlow hf PJ 0 1 3 0 = D 0 2 * U1 * e + DD 0 0 2 * U * e * hf + P 2 * U2 * e * hf ∧
     dlow hf PJ 0 1 3 1 = D 3 0 * U1 * e * hf + DD 0 3 0 * U * e * hf ∧
     dlow hf PJ 0 1 3 2 = D 0 0 * U * e + D 0 3 * U * e + D 2 2 * U1 * e * hf + D 3 1 * U1 * e * hf + DD 0 2 2 * U * e * hf + DD 0 3 1 * U * e * hf + P 0 * U1 * e + P 3 * U1 * e + U1 - D 0 5 * U * e - D 1 4 * U1 * e * hf - DD 0 1 4 * U * e * hf - P 5 * U1 * e ∧
@@ -819,7 +926,8 @@ section tables
   · fr_calc dlow using (D 0 0 * U * e + D 0 3 * U * e + P 0 * U1 * e + P 3 * U1 * e + U1 - D 0 5 * U * e - P 5 * U1 * e) * c.hh
   · fr_calc dlow using (2 * D 0 4 * U * e + 2 * P 4 * U1 * e + D 3 2 * U1 * e + DD 0 3 2 * U * e) * c.hh
 
-@[frame_ein] theorem dlow_v021 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v021 [c : Ctx U Ui e hf] :
     dlow hf PJ 0 2 1 0 = D 0 1 * U1 * e + DD 0 0 1 * U * e * hf + P 1 * U2 * e * hf ∧
     dlow hf PJ 0 2 1 1 = 2 * D 0 2 * U * e + 2 * P 2 * U1 * e + D 1 1 * U1 * e + DD 0 1 1 * U * e - D 2 0 * U1 * e * hf - DD 0 2 0 * U * e * hf ∧
     dlow hf PJ 0 2 1 2 = D 1 3 * U1 * e * hf + DD 0 1 3 * U * e * hf ∧
@@ -830,7 +938,8 @@ section tables
   · fr_calc dlow using (0 : R) * c.hU
   · fr_calc dlow using (D 0 3 * U * e + D 0 5 * U * e + P 3 * U1 * e + P 5 * U1 * e + U1 - D 0 0 * U * e - P 0 * U1 * e) * c.hh
 
-@[frame_ein] theorem dlow_v022 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v022 [c : Ctx U Ui e hf] :
     dlow hf PJ 0 2 2 0 = D 0 3 * U1 * e + DD 0 0 3 * U * e * hf + P 3 * U2 * e * hf + U2 * hf ∧
     dlow hf PJ 0 2 2 1 = 2 * D 0 4 * U * e + 2 * P 4 * U1 * e + D 1 3 * U1 * e * hf + DD 0 1 3 * U * e * hf ∧
     dlow hf PJ 0 2 2 2 = D 2 3 * U1 * e * hf + DD 0 2 3 * U * e * hf ∧
@@ -841,7 +950,8 @@ section tables
   · fr_calc dlow using (0 : R) * c.hU
   · fr_calc dlow using (-2 * D 0 1 * U * e - 2 * P 1 * U1 * e) * c.hh
 
-@[frame_ein] theorem dlow_v023 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v023 [c : Ctx U Ui e hf] :
     dlow hf PJ 0 2 3 0 = D 0 4 * U1 * e + DD 0 0 4 * U * e * hf + P 4 * U2 * e * hf ∧
     dlow hf PJ 0 2 3 1 = D 0 5 * U * e + D 1 4 * U1 * e * hf + D 3 1 * U1 * e * hf + DD 0 1 4 * U * e * hf + DD 0 3 1 * U * e * hf + P 5 * U1 * e - D 0 0 * U * e - D 0 3 * U * e - D 2 2 * U1 * e * hf - DD 0 2 2 * U * e * hf - P 0 * U1 * e - P 3 * U1 * e - U1 ∧
     dlow hf PJ 0 2 3 2 = D 3 3 * U1 * e * hf + DD 0 3 3 * U * e * hf ∧
@@ -852,7 +962,8 @@ section tables
   · fr_calc dlow using (0 : R) * c.hU
   · fr_calc dlow using (D 3 4 * U1 * e + DD 0 3 4 * U * e - 2 * D 0 2 * U * e - 2 * P 2 * U1 * e) * c.hh
 
-@[frame_ein] theorem dlow_v031 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v031 [c : Ctx U Ui e hf] :
     dlow hf PJ 0 3 1 0 = D 0 2 * U1 * e + DD 0 0 2 * U * e * hf + P 2 * U2 * e * hf ∧
     dlow hf PJ 0 3 1 1 = D 1 2 * U1 * e + DD 0 1 2 * U * e - 2 * D 0 1 * U * e - 2 * P 1 * U1 * e - D 3 0 * U1 * e * hf - DD 0 3 0 * U * e * hf ∧
     dlow hf PJ 0 3 1 2 = D 0 0 * U * e + D 1 4 * U1 * e * hf + D 2 2 * U1 * e * hf + DD 0 1 4 * U * e * hf + DD 0 2 2 * U * e * hf + P 0 * U1 * e - D 0 3 * U * e - D 0 5 * U * e - D 3 1 * U1 * e * hf - DD 0 3 1 * U * e * hf - P 3 * U1 * e - P 5 * U1 * e - U1 ∧
@@ -863,7 +974,8 @@ section tables
   · fr_calc dlow using (D 0 0 * U * e + P 0 * U1 * e - D 0 3 * U * e - D 0 5 * U * e - P 3 * U1 * e - P 5 * U1 * e - U1) * c.hh
   · fr_calc dlow using (0 : R) * c.hU
 
-@[frame_ein] theorem dlow_v032 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v032 [c : Ctx U Ui e hf] :
     dlow hf PJ 0 3 2 0 = D 0 4 * U1 * e + DD 0 0 4 * U * e * hf + P 4 * U2 * e * hf ∧
     dlow hf PJ 0 3 2 1 = D 0 0 * U * e + D 0 5 * U * e + D 1 4 * U1 * e * hf + D 2 2 * U1 * e * hf + DD 0 1 4 * U * e * hf + DD 0 2 2 * U * e * hf + P 0 * U1 * e + P 5 * U1 * e + U1 - D 0 3 * U * e - D 3 1 * U1 * e * hf - DD 0 3 1 * U * e * hf - P 3 * U1 * e ∧
     dlow hf PJ 0 3 2 2 = 2 * D 0 1 * U * e + 2 * P 1 * U1 * e + D 2 4 * U1 * e + DD 0 2 4 * U * e - D 3 3 * U1 * e * hf - DD 0 3 3 * U * e * hf ∧
@@ -874,7 +986,8 @@ section tables
   · fr_calc dlow using (2 * D 0 1 * U * e + 2 * P 1 * U1 * e + D 2 4 * U1 * e + DD 0 2 4 * U * e) * c.hh
   · fr_calc dlow using (0 : R) * c.hU
 
-@[frame_ein] theorem dlow_v033 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v033 [c : Ctx U Ui e hf] :
     dlow hf PJ 0 3 3 0 = D 0 5 * U1 * e + DD 0 0 5 * U * e * hf + P 5 * U2 * e * hf + U2 * hf ∧
     dlow hf PJ 0 3 3 1 = D 1 5 * U1 * e * hf + DD 0 1 5 * U * e * hf - 2 * D 0 4 * U * e - 2 * P 4 * U1 * e ∧
     dlow hf PJ 0 3 3 2 = 2 * D 0 2 * U * e + 2 * P 2 * U1 * e + D 2 5 * U1 * e * hf + DD 0 2 5 * U * e * hf ∧
@@ -885,7 +998,8 @@ section tables
   · fr_calc dlow using (2 * D 0 2 * U * e + 2 * P 2 * U1 * e) * c.hh
   · fr_calc dlow using (0 : R) * c.hU
 
-@[frame_ein] theorem dlow_v100 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v100 [c : Ctx U Ui e hf] :
     dlow hf PJ 1 0 0 0 = 0 ∧
     dlow hf PJ 1 0 0 1 = 0 ∧
     dlow hf PJ 1 0 0 2 = 0 ∧
@@ -896,7 +1010,8 @@ section tables
   · fr_calc dlow using (0 : R) * c.hU
   · fr_calc dlow using (0 : R) * c.hU
 
-@[frame_ein] theorem dlow_v110 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v110 [c : Ctx U Ui e hf] :
     dlow hf PJ 1 1 0 0 = 0 ∧
     dlow hf PJ 1 1 0 1 = D 1 0 * U1 * e * hf + DD 1 0 0 * U * e * hf ∧
     dlow hf PJ 1 1 0 2 = D 1 1 * U1 * e * hf + DD 1 0 1 * U * e * hf ∧
@@ -907,7 +1022,8 @@ section tables
   · fr_calc dlow using (0 : R) * c.hU
   · fr_calc dlow using (0 : R) * c.hU
 
-@[frame_ein] theorem dlow_v111 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v111 [c : Ctx U Ui e hf] :
     dlow hf PJ 1 1 1 0 = D 1 0 * U1 * e * hf + DD 1 0 0 * U * e * hf ∧
     dlow hf PJ 1 1 1 1 = DD 1 1 0 * U * e * hf ∧
     dlow hf PJ 1 1 1 2 = DD 1 2 0 * U * e * hf - 2 * D 1 2 * U * e ∧
@@ -918,7 +1034,8 @@ section tables
   · fr_calc dlow using (-2 * D 1 2 * U * e) * c.hh
   · fr_calc dlow using (2 * D 1 1 * U * e) * c.hh
 
-@[frame_ein] theorem dlow_v112 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v112 [c : Ctx U Ui e hf] :
     dlow hf PJ 1 1 2 0 = D 1 1 * U1 * e * hf + DD 1 0 1 * U * e * hf ∧
     dlow hf PJ 1 1 2 1 = DD 1 2 0 * U * e * hf ∧
     dlow hf PJ 1 1 2 2 = DD 1 2 1 * U * e - 2 * D 1 4 * U * e - DD 1 1 3 * U * e * hf ∧
@@ -929,7 +1046,8 @@ section tables
   · fr_calc dlow using (DD 1 2 1 * U * e - 2 * D 1 4 * U * e) * c.hh
   · fr_calc dlow using (D 1 3 * U * e - D 1 0 * U * e - D 1 5 * U * e) * c.hh
 
-@[frame_ein] theorem dlow_v113 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v113 [c : Ctx U Ui e hf] :
     dlow hf PJ 1 1 3 0 = D 1 2 * U1 * e * hf + DD 1 0 2 * U * e * hf ∧
     dlow hf PJ 1 1 3 1 = DD 1 3 0 * U * e * hf ∧
     dlow hf PJ 1 1 3 2 = D 1 0 * U * e + D 1 3 * U * e + DD 1 2 2 * U * e * hf + DD 1 3 1 * U * e * hf - D 1 5 * U * e - DD 1 1 4 * U * e * hf ∧
@@ -940,7 +1058,8 @@ section tables
   · fr_calc dlow using (D 1 0 * U * e + D 1 3 * U * e - D 1 5 * U * e) * c.hh
   · fr_calc dlow using (2 * D 1 4 * U * e + DD 1 3 2 * U * e) * c.hh
 
-@[frame_ein] theorem dlow_v120 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v120 [c : Ctx U Ui e hf] :
     dlow hf PJ 1 2 0 0 = 0 ∧
     dlow hf PJ 1 2 0 1 = D 1 1 * U1 * e * hf + DD 1 0 1 * U * e * hf ∧
     dlow hf PJ 1 2 0 2 = D 1 3 * U1 * e * hf + DD 1 0 3 * U * e * hf ∧
@@ -951,7 +1070,8 @@ section tables
   · fr_calc dlow using (0 : R) * c.hU
   · fr_calc dlow using (0 : R) * c.hU
 
-@[frame_ein] theorem dlow_v121 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v121 [c : Ctx U Ui e hf] :
     dlow hf PJ 1 2 1 0 = D 1 1 * U1 * e * hf + DD 1 0 1 * U * e * hf ∧
     dlow hf PJ 1 2 1 1 = 2 * D 1 2 * U * e + DD 1 1 1 * U * e - DD 1 2 0 * U * e * hf ∧
     dlow hf PJ 1 2 1 2 = DD 1 1 3 * U * e * hf ∧
@@ -962,7 +1082,8 @@ section tables
   · fr_calc dlow using (0 : R) * c.hU
   · fr_calc dlow using (D 1 3 * U * e + D 1 5 * U * e - D 1 0 * U * e) * c.hh
 
-@[frame_ein] theorem dlow_v122 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v122 [c : Ctx U Ui e hf] :
     dlow hf PJ 1 2 2 0 = D 1 3 * U1 * e * hf + DD 1 0 3 * U * e * hf ∧
     dlow hf PJ 1 2 2 1 = 2 * D 1 4 * U * e + DD 1 1 3 * U * e * hf ∧
     dlow hf PJ 1 2 2 2 = DD 1 2 3 * U * e * hf ∧
@@ -973,7 +1094,8 @@ section tables
   · fr_calc dlow using (0 : R) * c.hU
   · fr_calc dlow using (-2 * D 1 1 * U * e) * c.hh
 
-@[frame_ein] theorem dlow_v123 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v123 [c : Ctx U Ui e hf] :
     dlow hf PJ 1 2 3 0 = D 1 4 * U1 * e * hf + DD 1 0 4 * U * e * hf ∧
     dlow hf PJ 1 2 3 1 = D 1 5 * U * e + DD 1 1 4 * U * e * hf + DD 1 3 1 * U * e * hf - D 1 0 * U * e - D 1 3 * U * e - DD 1 2 2 * U * e * hf ∧
     dlow hf PJ 1 2 3 2 = DD 1 3 3 * U * e * hf ∧
@@ -984,7 +1106,8 @@ section tables
   · fr_calc dlow using (0 : R) * c.hU
   · fr_calc dlow using (DD 1 3 4 * U * e - 2 * D 1 2 * U * e) * c.hh
 
-@[frame_ein] theorem dlow_v130 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v130 [c : Ctx U Ui e hf] :
     dlow hf PJ 1 3 0 0 = 0 ∧
     dlow hf PJ 1 3 0 1 = D 1 2 * U1 * e * hf + DD 1 0 2 * U * e * hf ∧
     dlow hf PJ 1 3 0 2 = D 1 4 * U1 * e * hf + DD 1 0 4 * U * e * hf ∧
@@ -995,7 +1118,8 @@ section tables
   · fr_calc dlow using (0 : R) * c.hU
   · fr_calc dlow using (0 : R) * c.hU
 
-@[frame_ein] theorem dlow_v131 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v131 [c : Ctx U Ui e hf] :
     dlow hf PJ 1 3 1 0 = D 1 2 * U1 * e * hf + DD 1 0 2 * U * e * hf ∧
     dlow hf PJ 1 3 1 1 = DD 1 1 2 * U * e - 2 * D 1 1 * U * e - DD 1 3 0 * U * e * hf ∧
     dlow hf PJ 1 3 1 2 = D 1 0 * U * e + DD 1 1 4 * U * e * hf + DD 1 2 2 * U * e * hf - D 1 3 * U * e - D 1 5 * U * e - DD 1 3 1 * U * e * hf ∧
@@ -1006,7 +1130,8 @@ section tables
   · fr_calc dlow using (D 1 0 * U * e - D 1 3 * U * e - D 1 5 * U * e) * c.hh
   · fr_calc dlow using (0 : R) * c.hU
 
-@[frame_ein] theorem dlow_v132 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v132 [c : Ctx U Ui e hf] :
     dlow hf PJ 1 3 2 0 = D 1 4 * U1 * e * hf + DD 1 0 4 * U * e * hf ∧
     dlow hf PJ 1 3 2 1 = D 1 0 * U * e + D 1 5 * U * e + DD 1 1 4 * U * e * hf + DD 1 2 2 * U * e * hf - D 1 3 * U * e - DD 1 3 1 * U * e * hf ∧
     dlow hf PJ 1 3 2 2 = 2 * D 1 1 * U * e + DD 1 2 4 * U * e - DD 1 3 3 * U * e * hf ∧
@@ -1017,7 +1142,8 @@ section tables
   · fr_calc dlow using (2 * D 1 1 * U * e + DD 1 2 4 * U * e) * c.hh
   · fr_calc dlow using (0 : R) * c.hU
 
-@[frame_ein] theorem dlow_v133 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v133 [c : Ctx U Ui e hf] :
     dlow hf PJ 1 3 3 0 = D 1 5 * U1 * e * hf + DD 1 0 5 * U * e * hf ∧
     dlow hf PJ 1 3 3 1 = DD 1 1 5 * U * e * hf - 2 * D 1 4 * U * e ∧
     dlow hf PJ 1 3 3 2 = 2 * D 1 2 * U * e + DD 1 2 5 * U * e * hf ∧
@@ -1028,7 +1154,8 @@ section tables
   · fr_calc dlow using (2 * D 1 2 * U * e) * c.hh
   · fr_calc dlow using (0 : R) * c.hU
 
-@[frame_ein] theorem dlow_v200 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v200 [c : Ctx U Ui e hf] :
     dlow hf PJ 2 0 0 0 = 0 ∧
     dlow hf PJ 2 0 0 1 = 0 ∧
     dlow hf PJ 2 0 0 2 = 0 ∧
@@ -1039,7 +1166,8 @@ section tables
   · fr_calc dlow using (0 : R) * c.hU
   · fr_calc dlow using (0 : R) * c.hU
 
-@[frame_ein] theorem dlow_v210 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v210 [c : Ctx U Ui e hf] :
     dlow hf PJ 2 1 0 0 = 0 ∧
     dlow hf PJ 2 1 0 1 = D 2 0 * U1 * e * hf + DD 2 0 0 * U * e * hf ∧
     dlow hf PJ 2 1 0 2 = D 2 1 * U1 * e * hf + DD 2 0 1 * U * e * hf ∧
@@ -1050,7 +1178,8 @@ section tables
   · fr_calc dlow using (0 : R) * c.hU
   · fr_calc dlow using (0 : R) * c.hU
 
-@[frame_ein] theorem dlow_v211 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v211 [c : Ctx U Ui e hf] :
     dlow hf PJ 2 1 1 0 = D 2 0 * U1 * e * hf + DD 2 0 0 * U * e * hf ∧
     dlow hf PJ 2 1 1 1 = DD 2 1 0 * U * e * hf ∧
     dlow hf PJ 2 1 1 2 = DD 2 2 0 * U * e * hf - 2 * D 2 2 * U * e ∧
@@ -1061,7 +1190,8 @@ section tables
   · fr_calc dlow using (-2 * D 2 2 * U * e) * c.hh
   · fr_calc dlow using (2 * D 2 1 * U * e) * c.hh
 
-@[frame_ein] theorem dlow_v212 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v212 [c : Ctx U Ui e hf] :
     dlow hf PJ 2 1 2 0 = D 2 1 * U1 * e * hf + DD 2 0 1 * U * e * hf ∧
     dlow hf PJ 2 1 2 1 = DD 2 2 0 * U * e * hf ∧
     dlow hf PJ 2 1 2 2 = DD 2 2 1 * U * e - 2 * D 2 4 * U * e - DD 2 1 3 * U * e * hf ∧
@@ -1072,7 +1202,8 @@ section tables
   · fr_calc dlow using (DD 2 2 1 * U * e - 2 * D 2 4 * U * e) * c.hh
   · fr_calc dlow using (D 2 3 * U * e - D 2 0 * U * e - D 2 5 * U * e) * c.hh
 
-@[frame_ein] theorem dlow_v213 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v213 [c : Ctx U Ui e hf] :
     dlow hf PJ 2 1 3 0 = D 2 2 * U1 * e * hf + DD 2 0 2 * U * e * hf ∧
     dlow hf PJ 2 1 3 1 = DD 2 3 0 * U * e * hf ∧
     dlow hf PJ 2 1 3 2 = D 2 0 * U * e + D 2 3 * U * e + DD 2 2 2 * U * e * hf + DD 2 3 1 * U * e * hf - D 2 5 * U * e - DD 2 1 4 * U * e * hf ∧
@@ -1083,7 +1214,8 @@ section tables
   · fr_calc dlow using (D 2 0 * U * e + D 2 3 * U * e - D 2 5 * U * e) * c.hh
   · fr_calc dlow using (2 * D 2 4 * U * e + DD 2 3 2 * U * e) * c.hh
 
-@[frame_ein] theorem dlow_v220 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v220 [c : Ctx U Ui e hf] :
     dlow hf PJ 2 2 0 0 = 0 ∧
     dlow hf PJ 2 2 0 1 = D 2 1 * U1 * e * hf + DD 2 0 1 * U * e * hf ∧
     dlow hf PJ 2 2 0 2 = D 2 3 * U1 * e * hf + DD 2 0 3 * U * e * hf ∧
@@ -1094,7 +1226,8 @@ section tables
   · fr_calc dlow using (0 : R) * c.hU
   · fr_calc dlow using (0 : R) * c.hU
 
-@[frame_ein] theorem dlow_v221 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v221 [c : Ctx U Ui e hf] :
     dlow hf PJ 2 2 1 0 = D 2 1 * U1 * e * hf + DD 2 0 1 * U * e * hf ∧
     dlow hf PJ 2 2 1 1 = 2 * D 2 2 * U * e + DD 2 1 1 * U * e - DD 2 2 0 * U * e * hf ∧
     dlow hf PJ 2 2 1 2 = DD 2 1 3 * U * e * hf ∧
@@ -1105,7 +1238,8 @@ section tables
   · fr_calc dlow using (0 : R) * c.hU
   · fr_calc dlow using (D 2 3 * U * e + D 2 5 * U * e - D 2 0 * U * e) * c.hh
 
-@[frame_ein] theorem dlow_v222 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v222 [c : Ctx U Ui e hf] :
     dlow hf PJ 2 2 2 0 = D 2 3 * U1 * e * hf + DD 2 0 3 * U * e * hf ∧
     dlow hf PJ 2 2 2 1 = 2 * D 2 4 * U * e + DD 2 1 3 * U * e * hf ∧
     dlow hf PJ 2 2 2 2 = DD 2 2 3 * U * e * hf ∧
@@ -1116,7 +1250,8 @@ section tables
   · fr_calc dlow using (0 : R) * c.hU
   · fr_calc dlow using (-2 * D 2 1 * U * e) * c.hh
 
-@[frame_ein] theorem dlow_v223 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v223 [c : Ctx U Ui e hf] :
     dlow hf PJ 2 2 3 0 = D 2 4 * U1 * e * hf + DD 2 0 4 * U * e * hf ∧
     dlow hf PJ 2 2 3 1 = D 2 5 * U * e + DD 2 1 4 * U * e * hf + DD 2 3 1 * U * e * hf - D 2 0 * U * e - D 2 3 * U * e - DD 2 2 2 * U * e * hf ∧
     dlow hf PJ 2 2 3 2 = DD 2 3 3 * U * e * hf ∧
@@ -1127,7 +1262,8 @@ section tables
   · fr_calc dlow using (0 : R) * c.hU
   · fr_calc dlow using (DD 2 3 4 * U * e - 2 * D 2 2 * U * e) * c.hh
 
-@[frame_ein] theorem dlow_v230 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v230 [c : Ctx U Ui e hf] :
     dlow hf PJ 2 3 0 0 = 0 ∧
     dlow hf PJ 2 3 0 1 = D 2 2 * U1 * e * hf + DD 2 0 2 * U * e * hf ∧
     dlow hf PJ 2 3 0 2 = D 2 4 * U1 * e * hf + DD 2 0 4 * U * e * hf ∧
@@ -1138,7 +1274,8 @@ section tables
   · fr_calc dlow using (0 : R) * c.hU
   · fr_calc dlow using (0 : R) * c.hU
 
-@[frame_ein] theorem dlow_v231 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v231 [c : Ctx U Ui e hf] :
     dlow hf PJ 2 3 1 0 = D 2 2 * U1 * e * hf + DD 2 0 2 * U * e * hf ∧
     dlow hf PJ 2 3 1 1 = DD 2 1 2 * U * e - 2 * D 2 1 * U * e - DD 2 3 0 * U * e * hf ∧
     dlow hf PJ 2 3 1 2 = D 2 0 * U * e + DD 2 1 4 * U * e * hf + DD 2 2 2 * U * e * hf - D 2 3 * U * e - D 2 5 * U * e - DD 2 3 1 * U * e * hf ∧
@@ -1149,7 +1286,8 @@ section tables
   · fr_calc dlow using (D 2 0 * U * e - D 2 3 * U * e - D 2 5 * U * e) * c.hh
   · fr_calc dlow using (0 : R) * c.hU
 
-@[frame_ein] theorem dlow_v232 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v232 [c : Ctx U Ui e hf] :
     dlow hf PJ 2 3 2 0 = D 2 4 * U1 * e * hf + DD 2 0 4 * U * e * hf ∧
     dlow hf PJ 2 3 2 1 = D 2 0 * U * e + D 2 5 * U * e + DD 2 1 4 * U * e * hf + DD 2 2 2 * U * e * hf - D 2 3 * U * e - DD 2 3 1 * U * e * hf ∧
     dlow hf PJ 2 3 2 2 = 2 * D 2 1 * U * e + DD 2 2 4 * U * e - DD 2 3 3 * U * e * hf ∧
@@ -1160,7 +1298,8 @@ section tables
   · fr_calc dlow using (2 * D 2 1 * U * e + DD 2 2 4 * U * e) * c.hh
   · fr_calc dlow using (0 : R) * c.hU
 
-@[frame_ein] theorem dlow_v233 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v233 [c : Ctx U Ui e hf] :
     dlow hf PJ 2 3 3 0 = D 2 5 * U1 * e * hf + DD 2 0 5 * U * e * hf ∧
     dlow hf PJ 2 3 3 1 = DD 2 1 5 * U * e * hf - 2 * D 2 4 * U * e ∧
     dlow hf PJ 2 3 3 2 = 2 * D 2 2 * U * e + DD 2 2 5 * U * e * hf ∧
@@ -1171,7 +1310,8 @@ section tables
   · fr_calc dlow using (2 * D 2 2 * U * e) * c.hh
   · fr_calc dlow using (0 : R) * c.hU
 
-@[frame_ein] theorem dlow_v300 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v300 [c : Ctx U Ui e hf] :
     dlow hf PJ 3 0 0 0 = 0 ∧
     dlow hf PJ 3 0 0 1 = 0 ∧
     dlow hf PJ 3 0 0 2 = 0 ∧
@@ -1182,7 +1322,8 @@ section tables
   · fr_calc dlow using (0 : R) * c.hU
   · fr_calc dlow using (0 : R) * c.hU
 
-@[frame_ein] theorem dlow_v310 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v310 [c : Ctx U Ui e hf] :
     dlow hf PJ 3 1 0 0 = 0 ∧
     dlow hf PJ 3 1 0 1 = D 3 0 * U1 * e * hf + DD 3 0 0 * U * e * hf ∧
     dlow hf PJ 3 1 0 2 = D 3 1 * U1 * e * hf + DD 3 0 1 * U * e * hf ∧
@@ -1193,7 +1334,8 @@ section tables
   · fr_calc dlow using (0 : R) * c.hU
   · fr_calc dlow using (0 : R) * c.hU
 
-@[frame_ein] theorem dlow_v311 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v311 [c : Ctx U Ui e hf] :
     dlow hf PJ 3 1 1 0 = D 3 0 * U1 * e * hf + DD 3 0 0 * U * e * hf ∧
     dlow hf PJ 3 1 1 1 = DD 3 1 0 * U * e * hf ∧
     dlow hf PJ 3 1 1 2 = DD 3 2 0 * U * e * hf - 2 * D 3 2 * U * e ∧
@@ -1204,7 +1346,8 @@ section tables
   · fr_calc dlow using (-2 * D 3 2 * U * e) * c.hh
   · fr_calc dlow using (2 * D 3 1 * U * e) * c.hh
 
-@[frame_ein] theorem dlow_v312 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v312 [c : Ctx U Ui e hf] :
     dlow hf PJ 3 1 2 0 = D 3 1 * U1 * e * hf + DD 3 0 1 * U * e * hf ∧
     dlow hf PJ 3 1 2 1 = DD 3 2 0 * U * e * hf ∧
     dlow hf PJ 3 1 2 2 = DD 3 2 1 * U * e - 2 * D 3 4 * U * e - DD 3 1 3 * U * e * hf ∧
@@ -1215,7 +1358,8 @@ section tables
   · fr_calc dlow using (DD 3 2 1 * U * e - 2 * D 3 4 * U * e) * c.hh
   · fr_calc dlow using (D 3 3 * U * e - D 3 0 * U * e - D 3 5 * U * e) * c.hh
 
-@[frame_ein] theorem dlow_v313 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v313 [c : Ctx U Ui e hf] :
     dlow hf PJ 3 1 3 0 = D 3 2 * U1 * e * hf + DD 3 0 2 * U * e * hf ∧
     dlow hf PJ 3 1 3 1 = DD 3 3 0 * U * e * hf ∧
     dlow hf PJ 3 1 3 2 = D 3 0 * U * e + D 3 3 * U * e + DD 3 2 2 * U * e * hf + DD 3 3 1 * U * e * hf - D 3 5 * U * e - DD 3 1 4 * U * e * hf ∧
@@ -1226,7 +1370,8 @@ section tables
   · fr_calc dlow using (D 3 0 * U * e + D 3 3 * U * e - D 3 5 * U * e) * c.hh
   · fr_calc dlow using (2 * D 3 4 * U * e + DD 3 3 2 * U * e) * c.hh
 
-@[frame_ein] theorem dlow_v320 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v320 [c : Ctx U Ui e hf] :
     dlow hf PJ 3 2 0 0 = 0 ∧
     dlow hf PJ 3 2 0 1 = D 3 1 * U1 * e * hf + DD 3 0 1 * U * e * hf ∧
     dlow hf PJ 3 2 0 2 = D 3 3 * U1 * e * hf + DD 3 0 3 * U * e * hf ∧
@@ -1237,7 +1382,8 @@ section tables
   · fr_calc dlow using (0 : R) * c.hU
   · fr_calc dlow using (0 : R) * c.hU
 
-@[frame_ein] theorem dlow_v321 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v321 [c : Ctx U Ui e hf] :
     dlow hf PJ 3 2 1 0 = D 3 1 * U1 * e * hf + DD 3 0 1 * U * e * hf ∧
     dlow hf PJ 3 2 1 1 = 2 * D 3 2 * U * e + DD 3 1 1 * U * e - DD 3 2 0 * U * e * hf ∧
     dlow hf PJ 3 2 1 2 = DD 3 1 3 * U * e * hf ∧
@@ -1248,7 +1394,8 @@ section tables
   · fr_calc dlow using (0 : R) * c.hU
   · fr_calc dlow using (D 3 3 * U * e + D 3 5 * U * e - D 3 0 * U * e) * c.hh
 
-@[frame_ein] theorem dlow_v322 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v322 [c : Ctx U Ui e hf] :
     dlow hf PJ 3 2 2 0 = D 3 3 * U1 * e * hf + DD 3 0 3 * U * e * hf ∧
     dlow hf PJ 3 2 2 1 = 2 * D 3 4 * U * e + DD 3 1 3 * U * e * hf ∧
     dlow hf PJ 3 2 2 2 = DD 3 2 3 * U * e * hf ∧
@@ -1259,7 +1406,8 @@ section tables
   · fr_calc dlow using (0 : R) * c.hU
   · fr_calc dlow using (-2 * D 3 1 * U * e) * c.hh
 
-@[frame_ein] theorem dlow_v323 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v323 [c : Ctx U Ui e hf] :
     dlow hf PJ 3 2 3 0 = D 3 4 * U1 * e * hf + DD 3 0 4 * U * e * hf ∧
     dlow hf PJ 3 2 3 1 = D 3 5 * U * e + DD 3 1 4 * U * e * hf + DD 3 3 1 * U * e * hf - D 3 0 * U * e - D 3 3 * U * e - DD 3 2 2 * U * e * hf ∧
     dlow hf PJ 3 2 3 2 = DD 3 3 3 * U * e * hf ∧
@@ -1270,7 +1418,8 @@ section tables
   · fr_calc dlow using (0 : R) * c.hU
   · fr_calc dlow using (DD 3 3 4 * U * e - 2 * D 3 2 * U * e) * c.hh
 
-@[frame_ein] theorem dlow_v330 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v330 [c : Ctx U Ui e hf] :
     dlow hf PJ 3 3 0 0 = 0 ∧
     dlow hf PJ 3 3 0 1 = D 3 2 * U1 * e * hf + DD 3 0 2 * U * e * hf ∧
     dlow hf PJ 3 3 0 2 = D 3 4 * U1 * e * hf + DD 3 0 4 * U * e * hf ∧
@@ -1281,7 +1430,8 @@ section tables
   · fr_calc dlow using (0 : R) * c.hU
   · fr_calc dlow using (0 : R) * c.hU
 
-@[frame_ein] theorem dlow_v331 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v331 [c : Ctx U Ui e hf] :
     dlow hf PJ 3 3 1 0 = D 3 2 * U1 * e * hf + DD 3 0 2 * U * e * hf ∧
     dlow hf PJ 3 3 1 1 = DD 3 1 2 * U * e - 2 * D 3 1 * U * e - DD 3 3 0 * U * e * hf ∧
     dlow hf PJ 3 3 1 2 = D 3 0 * U * e + DD 3 1 4 * U * e * hf + DD 3 2 2 * U * e * hf - D 3 3 * U * e - D 3 5 * U * e - DD 3 3 1 * U * e * hf ∧
@@ -1292,7 +1442,8 @@ section tables
   · fr_calc dlow using (D 3 0 * U * e - D 3 3 * U * e - D 3 5 * U * e) * c.hh
   · fr_calc dlow using (0 : R) * c.hU
 
-@[frame_ein] theorem dlow_v332 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v332 [c : Ctx U Ui e hf] :
     dlow hf PJ 3 3 2 0 = D 3 4 * U1 * e * hf + DD 3 0 4 * U * e * hf ∧
     dlow hf PJ 3 3 2 1 = D 3 0 * U * e + D 3 5 * U * e + DD 3 1 4 * U * e * hf + DD 3 2 2 * U * e * hf - D 3 3 * U * e - DD 3 3 1 * U * e * hf ∧
     dlow hf PJ 3 3 2 2 = 2 * D 3 1 * U * e + DD 3 2 4 * U * e - DD 3 3 3 * U * e * hf ∧
@@ -1303,7 +1454,8 @@ section tables
   · fr_calc dlow using (2 * D 3 1 * U * e + DD 3 2 4 * U * e) * c.hh
   · fr_calc dlow using (0 : R) * c.hU
 
-@[frame_ein] theorem dlow_v333 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dlow_v333 [c : Ctx U Ui e hf] :
     dlow hf PJ 3 3 3 0 = D 3 5 * U1 * e * hf + DD 3 0 5 * U * e * hf ∧
     dlow hf PJ 3 3 3 1 = DD 3 1 5 * U * e * hf - 2 * D 3 4 * U * e ∧
     dlow hf PJ 3 3 3 2 = 2 * D 3 2 * U * e + DD 3 2 5 * U * e * hf ∧
@@ -1316,7 +1468,8 @@ section tables
 
 /-! 接続の係数の微分の値 -/
 
-@[frame_ein] theorem dup_v000 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dup_v000 [c : Ctx U Ui e hf] :
     dup hf PJ 0 0 0 0 = U2 * Ui * hf - U1 * U1 * Ui * Ui * hf ∧
     dup hf PJ 0 0 0 1 = 0 ∧
     dup hf PJ 0 0 0 2 = 0 ∧
@@ -1327,7 +1480,8 @@ section tables
   · fr_calc dup using (0 : R) * c.hU
   · fr_calc dup using (0 : R) * c.hU
 
-@[frame_ein] theorem dup_v001 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dup_v001 [c : Ctx U Ui e hf] :
     dup hf PJ 0 0 1 0 = 0 ∧
     dup hf PJ 0 0 1 1 = D 0 0 * U1 * Ui * e * hf + DD 0 0 0 * e * hf + P 0 * U2 * Ui * e * hf + U2 * Ui * hf - P 0 * U1 * U1 * Ui * Ui * e * hf - U1 * U1 * Ui * Ui * hf ∧
     dup hf PJ 0 0 1 2 = D 0 1 * U1 * Ui * e * hf + DD 0 0 1 * e * hf + P 1 * U2 * Ui * e * hf - P 1 * U1 * U1 * Ui * Ui * e * hf ∧
@@ -1338,7 +1492,8 @@ section tables
   · fr_calc dup using (DD 0 0 1 * e * hf) * c.hU + (-D 0 1 * U1 * Ui * e) * c.hh
   · fr_calc dup using (DD 0 0 2 * e * hf) * c.hU + (-D 0 2 * U1 * Ui * e) * c.hh
 
-@[frame_ein] theorem dup_v002 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dup_v002 [c : Ctx U Ui e hf] :
     dup hf PJ 0 0 2 0 = 0 ∧
     dup hf PJ 0 0 2 1 = D 0 1 * U1 * Ui * e * hf + DD 0 0 1 * e * hf + P 1 * U2 * Ui * e * hf - P 1 * U1 * U1 * Ui * Ui * e * hf ∧
     dup hf PJ 0 0 2 2 = D 0 3 * U1 * Ui * e * hf + DD 0 0 3 * e * hf + P 3 * U2 * Ui * e * hf + U2 * Ui * hf - P 3 * U1 * U1 * Ui * Ui * e * hf - U1 * U1 * Ui * Ui * hf ∧
@@ -1349,7 +1504,8 @@ section tables
   · fr_calc dup using (DD 0 0 3 * e * hf) * c.hU + (-D 0 3 * U1 * Ui * e) * c.hh
   · fr_calc dup using (DD 0 0 4 * e * hf) * c.hU + (-D 0 4 * U1 * Ui * e) * c.hh
 
-@[frame_ein] theorem dup_v003 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dup_v003 [c : Ctx U Ui e hf] :
     dup hf PJ 0 0 3 0 = 0 ∧
     dup hf PJ 0 0 3 1 = D 0 2 * U1 * Ui * e * hf + DD 0 0 2 * e * hf + P 2 * U2 * Ui * e * hf - P 2 * U1 * U1 * Ui * Ui * e * hf ∧
     dup hf PJ 0 0 3 2 = D 0 4 * U1 * Ui * e * hf + DD 0 0 4 * e * hf + P 4 * U2 * Ui * e * hf - P 4 * U1 * U1 * Ui * Ui * e * hf ∧
@@ -1360,7 +1516,8 @@ section tables
   · fr_calc dup using (DD 0 0 4 * e * hf) * c.hU + (-D 0 4 * U1 * Ui * e) * c.hh
   · fr_calc dup using (DD 0 0 5 * e * hf) * c.hU + (-D 0 5 * U1 * Ui * e) * c.hh
 
-@[frame_ein] theorem dup_v011 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dup_v011 [c : Ctx U Ui e hf] :
     dup hf PJ 0 1 1 0 = DD 0 0 0 * e * hf + U2 * Ui * hf - U1 * U1 * Ui * Ui * hf ∧
     dup hf PJ 0 1 1 1 = DD 0 1 0 * e * hf ∧
     dup hf PJ 0 1 1 2 = DD 0 2 0 * e * hf - D 0 2 * e ∧
@@ -1371,7 +1528,8 @@ section tables
   · fr_calc dup using (DD 0 2 0 * e * hf - D 0 2 * e) * c.hU + (2 * P 0 * P 1 * P 4 * U1 * Ui * e + D 0 0 * D 2 0 * P 0 * U * Ui * e * hf + D 0 1 * D 1 3 * P 0 * U * Ui * e * hf + D 0 1 * D 2 0 * P 1 * U * Ui * e * hf + D 0 1 * P 0 * P 4 * U * Ui * e + D 0 2 * D 1 4 * P 0 * U * Ui * e * hf + D 0 2 * D 2 0 * P 2 * U * Ui * e * hf + D 0 2 * D 2 2 * P 0 * U * Ui * e * hf + D 0 2 * D 3 1 * U * Ui * hf + D 0 2 * P 0 * P 0 * U * Ui * e + D 0 2 * P 3 * U * Ui + D 0 3 * D 1 3 * P 1 * U * Ui * e * hf + D 0 3 * P 1 * P 4 * U * Ui * e + D 0 3 * P 2 * U * Ui + D 0 4 * D 1 3 * P 2 * U * Ui * e * hf + D 0 4 * D 1 4 * P 1 * U * Ui * e * hf + D 0 4 * D 2 2 * P 1 * U * Ui * e * hf + D 0 4 * P 0 * P 1 * U * Ui * e + D 0 4 * P 2 * P 4 * U * Ui * e + D 0 5 * D 1 4 * P 2 * U * Ui * e * hf + D 0 5 * D 2 2 * P 2 * U * Ui * e * hf + D 0 5 * P 0 * P 2 * U * Ui * e + D 1 3 * P 0 * P 1 * U1 * Ui * e * hf + D 1 3 * P 1 * P 3 * U1 * Ui * e * hf + D 1 3 * P 2 * P 4 * U1 * Ui * e * hf + D 1 4 * P 0 * P 2 * U1 * Ui * e * hf + D 1 4 * P 1 * P 4 * U1 * Ui * e * hf + D 1 4 * P 2 * P 5 * U1 * Ui * e * hf + D 2 0 * P 0 * P 0 * U1 * Ui * e * hf + D 2 0 * P 1 * P 1 * U1 * Ui * e * hf + D 2 0 * P 2 * P 2 * U1 * Ui * e * hf + D 2 2 * P 0 * P 2 * U1 * Ui * e * hf + D 2 2 * P 1 * P 4 * U1 * Ui * e * hf + D 2 2 * P 2 * P 5 * U1 * Ui * e * hf + D 3 1 * P 2 * U1 * Ui * hf + DD 0 3 1 * P 2 * U * Ui * hf + P 0 * P 2 * P 5 * U1 * Ui * e + P 2 * P 3 * U1 * Ui + P 2 * P 4 * P 4 * U1 * Ui * e - D 0 0 * D 2 0 * U * Ui * hf - D 0 0 * P 0 * P 2 * U * Ui * e - D 0 1 * D 1 3 * U * Ui * hf - D 0 1 * P 1 * P 2 * U * Ui * e - D 0 1 * P 4 * U * Ui - D 0 2 * D 1 4 * U * Ui * hf - D 0 2 * D 2 2 * U * Ui * hf - D 0 2 * D 3 1 * P 0 * U * Ui * e * hf - D 0 2 * P 0 * P 3 * U * Ui * e - D 0 2 * P 2 * P 2 * U * Ui * e - D 0 4 * D 3 1 * P 1 * U * Ui * e * hf - D 0 4 * P 1 * P 3 * U * Ui * e - D 0 4 * P 1 * U * Ui - D 0 5 * D 3 1 * P 2 * U * Ui * e * hf - D 0 5 * P 2 * P 3 * U * Ui * e - D 1 3 * P 1 * U1 * Ui * hf - D 1 4 * P 2 * U1 * Ui * hf - D 2 0 * P 0 * U1 * Ui * hf - D 2 2 * P 2 * U1 * Ui * hf - D 3 1 * P 0 * P 2 * U1 * Ui * e * hf - D 3 1 * P 1 * P 4 * U1 * Ui * e * hf - D 3 1 * P 2 * P 5 * U1 * Ui * e * hf - DD 0 1 3 * P 1 * U * Ui * hf - DD 0 1 4 * P 2 * U * Ui * hf - DD 0 2 0 * P 0 * U * Ui * hf - DD 0 2 2 * P 2 * U * Ui * hf - P 0 * P 2 * P 3 * U1 * Ui * e - P 1 * P 1 * P 2 * U1 * Ui * e - P 1 * P 4 * U1 * Ui - P 2 * P 2 * P 2 * U1 * Ui * e - P 2 * P 3 * P 5 * U1 * Ui * e) * c.he
   · fr_calc dup using (D 0 1 * e + DD 0 3 0 * e * hf) * c.hU + (D 0 0 * D 3 0 * P 0 * U * Ui * e * hf + D 0 0 * P 0 * P 1 * U * Ui * e + D 0 1 * D 1 4 * P 0 * U * Ui * e * hf + D 0 1 * D 2 2 * U * Ui * hf + D 0 1 * D 3 0 * P 1 * U * Ui * e * hf + D 0 1 * D 3 1 * P 0 * U * Ui * e * hf + D 0 1 * P 0 * P 5 * U * Ui * e + D 0 1 * P 1 * P 1 * U * Ui * e + D 0 2 * D 1 5 * P 0 * U * Ui * e * hf + D 0 2 * D 3 0 * P 2 * U * Ui * e * hf + D 0 2 * P 1 * P 2 * U * Ui * e + D 0 2 * P 4 * U * Ui + D 0 3 * D 1 4 * P 1 * U * Ui * e * hf + D 0 3 * D 3 1 * P 1 * U * Ui * e * hf + D 0 3 * P 1 * P 5 * U * Ui * e + D 0 4 * D 1 4 * P 2 * U * Ui * e * hf + D 0 4 * D 1 5 * P 1 * U * Ui * e * hf + D 0 4 * D 3 1 * P 2 * U * Ui * e * hf + D 0 4 * P 2 * P 5 * U * Ui * e + D 0 4 * P 2 * U * Ui + D 0 5 * D 1 5 * P 2 * U * Ui * e * hf + D 1 4 * P 0 * P 1 * U1 * Ui * e * hf + D 1 4 * P 1 * P 3 * U1 * Ui * e * hf + D 1 4 * P 2 * P 4 * U1 * Ui * e * hf + D 1 5 * P 0 * P 2 * U1 * Ui * e * hf + D 1 5 * P 1 * P 4 * U1 * Ui * e * hf + D 1 5 * P 2 * P 5 * U1 * Ui * e * hf + D 2 2 * P 1 * U1 * Ui * hf + D 3 0 * P 0 * P 0 * U1 * Ui * e * hf + D 3 0 * P 1 * P 1 * U1 * Ui * e * hf + D 3 0 * P 2 * P 2 * U1 * Ui * e * hf + D 3 1 * P 0 * P 1 * U1 * Ui * e * hf + D 3 1 * P 1 * P 3 * U1 * Ui * e * hf + D 3 1 * P 2 * P 4 * U1 * Ui * e * hf + DD 0 2 2 * P 1 * U * Ui * hf + P 0 * P 1 * P 5 * U1 * Ui * e + P 1 * P 1 * P 1 * U1 * Ui * e + P 1 * P 2 * P 2 * U1 * Ui * e + P 1 * P 3 * P 5 * U1 * Ui * e + P 2 * P 4 * U1 * Ui - 2 * P 0 * P 2 * P 4 * U1 * Ui * e - D 0 0 * D 3 0 * U * Ui * hf - D 0 1 * D 1 4 * U * Ui * hf - D 0 1 * D 2 2 * P 0 * U * Ui * e * hf - D 0 1 * D 3 1 * U * Ui * hf - D 0 1 * P 0 * P 0 * U * Ui * e - D 0 1 * P 5 * U * Ui - D 0 2 * D 1 5 * U * Ui * hf - D 0 2 * P 0 * P 4 * U * Ui * e - D 0 3 * D 2 2 * P 1 * U * Ui * e * hf - D 0 3 * P 0 * P 1 * U * Ui * e - D 0 4 * D 2 2 * P 2 * U * Ui * e * hf - D 0 4 * P 0 * P 2 * U * Ui * e - D 0 4 * P 1 * P 4 * U * Ui * e - D 0 5 * P 1 * U * Ui - D 0 5 * P 2 * P 4 * U * Ui * e - D 1 4 * P 1 * U1 * Ui * hf - D 1 5 * P 2 * U1 * Ui * hf - D 2 2 * P 0 * P 1 * U1 * Ui * e * hf - D 2 2 * P 1 * P 3 * U1 * Ui * e * hf - D 2 2 * P 2 * P 4 * U1 * Ui * e * hf - D 3 0 * P 0 * U1 * Ui * hf - D 3 1 * P 1 * U1 * Ui * hf - DD 0 1 4 * P 1 * U * Ui * hf - DD 0 1 5 * P 2 * U * Ui * hf - DD 0 3 0 * P 0 * U * Ui * hf - DD 0 3 1 * P 1 * U * Ui * hf - P 0 * P 1 * P 3 * U1 * Ui * e - P 1 * P 4 * P 4 * U1 * Ui * e - P 1 * P 5 * U1 * Ui) * c.he
 
-@[frame_ein] theorem dup_v022 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dup_v022 [c : Ctx U Ui e hf] :
     dup hf PJ 0 2 2 0 = DD 0 0 3 * e * hf + U2 * Ui * hf - U1 * U1 * Ui * Ui * hf ∧
     dup hf PJ 0 2 2 1 = D 0 4 * e + DD 0 1 3 * e * hf ∧
     dup hf PJ 0 2 2 2 = DD 0 2 3 * e * hf ∧
@@ -1382,7 +1540,8 @@ section tables
   · fr_calc dup using (DD 0 2 3 * e * hf) * c.hU + (2 * D 0 2 * P 1 * P 1 * U * Ui * e + 2 * D 0 4 * P 1 * P 3 * U * Ui * e + 2 * D 0 5 * P 1 * P 4 * U * Ui * e + 2 * P 1 * P 1 * P 2 * U1 * Ui * e + 2 * P 1 * P 4 * P 5 * U1 * Ui * e + D 0 0 * D 2 1 * P 1 * U * Ui * e + D 0 1 * D 1 3 * U * Ui * hf + D 0 1 * D 2 1 * P 3 * U * Ui * e + D 0 1 * D 2 3 * P 1 * U * Ui * e * hf + D 0 2 * D 2 1 * P 4 * U * Ui * e + D 0 2 * D 2 4 * P 1 * U * Ui * e + D 0 3 * D 2 3 * P 3 * U * Ui * e * hf + D 0 4 * D 2 3 * P 4 * U * Ui * e * hf + D 0 4 * D 2 4 * P 3 * U * Ui * e + D 0 4 * D 3 3 * U * Ui * hf + D 0 5 * D 2 4 * P 4 * U * Ui * e + D 1 3 * P 1 * U1 * Ui * hf + D 2 1 * P 0 * P 1 * U1 * Ui * e + D 2 1 * P 1 * P 3 * U1 * Ui * e + D 2 1 * P 2 * P 4 * U1 * Ui * e + D 2 3 * P 1 * P 1 * U1 * Ui * e * hf + D 2 3 * P 3 * P 3 * U1 * Ui * e * hf + D 2 3 * P 4 * P 4 * U1 * Ui * e * hf + D 2 4 * P 1 * P 2 * U1 * Ui * e + D 2 4 * P 3 * P 4 * U1 * Ui * e + D 2 4 * P 4 * P 5 * U1 * Ui * e + D 3 3 * P 4 * U1 * Ui * hf + DD 0 1 3 * P 1 * U * Ui * hf + DD 0 3 3 * P 4 * U * Ui * hf - 2 * D 0 0 * P 1 * P 4 * U * Ui * e - 2 * D 0 1 * P 3 * P 4 * U * Ui * e - 2 * D 0 2 * P 4 * P 4 * U * Ui * e - 2 * P 0 * P 1 * P 4 * U1 * Ui * e - 2 * P 2 * P 4 * P 4 * U1 * Ui * e - D 0 0 * D 1 3 * P 1 * U * Ui * e * hf - D 0 1 * D 1 3 * P 3 * U * Ui * e * hf - D 0 1 * D 2 1 * U * Ui - D 0 2 * D 1 3 * P 4 * U * Ui * e * hf - D 0 2 * D 3 3 * P 1 * U * Ui * e * hf - D 0 3 * D 2 3 * U * Ui * hf - D 0 4 * D 2 4 * U * Ui - D 0 4 * D 3 3 * P 3 * U * Ui * e * hf - D 0 5 * D 3 3 * P 4 * U * Ui * e * hf - D 1 3 * P 0 * P 1 * U1 * Ui * e * hf - D 1 3 * P 1 * P 3 * U1 * Ui * e * hf - D 1 3 * P 2 * P 4 * U1 * Ui * e * hf - D 2 1 * P 1 * U1 * Ui - D 2 3 * P 3 * U1 * Ui * hf - D 2 4 * P 4 * U1 * Ui - D 3 3 * P 1 * P 2 * U1 * Ui * e * hf - D 3 3 * P 3 * P 4 * U1 * Ui * e * hf - D 3 3 * P 4 * P 5 * U1 * Ui * e * hf - DD 0 2 1 * P 1 * U * Ui - DD 0 2 3 * P 3 * U * Ui * hf - DD 0 2 4 * P 4 * U * Ui) * c.he
   · fr_calc dup using (DD 0 3 3 * e * hf - D 0 1 * e) * c.hU + (2 * P 2 * P 3 * P 4 * U1 * Ui * e + D 0 0 * D 2 2 * P 1 * U * Ui * e * hf + D 0 0 * D 3 1 * P 1 * U * Ui * e * hf + D 0 0 * P 1 * P 3 * U * Ui * e + D 0 1 * D 1 4 * U * Ui * hf + D 0 1 * D 2 2 * P 3 * U * Ui * e * hf + D 0 1 * D 3 1 * P 3 * U * Ui * e * hf + D 0 1 * D 3 3 * P 1 * U * Ui * e * hf + D 0 1 * P 3 * P 3 * U * Ui * e + D 0 1 * P 5 * U * Ui + D 0 2 * D 2 2 * P 4 * U * Ui * e * hf + D 0 2 * D 2 5 * P 1 * U * Ui * e * hf + D 0 2 * D 3 1 * P 4 * U * Ui * e * hf + D 0 2 * P 1 * P 2 * U * Ui * e + D 0 2 * P 3 * P 4 * U * Ui * e + D 0 3 * D 3 3 * P 3 * U * Ui * e * hf + D 0 4 * D 2 5 * P 3 * U * Ui * e * hf + D 0 4 * D 3 3 * P 4 * U * Ui * e * hf + D 0 4 * P 2 * P 3 * U * Ui * e + D 0 5 * D 2 5 * P 4 * U * Ui * e * hf + D 0 5 * P 1 * U * Ui + D 0 5 * P 2 * P 4 * U * Ui * e + D 1 4 * P 1 * U1 * Ui * hf + D 2 2 * P 0 * P 1 * U1 * Ui * e * hf + D 2 2 * P 1 * P 3 * U1 * Ui * e * hf + D 2 2 * P 2 * P 4 * U1 * Ui * e * hf + D 2 5 * P 1 * P 2 * U1 * Ui * e * hf + D 2 5 * P 3 * P 4 * U1 * Ui * e * hf + D 2 5 * P 4 * P 5 * U1 * Ui * e * hf + D 3 1 * P 0 * P 1 * U1 * Ui * e * hf + D 3 1 * P 1 * P 3 * U1 * Ui * e * hf + D 3 1 * P 2 * P 4 * U1 * Ui * e * hf + D 3 3 * P 1 * P 1 * U1 * Ui * e * hf + D 3 3 * P 3 * P 3 * U1 * Ui * e * hf + D 3 3 * P 4 * P 4 * U1 * Ui * e * hf + DD 0 1 4 * P 1 * U * Ui * hf + P 0 * P 1 * P 3 * U1 * Ui * e + P 1 * P 2 * P 2 * U1 * Ui * e + P 1 * P 5 * U1 * Ui - D 0 0 * D 1 4 * P 1 * U * Ui * e * hf - D 0 0 * P 1 * P 5 * U * Ui * e - D 0 1 * D 1 4 * P 3 * U * Ui * e * hf - D 0 1 * D 2 2 * U * Ui * hf - D 0 1 * D 3 1 * U * Ui * hf - D 0 1 * P 1 * P 1 * U * Ui * e - D 0 1 * P 3 * P 5 * U * Ui * e - D 0 2 * D 1 4 * P 4 * U * Ui * e * hf - D 0 2 * P 4 * P 5 * U * Ui * e - D 0 2 * P 4 * U * Ui - D 0 3 * D 3 3 * U * Ui * hf - D 0 3 * P 1 * P 3 * U * Ui * e - D 0 4 * D 2 5 * U * Ui * hf - D 0 4 * P 1 * P 4 * U * Ui * e - D 0 4 * P 2 * U * Ui - D 1 4 * P 0 * P 1 * U1 * Ui * e * hf - D 1 4 * P 1 * P 3 * U1 * Ui * e * hf - D 1 4 * P 2 * P 4 * U1 * Ui * e * hf - D 2 2 * P 1 * U1 * Ui * hf - D 2 5 * P 4 * U1 * Ui * hf - D 3 1 * P 1 * U1 * Ui * hf - D 3 3 * P 3 * U1 * Ui * hf - DD 0 2 2 * P 1 * U * Ui * hf - DD 0 2 5 * P 4 * U * Ui * hf - DD 0 3 1 * P 1 * U * Ui * hf - DD 0 3 3 * P 3 * U * Ui * hf - P 0 * P 1 * P 5 * U1 * Ui * e - P 1 * P 1 * P 1 * U1 * Ui * e - P 1 * P 3 * P 5 * U1 * Ui * e - P 1 * P 4 * P 4 * U1 * Ui * e - P 2 * P 4 * U1 * Ui) * c.he
 
-@[frame_ein] theorem dup_v033 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dup_v033 [c : Ctx U Ui e hf] :
     dup hf PJ 0 3 3 0 = DD 0 0 5 * e * hf + U2 * Ui * hf - U1 * U1 * Ui * Ui * hf ∧
     dup hf PJ 0 3 3 1 = DD 0 1 5 * e * hf - D 0 4 * e ∧
     dup hf PJ 0 3 3 2 = D 0 2 * e + DD 0 2 5 * e * hf ∧
@@ -1393,7 +1552,8 @@ section tables
   · fr_calc dup using (D 0 2 * e + DD 0 2 5 * e * hf) * c.hU + (D 0 0 * D 2 2 * P 2 * U * Ui * e * hf + D 0 0 * D 3 1 * P 2 * U * Ui * e * hf + D 0 0 * P 2 * P 3 * U * Ui * e + D 0 1 * D 2 2 * P 4 * U * Ui * e * hf + D 0 1 * D 3 1 * P 4 * U * Ui * e * hf + D 0 1 * D 3 3 * P 2 * U * Ui * e * hf + D 0 1 * P 3 * P 4 * U * Ui * e + D 0 1 * P 4 * U * Ui + D 0 2 * D 1 4 * U * Ui * hf + D 0 2 * D 2 2 * P 5 * U * Ui * e * hf + D 0 2 * D 2 5 * P 2 * U * Ui * e * hf + D 0 2 * D 3 1 * P 5 * U * Ui * e * hf + D 0 2 * P 2 * P 2 * U * Ui * e + D 0 2 * P 3 * P 5 * U * Ui * e + D 0 3 * D 3 3 * P 4 * U * Ui * e * hf + D 0 4 * D 2 5 * P 4 * U * Ui * e * hf + D 0 4 * D 3 3 * P 5 * U * Ui * e * hf + D 0 4 * P 1 * U * Ui + D 0 4 * P 2 * P 4 * U * Ui * e + D 0 5 * D 2 5 * P 5 * U * Ui * e * hf + D 0 5 * P 2 * P 5 * U * Ui * e + D 1 4 * P 2 * U1 * Ui * hf + D 2 2 * P 0 * P 2 * U1 * Ui * e * hf + D 2 2 * P 1 * P 4 * U1 * Ui * e * hf + D 2 2 * P 2 * P 5 * U1 * Ui * e * hf + D 2 5 * P 2 * P 2 * U1 * Ui * e * hf + D 2 5 * P 4 * P 4 * U1 * Ui * e * hf + D 2 5 * P 5 * P 5 * U1 * Ui * e * hf + D 3 1 * P 0 * P 2 * U1 * Ui * e * hf + D 3 1 * P 1 * P 4 * U1 * Ui * e * hf + D 3 1 * P 2 * P 5 * U1 * Ui * e * hf + D 3 3 * P 1 * P 2 * U1 * Ui * e * hf + D 3 3 * P 3 * P 4 * U1 * Ui * e * hf + D 3 3 * P 4 * P 5 * U1 * Ui * e * hf + DD 0 1 4 * P 2 * U * Ui * hf + P 0 * P 2 * P 3 * U1 * Ui * e + P 1 * P 4 * U1 * Ui + P 2 * P 2 * P 2 * U1 * Ui * e + P 2 * P 3 * P 5 * U1 * Ui * e + P 2 * P 4 * P 4 * U1 * Ui * e - 2 * P 1 * P 4 * P 5 * U1 * Ui * e - D 0 0 * D 1 4 * P 2 * U * Ui * e * hf - D 0 0 * P 2 * P 5 * U * Ui * e - D 0 1 * D 1 4 * P 4 * U * Ui * e * hf - D 0 1 * P 1 * P 2 * U * Ui * e - D 0 1 * P 4 * P 5 * U * Ui * e - D 0 2 * D 1 4 * P 5 * U * Ui * e * hf - D 0 2 * D 2 2 * U * Ui * hf - D 0 2 * D 3 1 * U * Ui * hf - D 0 2 * P 3 * U * Ui - D 0 2 * P 5 * P 5 * U * Ui * e - D 0 3 * P 1 * P 4 * U * Ui * e - D 0 3 * P 2 * U * Ui - D 0 4 * D 3 3 * U * Ui * hf - D 0 4 * P 1 * P 5 * U * Ui * e - D 0 5 * D 2 5 * U * Ui * hf - D 1 4 * P 0 * P 2 * U1 * Ui * e * hf - D 1 4 * P 1 * P 4 * U1 * Ui * e * hf - D 1 4 * P 2 * P 5 * U1 * Ui * e * hf - D 2 2 * P 2 * U1 * Ui * hf - D 2 5 * P 5 * U1 * Ui * hf - D 3 1 * P 2 * U1 * Ui * hf - D 3 3 * P 4 * U1 * Ui * hf - DD 0 2 2 * P 2 * U * Ui * hf - DD 0 2 5 * P 5 * U * Ui * hf - DD 0 3 1 * P 2 * U * Ui * hf - DD 0 3 3 * P 4 * U * Ui * hf - P 0 * P 2 * P 5 * U1 * Ui * e - P 1 * P 1 * P 2 * U1 * Ui * e - P 2 * P 3 * U1 * Ui) * c.he
   · fr_calc dup using (DD 0 3 5 * e * hf) * c.hU + (2 * D 0 0 * P 2 * P 4 * U * Ui * e + 2 * D 0 1 * P 4 * P 4 * U * Ui * e + 2 * D 0 2 * P 4 * P 5 * U * Ui * e + 2 * P 0 * P 2 * P 4 * U1 * Ui * e + 2 * P 1 * P 4 * P 4 * U1 * Ui * e + D 0 0 * D 3 2 * P 2 * U * Ui * e + D 0 1 * D 3 2 * P 4 * U * Ui * e + D 0 1 * D 3 4 * P 2 * U * Ui * e + D 0 2 * D 1 5 * U * Ui * hf + D 0 2 * D 3 2 * P 5 * U * Ui * e + D 0 2 * D 3 5 * P 2 * U * Ui * e * hf + D 0 3 * D 3 4 * P 4 * U * Ui * e + D 0 4 * D 2 5 * U * Ui * hf + D 0 4 * D 3 4 * P 5 * U * Ui * e + D 0 4 * D 3 5 * P 4 * U * Ui * e * hf + D 0 5 * D 3 5 * P 5 * U * Ui * e * hf + D 1 5 * P 2 * U1 * Ui * hf + D 2 5 * P 4 * U1 * Ui * hf + D 3 2 * P 0 * P 2 * U1 * Ui * e + D 3 2 * P 1 * P 4 * U1 * Ui * e + D 3 2 * P 2 * P 5 * U1 * Ui * e + D 3 4 * P 1 * P 2 * U1 * Ui * e + D 3 4 * P 3 * P 4 * U1 * Ui * e + D 3 4 * P 4 * P 5 * U1 * Ui * e + D 3 5 * P 2 * P 2 * U1 * Ui * e * hf + D 3 5 * P 4 * P 4 * U1 * Ui * e * hf + D 3 5 * P 5 * P 5 * U1 * Ui * e * hf + DD 0 1 5 * P 2 * U * Ui * hf + DD 0 2 5 * P 4 * U * Ui * hf - 2 * D 0 1 * P 2 * P 2 * U * Ui * e - 2 * D 0 3 * P 2 * P 4 * U * Ui * e - 2 * D 0 4 * P 2 * P 5 * U * Ui * e - 2 * P 1 * P 2 * P 2 * U1 * Ui * e - 2 * P 2 * P 3 * P 4 * U1 * Ui * e - D 0 0 * D 1 5 * P 2 * U * Ui * e * hf - D 0 1 * D 1 5 * P 4 * U * Ui * e * hf - D 0 1 * D 2 5 * P 2 * U * Ui * e * hf - D 0 2 * D 1 5 * P 5 * U * Ui * e * hf - D 0 2 * D 3 2 * U * Ui - D 0 3 * D 2 5 * P 4 * U * Ui * e * hf - D 0 4 * D 2 5 * P 5 * U * Ui * e * hf - D 0 4 * D 3 4 * U * Ui - D 0 5 * D 3 5 * U * Ui * hf - D 1 5 * P 0 * P 2 * U1 * Ui * e * hf - D 1 5 * P 1 * P 4 * U1 * Ui * e * hf - D 1 5 * P 2 * P 5 * U1 * Ui * e * hf - D 2 5 * P 1 * P 2 * U1 * Ui * e * hf - D 2 5 * P 3 * P 4 * U1 * Ui * e * hf - D 2 5 * P 4 * P 5 * U1 * Ui * e * hf - D 3 2 * P 2 * U1 * Ui - D 3 4 * P 4 * U1 * Ui - D 3 5 * P 5 * U1 * Ui * hf - DD 0 3 2 * P 2 * U * Ui - DD 0 3 4 * P 4 * U * Ui - DD 0 3 5 * P 5 * U * Ui * hf) * c.he
 
-@[frame_ein] theorem dup_v100 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dup_v100 [c : Ctx U Ui e hf] :
     dup hf PJ 1 0 0 0 = 0 ∧
     dup hf PJ 1 0 0 1 = 0 ∧
     dup hf PJ 1 0 0 2 = 0 ∧
@@ -1404,7 +1564,8 @@ section tables
   · fr_calc dup using (0 : R) * c.hU
   · fr_calc dup using (0 : R) * c.hU
 
-@[frame_ein] theorem dup_v110 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dup_v110 [c : Ctx U Ui e hf] :
     dup hf PJ 1 1 0 0 = 0 ∧
     dup hf PJ 1 1 0 1 = DD 1 0 0 * e * hf ∧
     dup hf PJ 1 1 0 2 = DD 1 0 1 * e * hf ∧
@@ -1415,7 +1576,8 @@ section tables
   · fr_calc dup using (DD 1 0 1 * e * hf - D 1 1 * U1 * Ui * e * hf) * c.hU + (D 0 1 * D 1 0 * P 0 * U * Ui * e * hf + D 0 1 * D 1 1 * P 1 * U * Ui * e * hf + D 0 1 * D 1 2 * P 2 * U * Ui * e * hf + D 0 3 * D 1 1 * P 0 * U * Ui * e * hf + D 0 3 * D 1 3 * P 1 * U * Ui * e * hf + D 0 3 * D 1 4 * P 2 * U * Ui * e * hf + D 0 4 * D 1 2 * P 0 * U * Ui * e * hf + D 0 4 * D 1 4 * P 1 * U * Ui * e * hf + D 0 4 * D 1 5 * P 2 * U * Ui * e * hf + D 1 1 * P 0 * U * U1 * Ui * Ui * hf + D 1 3 * P 1 * U * U1 * Ui * Ui * hf + D 1 4 * P 2 * U * U1 * Ui * Ui * hf - D 0 1 * D 1 0 * U * Ui * hf - D 0 3 * D 1 1 * U * Ui * hf - D 0 4 * D 1 2 * U * Ui * hf - D 1 1 * P 0 * U1 * Ui * hf - D 1 3 * P 1 * U1 * Ui * hf - D 1 4 * P 2 * U1 * Ui * hf - DD 1 0 1 * P 0 * U * Ui * hf - DD 1 0 3 * P 1 * U * Ui * hf - DD 1 0 4 * P 2 * U * Ui * hf) * c.he
   · fr_calc dup using (DD 1 0 2 * e * hf - D 1 2 * U1 * Ui * e * hf) * c.hU + (D 0 2 * D 1 0 * P 0 * U * Ui * e * hf + D 0 2 * D 1 1 * P 1 * U * Ui * e * hf + D 0 2 * D 1 2 * P 2 * U * Ui * e * hf + D 0 4 * D 1 1 * P 0 * U * Ui * e * hf + D 0 4 * D 1 3 * P 1 * U * Ui * e * hf + D 0 4 * D 1 4 * P 2 * U * Ui * e * hf + D 0 5 * D 1 2 * P 0 * U * Ui * e * hf + D 0 5 * D 1 4 * P 1 * U * Ui * e * hf + D 0 5 * D 1 5 * P 2 * U * Ui * e * hf + D 1 2 * P 0 * U * U1 * Ui * Ui * hf + D 1 4 * P 1 * U * U1 * Ui * Ui * hf + D 1 5 * P 2 * U * U1 * Ui * Ui * hf - D 0 2 * D 1 0 * U * Ui * hf - D 0 4 * D 1 1 * U * Ui * hf - D 0 5 * D 1 2 * U * Ui * hf - D 1 2 * P 0 * U1 * Ui * hf - D 1 4 * P 1 * U1 * Ui * hf - D 1 5 * P 2 * U1 * Ui * hf - DD 1 0 2 * P 0 * U * Ui * hf - DD 1 0 4 * P 1 * U * Ui * hf - DD 1 0 5 * P 2 * U * Ui * hf) * c.he
 
-@[frame_ein] theorem dup_v111 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dup_v111 [c : Ctx U Ui e hf] :
     dup hf PJ 1 1 1 0 = DD 1 0 0 * e * hf ∧
     dup hf PJ 1 1 1 1 = DD 1 1 0 * e * hf ∧
     dup hf PJ 1 1 1 2 = DD 1 2 0 * e * hf - D 1 2 * e ∧
@@ -1426,7 +1588,8 @@ section tables
   · fr_calc dup using (DD 1 2 0 * e * hf - D 1 2 * e) * c.hU + (D 1 0 * D 2 0 * P 0 * U * Ui * e * hf + D 1 1 * D 1 3 * P 0 * U * Ui * e * hf + D 1 1 * D 2 0 * P 1 * U * Ui * e * hf + D 1 1 * P 0 * P 4 * U * Ui * e + D 1 2 * D 1 4 * P 0 * U * Ui * e * hf + D 1 2 * D 2 0 * P 2 * U * Ui * e * hf + D 1 2 * D 2 2 * P 0 * U * Ui * e * hf + D 1 2 * D 3 1 * U * Ui * hf + D 1 2 * P 0 * P 0 * U * Ui * e + D 1 2 * P 3 * U * Ui + D 1 3 * D 1 3 * P 1 * U * Ui * e * hf + D 1 3 * D 1 4 * P 2 * U * Ui * e * hf + D 1 3 * P 1 * P 4 * U * Ui * e + D 1 3 * P 2 * U * Ui + D 1 4 * D 1 4 * P 1 * U * Ui * e * hf + D 1 4 * D 1 5 * P 2 * U * Ui * e * hf + D 1 4 * D 2 2 * P 1 * U * Ui * e * hf + D 1 4 * P 0 * P 1 * U * Ui * e + D 1 4 * P 2 * P 4 * U * Ui * e + D 1 5 * D 2 2 * P 2 * U * Ui * e * hf + D 1 5 * P 0 * P 2 * U * Ui * e + DD 1 3 1 * P 2 * U * Ui * hf - D 1 0 * D 2 0 * U * Ui * hf - D 1 0 * P 0 * P 2 * U * Ui * e - D 1 1 * D 1 3 * U * Ui * hf - D 1 1 * P 1 * P 2 * U * Ui * e - D 1 1 * P 4 * U * Ui - D 1 2 * D 1 4 * U * Ui * hf - D 1 2 * D 2 2 * U * Ui * hf - D 1 2 * D 3 1 * P 0 * U * Ui * e * hf - D 1 2 * P 0 * P 3 * U * Ui * e - D 1 2 * P 2 * P 2 * U * Ui * e - D 1 4 * D 3 1 * P 1 * U * Ui * e * hf - D 1 4 * P 1 * P 3 * U * Ui * e - D 1 4 * P 1 * U * Ui - D 1 5 * D 3 1 * P 2 * U * Ui * e * hf - D 1 5 * P 2 * P 3 * U * Ui * e - DD 1 1 3 * P 1 * U * Ui * hf - DD 1 1 4 * P 2 * U * Ui * hf - DD 1 2 0 * P 0 * U * Ui * hf - DD 1 2 2 * P 2 * U * Ui * hf) * c.he
   · fr_calc dup using (D 1 1 * e + DD 1 3 0 * e * hf) * c.hU + (D 1 0 * D 3 0 * P 0 * U * Ui * e * hf + D 1 0 * P 0 * P 1 * U * Ui * e + D 1 1 * D 1 4 * P 0 * U * Ui * e * hf + D 1 1 * D 2 2 * U * Ui * hf + D 1 1 * D 3 0 * P 1 * U * Ui * e * hf + D 1 1 * D 3 1 * P 0 * U * Ui * e * hf + D 1 1 * P 0 * P 5 * U * Ui * e + D 1 1 * P 1 * P 1 * U * Ui * e + D 1 2 * D 1 5 * P 0 * U * Ui * e * hf + D 1 2 * D 3 0 * P 2 * U * Ui * e * hf + D 1 2 * P 1 * P 2 * U * Ui * e + D 1 2 * P 4 * U * Ui + D 1 3 * D 1 4 * P 1 * U * Ui * e * hf + D 1 3 * D 3 1 * P 1 * U * Ui * e * hf + D 1 3 * P 1 * P 5 * U * Ui * e + D 1 4 * D 1 4 * P 2 * U * Ui * e * hf + D 1 4 * D 1 5 * P 1 * U * Ui * e * hf + D 1 4 * D 3 1 * P 2 * U * Ui * e * hf + D 1 4 * P 2 * P 5 * U * Ui * e + D 1 4 * P 2 * U * Ui + D 1 5 * D 1 5 * P 2 * U * Ui * e * hf + DD 1 2 2 * P 1 * U * Ui * hf - D 1 0 * D 3 0 * U * Ui * hf - D 1 1 * D 1 4 * U * Ui * hf - D 1 1 * D 2 2 * P 0 * U * Ui * e * hf - D 1 1 * D 3 1 * U * Ui * hf - D 1 1 * P 0 * P 0 * U * Ui * e - D 1 1 * P 5 * U * Ui - D 1 2 * D 1 5 * U * Ui * hf - D 1 2 * P 0 * P 4 * U * Ui * e - D 1 3 * D 2 2 * P 1 * U * Ui * e * hf - D 1 3 * P 0 * P 1 * U * Ui * e - D 1 4 * D 2 2 * P 2 * U * Ui * e * hf - D 1 4 * P 0 * P 2 * U * Ui * e - D 1 4 * P 1 * P 4 * U * Ui * e - D 1 5 * P 1 * U * Ui - D 1 5 * P 2 * P 4 * U * Ui * e - DD 1 1 4 * P 1 * U * Ui * hf - DD 1 1 5 * P 2 * U * Ui * hf - DD 1 3 0 * P 0 * U * Ui * hf - DD 1 3 1 * P 1 * U * Ui * hf) * c.he
 
-@[frame_ein] theorem dup_v112 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dup_v112 [c : Ctx U Ui e hf] :
     dup hf PJ 1 1 2 0 = DD 1 0 1 * e * hf ∧
     dup hf PJ 1 1 2 1 = DD 1 2 0 * e * hf - D 1 2 * e ∧
     dup hf PJ 1 1 2 2 = DD 1 2 1 * e - 2 * D 1 4 * e - DD 1 1 3 * e * hf ∧
@@ -1437,7 +1600,8 @@ section tables
   · fr_calc dup using (DD 1 2 1 * e - 2 * D 1 4 * e - DD 1 1 3 * e * hf) * c.hU + (2 * D 1 0 * P 4 * U * Ui + 2 * D 1 2 * P 0 * P 1 * U * Ui * e + 2 * D 1 4 * P 0 * U * Ui + 2 * D 1 4 * P 1 * P 1 * U * Ui * e + 2 * D 1 5 * P 1 * P 2 * U * Ui * e + D 1 0 * D 1 3 * U * Ui * hf + D 1 0 * D 2 1 * P 0 * U * Ui * e + D 1 1 * D 2 1 * P 1 * U * Ui * e + D 1 1 * D 2 3 * P 0 * U * Ui * e * hf + D 1 2 * D 2 1 * P 2 * U * Ui * e + D 1 2 * D 2 4 * P 0 * U * Ui * e + D 1 2 * D 3 3 * U * Ui * hf + D 1 3 * D 2 3 * P 1 * U * Ui * e * hf + D 1 4 * D 2 3 * P 2 * U * Ui * e * hf + D 1 4 * D 2 4 * P 1 * U * Ui * e + D 1 5 * D 2 4 * P 2 * U * Ui * e + DD 1 1 3 * P 0 * U * Ui * hf + DD 1 3 3 * P 2 * U * Ui * hf - 2 * D 1 0 * P 0 * P 4 * U * Ui * e - 2 * D 1 1 * P 1 * P 4 * U * Ui * e - 2 * D 1 1 * P 2 * U * Ui - 2 * D 1 2 * P 1 * U * Ui - 2 * D 1 2 * P 2 * P 4 * U * Ui * e - D 1 0 * D 1 3 * P 0 * U * Ui * e * hf - D 1 0 * D 2 1 * U * Ui - D 1 1 * D 1 3 * P 1 * U * Ui * e * hf - D 1 1 * D 2 3 * U * Ui * hf - D 1 2 * D 1 3 * P 2 * U * Ui * e * hf - D 1 2 * D 2 4 * U * Ui - D 1 2 * D 3 3 * P 0 * U * Ui * e * hf - D 1 4 * D 3 3 * P 1 * U * Ui * e * hf - D 1 5 * D 3 3 * P 2 * U * Ui * e * hf - DD 1 2 1 * P 0 * U * Ui - DD 1 2 3 * P 1 * U * Ui * hf - DD 1 2 4 * P 2 * U * Ui) * c.he
   · fr_calc dup using (D 1 3 * e + DD 1 2 2 * e * hf + DD 1 3 1 * e * hf - D 1 5 * e - DD 1 1 4 * e * hf) * c.hU + (2 * D 1 1 * P 1 * U * Ui + D 1 0 * D 1 4 * U * Ui * hf + D 1 0 * D 2 2 * P 0 * U * Ui * e * hf + D 1 0 * D 3 1 * P 0 * U * Ui * e * hf + D 1 0 * P 0 * P 3 * U * Ui * e + D 1 0 * P 5 * U * Ui + D 1 1 * D 2 2 * P 1 * U * Ui * e * hf + D 1 1 * D 3 1 * P 1 * U * Ui * e * hf + D 1 1 * D 3 3 * P 0 * U * Ui * e * hf + D 1 1 * P 1 * P 3 * U * Ui * e + D 1 2 * D 2 2 * P 2 * U * Ui * e * hf + D 1 2 * D 2 5 * P 0 * U * Ui * e * hf + D 1 2 * D 3 1 * P 2 * U * Ui * e * hf + D 1 2 * P 0 * P 2 * U * Ui * e + D 1 2 * P 2 * P 3 * U * Ui * e + D 1 3 * D 3 3 * P 1 * U * Ui * e * hf + D 1 4 * D 2 5 * P 1 * U * Ui * e * hf + D 1 4 * D 3 3 * P 2 * U * Ui * e * hf + D 1 5 * D 2 5 * P 2 * U * Ui * e * hf + D 1 5 * P 0 * U * Ui + D 1 5 * P 2 * P 2 * U * Ui * e + DD 1 1 4 * P 0 * U * Ui * hf - 2 * D 1 2 * P 2 * U * Ui - D 1 0 * D 1 4 * P 0 * U * Ui * e * hf - D 1 0 * D 2 2 * U * Ui * hf - D 1 0 * D 3 1 * U * Ui * hf - D 1 0 * P 0 * P 5 * U * Ui * e - D 1 0 * P 3 * U * Ui - D 1 1 * D 1 4 * P 1 * U * Ui * e * hf - D 1 1 * D 3 3 * U * Ui * hf - D 1 1 * P 0 * P 1 * U * Ui * e - D 1 1 * P 1 * P 5 * U * Ui * e - D 1 2 * D 1 4 * P 2 * U * Ui * e * hf - D 1 2 * D 2 5 * U * Ui * hf - D 1 2 * P 2 * P 5 * U * Ui * e - D 1 3 * P 0 * U * Ui - D 1 3 * P 1 * P 1 * U * Ui * e - DD 1 2 2 * P 0 * U * Ui * hf - DD 1 2 5 * P 2 * U * Ui * hf - DD 1 3 1 * P 0 * U * Ui * hf - DD 1 3 3 * P 1 * U * Ui * hf) * c.he
 
-@[frame_ein] theorem dup_v113 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dup_v113 [c : Ctx U Ui e hf] :
     dup hf PJ 1 1 3 0 = DD 1 0 2 * e * hf ∧
     dup hf PJ 1 1 3 1 = D 1 1 * e + DD 1 3 0 * e * hf ∧
     dup hf PJ 1 1 3 2 = D 1 3 * e + DD 1 2 2 * e * hf + DD 1 3 1 * e * hf - D 1 5 * e - DD 1 1 4 * e * hf ∧
@@ -1448,7 +1612,8 @@ section tables
   · fr_calc dup using (D 1 3 * e + DD 1 2 2 * e * hf + DD 1 3 1 * e * hf - D 1 5 * e - DD 1 1 4 * e * hf) * c.hU + (2 * D 1 1 * P 1 * U * Ui + D 1 0 * D 1 4 * U * Ui * hf + D 1 0 * D 2 2 * P 0 * U * Ui * e * hf + D 1 0 * D 3 1 * P 0 * U * Ui * e * hf + D 1 0 * P 0 * P 3 * U * Ui * e + D 1 0 * P 5 * U * Ui + D 1 1 * D 2 2 * P 1 * U * Ui * e * hf + D 1 1 * D 3 1 * P 1 * U * Ui * e * hf + D 1 1 * D 3 3 * P 0 * U * Ui * e * hf + D 1 1 * P 1 * P 3 * U * Ui * e + D 1 2 * D 2 2 * P 2 * U * Ui * e * hf + D 1 2 * D 2 5 * P 0 * U * Ui * e * hf + D 1 2 * D 3 1 * P 2 * U * Ui * e * hf + D 1 2 * P 0 * P 2 * U * Ui * e + D 1 2 * P 2 * P 3 * U * Ui * e + D 1 3 * D 3 3 * P 1 * U * Ui * e * hf + D 1 4 * D 2 5 * P 1 * U * Ui * e * hf + D 1 4 * D 3 3 * P 2 * U * Ui * e * hf + D 1 5 * D 2 5 * P 2 * U * Ui * e * hf + D 1 5 * P 0 * U * Ui + D 1 5 * P 2 * P 2 * U * Ui * e + DD 1 1 4 * P 0 * U * Ui * hf - 2 * D 1 2 * P 2 * U * Ui - D 1 0 * D 1 4 * P 0 * U * Ui * e * hf - D 1 0 * D 2 2 * U * Ui * hf - D 1 0 * D 3 1 * U * Ui * hf - D 1 0 * P 0 * P 5 * U * Ui * e - D 1 0 * P 3 * U * Ui - D 1 1 * D 1 4 * P 1 * U * Ui * e * hf - D 1 1 * D 3 3 * U * Ui * hf - D 1 1 * P 0 * P 1 * U * Ui * e - D 1 1 * P 1 * P 5 * U * Ui * e - D 1 2 * D 1 4 * P 2 * U * Ui * e * hf - D 1 2 * D 2 5 * U * Ui * hf - D 1 2 * P 2 * P 5 * U * Ui * e - D 1 3 * P 0 * U * Ui - D 1 3 * P 1 * P 1 * U * Ui * e - DD 1 2 2 * P 0 * U * Ui * hf - DD 1 2 5 * P 2 * U * Ui * hf - DD 1 3 1 * P 0 * U * Ui * hf - DD 1 3 3 * P 1 * U * Ui * hf) * c.he
   · fr_calc dup using (2 * D 1 4 * e + DD 1 3 2 * e - DD 1 1 5 * e * hf) * c.hU + (2 * D 1 0 * P 0 * P 4 * U * Ui * e + 2 * D 1 1 * P 1 * P 4 * U * Ui * e + 2 * D 1 1 * P 2 * U * Ui + 2 * D 1 2 * P 1 * U * Ui + 2 * D 1 2 * P 2 * P 4 * U * Ui * e + D 1 0 * D 1 5 * U * Ui * hf + D 1 0 * D 3 2 * P 0 * U * Ui * e + D 1 1 * D 2 5 * U * Ui * hf + D 1 1 * D 3 2 * P 1 * U * Ui * e + D 1 1 * D 3 4 * P 0 * U * Ui * e + D 1 2 * D 3 2 * P 2 * U * Ui * e + D 1 2 * D 3 5 * P 0 * U * Ui * e * hf + D 1 3 * D 3 4 * P 1 * U * Ui * e + D 1 4 * D 3 4 * P 2 * U * Ui * e + D 1 4 * D 3 5 * P 1 * U * Ui * e * hf + D 1 5 * D 3 5 * P 2 * U * Ui * e * hf + DD 1 1 5 * P 0 * U * Ui * hf + DD 1 2 5 * P 1 * U * Ui * hf - 2 * D 1 0 * P 4 * U * Ui - 2 * D 1 1 * P 0 * P 2 * U * Ui * e - 2 * D 1 3 * P 1 * P 2 * U * Ui * e - 2 * D 1 4 * P 0 * U * Ui - 2 * D 1 4 * P 2 * P 2 * U * Ui * e - D 1 0 * D 1 5 * P 0 * U * Ui * e * hf - D 1 0 * D 3 2 * U * Ui - D 1 1 * D 1 5 * P 1 * U * Ui * e * hf - D 1 1 * D 2 5 * P 0 * U * Ui * e * hf - D 1 1 * D 3 4 * U * Ui - D 1 2 * D 1 5 * P 2 * U * Ui * e * hf - D 1 2 * D 3 5 * U * Ui * hf - D 1 3 * D 2 5 * P 1 * U * Ui * e * hf - D 1 4 * D 2 5 * P 2 * U * Ui * e * hf - DD 1 3 2 * P 0 * U * Ui - DD 1 3 4 * P 1 * U * Ui - DD 1 3 5 * P 2 * U * Ui * hf) * c.he
 
-@[frame_ein] theorem dup_v122 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dup_v122 [c : Ctx U Ui e hf] :
     dup hf PJ 1 2 2 0 = DD 1 0 3 * e * hf ∧
     dup hf PJ 1 2 2 1 = D 1 4 * e + DD 1 1 3 * e * hf ∧
     dup hf PJ 1 2 2 2 = DD 1 2 3 * e * hf ∧
@@ -1459,7 +1624,8 @@ section tables
   · fr_calc dup using (DD 1 2 3 * e * hf) * c.hU + (2 * D 1 2 * P 1 * P 1 * U * Ui * e + 2 * D 1 4 * P 1 * P 3 * U * Ui * e + 2 * D 1 5 * P 1 * P 4 * U * Ui * e + D 1 0 * D 2 1 * P 1 * U * Ui * e + D 1 1 * D 1 3 * U * Ui * hf + D 1 1 * D 2 1 * P 3 * U * Ui * e + D 1 1 * D 2 3 * P 1 * U * Ui * e * hf + D 1 2 * D 2 1 * P 4 * U * Ui * e + D 1 2 * D 2 4 * P 1 * U * Ui * e + D 1 3 * D 2 3 * P 3 * U * Ui * e * hf + D 1 4 * D 2 3 * P 4 * U * Ui * e * hf + D 1 4 * D 2 4 * P 3 * U * Ui * e + D 1 4 * D 3 3 * U * Ui * hf + D 1 5 * D 2 4 * P 4 * U * Ui * e + DD 1 1 3 * P 1 * U * Ui * hf + DD 1 3 3 * P 4 * U * Ui * hf - 2 * D 1 0 * P 1 * P 4 * U * Ui * e - 2 * D 1 1 * P 3 * P 4 * U * Ui * e - 2 * D 1 2 * P 4 * P 4 * U * Ui * e - D 1 0 * D 1 3 * P 1 * U * Ui * e * hf - D 1 1 * D 1 3 * P 3 * U * Ui * e * hf - D 1 1 * D 2 1 * U * Ui - D 1 2 * D 1 3 * P 4 * U * Ui * e * hf - D 1 2 * D 3 3 * P 1 * U * Ui * e * hf - D 1 3 * D 2 3 * U * Ui * hf - D 1 4 * D 2 4 * U * Ui - D 1 4 * D 3 3 * P 3 * U * Ui * e * hf - D 1 5 * D 3 3 * P 4 * U * Ui * e * hf - DD 1 2 1 * P 1 * U * Ui - DD 1 2 3 * P 3 * U * Ui * hf - DD 1 2 4 * P 4 * U * Ui) * c.he
   · fr_calc dup using (DD 1 3 3 * e * hf - D 1 1 * e) * c.hU + (D 1 0 * D 2 2 * P 1 * U * Ui * e * hf + D 1 0 * D 3 1 * P 1 * U * Ui * e * hf + D 1 0 * P 1 * P 3 * U * Ui * e + D 1 1 * D 1 4 * U * Ui * hf + D 1 1 * D 2 2 * P 3 * U * Ui * e * hf + D 1 1 * D 3 1 * P 3 * U * Ui * e * hf + D 1 1 * D 3 3 * P 1 * U * Ui * e * hf + D 1 1 * P 3 * P 3 * U * Ui * e + D 1 1 * P 5 * U * Ui + D 1 2 * D 2 2 * P 4 * U * Ui * e * hf + D 1 2 * D 2 5 * P 1 * U * Ui * e * hf + D 1 2 * D 3 1 * P 4 * U * Ui * e * hf + D 1 2 * P 1 * P 2 * U * Ui * e + D 1 2 * P 3 * P 4 * U * Ui * e + D 1 3 * D 3 3 * P 3 * U * Ui * e * hf + D 1 4 * D 2 5 * P 3 * U * Ui * e * hf + D 1 4 * D 3 3 * P 4 * U * Ui * e * hf + D 1 4 * P 2 * P 3 * U * Ui * e + D 1 5 * D 2 5 * P 4 * U * Ui * e * hf + D 1 5 * P 1 * U * Ui + D 1 5 * P 2 * P 4 * U * Ui * e + DD 1 1 4 * P 1 * U * Ui * hf - D 1 0 * D 1 4 * P 1 * U * Ui * e * hf - D 1 0 * P 1 * P 5 * U * Ui * e - D 1 1 * D 1 4 * P 3 * U * Ui * e * hf - D 1 1 * D 2 2 * U * Ui * hf - D 1 1 * D 3 1 * U * Ui * hf - D 1 1 * P 1 * P 1 * U * Ui * e - D 1 1 * P 3 * P 5 * U * Ui * e - D 1 2 * D 1 4 * P 4 * U * Ui * e * hf - D 1 2 * P 4 * P 5 * U * Ui * e - D 1 2 * P 4 * U * Ui - D 1 3 * D 3 3 * U * Ui * hf - D 1 3 * P 1 * P 3 * U * Ui * e - D 1 4 * D 2 5 * U * Ui * hf - D 1 4 * P 1 * P 4 * U * Ui * e - D 1 4 * P 2 * U * Ui - DD 1 2 2 * P 1 * U * Ui * hf - DD 1 2 5 * P 4 * U * Ui * hf - DD 1 3 1 * P 1 * U * Ui * hf - DD 1 3 3 * P 3 * U * Ui * hf) * c.he
 
-@[frame_ein] theorem dup_v133 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dup_v133 [c : Ctx U Ui e hf] :
     dup hf PJ 1 3 3 0 = DD 1 0 5 * e * hf ∧
     dup hf PJ 1 3 3 1 = DD 1 1 5 * e * hf - D 1 4 * e ∧
     dup hf PJ 1 3 3 2 = D 1 2 * e + DD 1 2 5 * e * hf ∧
@@ -1470,7 +1636,8 @@ section tables
   · fr_calc dup using (D 1 2 * e + DD 1 2 5 * e * hf) * c.hU + (D 1 0 * D 2 2 * P 2 * U * Ui * e * hf + D 1 0 * D 3 1 * P 2 * U * Ui * e * hf + D 1 0 * P 2 * P 3 * U * Ui * e + D 1 1 * D 2 2 * P 4 * U * Ui * e * hf + D 1 1 * D 3 1 * P 4 * U * Ui * e * hf + D 1 1 * D 3 3 * P 2 * U * Ui * e * hf + D 1 1 * P 3 * P 4 * U * Ui * e + D 1 1 * P 4 * U * Ui + D 1 2 * D 1 4 * U * Ui * hf + D 1 2 * D 2 2 * P 5 * U * Ui * e * hf + D 1 2 * D 2 5 * P 2 * U * Ui * e * hf + D 1 2 * D 3 1 * P 5 * U * Ui * e * hf + D 1 2 * P 2 * P 2 * U * Ui * e + D 1 2 * P 3 * P 5 * U * Ui * e + D 1 3 * D 3 3 * P 4 * U * Ui * e * hf + D 1 4 * D 2 5 * P 4 * U * Ui * e * hf + D 1 4 * D 3 3 * P 5 * U * Ui * e * hf + D 1 4 * P 1 * U * Ui + D 1 4 * P 2 * P 4 * U * Ui * e + D 1 5 * D 2 5 * P 5 * U * Ui * e * hf + D 1 5 * P 2 * P 5 * U * Ui * e + DD 1 1 4 * P 2 * U * Ui * hf - D 1 0 * D 1 4 * P 2 * U * Ui * e * hf - D 1 0 * P 2 * P 5 * U * Ui * e - D 1 1 * D 1 4 * P 4 * U * Ui * e * hf - D 1 1 * P 1 * P 2 * U * Ui * e - D 1 1 * P 4 * P 5 * U * Ui * e - D 1 2 * D 1 4 * P 5 * U * Ui * e * hf - D 1 2 * D 2 2 * U * Ui * hf - D 1 2 * D 3 1 * U * Ui * hf - D 1 2 * P 3 * U * Ui - D 1 2 * P 5 * P 5 * U * Ui * e - D 1 3 * P 1 * P 4 * U * Ui * e - D 1 3 * P 2 * U * Ui - D 1 4 * D 3 3 * U * Ui * hf - D 1 4 * P 1 * P 5 * U * Ui * e - D 1 5 * D 2 5 * U * Ui * hf - DD 1 2 2 * P 2 * U * Ui * hf - DD 1 2 5 * P 5 * U * Ui * hf - DD 1 3 1 * P 2 * U * Ui * hf - DD 1 3 3 * P 4 * U * Ui * hf) * c.he
   · fr_calc dup using (DD 1 3 5 * e * hf) * c.hU + (2 * D 1 0 * P 2 * P 4 * U * Ui * e + 2 * D 1 1 * P 4 * P 4 * U * Ui * e + 2 * D 1 2 * P 4 * P 5 * U * Ui * e + D 1 0 * D 3 2 * P 2 * U * Ui * e + D 1 1 * D 3 2 * P 4 * U * Ui * e + D 1 1 * D 3 4 * P 2 * U * Ui * e + D 1 2 * D 1 5 * U * Ui * hf + D 1 2 * D 3 2 * P 5 * U * Ui * e + D 1 2 * D 3 5 * P 2 * U * Ui * e * hf + D 1 3 * D 3 4 * P 4 * U * Ui * e + D 1 4 * D 2 5 * U * Ui * hf + D 1 4 * D 3 4 * P 5 * U * Ui * e + D 1 4 * D 3 5 * P 4 * U * Ui * e * hf + D 1 5 * D 3 5 * P 5 * U * Ui * e * hf + DD 1 1 5 * P 2 * U * Ui * hf + DD 1 2 5 * P 4 * U * Ui * hf - 2 * D 1 1 * P 2 * P 2 * U * Ui * e - 2 * D 1 3 * P 2 * P 4 * U * Ui * e - 2 * D 1 4 * P 2 * P 5 * U * Ui * e - D 1 0 * D 1 5 * P 2 * U * Ui * e * hf - D 1 1 * D 1 5 * P 4 * U * Ui * e * hf - D 1 1 * D 2 5 * P 2 * U * Ui * e * hf - D 1 2 * D 1 5 * P 5 * U * Ui * e * hf - D 1 2 * D 3 2 * U * Ui - D 1 3 * D 2 5 * P 4 * U * Ui * e * hf - D 1 4 * D 2 5 * P 5 * U * Ui * e * hf - D 1 4 * D 3 4 * U * Ui - D 1 5 * D 3 5 * U * Ui * hf - DD 1 3 2 * P 2 * U * Ui - DD 1 3 4 * P 4 * U * Ui - DD 1 3 5 * P 5 * U * Ui * hf) * c.he
 
-@[frame_ein] theorem dup_v200 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dup_v200 [c : Ctx U Ui e hf] :
     dup hf PJ 2 0 0 0 = 0 ∧
     dup hf PJ 2 0 0 1 = 0 ∧
     dup hf PJ 2 0 0 2 = 0 ∧
@@ -1481,7 +1648,8 @@ section tables
   · fr_calc dup using (0 : R) * c.hU
   · fr_calc dup using (0 : R) * c.hU
 
-@[frame_ein] theorem dup_v211 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dup_v211 [c : Ctx U Ui e hf] :
     dup hf PJ 2 1 1 0 = DD 2 0 0 * e * hf ∧
     dup hf PJ 2 1 1 1 = DD 2 1 0 * e * hf ∧
     dup hf PJ 2 1 1 2 = DD 2 2 0 * e * hf - D 2 2 * e ∧
@@ -1492,7 +1660,8 @@ section tables
   · fr_calc dup using (DD 2 2 0 * e * hf - D 2 2 * e) * c.hU + (D 1 3 * D 2 1 * P 0 * U * Ui * e * hf + D 1 3 * D 2 3 * P 1 * U * Ui * e * hf + D 1 3 * D 2 4 * P 2 * U * Ui * e * hf + D 1 4 * D 2 2 * P 0 * U * Ui * e * hf + D 1 4 * D 2 4 * P 1 * U * Ui * e * hf + D 1 4 * D 2 5 * P 2 * U * Ui * e * hf + D 2 0 * D 2 0 * P 0 * U * Ui * e * hf + D 2 0 * D 2 1 * P 1 * U * Ui * e * hf + D 2 0 * D 2 2 * P 2 * U * Ui * e * hf + D 2 1 * P 0 * P 4 * U * Ui * e + D 2 2 * D 2 2 * P 0 * U * Ui * e * hf + D 2 2 * D 2 4 * P 1 * U * Ui * e * hf + D 2 2 * D 2 5 * P 2 * U * Ui * e * hf + D 2 2 * D 3 1 * U * Ui * hf + D 2 2 * P 0 * P 0 * U * Ui * e + D 2 2 * P 3 * U * Ui + D 2 3 * P 1 * P 4 * U * Ui * e + D 2 3 * P 2 * U * Ui + D 2 4 * P 0 * P 1 * U * Ui * e + D 2 4 * P 2 * P 4 * U * Ui * e + D 2 5 * P 0 * P 2 * U * Ui * e + DD 2 3 1 * P 2 * U * Ui * hf - D 1 3 * D 2 1 * U * Ui * hf - D 1 4 * D 2 2 * U * Ui * hf - D 2 0 * D 2 0 * U * Ui * hf - D 2 0 * P 0 * P 2 * U * Ui * e - D 2 1 * P 1 * P 2 * U * Ui * e - D 2 1 * P 4 * U * Ui - D 2 2 * D 2 2 * U * Ui * hf - D 2 2 * D 3 1 * P 0 * U * Ui * e * hf - D 2 2 * P 0 * P 3 * U * Ui * e - D 2 2 * P 2 * P 2 * U * Ui * e - D 2 4 * D 3 1 * P 1 * U * Ui * e * hf - D 2 4 * P 1 * P 3 * U * Ui * e - D 2 4 * P 1 * U * Ui - D 2 5 * D 3 1 * P 2 * U * Ui * e * hf - D 2 5 * P 2 * P 3 * U * Ui * e - DD 2 1 3 * P 1 * U * Ui * hf - DD 2 1 4 * P 2 * U * Ui * hf - DD 2 2 0 * P 0 * U * Ui * hf - DD 2 2 2 * P 2 * U * Ui * hf) * c.he
   · fr_calc dup using (D 2 1 * e + DD 2 3 0 * e * hf) * c.hU + (D 1 4 * D 2 1 * P 0 * U * Ui * e * hf + D 1 4 * D 2 3 * P 1 * U * Ui * e * hf + D 1 4 * D 2 4 * P 2 * U * Ui * e * hf + D 1 5 * D 2 2 * P 0 * U * Ui * e * hf + D 1 5 * D 2 4 * P 1 * U * Ui * e * hf + D 1 5 * D 2 5 * P 2 * U * Ui * e * hf + D 2 0 * D 3 0 * P 0 * U * Ui * e * hf + D 2 0 * P 0 * P 1 * U * Ui * e + D 2 1 * D 2 2 * U * Ui * hf + D 2 1 * D 3 0 * P 1 * U * Ui * e * hf + D 2 1 * D 3 1 * P 0 * U * Ui * e * hf + D 2 1 * P 0 * P 5 * U * Ui * e + D 2 1 * P 1 * P 1 * U * Ui * e + D 2 2 * D 3 0 * P 2 * U * Ui * e * hf + D 2 2 * P 1 * P 2 * U * Ui * e + D 2 2 * P 4 * U * Ui + D 2 3 * D 3 1 * P 1 * U * Ui * e * hf + D 2 3 * P 1 * P 5 * U * Ui * e + D 2 4 * D 3 1 * P 2 * U * Ui * e * hf + D 2 4 * P 2 * P 5 * U * Ui * e + D 2 4 * P 2 * U * Ui + DD 2 2 2 * P 1 * U * Ui * hf - D 1 4 * D 2 1 * U * Ui * hf - D 1 5 * D 2 2 * U * Ui * hf - D 2 0 * D 3 0 * U * Ui * hf - D 2 1 * D 2 2 * P 0 * U * Ui * e * hf - D 2 1 * D 3 1 * U * Ui * hf - D 2 1 * P 0 * P 0 * U * Ui * e - D 2 1 * P 5 * U * Ui - D 2 2 * D 2 3 * P 1 * U * Ui * e * hf - D 2 2 * D 2 4 * P 2 * U * Ui * e * hf - D 2 2 * P 0 * P 4 * U * Ui * e - D 2 3 * P 0 * P 1 * U * Ui * e - D 2 4 * P 0 * P 2 * U * Ui * e - D 2 4 * P 1 * P 4 * U * Ui * e - D 2 5 * P 1 * U * Ui - D 2 5 * P 2 * P 4 * U * Ui * e - DD 2 1 4 * P 1 * U * Ui * hf - DD 2 1 5 * P 2 * U * Ui * hf - DD 2 3 0 * P 0 * U * Ui * hf - DD 2 3 1 * P 1 * U * Ui * hf) * c.he
 
-@[frame_ein] theorem dup_v220 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dup_v220 [c : Ctx U Ui e hf] :
     dup hf PJ 2 2 0 0 = 0 ∧
     dup hf PJ 2 2 0 1 = DD 2 0 1 * e * hf ∧
     dup hf PJ 2 2 0 2 = DD 2 0 3 * e * hf ∧
@@ -1503,7 +1672,8 @@ section tables
   · fr_calc dup using (DD 2 0 3 * e * hf - D 2 3 * U1 * Ui * e * hf) * c.hU + (D 0 1 * D 2 0 * P 1 * U * Ui * e * hf + D 0 1 * D 2 1 * P 3 * U * Ui * e * hf + D 0 1 * D 2 2 * P 4 * U * Ui * e * hf + D 0 3 * D 2 1 * P 1 * U * Ui * e * hf + D 0 3 * D 2 3 * P 3 * U * Ui * e * hf + D 0 3 * D 2 4 * P 4 * U * Ui * e * hf + D 0 4 * D 2 2 * P 1 * U * Ui * e * hf + D 0 4 * D 2 4 * P 3 * U * Ui * e * hf + D 0 4 * D 2 5 * P 4 * U * Ui * e * hf + D 2 1 * P 1 * U * U1 * Ui * Ui * hf + D 2 3 * P 3 * U * U1 * Ui * Ui * hf + D 2 4 * P 4 * U * U1 * Ui * Ui * hf - D 0 1 * D 2 1 * U * Ui * hf - D 0 3 * D 2 3 * U * Ui * hf - D 0 4 * D 2 4 * U * Ui * hf - D 2 1 * P 1 * U1 * Ui * hf - D 2 3 * P 3 * U1 * Ui * hf - D 2 4 * P 4 * U1 * Ui * hf - DD 2 0 1 * P 1 * U * Ui * hf - DD 2 0 3 * P 3 * U * Ui * hf - DD 2 0 4 * P 4 * U * Ui * hf) * c.he
   · fr_calc dup using (DD 2 0 4 * e * hf - D 2 4 * U1 * Ui * e * hf) * c.hU + (D 0 2 * D 2 0 * P 1 * U * Ui * e * hf + D 0 2 * D 2 1 * P 3 * U * Ui * e * hf + D 0 2 * D 2 2 * P 4 * U * Ui * e * hf + D 0 4 * D 2 1 * P 1 * U * Ui * e * hf + D 0 4 * D 2 3 * P 3 * U * Ui * e * hf + D 0 4 * D 2 4 * P 4 * U * Ui * e * hf + D 0 5 * D 2 2 * P 1 * U * Ui * e * hf + D 0 5 * D 2 4 * P 3 * U * Ui * e * hf + D 0 5 * D 2 5 * P 4 * U * Ui * e * hf + D 2 2 * P 1 * U * U1 * Ui * Ui * hf + D 2 4 * P 3 * U * U1 * Ui * Ui * hf + D 2 5 * P 4 * U * U1 * Ui * Ui * hf - D 0 2 * D 2 1 * U * Ui * hf - D 0 4 * D 2 3 * U * Ui * hf - D 0 5 * D 2 4 * U * Ui * hf - D 2 2 * P 1 * U1 * Ui * hf - D 2 4 * P 3 * U1 * Ui * hf - D 2 5 * P 4 * U1 * Ui * hf - DD 2 0 2 * P 1 * U * Ui * hf - DD 2 0 4 * P 3 * U * Ui * hf - DD 2 0 5 * P 4 * U * Ui * hf) * c.he
 
-@[frame_ein] theorem dup_v221 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dup_v221 [c : Ctx U Ui e hf] :
     dup hf PJ 2 2 1 0 = DD 2 0 1 * e * hf ∧
     dup hf PJ 2 2 1 1 = 2 * D 2 2 * e + DD 2 1 1 * e - DD 2 2 0 * e * hf ∧
     dup hf PJ 2 2 1 2 = D 2 4 * e + DD 2 1 3 * e * hf ∧
@@ -1514,7 +1684,8 @@ section tables
   · fr_calc dup using (D 2 4 * e + DD 2 1 3 * e * hf) * c.hU + (D 1 3 * D 2 1 * P 1 * U * Ui * e * hf + D 1 3 * D 2 3 * P 3 * U * Ui * e * hf + D 1 3 * D 2 4 * P 4 * U * Ui * e * hf + D 1 4 * D 2 2 * P 1 * U * Ui * e * hf + D 1 4 * D 2 4 * P 3 * U * Ui * e * hf + D 1 4 * D 2 5 * P 4 * U * Ui * e * hf + D 2 0 * D 2 0 * P 1 * U * Ui * e * hf + D 2 0 * D 2 1 * P 3 * U * Ui * e * hf + D 2 0 * D 2 2 * P 4 * U * Ui * e * hf + D 2 1 * P 1 * P 4 * U * Ui * e + D 2 1 * P 2 * U * Ui + D 2 2 * D 2 2 * P 1 * U * Ui * e * hf + D 2 2 * D 2 4 * P 3 * U * Ui * e * hf + D 2 2 * D 2 5 * P 4 * U * Ui * e * hf + D 2 2 * P 0 * P 1 * U * Ui * e + D 2 2 * P 1 * U * Ui + D 2 3 * P 3 * P 4 * U * Ui * e + D 2 4 * D 3 1 * U * Ui * hf + D 2 4 * P 0 * P 3 * U * Ui * e + D 2 4 * P 4 * P 4 * U * Ui * e + D 2 5 * P 0 * P 4 * U * Ui * e + DD 2 3 1 * P 4 * U * Ui * hf - D 1 3 * D 2 3 * U * Ui * hf - D 1 4 * D 2 4 * U * Ui * hf - D 2 0 * D 2 1 * U * Ui * hf - D 2 0 * P 1 * P 2 * U * Ui * e - D 2 0 * P 4 * U * Ui - D 2 1 * P 2 * P 3 * U * Ui * e - D 2 2 * D 2 4 * U * Ui * hf - D 2 2 * D 3 1 * P 1 * U * Ui * e * hf - D 2 2 * P 1 * P 3 * U * Ui * e - D 2 2 * P 2 * P 4 * U * Ui * e - D 2 4 * D 3 1 * P 3 * U * Ui * e * hf - D 2 4 * P 0 * U * Ui - D 2 4 * P 3 * P 3 * U * Ui * e - D 2 5 * D 3 1 * P 4 * U * Ui * e * hf - D 2 5 * P 3 * P 4 * U * Ui * e - DD 2 1 3 * P 3 * U * Ui * hf - DD 2 1 4 * P 4 * U * Ui * hf - DD 2 2 0 * P 1 * U * Ui * hf - DD 2 2 2 * P 4 * U * Ui * hf) * c.he
   · fr_calc dup using (D 2 5 * e + DD 2 1 4 * e * hf + DD 2 3 1 * e * hf - D 2 0 * e - DD 2 2 2 * e * hf) * c.hU + (2 * D 2 4 * P 4 * U * Ui + D 1 4 * D 2 1 * P 1 * U * Ui * e * hf + D 1 4 * D 2 3 * P 3 * U * Ui * e * hf + D 1 4 * D 2 4 * P 4 * U * Ui * e * hf + D 1 5 * D 2 2 * P 1 * U * Ui * e * hf + D 1 5 * D 2 4 * P 3 * U * Ui * e * hf + D 1 5 * D 2 5 * P 4 * U * Ui * e * hf + D 2 0 * D 3 0 * P 1 * U * Ui * e * hf + D 2 0 * P 1 * P 1 * U * Ui * e + D 2 0 * P 3 * U * Ui + D 2 1 * D 3 0 * P 3 * U * Ui * e * hf + D 2 1 * D 3 1 * P 1 * U * Ui * e * hf + D 2 1 * P 1 * P 3 * U * Ui * e + D 2 1 * P 1 * P 5 * U * Ui * e + D 2 2 * D 2 3 * U * Ui * hf + D 2 2 * D 3 0 * P 4 * U * Ui * e * hf + D 2 3 * D 3 1 * P 3 * U * Ui * e * hf + D 2 3 * P 0 * U * Ui + D 2 3 * P 3 * P 5 * U * Ui * e + D 2 4 * D 3 1 * P 4 * U * Ui * e * hf + D 2 4 * P 4 * P 5 * U * Ui * e + DD 2 2 2 * P 3 * U * Ui * hf - 2 * D 2 1 * P 1 * U * Ui - D 1 4 * D 2 3 * U * Ui * hf - D 1 5 * D 2 4 * U * Ui * hf - D 2 1 * D 2 2 * P 1 * U * Ui * e * hf - D 2 1 * D 3 0 * U * Ui * hf - D 2 1 * P 0 * P 1 * U * Ui * e - D 2 2 * D 2 3 * P 3 * U * Ui * e * hf - D 2 2 * D 2 4 * P 4 * U * Ui * e * hf - D 2 3 * D 3 1 * U * Ui * hf - D 2 3 * P 0 * P 3 * U * Ui * e - D 2 3 * P 5 * U * Ui - D 2 4 * P 0 * P 4 * U * Ui * e - D 2 4 * P 3 * P 4 * U * Ui * e - D 2 5 * P 3 * U * Ui - D 2 5 * P 4 * P 4 * U * Ui * e - DD 2 1 4 * P 3 * U * Ui * hf - DD 2 1 5 * P 4 * U * Ui * hf - DD 2 3 0 * P 1 * U * Ui * hf - DD 2 3 1 * P 3 * U * Ui * hf) * c.he
 
-@[frame_ein] theorem dup_v222 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dup_v222 [c : Ctx U Ui e hf] :
     dup hf PJ 2 2 2 0 = DD 2 0 3 * e * hf ∧
     dup hf PJ 2 2 2 1 = D 2 4 * e + DD 2 1 3 * e * hf ∧
     dup hf PJ 2 2 2 2 = DD 2 2 3 * e * hf ∧
@@ -1525,7 +1696,8 @@ section tables
   · fr_calc dup using (DD 2 2 3 * e * hf) * c.hU + (2 * D 2 2 * P 1 * P 1 * U * Ui * e + 2 * D 2 4 * P 1 * P 3 * U * Ui * e + 2 * D 2 5 * P 1 * P 4 * U * Ui * e + D 1 3 * D 2 1 * U * Ui * hf + D 2 0 * D 2 1 * P 1 * U * Ui * e + D 2 1 * D 2 1 * P 3 * U * Ui * e + D 2 1 * D 2 2 * P 4 * U * Ui * e + D 2 1 * D 2 3 * P 1 * U * Ui * e * hf + D 2 2 * D 2 4 * P 1 * U * Ui * e + D 2 3 * D 2 3 * P 3 * U * Ui * e * hf + D 2 3 * D 2 4 * P 4 * U * Ui * e * hf + D 2 4 * D 2 4 * P 3 * U * Ui * e + D 2 4 * D 2 5 * P 4 * U * Ui * e + D 2 4 * D 3 3 * U * Ui * hf + DD 2 1 3 * P 1 * U * Ui * hf + DD 2 3 3 * P 4 * U * Ui * hf - 2 * D 2 0 * P 1 * P 4 * U * Ui * e - 2 * D 2 1 * P 3 * P 4 * U * Ui * e - 2 * D 2 2 * P 4 * P 4 * U * Ui * e - D 1 3 * D 2 0 * P 1 * U * Ui * e * hf - D 1 3 * D 2 1 * P 3 * U * Ui * e * hf - D 1 3 * D 2 2 * P 4 * U * Ui * e * hf - D 2 1 * D 2 1 * U * Ui - D 2 2 * D 3 3 * P 1 * U * Ui * e * hf - D 2 3 * D 2 3 * U * Ui * hf - D 2 4 * D 2 4 * U * Ui - D 2 4 * D 3 3 * P 3 * U * Ui * e * hf - D 2 5 * D 3 3 * P 4 * U * Ui * e * hf - DD 2 2 1 * P 1 * U * Ui - DD 2 2 3 * P 3 * U * Ui * hf - DD 2 2 4 * P 4 * U * Ui) * c.he
   · fr_calc dup using (DD 2 3 3 * e * hf - D 2 1 * e) * c.hU + (D 1 4 * D 2 1 * U * Ui * hf + D 2 0 * D 2 2 * P 1 * U * Ui * e * hf + D 2 0 * D 3 1 * P 1 * U * Ui * e * hf + D 2 0 * P 1 * P 3 * U * Ui * e + D 2 1 * D 2 2 * P 3 * U * Ui * e * hf + D 2 1 * D 3 1 * P 3 * U * Ui * e * hf + D 2 1 * D 3 3 * P 1 * U * Ui * e * hf + D 2 1 * P 3 * P 3 * U * Ui * e + D 2 1 * P 5 * U * Ui + D 2 2 * D 2 2 * P 4 * U * Ui * e * hf + D 2 2 * D 2 5 * P 1 * U * Ui * e * hf + D 2 2 * D 3 1 * P 4 * U * Ui * e * hf + D 2 2 * P 1 * P 2 * U * Ui * e + D 2 2 * P 3 * P 4 * U * Ui * e + D 2 3 * D 3 3 * P 3 * U * Ui * e * hf + D 2 4 * D 2 5 * P 3 * U * Ui * e * hf + D 2 4 * D 3 3 * P 4 * U * Ui * e * hf + D 2 4 * P 2 * P 3 * U * Ui * e + D 2 5 * D 2 5 * P 4 * U * Ui * e * hf + D 2 5 * P 1 * U * Ui + D 2 5 * P 2 * P 4 * U * Ui * e + DD 2 1 4 * P 1 * U * Ui * hf - D 1 4 * D 2 0 * P 1 * U * Ui * e * hf - D 1 4 * D 2 1 * P 3 * U * Ui * e * hf - D 1 4 * D 2 2 * P 4 * U * Ui * e * hf - D 2 0 * P 1 * P 5 * U * Ui * e - D 2 1 * D 2 2 * U * Ui * hf - D 2 1 * D 3 1 * U * Ui * hf - D 2 1 * P 1 * P 1 * U * Ui * e - D 2 1 * P 3 * P 5 * U * Ui * e - D 2 2 * P 4 * P 5 * U * Ui * e - D 2 2 * P 4 * U * Ui - D 2 3 * D 3 3 * U * Ui * hf - D 2 3 * P 1 * P 3 * U * Ui * e - D 2 4 * D 2 5 * U * Ui * hf - D 2 4 * P 1 * P 4 * U * Ui * e - D 2 4 * P 2 * U * Ui - DD 2 2 2 * P 1 * U * Ui * hf - DD 2 2 5 * P 4 * U * Ui * hf - DD 2 3 1 * P 1 * U * Ui * hf - DD 2 3 3 * P 3 * U * Ui * hf) * c.he
 
-@[frame_ein] theorem dup_v223 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dup_v223 [c : Ctx U Ui e hf] :
     dup hf PJ 2 2 3 0 = DD 2 0 4 * e * hf ∧
     dup hf PJ 2 2 3 1 = D 2 5 * e + DD 2 1 4 * e * hf + DD 2 3 1 * e * hf - D 2 0 * e - DD 2 2 2 * e * hf ∧
     dup hf PJ 2 2 3 2 = DD 2 3 3 * e * hf - D 2 1 * e ∧
@@ -1536,7 +1708,8 @@ section tables
   · fr_calc dup using (DD 2 3 3 * e * hf - D 2 1 * e) * c.hU + (D 1 4 * D 2 1 * U * Ui * hf + D 2 0 * D 2 2 * P 1 * U * Ui * e * hf + D 2 0 * D 3 1 * P 1 * U * Ui * e * hf + D 2 0 * P 1 * P 3 * U * Ui * e + D 2 1 * D 2 2 * P 3 * U * Ui * e * hf + D 2 1 * D 3 1 * P 3 * U * Ui * e * hf + D 2 1 * D 3 3 * P 1 * U * Ui * e * hf + D 2 1 * P 3 * P 3 * U * Ui * e + D 2 1 * P 5 * U * Ui + D 2 2 * D 2 2 * P 4 * U * Ui * e * hf + D 2 2 * D 2 5 * P 1 * U * Ui * e * hf + D 2 2 * D 3 1 * P 4 * U * Ui * e * hf + D 2 2 * P 1 * P 2 * U * Ui * e + D 2 2 * P 3 * P 4 * U * Ui * e + D 2 3 * D 3 3 * P 3 * U * Ui * e * hf + D 2 4 * D 2 5 * P 3 * U * Ui * e * hf + D 2 4 * D 3 3 * P 4 * U * Ui * e * hf + D 2 4 * P 2 * P 3 * U * Ui * e + D 2 5 * D 2 5 * P 4 * U * Ui * e * hf + D 2 5 * P 1 * U * Ui + D 2 5 * P 2 * P 4 * U * Ui * e + DD 2 1 4 * P 1 * U * Ui * hf - D 1 4 * D 2 0 * P 1 * U * Ui * e * hf - D 1 4 * D 2 1 * P 3 * U * Ui * e * hf - D 1 4 * D 2 2 * P 4 * U * Ui * e * hf - D 2 0 * P 1 * P 5 * U * Ui * e - D 2 1 * D 2 2 * U * Ui * hf - D 2 1 * D 3 1 * U * Ui * hf - D 2 1 * P 1 * P 1 * U * Ui * e - D 2 1 * P 3 * P 5 * U * Ui * e - D 2 2 * P 4 * P 5 * U * Ui * e - D 2 2 * P 4 * U * Ui - D 2 3 * D 3 3 * U * Ui * hf - D 2 3 * P 1 * P 3 * U * Ui * e - D 2 4 * D 2 5 * U * Ui * hf - D 2 4 * P 1 * P 4 * U * Ui * e - D 2 4 * P 2 * U * Ui - DD 2 2 2 * P 1 * U * Ui * hf - DD 2 2 5 * P 4 * U * Ui * hf - DD 2 3 1 * P 1 * U * Ui * hf - DD 2 3 3 * P 3 * U * Ui * hf) * c.he
   · fr_calc dup using (DD 2 3 4 * e - 2 * D 2 2 * e - DD 2 2 5 * e * hf) * c.hU + (2 * D 2 0 * P 1 * P 4 * U * Ui * e + 2 * D 2 1 * P 3 * P 4 * U * Ui * e + 2 * D 2 2 * P 3 * U * Ui + 2 * D 2 2 * P 4 * P 4 * U * Ui * e + 2 * D 2 3 * P 2 * U * Ui + D 1 5 * D 2 1 * U * Ui * hf + D 2 0 * D 3 2 * P 1 * U * Ui * e + D 2 1 * D 3 2 * P 3 * U * Ui * e + D 2 1 * D 3 4 * P 1 * U * Ui * e + D 2 2 * D 3 2 * P 4 * U * Ui * e + D 2 2 * D 3 5 * P 1 * U * Ui * e * hf + D 2 3 * D 2 5 * U * Ui * hf + D 2 3 * D 3 4 * P 3 * U * Ui * e + D 2 4 * D 3 4 * P 4 * U * Ui * e + D 2 4 * D 3 5 * P 3 * U * Ui * e * hf + D 2 5 * D 3 5 * P 4 * U * Ui * e * hf + DD 2 1 5 * P 1 * U * Ui * hf + DD 2 2 5 * P 3 * U * Ui * hf - 2 * D 2 1 * P 1 * P 2 * U * Ui * e - 2 * D 2 1 * P 4 * U * Ui - 2 * D 2 3 * P 2 * P 3 * U * Ui * e - 2 * D 2 4 * P 1 * U * Ui - 2 * D 2 4 * P 2 * P 4 * U * Ui * e - D 1 5 * D 2 0 * P 1 * U * Ui * e * hf - D 1 5 * D 2 1 * P 3 * U * Ui * e * hf - D 1 5 * D 2 2 * P 4 * U * Ui * e * hf - D 2 1 * D 2 5 * P 1 * U * Ui * e * hf - D 2 1 * D 3 2 * U * Ui - D 2 3 * D 2 5 * P 3 * U * Ui * e * hf - D 2 3 * D 3 4 * U * Ui - D 2 4 * D 2 5 * P 4 * U * Ui * e * hf - D 2 4 * D 3 5 * U * Ui * hf - DD 2 3 2 * P 1 * U * Ui - DD 2 3 4 * P 3 * U * Ui - DD 2 3 5 * P 4 * U * Ui * hf) * c.he
 
-@[frame_ein] theorem dup_v233 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dup_v233 [c : Ctx U Ui e hf] :
     dup hf PJ 2 3 3 0 = DD 2 0 5 * e * hf ∧
     dup hf PJ 2 3 3 1 = DD 2 1 5 * e * hf - D 2 4 * e ∧
     dup hf PJ 2 3 3 2 = D 2 2 * e + DD 2 2 5 * e * hf ∧
@@ -1547,7 +1720,8 @@ section tables
   · fr_calc dup using (D 2 2 * e + DD 2 2 5 * e * hf) * c.hU + (D 1 4 * D 2 2 * U * Ui * hf + D 2 0 * D 2 2 * P 2 * U * Ui * e * hf + D 2 0 * D 3 1 * P 2 * U * Ui * e * hf + D 2 0 * P 2 * P 3 * U * Ui * e + D 2 1 * D 2 2 * P 4 * U * Ui * e * hf + D 2 1 * D 3 1 * P 4 * U * Ui * e * hf + D 2 1 * D 3 3 * P 2 * U * Ui * e * hf + D 2 1 * P 3 * P 4 * U * Ui * e + D 2 1 * P 4 * U * Ui + D 2 2 * D 2 2 * P 5 * U * Ui * e * hf + D 2 2 * D 2 5 * P 2 * U * Ui * e * hf + D 2 2 * D 3 1 * P 5 * U * Ui * e * hf + D 2 2 * P 2 * P 2 * U * Ui * e + D 2 2 * P 3 * P 5 * U * Ui * e + D 2 3 * D 3 3 * P 4 * U * Ui * e * hf + D 2 4 * D 2 5 * P 4 * U * Ui * e * hf + D 2 4 * D 3 3 * P 5 * U * Ui * e * hf + D 2 4 * P 1 * U * Ui + D 2 4 * P 2 * P 4 * U * Ui * e + D 2 5 * D 2 5 * P 5 * U * Ui * e * hf + D 2 5 * P 2 * P 5 * U * Ui * e + DD 2 1 4 * P 2 * U * Ui * hf - D 1 4 * D 2 0 * P 2 * U * Ui * e * hf - D 1 4 * D 2 1 * P 4 * U * Ui * e * hf - D 1 4 * D 2 2 * P 5 * U * Ui * e * hf - D 2 0 * P 2 * P 5 * U * Ui * e - D 2 1 * P 1 * P 2 * U * Ui * e - D 2 1 * P 4 * P 5 * U * Ui * e - D 2 2 * D 2 2 * U * Ui * hf - D 2 2 * D 3 1 * U * Ui * hf - D 2 2 * P 3 * U * Ui - D 2 2 * P 5 * P 5 * U * Ui * e - D 2 3 * P 1 * P 4 * U * Ui * e - D 2 3 * P 2 * U * Ui - D 2 4 * D 3 3 * U * Ui * hf - D 2 4 * P 1 * P 5 * U * Ui * e - D 2 5 * D 2 5 * U * Ui * hf - DD 2 2 2 * P 2 * U * Ui * hf - DD 2 2 5 * P 5 * U * Ui * hf - DD 2 3 1 * P 2 * U * Ui * hf - DD 2 3 3 * P 4 * U * Ui * hf) * c.he
   · fr_calc dup using (DD 2 3 5 * e * hf) * c.hU + (2 * D 2 0 * P 2 * P 4 * U * Ui * e + 2 * D 2 1 * P 4 * P 4 * U * Ui * e + 2 * D 2 2 * P 4 * P 5 * U * Ui * e + D 1 5 * D 2 2 * U * Ui * hf + D 2 0 * D 3 2 * P 2 * U * Ui * e + D 2 1 * D 3 2 * P 4 * U * Ui * e + D 2 1 * D 3 4 * P 2 * U * Ui * e + D 2 2 * D 3 2 * P 5 * U * Ui * e + D 2 2 * D 3 5 * P 2 * U * Ui * e * hf + D 2 3 * D 3 4 * P 4 * U * Ui * e + D 2 4 * D 2 5 * U * Ui * hf + D 2 4 * D 3 4 * P 5 * U * Ui * e + D 2 4 * D 3 5 * P 4 * U * Ui * e * hf + D 2 5 * D 3 5 * P 5 * U * Ui * e * hf + DD 2 1 5 * P 2 * U * Ui * hf + DD 2 2 5 * P 4 * U * Ui * hf - 2 * D 2 1 * P 2 * P 2 * U * Ui * e - 2 * D 2 3 * P 2 * P 4 * U * Ui * e - 2 * D 2 4 * P 2 * P 5 * U * Ui * e - D 1 5 * D 2 0 * P 2 * U * Ui * e * hf - D 1 5 * D 2 1 * P 4 * U * Ui * e * hf - D 1 5 * D 2 2 * P 5 * U * Ui * e * hf - D 2 1 * D 2 5 * P 2 * U * Ui * e * hf - D 2 2 * D 3 2 * U * Ui - D 2 3 * D 2 5 * P 4 * U * Ui * e * hf - D 2 4 * D 2 5 * P 5 * U * Ui * e * hf - D 2 4 * D 3 4 * U * Ui - D 2 5 * D 3 5 * U * Ui * hf - DD 2 3 2 * P 2 * U * Ui - DD 2 3 4 * P 4 * U * Ui - DD 2 3 5 * P 5 * U * Ui * hf) * c.he
 
-@[frame_ein] theorem dup_v300 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dup_v300 [c : Ctx U Ui e hf] :
     dup hf PJ 3 0 0 0 = 0 ∧
     dup hf PJ 3 0 0 1 = 0 ∧
     dup hf PJ 3 0 0 2 = 0 ∧
@@ -1558,7 +1732,8 @@ section tables
   · fr_calc dup using (0 : R) * c.hU
   · fr_calc dup using (0 : R) * c.hU
 
-@[frame_ein] theorem dup_v311 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dup_v311 [c : Ctx U Ui e hf] :
     dup hf PJ 3 1 1 0 = DD 3 0 0 * e * hf ∧
     dup hf PJ 3 1 1 1 = DD 3 1 0 * e * hf ∧
     dup hf PJ 3 1 1 2 = DD 3 2 0 * e * hf - D 3 2 * e ∧
@@ -1569,7 +1744,8 @@ section tables
   · fr_calc dup using (DD 3 2 0 * e * hf - D 3 2 * e) * c.hU + (D 1 3 * D 3 1 * P 0 * U * Ui * e * hf + D 1 3 * D 3 3 * P 1 * U * Ui * e * hf + D 1 3 * D 3 4 * P 2 * U * Ui * e * hf + D 1 4 * D 3 2 * P 0 * U * Ui * e * hf + D 1 4 * D 3 4 * P 1 * U * Ui * e * hf + D 1 4 * D 3 5 * P 2 * U * Ui * e * hf + D 2 0 * D 3 0 * P 0 * U * Ui * e * hf + D 2 0 * D 3 1 * P 1 * U * Ui * e * hf + D 2 0 * D 3 2 * P 2 * U * Ui * e * hf + D 2 2 * D 3 2 * P 0 * U * Ui * e * hf + D 2 2 * D 3 4 * P 1 * U * Ui * e * hf + D 2 2 * D 3 5 * P 2 * U * Ui * e * hf + D 3 1 * D 3 2 * U * Ui * hf + D 3 1 * P 0 * P 4 * U * Ui * e + D 3 2 * P 0 * P 0 * U * Ui * e + D 3 2 * P 3 * U * Ui + D 3 3 * P 1 * P 4 * U * Ui * e + D 3 3 * P 2 * U * Ui + D 3 4 * P 0 * P 1 * U * Ui * e + D 3 4 * P 2 * P 4 * U * Ui * e + D 3 5 * P 0 * P 2 * U * Ui * e + DD 3 3 1 * P 2 * U * Ui * hf - D 1 3 * D 3 1 * U * Ui * hf - D 1 4 * D 3 2 * U * Ui * hf - D 2 0 * D 3 0 * U * Ui * hf - D 2 2 * D 3 2 * U * Ui * hf - D 3 0 * P 0 * P 2 * U * Ui * e - D 3 1 * D 3 2 * P 0 * U * Ui * e * hf - D 3 1 * D 3 4 * P 1 * U * Ui * e * hf - D 3 1 * D 3 5 * P 2 * U * Ui * e * hf - D 3 1 * P 1 * P 2 * U * Ui * e - D 3 1 * P 4 * U * Ui - D 3 2 * P 0 * P 3 * U * Ui * e - D 3 2 * P 2 * P 2 * U * Ui * e - D 3 4 * P 1 * P 3 * U * Ui * e - D 3 4 * P 1 * U * Ui - D 3 5 * P 2 * P 3 * U * Ui * e - DD 3 1 3 * P 1 * U * Ui * hf - DD 3 1 4 * P 2 * U * Ui * hf - DD 3 2 0 * P 0 * U * Ui * hf - DD 3 2 2 * P 2 * U * Ui * hf) * c.he
   · fr_calc dup using (D 3 1 * e + DD 3 3 0 * e * hf) * c.hU + (D 1 4 * D 3 1 * P 0 * U * Ui * e * hf + D 1 4 * D 3 3 * P 1 * U * Ui * e * hf + D 1 4 * D 3 4 * P 2 * U * Ui * e * hf + D 1 5 * D 3 2 * P 0 * U * Ui * e * hf + D 1 5 * D 3 4 * P 1 * U * Ui * e * hf + D 1 5 * D 3 5 * P 2 * U * Ui * e * hf + D 2 2 * D 3 1 * U * Ui * hf + D 3 0 * D 3 0 * P 0 * U * Ui * e * hf + D 3 0 * D 3 1 * P 1 * U * Ui * e * hf + D 3 0 * D 3 2 * P 2 * U * Ui * e * hf + D 3 0 * P 0 * P 1 * U * Ui * e + D 3 1 * D 3 1 * P 0 * U * Ui * e * hf + D 3 1 * D 3 3 * P 1 * U * Ui * e * hf + D 3 1 * D 3 4 * P 2 * U * Ui * e * hf + D 3 1 * P 0 * P 5 * U * Ui * e + D 3 1 * P 1 * P 1 * U * Ui * e + D 3 2 * P 1 * P 2 * U * Ui * e + D 3 2 * P 4 * U * Ui + D 3 3 * P 1 * P 5 * U * Ui * e + D 3 4 * P 2 * P 5 * U * Ui * e + D 3 4 * P 2 * U * Ui + DD 3 2 2 * P 1 * U * Ui * hf - D 1 4 * D 3 1 * U * Ui * hf - D 1 5 * D 3 2 * U * Ui * hf - D 2 2 * D 3 1 * P 0 * U * Ui * e * hf - D 2 2 * D 3 3 * P 1 * U * Ui * e * hf - D 2 2 * D 3 4 * P 2 * U * Ui * e * hf - D 3 0 * D 3 0 * U * Ui * hf - D 3 1 * D 3 1 * U * Ui * hf - D 3 1 * P 0 * P 0 * U * Ui * e - D 3 1 * P 5 * U * Ui - D 3 2 * P 0 * P 4 * U * Ui * e - D 3 3 * P 0 * P 1 * U * Ui * e - D 3 4 * P 0 * P 2 * U * Ui * e - D 3 4 * P 1 * P 4 * U * Ui * e - D 3 5 * P 1 * U * Ui - D 3 5 * P 2 * P 4 * U * Ui * e - DD 3 1 4 * P 1 * U * Ui * hf - DD 3 1 5 * P 2 * U * Ui * hf - DD 3 3 0 * P 0 * U * Ui * hf - DD 3 3 1 * P 1 * U * Ui * hf) * c.he
 
-@[frame_ein] theorem dup_v322 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dup_v322 [c : Ctx U Ui e hf] :
     dup hf PJ 3 2 2 0 = DD 3 0 3 * e * hf ∧
     dup hf PJ 3 2 2 1 = D 3 4 * e + DD 3 1 3 * e * hf ∧
     dup hf PJ 3 2 2 2 = DD 3 2 3 * e * hf ∧
@@ -1580,7 +1756,8 @@ section tables
   · fr_calc dup using (DD 3 2 3 * e * hf) * c.hU + (2 * D 3 2 * P 1 * P 1 * U * Ui * e + 2 * D 3 4 * P 1 * P 3 * U * Ui * e + 2 * D 3 5 * P 1 * P 4 * U * Ui * e + D 1 3 * D 3 1 * U * Ui * hf + D 2 1 * D 3 0 * P 1 * U * Ui * e + D 2 1 * D 3 1 * P 3 * U * Ui * e + D 2 1 * D 3 2 * P 4 * U * Ui * e + D 2 3 * D 3 1 * P 1 * U * Ui * e * hf + D 2 3 * D 3 3 * P 3 * U * Ui * e * hf + D 2 3 * D 3 4 * P 4 * U * Ui * e * hf + D 2 4 * D 3 2 * P 1 * U * Ui * e + D 2 4 * D 3 4 * P 3 * U * Ui * e + D 2 4 * D 3 5 * P 4 * U * Ui * e + D 3 3 * D 3 4 * U * Ui * hf + DD 3 1 3 * P 1 * U * Ui * hf + DD 3 3 3 * P 4 * U * Ui * hf - 2 * D 3 0 * P 1 * P 4 * U * Ui * e - 2 * D 3 1 * P 3 * P 4 * U * Ui * e - 2 * D 3 2 * P 4 * P 4 * U * Ui * e - D 1 3 * D 3 0 * P 1 * U * Ui * e * hf - D 1 3 * D 3 1 * P 3 * U * Ui * e * hf - D 1 3 * D 3 2 * P 4 * U * Ui * e * hf - D 2 1 * D 3 1 * U * Ui - D 2 3 * D 3 3 * U * Ui * hf - D 2 4 * D 3 4 * U * Ui - D 3 2 * D 3 3 * P 1 * U * Ui * e * hf - D 3 3 * D 3 4 * P 3 * U * Ui * e * hf - D 3 3 * D 3 5 * P 4 * U * Ui * e * hf - DD 3 2 1 * P 1 * U * Ui - DD 3 2 3 * P 3 * U * Ui * hf - DD 3 2 4 * P 4 * U * Ui) * c.he
   · fr_calc dup using (DD 3 3 3 * e * hf - D 3 1 * e) * c.hU + (D 1 4 * D 3 1 * U * Ui * hf + D 2 2 * D 3 0 * P 1 * U * Ui * e * hf + D 2 2 * D 3 1 * P 3 * U * Ui * e * hf + D 2 2 * D 3 2 * P 4 * U * Ui * e * hf + D 2 5 * D 3 2 * P 1 * U * Ui * e * hf + D 2 5 * D 3 4 * P 3 * U * Ui * e * hf + D 2 5 * D 3 5 * P 4 * U * Ui * e * hf + D 3 0 * D 3 1 * P 1 * U * Ui * e * hf + D 3 0 * P 1 * P 3 * U * Ui * e + D 3 1 * D 3 1 * P 3 * U * Ui * e * hf + D 3 1 * D 3 2 * P 4 * U * Ui * e * hf + D 3 1 * D 3 3 * P 1 * U * Ui * e * hf + D 3 1 * P 3 * P 3 * U * Ui * e + D 3 1 * P 5 * U * Ui + D 3 2 * P 1 * P 2 * U * Ui * e + D 3 2 * P 3 * P 4 * U * Ui * e + D 3 3 * D 3 3 * P 3 * U * Ui * e * hf + D 3 3 * D 3 4 * P 4 * U * Ui * e * hf + D 3 4 * P 2 * P 3 * U * Ui * e + D 3 5 * P 1 * U * Ui + D 3 5 * P 2 * P 4 * U * Ui * e + DD 3 1 4 * P 1 * U * Ui * hf - D 1 4 * D 3 0 * P 1 * U * Ui * e * hf - D 1 4 * D 3 1 * P 3 * U * Ui * e * hf - D 1 4 * D 3 2 * P 4 * U * Ui * e * hf - D 2 2 * D 3 1 * U * Ui * hf - D 2 5 * D 3 4 * U * Ui * hf - D 3 0 * P 1 * P 5 * U * Ui * e - D 3 1 * D 3 1 * U * Ui * hf - D 3 1 * P 1 * P 1 * U * Ui * e - D 3 1 * P 3 * P 5 * U * Ui * e - D 3 2 * P 4 * P 5 * U * Ui * e - D 3 2 * P 4 * U * Ui - D 3 3 * D 3 3 * U * Ui * hf - D 3 3 * P 1 * P 3 * U * Ui * e - D 3 4 * P 1 * P 4 * U * Ui * e - D 3 4 * P 2 * U * Ui - DD 3 2 2 * P 1 * U * Ui * hf - DD 3 2 5 * P 4 * U * Ui * hf - DD 3 3 1 * P 1 * U * Ui * hf - DD 3 3 3 * P 3 * U * Ui * hf) * c.he
 
-@[frame_ein] theorem dup_v330 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dup_v330 [c : Ctx U Ui e hf] :
     dup hf PJ 3 3 0 0 = 0 ∧
     dup hf PJ 3 3 0 1 = DD 3 0 2 * e * hf ∧
     dup hf PJ 3 3 0 2 = DD 3 0 4 * e * hf ∧
@@ -1591,7 +1768,8 @@ section tables
   · fr_calc dup using (DD 3 0 4 * e * hf - D 3 4 * U1 * Ui * e * hf) * c.hU + (D 0 1 * D 3 0 * P 2 * U * Ui * e * hf + D 0 1 * D 3 1 * P 4 * U * Ui * e * hf + D 0 1 * D 3 2 * P 5 * U * Ui * e * hf + D 0 3 * D 3 1 * P 2 * U * Ui * e * hf + D 0 3 * D 3 3 * P 4 * U * Ui * e * hf + D 0 3 * D 3 4 * P 5 * U * Ui * e * hf + D 0 4 * D 3 2 * P 2 * U * Ui * e * hf + D 0 4 * D 3 4 * P 4 * U * Ui * e * hf + D 0 4 * D 3 5 * P 5 * U * Ui * e * hf + D 3 1 * P 2 * U * U1 * Ui * Ui * hf + D 3 3 * P 4 * U * U1 * Ui * Ui * hf + D 3 4 * P 5 * U * U1 * Ui * Ui * hf - D 0 1 * D 3 2 * U * Ui * hf - D 0 3 * D 3 4 * U * Ui * hf - D 0 4 * D 3 5 * U * Ui * hf - D 3 1 * P 2 * U1 * Ui * hf - D 3 3 * P 4 * U1 * Ui * hf - D 3 4 * P 5 * U1 * Ui * hf - DD 3 0 1 * P 2 * U * Ui * hf - DD 3 0 3 * P 4 * U * Ui * hf - DD 3 0 4 * P 5 * U * Ui * hf) * c.he
   · fr_calc dup using (DD 3 0 5 * e * hf - D 3 5 * U1 * Ui * e * hf) * c.hU + (D 0 2 * D 3 0 * P 2 * U * Ui * e * hf + D 0 2 * D 3 1 * P 4 * U * Ui * e * hf + D 0 2 * D 3 2 * P 5 * U * Ui * e * hf + D 0 4 * D 3 1 * P 2 * U * Ui * e * hf + D 0 4 * D 3 3 * P 4 * U * Ui * e * hf + D 0 4 * D 3 4 * P 5 * U * Ui * e * hf + D 0 5 * D 3 2 * P 2 * U * Ui * e * hf + D 0 5 * D 3 4 * P 4 * U * Ui * e * hf + D 0 5 * D 3 5 * P 5 * U * Ui * e * hf + D 3 2 * P 2 * U * U1 * Ui * Ui * hf + D 3 4 * P 4 * U * U1 * Ui * Ui * hf + D 3 5 * P 5 * U * U1 * Ui * Ui * hf - D 0 2 * D 3 2 * U * Ui * hf - D 0 4 * D 3 4 * U * Ui * hf - D 0 5 * D 3 5 * U * Ui * hf - D 3 2 * P 2 * U1 * Ui * hf - D 3 4 * P 4 * U1 * Ui * hf - D 3 5 * P 5 * U1 * Ui * hf - DD 3 0 2 * P 2 * U * Ui * hf - DD 3 0 4 * P 4 * U * Ui * hf - DD 3 0 5 * P 5 * U * Ui * hf) * c.he
 
-@[frame_ein] theorem dup_v331 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dup_v331 [c : Ctx U Ui e hf] :
     dup hf PJ 3 3 1 0 = DD 3 0 2 * e * hf ∧
     dup hf PJ 3 3 1 1 = DD 3 1 2 * e - 2 * D 3 1 * e - DD 3 3 0 * e * hf ∧
     dup hf PJ 3 3 1 2 = D 3 0 * e + DD 3 1 4 * e * hf + DD 3 2 2 * e * hf - D 3 3 * e - DD 3 3 1 * e * hf ∧
@@ -1602,7 +1780,8 @@ section tables
   · fr_calc dup using (D 3 0 * e + DD 3 1 4 * e * hf + DD 3 2 2 * e * hf - D 3 3 * e - DD 3 3 1 * e * hf) * c.hU + (2 * D 3 2 * P 2 * U * Ui + D 1 3 * D 3 1 * P 2 * U * Ui * e * hf + D 1 3 * D 3 3 * P 4 * U * Ui * e * hf + D 1 3 * D 3 4 * P 5 * U * Ui * e * hf + D 1 4 * D 3 2 * P 2 * U * Ui * e * hf + D 1 4 * D 3 4 * P 4 * U * Ui * e * hf + D 1 4 * D 3 5 * P 5 * U * Ui * e * hf + D 2 0 * D 3 0 * P 2 * U * Ui * e * hf + D 2 0 * D 3 1 * P 4 * U * Ui * e * hf + D 2 0 * D 3 2 * P 5 * U * Ui * e * hf + D 2 2 * D 3 2 * P 2 * U * Ui * e * hf + D 2 2 * D 3 4 * P 4 * U * Ui * e * hf + D 2 2 * D 3 5 * P 5 * U * Ui * e * hf + D 3 1 * D 3 5 * U * Ui * hf + D 3 2 * P 0 * P 2 * U * Ui * e + D 3 3 * P 4 * P 4 * U * Ui * e + D 3 3 * P 5 * U * Ui + D 3 4 * P 0 * P 4 * U * Ui * e + D 3 4 * P 4 * P 5 * U * Ui * e + D 3 5 * P 0 * P 5 * U * Ui * e + D 3 5 * P 3 * U * Ui + DD 3 3 1 * P 5 * U * Ui * hf - 2 * D 3 4 * P 4 * U * Ui - D 1 3 * D 3 4 * U * Ui * hf - D 1 4 * D 3 5 * U * Ui * hf - D 2 0 * D 3 2 * U * Ui * hf - D 2 2 * D 3 5 * U * Ui * hf - D 3 0 * P 2 * P 2 * U * Ui * e - D 3 0 * P 5 * U * Ui - D 3 1 * D 3 2 * P 2 * U * Ui * e * hf - D 3 1 * D 3 4 * P 4 * U * Ui * e * hf - D 3 1 * D 3 5 * P 5 * U * Ui * e * hf - D 3 2 * P 2 * P 3 * U * Ui * e - D 3 2 * P 2 * P 5 * U * Ui * e - D 3 4 * P 3 * P 4 * U * Ui * e - D 3 5 * P 0 * U * Ui - D 3 5 * P 3 * P 5 * U * Ui * e - DD 3 1 3 * P 4 * U * Ui * hf - DD 3 1 4 * P 5 * U * Ui * hf - DD 3 2 0 * P 2 * U * Ui * hf - DD 3 2 2 * P 5 * U * Ui * hf) * c.he
   · fr_calc dup using (DD 3 1 5 * e * hf - D 3 4 * e) * c.hU + (D 1 4 * D 3 1 * P 2 * U * Ui * e * hf + D 1 4 * D 3 3 * P 4 * U * Ui * e * hf + D 1 4 * D 3 4 * P 5 * U * Ui * e * hf + D 1 5 * D 3 2 * P 2 * U * Ui * e * hf + D 1 5 * D 3 4 * P 4 * U * Ui * e * hf + D 1 5 * D 3 5 * P 5 * U * Ui * e * hf + D 2 2 * D 3 4 * U * Ui * hf + D 3 0 * D 3 0 * P 2 * U * Ui * e * hf + D 3 0 * D 3 1 * P 4 * U * Ui * e * hf + D 3 0 * D 3 2 * P 5 * U * Ui * e * hf + D 3 0 * P 1 * P 2 * U * Ui * e + D 3 0 * P 4 * U * Ui + D 3 1 * D 3 1 * P 2 * U * Ui * e * hf + D 3 1 * D 3 3 * P 4 * U * Ui * e * hf + D 3 1 * D 3 4 * P 5 * U * Ui * e * hf + D 3 1 * P 1 * P 4 * U * Ui * e + D 3 1 * P 2 * P 5 * U * Ui * e + D 3 2 * P 1 * P 5 * U * Ui * e + D 3 3 * P 4 * P 5 * U * Ui * e + D 3 4 * P 0 * U * Ui + D 3 4 * P 5 * P 5 * U * Ui * e + DD 3 2 2 * P 4 * U * Ui * hf - D 1 4 * D 3 4 * U * Ui * hf - D 1 5 * D 3 5 * U * Ui * hf - D 2 2 * D 3 1 * P 2 * U * Ui * e * hf - D 2 2 * D 3 3 * P 4 * U * Ui * e * hf - D 2 2 * D 3 4 * P 5 * U * Ui * e * hf - D 3 0 * D 3 2 * U * Ui * hf - D 3 1 * D 3 4 * U * Ui * hf - D 3 1 * P 0 * P 2 * U * Ui * e - D 3 1 * P 2 * U * Ui - D 3 2 * P 1 * U * Ui - D 3 2 * P 2 * P 4 * U * Ui * e - D 3 3 * P 0 * P 4 * U * Ui * e - D 3 4 * P 0 * P 5 * U * Ui * e - D 3 4 * P 4 * P 4 * U * Ui * e - D 3 5 * P 4 * P 5 * U * Ui * e - DD 3 1 4 * P 4 * U * Ui * hf - DD 3 1 5 * P 5 * U * Ui * hf - DD 3 3 0 * P 2 * U * Ui * hf - DD 3 3 1 * P 4 * U * Ui * hf) * c.he
 
-@[frame_ein] theorem dup_v332 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dup_v332 [c : Ctx U Ui e hf] :
     dup hf PJ 3 3 2 0 = DD 3 0 4 * e * hf ∧
     dup hf PJ 3 3 2 1 = D 3 0 * e + DD 3 1 4 * e * hf + DD 3 2 2 * e * hf - D 3 3 * e - DD 3 3 1 * e * hf ∧
     dup hf PJ 3 3 2 2 = 2 * D 3 1 * e + DD 3 2 4 * e - DD 3 3 3 * e * hf ∧
@@ -1613,7 +1792,8 @@ section tables
   · fr_calc dup using (2 * D 3 1 * e + DD 3 2 4 * e - DD 3 3 3 * e * hf) * c.hU + (2 * D 3 2 * P 1 * P 2 * U * Ui * e + 2 * D 3 2 * P 4 * U * Ui + 2 * D 3 4 * P 1 * P 4 * U * Ui * e + 2 * D 3 4 * P 2 * U * Ui + 2 * D 3 5 * P 1 * P 5 * U * Ui * e + D 1 3 * D 3 2 * U * Ui * hf + D 2 1 * D 3 0 * P 2 * U * Ui * e + D 2 1 * D 3 1 * P 4 * U * Ui * e + D 2 1 * D 3 2 * P 5 * U * Ui * e + D 2 3 * D 3 1 * P 2 * U * Ui * e * hf + D 2 3 * D 3 3 * P 4 * U * Ui * e * hf + D 2 3 * D 3 4 * P 5 * U * Ui * e * hf + D 2 4 * D 3 2 * P 2 * U * Ui * e + D 2 4 * D 3 4 * P 4 * U * Ui * e + D 2 4 * D 3 5 * P 5 * U * Ui * e + D 3 3 * D 3 5 * U * Ui * hf + DD 3 1 3 * P 2 * U * Ui * hf + DD 3 3 3 * P 5 * U * Ui * hf - 2 * D 3 0 * P 2 * P 4 * U * Ui * e - 2 * D 3 1 * P 4 * P 4 * U * Ui * e - 2 * D 3 1 * P 5 * U * Ui - 2 * D 3 2 * P 4 * P 5 * U * Ui * e - 2 * D 3 5 * P 1 * U * Ui - D 1 3 * D 3 0 * P 2 * U * Ui * e * hf - D 1 3 * D 3 1 * P 4 * U * Ui * e * hf - D 1 3 * D 3 2 * P 5 * U * Ui * e * hf - D 2 1 * D 3 2 * U * Ui - D 2 3 * D 3 4 * U * Ui * hf - D 2 4 * D 3 5 * U * Ui - D 3 2 * D 3 3 * P 2 * U * Ui * e * hf - D 3 3 * D 3 4 * P 4 * U * Ui * e * hf - D 3 3 * D 3 5 * P 5 * U * Ui * e * hf - DD 3 2 1 * P 2 * U * Ui - DD 3 2 3 * P 4 * U * Ui * hf - DD 3 2 4 * P 5 * U * Ui) * c.he
   · fr_calc dup using (D 3 2 * e + DD 3 2 5 * e * hf) * c.hU + (D 1 4 * D 3 2 * U * Ui * hf + D 2 2 * D 3 0 * P 2 * U * Ui * e * hf + D 2 2 * D 3 1 * P 4 * U * Ui * e * hf + D 2 2 * D 3 2 * P 5 * U * Ui * e * hf + D 2 5 * D 3 2 * P 2 * U * Ui * e * hf + D 2 5 * D 3 4 * P 4 * U * Ui * e * hf + D 2 5 * D 3 5 * P 5 * U * Ui * e * hf + D 3 0 * D 3 1 * P 2 * U * Ui * e * hf + D 3 0 * P 2 * P 3 * U * Ui * e + D 3 1 * D 3 1 * P 4 * U * Ui * e * hf + D 3 1 * D 3 2 * P 5 * U * Ui * e * hf + D 3 1 * D 3 3 * P 2 * U * Ui * e * hf + D 3 1 * P 3 * P 4 * U * Ui * e + D 3 1 * P 4 * U * Ui + D 3 2 * P 2 * P 2 * U * Ui * e + D 3 2 * P 3 * P 5 * U * Ui * e + D 3 3 * D 3 3 * P 4 * U * Ui * e * hf + D 3 3 * D 3 4 * P 5 * U * Ui * e * hf + D 3 4 * P 1 * U * Ui + D 3 4 * P 2 * P 4 * U * Ui * e + D 3 5 * P 2 * P 5 * U * Ui * e + DD 3 1 4 * P 2 * U * Ui * hf - D 1 4 * D 3 0 * P 2 * U * Ui * e * hf - D 1 4 * D 3 1 * P 4 * U * Ui * e * hf - D 1 4 * D 3 2 * P 5 * U * Ui * e * hf - D 2 2 * D 3 2 * U * Ui * hf - D 2 5 * D 3 5 * U * Ui * hf - D 3 0 * P 2 * P 5 * U * Ui * e - D 3 1 * D 3 2 * U * Ui * hf - D 3 1 * P 1 * P 2 * U * Ui * e - D 3 1 * P 4 * P 5 * U * Ui * e - D 3 2 * P 3 * U * Ui - D 3 2 * P 5 * P 5 * U * Ui * e - D 3 3 * D 3 4 * U * Ui * hf - D 3 3 * P 1 * P 4 * U * Ui * e - D 3 3 * P 2 * U * Ui - D 3 4 * P 1 * P 5 * U * Ui * e - DD 3 2 2 * P 2 * U * Ui * hf - DD 3 2 5 * P 5 * U * Ui * hf - DD 3 3 1 * P 2 * U * Ui * hf - DD 3 3 3 * P 4 * U * Ui * hf) * c.he
 
-@[frame_ein] theorem dup_v333 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem dup_v333 [c : Ctx U Ui e hf] :
     dup hf PJ 3 3 3 0 = DD 3 0 5 * e * hf ∧
     dup hf PJ 3 3 3 1 = DD 3 1 5 * e * hf - D 3 4 * e ∧
     dup hf PJ 3 3 3 2 = D 3 2 * e + DD 3 2 5 * e * hf ∧
@@ -1626,7 +1806,8 @@ section tables
 
 /-! Ricci テンソルの値（横波・トレース 0 の条件を使う前） -/
 
-@[frame_ein] theorem ric_v0 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem ric_v0 [c : Ctx U Ui e hf] :
     ric hf PJ 0 0 = 3 * U1 * U1 * Ui * Ui * hf - 3 * U2 * Ui * hf - D 0 0 * U1 * Ui * e * hf * hf - D 0 3 * U1 * Ui * e * hf * hf - D 0 5 * U1 * Ui * e * hf * hf - DD 0 0 0 * e * hf - DD 0 0 3 * e * hf - DD 0 0 5 * e * hf ∧
     ric hf PJ 0 1 = DD 2 0 1 * e * hf + DD 3 0 2 * e * hf - DD 1 0 3 * e * hf - DD 1 0 5 * e * hf ∧
     ric hf PJ 0 2 = DD 1 0 1 * e * hf + DD 3 0 4 * e * hf - DD 2 0 0 * e * hf - DD 2 0 5 * e * hf ∧
@@ -1637,7 +1818,8 @@ section tables
   · fr_calc ric using (D 0 0 * P 2 * hf + D 0 1 * D 1 0 * hf * hf + D 0 1 * D 1 3 * hf * hf + D 0 1 * D 1 5 * hf * hf + D 0 1 * P 4 * hf + D 0 2 * P 5 * hf + D 0 3 * D 2 0 * hf * hf + D 0 3 * D 2 5 * hf * hf + D 0 4 * D 3 0 * hf * hf + D 0 4 * D 3 3 * hf * hf + D 0 4 * D 3 5 * hf * hf - D 0 0 * D 2 0 * hf * hf - D 0 1 * D 2 1 * hf - D 0 2 * D 2 2 * hf - D 0 2 * P 0 * hf - D 0 4 * D 2 4 * hf - D 0 4 * P 1 * hf - D 0 5 * D 2 5 * hf * hf - D 0 5 * P 2 * hf) * c.he + (-D 0 2 * D 2 2 * e * e * hf) * c.hh
   · fr_calc ric using (D 0 1 * P 0 * hf + D 0 2 * D 1 0 * hf * hf + D 0 2 * D 1 3 * hf * hf + D 0 2 * D 1 5 * hf * hf + D 0 3 * P 1 * hf + D 0 4 * D 2 0 * hf * hf + D 0 4 * D 2 3 * hf * hf + D 0 4 * D 2 5 * hf * hf + D 0 4 * P 2 * hf + D 0 5 * D 3 0 * hf * hf + D 0 5 * D 3 3 * hf * hf - D 0 0 * D 3 0 * hf * hf - D 0 0 * P 1 * hf - D 0 1 * D 3 1 * hf - D 0 1 * P 3 * hf - D 0 2 * D 3 2 * hf - D 0 2 * P 4 * hf - D 0 3 * D 3 3 * hf * hf - D 0 4 * D 3 4 * hf) * c.he + (-D 0 1 * D 3 1 * e * e * hf) * c.hh
 
-@[frame_ein] theorem ric_v1 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem ric_v1 [c : Ctx U Ui e hf] :
     ric hf PJ 1 0 = DD 1 0 0 * e * hf + DD 2 0 1 * e * hf + DD 3 0 2 * e * hf - DD 0 1 0 * e * hf - DD 0 1 3 * e * hf - DD 0 1 5 * e * hf ∧
     ric hf PJ 1 1 = 2 + 3 * D 0 0 * U1 * Ui * e * hf * hf + 4 * D 2 2 * e + 4 * P 0 * e + D 0 3 * U1 * Ui * e * hf * hf + D 0 5 * U1 * Ui * e * hf * hf + DD 0 0 0 * e * hf + DD 2 1 1 * e + DD 3 1 2 * e + P 0 * U2 * Ui * e * hf + U2 * Ui * hf - 2 * P 3 * e - 2 * P 5 * e - 4 * D 3 1 * e - DD 1 1 3 * e * hf - DD 1 1 5 * e * hf - DD 2 2 0 * e * hf - DD 3 3 0 * e * hf ∧
     ric hf PJ 1 2 = 2 * D 2 4 * e + 5 * D 3 0 * e * hf + 6 * P 1 * e + D 0 1 * U1 * Ui * e * hf + D 3 5 * e * hf + DD 0 0 1 * e * hf + DD 1 2 0 * e * hf + DD 3 1 4 * e * hf + DD 3 2 2 * e * hf + P 1 * U2 * Ui * e * hf - 2 * D 1 2 * e - 3 * D 3 3 * e * hf - DD 2 1 0 * e * hf - DD 2 1 5 * e * hf - DD 3 3 1 * e * hf ∧
@@ -1648,7 +1830,8 @@ section tables
   · fr_calc ric using (2 * D 1 1 * P 4 + 2 * D 2 2 * P 1 + 2 * P 0 * P 1 + 2 * P 1 * P 3 + 6 * P 2 * P 4 + D 0 1 * D 0 5 * hf * hf + D 0 5 * P 1 * U1 * Ui * hf * hf + D 1 1 * D 1 3 * hf + D 1 2 * D 1 4 * hf + D 1 2 * P 5 + D 1 3 * D 2 5 * hf * hf + D 1 3 * P 2 + D 1 4 * D 3 3 * hf * hf + D 1 4 * D 3 5 * hf * hf + D 1 5 * D 2 0 * hf * hf + D 2 0 * D 2 1 * hf + D 2 2 * D 2 4 * hf + D 2 2 * D 3 0 * hf * hf + D 2 2 * D 3 5 * hf * hf + D 2 4 * P 0 + D 2 5 * P 4 + D 3 0 * D 3 1 * hf * hf + D 3 0 * P 3 * hf + D 3 1 * D 3 3 * hf * hf + D 3 3 * P 5 * hf + D 3 5 * P 0 * hf - 2 * D 1 4 * P 1 - 2 * D 2 1 * P 2 - 4 * P 1 * P 5 - D 0 0 * D 0 1 * hf * hf - D 0 1 * D 0 3 * hf * hf - D 0 1 * P 0 * U1 * Ui * hf * hf - D 0 1 * P 3 * U1 * Ui * hf * hf - D 0 2 * D 0 4 * hf - D 0 2 * P 4 * U1 * Ui * hf * hf - D 0 4 * P 2 * U1 * Ui * hf * hf - D 1 1 * D 2 1 - D 1 2 * D 2 2 * hf - D 1 2 * D 3 1 * hf - D 1 2 * P 3 - D 1 4 * D 2 4 * hf - D 1 4 * D 3 0 * hf * hf - D 1 5 * D 2 5 * hf * hf - D 1 5 * P 2 - D 2 0 * P 4 - D 2 2 * D 3 3 * hf * hf - D 2 4 * D 3 1 * hf - D 2 4 * P 5 - D 3 0 * P 5 * hf - D 3 1 * D 3 5 * hf * hf - D 3 3 * P 0 * hf - D 3 5 * P 3 * hf) * c.he + (2 * D 2 2 * P 1 * e * e + D 1 3 * P 2 * e * e + D 2 5 * P 4 * e * e + D 3 3 * e + P 1 * U1 * U1 * Ui * Ui * e * hf - 2 * D 1 4 * P 1 * e * e - D 0 2 * D 0 4 * e * e * hf - D 1 5 * P 2 * e * e - D 2 0 * P 4 * e * e - D 3 0 * e) * c.hh
   · fr_calc ric using (2 * D 1 4 * P 2 + 2 * D 3 2 * P 1 + 2 * P 0 * P 2 + 2 * P 2 * P 5 + 6 * P 1 * P 4 + D 0 2 * D 0 3 * hf * hf + D 0 3 * P 2 * U1 * Ui * hf * hf + D 1 1 * D 1 4 * hf + D 1 1 * P 5 + D 1 2 * D 1 5 * hf + D 1 3 * D 3 0 * hf * hf + D 1 3 * P 1 + D 1 4 * D 2 3 * hf * hf + D 1 4 * D 2 5 * hf * hf + D 1 5 * D 3 3 * hf * hf + D 2 0 * D 2 2 * hf * hf + D 2 0 * D 3 1 * hf * hf + D 2 0 * P 3 * hf + D 2 2 * D 2 5 * hf * hf + D 2 3 * D 3 1 * hf * hf + D 2 3 * P 5 * hf + D 2 5 * P 0 * hf + D 3 0 * D 3 2 * hf + D 3 0 * P 4 + D 3 1 * D 3 4 * hf + D 3 4 * P 3 - 2 * D 1 2 * P 4 - 2 * D 3 1 * P 2 - 4 * P 2 * P 3 - D 0 0 * D 0 2 * hf * hf - D 0 1 * D 0 4 * hf - D 0 1 * P 4 * U1 * Ui * hf * hf - D 0 2 * D 0 5 * hf * hf - D 0 2 * P 0 * U1 * Ui * hf * hf - D 0 2 * P 5 * U1 * Ui * hf * hf - D 0 4 * P 1 * U1 * Ui * hf * hf - D 1 1 * D 2 2 * hf - D 1 1 * D 3 1 * hf - D 1 1 * P 3 - D 1 2 * D 3 2 - D 1 3 * D 3 3 * hf * hf - D 1 4 * D 2 0 * hf * hf - D 1 4 * D 3 4 * hf - D 1 5 * P 1 - D 2 0 * P 5 * hf - D 2 2 * D 2 3 * hf * hf - D 2 2 * D 3 4 * hf - D 2 3 * P 0 * hf - D 2 5 * D 3 1 * hf * hf - D 2 5 * P 3 * hf - D 3 3 * P 4 - D 3 4 * P 0) * c.he + (2 * D 1 4 * P 2 * e * e + D 1 3 * P 1 * e * e + D 2 0 * e + D 3 0 * P 4 * e * e + P 2 * U1 * U1 * Ui * Ui * e * hf - 2 * D 3 1 * P 2 * e * e - D 0 1 * D 0 4 * e * e * hf - D 1 5 * P 1 * e * e - D 2 5 * e - D 3 3 * P 4 * e * e) * c.hh
 
-@[frame_ein] theorem ric_v2 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem ric_v2 [c : Ctx U Ui e hf] :
     ric hf PJ 2 0 = DD 1 0 1 * e * hf + DD 2 0 3 * e * hf + DD 3 0 4 * e * hf - DD 0 2 0 * e * hf - DD 0 2 3 * e * hf - DD 0 2 5 * e * hf ∧
     ric hf PJ 2 1 = 2 * D 2 4 * e + 3 * D 3 0 * e * hf + 6 * P 1 * e + D 0 1 * U1 * Ui * e * hf + DD 0 0 1 * e * hf + DD 2 1 3 * e * hf + DD 3 1 4 * e * hf + DD 3 2 2 * e * hf + P 1 * U2 * Ui * e * hf - 2 * D 1 2 * e - 5 * D 3 3 * e * hf - D 3 5 * e * hf - DD 1 2 3 * e * hf - DD 1 2 5 * e * hf - DD 3 3 1 * e * hf ∧
     ric hf PJ 2 2 = 2 + 3 * D 0 3 * U1 * Ui * e * hf * hf + 4 * D 3 1 * e + 4 * P 3 * e + D 0 0 * U1 * Ui * e * hf * hf + D 0 5 * U1 * Ui * e * hf * hf + DD 0 0 3 * e * hf + DD 1 2 1 * e + DD 3 2 4 * e + P 3 * U2 * Ui * e * hf + U2 * Ui * hf - 2 * P 0 * e - 2 * P 5 * e - 4 * D 1 4 * e - DD 1 1 3 * e * hf - DD 2 2 0 * e * hf - DD 2 2 5 * e * hf - DD 3 3 3 * e * hf ∧
@@ -1659,7 +1842,8 @@ section tables
   · fr_calc ric using (2 * D 1 3 * P 4 + 2 * D 2 4 * P 1 + 2 * D 3 1 * P 3 + 2 * P 0 * P 5 + 2 * P 3 * P 3 + 4 * P 1 * P 1 + 4 * P 4 * P 4 + D 0 0 * D 0 3 * hf * hf + D 0 0 * P 3 * U1 * Ui * hf * hf + D 0 3 * D 0 5 * hf * hf + D 0 5 * P 3 * U1 * Ui * hf * hf + D 1 0 * D 2 1 * hf + D 1 3 * D 1 3 * hf * hf + D 1 4 * D 1 4 * hf + D 1 4 * P 0 + D 1 4 * P 5 + D 1 5 * D 2 1 * hf + D 2 0 * D 2 3 * hf * hf + D 2 0 * P 2 + D 2 2 * P 5 + D 2 3 * D 2 5 * hf * hf + D 2 4 * D 3 0 * hf + D 2 4 * D 3 5 * hf + D 3 0 * P 1 + D 3 1 * D 3 1 * hf + D 3 3 * D 3 3 * hf * hf + D 3 5 * P 1 - 2 * D 1 4 * P 3 - 2 * D 2 1 * P 4 - 2 * D 3 3 * P 1 - 2 * P 0 * P 3 - 2 * P 2 * P 2 - 2 * P 3 * P 5 - D 0 1 * D 0 1 * hf - D 0 1 * P 1 * U1 * Ui * hf - D 0 3 * D 0 3 * hf * hf - D 0 3 * P 3 * U1 * Ui * hf * hf - D 0 4 * D 0 4 * hf - D 0 4 * P 4 * U1 * Ui * hf - D 1 0 * D 1 3 * hf * hf - D 1 0 * P 4 - D 1 3 * D 1 5 * hf * hf - D 1 3 * D 2 1 * hf - D 1 4 * D 3 1 - D 1 5 * P 4 - D 2 0 * D 2 0 * hf * hf - D 2 2 * D 2 2 * hf - D 2 2 * P 0 - D 2 4 * D 3 3 * hf - D 2 5 * D 2 5 * hf * hf - D 2 5 * P 2 - D 3 0 * D 3 3 * hf * hf - D 3 1 * P 0 - D 3 1 * P 5 - D 3 3 * D 3 5 * hf * hf) * c.he + (2 * D 1 3 * P 4 * e * e + 2 * D 3 1 * P 3 * e * e + 2 * D 3 1 * e + D 1 4 * D 1 4 * e * e * hf + D 1 4 * P 0 * e * e + D 1 4 * P 5 * e * e + D 2 0 * P 2 * e * e + D 2 2 * P 5 * e * e + D 3 0 * P 1 * e * e + D 3 1 * D 3 1 * e * e * hf + D 3 5 * P 1 * e * e + P 3 * U1 * U1 * Ui * Ui * e * hf + U1 * U1 * Ui * Ui * hf - 2 * D 1 4 * D 3 1 * e * e * hf - 2 * D 1 4 * P 3 * e * e - 2 * D 1 4 * e - 2 * D 3 3 * P 1 * e * e - D 0 1 * D 0 1 * e * e * hf - D 0 1 * P 1 * U1 * Ui * e * e * hf - D 0 3 * U1 * Ui * e * hf - D 0 4 * D 0 4 * e * e * hf - D 0 4 * P 4 * U1 * Ui * e * e * hf - D 1 0 * P 4 * e * e - D 1 4 * D 3 1 * e * e - D 1 5 * P 4 * e * e - D 2 2 * D 2 2 * e * e * hf - D 2 2 * P 0 * e * e - D 2 5 * P 2 * e * e - D 3 1 * P 0 * e * e - D 3 1 * P 5 * e * e) * c.hh
   · fr_calc ric using (2 * D 2 4 * P 2 + 2 * D 3 1 * P 4 + 2 * P 3 * P 4 + 2 * P 4 * P 5 + 6 * P 1 * P 2 + D 0 0 * D 0 4 * hf * hf + D 0 0 * P 4 * U1 * Ui * hf * hf + D 1 0 * D 2 2 * hf * hf + D 1 0 * D 3 1 * hf * hf + D 1 0 * P 3 * hf + D 1 3 * D 1 4 * hf * hf + D 1 3 * D 3 1 * hf * hf + D 1 3 * P 5 * hf + D 1 4 * D 1 5 * hf * hf + D 1 5 * D 2 2 * hf * hf + D 1 5 * P 0 * hf + D 2 0 * D 3 3 * hf * hf + D 2 1 * D 2 2 * hf + D 2 1 * P 0 + D 2 4 * D 2 5 * hf + D 2 5 * D 3 0 * hf * hf + D 2 5 * P 1 + D 3 0 * P 2 + D 3 1 * D 3 2 * hf + D 3 2 * P 3 + D 3 3 * D 3 4 * hf - 2 * D 2 2 * P 4 - 2 * D 3 4 * P 1 - 4 * P 0 * P 4 - D 0 1 * D 0 2 * hf - D 0 1 * P 2 * U1 * Ui * hf * hf - D 0 2 * P 1 * U1 * Ui * hf * hf - D 0 3 * D 0 4 * hf * hf - D 0 4 * D 0 5 * hf * hf - D 0 4 * P 3 * U1 * Ui * hf * hf - D 0 4 * P 5 * U1 * Ui * hf * hf - D 1 0 * D 1 4 * hf * hf - D 1 0 * P 5 * hf - D 1 3 * D 2 2 * hf * hf - D 1 3 * P 0 * hf - D 1 4 * D 2 1 * hf - D 1 4 * D 3 2 * hf - D 1 5 * D 3 1 * hf * hf - D 1 5 * P 3 * hf - D 2 0 * D 3 0 * hf * hf - D 2 0 * P 1 - D 2 1 * D 3 1 * hf - D 2 1 * P 5 - D 2 2 * D 3 2 * hf - D 2 4 * D 3 4 - D 3 2 * P 0 - D 3 3 * P 2) * c.he + (2 * D 3 1 * P 4 * e * e + D 1 5 * e + D 2 5 * P 1 * e * e + D 3 0 * P 2 * e * e + P 4 * U1 * U1 * Ui * Ui * e * hf - 2 * D 2 2 * P 4 * e * e - D 0 1 * D 0 2 * e * e * hf - D 1 3 * e - D 2 0 * P 1 * e * e - D 3 3 * P 2 * e * e) * c.hh
 
-@[frame_ein] theorem ric_v3 [c : Ctx U Ui e hf] :
+@[frame_ein]
+theorem ric_v3 [c : Ctx U Ui e hf] :
     ric hf PJ 3 0 = DD 1 0 2 * e * hf + DD 2 0 4 * e * hf + DD 3 0 5 * e * hf - DD 0 3 0 * e * hf - DD 0 3 3 * e * hf - DD 0 3 5 * e * hf ∧
     ric hf PJ 3 1 = 2 * D 1 1 * e + 5 * D 2 5 * e * hf + 6 * P 2 * e + D 0 2 * U1 * Ui * e * hf + D 2 3 * e * hf + DD 0 0 2 * e * hf + DD 2 1 4 * e * hf + DD 2 3 1 * e * hf + DD 3 1 5 * e * hf + P 2 * U2 * Ui * e * hf - 2 * D 3 4 * e - 3 * D 2 0 * e * hf - DD 1 3 3 * e * hf - DD 1 3 5 * e * hf - DD 2 2 2 * e * hf ∧
     ric hf PJ 3 2 = 2 * D 3 2 * e + 3 * D 1 3 * e * hf + 6 * P 4 * e + D 0 4 * U1 * Ui * e * hf + DD 0 0 4 * e * hf + DD 1 2 2 * e * hf + DD 1 3 1 * e * hf + DD 3 2 5 * e * hf + P 4 * U2 * Ui * e * hf - 2 * D 2 1 * e - 5 * D 1 5 * e * hf - D 1 0 * e * hf - DD 1 1 4 * e * hf - DD 2 3 0 * e * hf - DD 2 3 5 * e * hf ∧
@@ -1797,6 +1981,42 @@ theorem ein33 [c : Ctx U Ui e hf] (r : TTRel P D DD) :
   unfold ein
   rw [scal_lin r]
   fr_calc ein using (U1 * Ui * e * hf * hf) * r.dt 0 + (-e) * r.c31 2 + (e) * r.c23 4 + (-2 * e) * r.tr + (e) * r.ddv3 3 + (-e * hf) * r.ddt 3 3 + (-2 - 2 * P 5 * e - P 5 * U2 * Ui * e * hf - U2 * Ui * hf) * c.hU + (2 * D 2 2 * e + D 0 5 * U1 * Ui * e * hf + DD 3 3 5 * e - 2 * D 1 4 * e - 3 * P 5 * U * Ui * e - 3 * P 5 * e - 3 * U * Ui - P 5 * U * U2 * Ui * Ui * e - U * U2 * Ui * Ui) * c.hh
+
+/-- 背景の Einstein テンソルの対角成分の係数（定義）：G_ij = m_ij·bgc i -/
+def bgc (U Ui U1 U2 hf : R) (i : Fin 4) : R :=
+  (![-(3 + 3 * U1 * U1 * Ui * Ui * hf * hf), (3 * U1 * U1 * Ui * Ui * Ui * hf * hf - U2 * Ui * Ui - Ui) * U,
+    (3 * U1 * U1 * Ui * Ui * Ui * hf * hf - U2 * Ui * Ui - Ui) * U,
+    (3 * U1 * U1 * Ui * Ui * Ui * hf * hf - U2 * Ui * Ui - Ui) * U] : Fin 4 → R) i
+
+/-- 1 次の部分（定義）：p U P + ½(E_0E_0 P + (U′/U)E_0 P) − ½ ∇²P + P -/
+def lin1 (U Ui U1 U2 hf : R) (P : Fin 6 → R) (D : Fin 4 → Fin 6 → R) (DD : Fin 4 → Fin 4 → Fin 6 → R) (m : Fin 6) : R :=
+  (3 * U1 * U1 * Ui * Ui * Ui * hf * hf - U2 * Ui * Ui - Ui) * U * P m
+    + (hf * (DD 0 0 m + Ui * U1 * D 0 m) - hf * lapL P D DD m + P m)
+
+/-- 種類：定理。Einstein テンソルの全成分（1 次まで）：G_ij = m_ij·bgc i + e·(lin1)_ij。時間を含む成分の 1 次の項は 0 -/
+theorem ein_all [c : Ctx U Ui e hf] (r : TTRel P D DD) (i j : Fin 4) :
+    ein hf PJ i j = (mm i j : R) * bgc U Ui U1 U2 hf i + e * sy (lin1 U Ui U1 U2 hf P D DD) i j := by
+  have z0 : bgc U Ui U1 U2 hf 0 = -(3 + 3 * U1 * U1 * Ui * Ui * hf * hf) := rfl
+  have z1 : bgc U Ui U1 U2 hf 1 = (3 * U1 * U1 * Ui * Ui * Ui * hf * hf - U2 * Ui * Ui - Ui) * U := rfl
+  have z2 : bgc U Ui U1 U2 hf 2 = (3 * U1 * U1 * Ui * Ui * Ui * hf * hf - U2 * Ui * Ui - Ui) * U := rfl
+  have z3 : bgc U Ui U1 U2 hf 3 = (3 * U1 * U1 * Ui * Ui * Ui * hf * hf - U2 * Ui * Ui - Ui) * U := rfl
+  rcases fin4 i with rfl | rfl | rfl | rfl <;> rcases fin4 j with rfl | rfl | rfl | rfl
+  · rw [ein00 r, z0]; simp only [frame_ein, lin1] <;> ring
+  · rw [ein01 r, z0]; simp only [frame_ein, lin1] <;> ring
+  · rw [ein02 r, z0]; simp only [frame_ein, lin1] <;> ring
+  · rw [ein03 r, z0]; simp only [frame_ein, lin1] <;> ring
+  · rw [ein10 r, z1]; simp only [frame_ein, lin1] <;> ring
+  · rw [ein11 r, z1]; simp only [frame_ein, lin1] <;> ring
+  · rw [ein12 r, z1]; simp only [frame_ein, lin1] <;> ring
+  · rw [ein13 r, z1]; simp only [frame_ein, lin1] <;> ring
+  · rw [ein20 r, z2]; simp only [frame_ein, lin1] <;> ring
+  · rw [ein21 r, z2]; simp only [frame_ein, lin1] <;> ring
+  · rw [ein22 r, z2]; simp only [frame_ein, lin1] <;> ring
+  · rw [ein23 r, z2]; simp only [frame_ein, lin1] <;> ring
+  · rw [ein30 r, z3]; simp only [frame_ein, lin1] <;> ring
+  · rw [ein31 r, z3]; simp only [frame_ein, lin1] <;> ring
+  · rw [ein32 r, z3]; simp only [frame_ein, lin1] <;> ring
+  · rw [ein33 r, z3]; simp only [frame_ein, lin1] <;> ring
 
 end calcs
 
