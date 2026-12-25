@@ -607,6 +607,7 @@ import CFT.Quantum.S3DiracTotalSpin
 import CFT.Quantum.S3FrameCalculus
 import CFT.Quantum.S3HaarMean
 import CFT.Quantum.S3LaplaceCompleteness
+import CFT.Quantum.S3LeftFrame
 import CFT.Quantum.S3YangMillsPartitionFunction
 import CFT.Quantum.S9DiracPerturbation
 import CFT.Quantum.SchwarzianDensityEnsembles
@@ -622,6 +623,7 @@ import CFT.Quantum.SemiclassicalExamples
 import CFT.Quantum.SemiclassicalFlow
 import CFT.Quantum.SemiclassicalLimit
 import CFT.Quantum.SemiclassicalWigner
+import CFT.Quantum.Sl2Multiplicity
 import CFT.Quantum.SphericalJetRealization
 import CFT.Quantum.SphericalReductionAngleDensity
 import CFT.Quantum.SphericalReductionDerivation
@@ -10413,6 +10415,45 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.S3Op.eq_zero_of_moments
 #print axioms CFT.S3Op.lap_eigen_zero
 #print axioms CFT.S3Op.const_of_lap_zero
+#print axioms CFT.TTS3.fldL_apply
+#print axioms CFT.TTS3.ey_path
+#print axioms CFT.TTS3.Yd_eq
+#print axioms CFT.TTS3.Sm.pathY
+#print axioms CFT.TTS3.Sm.atY
+#print axioms CFT.TTS3.contDiff_fldL
+#print axioms CFT.TTS3.Sm.yd
+#print axioms CFT.TTS3.Yd_const
+#print axioms CFT.TTS3.Yd_add
+#print axioms CFT.TTS3.Yd_mul
+#print axioms CFT.TTS3.Yd_cmul
+#print axioms CFT.TTS3.Yd_lc
+#print axioms CFT.TTS3.Yd_bar
+#print axioms CFT.TTS3.second_form
+#print axioms CFT.TTS3.second_symm
+#print axioms CFT.TTS3.XY_comm
+#print axioms CFT.TTS3.YY_eq
+#print axioms CFT.TTS3.commY01
+#print axioms CFT.TTS3.commY12
+#print axioms CFT.TTS3.commY20
+#print axioms CFT.TTS3.fld_comp
+#print axioms CFT.TTS3.fld_twice
+#print axioms CFT.TTS3.lapY_eq
+#print axioms CFT.TTS3.hm_right
+#print axioms CFT.TTS3.mean_left
+#print axioms CFT.TTS3.mean_Yd
+#print axioms CFT.TTS3.mean_ibpY
+#print axioms CFT.TTS3.nn2_inj
+#print axioms CFT.TTS3.zero_of_moment
+#print axioms CFT.TTS3.mono_sm
+#print axioms CFT.TTS3.ln_lin
+#print axioms CFT.TTS3.mean_ln_mono
+#print axioms CFT.TTS3.zero_of_mono
+#print axioms CFT.TTS3.Xd_pow_eig
+#print axioms CFT.TTS3.Yd_pow_eig
+#print axioms CFT.TTS3.Yd_cof
+#print axioms CFT.TTS3.Y2_zw
+#print axioms CFT.TTS3.mono_weight
+#print axioms CFT.TTS3.zero_of_weight
 #print axioms CFT.S3Partition.partition_function_of_degeneracy
 #print axioms CFT.S3Partition.partition_function_tsum
 #print axioms CFT.S3Partition.partition_function_eq_one_iff
@@ -10629,6 +10670,13 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Semiclassical.ibp2
 #print axioms CFT.Semiclassical.two2_qy
 #print axioms CFT.Semiclassical.two2_yy
+#print axioms CFT.Sl2Mult.nilpotent_of_comm
+#print axioms CFT.Sl2Mult.Triple.ladder
+#print axioms CFT.Sl2Mult.Triple.weight_of_ker
+#print axioms CFT.Sl2Mult.Triple.pow_f_zero
+#print axioms CFT.Sl2Mult.Triple.up_down
+#print axioms CFT.Sl2Mult.Triple.step
+#print axioms CFT.Sl2Mult.Triple.finrank_eq_mul
 #print axioms CFT.ReducedAction.diff_of_C2
 #print axioms CFT.ReducedAction.diff_of_C1
 #print axioms CFT.ReducedAction.pE_C1

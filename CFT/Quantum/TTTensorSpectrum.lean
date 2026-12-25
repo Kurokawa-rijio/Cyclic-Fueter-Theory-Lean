@@ -9,7 +9,8 @@
     (c² − 9)/3·‖q‖² なので（`norm_identity`）|c| ≥ 3。
   * 明示の固有テンソル：z^(n−3) m_a m_b（m = (1, i, 0)）は C = n、z^(n−3) ν_a ν_b（ν は右不変なヌルベクトル）は C = −n。
   * 結論：C の固有値の全体は ±n（n ≥ 3）、∇² の固有値の全体は −(n² − 3)（n ≥ 3）（`curl_spectrum`・`lapT_spectrum`）。
-  テンソルの調和関数の一般論や Peter–Weyl の定理は仮定しない。
+  テンソルの調和関数の一般論や Peter–Weyl の定理は仮定しない。重力波の式に入るのは −∇² + 2 の固有値 n² − 1。
+  範囲：固有値の集合だけ。縮退度は `TTTensorMultiplicity`。固有テンソルによる展開、線形化した Einstein 方程式は含まない。
 -/
 import CFT.Quantum.S3DiracSpectrum
 import CFT.Quantum.S3DiracEigenfunctions
@@ -163,7 +164,7 @@ structure IsTT (q : Fin 3 → Fin 3 → S3 → ℂ) : Prop where
   tr : ∀ p, q 0 0 p + q 1 1 p + q 2 2 p = 0
   div : ∀ b p, Xd 0 (q 0 b) p + Xd 1 (q 1 b) p + Xd 2 (q 2 b) p = 0
 
-/-- 種類：定理。対称でトレース 0 なら、共変な発散 Σ_a ∇_a q_ab は Σ_a X_a q_ab -/
+/-- 種類：定理。対称なら、共変な発散 Σ_a ∇_a q_ab は Σ_a X_a q_ab -/
 theorem div_eq {q : Fin 3 → Fin 3 → S3 → ℂ} (hs : ∀ a b, q a b = q b a) (b : Fin 3) (p : S3) :
     ∑ a, nab a q a b p = Xd 0 (q 0 b) p + Xd 1 (q 1 b) p + Xd 2 (q 2 b) p := by
   unfold nab
@@ -342,7 +343,7 @@ theorem curl_sq {q : Fin 3 → Fin 3 → S3 → ℂ} (h : IsTT q) (a b : Fin 3) 
 theorem lap_component {q : Fin 3 → Fin 3 → S3 → ℂ} (h : IsTT q) (a b : Fin 3) (p : S3) :
     lap (q a b) p = -(curlT (curlT q) a b p - 4 * curlT q a b p + 3 * q a b p) := by
   rw [curl_sq h, curl_eq h]
-  linear_combination -dT_sq h a b p
+  linear_combination dT_sq h a b p
 
 /-- 補題（中）：∇_e q の成分の微分 -/
 theorem Xd_nab {q : Fin 3 → Fin 3 → S3 → ℂ} (h : ∀ a b, Sm (q a b)) (c e a b : Fin 3) (p : S3) :
@@ -398,9 +399,11 @@ theorem lapT_frame {q : Fin 3 → Fin 3 → S3 → ℂ} (h : IsTT q) (a b : Fin 
 theorem lapT_eq {q : Fin 3 → Fin 3 → S3 → ℂ} (h : IsTT q) (a b : Fin 3) (p : S3) :
     lapT q a b p = -curlT (curlT q) a b p + 3 * q a b p := by
   rw [lapT_frame h, curl_sq h]
-  linear_combination -dT_sq h a b p
+  linear_combination dT_sq h a b p
 
 /-! ### 全対称な部分のノルム -/
+
+attribute [local instance] CFT.S3Op.instMeasS3 CFT.S3Op.instBorelS3
 
 /-- 複素共役（定義） -/
 noncomputable def bar (f : S3 → ℂ) (p : S3) : ℂ := (starRingEnd ℂ) (f p)
@@ -455,7 +458,13 @@ theorem div_sT {q : Fin 3 → Fin 3 → S3 → ℂ} (h : IsTT q) (a b : Fin 3) (
   have c01 := fun i j => comm01 (h.sm i j) p
   have c12 := fun i j => comm12 (h.sm i j) p
   have c20 := fun i j => comm20 (h.sm i j) p
-  have dv := fun j c => h.ddiv j c p
+  have dv0 : ∀ c, Xd c (Xd 0 (q 0 0)) p + Xd c (Xd 1 (q 0 1)) p + Xd c (Xd 2 (q 0 2)) p = 0 := fun c => by
+    have k := h.ddiv 0 c p
+    rwa [s10, s20] at k
+  have dv1 : ∀ c, Xd c (Xd 0 (q 0 1)) p + Xd c (Xd 1 (q 1 1)) p + Xd c (Xd 2 (q 1 2)) p = 0 := fun c => by
+    have k := h.ddiv 1 c p
+    rwa [s21] at k
+  have dv2 := fun c => h.ddiv 2 c p
   have y01 := congrFun ((dT_tt h).symm 0 1) p
   have y02 := congrFun ((dT_tt h).symm 0 2) p
   have y12 := congrFun ((dT_tt h).symm 1 2) p
@@ -464,16 +473,16 @@ theorem div_sT {q : Fin 3 → Fin 3 → S3 → ℂ} (h : IsTT q) (a b : Fin 3) (
   rw [dT1, dT2] at y12
   rw [Fin.sum_univ_three, x, x, x, lap_three]
   rcases fin3 a with rfl | rfl | rfl <;> rcases fin3 b with rfl | rfl | rfl <;>
-    simp only [dT0, dT1, dT2, s10, s20, s21] at c01 c12 c20 dv y01 y02 y12 ⊢
-  · linear_combination (-2 : ℂ) * c01 0 1 + (2 : ℂ) * c20 0 2 + (2 : ℂ) * dv 0 0
-  · linear_combination (1 : ℂ) * c01 0 0 + (-1 : ℂ) * c01 1 1 + (-1 : ℂ) * c12 0 2 + (1 : ℂ) * c20 1 2 + (1 : ℂ) * dv 0 1 + (1 : ℂ) * dv 1 0 + (2 : ℂ) * y01
-  · linear_combination (-1 : ℂ) * c01 1 2 + (1 : ℂ) * c12 0 1 + (-1 : ℂ) * c20 0 0 + (1 : ℂ) * c20 2 2 + (1 : ℂ) * dv 0 2 + (1 : ℂ) * dv 2 0 + (2 : ℂ) * y02
-  · linear_combination (1 : ℂ) * c01 0 0 + (-1 : ℂ) * c01 1 1 + (-1 : ℂ) * c12 0 2 + (1 : ℂ) * c20 1 2 + (1 : ℂ) * dv 0 1 + (1 : ℂ) * dv 1 0 + (-2 : ℂ) * y01
-  · linear_combination (2 : ℂ) * c01 0 1 + (-2 : ℂ) * c12 1 2 + (2 : ℂ) * dv 1 1
-  · linear_combination (1 : ℂ) * c01 0 2 + (1 : ℂ) * c12 1 1 + (-1 : ℂ) * c12 2 2 + (-1 : ℂ) * c20 0 1 + (1 : ℂ) * dv 1 2 + (1 : ℂ) * dv 2 1 + (2 : ℂ) * y12
-  · linear_combination (-1 : ℂ) * c01 1 2 + (1 : ℂ) * c12 0 1 + (-1 : ℂ) * c20 0 0 + (1 : ℂ) * c20 2 2 + (1 : ℂ) * dv 0 2 + (1 : ℂ) * dv 2 0 + (-2 : ℂ) * y02
-  · linear_combination (1 : ℂ) * c01 0 2 + (1 : ℂ) * c12 1 1 + (-1 : ℂ) * c12 2 2 + (-1 : ℂ) * c20 0 1 + (1 : ℂ) * dv 1 2 + (1 : ℂ) * dv 2 1 + (-2 : ℂ) * y12
-  · linear_combination (2 : ℂ) * c12 1 2 + (-2 : ℂ) * c20 0 2 + (2 : ℂ) * dv 2 2
+    simp only [dT0, dT1, dT2, s10, s20, s21] at y01 y02 y12 ⊢
+  · linear_combination (-2 : ℂ) * c01 0 1 + (2 : ℂ) * c20 0 2 + (2 : ℂ) * dv0 0
+  · linear_combination (1 : ℂ) * c01 0 0 + (-1 : ℂ) * c01 1 1 + (-1 : ℂ) * c12 0 2 + (1 : ℂ) * c20 1 2 + (1 : ℂ) * dv0 1 + (1 : ℂ) * dv1 0 + (2 : ℂ) * y01
+  · linear_combination (-1 : ℂ) * c01 1 2 + (1 : ℂ) * c12 0 1 + (-1 : ℂ) * c20 0 0 + (1 : ℂ) * c20 2 2 + (1 : ℂ) * dv0 2 + (1 : ℂ) * dv2 0 + (2 : ℂ) * y02
+  · linear_combination (1 : ℂ) * c01 0 0 + (-1 : ℂ) * c01 1 1 + (-1 : ℂ) * c12 0 2 + (1 : ℂ) * c20 1 2 + (1 : ℂ) * dv0 1 + (1 : ℂ) * dv1 0 + (-2 : ℂ) * y01
+  · linear_combination (2 : ℂ) * c01 0 1 + (-2 : ℂ) * c12 1 2 + (2 : ℂ) * dv1 1
+  · linear_combination (1 : ℂ) * c01 0 2 + (1 : ℂ) * c12 1 1 + (-1 : ℂ) * c12 2 2 + (-1 : ℂ) * c20 0 1 + (1 : ℂ) * dv1 2 + (1 : ℂ) * dv2 1 + (2 : ℂ) * y12
+  · linear_combination (-1 : ℂ) * c01 1 2 + (1 : ℂ) * c12 0 1 + (-1 : ℂ) * c20 0 0 + (1 : ℂ) * c20 2 2 + (1 : ℂ) * dv0 2 + (1 : ℂ) * dv2 0 + (-2 : ℂ) * y02
+  · linear_combination (1 : ℂ) * c01 0 2 + (1 : ℂ) * c12 1 1 + (-1 : ℂ) * c12 2 2 + (-1 : ℂ) * c20 0 1 + (1 : ℂ) * dv1 2 + (1 : ℂ) * dv2 1 + (-2 : ℂ) * y12
+  · linear_combination (2 : ℂ) * c12 1 2 + (-2 : ℂ) * c20 0 2 + (2 : ℂ) * dv2 2
 
 /-- 補題（中）：対称性から Σ_cab T_cab conj T_cab = 3 Σ_cab T_cab conj(X_c q_ab) -/
 theorem sT_proj {q : Fin 3 → Fin 3 → S3 → ℂ} (h : IsTT q) (p : S3) :
@@ -510,7 +519,8 @@ theorem norm_identity {q : Fin 3 → Fin 3 → S3 → ℂ} (h : IsTT q) {c : ℂ
       rw [Xd_bar (h.sm a b)] at t
       rw [t, neg_neg]
     rw [Finset.sum_congr rfl fun k _ => i1 k, Finset.sum_neg_distrib,
-      ← mean_sum fun k => (((sT_sm h.sm k a b).xd k).mul (bar_sm (h.sm a b))).continuous]
+      ← mean_sum (f := fun k p => Xd k (sT q k a b) p * bar (q a b) p)
+        fun k => (((sT_sm h.sm k a b).xd k).mul (bar_sm (h.sm a b))).continuous]
     have i2 : (fun p => ∑ k, Xd k (sT q k a b) p * bar (q a b) p)
         = fun p => -(c ^ 2 - 9) * (q a b p * bar (q a b) p) := funext fun p => by
       rw [← Finset.sum_mul, div_sT h, lap_component h, hcc, hc, hd]
@@ -521,15 +531,26 @@ theorem norm_identity {q : Fin 3 → Fin 3 → S3 → ℂ} (h : IsTT q) {c : ℂ
     ((sT_sm h.sm k a b).mul (bar_sm ((h.sm a b).xd k))).continuous
   have cq : ∀ a b, Continuous fun p => q a b p * bar (q a b) p := fun a b =>
     ((h.sm a b).mul (bar_sm (h.sm a b))).continuous
-  rw [show (fun p => ∑ a, ∑ b, ∑ k, sT q k a b p * bar (sT q k a b) p)
-      = fun p => 3 * ∑ a, ∑ b, ∑ k, sT q k a b p * bar (Xd k (q a b)) p from funext fun p => sT_proj h p,
-    mean_cmul, mean_sum fun a => cont_sum fun b => cont_sum fun k => co a b k,
-    mean_sum fun a => cont_sum fun b => cq a b, mul_assoc, Finset.mul_sum]
-  congr 1
-  refine Finset.sum_congr rfl fun a _ => ?_
-  rw [mean_sum fun b => cont_sum fun k => co a b k, mean_sum fun b => cq a b, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun b _ => ?_
-  rw [mean_sum fun k => co a b k, key]
+  have m1 : mean (fun p => ∑ a, ∑ b, ∑ k, sT q k a b p * bar (Xd k (q a b)) p)
+      = ∑ a, ∑ b, ∑ k, mean (fun p => sT q k a b p * bar (Xd k (q a b)) p) := by
+    refine (mean_sum (f := fun a p => ∑ b, ∑ k, sT q k a b p * bar (Xd k (q a b)) p) fun a =>
+      cont_sum (f := fun b p => ∑ k, sT q k a b p * bar (Xd k (q a b)) p) fun b =>
+        cont_sum (f := fun k p => sT q k a b p * bar (Xd k (q a b)) p) fun k => co a b k).trans ?_
+    refine Finset.sum_congr rfl fun a _ => ?_
+    refine (mean_sum (f := fun b p => ∑ k, sT q k a b p * bar (Xd k (q a b)) p) fun b =>
+        cont_sum (f := fun k p => sT q k a b p * bar (Xd k (q a b)) p) fun k => co a b k).trans ?_
+    refine Finset.sum_congr rfl fun b _ => ?_
+    exact mean_sum (f := fun k p => sT q k a b p * bar (Xd k (q a b)) p) fun k => co a b k
+  have m2 : mean (fun p => ∑ a, ∑ b, q a b p * bar (q a b) p) = ∑ a, ∑ b, mean (fun p => q a b p * bar (q a b) p) := by
+    refine (mean_sum (f := fun a p => ∑ b, q a b p * bar (q a b) p) fun a =>
+      cont_sum (f := fun b p => q a b p * bar (q a b) p) fun b => cq a b).trans ?_
+    refine Finset.sum_congr rfl fun a _ => ?_
+    exact mean_sum (f := fun b p => q a b p * bar (q a b) p) fun b => cq a b
+  have e0 : (fun p => ∑ a, ∑ b, ∑ k, sT q k a b p * bar (sT q k a b) p)
+      = fun p => 3 * ∑ a, ∑ b, ∑ k, sT q k a b p * bar (Xd k (q a b)) p := funext fun p => sT_proj h p
+  rw [e0, mean_cmul, m1, m2, Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => key a b]
+  simp only [← Finset.mul_sum]
+  ring
 
 /-- |f|² は f conj f -/
 theorem bar_mul (f : S3 → ℂ) (p : S3) : f p * bar f p = ((Complex.normSq (f p) : ℝ) : ℂ) := Complex.mul_conj _
