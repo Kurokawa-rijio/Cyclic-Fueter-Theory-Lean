@@ -410,7 +410,7 @@ theorem zero_of_mono {f : S3 → ℂ} (hf : Sm f) (N : ℕ) (hl : ∀ p, lap f p
 
 /-! ### 重み -/
 
-/-- 固有関数の冪（X と Y に共通、D は微分の性質だけを使う） -/
+/-- 固有関数の冪（X について。Y については `Yd_pow_eig`） -/
 theorem Xd_pow_eig {f : S3 → ℂ} (h : Sm f) (a : Fin 3) (c : ℂ) (hc : ∀ p, Xd a f p = c * f p) (n : ℕ) (p : S3) :
     Xd a (fun p => f p ^ n) p = (n : ℂ) * c * f p ^ n := by
   induction n with

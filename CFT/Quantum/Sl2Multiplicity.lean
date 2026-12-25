@@ -249,7 +249,8 @@ theorem triple_of {A B H : End ℂ V} {d : ℕ} (h1 : ∀ v, A (B v) - B (A v) =
     rw [k5, fOp_apply, eOp_apply, map_smul, map_smul, map_add, map_add, eq_add_of_sub_eq k1]
     module
 
-/-- 正定値の内積（第 1 変数について線形、第 2 変数について共役線形、定義） -/
+/-- 半双線形の形式で、β(v, v) = 0 なら v = 0 となるもの（第 1 変数について線形、第 2 変数について共役線形、定義。
+    正定値の内積はこれをみたす） -/
 structure HForm (β : V → V → ℂ) : Prop where
   add_left : ∀ u v w, β (u + v) w = β u w + β v w
   smul_left : ∀ (t : ℂ) u v, β (t • u) v = t * β u v
@@ -282,7 +283,8 @@ theorem HForm.hpos (h : HForm β) {A B : End ℂ V} (ha : ∀ u v, β (A u) v = 
     rwa [zero_smul, map_zero, zero_mul] at k
   exact h.pos _ (by rw [adjm, hv, z0])
 
-/-- 種類：定理（重）。可換な二組の sl(2) が作用し、Casimir がどちらも定数なら
+/-- 種類：定理（重）。可換な二組の sl(2) が作用し、Casimir がどちらも定数で、
+    形式 β について A₁, A₂ が反エルミート、B₁, B₂ がエルミートなら
     dim V = (d + 1)(d′ + 1)·dim(両方の E の核の共通部分) -/
 theorem finrank_double [FiniteDimensional ℂ V] {A₁ B₁ H₁ A₂ B₂ H₂ : End ℂ V} {d d' : ℕ}
     (t₁ : Triple (eOp A₁ B₁) (fOp A₁ B₁) H₁ d) (t₂ : Triple (eOp A₂ B₂) (fOp A₂ B₂) H₂ d') (h : HForm β)

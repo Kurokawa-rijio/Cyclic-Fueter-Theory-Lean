@@ -9,7 +9,7 @@
   C = n なら (2J + 1, 2j + 1) = (n + 2, n − 2)、C = −n なら (n − 2, n + 2)。両方の最高ウェイトのベクトルは定数倍を除いて一つなので
       dim V_n = dim V_{−n} = (n − 2)(n + 2) = n² − 4（`finrank_eigC`）
       dim { ∇²q = −(n² − 3)q } = 2(n² − 4)（`finrank_eigL`）
-  次元は複素線形空間としての次元（複素数値のテンソル。∇² は実の作用素なので、実数値のテンソルの実次元と同じ値）。
+  次元は複素線形空間としての次元（複素数値のテンソル）。実数値のテンソルの実次元については、ここでは定理にしていない。
   表現の分解の一般論（Peter–Weyl、Weyl の完全可約性、Clebsch–Gordan）は使わない。
 -/
 import CFT.Quantum.S3LeftFrame
@@ -1092,7 +1092,7 @@ noncomputable def eigL (κ : ℂ) : Submodule ℂ T3 where
     show _ - 6 * (t * q a b p) = -κ * (t * q a b p)
     linear_combination t * x
 
-/-- C²q = c²q（V_c の上） -/
+/-- V_c の上では ∇²q = −(c² − 3)q（∇² = −C² + 3 と C²q = c²q から） -/
 theorem eigC_sq {c : ℂ} {q : T3} (h : q ∈ eigC c) (a b : Fin 3) (p : S3) : lapT q a b p = -(c ^ 2 - 3) * q a b p := by
   rw [lapT_frame h.1, eigC_lap h, eigC_dT h]
   ring
@@ -1143,5 +1143,12 @@ theorem finrank_eigL {n : ℕ} (hn : 3 ≤ n) : finrank ℂ (eigL ((n : ℂ) ^ 2
   rw [h2, finrank_bot, add_zero, d1, d2, ← h1] at k
   rw [k]
   ring
+
+/-- 種類：定理。∇² の固有空間は有限次元（次元が正であることから） -/
+theorem eigL_finite {n : ℕ} (hn : 3 ≤ n) : FiniteDimensional ℂ (eigL ((n : ℂ) ^ 2 - 3)) := by
+  apply FiniteDimensional.of_finrank_pos
+  rw [finrank_eigL hn]
+  have : 3 * 3 ≤ n ^ 2 := by nlinarith
+  omega
 
 end CFT.TTS3
