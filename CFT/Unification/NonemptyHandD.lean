@@ -60,8 +60,8 @@ theorem two_lt_pi : (2 : ℝ) < Real.pi := by linarith [Real.pi_gt_three]
 /-- Minkowski 計量（定義） -/
 def etaM : Matrix (Fin 4) (Fin 4) ℝ := Matrix.diagonal ![-1, 1, 1, 1]
 theorem eta_sq : etaM * etaM = 1 := by
-  rw [etaM, Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]
-  congr 1; funext i; fin_cases i <;> simp
+  rw [etaM, Matrix.diagonal_mul_diagonal]
+  ext i j; fin_cases i <;> fin_cases j <;> norm_num [Matrix.diagonal, Matrix.one_apply]
 theorem eta_det : etaM.det < 0 := by
   rw [etaM, Matrix.det_diagonal, Fin.prod_univ_four]; simp
 
@@ -74,14 +74,21 @@ theorem hq (u : ℝ) : HasDerivAt (fun u : ℝ => (u - 1) * (2 - u)) (3 - 2 * u)
 theorem pE0 : CFT.DAlembert.pE (fun _ => 0) = fun _ => 0 := by funext p; simp [CFT.DAlembert.pE]
 theorem pC0 : CFT.DAlembert.pC (fun _ => 0) = fun _ => 0 := by funext p; simp [CFT.DAlembert.pC]
 
+theorem KT1 : CFT.ReducedAction.KTf (fun _ => 1) = fun _ => 0 := by
+  funext p; simp [CFT.ReducedAction.KTf, CFT.DAlembert.pE]
+theorem Dg1 : CFT.ReducedAction.Dg (fun _ => 1) (fun _ => 1) = fun _ => 0 := by
+  funext p; simp [CFT.ReducedAction.Dg, CFT.DAlembert.pC]
+theorem Dg0 : CFT.ReducedAction.Dg (fun _ => 1) (fun _ => 0) = fun _ => 0 := by
+  funext p; simp [CFT.ReducedAction.Dg, CFT.DAlembert.pC]
+
 theorem g6 : 3 * Real.pi ^ 2 / (√6 * Real.pi) ^ 2 = ((0 : ℕ) : ℝ) + 1 / 2 := by
   have := Real.pi_ne_zero
   rw [mul_pow, Real.sq_sqrt (by norm_num)]
-  field_simp <;> norm_num
+  field_simp <;> ring
 theorem l23 : 3 * Real.pi / (2 * 1) / 2 * √(2 / (3 * Real.pi)) ^ 2 = ((0 : ℕ) : ℝ) + 1 / 2 := by
   have := Real.pi_pos
   rw [Real.sq_sqrt (by positivity)]
-  field_simp <;> norm_num
+  field_simp <;> ring
 
 theorem conf : CFT.LinearOde.Conf fun x => 1 + x ^ 2 :=
   ⟨by fun_prop, fun x => by simp, fun _ => le_rfl⟩
@@ -130,7 +137,8 @@ theorem nv_QuarticMaxwell_stress_from_action : hyp% CFT.QuarticMaxwell.stress_fr
   exact ⟨1, etaM, etaM, 1, 0, by simp, eta_sq, by intro i j; simp [Matrix.one_apply, eq_comm], eta_det, trivial⟩
 
 theorem nv_XIAssembly_xi3_marginal_exactly_at_front_before_collapse : hyp% CFT.XIAssembly.xi3_marginal_exactly_at_front_before_collapse := by
-  exact ⟨Real.pi / 4, by positivity, by linarith [Real.pi_pos], Real.pi / 4, by positivity, by linarith [Real.pi_pos], xi3v, trivial⟩
+  nonvac_split
+  · exact ⟨Real.pi / 4, by positivity, by linarith [Real.pi_pos], Real.pi / 4, by positivity, by linarith [Real.pi_pos], xi3v, trivial⟩
 
 theorem nv_XI3Assembly_xi3_marginal_at_front_and_neck : hyp% CFT.XI3Assembly.xi3_marginal_at_front_and_neck := by
   nonvac_split
@@ -241,7 +249,8 @@ theorem nv_JU_ju_jump_fixed : hyp% CFT.JU.ju_jump_fixed := by
   exact ⟨0, 1, 1, one_pos, fun _ => 1 / (√2 * 1), fun _ => 0, fun _ => 0, fun _ => 0, fun _ => 0, by nvc, by nvc, by nvc, by nvc, rfl, rfl, 1 / 2, by norm_num, trivial⟩
 
 theorem nv_JU_ju_theorem_A : hyp% CFT.JU.ju_theorem_A := by
-  exact ⟨1, Real.pi * 1 / 2, 1, one_pos, by positivity, by linarith [Real.pi_pos], by norm_num, by norm_num, rfl, trivial⟩
+  nonvac_split
+  · exact ⟨1, Real.pi * 1 / 2, 1, one_pos, by positivity, by linarith [Real.pi_pos], by norm_num, by norm_num, rfl, trivial⟩
 
 theorem nv_CapNeckAssembly_xiii4A_full : hyp% CFT.CapNeckAssembly.xiii4A_full := by
   nonvac_split
@@ -355,16 +364,17 @@ theorem nv_ConstantArea_slice_constraint : hyp% CFT.ConstantArea.slice_constrain
       by simp [CFT.DAlembert.pE], trivial⟩
   · exact ⟨Set.univ, isOpen_univ, 1, 1, 0, 0, one_ne_zero, fun _ => 1, fun _ => 1, fun _ => 0, contDiffOn_const, contDiffOn_const, contDiffOn_const, Set.mem_univ _, one_pos, one_pos,
       Filter.Eventually.of_forall fun _ => rfl, Filter.Eventually.of_forall fun _ => by simp [CFT.DAlembert.pE], by simp [CFT.DAlembert.pE],
-      by simp [CFT.DAlembert.pE], (by norm_num [CFT.ReducedAction.aT, CFT.ReducedAction.KTf, CFT.ReducedAction.Kxf, CFT.ReducedAction.Dg, CFT.DAlembert.pE, CFT.DAlembert.pC]), trivial⟩
+      by simp [CFT.DAlembert.pE], (by norm_num [CFT.ReducedAction.aT, KT1, Dg1, Dg0, CFT.ReducedAction.Kxf, CFT.DAlembert.pE, CFT.DAlembert.pC]), trivial⟩
   · exact ⟨Set.univ, isOpen_univ, 1, 1, 0, 0, one_ne_zero, fun _ => 1, fun _ => 1, fun _ => 0, contDiffOn_const, contDiffOn_const, contDiffOn_const, Set.mem_univ _, one_pos, one_pos,
       Filter.Eventually.of_forall fun _ => rfl, Filter.Eventually.of_forall fun _ => by simp [CFT.DAlembert.pE], by simp [CFT.DAlembert.pE],
-      by simp [CFT.DAlembert.pE], (by norm_num [CFT.ReducedAction.aH, CFT.ReducedAction.KTf, CFT.ReducedAction.Kxf, CFT.ReducedAction.Dg, CFT.DAlembert.pE, CFT.DAlembert.pC]), (by norm_num [CFT.ReducedAction.aT, CFT.ReducedAction.KTf, CFT.ReducedAction.Kxf, CFT.ReducedAction.Dg, CFT.DAlembert.pE, CFT.DAlembert.pC]), trivial⟩
+      by simp [CFT.DAlembert.pE], (by norm_num [CFT.ReducedAction.aH, KT1, Dg1, Dg0, CFT.ReducedAction.Kxf, CFT.DAlembert.pE, CFT.DAlembert.pC]), (by norm_num [CFT.ReducedAction.aT, KT1, Dg1, Dg0, CFT.ReducedAction.Kxf, CFT.DAlembert.pE, CFT.DAlembert.pC]), trivial⟩
 
 theorem nv_WgcCasimirDirac_xv27_tau_coefficient_unique : hyp% CFT.WgcCasimirDirac.xv27_tau_coefficient_unique := by
   exact ⟨1 / 2, by intros; subst_vars; ring, trivial⟩
 
 theorem nv_EYMD_weyl_alone_current : hyp% CFT.EYMD.weyl_alone_current := by
-  exact ⟨0, 0, by simp [CFT.EYMD.curD, CFT.EYMD.mk8, CFT.EYMD.pairL], trivial⟩
+  nonvac_split
+  · exact ⟨0, 0, by simp [CFT.EYMD.curD, CFT.EYMD.mk8, CFT.EYMD.pairL], trivial⟩
 
 theorem nv_SC_sc_second_law : hyp% CFT.SC.sc_second_law := by
   exact ⟨1, -1, -1, by norm_num, by norm_num, by norm_num, trivial⟩
