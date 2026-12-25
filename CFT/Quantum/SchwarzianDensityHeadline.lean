@@ -6,9 +6,16 @@
   * `SchwarzianStateDensity`：規格化から決まる密度 μ(s) = 4s sinh(2πs)/π²、熱核の極限としての分配関数。
   ここでは熱力学を加えてまとめる（`ix29_headline`）。
   範囲：
+  * 状態密度の意味：x → +∞ で s によらない形（ψ_s/ψ_0 → 1）に規格化した固有関数のスペクトル測度。ψ_s → g(s)ψ_s とすると μ → μ/g² と
+    変わるので、sinh はこの規格化を選んで決まる。箱の中の固有値の個数の密度（主要項 L/π、s によらない）ではない。s と −s は同じ状態なので s > 0。
+  * Z(β) は Tr e^{−βH}（体積で発散する）ではなく、熱核にあたる積分を s によらない因子 ψ_0² で割った x → +∞ の極限。
+    これを JT の円盤の分配関数と読むことは文献の同定で、型の外。
+  * 時刻 t は実時間、ħ = 1。−C∫Sch(f) の変分が Sch(f)′ = 0 を与えることは、ここでは示していない。
+  * 首の幾何は現れない。C > 0 は入力。
   * 経路積分の「1 ループで厳密」という定理は使わない。古典の H の p を −i∂_x に置きかえて量子化した。経路積分との同値は主張しない。
   * 保存量 P > 0 は x のずらしで消した（P を固定した部分の量子論）。
   * 固有関数の完全性（スペクトル定理）と、箱の中の s の間隔 π/L の導出は含まない。π/L は μ の定義に使った。
+    H の自己共役性、束縛状態がないことも含まない。
   * 密度の全体の定数（e^{S₀} など）は決まらない。C は与えられた正の定数で、首の JT からの C の値は IX.14 の側。
 -/
 import CFT.Quantum.SchwarzianClassical
@@ -116,10 +123,10 @@ theorem mean_energy {C β : ℝ} (hC : 0 < C) (hβ : 0 < β) :
     (2) 量子：ψ_s(x) = ∫₀^∞ e^{−2e^{x/2}cosh t} cos(2st) dt は (−∂_x² + e^x)ψ_s/(2C) = (s²/(2C))ψ_s をみたし、x → +∞ で
         二重指数で小さく、x → −∞ で ψ_s − Re(Γ(2is)e^{−isx}) → 0（s ≠ 0）。
     (3) (1/L)∫_{−L}^∞ ψ_s² → |Γ(2is)|²/2。μ(s) = 1/(π·|Γ(2is)|²/2) = 4s sinh(2πs)/π²。E = s²/(2C) で μ(s)ds = ρ(E)dE、
-        ρ(E) = (4C/π²) sinh(2π√(2CE))。
-    (4) x → +∞ で (1/ψ_0²)∫ μ(s) e^{−βs²/(2C)} ψ_s² ds → Z(β) = ∫₀^∞ ρ(E) e^{−βE} dE = (4C/π²)(π√(2C)/β)√(π/β) e^{2π²C/β}。
+        ρ(E) = (4C/π²) sinh(2π√(2CE))。固有関数の規格化は x → +∞ で ψ_s/ψ_0 → 1 となるもの。
+    (4) 熱核にあたる積分（完全性は含まない）について、x → +∞ で (1/ψ_0²)∫ μ(s) e^{−βs²/(2C)} ψ_s² ds → Z(β) = ∫₀^∞ ρ(E) e^{−βE} dE = (4C/π²)(π√(2C)/β)√(π/β) e^{2π²C/β}。
     (5) 熱力学：小正準集団で d(log ρ)/dE = 4π²C coth(x)/x、x = 2π√(2CE)、主要項 4π²C/x との比は 1 + 2/(e^{2x} − 1)。
-        正準集団で ⟨E⟩ = 3/(2β) + 2π²C/β²。β = 1/T では、主要項 2π²CT² との相対差は 3/(4π²CT) -/
+        正準集団で ⟨E⟩ = 3/(2β) + 2π²C/β²。β = 1/T では、小正準の主要項 4π²C/x = 1/T の解 E = 2π²CT² との相対差は 3/(4π²CT) -/
 theorem ix29_headline (C : ℝ) (hC : 0 < C) :
     (∀ f φ φ1 φ2 φ3 : ℝ → ℝ, (∀ t, HasDerivAt f (rexp (φ t)) t) → (∀ t, HasDerivAt φ (φ1 t) t) → (∀ t, HasDerivAt φ1 (φ2 t) t) →
       (∀ t, HasDerivAt φ2 (φ3 t) t) →
@@ -134,7 +141,9 @@ theorem ix29_headline (C : ℝ) (hC : 0 < C) :
       Tendsto (fun x => psi s x - (Complex.Gamma ((2 * s : ℝ) * Complex.I) * Complex.exp ((-(s * x) : ℝ) * Complex.I)).re) atBot (𝓝 0) ∧
       Tendsto (fun L : ℝ => (∫ x in Ioi (-L), psi s x ^ 2) / L) atTop
         (𝓝 (Complex.normSq (Complex.Gamma ((2 * s : ℝ) * Complex.I)) / 2)) ∧
+      mu s = 1 / (π * (Complex.normSq (Complex.Gamma ((2 * s : ℝ) * Complex.I)) / 2)) ∧
       mu s = 4 * s * sinh (2 * π * s) / π ^ 2) ∧
+    (∀ s : ℝ, Tendsto (fun x => psi s x / psi 0 x) atTop (𝓝 1)) ∧
     (∀ s : ℝ, 0 < s → mu s = rho C (s ^ 2 / (2 * C)) * (s / C)) ∧
     (∀ β : ℝ, 0 < β →
       Tendsto (fun x => (∫ s in Ioi (0 : ℝ), mu s * rexp (-β * (s ^ 2 / (2 * C))) * psi s x ^ 2) / psi 0 x ^ 2) atTop (𝓝 (Zs C β)) ∧
@@ -145,9 +154,11 @@ theorem ix29_headline (C : ℝ) (hC : 0 < C) :
       HasDerivAt (fun e => Real.log (rho C e)) (4 * π ^ 2 * C * (cosh x / sinh x) / x) E ∧
       4 * π ^ 2 * C * (cosh x / sinh x) / x = 4 * π ^ 2 * C / x * (1 + 2 / (rexp (2 * x) - 1))) ∧
     ∀ T : ℝ, 0 < T →
-      ((3 / (2 * (1 / T)) + 2 * π ^ 2 * C / (1 / T) ^ 2) - 2 * π ^ 2 * C * T ^ 2) / (2 * π ^ 2 * C * T ^ 2) = 3 / (4 * π ^ 2 * C * T) := by
+      (∀ E : ℝ, 0 < E → (4 * π ^ 2 * C / (2 * π * √(2 * C * E)) = 1 / T ↔ E = 2 * π ^ 2 * C * T ^ 2)) ∧
+      ((∫ E in Ioi (0 : ℝ), E * (rho C E * rexp (-(1 / T) * E))) / Zs C (1 / T) - 2 * π ^ 2 * C * T ^ 2) / (2 * π ^ 2 * C * T ^ 2)
+        = 3 / (4 * π ^ 2 * C * T) := by
   refine ⟨fun f φ φ1 φ2 φ3 hf h0 h1 h2 => ⟨lagrangian C hf h0 h1, eom_iff hC.ne' hf h0 h1 h2, fun P hP => energy hC.ne' hf h0 h1 hP⟩,
-    fun P p y hP => shift hC hP p y, fun s x => ?_, psi_eigen C, psi_decay, fun s hs => ⟨psi_asymptotic hs, box_norm hs, mu_eq hs⟩,
+    fun P p y hP => shift hC hP p y, fun s x => ?_, psi_eigen C, psi_decay, fun s hs => ⟨psi_asymptotic hs, box_norm hs, rfl, mu_eq hs⟩, ratio_lim,
     fun s hs => mu_rho hC hs, fun β hβ => ⟨heat_limit hC hβ, (partition hC hβ).1, (partition hC hβ).2.1, mean_energy hC hβ⟩, fun E hE => ?_,
     fun T hT => ?_⟩
   · refine integral_congr_ae (Eventually.of_forall fun t => ?_)
@@ -168,8 +179,31 @@ theorem ix29_headline (C : ℝ) (hC : 0 < C) :
       exact Real.sinh_pos_iff.mpr (by positivity)
     unfold rho
     rw [Real.log_mul c0 s0.ne']
-  · have := Real.pi_pos
-    field_simp
-    ring
+  · have pp := Real.pi_pos
+    constructor
+    · intro E hE
+      have q0 : 0 < √(2 * C * E) := Real.sqrt_pos.mpr (by positivity)
+      have q2 : √(2 * C * E) ^ 2 = 2 * C * E := Real.sq_sqrt (by positivity)
+      have k : 4 * π ^ 2 * C / (2 * π * √(2 * C * E)) = 1 / T ↔ √(2 * C * E) = 2 * π * C * T := by
+        rw [div_eq_div_iff (by positivity) hT.ne']
+        constructor
+        · intro h
+          refine mul_left_cancel₀ (by positivity : 2 * π ≠ 0) ?_
+          linear_combination -h
+        · intro h
+          rw [h]
+          ring
+      rw [k]
+      constructor
+      · intro h
+        rw [h] at q2
+        refine mul_left_cancel₀ (by positivity : 2 * C ≠ 0) ?_
+        linear_combination -q2
+      · intro h
+        rw [h, show 2 * C * (2 * π ^ 2 * C * T ^ 2) = (2 * π * C * T) ^ 2 by ring]
+        exact Real.sqrt_sq (by positivity)
+    · rw [mean_energy hC (one_div_pos.mpr hT)]
+      field_simp
+      ring
 
 end CFT.SchwEigen

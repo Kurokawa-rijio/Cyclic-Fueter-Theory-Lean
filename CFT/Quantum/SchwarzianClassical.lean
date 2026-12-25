@@ -7,6 +7,7 @@
     π は拘束 f′ = e^φ の乗数で、f の並進の保存量にあたる。
   * このとき H = p²/(2C) + π e^φ（p = Cφ′）は −C Sch(f) に等しい（`energy`）。
   * π > 0 なら x = φ + log(2Cπ) で H = (p² + e^x)/(2C)（`shift`）。
+  t は実時間（Euclid 時間では −C Sch の符号が変わる）。−C∫Sch(f) の変分がこの運動方程式を与えることは、ここでは示していない。
   時刻全体で定義された 3 階まで微分できる実関数についての主張。f′ > 0 の f は φ = log f′ でこの形になる。
 -/
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
@@ -111,7 +112,7 @@ theorem shift {C P : ℝ} (hC : 0 < C) (hP : 0 < P) (p y : ℝ) :
   field_simp
   ring
 
-/-- 例（仮定が両立すること）：φ = −2 log cosh t、f = tanh t は C = 1、P = 2 の解で、Sch(f) = −2 -/
+/-- 例（仮定が両立すること）：φ = −2 log cosh t、f = tanh t は C = 1、P = 2 の解（φ″ = −2e^φ、f′ = e^φ） -/
 theorem example_sech : (∀ t, HasDerivAt (fun t => -2 * Real.log (cosh t)) (-2 * (sinh t / cosh t)) t) ∧
     (∀ t, HasDerivAt (fun t => -2 * (sinh t / cosh t)) (-2 * rexp (-2 * Real.log (cosh t))) t) ∧
     ∀ t, HasDerivAt (fun t => sinh t / cosh t) (rexp (-2 * Real.log (cosh t))) t := by
