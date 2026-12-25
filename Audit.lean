@@ -787,6 +787,7 @@ import CFT.Spherical.NeckThroatCollapse
 import CFT.Spherical.NoKillingSpinorAssembly
 import CFT.Spherical.NoKillingSpinorCap
 import CFT.Spherical.NoKillingSpinorCollapse
+import CFT.Spherical.NoKillingSpinorRegion
 import CFT.Spherical.NoKillingSpinorSymmetric
 import CFT.Spherical.NumericEllipsoidBMCore
 import CFT.Spherical.NumericWedgeWeylJumpCore
@@ -13257,6 +13258,9 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Z44.causal_time_ne_zero
 #print axioms CFT.Z44.throat_static
 #print axioms CFT.Z44.no_killing_spinor
+#print axioms CFT.NoKillingSpinorRegion.old_hypotheses_inconsistent
+#print axioms CFT.NoKillingSpinorRegion.no_killing_spinor_region
+#print axioms CFT.NoKillingSpinorRegion.region_nonempty
 #print axioms CFT.Z44b.throat_ds_zero
 #print axioms CFT.Z44b.no_killing_spinor_sym
 #print axioms CFT.NumericEllipsoidBM.traceSq_pos

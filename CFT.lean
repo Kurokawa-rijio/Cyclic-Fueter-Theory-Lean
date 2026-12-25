@@ -784,6 +784,7 @@ import CFT.Spherical.NeckThroatCollapse
 import CFT.Spherical.NoKillingSpinorAssembly
 import CFT.Spherical.NoKillingSpinorCap
 import CFT.Spherical.NoKillingSpinorCollapse
+import CFT.Spherical.NoKillingSpinorRegion
 import CFT.Spherical.NoKillingSpinorSymmetric
 import CFT.Spherical.NumericEllipsoidBMCore
 import CFT.Spherical.NumericWedgeWeylJumpCore
