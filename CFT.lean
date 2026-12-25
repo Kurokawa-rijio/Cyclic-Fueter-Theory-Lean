@@ -1095,6 +1095,7 @@ import CFT.Unification.NonemptyRestA
 import CFT.Unification.NonemptyRestB
 import CFT.Unification.NonemptyRestC
 import CFT.Unification.NonemptyRestD
+import CFT.Unification.NonemptySelf
 import CFT.Unification.NonemptyShapes
 import CFT.Unification.NonemptySuperposition
 import CFT.Unification.NonemptyText

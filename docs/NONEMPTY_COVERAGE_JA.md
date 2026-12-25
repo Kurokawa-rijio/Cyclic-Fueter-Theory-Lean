@@ -19,7 +19,7 @@
 | `CFT.StringAttractor.no_attractor_magnetic` | 6（hypExcept%） | `CFT.NonemptyHandB.nv_StringAttractor_no_attractor_magnetic` |
 | `CFT.StrongClaimRange.x14_headline_assembly` | 5（hypExcept%） | `CFT.NonemptyHandC.nv_StrongClaimRange_x14_headline_assembly` |
 | `CFT.Superposition.forced_relations` | 8（hypExcept%） | `CFT.NonemptyHandE.nv_Superposition_forced_relations` |
-| `CFT.Superposition.xiv8_superposition_headline` | 8（hypExcept%） | `CFT.NonemptyHandE.nv_Superposition_xiv8_superposition_headline` |
+| `CFT.Superposition.xiv8_superposition_headline` | 8（hypExcept%）。枝 (3) では Ω ≠ 0 が外れるので、次の行を使う | `CFT.NonemptyHandE.nv_Superposition_xiv8_superposition_headline` |
 | `CFT.Superposition.xiv8_superposition_headline` | 2 4 8（hypExceptIn%） | `CFT.NonemptySuperposition.superposition_nonempty` |
 | `CFT.VIStatic.static_S3_YM_impossible` | 8（hypExcept%） | `CFT.NonemptyHandB.nv_VIStatic_static_S3_YM_impossible` |
 
@@ -177,7 +177,7 @@
 
 ## 本文か索引（`CFT/Index.lean`）にだけ名前が出る定理
 
-251 本のうち、例の証明があるもの 237。ないものは、差し替えた旧い定理と、仮定が両立しないことを台帳の本文に書いた旧い部品：
+253 本のうち、例の証明があるもの 239。ないものは、差し替えた旧い定理、仮定が両立しないか首にあてはまらない旧い部品、別の定理に置き換わった旧い組立て（XV.26 の周期解の枝は、例があるかを調べていない）：
 
 - `CFT.Assembly.headline_cylinder_family`（XIV.2、XIV.2（索引））
 - `CFT.ClaimAssemblyX10B13.neck_temperature_acceleration_classification`（X.13）
@@ -327,6 +327,8 @@
 | `CFT.NoetherWkbDegree.noether_charge_constant` | X.1、X.1（索引） | `CFT.NonemptyText.nv_NoetherWkbDegree_noether_charge_constant` |
 | `CFT.NoetherWkbDegree.noether_total_derivative` | X.1 | `CFT.NonemptyText.nv_NoetherWkbDegree_noether_total_derivative` |
 | `CFT.NonemptyYamabeNeck.yamabe_nat_degree_classification` | X.10_B（索引） | `CFT.NonemptyIndex.nv_NonemptyYamabeNeck_yamabe_nat_degree_classification` |
+| `CFT.NullSplit.constraint_uu` | XV.24 | `CFT.NonemptyIndex.nv_NullSplit_constraint_uu` |
+| `CFT.NullSplit.raychaudhuri` | XV.24 | `CFT.NonemptyIndex.nv_NullSplit_raychaudhuri` |
 | `CFT.NullSplit.split_existsUnique` | XV.24 | `CFT.NonemptyTextHandC.nv_NullSplit_split_existsUnique` |
 | `CFT.NullSplit.split_iff` | XV.24 | `CFT.NonemptyTextHandC.nv_NullSplit_split_iff` |
 | `CFT.NullSplit.split_shape` | XV.24 | `CFT.NonemptyTextHandC.nv_NullSplit_split_shape` |

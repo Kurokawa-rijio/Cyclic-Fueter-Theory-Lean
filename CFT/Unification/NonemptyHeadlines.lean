@@ -16,6 +16,14 @@ import CFT.Unification.NonemptyHandG
 import CFT.Unification.NonemptyNew
 import CFT.Unification.NonemptyShapes
 import CFT.Unification.NonemptySuperposition
+import CFT.Unification.NonemptySelf
+import CFT.Unification.NonemptyIndex
+import CFT.Unification.NonemptyIndexHand
+import CFT.Unification.NonemptyText
+import CFT.Unification.NonemptyTextHandA
+import CFT.Unification.NonemptyTextHandB
+import CFT.Unification.NonemptyTextHandC
+import CFT.Unification.NonemptyTextHandD
 
 /-!
 # X.6：台帳の「完」の定理の仮定をみたす例（入口）
