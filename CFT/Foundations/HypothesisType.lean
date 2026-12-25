@@ -322,6 +322,38 @@ elab "nonvac" : tactic => do
   let g ← getMainGoal
   if ← solve g then replaceMainGoal [] else throwError "nonvac failed"
 
+/-- 連言を枝に分け、`nonvac2` で済む枝を閉じて、残りの枝を順にゴールとして残す -/
+partial def splitRest (g : MVarId) : TacticM (List MVarId) := g.withContext do
+  let t := (← instantiateMVars (← g.getType)).consumeMData
+  if t.isAppOfArity ``And 2 then
+    let mut r := []
+    for h in ← g.apply (mkConst ``And.intro) do r := r ++ (← splitRest h)
+    return r
+  if ← solve2 g then return [] else return [g]
+
+/-- 枝に分け、簡単な枝を閉じる -/
+elab "nonvac_split" : tactic => do
+  let g ← getMainGoal
+  replaceMainGoal (← splitRest g)
+
+/-- 一つの仮定を、決まった手順のどれかで証明する -/
+elab "nvp" : tactic => do
+  let g ← getMainGoal
+  prove g
+  replaceMainGoal []
+
+/-- 定数関数の微分の仮定（定義を開いてから確かめる） -/
+syntax "nvc" ("[" ident,* "]")? : tactic
+macro_rules
+  | `(tactic| nvc) => `(tactic| nvc [mul_zero])
+  | `(tactic| nvc [$ds,*]) => `(tactic| (intros; first
+      | exact hasDerivAt_const _ _
+      | exact (hasDerivAt_const _ _).hasDerivWithinAt
+      | (simp [$[$ds:ident],*]; done)
+      | (norm_num [$[$ds:ident],*]; done)
+      | (simp [$[$ds:ident],*]; exact hasDerivAt_const _ _)
+      | (simp [$[$ds:ident],*]; exact (hasDerivAt_const _ _).hasDerivWithinAt)))
+
 /-- 一覧の定理について、`nonvac` で済むものと残るものを書き出す -/
 elab "#hyp_survey " Ts:ident* : command => do
   for T in Ts do

@@ -777,6 +777,7 @@ import CFT.Spherical.KruskalOmegaLimit
 import CFT.Spherical.L19eGenReference
 import CFT.Spherical.MinMassFromConstraints
 import CFT.Spherical.MinisuperspaceAssembly
+import CFT.Spherical.NeckCollapseExact
 import CFT.Spherical.NeckDilatonEquation
 import CFT.Spherical.NeckInstabilityThreshold
 import CFT.Spherical.NeckThroatCollapse
@@ -13131,6 +13132,13 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.S3M.min_mass_from_constraints
 #print axioms CFT.CapNeckAssembly.minisuperspaceEnergy_eq
 #print axioms CFT.CapNeckAssembly.xiii6_minisuperspace_assembly
+#print axioms CFT.NeckCollapseExact.collapse_reaches_zero
+#print axioms CFT.NeckCollapseExact.acc_exact
+#print axioms CFT.NeckCollapseExact.r_deriv
+#print axioms CFT.NeckCollapseExact.rp_deriv
+#print axioms CFT.NeckCollapseExact.wr_sq
+#print axioms CFT.NeckCollapseExact.collapse_nonempty
+#print axioms CFT.NeckCollapseExact.r_lt_nonempty
 #print axioms CFT.FixNeck.jt_dt
 #print axioms CFT.FixNeck.jt_dtt
 #print axioms CFT.FixNeck.jt_dz

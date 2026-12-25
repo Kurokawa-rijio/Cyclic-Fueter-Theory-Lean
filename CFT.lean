@@ -774,6 +774,7 @@ import CFT.Spherical.KruskalOmegaLimit
 import CFT.Spherical.L19eGenReference
 import CFT.Spherical.MinMassFromConstraints
 import CFT.Spherical.MinisuperspaceAssembly
+import CFT.Spherical.NeckCollapseExact
 import CFT.Spherical.NeckDilatonEquation
 import CFT.Spherical.NeckInstabilityThreshold
 import CFT.Spherical.NeckThroatCollapse
