@@ -113,6 +113,9 @@ def propTac : TermElabM Syntax :=
     | (constructor <;> norm_num; done)
     | nlinarith [Real.pi_gt_three, Real.pi_lt_four]
     | exact isOpen_univ
+    | (intros; exact hasDerivAt_const _ _)
+    | (intros; exact (hasDerivAt_const _ _).hasDerivWithinAt)
+    | (intros; exact differentiableAt_const _)
     | exact contDiffOn_const
     | exact contDiff_const
     | exact one_lt_pi_half
@@ -211,7 +214,9 @@ def fill (s : Nat) (eqs more : Bool) (g : MVarId) : TacticM Unit := do
     unless ← d.isAssigned do
       close d (← dataTac s i)
       i := i + 1
-  for q in ps do close q (← propTac)
+  for q in ps do
+    try close q (← propTac)
+    catch _ => throwError "stuck at {← instantiateMVars (← q.getType)}"
 
 /-- 失敗しても止まらずに試す -/
 def attempt (x : TacticM Unit) : TacticM Bool := do
@@ -233,6 +238,8 @@ partial def solve (g : MVarId) : TacticM Bool := g.withContext do
     if ← attempt (fill s false false g) then return true
   for s in [0, 2, 5, 3, 1, 9, 6, 7, 8, 4] do
     if ← attempt (fill s true true g) then return true
+  if ← isTracingEnabledFor `Meta.debug then
+    try fill 0 true true g catch e => logInfo m!"{e.toMessageData}"
   return false
 
 /-- 簡単な値を入れて仮定を確かめる -/
@@ -281,6 +288,7 @@ theorem sample_more (l g G χ : ℝ) (f f1 : ℝ → ℝ) (_ : g ≠ 0) (_ : l ^
     (_ : 0 < χ) (_ : χ < Real.pi) (_ : ∀ x, HasDerivAt f (f1 x) x) (_ : f 0 ≠ 0) :
     0 ≤ l ^ 2 := sq_nonneg l
 
+set_option trace.Meta.debug true in
 theorem sample_more_nonempty : hyp% sample_more := by nonvac
 
 theorem sample_nonempty : hyp% sample := by nonvac
