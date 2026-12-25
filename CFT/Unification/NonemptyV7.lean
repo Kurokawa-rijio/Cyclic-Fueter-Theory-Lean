@@ -15,10 +15,24 @@ section Cap
 open CFT.TrigField
 
 /-- 帽子 a = cos x₀、X = sin x₁、Y = cos x₁、s = sin x₂ -/
-theorem exCap (K : Type) [Field K] [Algebra P K] [IsFractionRing P K] : hyp% CFT.FRWCurvature.curvature :=
-  ⟨K, inferInstance, charZeroK K, d K, co K 0, -si K 0, -co K 0, si K 1, co K 1, si K 2, co K 2, cap_sphD K,
-    { h1 := by simp [d_co], h2 := by simp [d_si], ha1 := by simp [d_co], ha11 := by simp [d_si], hX0 := by simp [d_si],
-      hX1 := by simp [d_si], hY0 := by simp [d_co], hY1 := by simp [d_co], hY := si_sq_add_co_sq K 1 }, trivial⟩
+theorem frame (K : Type) [Field K] [Algebra P K] [IsFractionRing P K] :
+    CFT.FRWCurvature.Frame (d K) (co K 0) (-si K 0) (-co K 0) (si K 1) (co K 1) where
+  h1 := by simp [d_co]
+  h2 := by simp [d_si]
+  ha1 := by simp [d_co]
+  ha11 := by simp [d_si]
+  hX0 := by simp [d_si]
+  hX1 := by simp [d_si]
+  hY0 := by simp [d_co]
+  hY1 := by simp [d_co]
+  hY := si_sq_add_co_sq K 1
+
+theorem exCap (K : Type) [Field K] [Algebra P K] [IsFractionRing P K] : hyp% CFT.FRWCurvature.curvature := by
+  haveI := charZeroK K
+  nonvac_split
+  all_goals first
+    | exact ⟨K, inferInstance, inferInstance, d K, co K 0, -si K 0, -co K 0, si K 1, co K 1, si K 2, co K 2, cap_sphD K, frame K, trivial⟩
+    | exact ⟨K, inferInstance, inferInstance, d K, co K 0, -si K 0, -co K 0, si K 1, co K 1, si K 2, co K 2, cap_sphD K, frame K, 0, trivial⟩
 
 end Cap
 

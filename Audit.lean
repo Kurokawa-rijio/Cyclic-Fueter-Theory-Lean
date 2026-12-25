@@ -17808,6 +17808,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonemptyTextHandD.nv_XV9KIXV23XV29Assembly_xv23_conservation_constraint_propagation
 #print axioms CFT.NonemptyTextHandD.nv_XV9KIXV23XV29Assembly_xv9k_ks_minisuperspace
 #print axioms CFT.NonemptyTextHandD.nv_attractor_entropy_assembly
+#print axioms CFT.NonemptyV7.frame
 #print axioms CFT.NonemptyV7.exCap
 #print axioms CFT.NonemptyV7.nv_curvature
 #print axioms CFT.NonemptyV7.gam_le
