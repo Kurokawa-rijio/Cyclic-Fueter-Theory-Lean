@@ -8,6 +8,7 @@
 -/
 import CFT.Quantum.AffineSemigroupFrullani
 import Mathlib.MeasureTheory.Integral.Bochner
+import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Analysis.InnerProductSpace.Adjoint
@@ -57,7 +58,7 @@ theorem decay_nat {s : ℝ} (hs : 0 ≤ s) (n : ℕ) (x : H) : ((n : ℝ) + 1) *
   have am : ∀ i j : ℕ, i ≤ j → c j - c (j + 1) ≤ c i - c (i + 1) := fun i j ij => by
     induction ij with
     | refl => exact le_rfl
-    | step _ ih => linarith [key _, bn _]
+    | @step m _ ih => linarith [key m, bn m]
   have s1 : ((n : ℝ) + 1) * (c n - c (n + 1)) ≤ ‖x‖ ^ 2 := by
     have h := Finset.sum_range_sub' c (n + 1)
     have l : ∑ _i ∈ Finset.range (n + 1), (c n - c (n + 1)) ≤ ∑ i ∈ Finset.range (n + 1), (c i - c (i + 1)) :=
@@ -210,7 +211,9 @@ noncomputable def P : H →L[ℂ] H :=
         simp only [map_add]
         exact integral_add (P_int R x) (P_int R y)
       map_smul' := fun c x => by
-        simp only [map_smul, RingHom.id_apply]
+        have e : ∀ u, B R 1 (R.V u (B R 1 (c • x))) = c • B R 1 (R.V u (B R 1 x)) := fun u => by
+          rw [_root_.map_smul, _root_.map_smul, _root_.map_smul]
+        simp only [e, RingHom.id_apply]
         exact integral_smul c _ } (∫ u : ℝ, rexp (-|u|)) fun x => by
     rw [← integral_mul_right]
     exact norm_integral_le_of_norm_le (exp_abs_int.mul_const ‖x‖) (Eventually.of_forall fun u => sandwich R u x)
