@@ -435,6 +435,7 @@ import CFT.Quantum.LorentzFrameDirac
 import CFT.Quantum.MagneticCanonicalWeights
 import CFT.Quantum.MagneticChargeThermo
 import CFT.Quantum.MagneticPhaseSelection
+import CFT.Quantum.MeronModeSum
 import CFT.Quantum.MinisuperspaceBoundaryTerms
 import CFT.Quantum.MinisuperspaceEulerLagrange
 import CFT.Quantum.MinisuperspaceNeckAction
@@ -8154,6 +8155,11 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PhaseSelection.flow_exists
 #print axioms CFT.PhaseSelection.flow_energy
 #print axioms CFT.PhaseSelection.ix33_headline
+#print axioms CFT.MeronModeSum.t_facts
+#print axioms CFT.MeronModeSum.h_bound
+#print axioms CFT.MeronModeSum.B_bound
+#print axioms CFT.MeronModeSum.cont
+#print axioms CFT.MeronModeSum.sums
 #print axioms CFT.Reduction.kext_divergence
 #print axioms CFT.Reduction.ghy_boundary
 #print axioms CFT.Reduction.action_with_ghy
