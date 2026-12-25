@@ -344,6 +344,7 @@ import CFT.Quantum.DiracLimitPoint
 import CFT.Quantum.DiracLimitPointCap
 import CFT.Quantum.DiracMode
 import CFT.Quantum.DiracSphereReduction
+import CFT.Quantum.DiracStressCap
 import CFT.Quantum.DiracZeroModeAmplitude
 import CFT.Quantum.DyonNeckAttractor
 import CFT.Quantum.DyonYangMills
@@ -6467,6 +6468,26 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.DiracSphereReduction.coefficient_eq_one_of_mass_form
 #print axioms CFT.DiracSphereReduction.coefficient_eq_one_of_cap_partner
 #print axioms CFT.DiracSphereReduction.sphere_reduction_headline
+#print axioms CFT.DiracStressCap.cubic_choose
+#print axioms CFT.DiracStressCap.tsum_half
+#print axioms CFT.DiracStressCap.integral_one
+#print axioms CFT.DiracStressCap.cosh_v
+#print axioms CFT.DiracStressCap.half_exact
+#print axioms CFT.DiracStressCap.casimir_dirac
+#print axioms CFT.DiracStressCap.nnp
+#print axioms CFT.DiracStressCap.scaleG
+#print axioms CFT.DiracStressCap.limG
+#print axioms CFT.DiracStressCap.K3
+#print axioms CFT.DiracStressCap.K5
+#print axioms CFT.DiracStressCap.intG
+#print axioms CFT.DiracStressCap.log_lim
+#print axioms CFT.DiracStressCap.int_om
+#print axioms CFT.DiracStressCap.om_lim
+#print axioms CFT.DiracStressCap.sub_int
+#print axioms CFT.DiracStressCap.reg_lim
+#print axioms CFT.DiracStressCap.dirac_energy
+#print axioms CFT.DiracStressCap.rho_split
+#print axioms CFT.DiracStressCap.cap_density
 #print axioms CFT.DiracZeroModeAmplitude.total_ge_abs_index
 #print axioms CFT.DiracZeroModeAmplitude.total_sub_index
 #print axioms CFT.DiracZeroModeAmplitude.total_add_index

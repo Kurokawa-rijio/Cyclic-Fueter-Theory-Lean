@@ -341,6 +341,7 @@ import CFT.Quantum.DiracLimitPoint
 import CFT.Quantum.DiracLimitPointCap
 import CFT.Quantum.DiracMode
 import CFT.Quantum.DiracSphereReduction
+import CFT.Quantum.DiracStressCap
 import CFT.Quantum.DiracZeroModeAmplitude
 import CFT.Quantum.DyonNeckAttractor
 import CFT.Quantum.DyonYangMills
