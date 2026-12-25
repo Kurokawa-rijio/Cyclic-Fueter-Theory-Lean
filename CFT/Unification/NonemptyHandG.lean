@@ -58,7 +58,7 @@ theorem seqCos : DumbbellC1Seq.IsBiInfiniteComponentSequence 1 cos (fun x => -si
   have pp := pi_pos
   refine ⟨⟨hasDerivAt_cos, continuous_sin.neg, fun y => by
     have := sin_sq_add_cos_sq y
-    linear_combination this⟩, fun n => ⟨⟨by linarith, ?_, ?_, ?_⟩, ?_, ?_⟩⟩
+    linear_combination this⟩, fun n => ⟨⟨by beta_reduce; linarith, ?_, ?_, ?_⟩, ?_, ?_⟩⟩
   · beta_reduce
     rw [sin_int_mul_pi, neg_zero]
   · beta_reduce
