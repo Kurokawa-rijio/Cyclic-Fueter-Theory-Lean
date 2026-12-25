@@ -324,6 +324,7 @@ import CFT.Quantum.ConstantAreaData
 import CFT.Quantum.ConstraintAlgebra
 import CFT.Quantum.ConstraintJets
 import CFT.Quantum.ConstraintUniqueness
+import CFT.Quantum.CoupledTensorModes
 import CFT.Quantum.CylinderDiracReduction
 import CFT.Quantum.DiracDecisionConsequences
 import CFT.Quantum.DiracEigenvalueIdentification
@@ -6109,6 +6110,18 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Residual.capDom_sub
 #print axioms CFT.Residual.cap_solves
 #print axioms CFT.Residual.constraints_not_enough
+#print axioms CFT.Coupled.J1_fl
+#print axioms CFT.Coupled.J1_fsq
+#print axioms CFT.Coupled.J1_tm
+#print axioms CFT.Coupled.anis_map
+#print axioms CFT.Coupled.tmT_deriv
+#print axioms CFT.Coupled.anis_succ
+#print axioms CFT.Coupled.coupled_equations
+#print axioms CFT.Coupled.parity_equations
+#print axioms CFT.Coupled.cap_symmetric
+#print axioms CFT.Coupled.helicity_split
+#print axioms CFT.Coupled.background_frame
+#print axioms CFT.Coupled.parity_background
 #print axioms CFT.S3Op.rq_eq
 #print axioms CFT.S3Op.rq_ne
 #print axioms CFT.S3Op.cylE_zero
