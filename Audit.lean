@@ -1062,6 +1062,7 @@ import CFT.Unification.NonemptyB
 import CFT.Unification.NonemptyC
 import CFT.Unification.NonemptyD
 import CFT.Unification.NonemptyHandA
+import CFT.Unification.NonemptyHandB
 import CFT.Unification.NonemptyHeadlines
 import CFT.Unification.NonemptyRestA
 import CFT.Unification.NonemptyRestB
@@ -16512,6 +16513,55 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonemptyHandA.nv_LimitPoint_cap_limitPoint
 #print axioms CFT.NonemptyHandA.nv_LimitPoint_cap_left_pole
 #print axioms CFT.NonemptyHandA.nv_LimitPoint_cap_right_pole
+#print axioms CFT.NonemptyHandB.s3_sphD
+#print axioms CFT.NonemptyHandB.Q1
+#print axioms CFT.NonemptyHandB.Qpos
+#print axioms CFT.NonemptyHandB.sQ
+#print axioms CFT.NonemptyHandB.dQ
+#print axioms CFT.NonemptyHandB.Lm0
+#print axioms CFT.NonemptyHandB.rm1
+#print axioms CFT.NonemptyHandB.rm2
+#print axioms CFT.NonemptyHandB.rm3
+#print axioms CFT.NonemptyHandB.pauli_sq
+#print axioms CFT.NonemptyHandB.pauli_anti
+#print axioms CFT.NonemptyHandB.sgn0
+#print axioms CFT.NonemptyHandB.e0_ne
+#print axioms CFT.NonemptyHandB.e0_mem
+#print axioms CFT.NonemptyHandB.e0_wt
+#print axioms CFT.NonemptyHandB.isEll_id
+#print axioms CFT.NonemptyHandB.single_ne
+#print axioms CFT.NonemptyHandB.nv_VIStatic_static_S3_YM_impossible
+#print axioms CFT.NonemptyHandB.nv_SmoothBridge_static_S3_YM_impossible_smooth
+#print axioms CFT.NonemptyHandB.nv_WKB2_wdw_exact_of
+#print axioms CFT.NonemptyHandB.nv_WKB2_wdw_exact_neg
+#print axioms CFT.NonemptyHandB.nv_WKB2_wdw_exact_LB
+#print axioms CFT.NonemptyHandB.nv_WKB2_wdw_exact_LB_neg
+#print axioms CFT.NonemptyHandB.nv_HyperchargeObstructionAssembly_hypercharge_left_obstruction
+#print axioms CFT.NonemptyHandB.nv_HyperchargeCommutantAssembly_hypercharge_obstruction_so4
+#print axioms CFT.NonemptyHandB.nv_OddIndexMonopole_vii6_odd_dirac_index_zero
+#print axioms CFT.NonemptyHandB.nv_AssemblyVIIVIII_zero_modes_integer_charge
+#print axioms CFT.NonemptyHandB.nv_MonopoleDirac_vii7_headline
+#print axioms CFT.NonemptyHandB.nv_MonopoleDirac_zeroModes_eq_span
+#print axioms CFT.NonemptyHandB.nv_MonopoleDirac_vii7_modes_regular
+#print axioms CFT.NonemptyHandB.nv_SO10_ellipsoid_breaks
+#print axioms CFT.NonemptyHandB.nv_AssemblyVIIVIII_ellipsoid_cross_block_zero
+#print axioms CFT.NonemptyHandB.nv_PatiSalamGeneration_vii8_headline
+#print axioms CFT.NonemptyHandB.nv_PatiSalamGeneration_charge_generator_unique
+#print axioms CFT.NonemptyHandB.nv_PatiSalamGeneration_BL_unique
+#print axioms CFT.NonemptyHandB.nv_EllipsoidSymmetry_sphere_isometry_iff
+#print axioms CFT.NonemptyHandB.nv_Spinor16_weight_spaces
+#print axioms CFT.NonemptyHandB.nv_FixGauge_ellipsoid_II_pos
+#print axioms CFT.NonemptyHandB.nv_FixGauge_no_massless_internal
+#print axioms CFT.NonemptyHandB.nv_AssemblyVIIVIII_convex_no_massless_internal
+#print axioms CFT.NonemptyHandB.nv_EllipsoidDirac_vii8c_headline
+#print axioms CFT.NonemptyHandB.nv_EllipsoidDirac_vii8c_S9
+#print axioms CFT.NonemptyHandB.nv_EllipsoidDirac_lichnerowicz_bochner
+#print axioms CFT.NonemptyHandB.nv_EllipsoidDirac_gauss_equation
+#print axioms CFT.NonemptyHandB.nv_EllipsoidDirac_scal_eq
+#print axioms CFT.NonemptyHandB.nv_StringAttractor_string_attractor
+#print axioms CFT.NonemptyHandB.nv_StringAttractor_no_attractor_magnetic
+#print axioms CFT.NonemptyHandB.nv_AssemblyVIIVIII_attractor_entropy_veff
+#print axioms CFT.NonemptyHandB.nv_AssemblyVIIVIII_witten_wzw_level_quarter
 #print axioms CFT.NonemptyRestA.nv_EYM_phase_neck
 #print axioms CFT.NonemptyRestA.nv_Assembly_energy_deriv_nonneg
 #print axioms CFT.NonemptyRestA.nv_AlphaIV_energy_deriv
