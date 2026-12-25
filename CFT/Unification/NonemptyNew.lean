@@ -1,12 +1,7 @@
 import CFT.Foundations.HypothesisType
 import CFT.Quantum.BlackHoleThermodynamics
-import CFT.Quantum.CoupledTensorModes
-import CFT.Quantum.GaugePerturbation
 import CFT.Quantum.GravitonFock
-import CFT.Quantum.GravitonHeadline
 import CFT.Quantum.GravitonModeGeneralSolution
-import CFT.Quantum.MixingSelection
-import CFT.Quantum.ParityPullback
 import CFT.Quantum.SchwarzianAmplitude
 import CFT.Quantum.SchwarzianClassical
 import CFT.Quantum.SchwarzianDensityEnsembles
@@ -16,12 +11,9 @@ import CFT.Quantum.SchwarzianLaplace
 import CFT.Quantum.SchwarzianStateDensity
 import CFT.Quantum.TTTensorReal
 import CFT.Quantum.TTTensorSpectrum
-import CFT.Quantum.TensorMixingHeadline
-import CFT.Quantum.TensorPerturbation
 import CFT.Spherical.DumbbellC1InfiniteSequence
 import CFT.Spherical.DumbbellClockLift
 import CFT.Spherical.DumbbellClockSequence
-import CFT.Spherical.DumbbellClosedSlice
 import CFT.Spherical.DumbbellShapeAssembly
 import CFT.Spherical.DumbbellShapeCircle
 import CFT.Spherical.DumbbellShapeHeadline
@@ -31,91 +23,60 @@ import CFT.Unification.IdeaChecks
 import CFT.Unification.MixingLevelEndpointAssembly
 
 /-!
-# 台帳の「完」の定理の仮定をみたす例（XIII.4-B・XV.9・XV.10-T・IX.29、調べている途中）
+# 台帳の「完」の定理の仮定をみたす例（XIII.4-B・XV.9・XV.10-T・IX.29、自動で見つかるもの）
 -/
 
 namespace CFT.NonemptyNew
 
-set_option format.width 100000
 set_option maxHeartbeats 0
 
-#hyp_survey CFT.SchwEigen.ix29_headline
-#hyp_survey CFT.SchwClassical.eom_iff
-#hyp_survey CFT.SchwClassical.energy
-#hyp_survey CFT.SchwEigen.psi_eq
-#hyp_survey CFT.SchwEigen.psi_asymptotic
-#hyp_survey CFT.SchwEigen.gamma_sq
-#hyp_survey CFT.SchwEigen.box_norm
-#hyp_survey CFT.SchwEigen.ratio_lim
-#hyp_survey CFT.SchwEigen.mu_eq
-#hyp_survey CFT.SchwEigen.heat_limit
-#hyp_survey CFT.SchwEigen.partition
-#hyp_survey CFT.SchwEigen.mean_energy
-#hyp_survey CFT.SchwLaplace.density_laplace
-#hyp_survey CFT.ConvexWzwDensity.ix29_general_energy_temperature
-#hyp_survey CFT.Thermo.laplace_exponent
-#hyp_survey CFT.Thermo.micro_temperature
-#hyp_survey CFT.FixDyn.micro_exact_deriv
-#hyp_survey CFT.FixDyn.coth_eq
-#hyp_survey CFT.FixDyn.micro_exact_bound
-#hyp_survey CFT.FixDyn.canonical_vs_micro
-#hyp_survey CFT.DumbbellClock.xiii4b_headline
-#hyp_survey CFT.DumbbellClock.solution_iff_clock
-#hyp_survey CFT.DumbbellClock.clock_unique
-#hyp_survey CFT.DumbbellClock.clock_to_seq
-#hyp_survey CFT.DumbbellClock.seq_to_clock
-#hyp_survey CFT.DumbbellClock.neck_iff
-#hyp_survey CFT.DumbbellClock.necks_realized
-#hyp_survey CFT.DumbbellClock.flat_slice
-#hyp_survey CFT.DumbbellClock.closed_slice
-#hyp_survey CFT.DumbbellClock.slice_exists
-#hyp_survey CFT.DumbbellClock.not_c2
-#hyp_survey CFT.DumbbellClock.direction_iff_disc
-#hyp_survey CFT.DumbbellClock.disc_of_direction
-#hyp_survey CFT.DS.ds_circle_of_flat
-#hyp_survey CFT.DS.ds_cap_on_circle
-#hyp_survey CFT.DS.ds_neck_on_circle
-#hyp_survey CFT.DS.ds_cap_disc
-#hyp_survey CFT.DS.ds_slope_disc
-#hyp_survey CFT.DS.ds_slope_real
-#hyp_survey CFT.DS.ds_branch
-#hyp_survey CFT.DumbbellAssembly.circle_and_branch
-#hyp_survey CFT.DumbbellAssembly.cap_reaches_neck_point
-#hyp_survey CFT.DumbbellAssembly.w_deriv_jump_at_junction
-#hyp_survey CFT.DumbbellC1Seq.dumbbell_c1_infinite_sequence_assembly
-#hyp_survey CFT.DumbbellC1Seq.exists_positions_of_neck_sequence
-#hyp_survey CFT.Graviton.xv9_headline
-#hyp_survey CFT.Graviton.tensor_equation
-#hyp_survey CFT.Graviton.mu_equation
-#hyp_survey CFT.TensorPert.linear_einstein
-#hyp_survey CFT.TensorPert.einT_deriv
-#hyp_survey CFT.TTS3.lapT_spectrum
-#hyp_survey CFT.TTS3.finrank_eigR
-#hyp_survey CFT.TTS3.exists_orthonormal
-#hyp_survey CFT.Graviton.gq_orth
-#hyp_survey CFT.GravFock.ccr_same
-#hyp_survey CFT.GravFock.vacuum_iff
-#hyp_survey CFT.XV9Graviton.oscillator_general_solution
-#hyp_survey CFT.OS.os_graviton
-#hyp_survey CFT.OS.os_graviton_count
-#hyp_survey CFT.XV9Graviton.mode_equation_iff
-#hyp_survey CFT.Coupled.xv10t_headline
-#hyp_survey CFT.Coupled.coupled_equations
-#hyp_survey CFT.Coupled.cap_equations
-#hyp_survey CFT.Coupled.parity_solution
-#hyp_survey CFT.Coupled.background_iff
-#hyp_survey CFT.Parity.pull_mem
-#hyp_survey CFT.Parity.dT_pull
-#hyp_survey CFT.Mixing.selection_rule
-#hyp_survey CFT.Mixing.same_numbers
-#hyp_survey CFT.Mixing.lower_index_none
-#hyp_survey CFT.GaugePert.ymT_deriv
-#hyp_survey CFT.Coupled.tmT_deriv
-#hyp_survey CFT.ID.id_tt_count
-#hyp_survey CFT.ID.id_parity
-#hyp_survey CFT.ID.id_even
-#hyp_survey CFT.MixingLevelEndpoint.mixing_selection_assembly
-#hyp_survey CFT.SchwLaplace.gauss_integral
-#hyp_survey CFT.SchwClassical.hamilton
+theorem nv_SchwEigen_psi_eq : hyp% CFT.SchwEigen.psi_eq := by nonvac
+theorem nv_SchwEigen_psi_asymptotic : hyp% CFT.SchwEigen.psi_asymptotic := by nonvac
+theorem nv_SchwEigen_gamma_sq : hyp% CFT.SchwEigen.gamma_sq := by nonvac
+theorem nv_SchwEigen_box_norm : hyp% CFT.SchwEigen.box_norm := by nonvac
+theorem nv_SchwEigen_ratio_lim : hyp% CFT.SchwEigen.ratio_lim := by nonvac
+theorem nv_SchwEigen_mu_eq : hyp% CFT.SchwEigen.mu_eq := by nonvac
+theorem nv_SchwEigen_heat_limit : hyp% CFT.SchwEigen.heat_limit := by nonvac
+theorem nv_SchwEigen_partition : hyp% CFT.SchwEigen.partition := by nonvac
+theorem nv_SchwEigen_mean_energy : hyp% CFT.SchwEigen.mean_energy := by nonvac
+theorem nv_SchwLaplace_density_laplace : hyp% CFT.SchwLaplace.density_laplace := by nonvac
+theorem nv_ConvexWzwDensity_ix29_general_energy_temperature : hyp% CFT.ConvexWzwDensity.ix29_general_energy_temperature := by nonvac
+theorem nv_Thermo_laplace_exponent : hyp% CFT.Thermo.laplace_exponent := by nonvac
+theorem nv_Thermo_micro_temperature : hyp% CFT.Thermo.micro_temperature := by nonvac
+theorem nv_FixDyn_micro_exact_deriv : hyp% CFT.FixDyn.micro_exact_deriv := by nonvac
+theorem nv_FixDyn_coth_eq : hyp% CFT.FixDyn.coth_eq := by nonvac
+theorem nv_FixDyn_micro_exact_bound : hyp% CFT.FixDyn.micro_exact_bound := by nonvac
+theorem nv_FixDyn_canonical_vs_micro : hyp% CFT.FixDyn.canonical_vs_micro := by nonvac
+theorem nv_DumbbellClock_solution_iff_clock : hyp% CFT.DumbbellClock.solution_iff_clock := by nonvac
+theorem nv_DumbbellClock_clock_to_seq : hyp% CFT.DumbbellClock.clock_to_seq := by nonvac
+theorem nv_DumbbellClock_necks_realized : hyp% CFT.DumbbellClock.necks_realized := by nonvac
+theorem nv_DumbbellClock_slice_exists : hyp% CFT.DumbbellClock.slice_exists := by nonvac
+theorem nv_DumbbellClock_direction_iff_disc : hyp% CFT.DumbbellClock.direction_iff_disc := by nonvac
+theorem nv_DS_ds_circle_of_flat : hyp% CFT.DS.ds_circle_of_flat := by nonvac
+theorem nv_DS_ds_cap_on_circle : hyp% CFT.DS.ds_cap_on_circle := by nonvac
+theorem nv_DS_ds_neck_on_circle : hyp% CFT.DS.ds_neck_on_circle := by nonvac
+theorem nv_DS_ds_cap_disc : hyp% CFT.DS.ds_cap_disc := by nonvac
+theorem nv_DS_ds_slope_disc : hyp% CFT.DS.ds_slope_disc := by nonvac
+theorem nv_DS_ds_slope_real : hyp% CFT.DS.ds_slope_real := by nonvac
+theorem nv_DS_ds_branch : hyp% CFT.DS.ds_branch := by nonvac
+theorem nv_DumbbellAssembly_circle_and_branch : hyp% CFT.DumbbellAssembly.circle_and_branch := by nonvac
+theorem nv_DumbbellAssembly_cap_reaches_neck_point : hyp% CFT.DumbbellAssembly.cap_reaches_neck_point := by nonvac
+theorem nv_DumbbellAssembly_w_deriv_jump_at_junction : hyp% CFT.DumbbellAssembly.w_deriv_jump_at_junction := by nonvac
+theorem nv_DumbbellC1Seq_exists_positions_of_neck_sequence : hyp% CFT.DumbbellC1Seq.exists_positions_of_neck_sequence := by nonvac
+theorem nv_TTS3_lapT_spectrum : hyp% CFT.TTS3.lapT_spectrum := by nonvac
+theorem nv_TTS3_finrank_eigR : hyp% CFT.TTS3.finrank_eigR := by nonvac
+theorem nv_TTS3_exists_orthonormal : hyp% CFT.TTS3.exists_orthonormal := by nonvac
+theorem nv_GravFock_ccr_same : hyp% CFT.GravFock.ccr_same := by nonvac
+theorem nv_GravFock_vacuum_iff : hyp% CFT.GravFock.vacuum_iff := by nonvac
+theorem nv_XV9Graviton_oscillator_general_solution : hyp% CFT.XV9Graviton.oscillator_general_solution := by nonvac
+theorem nv_OS_os_graviton : hyp% CFT.OS.os_graviton := by nonvac
+theorem nv_OS_os_graviton_count : hyp% CFT.OS.os_graviton_count := by nonvac
+theorem nv_XV9Graviton_mode_equation_iff : hyp% CFT.XV9Graviton.mode_equation_iff := by nonvac
+theorem nv_ID_id_tt_count : hyp% CFT.ID.id_tt_count := by nonvac
+theorem nv_ID_id_parity : hyp% CFT.ID.id_parity := by nonvac
+theorem nv_ID_id_even : hyp% CFT.ID.id_even := by nonvac
+theorem nv_MixingLevelEndpoint_mixing_selection_assembly : hyp% CFT.MixingLevelEndpoint.mixing_selection_assembly := by nonvac
+theorem nv_SchwLaplace_gauss_integral : hyp% CFT.SchwLaplace.gauss_integral := by nonvac
+theorem nv_SchwClassical_hamilton : hyp% CFT.SchwClassical.hamilton := by nonvac
 
 end CFT.NonemptyNew
