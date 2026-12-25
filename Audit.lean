@@ -420,6 +420,7 @@ import CFT.Quantum.MinisuperspaceBoundaryTerms
 import CFT.Quantum.MinisuperspaceEulerLagrange
 import CFT.Quantum.MinisuperspaceNeckAction
 import CFT.Quantum.MinisuperspaceVariation
+import CFT.Quantum.MixingSelection
 import CFT.Quantum.ModeTimeEvolution
 import CFT.Quantum.MomentumSpaceMetrics
 import CFT.Quantum.MonopoleDiracBase
@@ -7787,6 +7788,17 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Mini.L_N
 #print axioms CFT.Mini.L_a
 #print axioms CFT.Mini.L_b
+#print axioms CFT.Mixing.lap_Xd
+#print axioms CFT.Mixing.dT_sm
+#print axioms CFT.Mixing.casJ_eq
+#print axioms CFT.Mixing.vec_zero
+#print axioms CFT.Mixing.mult_iff
+#print axioms CFT.Mixing.schur_of
+#print axioms CFT.Mixing.dims
+#print axioms CFT.Mixing.yd_sm
+#print axioms CFT.Mixing.equivariant_scalar
+#print axioms CFT.Mixing.selection_rule
+#print axioms CFT.Mixing.helicity_disjoint
 #print axioms CFT.ModeEvolution.stableMode_hasDerivAt
 #print axioms CFT.ModeEvolution.stableMode_deriv_hasDerivAt
 #print axioms CFT.ModeEvolution.stableMode_secondDeriv
