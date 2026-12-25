@@ -236,6 +236,12 @@ def useMore (ps : Array MVarId) : TacticM Unit := do
     if let some h := hd then
       unless ← h.isAssigned do close h (← dataTac 1 0)
 
+/-- 計算の上限を、この手順だけの分として数え直す -/
+def limited (x : TacticM α) : TacticM α := do
+  let now ← IO.getNumHeartbeats
+  withTheReader Core.Context
+    (fun c => { c with initHeartbeats := now, maxHeartbeats := 20000 * 1000 }) x
+
 /-- 一つの仮定を証明する -/
 def prove (q : MVarId) : TacticM Unit := do
   let t := (← instantiateMVars (← q.getType)).consumeMData
@@ -253,7 +259,7 @@ def prove (q : MVarId) : TacticM Unit := do
     if n.getRoot == `CFT then return some n else return none
   for tac in ← propTacs hd do
     let st ← saveState
-    if ← tryCatchRuntimeEx (do Core.withCurrHeartbeats (close q tac); return true)
+    if ← tryCatchRuntimeEx (do limited (close q tac); return true)
         (fun _ => do st.restore; return false) then return
   throwError "stuck at {t}"
 
@@ -295,14 +301,14 @@ partial def solve (g : MVarId) : TacticM Bool := g.withContext do
     if ← attempt (fill s true true g) then return true
   return false
 
-/-- `solve` の短い版：下限・結合定数の関係・微分の仮定・等式を先に使い、六通りだけ試す -/
+/-- `solve` の短い版：下限・結合定数の関係・微分の仮定・等式を先に使い、七通りだけ試す -/
 partial def solve2 (g : MVarId) : TacticM Bool := g.withContext do
   let t := (← instantiateMVars (← g.getType)).consumeMData
   if t.isAppOfArity ``And 2 then
     let mut r := true
     for h in ← g.apply (mkConst ``And.intro) do r := (← solve2 h) && r
     return r
-  for s in [0, 1, 2, 7, 8, 5] do
+  for s in [0, 1, 2, 7, 8, 5, 3] do
     if ← attempt (fill s true true g) then return true
   return false
 
@@ -333,7 +339,7 @@ elab "#hyp_survey " Ts:ident* : command => do
                 try let _ ← Tactic.run m.mvarId! (do fill 0 true true (← getMainGoal))
                 catch e => why.modify (e.toMessageData :: ·)
               r.get)
-          (fun _ => return false)
+          (fun e => do why.modify (m!"OUT {e.toMessageData}" :: ·); return false)
         unless ok do bad := bad.push (← ppExpr l)
       if bad.isEmpty then logInfo m!"HS-OK {n} {ls.size}"
       else logInfo m!"HS-NG {n} {ls.size} ;; {Format.joinSep bad.toList " ;; "} @@ {← why.get}"

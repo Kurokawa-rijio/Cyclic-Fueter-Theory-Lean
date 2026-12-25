@@ -30,16 +30,15 @@ import CFT.Unification.StringAttractorDilaton
 namespace CFT.NonemptyRestB
 
 set_option format.width 100000
+set_option maxHeartbeats 0
 
 theorem nv_N1_center_pure_trivial : hyp% CFT.N1.center_pure_trivial := by nonvac2
+
+theorem nv_PatiSalamGeneration_color_centralizer : hyp% CFT.PatiSalamGeneration.color_centralizer := by nonvac2
 
 theorem nv_SpinorPatiSalam_intertwine : hyp% CFT.SpinorPatiSalam.intertwine := by nonvac2
 
 theorem nv_FixGauge_scal_pos_of_convex : hyp% CFT.FixGauge.scal_pos_of_convex := by nonvac2
-
-theorem nv_AssemblyVIIVIII_convex_no_massless_internal : hyp% CFT.AssemblyVIIVIII.convex_no_massless_internal := by nonvac2
-
-set_option maxHeartbeats 20000
 
 #hyp_survey CFT.VIStatic.static_S3_YM_impossible
 #hyp_survey CFT.SmoothBridge.static_S3_YM_impossible_smooth
@@ -58,12 +57,12 @@ set_option maxHeartbeats 20000
 #hyp_survey CFT.AssemblyVIIVIII.ellipsoid_cross_block_zero
 #hyp_survey CFT.PatiSalamGeneration.vii8_headline
 #hyp_survey CFT.PatiSalamGeneration.charge_generator_unique
-#hyp_survey CFT.PatiSalamGeneration.color_centralizer
 #hyp_survey CFT.PatiSalamGeneration.BL_unique
 #hyp_survey CFT.EllipsoidSymmetry.sphere_isometry_iff
 #hyp_survey CFT.Spinor16.weight_spaces
 #hyp_survey CFT.FixGauge.ellipsoid_II_pos
 #hyp_survey CFT.FixGauge.no_massless_internal
+#hyp_survey CFT.AssemblyVIIVIII.convex_no_massless_internal
 #hyp_survey CFT.EllipsoidDirac.vii8c_headline
 #hyp_survey CFT.EllipsoidDirac.vii8c_S9
 #hyp_survey CFT.EllipsoidDirac.lichnerowicz_bochner
