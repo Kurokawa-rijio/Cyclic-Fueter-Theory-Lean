@@ -150,7 +150,7 @@ theorem reproducing (b : ℝ) {s : ℝ} (hs : 0 ≤ s) (y : H) : P R (R.V b (R.T
     have c := ((ContinuousLinearMap.comp (B R 1) ((R.V u).comp ((B R 1).comp A))).integral_comp_comm (P_int R y))
     have i : Integrable fun v => (ContinuousLinearMap.comp (B R 1) ((R.V u).comp ((B R 1).comp A))) (B R 1 (R.V v (B R 1 y))) :=
       ContinuousLinearMap.integrable_comp _ (P_int R y)
-    have d := integral_inner i x
+    have d := integral_inner (𝕜 := ℂ) i x
     rw [c] at d
     exact d.symm
   have last : ∀ w, ∫ v, G w v = cf b s * inner x (B R 1 (R.V w (B R 1 y))) := fun w => by
