@@ -32,7 +32,7 @@ for f in sorted(glob.glob("CFT/**/*.lean", recursive=True)):
         if t:
             ex[t].append((f"{ns}.{m[2]}", m[3], m[5].strip()))
 
-rows, bad = [], []
+rows, bad, extra = [], [], {}
 for l in open("docs/CLAIM_STATUS_JA.md", encoding="utf-8"):
     if not re.match(HEAD, l):
         continue
@@ -47,6 +47,11 @@ for l in open("docs/CLAIM_STATUS_JA.md", encoding="utf-8"):
     miss = [t for t in names if t not in ex]
     bad += [(r[0], t) for t in miss]
     rows.append((r[0], names, miss))
+    for t in re.findall(r"[A-Za-z_][\w.'′₀-₉]*[\w'′]", l):
+        if "_" in t or "." in t:
+            c = t if t in full else (by[t][0] if len(by.get(t, [])) == 1 else None)
+            if c and c not in names and not re.search(r"\.Nonempty(?!YamabeNeck)|_nonempty$|_inconsistent$", c):
+                extra.setdefault(c, []).append(r[0])
 
 allt = {t for _, ns, _ in rows for t in ns}
 part = sorted(t for t in allt if t in ex and all(k != "hyp%" for _, k, _ in ex[t]))
@@ -63,6 +68,12 @@ for t in part:
 out += ["", "## 項目ごと", "", "| 項目 | 定理 → 例 |", "|---|---|"]
 for i, ns, miss in rows:
     out.append(f"| {i} | " + "<br>".join(f"`{t}` → " + (f"`{ex[t][0][0]}`" if t in ex else "**なし**") for t in ns) + " |")
+extra = {t: v for t, v in extra.items() if t not in allt}
+no = sorted(t for t in extra if t not in ex)
+out += ["", "## 本文にだけ名前が出る定理", "",
+        f"{len(extra)} 本のうち、例の証明があるもの {len(extra) - len(no)}。ないものは、差し替えた旧い定理と、仮定が両立しないことを台帳の本文に書いた旧い部品：", ""]
+out += [f"- `{t}`（{'、'.join(sorted(set(extra[t])))}）" for t in no]
+print("text only", len(extra), "without example", len(no), *no, sep="\n  ")
 open("docs/NONEMPTY_COVERAGE_JA.md", "w", encoding="utf-8").write("\n".join(out) + "\n")
 print("items", len(rows), "theorems", len(allt), "missing", len(bad))
 for b in bad:

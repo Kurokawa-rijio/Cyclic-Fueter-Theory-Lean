@@ -174,3 +174,18 @@
 | XV.26 | `CFT.CA.ca_constraint` → `CFT.NonemptyHandD.nv_CA_ca_constraint`<br>`CFT.CA.ca_turning` → `CFT.NonemptyD.nv_CA_ca_turning`<br>`CFT.CA.ca_neck_fixed` → `CFT.NonemptyD.nv_CA_ca_neck_fixed`<br>`CFT.CA.ca_soliton_deriv` → `CFT.NonemptyD.nv_CA_ca_soliton_deriv`<br>`CFT.CA.ca_soliton` → `CFT.NonemptyHandD.nv_CA_ca_soliton`<br>`CFT.CA.ca_collapse` → `CFT.NonemptyHandD.nv_CA_ca_collapse`<br>`CFT.ConstantArea.xv26_headline` → `CFT.NonemptyHandD.nv_ConstantArea_xv26_headline`<br>`CFT.ConstantArea.slice_constraint` → `CFT.NonemptyHandD.nv_ConstantArea_slice_constraint`<br>`CFT.ConstantArea.periodic_profile` → `CFT.NonemptyD.nv_ConstantArea_periodic_profile`<br>`CFT.ConstantArea.area_starts_shrinking` → `CFT.NonemptyHandF.nv_ConstantArea_area_starts_shrinking`<br>`CFT.ConstantArea.profile_data` → `CFT.NonemptyHandD.nv_ConstantArea_profile_data`<br>`CFT.ConstantArea.soliton_data` → `CFT.NonemptyD.nv_ConstantArea_soliton_data`<br>`CFT.ConstantArea.constant_area_only_neck` → `CFT.NonemptyHandF.nv_ConstantArea_constant_area_only_neck`<br>`CFT.ReducedAction.neck_alpha` → `CFT.NonemptyRestC.nv_ReducedAction_neck_alpha` |
 | XV.27 | `CFT.SC.sc_number` → `CFT.NonemptyD.nv_SC_sc_number`<br>`CFT.SC.sc_B_u` → `CFT.NonemptyD.nv_SC_sc_B_u`<br>`CFT.SC.sc_tau_v` → `CFT.NonemptyD.nv_SC_sc_tau_v`<br>`CFT.SC.sc_conservation` → `CFT.NonemptyD.nv_SC_sc_conservation`<br>`CFT.ClaimAssemblyXV19.xv27_fermion_number_conservation` → `CFT.NonemptyD.nv_ClaimAssemblyXV19_xv27_fermion_number_conservation`<br>`CFT.ClaimAssemblyXV19.xv27_dirac_constraint_propagation` → `CFT.NonemptyHandE.nv_ClaimAssemblyXV19_xv27_dirac_constraint_propagation`<br>`CFT.WgcCasimirDirac.xv27_tau_coefficient_unique` → `CFT.NonemptyHandD.nv_WgcCasimirDirac_xv27_tau_coefficient_unique`<br>`CFT.EYMD.xv27_headline` → `CFT.NonemptyHandF.nv_EYMD_xv27_headline`<br>`CFT.EYMD.reduction_iff` → `CFT.NonemptyHandE.nv_EYMD_reduction_iff`<br>`CFT.EYMD.xv27_neck_example` → `CFT.NonemptyD.nv_EYMD_xv27_neck_example`<br>`CFT.EYMD.weyl_alone_current` → `CFT.NonemptyHandD.nv_EYMD_weyl_alone_current`<br>`CFT.EYMD.current_variation` → `CFT.NonemptyD.nv_EYMD_current_variation` |
 | XV.28 | `CFT.SC.sc_cone` → `CFT.NonemptyD.nv_SC_sc_cone`<br>`CFT.SC.sc_cone_flat` → `CFT.NonemptyD.nv_SC_sc_cone_flat`<br>`CFT.SC.sc_temperature` → `CFT.NonemptyD.nv_SC_sc_temperature`<br>`CFT.SC.sc_second_law` → `CFT.NonemptyHandD.nv_SC_sc_second_law`<br>`CFT.ClaimAssemblyXV19.xv28_cone_coefficients` → `CFT.NonemptyHandD.nv_ClaimAssemblyXV19_xv28_cone_coefficients`<br>`CFT.ClaimAssemblyXV19.xv28_temperature_iff` → `CFT.NonemptyD.nv_ClaimAssemblyXV19_xv28_temperature_iff`<br>`CFT.ClaimAssemblyXV19.xv28_second_law_area` → `CFT.NonemptyHandD.nv_ClaimAssemblyXV19_xv28_second_law_area`<br>`CFT.XV28Assembly.xv28_thermodynamics_assembly` → `CFT.NonemptyHandD.nv_XV28Assembly_xv28_thermodynamics_assembly`<br>`CFT.XV28Assembly.xv28_smooth_period_unique` → `CFT.NonemptyD.nv_XV28Assembly_xv28_smooth_period_unique` |
+
+## 本文にだけ名前が出る定理
+
+189 本のうち、例の証明があるもの 179。ないものは、差し替えた旧い定理と、仮定が両立しないことを台帳の本文に書いた旧い部品：
+
+- `CFT.Assembly.headline_cylinder_family`（XIV.2）
+- `CFT.ClaimAssemblyX10B13.neck_temperature_acceleration_classification`（X.13）
+- `CFT.ClaimAssemblyXV.xv9_graviton_mode`（XV.9）
+- `CFT.DumbbellAssembly.collapse_before_half_period`（IV.5 (Z9-c)）
+- `CFT.IX10Reduction.spherical_reduction_density_phi`（IX.10）
+- `CFT.NeckDilatonKilling.neck_temperature_killing_classification`（X.13）
+- `CFT.NeckSelection.xv7_neck_unique_from_field_equations`（XV.7）
+- `CFT.NoKillingSpinorAssembly.no_killing_spinor_cap_assembly`（VIII.7 (Z44)）
+- `CFT.NonemptyYamabeNeck.neck_temperature_of_dilaton`（X.13）
+- `CFT.XV9Graviton.xv9_graviton_general_solution`（XV.9）
