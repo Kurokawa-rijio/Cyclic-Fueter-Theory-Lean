@@ -473,7 +473,7 @@ theorem lower_index_none {n : ℕ} (hn : 3 ≤ n) {c : ℂ} (hc : c = n ∨ c = 
 /-! ### 選択則 -/
 
 /-- 添字 2 個のなめらかな場の空間（定義） -/
-def SmT : Submodule ℂ T3 where
+noncomputable def SmT : Submodule ℂ T3 where
   carrier := {q | ∀ a b, Sm (q a b)}
   zero_mem' := fun _ _ => Sm.const 0
   add_mem' := fun h k a b => (h a b).add (k a b)
@@ -505,7 +505,7 @@ structure Equivariant (L : SmT →ₗ[ℂ] SmT) : Prop where
   hY : ∀ k q, L (yS k q) = yS k (L q)
 
 /-- V_c の元をなめらかな場とみる（定義） -/
-def inc (c : ℂ) : eigC c →ₗ[ℂ] SmT where
+noncomputable def inc (c : ℂ) : eigC c →ₗ[ℂ] SmT where
   toFun q := ⟨q.1, q.2.1.sm⟩
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
@@ -537,9 +537,16 @@ theorem equivariant_scalar {n : ℕ} (hn : 3 ≤ n) {c : ℂ} (hc : c = n ∨ c 
         show (L (inc c (t • v))).1 = t • (L (inc c v)).1
         rw [map_smul, map_smul]
         rfl) }
-  obtain ⟨μ, h⟩ := schur_of hd hN hf A (fun k v => Subtype.ext (congrArg Subtype.val (hL.hJ k (inc c v))))
-    (fun k v => Subtype.ext (congrArg Subtype.val (hL.hY k (inc c v))))
-  exact ⟨μ, fun q hq => Subtype.ext (congrArg Subtype.val (h ⟨q.1, hq⟩))⟩
+  obtain ⟨μ, h⟩ := schur_of hd hN hf A
+    (fun k v => by
+      have e : (L (jS k (inc c v))).1 = (jS k (L (inc c v))).1 := congrArg Subtype.val (hL.hJ k (inc c v))
+      exact Subtype.ext e)
+    (fun k v => by
+      have e : (L (yS k (inc c v))).1 = (yS k (L (inc c v))).1 := congrArg Subtype.val (hL.hY k (inc c v))
+      exact Subtype.ext e)
+  refine ⟨μ, fun q hq => ?_⟩
+  have e : (A ⟨q.1, hq⟩).1 = (μ • (⟨q.1, hq⟩ : eigC c)).1 := congrArg Subtype.val (h ⟨q.1, hq⟩)
+  exact Subtype.ext e
 
 /-- 種類：定理（重、混合の選択則）。(重力波, ゲージ場) の組 (q₀, q₁) に線形に作用し、回転と可換な作用素 (Σ_j L_0j q_j, Σ_j L_1j q_j) は、
     V_c（c = n または −n）の元の組の上で 2 × 2 の数の行列 M になる。どちらの成分も V_c に戻るので、混合はヘリシティ c ごと -/
