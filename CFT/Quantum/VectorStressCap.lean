@@ -72,7 +72,7 @@ theorem casimir_vector : Tendsto (fun ε : ℝ => zsum ε
       field_simp
     rw [hk _ hA, div_eq_div_iff hA (mul_ne_zero (by positivity) hA)]
     ring
-  rw [k]
+  rw [Pi.div_apply, k]
   ring
 
 /-! ### 2. エネルギー密度 -/

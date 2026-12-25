@@ -9,7 +9,7 @@ import CFT.Quantum.VectorStressCap
 
 open Real
 
-namespace CFT.ConformalTrace -- 再
+namespace CFT.ConformalTrace -- 再+
 
 open CFT.ScalarTraceAnomaly
 
