@@ -12884,6 +12884,9 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.DumbbellClock.direction_form
 #print axioms CFT.DumbbellClock.quad_dir
 #print axioms CFT.DumbbellClock.direction_iff_disc
+#print axioms CFT.DumbbellClock.disc_of_direction
+#print axioms CFT.DumbbellClock.clock_unique
+#print axioms CFT.DumbbellClock.flat_slice
 #print axioms CFT.DumbbellClock.xiii4b_headline
 #print axioms CFT.S2.match_N
 #print axioms CFT.S2.match_b

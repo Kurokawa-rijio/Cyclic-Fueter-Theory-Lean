@@ -7,7 +7,8 @@
   範囲：
   * 時間対称・W = r′ のとき Misner–Sharp の質量が m = (r/2)(1 − W²) であること、共形平坦が 2mr = ℓ²(1 − W²)² であること（Weyl 曲率の
     成分の式）、N = 2mr − ℓ²(1 − W²)² の輸送の式は、入力として使う（`CFT.DS` の部品）。
-  * W² = 1（r は平坦な側）と r = 0 は、円の方程式を導く段から除く。
+  * 共形平坦の式（Weyl の成分）と輸送の式は、EYM の場の方程式を使ったもの。
+  * (1) は 1 点での命題で、W² = 1 と r = 0 の点を除く。閉じた切り口では (6) がこの除外を外す。
 -/
 import CFT.Spherical.DumbbellClosedSlice
 import CFT.Spherical.DumbbellShapeConstraintC1
@@ -194,20 +195,136 @@ theorem direction_iff_disc {r W l : ℝ} (hr : r ≠ 0) (hW : 0 < 1 - W ^ 2) :
   rw [quad_dir (div_ne_zero (pow_ne_zero 2 hW.ne') hr)]
   exact CFT.DS.ds_slope_real r W l hr hW
 
+/-- 種類：定理（解の片方向、首の点 r_u = 0 も含む）。共形平坦で輸送の式の右辺が 0 なら、0 でない向き (r_u, W_u) があるのは円板の中だけ -/
+theorem disc_of_direction {r ru rv Om W Wu l : ℝ} (hr : r ≠ 0) (hO : Om ≠ 0) (hl : l ≠ 0) (hW : 0 < 1 - W ^ 2) (n : (ru, Wu) ≠ (0, 0))
+    (flat : 1 + 2 * ru * rv / Om = l ^ 2 * (1 - W ^ 2) ^ 2 / r ^ 2)
+    (h : 2 * ru * l ^ 2 * (1 - W ^ 2) ^ 2 / r + 4 * l ^ 2 * W * Wu * (1 - W ^ 2) - 4 * l ^ 2 * r * rv * Wu ^ 2 / Om = 0) :
+    r ^ 2 + l ^ 2 * W ^ 2 ≤ l ^ 2 := by
+  refine (direction_iff_disc hr hW).mp ⟨ru, Wu, n, ?_⟩
+  have q : (r ^ 2 - l ^ 2 * (1 - W ^ 2) ^ 2) / r = -r * (2 * ru * rv / Om) := by
+    have : 2 * ru * rv / Om = l ^ 2 * (1 - W ^ 2) ^ 2 / r ^ 2 - 1 := by linear_combination flat
+    rw [this]
+    field_simp
+    ring
+  refine mul_left_cancel₀ (mul_ne_zero two_ne_zero (pow_ne_zero 2 hl)) ?_
+  rw [q]
+  linear_combination ru * h
+
+/-! ### θ の一意性 -/
+
+/-- 種類：定理。同じ (r, r′) を与える二つの時計は 2π の整数倍だけ違う -/
+theorem clock_unique {l : ℝ} (hl : 0 < l) {θ₁ θ₂ : ℝ → ℝ} (h1 : IsClock θ₁) (h2 : IsClock θ₂)
+    (hr : ∀ x, l * cos (θ₁ (x / l)) = l * cos (θ₂ (x / l))) (hp : ∀ x, -sin (θ₁ (x / l)) = -sin (θ₂ (x / l))) :
+    ∃ n : ℤ, ∀ x, θ₂ x = θ₁ x + n * (2 * π) := by
+  have one : ∀ x, cos (θ₂ x - θ₁ x) = 1 := fun x => by
+    have a := hr (x * l)
+    have b := hp (x * l)
+    rw [mul_div_cancel_right₀ x hl.ne'] at a b
+    have a' := mul_left_cancel₀ hl.ne' a
+    have b' := neg_injective b
+    rw [Real.cos_sub, ← a', ← b']
+    linear_combination Real.sin_sq_add_cos_sq (θ₁ x)
+  have c : Continuous fun x => θ₂ x - θ₁ x := h2.continuous.sub h1.continuous
+  obtain ⟨n, hn⟩ := (Real.cos_eq_one_iff _).mp (one 0)
+  have key : ∀ x, ∀ m : ℤ, m * (2 * π) = θ₂ x - θ₁ x → m = n := fun x m hm => by
+    have pp := Real.pi_pos
+    by_contra ne
+    rcases lt_or_gt_of_ne ne with k | k
+    · have k' : (m : ℝ) + 1 ≤ n := by exact_mod_cast k
+      have k'' := mul_le_mul_of_nonneg_right k' (by linarith : (0 : ℝ) ≤ 2 * π)
+      obtain ⟨t, ht⟩ := mem_range_of_exists_le_of_exists_ge (c := π + m * (2 * π)) c ⟨x, by simp only; linarith⟩
+        ⟨0, by simp only; nlinarith⟩
+      have := one t
+      simp only at ht
+      rw [ht, Real.cos_add_int_mul_two_pi, Real.cos_pi] at this
+      linarith
+    · have k' : (n : ℝ) + 1 ≤ m := by exact_mod_cast k
+      have k'' := mul_le_mul_of_nonneg_right k' (by linarith : (0 : ℝ) ≤ 2 * π)
+      obtain ⟨t, ht⟩ := mem_range_of_exists_le_of_exists_ge (c := π + n * (2 * π)) c ⟨0, by simp only; linarith⟩
+        ⟨x, by simp only; nlinarith⟩
+      have := one t
+      simp only at ht
+      rw [ht, Real.cos_add_int_mul_two_pi, Real.cos_pi] at this
+      linarith
+  refine ⟨n, fun x => ?_⟩
+  obtain ⟨m, hm⟩ := (Real.cos_eq_one_iff _).mp (one x)
+  rw [← key x m hm]
+  linarith
+
+/-! ### 共形平坦から円の方程式へ（閉じた切り口） -/
+
+/-- 閉じた共形平坦な切り口（定義）：[0, S] の上の C¹ 級の面積半径で、両端で r = 0、内側で r > 0、W = r′ と質量 m = (r/2)(1 − r′²) について
+    内側の各点で 2mr = ℓ²(1 − r′²)² -/
+structure IsClosedFlatSlice (l S : ℝ) (r rp : ℝ → ℝ) : Prop where
+  pos : 0 < S
+  der : ∀ x ∈ Icc 0 S, HasDerivWithinAt r (rp x) (Icc 0 S) x
+  cont : ContinuousOn rp (Icc 0 S)
+  flat : ∀ x ∈ Ioo 0 S, 2 * (r x / 2 * (1 - rp x ^ 2)) * r x = l ^ 2 * (1 - rp x ^ 2) ^ 2
+  left : r 0 = 0
+  right : r S = 0
+  inner : ∀ x ∈ Ioo 0 S, 0 < r x
+
+/-- 種類：定理。閉じた共形平坦な切り口は円の方程式をみたす（W² ≠ 1 は仮定しない。W² ≡ 1 の枝は両端で r = 0 であることから落ちる） -/
+theorem flat_slice {l S : ℝ} {r rp : ℝ → ℝ} (hl : 0 < l) (h : IsClosedFlatSlice l S r rp) : IsClosedSlice l S r rp := by
+  have rc : ContinuousOn r (Icc 0 S) := fun x hx => (h.der x hx).continuousWithinAt
+  obtain ⟨c, hc, ec⟩ := exists_hasDerivAt_eq_zero h.pos rc (h.left.trans h.right.symm) fun x hx =>
+    (h.der x (Ioo_subset_Icc_self hx)).hasDerivAt (Icc_mem_nhds hx.1 hx.2)
+  set q : ℝ → ℝ := fun x => l ^ 2 * (1 - rp x ^ 2) / r x ^ 2
+  have r2 : ∀ x ∈ Ioo 0 S, r x ^ 2 ≠ 0 := fun x hx => pow_ne_zero 2 (h.inner x hx).ne'
+  have qc : ContinuousOn q (Ioo 0 S) :=
+    (continuousOn_const.mul (continuousOn_const.sub ((h.cont.mono Ioo_subset_Icc_self).pow 2))).div
+      ((rc.mono Ioo_subset_Icc_self).pow 2) r2
+  have two : ∀ x ∈ Ioo 0 S, q x = 0 ∨ q x = 1 := fun x hx => by
+    have f := h.flat x hx
+    have k : (1 - rp x ^ 2) * (r x ^ 2 - l ^ 2 * (1 - rp x ^ 2)) = 0 := by linear_combination f
+    rcases mul_eq_zero.mp k with a | a
+    · left
+      show l ^ 2 * (1 - rp x ^ 2) / r x ^ 2 = 0
+      rw [a, mul_zero, zero_div]
+    · right
+      show l ^ 2 * (1 - rp x ^ 2) / r x ^ 2 = 1
+      rw [div_eq_one_iff_eq (r2 x hx)]
+      linarith
+  have qone : q c = 1 := (two c hc).resolve_left fun z => by
+    have z' : l ^ 2 * (1 - rp c ^ 2) / r c ^ 2 = 0 := z
+    rw [ec, div_eq_zero_iff] at z'
+    rcases z' with z' | z'
+    · have : l ^ 2 = 0 := by linear_combination z'
+      exact pow_ne_zero 2 hl.ne' this
+    · exact r2 c hc z'
+  have all : ∀ x ∈ Ioo 0 S, q x = 1 := fun x hx => (two x hx).resolve_left fun z => by
+    obtain ⟨t, ht, e⟩ := isPreconnected_Ioo.intermediate_value hx hc qc (show (1 / 2 : ℝ) ∈ Icc (q x) (q c) by
+      rw [z, qone]
+      constructor <;> norm_num)
+    rcases two t ht with k | k <;> rw [k] at e <;> norm_num at e
+  have ci : EqOn (fun x => r x ^ 2 + l ^ 2 * rp x ^ 2) (fun _ => l ^ 2) (Ioo 0 S) := fun x hx => by
+    have a : l ^ 2 * (1 - rp x ^ 2) / r x ^ 2 = 1 := all x hx
+    rw [div_eq_one_iff_eq (r2 x hx)] at a
+    show r x ^ 2 + l ^ 2 * rp x ^ 2 = l ^ 2
+    linear_combination -a
+  have cl := ci.of_subset_closure ((rc.pow 2).add (continuousOn_const.mul (h.cont.pow 2))) continuousOn_const Ioo_subset_Icc_self
+    (closure_Ioo h.pos.ne).ge
+  exact ⟨h.pos, h.der, h.cont, cl, h.left, h.right, h.inner⟩
+
 /-! ### 見出し -/
 
 /-- 種類：見出し（XIII.4-B、ダンベルの形の定理）。ℓ > 0。
     (1) r ≠ 0、W² ≠ 1、m = (r/2)(1 − W²)（時間対称・W = r′）のとき、共形平坦 2mr = ℓ²(1 − W²)² ⇔ r² + ℓ²W² = ℓ²。
     (2) (r, ℓW) の平面で、帽子の時空 r = ℓcos η sin χ、W = cos χ は円板 r² + ℓ²W² ≤ ℓ² の中にあり、円の上にあるのは sin η = 0（時間対称な瞬間）か
         sin χ = 0（極）のときだけ。
-    (3) r² + ℓ²r′² = ℓ² の解は、2 回微分できる点で r′ = 0（首）か r″ = −r/ℓ²（帽子）。首 r = ℓ の各点には、そこで接する帽子がある（包絡線）。
-    (4) C¹ 解の全体：r = ℓcos θ(x/ℓ)、r′ = −sin θ(x/ℓ)、θ は時計（速さ 1 で進み、πℤ の所でだけ止まれる）。
-    (5) 時計 θ と、b_k + π ≤ b_{k+1} をみたす列 b : ℤ → [−∞, +∞]（恒等的に ±∞ でない）は、θ(x) ≤ kπ ⇔ x ≤ b_k で一対一。
-        k 番目の首は θ = kπ となる所 [b_{k−1} + π, b_k]。どんな首の長さの列 L_k ≥ 0（k ∈ ℤ）も実現される。
-    (6) 両端で r = 0、内側で r > 0 の閉じた切り口は、首の長さ L ≥ 0 ただ一つで決まり（帽子・首・帽子、全長 πℓ + L）、どの L ≥ 0 も実現される。
-        L > 0 なら C¹ で C² でない。
-    (7) 共形平坦な解のヌル方向では、N = 2mr − ℓ²(1 − W²)² の輸送の式の右辺が 0 ⇔ 向き (r_u, W_u) の二次式が 0。0 < 1 − W² のとき、
-        0 でない実の向きがある ⇔ r² + ℓ²W² ≤ ℓ²。円の上では判別式が 0 で、向きは重なる。首の点 (ℓ, 0) では r_u = 0 の向き -/
+    (3) r² + ℓ²r′² = ℓ² の解は、2 回微分できる点で r′ = 0（首）か r″ = −r/ℓ²（帽子）。首 r = ℓ の各点には、そこで接する帽子がある。
+        （包絡線：各点で族の一員に接する曲線、の意味で使う）
+    (4) 全直線の C¹ 解はすべて r = ℓcos θ(x/ℓ)、r′ = −sin θ(x/ℓ)、θ は時計（速さ 1 で進み、πℤ の所でだけ止まれる）。
+        同じ解を与える θ は 2π の整数倍だけ違う。全直線の解は r の符号が変わる（首は ℓ と −ℓ を交互にとる）。
+    (5) 時計 θ と、b_k + π ≤ b_{k+1} をみたす列 b : ℤ → [−∞, +∞]（全部が −∞ でも、全部が +∞ でもない。途中から ±∞ になるのは可で、
+        端の半直線の首にあたる）は、θ(x) ≤ kπ ⇔ x ≤ b_k で一対一。k 番目の首は [b_{k−1} + π, b_k]。長さの単位は ℓ（実際の長さは ℓ 倍）。
+        両方向に無限に続くどんな首の長さの列 L_k ≥ 0（k ∈ ℤ）も実現される。
+    (6) 両端で r = 0、内側で r > 0 の閉じた切り口：共形平坦（W = r′、m = (r/2)(1 − W²)、2mr = ℓ²(1 − W²)²）なら円の方程式をみたす
+        （W² ≠ 1 は仮定しない）。それは首の長さ L ≥ 0（実際の長さ）ただ一つで決まり（帽子・首・帽子、全長 πℓ + L）、どの L ≥ 0 も実現される。
+        L > 0 なら C¹ で C² でない（左のつなぎ目で r′ が微分できない）。S¹ × S² や半直線の切り口は含まない。
+    (7) ヌル方向（u 方向）。Σ_u は N = 2mr − ℓ²(1 − W²)² の輸送の式 N_u − (r_u/r)N = Σ_u の右辺で、N ≡ 0 なら Σ_u = 0。
+        共形平坦で r_u ≠ 0 のとき、Σ_u = 0 ⇔ 向き (r_u, W_u) の二次式が 0。0 < 1 − W² のとき、その二次式に 0 でない実の根がある ⇔ r² + ℓ²W² ≤ ℓ²。
+        解については、Σ_u = 0 で (r_u, W_u) ≠ 0 なら円板の中（r_u = 0 も含む）。円の上では判別式が 0 で、根は重なる -/
 theorem xiii4b_headline (l : ℝ) (hl : 0 < l) :
     (∀ r W m : ℝ, r ≠ 0 → 1 - W ^ 2 ≠ 0 → m = r / 2 * (1 - W ^ 2) →
       (2 * m * r = l ^ 2 * (1 - W ^ 2) ^ 2 ↔ r ^ 2 + l ^ 2 * W ^ 2 = l ^ 2)) ∧
@@ -216,12 +333,15 @@ theorem xiii4b_headline (l : ℝ) (hl : 0 < l) :
     ((∀ (r r' : ℝ → ℝ) (x r'' : ℝ), (∀ y, r y ^ 2 + l ^ 2 * r' y ^ 2 = l ^ 2) → HasDerivAt r (r' x) x → HasDerivAt r' r'' x →
         r' x = 0 ∨ r'' = -(r x) / l ^ 2) ∧
       ∀ x : ℝ, ∃ a : ℝ, l * sin ((x - a) / l) = l ∧ HasDerivAt (fun y => l * sin ((y - a) / l)) 0 x) ∧
-    (∀ r rp : ℝ → ℝ, IsC1Solution l r rp ↔ ∃ θ, IsClock θ ∧ ∀ x, r x = l * cos (θ (x / l)) ∧ rp x = -sin (θ (x / l))) ∧
+    ((∀ r rp : ℝ → ℝ, IsC1Solution l r rp ↔ ∃ θ, IsClock θ ∧ ∀ x, r x = l * cos (θ (x / l)) ∧ rp x = -sin (θ (x / l))) ∧
+      ∀ θ₁ θ₂, IsClock θ₁ → IsClock θ₂ → (∀ x, l * cos (θ₁ (x / l)) = l * cos (θ₂ (x / l))) →
+        (∀ x, -sin (θ₁ (x / l)) = -sin (θ₂ (x / l))) → ∃ n : ℤ, ∀ x, θ₂ x = θ₁ x + n * (2 * π)) ∧
     ((∀ θ, IsClock θ → ∃! b, Adm b ∧ Follows b θ) ∧ (∀ b, Adm b → ∃! θ, IsClock θ ∧ Follows b θ) ∧
       (∀ b θ, IsClock θ → Follows b θ → ∀ (k : ℤ) (x : ℝ),
         (θ x = k * π ↔ b (k - 1) + ((π : ℝ) : EReal) ≤ (x : EReal) ∧ (x : EReal) ≤ b k)) ∧
       ∀ L : ℤ → ℝ, (∀ k, 0 ≤ L k) → ∃ b : ℤ → ℝ, Adm (fun k => ((b k : ℝ) : EReal)) ∧ ∀ k, b k - (b (k - 1) + π) = L k) ∧
-    ((∀ (S : ℝ) (r rp : ℝ → ℝ), IsClosedSlice l S r rp → ∃! L, 0 ≤ L ∧ S = π * l + L ∧ IsCapNeckCap l L r) ∧
+    ((∀ (S : ℝ) (r rp : ℝ → ℝ), IsClosedFlatSlice l S r rp → IsClosedSlice l S r rp) ∧
+      (∀ (S : ℝ) (r rp : ℝ → ℝ), IsClosedSlice l S r rp → ∃! L, 0 ≤ L ∧ S = π * l + L ∧ IsCapNeckCap l L r) ∧
       (∀ L : ℝ, 0 ≤ L → ∃ r rp : ℝ → ℝ, IsClosedSlice l (π * l + L) r rp ∧ IsCapNeckCap l L r) ∧
       ∀ (S L : ℝ) (r rp : ℝ → ℝ), IsClosedSlice l S r rp → 0 < L → S = π * l + L → IsCapNeckCap l L r →
         ¬DifferentiableAt ℝ rp (π * l / 2)) ∧
@@ -231,15 +351,20 @@ theorem xiii4b_headline (l : ℝ) (hl : 0 < l) :
       (∀ r W : ℝ, r ≠ 0 → 0 < 1 - W ^ 2 →
         ((∃ p s : ℝ, (p, s) ≠ (0, 0) ∧ (r ^ 2 - l ^ 2 * (1 - W ^ 2) ^ 2) / r * s ^ 2 + 2 * W * (1 - W ^ 2) * (s * p)
           + (1 - W ^ 2) ^ 2 / r * p ^ 2 = 0) ↔ r ^ 2 + l ^ 2 * W ^ 2 ≤ l ^ 2)) ∧
+      (∀ r ru rv Om W Wu : ℝ, r ≠ 0 → Om ≠ 0 → 0 < 1 - W ^ 2 → (ru, Wu) ≠ (0, 0) →
+        1 + 2 * ru * rv / Om = l ^ 2 * (1 - W ^ 2) ^ 2 / r ^ 2 →
+        2 * ru * l ^ 2 * (1 - W ^ 2) ^ 2 / r + 4 * l ^ 2 * W * Wu * (1 - W ^ 2) - 4 * l ^ 2 * r * rv * Wu ^ 2 / Om = 0 →
+        r ^ 2 + l ^ 2 * W ^ 2 ≤ l ^ 2) ∧
       ∀ r W : ℝ, r ≠ 0 → r ^ 2 + l ^ 2 * W ^ 2 = l ^ 2 →
         (2 * W * (1 - W ^ 2)) ^ 2 - 4 * ((1 - W ^ 2) ^ 2 / r) * ((r ^ 2 - l ^ 2 * (1 - W ^ 2) ^ 2) / r) = 0) := by
   refine ⟨fun r W m hr hW hm => ⟨CFT.DumbbellC1.circle_of_constraint_flat r W l m hr hW hm, CFT.DumbbellC1.flat_of_circle r W l m hm⟩,
     fun η χ => ?_, ⟨fun r r' x r'' h d d' => CFT.DS.ds_branch hl.ne' h d d', fun x => ⟨x - π * l / 2, ?_⟩⟩,
-    fun r rp => solution_iff_clock hl,
+    ⟨fun r rp => solution_iff_clock hl, fun θ₁ θ₂ h1 h2 hr hp => clock_unique hl h1 h2 hr hp⟩,
     ⟨fun θ h => clock_to_seq h, fun b h => seq_to_clock h, fun b θ c f k x => neck_iff c f k x,
       fun L h => ⟨times L, necks_realized h⟩⟩,
-    ⟨fun S r rp h => closed_slice hl h, fun L h => ⟨_, _, slice_exists hl h⟩, fun S L r rp h hL hS f => not_c2 hl h hL hS f⟩,
-    ⟨fun r ru rv Om W Wu hr hO hu f => direction_form hr hO hl.ne' hu f, fun r W hr hW => direction_iff_disc hr hW, fun r W hr e => ?_⟩⟩
+    ⟨fun S r rp h => flat_slice hl h, fun S r rp h => closed_slice hl h, fun L h => ⟨_, _, slice_exists hl h⟩, fun S L r rp h hL hS f => not_c2 hl h hL hS f⟩,
+    ⟨fun r ru rv Om W Wu hr hO hu f => direction_form hr hO hl.ne' hu f, fun r W hr hW => direction_iff_disc hr hW,
+      fun r ru rv Om W Wu hr hO hW n f h => disc_of_direction hr hO hl.ne' hW n f h, fun r W hr e => ?_⟩⟩
   · have e := CFT.DS.ds_cap_disc l η χ
     have n : 0 ≤ l ^ 2 * sin η ^ 2 * sin χ ^ 2 := by positivity
     refine ⟨by linarith, ⟨fun q => ?_, fun q => ?_⟩⟩
