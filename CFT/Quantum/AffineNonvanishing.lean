@@ -44,8 +44,12 @@ noncomputable def twist (μ : ℝ) : Rep H where
   T_le := R.T_le
   T_cont := R.T_cont
   T_lim := R.T_lim
-  V_zero := by rw [ph_zero, one_smul, R.V_zero]
-  V_add := fun u v => by rw [ph_add, R.V_add, smul_mul_smul_comm]
+  V_zero := by
+    show ph μ 0 • R.V 0 = 1
+    rw [ph_zero, one_smul, R.V_zero]
+  V_add := fun u v => by
+    show ph μ (u + v) • R.V (u + v) = (ph μ u • R.V u) * (ph μ v • R.V v)
+    rw [ph_add, R.V_add, smul_mul_smul_comm]
   V_norm := fun u x => by
     show ‖ph μ u • R.V u x‖ = ‖x‖
     rw [norm_smul, ph_norm, one_mul, R.V_norm]
