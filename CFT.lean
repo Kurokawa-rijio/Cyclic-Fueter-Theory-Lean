@@ -108,6 +108,7 @@ import CFT.Foundations.HeadlineAssemblySeamCylinderQuantum
 import CFT.Foundations.HeadlineAssemblyYangMillsMassBackreaction
 import CFT.Foundations.HilbertSchmidtOp
 import CFT.Foundations.HypothesisType
+import CFT.Foundations.HypothesisTypeBranch
 import CFT.Foundations.InvariantInnerProductUniqueness
 import CFT.Foundations.LichnerowiczIndexZero
 import CFT.Foundations.LinearCharacteristicStability
@@ -440,6 +441,7 @@ import CFT.Quantum.NeckFieldSelection
 import CFT.Quantum.NeckGeometricOptics
 import CFT.Quantum.NeckInvariantConfiguration
 import CFT.Quantum.NeckKillingFields
+import CFT.Quantum.NeckKillingSigns
 import CFT.Quantum.NeckLinearModes
 import CFT.Quantum.NeckModeEnergy
 import CFT.Quantum.NeckOpticsRays
@@ -1081,6 +1083,8 @@ import CFT.Unification.NonemptyRestA
 import CFT.Unification.NonemptyRestB
 import CFT.Unification.NonemptyRestC
 import CFT.Unification.NonemptyRestD
+import CFT.Unification.NonemptySuperposition
+import CFT.Unification.NonemptyText
 import CFT.Unification.NonemptyYamabeNeckAssembly
 import CFT.Unification.PatiSalamChargeUnique
 import CFT.Unification.PatiSalamEmbeddingNeckBridges

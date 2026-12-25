@@ -263,7 +263,8 @@ theorem nv_Superposition_no_superposition : hyp% CFT.Superposition.no_superposit
 theorem nv_Superposition_forced_relations : hypExcept% CFT.Superposition.forced_relations 8 := by
   exact ⟨1, 1, 1, one_ne_zero, one_ne_zero, one_ne_zero, fun _ => 0, U0, U0_open, U0_sub, fun _ _ => differentiableAt_const _, U0_ne, 1 / 2, 3 / 2, U0_mem, CFT.HypothesisType.sin_half_pos.ne', cos_th, trivial⟩
 
-/-- 8 番目の仮定（Einstein–YM の方程式）を外した残りをみたす例 -/
+/-- 8 番目の仮定を外した残りをみたす例。枝 (2) では Einstein–YM の方程式、枝 (3) では Ω ≠ 0 が外れる。
+    枝ごとに見た形は `CFT.NonemptySuperposition.superposition_nonempty` -/
 theorem nv_Superposition_xiv8_superposition_headline : hypExcept% CFT.Superposition.xiv8_superposition_headline 8 := by
   nonvac_split
   · exact ⟨1, 1, 1, one_ne_zero, one_ne_zero, one_ne_zero, fun _ => 0, U0, U0_open, U0_sub, fun _ _ => differentiableAt_const _, U0_ne, 1 / 2, 3 / 2, U0_mem, trivial⟩

@@ -111,6 +111,7 @@ import CFT.Foundations.HeadlineAssemblySeamCylinderQuantum
 import CFT.Foundations.HeadlineAssemblyYangMillsMassBackreaction
 import CFT.Foundations.HilbertSchmidtOp
 import CFT.Foundations.HypothesisType
+import CFT.Foundations.HypothesisTypeBranch
 import CFT.Foundations.InvariantInnerProductUniqueness
 import CFT.Foundations.LichnerowiczIndexZero
 import CFT.Foundations.LinearCharacteristicStability
@@ -443,6 +444,7 @@ import CFT.Quantum.NeckFieldSelection
 import CFT.Quantum.NeckGeometricOptics
 import CFT.Quantum.NeckInvariantConfiguration
 import CFT.Quantum.NeckKillingFields
+import CFT.Quantum.NeckKillingSigns
 import CFT.Quantum.NeckLinearModes
 import CFT.Quantum.NeckModeEnergy
 import CFT.Quantum.NeckOpticsRays
@@ -1084,6 +1086,8 @@ import CFT.Unification.NonemptyRestA
 import CFT.Unification.NonemptyRestB
 import CFT.Unification.NonemptyRestC
 import CFT.Unification.NonemptyRestD
+import CFT.Unification.NonemptySuperposition
+import CFT.Unification.NonemptyText
 import CFT.Unification.NonemptyYamabeNeckAssembly
 import CFT.Unification.PatiSalamChargeUnique
 import CFT.Unification.PatiSalamEmbeddingNeckBridges
@@ -6209,6 +6213,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.S3Op.massless_dirac_iff
 #print axioms CFT.CylinderNoStatic.no_static_cylinder
 #print axioms CFT.CylinderNoStatic.no_static_nonempty
+#print axioms CFT.CylinderNoStatic.cylinder_family
+#print axioms CFT.CylinderNoStatic.cylinder_family_nonempty
 #print axioms CFT.DiracDecisionConsequences.chiral_angle_unique_mod_pi
 #print axioms CFT.DiracDecisionConsequences.thetaPhase_ne_zero_all_chiral
 #print axioms CFT.DiracDecisionConsequences.thetaPhase_periodic
@@ -8246,6 +8252,9 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NeckIsometry.system_imp_span
 #print axioms CFT.NeckIsometry.span_imp_system
 #print axioms CFT.NeckIsometry.killing_iff_span
+#print axioms CFT.NeckKillingSigns.neck_killing_signs
+#print axioms CFT.NeckKillingSigns.phi_zero
+#print axioms CFT.NeckKillingSigns.killing_signs_nonempty
 #print axioms CFT.Residual.even_deriv
 #print axioms CFT.Residual.neck_linearized
 #print axioms CFT.Residual.kk_sq
@@ -17091,6 +17100,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonemptyRestD.nv_FER_fer_zero_mode_cap
 #print axioms CFT.NonemptyRestD.nv_ClaimAssemblyXV19_xv21_cap_partner_tower
 #print axioms CFT.NonemptyRestD.nv_CapDiracPartner_cap_partner_free
+#print axioms CFT.NonemptySuperposition.superposition_nonempty
 #print axioms CFT.NonemptyYamabeNeck.nonempty_color_explicit_witness
 #print axioms CFT.NonemptyYamabeNeck.nonempty_slice_explicit_witness
 #print axioms CFT.NonemptyYamabeNeck.yamabe_nat_degree_classification
