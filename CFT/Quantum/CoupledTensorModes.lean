@@ -28,8 +28,8 @@ section natural
 
 variable {J : ℂ → Jet ℂ} {K : Jet ℂ[ε]} {B : ℂ → GJet ℂ} {L : GJet ℂ[ε]}
 
-theorem J1_fl (h : JJ J K) (b : JG B L) (i a κ : Fin 4) : J1 (fun t => fl (J t) (B t) i a κ) (fl K L i a κ) := by
-  unfold fl
+theorem J1_fl (h : JJ J K) (b : JG B L) (i a κ : Fin 4) : J1 (fun t => FrameEin.fl (J t) (B t) i a κ) (FrameEin.fl K L i a κ) := by
+  unfold FrameEin.fl
   exact J1.sum fun l => (h.gi κ l).mul (J1_fs b i a l)
 
 theorem J1_fsq (h : JJ J K) (b : JG B L) : J1 (fun t => fsq (J t) (B t)) (fsq K L) := by
@@ -213,6 +213,102 @@ theorem coupled_equations {c κ : ℂ} (hq : q ∈ eigC c) (hne : ∃ a b p, q a
     refine Fin.cases (D0 _ 0 p (Or.inr rfl)) (fun b => ?_) ν
     exact (Dab a b p).congr_deriv (by rw [e2, mul_zero, zero_mul])
 
+/-- 種類：定理（重、背景の方程式）。U = Ω² のとき、背景の Einstein 方程式 G = κT（全成分）⇔
+    Ω″ = −Ω かつ Ω′² + Ω² = (κ/2)(f′² + (1 − f²)²)。`UniformEYM.uniform_eym_iff` の Einstein の部分と同じ形で、ℓ² = κ/2 -/
+theorem background_iff {κ : ℂ} {O O1 O2 : ℝ → ℂ} (H : IsTT q) {η : ℝ} (hO : ∀ᶠ s in nhds η, HasDerivAt O (O1 s) s)
+    (hO1 : HasDerivAt O1 (O2 η) η) (hη : O η ≠ 0) (hh : ∀ᶠ s in nhds η, HasDerivAt h (h1 s) s) (hh1 : HasDerivAt h1 (h2 η) η)
+    (hf : ∀ᶠ s in nhds η, HasDerivAt f (f1 s) s) (hf1 : HasDerivAt f1 (f2 η) η)
+    (hp : ∀ᶠ s in nhds η, HasDerivAt φ (φ1 s) s) (hp1 : HasDerivAt φ1 (φ2 η) η) :
+    BackgroundE κ (fun s => O s * O s) h f φ q η ↔
+      O2 η = -O η ∧ O1 η ^ 2 + O η ^ 2 = κ / 2 * (f1 η ^ 2 + (1 - f η ^ 2) ^ 2) := by
+  have ha : ∀ᶠ s in nhds η, HasDerivAt (fun s => -(1 + f s)) (-(f1 s)) s := hf.mono fun s k => (k.const_add 1).neg
+  have ha1 : HasDerivAt (fun s => -(f1 s)) ((fun s => -(f2 s)) η) η := hf1.neg
+  have hU : ∀ᶠ s in nhds η, HasDerivAt (fun s => O s * O s) (O1 s * O s + O s * O1 s) s := hO.mono fun s k => k.mul k
+  have hU1 : HasDerivAt (fun s => O1 s * O s + O s * O1 s)
+      ((fun s => O2 s * O s + O1 s * O1 s + (O1 s * O1 s + O s * O2 s)) η) η :=
+    (hO1.mul hO.self_of_nhds).add (hO.self_of_nhds.mul hO1)
+  have hη2 : O η * O η ≠ 0 := mul_ne_zero hη hη
+  have T := fun p μ ν => (tmT_deriv (al2 := fun s => -(f2 s)) H hU hU1 hh hh1 hη2 ha ha1 hp hp1 p μ ν).1
+  have E := fun p μ ν => (einT_deriv H hU hU1 hh hh1 hη2 p μ ν).1
+  have m00 : ((mm 0 0 : ℤ) : ℂ) = -1 := by rw [show mm 0 0 = -1 from by decide]; norm_num
+  have m11 : ((mm 1 1 : ℤ) : ℂ) = 1 := by rw [show mm 1 1 = 1 from by decide]; norm_num
+  have ui : O η * (O η)⁻¹ = 1 := mul_inv_cancel₀ hη
+  -- 00 成分と空間成分の式
+  let S := f1 η ^ 2 + (1 - f η ^ 2) ^ 2
+  have a0 : bgc (O η * O η) (O η * O η)⁻¹ (O1 η * O η + O η * O1 η) (O2 η * O η + O1 η * O1 η + (O1 η * O1 η + O η * O2 η)) (1 / 2) 0
+      - κ * tb (O η * O η)⁻¹ (-(f1 η)) ((1 + -(1 + f η)) * (1 + -(1 + f η)) - 1) 0
+      = -3 * ((O η)⁻¹ * (O η)⁻¹) * (O1 η ^ 2 + O η ^ 2 - κ / 2 * S) := by
+    show -(3 + 3 * (O1 η * O η + O η * O1 η) * (O1 η * O η + O η * O1 η) * (O η * O η)⁻¹ * (O η * O η)⁻¹ * (1 / 2) * (1 / 2))
+      - κ * (-(3 * (1 / 2) * (O η * O η)⁻¹) * (-(f1 η) * -(f1 η) + ((1 + -(1 + f η)) * (1 + -(1 + f η)) - 1)
+        * ((1 + -(1 + f η)) * (1 + -(1 + f η)) - 1))) = _
+    rw [mul_inv]
+    linear_combination (-3 * O1 η ^ 2 * (O η)⁻¹ ^ 2 * (O η * (O η)⁻¹ + 1) - 0 + 3 * (O η * (O η)⁻¹ + 1)) * ui
+  have as : ∀ a : Fin 3,
+      bgc (O η * O η) (O η * O η)⁻¹ (O1 η * O η + O η * O1 η) (O2 η * O η + O1 η * O1 η + (O1 η * O1 η + O η * O2 η)) (1 / 2) a.succ
+      - κ * tb (O η * O η)⁻¹ (-(f1 η)) ((1 + -(1 + f η)) * (1 + -(1 + f η)) - 1) a.succ
+      = ((O η)⁻¹ * (O η)⁻¹) * ((O1 η ^ 2 + O η ^ 2 - κ / 2 * S) - 2 * O η * (O2 η + O η)) := by
+    intro a
+    have k : (3 * (O1 η * O η + O η * O1 η) * (O1 η * O η + O η * O1 η) * (O η * O η)⁻¹ * (O η * O η)⁻¹ * (O η * O η)⁻¹ * (1 / 2) * (1 / 2)
+        - (O2 η * O η + O1 η * O1 η + (O1 η * O1 η + O η * O2 η)) * (O η * O η)⁻¹ * (O η * O η)⁻¹ - (O η * O η)⁻¹) * (O η * O η)
+        - κ * (1 / 2 * (O η * O η)⁻¹ * (-(f1 η) * -(f1 η) + ((1 + -(1 + f η)) * (1 + -(1 + f η)) - 1)
+          * ((1 + -(1 + f η)) * (1 + -(1 + f η)) - 1)))
+        = ((O η)⁻¹ * (O η)⁻¹) * ((O1 η ^ 2 + O η ^ 2 - κ / 2 * S) - 2 * O η * (O2 η + O η)) := by
+      show _ = ((O η)⁻¹ * (O η)⁻¹) * ((O1 η ^ 2 + O η ^ 2 - κ / 2 * (f1 η ^ 2 + (1 - f η ^ 2) ^ 2)) - 2 * O η * (O2 η + O η))
+      field_simp
+      ring
+    rcases fin3 a with rfl | rfl | rfl <;> exact k
+  have i0 : (O η)⁻¹ * (O η)⁻¹ ≠ 0 := mul_ne_zero (inv_ne_zero hη) (inv_ne_zero hη)
+  constructor
+  · intro K
+    have k0 := K 0 0 1
+    have k1 := K 1 1 1
+    rw [E, T, m00] at k0
+    rw [E, T, m11] at k1
+    have x : O1 η ^ 2 + O η ^ 2 - κ / 2 * S = 0 := by
+      have y : -3 * ((O η)⁻¹ * (O η)⁻¹) * (O1 η ^ 2 + O η ^ 2 - κ / 2 * S) = 0 := by
+        rw [← a0]
+        linear_combination -k0
+      exact (mul_eq_zero.mp y).resolve_left (mul_ne_zero (by norm_num) i0)
+    have y : ((O η)⁻¹ * (O η)⁻¹) * ((O1 η ^ 2 + O η ^ 2 - κ / 2 * S) - 2 * O η * (O2 η + O η)) = 0 := by
+      rw [← as 0]
+      have k1' : (1 : ℂ) * bgc (O η * O η) (O η * O η)⁻¹ (O1 η * O η + O η * O1 η)
+          (O2 η * O η + O1 η * O1 η + (O1 η * O1 η + O η * O2 η)) (1 / 2) (Fin.succ 0)
+          = κ * (1 * tb (O η * O η)⁻¹ (-(f1 η)) ((1 + -(1 + f η)) * (1 + -(1 + f η)) - 1) (Fin.succ 0)) := k1
+      linear_combination k1'
+    have z := (mul_eq_zero.mp y).resolve_left i0
+    rw [x, zero_sub, neg_eq_zero] at z
+    have w := (mul_eq_zero.mp z).resolve_left (mul_ne_zero two_ne_zero hη)
+    exact ⟨eq_neg_of_add_eq_zero_left w, sub_eq_zero.mp x⟩
+  · rintro ⟨e1, e2⟩ μ ν p
+    rw [E, T]
+    have x : O1 η ^ 2 + O η ^ 2 - κ / 2 * S = 0 := sub_eq_zero.mpr e2
+    have w : ∀ μ : Fin 4, bgc (O η * O η) (O η * O η)⁻¹ (O1 η * O η + O η * O1 η)
+        (O2 η * O η + O1 η * O1 η + (O1 η * O1 η + O η * O2 η)) (1 / 2) μ
+        - κ * tb (O η * O η)⁻¹ (-(f1 η)) ((1 + -(1 + f η)) * (1 + -(1 + f η)) - 1) μ = 0 := fun μ => by
+      refine Fin.cases ?_ (fun a => ?_) μ
+      · rw [a0, x, mul_zero]
+      · rw [as a, x, e1]
+        ring
+    linear_combination (mm μ ν : ℂ) * w μ
+
+/-- 種類：定理（帽子の例）。f = 0、Ω = ℓcos η、κ = 2ℓ² は、cos η ≠ 0 のすべての時刻で背景の方程式をみたす -/
+theorem cap_background {l : ℝ} (hl : l ≠ 0) (H : IsTT q) {η : ℝ} (hc : Real.cos η ≠ 0)
+    (hh : ∀ᶠ s in nhds η, HasDerivAt h (h1 s) s) (hh1 : HasDerivAt h1 (h2 η) η)
+    (hp : ∀ᶠ s in nhds η, HasDerivAt φ (φ1 s) s) (hp1 : HasDerivAt φ1 (φ2 η) η) :
+    BackgroundE (2 * (l : ℂ) ^ 2) (fun s => ((l * Real.cos s : ℝ) : ℂ) * ((l * Real.cos s : ℝ) : ℂ)) h (fun _ => 0) φ q η := by
+  refine (background_iff (O := fun s => ((l * Real.cos s : ℝ) : ℂ)) (O1 := fun s => ((l * -Real.sin s : ℝ) : ℂ))
+    (O2 := fun s => ((l * -Real.cos s : ℝ) : ℂ)) (f := fun _ => 0) (f1 := fun _ => 0) (f2 := fun _ => 0) H
+    (Filter.Eventually.of_forall fun s => ((Real.hasDerivAt_cos s).const_mul l).ofReal_comp)
+    (((Real.hasDerivAt_sin η).neg.const_mul l).ofReal_comp) (Complex.ofReal_ne_zero.mpr (mul_ne_zero hl hc)) hh hh1
+    (Filter.Eventually.of_forall fun s => hasDerivAt_const s 0) (hasDerivAt_const η 0) hp hp1).mpr ⟨?_, ?_⟩
+  · push_cast
+    ring
+  · have k : ((l * -Real.sin η) ^ 2 + (l * Real.cos η) ^ 2 : ℝ) = l ^ 2 := by
+      linear_combination l ^ 2 * Real.sin_sq_add_cos_sq η
+    have k' := congrArg (fun x : ℝ => (x : ℂ)) k
+    push_cast at k' ⊢
+    linear_combination k'
+
 end main
 
 /-! ### 左右の対称性 -/
@@ -248,6 +344,72 @@ theorem helicity_split (n f : ℂ) (hn : n ≠ 0) :
     exact (mul_eq_zero.mp k).resolve_left (mul_ne_zero (by norm_num) hn)
   · rintro rfl
     ring
+
+/-- 種類：定理。連立の全体が左右対称（任意の (h, φ) について、c の式と、φ → −φ とした −c の式が符号を除いて一致）⇔ f = f′ = f″ = 0 -/
+theorem symmetric_iff (c x y f f1 f2 : ℂ) (hc : c ≠ 0) :
+    (∀ h h1 h2 φ φ1 φ2 : ℂ, eqφ (-c) f f1 f2 h h1 (-φ) (-φ2) = -eqφ c f f1 f2 h h1 φ φ2 ∧
+      eqh (-c) x y f f1 h h1 h2 (-φ) (-φ1) = eqh c x y f f1 h h1 h2 φ φ1) ↔ f = 0 ∧ f1 = 0 ∧ f2 = 0 := by
+  constructor
+  · intro K
+    have k1 := (K 0 0 0 1 0 0).1
+    have k2 := (K 0 1 0 0 0 0).1
+    have k3 := (K 1 0 0 0 0 0).1
+    unfold eqφ at k1 k2 k3
+    have f0 : f = 0 := by
+      have e : (4 * c) * f = 0 := by linear_combination k1
+      exact (mul_eq_zero.mp e).resolve_left (mul_ne_zero (by norm_num) hc)
+    rw [f0] at k2 k3
+    exact ⟨f0, by linear_combination (1 / 2 : ℂ) * k2, by linear_combination (1 / 2 : ℂ) * k3⟩
+  · rintro ⟨rfl, rfl, rfl⟩ h h1 h2 φ φ1 φ2
+    unfold eqφ eqh
+    constructor <;> ring
+
+/-- 種類：定理。真空 f = ±1（f′ = f″ = 0、K = 0）では二つの式は分かれ、重力波の式は c の符号によらない：
+    φ″ + (c + f)²φ = 0、h″ + xh′ + (c² − 1)h = 0。f ≠ 0 でも、重力波そのものには左右の差は出ない -/
+theorem vacuum_decouples (c x y f h h1 h2 φ φ1 φ2 : ℂ) (hf : f ^ 2 = 1) :
+    eqφ c f 0 0 h h1 φ φ2 = φ2 + (c + f) ^ 2 * φ ∧ eqh c x y f 0 h h1 h2 φ φ1 = h2 + x * h1 + (c ^ 2 - 1) * h := by
+  unfold eqφ eqh
+  constructor
+  · linear_combination (-φ + (c + f) * h) * hf
+  · linear_combination (y * (2 * (c + f) * φ + (f ^ 2 - 1) * h)) * hf
+
+/-- 種類：定理（帽子での対称な形、結合の強さ）。帽子 f = 0、U = ℓ²a²、a = cos η、κ = 2ℓ²（x = 2a′/a、y = 4/a²）で、
+    μ = ah/s、s² = 8 とおくと φ″ + (c² + 1)φ = bμ、μ″ + (c² + 4/a²)μ = bφ、b = sc/a = 2√2 c/cos η。g にも G にもよらない。
+    μ2 は a″ = −a のときの (ah/s)″ -/
+theorem cap_normal_form (c a a1 h h1 h2 φ φ1 φ2 s : ℂ) (ha : a ≠ 0) (hs : s ^ 2 = 8) :
+    let μ := a * h / s
+    let μ2 := (-a * h + 2 * a1 * h1 + a * h2) / s
+    (eqφ c 0 0 0 h h1 φ φ2 = 0 ↔ φ2 + (c ^ 2 + 1) * φ = s * c / a * μ) ∧
+      (eqh c (2 * a1 / a) (4 / a ^ 2) 0 0 h h1 h2 φ φ1 = 0 ↔ μ2 + (c ^ 2 + 4 / a ^ 2) * μ = s * c / a * φ) := by
+  intro μ μ2
+  have s0 : s ≠ 0 := fun h => by
+    rw [h] at hs
+    norm_num at hs
+  have e1 : s * μ = a * h := mul_div_cancel₀ _ s0
+  have e2 : s * μ2 = -a * h + 2 * a1 * h1 + a * h2 := mul_div_cancel₀ _ s0
+  have ai : a * a⁻¹ = 1 := mul_inv_cancel₀ ha
+  constructor
+  · have k : s * c / a * μ = c * h := by
+      rw [div_eq_mul_inv]
+      linear_combination c * a⁻¹ * e1 + c * h * ai
+    rw [k]
+    unfold eqφ
+    constructor <;> intro z <;> linear_combination z
+  · have k : a * eqh c (2 * a1 / a) (4 / a ^ 2) 0 0 h h1 h2 φ φ1
+        = s * (μ2 + (c ^ 2 + 4 / a ^ 2) * μ - s * c / a * φ) := by
+      have r : s * (μ2 + (c ^ 2 + 4 / a ^ 2) * μ - s * c / a * φ)
+          = s * μ2 + (c ^ 2 + 4 / a ^ 2) * (s * μ) - s ^ 2 * c / a * φ := by ring
+      rw [r, e1, e2, hs]
+      unfold eqh
+      field_simp
+      ring
+    constructor
+    · intro z
+      rw [z, mul_zero] at k
+      exact sub_eq_zero.mp ((mul_eq_zero.mp k.symm).resolve_left s0)
+    · intro z
+      rw [sub_eq_zero.mpr z, mul_zero] at k
+      exact (mul_eq_zero.mp k).resolve_left ha
 
 /-- 背景のゲージ場（定義、Im ℍ 値の 1 形式）：点 p での接ベクトル v に ((1 + f)/2) p̄ v を対応させる。
     [e_i/2, e_j/2] = ε_ijk e_k/2 なので A = A^i e_i/2、X_a = −p e_a について A^i(X_a) = −(1 + f)δ_ia（`background_frame`） -/

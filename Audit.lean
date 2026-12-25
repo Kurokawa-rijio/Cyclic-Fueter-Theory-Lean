@@ -6117,9 +6117,14 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Coupled.tmT_deriv
 #print axioms CFT.Coupled.anis_succ
 #print axioms CFT.Coupled.coupled_equations
+#print axioms CFT.Coupled.background_iff
+#print axioms CFT.Coupled.cap_background
 #print axioms CFT.Coupled.parity_equations
 #print axioms CFT.Coupled.cap_symmetric
 #print axioms CFT.Coupled.helicity_split
+#print axioms CFT.Coupled.symmetric_iff
+#print axioms CFT.Coupled.vacuum_decouples
+#print axioms CFT.Coupled.cap_normal_form
 #print axioms CFT.Coupled.background_frame
 #print axioms CFT.Coupled.parity_background
 #print axioms CFT.S3Op.rq_eq
