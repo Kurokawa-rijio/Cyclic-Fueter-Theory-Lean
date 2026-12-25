@@ -2,7 +2,7 @@
   VI.6 の段 3：P V(b)T(s) P = c(b, s) P。c は表現によらない。
 
   c(b, s) = log(p₂p₃/(p₁p₄))、β = e^{−b}、p₁ = β + s + 1、p₂ = β + s + 2、p₃ = 2β + s + 1、p₄ = 2β + s + 2。
-  二重積分 ∫∫ B V(u) B V(b)T(s) B V(v) B du dv で w = u + b + v とおき、v の積分を作用素の Frullani の積分で計算する。
+  証明：二重積分 ∫∫ B V(u) B V(b)T(s) B V(v) B du dv で w = u + b + v とおき、v の積分を作用素の Frullani の積分で計算する。
 -/
 import CFT.Quantum.AffineProjection
 import Mathlib.MeasureTheory.Integral.Prod
