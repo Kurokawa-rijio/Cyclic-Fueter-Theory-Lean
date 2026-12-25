@@ -1032,22 +1032,22 @@ alias X_5_witten_Ftr := CFT.FixUnify.witten_Ftr
 /-- X.5(ダンベル、部（推論欠落）、旧:完(外)):色電荷 Q^a の接合面での保存。運動学:Witten の ansatz。作用:YM。力学:F_tr の交換子が消え Q = 0 -/
 alias X_5_color_charge_vanishes := CFT.FixUnify.color_charge_vanishes
 
-/-- X.6(—、部（推論欠落）、旧:完):すべての最終定理に非空性(実関数版の最終定理は部分積分で仮定が満たせることを示す。RealLine 版は仮定が満たせないので置き換えた)。運動学:—。作用:—。力学:— -/
+/-- X.6(—、完（連言）、旧:🔒):すべての最終定理に非空性(実関数版の最終定理は部分積分で仮定が満たせることを示す。RealLine 版は仮定が満たせないので置き換えた)。運動学:—。作用:—。力学:— -/
 alias X_6_nonempty_cap := CFT.Unify.nonempty_cap
 
-/-- X.6(—、部（推論欠落）、旧:完):すべての最終定理に非空性(実関数版の最終定理は部分積分で仮定が満たせることを示す。RealLine 版は仮定が満たせないので置き換えた)。運動学:—。作用:—。力学:— -/
+/-- X.6(—、完（連言）、旧:🔒):すべての最終定理に非空性(実関数版の最終定理は部分積分で仮定が満たせることを示す。RealLine 版は仮定が満たせないので置き換えた)。運動学:—。作用:—。力学:— -/
 alias X_6_nonempty_magnetic := CFT.FixThermo.nonempty_magnetic
 
-/-- X.6(—、部（推論欠落）、旧:完):すべての最終定理に非空性(実関数版の最終定理は部分積分で仮定が満たせることを示す。RealLine 版は仮定が満たせないので置き換えた)。運動学:—。作用:—。力学:— -/
+/-- X.6(—、完（連言）、旧:🔒):すべての最終定理に非空性(実関数版の最終定理は部分積分で仮定が満たせることを示す。RealLine 版は仮定が満たせないので置き換えた)。運動学:—。作用:—。力学:— -/
 alias X_6_nonempty_window := CFT.FixNeck.nonempty_window
 
-/-- X.6(—、部（推論欠落）、旧:完):すべての最終定理に非空性(実関数版の最終定理は部分積分で仮定が満たせることを示す。RealLine 版は仮定が満たせないので置き換えた)。運動学:—。作用:—。力学:— -/
+/-- X.6(—、完（連言）、旧:🔒):すべての最終定理に非空性(実関数版の最終定理は部分積分で仮定が満たせることを示す。RealLine 版は仮定が満たせないので置き換えた)。運動学:—。作用:—。力学:— -/
 alias X_6_rj_color_nonempty := CFT.RJ.rj_color_nonempty
 
-/-- X.6(—、部（推論欠落）、旧:完):すべての最終定理に非空性(実関数版の最終定理は部分積分で仮定が満たせることを示す。RealLine 版は仮定が満たせないので置き換えた)。運動学:—。作用:—。力学:— -/
+/-- X.6(—、完（連言）、旧:🔒):すべての最終定理に非空性(実関数版の最終定理は部分積分で仮定が満たせることを示す。RealLine 版は仮定が満たせないので置き換えた)。運動学:—。作用:—。力学:— -/
 alias X_6_rj_slice_nonempty := CFT.RJ.rj_slice_nonempty
 
-/-- X.6(—、部（推論欠落）、旧:完):すべての最終定理に非空性(実関数版の最終定理は部分積分で仮定が満たせることを示す。RealLine 版は仮定が満たせないので置き換えた)。運動学:—。作用:—。力学:— -/
+/-- X.6(—、完（連言）、旧:🔒):すべての最終定理に非空性(実関数版の最終定理は部分積分で仮定が満たせることを示す。RealLine 版は仮定が満たせないので置き換えた)。運動学:—。作用:—。力学:— -/
 alias X_6_rj_null_witness := CFT.RJ.rj_null_witness
 
 /-- X.7(ダンベル、数値、旧:完):くさび(二つの波面のあいだ)の大域的な発展:拘束から (r_u/Ω)_u = −2W_u²/(rΩ) ≤ 0、波面では r_u = 0(首)、r_v = 0(帽子)なので、くさび全体で r_u ≤ 0、r_v ≤ 0(捕捉領域、定理)。数値(numerics/WedgeEvolution.py、2 次収束):[W_u] = 1/√2 は一定、r → 0 に崩壊、特異面は空間的、接合球の寿命は固有時間で約 1.271ℓ、W は 1 を越えて約 1.05。運動学:帽子・首・接合。作用:EYM(二重ヌル)。力学:くさびは捕捉領域で、首は帽子の崩壊に飲み込まれる -/
@@ -2314,7 +2314,7 @@ alias X_1_noether_charge_constant := CFT.NoetherWkbDegree.noether_charge_constan
 /-- X.2(完（連言）):部品 `CFT.NoetherWkbDegree.neck_wavefront_wkb_data`。見出しを述べる定理は `CFT.NeckOptics.x2_full` -/
 alias X_2_neck_wavefront_wkb_data := CFT.NoetherWkbDegree.neck_wavefront_wkb_data
 
-/-- X.6(部（推論欠落、旧:完）):代表定理 `CFT.NonemptyYamabeNeck.nonempty_color_explicit_witness`。留保:「すべての最終定理」という範囲と証人の対応付けの同定が型外 -/
+/-- X.6(完（連言）):接合の例の一つ `CFT.NonemptyYamabeNeck.nonempty_color_explicit_witness`。全体の対応表は `docs/NONEMPTY_COVERAGE_JA.md`、入口は `CFT.Unification.NonemptyHeadlines` -/
 alias X_6_nonempty_color_explicit_witness := CFT.NonemptyYamabeNeck.nonempty_color_explicit_witness
 
 /-- X.10-B(完（連言）):形の揺らぎの二次の項の部品。見出しを述べる定理は `CFT.SphereVar.x10b_curvature_headline`・`x10b_curvature_S9` -/

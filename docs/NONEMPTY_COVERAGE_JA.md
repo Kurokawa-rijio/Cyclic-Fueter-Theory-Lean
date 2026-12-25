@@ -2,7 +2,7 @@
 
 `scripts/NonemptyCoverage.py` で作る。範囲は、台帳の「完」の行の**定理名の欄**にある定理。
 
-- 項目 147、定理 952、例の証明があるもの 952、ないもの 0
+- 項目 148、定理 958、例の証明があるもの 958、ないもの 0
 - 例は、定理の型の表に出た仮定（∧ の枝ごと、宇宙 0。↔・∃・¬・≠・∀ᶠ の内側と定義の中は開かない）をみたす値。定数や 0 のこともある
 
 ## 仮定を一つだけ外した残りについて示したもの
@@ -108,6 +108,7 @@
 | X.3 | `CFT.Unify.abelian_gauge_invariance` → `CFT.NonemptyC.nv_Unify_abelian_gauge_invariance`<br>`CFT.GaugeConnection.curvature_gaugeTransform` → `CFT.NonemptyC.nv_GaugeConnection_curvature_gaugeTransform`<br>`CFT.GaugeConnection.curvature_gaugeTransform_smooth` → `CFT.NonemptyC.nv_GaugeConnection_curvature_gaugeTransform_smooth`<br>`CFT.GaugeConnectionSU2LC.gauge_field_connection_su2_levi_civita` → `CFT.NonemptyHandC.nv_GaugeConnectionSU2LC_gauge_field_connection_su2_levi_civita`<br>`CFT.GaugeConnectionSU2LC.rho_unit_isSU2` → `CFT.NonemptyC.nv_GaugeConnectionSU2LC_rho_unit_isSU2`<br>`CFT.GaugeConnectionSU2LC.curvature_su2_valued` → `CFT.NonemptyRestC.nv_GaugeConnectionSU2LC_curvature_su2_valued` |
 | X.4 | `CFT.Assembly.cap_first_law_pressure` → `CFT.NonemptyC.nv_Assembly_cap_first_law_pressure`<br>`CFT.FixUnify.cap_ms_mass` → `CFT.NonemptyHandC.nv_FixUnify_cap_ms_mass`<br>`CFT.FixUnify.cap_first_law` → `CFT.NonemptyC.nv_FixUnify_cap_first_law`<br>`CFT.Unify.weak_discontinuity_no_mass` → `CFT.NonemptyC.nv_Unify_weak_discontinuity_no_mass` |
 | X.5 | `CFT.FixUnify.witten_Ftr` → `CFT.NonemptyHandC.nv_FixUnify_witten_Ftr`<br>`CFT.FixUnify.color_charge_vanishes` → `CFT.NonemptyHandC.nv_FixUnify_color_charge_vanishes`<br>`CFT.ClaimAssemblyX.color_charge_jump_zero` → `CFT.NonemptyHandC.nv_ClaimAssemblyX_color_charge_jump_zero`<br>`CFT.ColorChargeAssembly.color_charge_conserved_at_junction` → `CFT.NonemptyHandC.nv_ColorChargeAssembly_color_charge_conserved_at_junction` |
+| X.6 | `CFT.Unify.nonempty_cap` → `CFT.NonemptySelf.nv_Unify_nonempty_cap`<br>`CFT.FixThermo.nonempty_magnetic` → `CFT.NonemptySelf.nv_FixThermo_nonempty_magnetic`<br>`CFT.FixNeck.nonempty_window` → `CFT.NonemptySelf.nv_FixNeck_nonempty_window`<br>`CFT.RJ.rj_color_nonempty` → `CFT.NonemptySelf.nv_RJ_rj_color_nonempty`<br>`CFT.RJ.rj_slice_nonempty` → `CFT.NonemptySelf.nv_RJ_rj_slice_nonempty`<br>`CFT.RJ.rj_null_witness` → `CFT.NonemptySelf.nv_RJ_rj_null_witness` |
 | X.8 | `CFT.RR.rr_ms_constraint` → `CFT.NonemptyHandC.nv_RR_rr_ms_constraint`<br>`CFT.RR.rr_closed_total_zero` → `CFT.NonemptyC.nv_RR_rr_closed_total_zero`<br>`CFT.RR.rr_cap_mass` → `CFT.NonemptyC.nv_RR_rr_cap_mass`<br>`CFT.ClaimAssemblyX.closed_density_total_zero` → `CFT.NonemptyHandC.nv_ClaimAssemblyX_closed_density_total_zero`<br>`CFT.ClaimAssemblyX.cap_equator_eq_neck_mass` → `CFT.NonemptyC.nv_ClaimAssemblyX_cap_equator_eq_neck_mass` |
 | X.9 | `CFT.Assembly.x9_common_gaussian_clock` → `CFT.NonemptyHandC.nv_Assembly_x9_common_gaussian_clock` |
 | X.10-B | `CFT.SphereVar.x10b_curvature_headline` → `CFT.NonemptyHandC.nv_SphereVar_x10b_curvature_headline`<br>`CFT.SphereVar.x10b_curvature_S9` → `CFT.NonemptyHandC.nv_SphereVar_x10b_curvature_S9`<br>`CFT.SphereVar.x10b_headline` → `CFT.NonemptyHandC.nv_SphereVar_x10b_headline`<br>`CFT.SphereVar.x10b_S9` → `CFT.NonemptyHandC.nv_SphereVar_x10b_S9`<br>`CFT.SphereVar.scal_confW` → `CFT.NonemptyHandC.nv_SphereVar_scal_confW`<br>`CFT.SphereVar.total_scal_confW` → `CFT.NonemptyRestC.nv_SphereVar_total_scal_confW`<br>`CFT.SphereVar.round_critical` → `CFT.NonemptyRestC.nv_SphereVar_round_critical`<br>`CFT.SphereVar.shape_second_variation` → `CFT.NonemptyHandC.nv_SphereVar_shape_second_variation`<br>`CFT.SphereVar.shape_second_variation_normalized` → `CFT.NonemptyHandC.nv_SphereVar_shape_second_variation_normalized`<br>`CFT.SphereVar.totAct_rot` → `CFT.NonemptyC.nv_SphereVar_totAct_rot`<br>`CFT.SphereVar.shapeB_invariant` → `CFT.NonemptyHandC.nv_SphereVar_shapeB_invariant`<br>`CFT.SphereVar.so_invariant_form` → `CFT.NonemptyRestC.nv_SphereVar_so_invariant_form`<br>`CFT.SphereVar.Harm.eigen` → `CFT.NonemptyHandC.nv_SphereVar_Harm_eigen`<br>`CFT.SphereVar.harm2_iff` → `CFT.NonemptyC.nv_SphereVar_harm2_iff`<br>`CFT.SphereVar.finrank_harm2_ten` → `CFT.NonemptyC.nv_SphereVar_finrank_harm2_ten`<br>`CFT.OS.os_yamabe_factor` → `CFT.NonemptyC.nv_OS_os_yamabe_factor`<br>`CFT.OS.os_yamabe_l1` → `CFT.NonemptyC.nv_OS_os_yamabe_l1`<br>`CFT.OS.os_yamabe_l2` → `CFT.NonemptyC.nv_OS_os_yamabe_l2`<br>`CFT.OS.os_shape_S9` → `CFT.NonemptyC.nv_OS_os_shape_S9`<br>`CFT.ID.id_yamabe_k0` → `CFT.NonemptyC.nv_ID_id_yamabe_k0`<br>`CFT.ClaimAssemblyX10B13.yamabe_coefficient_sign_classification` → `CFT.NonemptyC.nv_ClaimAssemblyX10B13_yamabe_coefficient_sign_classification` |
@@ -177,7 +178,7 @@
 
 ## 本文か索引（`CFT/Index.lean`）にだけ名前が出る定理
 
-253 本のうち、例の証明があるもの 239。ないものは、差し替えた旧い定理、仮定が両立しないか首にあてはまらない旧い部品、別の定理に置き換わった旧い組立て（XV.26 の周期解の枝は、例があるかを調べていない）：
+255 本のうち、例の証明があるもの 241。ないものは、差し替えた旧い定理、仮定が両立しないか首にあてはまらない旧い部品、別の定理に置き換わった旧い組立て（XV.26 の周期解の枝は、例があるかを調べていない）：
 
 - `CFT.Assembly.headline_cylinder_family`（XIV.2、XIV.2（索引））
 - `CFT.ClaimAssemblyX10B13.neck_temperature_acceleration_classification`（X.13）
@@ -326,6 +327,8 @@
 | `CFT.NoetherWkbDegree.neck_wavefront_wkb_data` | X.2（索引） | `CFT.NonemptyIndex.nv_NoetherWkbDegree_neck_wavefront_wkb_data` |
 | `CFT.NoetherWkbDegree.noether_charge_constant` | X.1、X.1（索引） | `CFT.NonemptyText.nv_NoetherWkbDegree_noether_charge_constant` |
 | `CFT.NoetherWkbDegree.noether_total_derivative` | X.1 | `CFT.NonemptyText.nv_NoetherWkbDegree_noether_total_derivative` |
+| `CFT.NonemptyYamabeNeck.nonempty_color_explicit_witness` | X.6、X.6（索引） | `CFT.NonemptySelf.nv_NonemptyYamabeNeck_nonempty_color_explicit_witness` |
+| `CFT.NonemptyYamabeNeck.nonempty_slice_explicit_witness` | X.6 | `CFT.NonemptySelf.nv_NonemptyYamabeNeck_nonempty_slice_explicit_witness` |
 | `CFT.NonemptyYamabeNeck.yamabe_nat_degree_classification` | X.10_B（索引） | `CFT.NonemptyIndex.nv_NonemptyYamabeNeck_yamabe_nat_degree_classification` |
 | `CFT.NullSplit.constraint_uu` | XV.24 | `CFT.NonemptyIndex.nv_NullSplit_constraint_uu` |
 | `CFT.NullSplit.raychaudhuri` | XV.24 | `CFT.NonemptyIndex.nv_NullSplit_raychaudhuri` |
