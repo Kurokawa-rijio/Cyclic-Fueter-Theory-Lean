@@ -12,6 +12,7 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 namespace CFT.SchwClassical
 
@@ -120,8 +121,7 @@ theorem example_sech : (∀ t, HasDerivAt (fun t => -2 * Real.log (cosh t)) (-2 
       Real.exp_log (Real.cosh_pos t), one_div, pow_two]
   have h : ∀ t, HasDerivAt (fun t => sinh t / cosh t) (rexp (-2 * Real.log (cosh t))) t := fun t => by
     refine ((Real.hasDerivAt_sinh t).div (Real.hasDerivAt_cosh t) (c0 t)).congr_deriv ?_
-    rw [k]
-    congr 1
+    rw [k, div_left_inj' (pow_ne_zero 2 (c0 t))]
     linear_combination Real.cosh_sq t
   exact ⟨fun t => ((Real.hasDerivAt_cosh t).log (c0 t)).const_mul (-2), fun t => (h t).const_mul (-2), h⟩
 
