@@ -636,6 +636,7 @@ import CFT.Quantum.Stage1QuantizationRules
 import CFT.Quantum.Stage4GeometryProofs
 import CFT.Quantum.StationaryPhaseConditions
 import CFT.Quantum.SuperpositionNoGo
+import CFT.Quantum.TTTensorMultiplicity
 import CFT.Quantum.TTTensorSpectrum
 import CFT.Quantum.ThetaZeroConsequences
 import CFT.Quantum.ThetaZeroDefinition
