@@ -625,6 +625,7 @@ import CFT.Quantum.S9DiracPerturbation
 import CFT.Quantum.SchwarzianAmplitude
 import CFT.Quantum.SchwarzianClassical
 import CFT.Quantum.SchwarzianDensityEnsembles
+import CFT.Quantum.SchwarzianDensityHeadline
 import CFT.Quantum.SchwarzianEigenfunction
 import CFT.Quantum.SchwarzianLaplace
 import CFT.Quantum.SchwarzianStateDensity
@@ -11044,6 +11045,12 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.FixDyn.extremal_mass
 #print axioms CFT.FixDyn.extremal_lighter
 #print axioms CFT.FixDyn.neck_shrinks
+#print axioms CFT.SchwEigen.rho_int
+#print axioms CFT.SchwEigen.rho_cont
+#print axioms CFT.SchwEigen.rho_nonneg
+#print axioms CFT.SchwEigen.Z_deriv
+#print axioms CFT.SchwEigen.mean_energy
+#print axioms CFT.SchwEigen.ix29_headline
 #print axioms CFT.SchwEigen.dom
 #print axioms CFT.SchwEigen.exp_int
 #print axioms CFT.SchwEigen.ker_cont

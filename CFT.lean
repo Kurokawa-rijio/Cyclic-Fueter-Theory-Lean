@@ -622,6 +622,7 @@ import CFT.Quantum.S9DiracPerturbation
 import CFT.Quantum.SchwarzianAmplitude
 import CFT.Quantum.SchwarzianClassical
 import CFT.Quantum.SchwarzianDensityEnsembles
+import CFT.Quantum.SchwarzianDensityHeadline
 import CFT.Quantum.SchwarzianEigenfunction
 import CFT.Quantum.SchwarzianLaplace
 import CFT.Quantum.SchwarzianStateDensity
