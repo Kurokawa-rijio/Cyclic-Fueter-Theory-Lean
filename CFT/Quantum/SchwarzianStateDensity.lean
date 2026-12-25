@@ -11,6 +11,7 @@
 -/
 import CFT.Quantum.SchwarzianAmplitude
 import CFT.Quantum.SchwarzianLaplace
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
 namespace CFT.SchwEigen
 
@@ -36,7 +37,11 @@ theorem KI_pos {z : ℝ} (hz : 0 < z) (k : ℕ) : 0 < KI k 0 z := by
   exact ENNReal.zero_lt_top
 
 theorem KI_abs_le {z : ℝ} (hz : 0 < z) (ν : ℝ) : |KI 0 ν z| ≤ KI 0 0 z := by
-  refine norm_integral_le_of_norm_le (ker_int hz 0 0) (Eventually.of_forall fun t => ?_)
+  suffices h : ∀ t, ‖ker 0 ν z t‖ ≤ ker 0 0 z t by
+    have k : ‖∫ t in Ioi (0 : ℝ), ker 0 ν z t‖ ≤ ∫ t in Ioi (0 : ℝ), ker 0 0 z t :=
+      norm_integral_le_of_norm_le (ker_int hz 0 0) (Eventually.of_forall h)
+    exact k
+  intro t
   unfold ker
   rw [zero_mul, Real.cos_zero, pow_zero, one_mul, mul_one, norm_mul, Real.norm_eq_abs, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
   exact mul_le_of_le_one_right (Real.exp_pos _).le (Real.abs_cos_le_one _)
@@ -181,7 +186,7 @@ theorem wave_mean (A : ℂ) {s : ℝ} (hs : s ≠ 0) :
     rw [wave_form, Complex.normSq_apply]
     push_cast
     field_simp
-    linear_combination (-(A.re * A.re + A.im * A.im) * s) * Real.sin_sq_add_cos_sq (s * x)
+    linear_combination (-2 * (A.re * A.re + A.im * A.im) * s) * Real.sin_sq_add_cos_sq (s * x)
   have wc : Continuous fun x => wave A s x ^ 2 := by
     simp only [wave_form]
     fun_prop
