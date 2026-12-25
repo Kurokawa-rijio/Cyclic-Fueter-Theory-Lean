@@ -169,8 +169,23 @@ def lapL (P : Fin 6 → R) (D : Fin 4 → Fin 6 → R) (DD : Fin 4 → Fin 4 →
     (((st 0 3 0 : ℤ) : R) = 0) ∧
     (((st 0 3 1 : ℤ) : R) = 0) ∧
     (((st 0 3 2 : ℤ) : R) = 0) ∧
-    (((st 0 3 3 : ℤ) : R) = 0) := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> norm_num [st, mm, tz]
+    (((st 0 3 3 : ℤ) : R) = 0) :=
+  ⟨(congrArg (Int.cast : ℤ → R) (by decide : st 0 0 0 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 0 0 1 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 0 0 2 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 0 0 3 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 0 1 0 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 0 1 1 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 0 1 2 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 0 1 3 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 0 2 0 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 0 2 1 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 0 2 2 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 0 2 3 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 0 3 0 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 0 3 1 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 0 3 2 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 0 3 3 = 0)).trans (by norm_num)⟩
 
 @[frame_ein] theorem st_v1 (R : Type*) [CommRing R] :
     (((st 1 0 0 : ℤ) : R) = 0) ∧
@@ -188,8 +203,23 @@ def lapL (P : Fin 6 → R) (D : Fin 4 → Fin 6 → R) (DD : Fin 4 → Fin 4 →
     (((st 1 3 0 : ℤ) : R) = 0) ∧
     (((st 1 3 1 : ℤ) : R) = 0) ∧
     (((st 1 3 2 : ℤ) : R) = 2) ∧
-    (((st 1 3 3 : ℤ) : R) = 0) := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> norm_num [st, mm, tz]
+    (((st 1 3 3 : ℤ) : R) = 0) :=
+  ⟨(congrArg (Int.cast : ℤ → R) (by decide : st 1 0 0 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 1 0 1 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 1 0 2 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 1 0 3 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 1 1 0 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 1 1 1 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 1 1 2 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 1 1 3 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 1 2 0 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 1 2 1 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 1 2 2 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 1 2 3 = -2)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 1 3 0 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 1 3 1 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 1 3 2 = 2)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 1 3 3 = 0)).trans (by norm_num)⟩
 
 @[frame_ein] theorem st_v2 (R : Type*) [CommRing R] :
     (((st 2 0 0 : ℤ) : R) = 0) ∧
@@ -207,8 +237,23 @@ def lapL (P : Fin 6 → R) (D : Fin 4 → Fin 6 → R) (DD : Fin 4 → Fin 4 →
     (((st 2 3 0 : ℤ) : R) = 0) ∧
     (((st 2 3 1 : ℤ) : R) = -2) ∧
     (((st 2 3 2 : ℤ) : R) = 0) ∧
-    (((st 2 3 3 : ℤ) : R) = 0) := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> norm_num [st, mm, tz]
+    (((st 2 3 3 : ℤ) : R) = 0) :=
+  ⟨(congrArg (Int.cast : ℤ → R) (by decide : st 2 0 0 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 2 0 1 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 2 0 2 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 2 0 3 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 2 1 0 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 2 1 1 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 2 1 2 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 2 1 3 = 2)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 2 2 0 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 2 2 1 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 2 2 2 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 2 2 3 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 2 3 0 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 2 3 1 = -2)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 2 3 2 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 2 3 3 = 0)).trans (by norm_num)⟩
 
 @[frame_ein] theorem st_v3 (R : Type*) [CommRing R] :
     (((st 3 0 0 : ℤ) : R) = 0) ∧
@@ -226,8 +271,23 @@ def lapL (P : Fin 6 → R) (D : Fin 4 → Fin 6 → R) (DD : Fin 4 → Fin 4 →
     (((st 3 3 0 : ℤ) : R) = 0) ∧
     (((st 3 3 1 : ℤ) : R) = 0) ∧
     (((st 3 3 2 : ℤ) : R) = 0) ∧
-    (((st 3 3 3 : ℤ) : R) = 0) := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> norm_num [st, mm, tz]
+    (((st 3 3 3 : ℤ) : R) = 0) :=
+  ⟨(congrArg (Int.cast : ℤ → R) (by decide : st 3 0 0 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 3 0 1 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 3 0 2 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 3 0 3 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 3 1 0 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 3 1 1 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 3 1 2 = -2)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 3 1 3 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 3 2 0 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 3 2 1 = 2)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 3 2 2 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 3 2 3 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 3 3 0 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 3 3 1 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 3 3 2 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : st 3 3 3 = 0)).trans (by norm_num)⟩
 
 @[frame_ein] theorem mm_v (R : Type*) [CommRing R] :
     (((mm 0 0 : ℤ) : R) = -1) ∧
@@ -245,15 +305,33 @@ def lapL (P : Fin 6 → R) (D : Fin 4 → Fin 6 → R) (DD : Fin 4 → Fin 4 →
     (((mm 3 0 : ℤ) : R) = 0) ∧
     (((mm 3 1 : ℤ) : R) = 0) ∧
     (((mm 3 2 : ℤ) : R) = 0) ∧
-    (((mm 3 3 : ℤ) : R) = 1) := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> norm_num [st, mm, tz]
+    (((mm 3 3 : ℤ) : R) = 1) :=
+  ⟨(congrArg (Int.cast : ℤ → R) (by decide : mm 0 0 = -1)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : mm 0 1 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : mm 0 2 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : mm 0 3 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : mm 1 0 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : mm 1 1 = 1)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : mm 1 2 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : mm 1 3 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : mm 2 0 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : mm 2 1 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : mm 2 2 = 1)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : mm 2 3 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : mm 3 0 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : mm 3 1 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : mm 3 2 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : mm 3 3 = 1)).trans (by norm_num)⟩
 
 @[frame_ein] theorem tz_v (R : Type*) [CommRing R] :
     (((tz 0 : ℤ) : R) = 1) ∧
     (((tz 1 : ℤ) : R) = 0) ∧
     (((tz 2 : ℤ) : R) = 0) ∧
-    (((tz 3 : ℤ) : R) = 0) := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> norm_num [st, mm, tz]
+    (((tz 3 : ℤ) : R) = 0) :=
+  ⟨(congrArg (Int.cast : ℤ → R) (by decide : tz 0 = 1)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : tz 1 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : tz 2 = 0)).trans (by norm_num),
+    (congrArg (Int.cast : ℤ → R) (by decide : tz 3 = 0)).trans (by norm_num)⟩
 
 @[frame_ein] theorem sy_v (p : Fin 6 → R) :
     sy p 0 0 = 0 ∧
@@ -289,12 +367,12 @@ variable {U Ui U1 U2 e hf : R} {P : Fin 6 → R} {D : Fin 4 → Fin 6 → R} {DD
 
 local notation "PJ" => pj U Ui U1 U2 e P D DD
 
-@[frame_ein] theorem pj_gi (i j : Fin 4) : PJ.gi i j = Ui * ((mm i j : R) - e * sy P i j) := rfl
-@[frame_ein] theorem pj_g (i j : Fin 4) : PJ.g i j = U * ((mm i j : R) + e * sy P i j) := rfl
+@[frame_ein] theorem pj_gi (i j : Fin 4) : (PJ).gi i j = Ui * ((mm i j : R) - e * sy P i j) := rfl
+@[frame_ein] theorem pj_g (i j : Fin 4) : (PJ).g i j = U * ((mm i j : R) + e * sy P i j) := rfl
 @[frame_ein] theorem pj_dg (k i j : Fin 4) :
-    PJ.dg k i j = (tz k : R) * U1 * (mm i j : R) + e * ((tz k : R) * U1 * sy P i j + U * sy (D k) i j) := rfl
+    (PJ).dg k i j = (tz k : R) * U1 * (mm i j : R) + e * ((tz k : R) * U1 * sy P i j + U * sy (D k) i j) := rfl
 @[frame_ein] theorem pj_ddg (k l i j : Fin 4) :
-    PJ.ddg k l i j = (tz k : R) * (tz l : R) * U2 * (mm i j : R)
+    (PJ).ddg k l i j = (tz k : R) * (tz l : R) * U2 * (mm i j : R)
       + e * ((tz k : R) * (tz l : R) * U2 * sy P i j + (tz k : R) * U1 * sy (D l) i j + (tz l : R) * U1 * sy (D k) i j
         + U * sy (DD k l) i j) := rfl
 
@@ -302,7 +380,7 @@ attribute [frame_ein] mul_zero zero_mul add_zero zero_add sub_zero zero_sub mul_
 
 /-- 表の値を代入して、条件の一次結合として確かめる（計算用） -/
 local macro "fr_calc" d:ident "using" t:term : tactic =>
-  `(tactic| simp only [$d:ident, Fin.sum_univ_four, frame_ein] <;> linear_combination $t)
+  `(tactic| simp only [$d:ident, Fin.sum_univ_four, frame_ein] <;> linear_combination ($t))
 
 section tables
 
@@ -1636,7 +1714,7 @@ theorem ein10 [c : Ctx U Ui e hf] (r : TTRel P D DD) :
 
 /-- 種類：定理。Einstein テンソルの (1, 1) 成分（1 次まで） -/
 theorem ein11 [c : Ctx U Ui e hf] (r : TTRel P D DD) :
-    ein hf PJ 1 1 = (3 * U1 * U1 * Ui * Ui * Ui * hf * hf - U2 * Ui * Ui - Ui) * PJ.g 1 1
+    ein hf PJ 1 1 = (3 * U1 * U1 * Ui * Ui * Ui * hf * hf - U2 * Ui * Ui - Ui) * (PJ).g 1 1
       + e * (hf * (DD 0 0 0 + Ui * U1 * D 0 0) - hf * lapL P D DD 0 + P 0) := by
   unfold ein
   rw [scal_lin r]
@@ -1644,7 +1722,7 @@ theorem ein11 [c : Ctx U Ui e hf] (r : TTRel P D DD) :
 
 /-- 種類：定理。Einstein テンソルの (1, 2) 成分（1 次まで） -/
 theorem ein12 [c : Ctx U Ui e hf] (r : TTRel P D DD) :
-    ein hf PJ 1 2 = (3 * U1 * U1 * Ui * Ui * Ui * hf * hf - U2 * Ui * Ui - Ui) * PJ.g 1 2
+    ein hf PJ 1 2 = (3 * U1 * U1 * Ui * Ui * Ui * hf * hf - U2 * Ui * Ui - Ui) * (PJ).g 1 2
       + e * (hf * (DD 0 0 1 + Ui * U1 * D 0 1) - hf * lapL P D DD 1 + P 1) := by
   unfold ein
   rw [scal_lin r]
@@ -1652,7 +1730,7 @@ theorem ein12 [c : Ctx U Ui e hf] (r : TTRel P D DD) :
 
 /-- 種類：定理。Einstein テンソルの (1, 3) 成分（1 次まで） -/
 theorem ein13 [c : Ctx U Ui e hf] (r : TTRel P D DD) :
-    ein hf PJ 1 3 = (3 * U1 * U1 * Ui * Ui * Ui * hf * hf - U2 * Ui * Ui - Ui) * PJ.g 1 3
+    ein hf PJ 1 3 = (3 * U1 * U1 * Ui * Ui * Ui * hf * hf - U2 * Ui * Ui - Ui) * (PJ).g 1 3
       + e * (hf * (DD 0 0 2 + Ui * U1 * D 0 2) - hf * lapL P D DD 2 + P 2) := by
   unfold ein
   rw [scal_lin r]
@@ -1667,7 +1745,7 @@ theorem ein20 [c : Ctx U Ui e hf] (r : TTRel P D DD) :
 
 /-- 種類：定理。Einstein テンソルの (2, 1) 成分（1 次まで） -/
 theorem ein21 [c : Ctx U Ui e hf] (r : TTRel P D DD) :
-    ein hf PJ 2 1 = (3 * U1 * U1 * Ui * Ui * Ui * hf * hf - U2 * Ui * Ui - Ui) * PJ.g 2 1
+    ein hf PJ 2 1 = (3 * U1 * U1 * Ui * Ui * Ui * hf * hf - U2 * Ui * Ui - Ui) * (PJ).g 2 1
       + e * (hf * (DD 0 0 1 + Ui * U1 * D 0 1) - hf * lapL P D DD 1 + P 1) := by
   unfold ein
   rw [scal_lin r]
@@ -1675,7 +1753,7 @@ theorem ein21 [c : Ctx U Ui e hf] (r : TTRel P D DD) :
 
 /-- 種類：定理。Einstein テンソルの (2, 2) 成分（1 次まで） -/
 theorem ein22 [c : Ctx U Ui e hf] (r : TTRel P D DD) :
-    ein hf PJ 2 2 = (3 * U1 * U1 * Ui * Ui * Ui * hf * hf - U2 * Ui * Ui - Ui) * PJ.g 2 2
+    ein hf PJ 2 2 = (3 * U1 * U1 * Ui * Ui * Ui * hf * hf - U2 * Ui * Ui - Ui) * (PJ).g 2 2
       + e * (hf * (DD 0 0 3 + Ui * U1 * D 0 3) - hf * lapL P D DD 3 + P 3) := by
   unfold ein
   rw [scal_lin r]
@@ -1683,7 +1761,7 @@ theorem ein22 [c : Ctx U Ui e hf] (r : TTRel P D DD) :
 
 /-- 種類：定理。Einstein テンソルの (2, 3) 成分（1 次まで） -/
 theorem ein23 [c : Ctx U Ui e hf] (r : TTRel P D DD) :
-    ein hf PJ 2 3 = (3 * U1 * U1 * Ui * Ui * Ui * hf * hf - U2 * Ui * Ui - Ui) * PJ.g 2 3
+    ein hf PJ 2 3 = (3 * U1 * U1 * Ui * Ui * Ui * hf * hf - U2 * Ui * Ui - Ui) * (PJ).g 2 3
       + e * (hf * (DD 0 0 4 + Ui * U1 * D 0 4) - hf * lapL P D DD 4 + P 4) := by
   unfold ein
   rw [scal_lin r]
@@ -1698,7 +1776,7 @@ theorem ein30 [c : Ctx U Ui e hf] (r : TTRel P D DD) :
 
 /-- 種類：定理。Einstein テンソルの (3, 1) 成分（1 次まで） -/
 theorem ein31 [c : Ctx U Ui e hf] (r : TTRel P D DD) :
-    ein hf PJ 3 1 = (3 * U1 * U1 * Ui * Ui * Ui * hf * hf - U2 * Ui * Ui - Ui) * PJ.g 3 1
+    ein hf PJ 3 1 = (3 * U1 * U1 * Ui * Ui * Ui * hf * hf - U2 * Ui * Ui - Ui) * (PJ).g 3 1
       + e * (hf * (DD 0 0 2 + Ui * U1 * D 0 2) - hf * lapL P D DD 2 + P 2) := by
   unfold ein
   rw [scal_lin r]
@@ -1706,7 +1784,7 @@ theorem ein31 [c : Ctx U Ui e hf] (r : TTRel P D DD) :
 
 /-- 種類：定理。Einstein テンソルの (3, 2) 成分（1 次まで） -/
 theorem ein32 [c : Ctx U Ui e hf] (r : TTRel P D DD) :
-    ein hf PJ 3 2 = (3 * U1 * U1 * Ui * Ui * Ui * hf * hf - U2 * Ui * Ui - Ui) * PJ.g 3 2
+    ein hf PJ 3 2 = (3 * U1 * U1 * Ui * Ui * Ui * hf * hf - U2 * Ui * Ui - Ui) * (PJ).g 3 2
       + e * (hf * (DD 0 0 4 + Ui * U1 * D 0 4) - hf * lapL P D DD 4 + P 4) := by
   unfold ein
   rw [scal_lin r]
@@ -1714,7 +1792,7 @@ theorem ein32 [c : Ctx U Ui e hf] (r : TTRel P D DD) :
 
 /-- 種類：定理。Einstein テンソルの (3, 3) 成分（1 次まで） -/
 theorem ein33 [c : Ctx U Ui e hf] (r : TTRel P D DD) :
-    ein hf PJ 3 3 = (3 * U1 * U1 * Ui * Ui * Ui * hf * hf - U2 * Ui * Ui - Ui) * PJ.g 3 3
+    ein hf PJ 3 3 = (3 * U1 * U1 * Ui * Ui * Ui * hf * hf - U2 * Ui * Ui - Ui) * (PJ).g 3 3
       + e * (hf * (DD 0 0 5 + Ui * U1 * D 0 5) - hf * lapL P D DD 5 + P 5) := by
   unfold ein
   rw [scal_lin r]
