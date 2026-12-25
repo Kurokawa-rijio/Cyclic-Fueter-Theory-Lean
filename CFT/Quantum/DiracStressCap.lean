@@ -113,7 +113,9 @@ theorem casimir_dirac : Tendsto (fun ε : ℝ => zsum ε
     · have := hy.div_const 2
       rwa [zero_div] at this
     · filter_upwards [self_mem_nhdsWithin] with y hy
-      exact half_pos hy
+      show (0 : ℝ) < y / 2
+      have hy0 : (0 : ℝ) < y := hy
+      linarith
   have h1 := (((tendsto_const_nhds (x := (-1 / 16 : ℝ))).add (hv.const_mul 48)).add
     ((hy.pow 2).mul (((hv.const_mul 2).sub (hv2.const_mul (3 / 16))).sub (tendsto_const_nhds (x := (1 / 144 : ℝ)))))).add
     ((hy.pow 4).mul (((hv.pow 2).const_mul 24).sub (hv.div_const 6))) |>.sub ((hv.pow 2).mul (hy.pow 6))
@@ -186,13 +188,13 @@ theorem limG {ε c : ℝ} (hε : 0 < ε) (p r : ℕ) (hI : IntegrableOn (fun x =
 theorem K3 : IntegrableOn (fun x => x ^ 0 * U 1 x ^ 3) (Ioi 0) ∧ ∫ x in Ioi (0 : ℝ), x ^ 0 * U 1 x ^ 3 = 1 := by
   have k := int_of (μ := 1) one_pos (P := fun s => s) (P' := fun _ => 1) (f := fun x => x ^ 0 * U 1 x ^ 3)
     (fun s => hasDerivAt_id' s) (fun x => by ring) (fun x => by
-      rw [pow_zero, one_mul]; exact pow_nonneg (U_pos one_pos x).le 3)
+      beta_reduce; rw [pow_zero, one_mul]; exact pow_nonneg (U_pos one_pos x).le 3)
   exact ⟨k.1, k.2.trans (by norm_num)⟩
 theorem K5 : IntegrableOn (fun x => x ^ 0 * U 1 x ^ 5) (Ioi 0) ∧ ∫ x in Ioi (0 : ℝ), x ^ 0 * U 1 x ^ 5 = 2 / 3 := by
   have k := int_of (μ := 1) one_pos (P := fun s => s - s ^ 3 / 3) (P' := fun s => 1 - s ^ 2) (f := fun x => x ^ 0 * U 1 x ^ 5)
     (fun s => ((hasDerivAt_id' s).sub ((hasDerivAt_pow 3 s).div_const 3)).congr_deriv (by norm_num))
     (fun x => by linear_combination (-(U 1 x ^ 3)) * U_sq one_pos x) (fun x => by
-      rw [pow_zero, one_mul]; exact pow_nonneg (U_pos one_pos x).le 5)
+      beta_reduce; rw [pow_zero, one_mul]; exact pow_nonneg (U_pos one_pos x).le 5)
   exact ⟨k.1, k.2.trans (by norm_num)⟩
 
 theorem intG {ε μ : ℝ} (hε : 0 < ε) (h : 0 < μ) (p q : ℕ) :
@@ -421,7 +423,7 @@ theorem cap_density {l η : ℝ} (hl : 0 < l) (hc : 0 < cos η) :
   rw [rho_split (mul_pos hl hc).ne', (ScalarTraceAnomaly.cap_scheme_free 0 l η).1]
   have e : ((-(l * sin η) / (l * cos η)) ^ 2 + 1) / (l * cos η) ^ 2 = l ^ 2 / (l * cos η) ^ 4 := by
     field_simp
-    linear_combination (l ^ 2 * (l ^ 2 * cos η ^ 2)) * h2
+    linear_combination (l ^ 6 * cos η ^ 4) * h2
   rw [e, mul_zero, zero_div, add_zero]
 
 end CFT.DiracStressCap
