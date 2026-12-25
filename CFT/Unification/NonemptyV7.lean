@@ -38,6 +38,21 @@ end Cap
 
 theorem nv_curvature : hyp% CFT.FRWCurvature.curvature := exCap (FractionRing CFT.TrigField.P)
 
+theorem root_ex : ∃ a x : ℝ, a ≠ 0 ∧ CFT.CapStress.gam 1 1 1 0 0 * x ^ 2 - a ^ 2 * x + 1 = 0 ∧ 1 ≤ x ∧
+    CFT.CapStress.gam 1 1 1 0 0 * x ^ 2 ≤ 1 := by
+  have h := (CFT.CapStress.v7_headline.2.2.2 1 1 1 1 0 0 one_pos one_pos one_pos (by norm_num))
+  have h0 := h.1
+  have h1 := h.2.1
+  have hp := pi_gt_three
+  have e : CFT.CapStress.al 1 0 0 = 1 := by norm_num [CFT.CapStress.al]
+  have h2 : 1 * 1 * (1 / 360) / π ≤ 1 := by
+    rw [div_le_iff₀ (by linarith)]
+    linarith
+  rw [← e, ← h1] at h2
+  refine ⟨√(CFT.CapStress.gam 1 1 1 0 0 + 1), 1, (Real.sqrt_pos.mpr (by linarith)).ne', ?_, le_refl _, by rw [e] at h2; linarith⟩
+  rw [Real.sq_sqrt (by linarith)]
+  ring
+
 theorem gam_le : 4 * CFT.CapStress.gam 1 1 1 0 0 * 1 ≤ ((1 : ℝ) ^ 2) ^ 2 := by
   have h := (CFT.CapStress.v7_headline.2.2.2 1 1 1 1 0 0 one_pos one_pos one_pos (by norm_num)).2.1
   rw [h]
@@ -50,9 +65,18 @@ theorem gam_le : 4 * CFT.CapStress.gam 1 1 1 0 0 * 1 ≤ ((1 : ℝ) ^ 2) ^ 2 := 
   linarith
 
 theorem nv_v7_headline : hyp% CFT.CapStress.v7_headline := by
+  obtain ⟨b, x, hb, hx, hx1, hx2⟩ := root_ex
+  have hr := (CFT.CapStress.v7_headline.2.2.2 1 1 1 1 0 0 one_pos one_pos one_pos (by norm_num)).2.2.2 1 one_ne_zero
+  obtain ⟨y, hy, -⟩ := hr.2.1 gam_le
   nonvac_split
   all_goals first
     | exact ⟨1, 0, 0, 0, one_pos, trivial⟩
+    | exact ⟨1, 1, 1, 1, exp, exp, exp, exp, exp 0, 0, hasDerivAt_exp, hasDerivAt_exp, hasDerivAt_exp, hasDerivAt_exp 0,
+        fun s => (exp_pos s).ne', _, (exp_pos 0).ne', (CFT.CapStress.v7_headline.2.1 1 1 1 1 exp exp exp exp (exp 0) 0
+          hasDerivAt_exp hasDerivAt_exp hasDerivAt_exp (hasDerivAt_exp 0) fun s => (exp_pos s).ne').1, trivial⟩
+    | exact ⟨1, 1, 1, 1, 0, 0, one_pos, one_pos, one_pos, by norm_num, b, hb, x, hx, trivial⟩
+    | exact ⟨1, 1, 1, 1, 0, 0, one_pos, one_pos, one_pos, by norm_num, b, hb, x, hx, hx1, hx2, trivial⟩
+    | exact ⟨1, 1, 1, 1, 0, 0, one_pos, one_pos, one_pos, by norm_num, 1, one_ne_zero, gam_le, y, hy, trivial⟩
     | exact ⟨1, 1, 1, 1, exp, exp, exp, exp, exp 0, 0, hasDerivAt_exp, hasDerivAt_exp, hasDerivAt_exp, hasDerivAt_exp 0,
         fun s => (exp_pos s).ne', trivial⟩
     | exact ⟨1, 1, 1, 1, 1, 0, one_pos, by simp, trivial⟩
@@ -62,6 +86,8 @@ theorem nv_v7_headline : hyp% CFT.CapStress.v7_headline := by
     | exact ⟨1, 1, 1, 1, 0, 0, one_pos, one_pos, one_pos, by norm_num, 1, one_ne_zero, trivial⟩
     | exact ⟨1, 1, 1, 1, 0, 0, one_pos, one_pos, one_pos, by norm_num, 1, one_ne_zero, gam_le, trivial⟩
 
+theorem nv_goldstone : hyp% CFT.CapStress.goldstone := ⟨1, one_ne_zero, 1, 1, 1, trivial⟩
+theorem nv_small_le : hyp% CFT.CapStress.small_le := ⟨1, 2, 1, 1, by norm_num, by norm_num, by norm_num, trivial⟩
 theorem nv_conserved : hyp% CFT.ConformalTrace.conserved :=
   ⟨1, 1, exp, exp, exp, exp, exp 0, 0, hasDerivAt_exp, hasDerivAt_exp, hasDerivAt_exp, hasDerivAt_exp 0,
     fun s => (exp_pos s).ne', trivial⟩

@@ -6012,6 +6012,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.CapPhase.xv8_local
 #print axioms CFT.CapPhase.constraint_phases
 #print axioms CFT.CapStress.total_eq
+#print axioms CFT.CapStress.goldstone
+#print axioms CFT.CapStress.small_le
 #print axioms CFT.CapStress.v7_headline
 #print axioms CFT.CasimirAbel.cube_choose
 #print axioms CFT.CasimirAbel.hasSum_cube
@@ -17811,8 +17813,11 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonemptyV7.frame
 #print axioms CFT.NonemptyV7.exCap
 #print axioms CFT.NonemptyV7.nv_curvature
+#print axioms CFT.NonemptyV7.root_ex
 #print axioms CFT.NonemptyV7.gam_le
 #print axioms CFT.NonemptyV7.nv_v7_headline
+#print axioms CFT.NonemptyV7.nv_goldstone
+#print axioms CFT.NonemptyV7.nv_small_le
 #print axioms CFT.NonemptyV7.nv_conserved
 #print axioms CFT.NonemptyV7.nv_scalar_energy
 #print axioms CFT.NonemptyV7.nv_dirac_energy
