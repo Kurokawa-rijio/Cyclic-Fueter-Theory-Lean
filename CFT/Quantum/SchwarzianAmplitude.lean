@@ -141,7 +141,8 @@ theorem line_sin (ν a : ℝ) : ∫ τ : ℝ, wt τ * sin (ν * (τ - a))
 noncomputable def sh (x τ : ℝ) : ℝ := (Ioi (x / 2)).indicator (fun τ => (rexp τ - rexp (x - τ)) * rexp (-(rexp τ + rexp (x - τ)))) τ
 
 theorem shift_form (ν x : ℝ) : ν * KI 0 ν (2 * rexp (x / 2)) = ∫ τ : ℝ, sh x τ * sin (ν * (τ - x / 2)) := by
-  rw [parts (by positivity) ν, ← integral_indicator measurableSet_Ioi, ← integral_sub_right_eq_self _ (x / 2)]
+  rw [parts (by positivity) ν, ← integral_indicator measurableSet_Ioi,
+    ← integral_sub_right_eq_self ((Ioi (0 : ℝ)).indicator (kp ν (2 * rexp (x / 2)))) (x / 2)]
   refine integral_congr_ae (Eventually.of_forall fun τ => ?_)
   show (Ioi (0 : ℝ)).indicator (kp ν (2 * rexp (x / 2))) (τ - x / 2) = sh x τ * sin (ν * (τ - x / 2))
   unfold sh
@@ -193,7 +194,11 @@ theorem sh_lim (τ : ℝ) : Tendsto (fun x => sh x τ) atBot (𝓝 (wt τ)) := b
   rw [sub_zero, add_zero] at g
   refine g.congr' ?_
   filter_upwards [eventually_lt_atBot (2 * τ)] with x hx
-  exact (indicator_of_mem (show τ ∈ Ioi (x / 2) from by show x / 2 < τ; linarith) _).symm
+  have m : τ ∈ Ioi (x / 2) := by
+    show x / 2 < τ
+    linarith
+  unfold sh
+  rw [indicator_of_mem m]
 
 theorem nu_limit (ν : ℝ) : Tendsto (fun x => ν * KI 0 ν (2 * rexp (x / 2)) - ∫ τ : ℝ, wt τ * sin (ν * (τ - x / 2))) atBot (𝓝 0) := by
   have m : ∀ x, AEStronglyMeasurable (fun τ => (sh x τ - wt τ) * sin (ν * (τ - x / 2))) volume := fun x =>

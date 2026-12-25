@@ -627,6 +627,7 @@ import CFT.Quantum.SchwarzianClassical
 import CFT.Quantum.SchwarzianDensityEnsembles
 import CFT.Quantum.SchwarzianEigenfunction
 import CFT.Quantum.SchwarzianLaplace
+import CFT.Quantum.SchwarzianStateDensity
 import CFT.Quantum.SchwarzianThermoJuttnerCore
 import CFT.Quantum.SchwarzschildEuclideanAction
 import CFT.Quantum.SchwarzschildScalarFlat
@@ -11064,6 +11065,24 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SchwLaplace.fold
 #print axioms CFT.SchwLaplace.sinh_laplace
 #print axioms CFT.SchwLaplace.density_laplace
+#print axioms CFT.SchwEigen.KI_pos
+#print axioms CFT.SchwEigen.KI_abs_le
+#print axioms CFT.SchwEigen.half_sq_le
+#print axioms CFT.SchwEigen.KI_gap
+#print axioms CFT.SchwEigen.K1_gap
+#print axioms CFT.SchwEigen.ratio_lim
+#print axioms CFT.SchwEigen.mean_zero
+#print axioms CFT.SchwEigen.psi_cont
+#print axioms CFT.SchwEigen.wave_form
+#print axioms CFT.SchwEigen.wave_mean
+#print axioms CFT.SchwEigen.psi_sq_int
+#print axioms CFT.SchwEigen.box_norm
+#print axioms CFT.SchwEigen.mu_eq
+#print axioms CFT.SchwEigen.mu_rho
+#print axioms CFT.SchwEigen.partition
+#print axioms CFT.SchwEigen.mu_nonneg
+#print axioms CFT.SchwEigen.psi_meas
+#print axioms CFT.SchwEigen.heat_limit
 #print axioms CFT.SchwarzianThermoJuttnerCore.schwarzian_affine
 #print axioms CFT.SchwarzianThermoJuttnerCore.schwarzian_exp_data
 #print axioms CFT.SchwarzianThermoJuttnerCore.schwarzian_composition

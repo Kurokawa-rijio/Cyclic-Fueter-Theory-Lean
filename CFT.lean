@@ -624,6 +624,7 @@ import CFT.Quantum.SchwarzianClassical
 import CFT.Quantum.SchwarzianDensityEnsembles
 import CFT.Quantum.SchwarzianEigenfunction
 import CFT.Quantum.SchwarzianLaplace
+import CFT.Quantum.SchwarzianStateDensity
 import CFT.Quantum.SchwarzianThermoJuttnerCore
 import CFT.Quantum.SchwarzschildEuclideanAction
 import CFT.Quantum.SchwarzschildScalarFlat
