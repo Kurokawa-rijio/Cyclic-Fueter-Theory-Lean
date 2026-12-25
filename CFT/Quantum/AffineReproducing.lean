@@ -126,7 +126,7 @@ theorem reproducing (b : ℝ) {s : ℝ} (hs : 0 ≤ s) (y : H) : P R (R.V b (R.T
   have Φc : Continuous fun p : ℝ × ℝ => Φ p.1 p.2 := by
     have z : Continuous fun p : ℝ × ℝ => B R 1 (A (B R 1 (R.V p.2 (B R 1 y)))) :=
       (B R 1).continuous.comp (A.continuous.comp ((B R 1).continuous.comp ((R.V_cont _).comp continuous_snd)))
-    exact continuous_const.inner ((B R 1).continuous.comp (V_joint R continuous_fst z))
+    exact Continuous.inner (𝕜 := ℂ) continuous_const ((B R 1).continuous.comp (V_joint R continuous_fst z))
   have Φi : Integrable (fun p : ℝ × ℝ => Φ p.1 p.2) (volume.prod volume) :=
     ((exp_abs_int.prod_mul exp_abs_int).const_mul (‖x‖ * ‖y‖)).mono' Φc.aestronglyMeasurable (Eventually.of_forall fun p => Φb p.1 p.2)
   set G : ℝ → ℝ → ℂ := fun w v => inner x (B R 1 (R.V w (K4 R (rexp (-b)) s (rexp (-v)) (B R 1 y))))
