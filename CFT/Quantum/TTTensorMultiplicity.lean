@@ -105,7 +105,7 @@ theorem jd_tt {q : T3} (h : IsTT q) (k : Fin 3) : IsTT (jd k q) := by
     rcases fin3 k with rfl | rfl | rfl <;> simp only [ec000, ec001, ec002, ec010, ec011, ec012, ec020, ec021, ec022, ec100, ec101, ec102, ec110, ec111, ec112, ec120, ec121, ec122, ec200, ec201, ec202, ec210, ec211, ec212, ec220, ec221, ec222, s10, s20, s21]
     · linear_combination (1 : ℂ) * dt 0
     · linear_combination (1 : ℂ) * dt 1
-    · linear_combination (1/2 : ℂ) * c01 0 0 + (1/2 : ℂ) * c01 1 1 + (1/2 : ℂ) * c01 2 2 + (-1/2 : ℂ) * ddt 0 1 + (1/2 : ℂ) * ddt 1 0
+    · linear_combination (1 : ℂ) * dt 2
   · have c01 := fun i j => comm01 (h.sm i j) p
     have c12 := fun i j => comm12 (h.sm i j) p
     have c20 := fun i j => comm20 (h.sm i j) p
@@ -350,7 +350,7 @@ theorem dT_smul {q : T3} (h : IsTT q) (c : ℂ) (a b : Fin 3) (p : S3) : dT (c �
   rw [e, dT_lc h h, zero_mul, add_zero]
 
 /-- 固有空間 V_c = { q : なめらかな TT テンソル、Cq = cq }（定義、複素線形空間） -/
-def eigC (c : ℂ) : Submodule ℂ T3 where
+noncomputable def eigC (c : ℂ) : Submodule ℂ T3 where
   carrier := {q | IsTT q ∧ ∀ a b p, curlT q a b p = c * q a b p}
   zero_mem' := ⟨IsTT.zero, fun a b p => by
     rw [curl_eq IsTT.zero]
@@ -441,7 +441,7 @@ theorem eigC_lap {c : ℂ} {q : T3} (h : q ∈ eigC c) (a b : Fin 3) (p : S3) : 
     conv_lhs => rw [e]
     rw [dT_smul h.1, eigC_dT h]
   rw [k2, eigC_dT h] at k
-  linear_combination -k
+  linear_combination k
 
 /-! ### 内積 -/
 
@@ -894,8 +894,8 @@ theorem finrank_of_hw {c : ℂ} {d N s t : ℕ} (hd : (c + 1) * (c + 3) = (d : �
       (by
         refine (ψs _ _ _).trans ?_
         field_simp)
-    rw [neg_smul, ← sub_eq_add_neg, sub_eq_zero] at z
-    exact z.symm
+    have e : w.1 = (w.1 + (-(ψ w.1 / ψ q0)) • q0) + (ψ w.1 / ψ q0) • q0 := by module
+    exact (e.trans (by rw [z, zero_add])).symm
   rw [key, one, mul_one]
 
 /-! ### 明示の最高ウェイトのベクトル -/
@@ -1052,7 +1052,7 @@ theorem finrank_eigC {n : ℕ} (hn : 3 ≤ n) :
     ring
 
 /-- ∇² の固有空間 { q : なめらかな TT テンソル、∇²q = −κq }（定義、複素線形空間） -/
-def eigL (κ : ℂ) : Submodule ℂ T3 where
+noncomputable def eigL (κ : ℂ) : Submodule ℂ T3 where
   carrier := {q | IsTT q ∧ ∀ a b p, lapT q a b p = -κ * q a b p}
   zero_mem' := by
     refine ⟨IsTT.zero, fun a b p => ?_⟩
