@@ -40,6 +40,8 @@ import CFT.Unification.SpinConnectionUnique
 
 namespace CFT.NonemptyHandA
 
+set_option maxHeartbeats 0
+
 /-! ### 共通の部品 -/
 
 /-- Pauli 行列 σ_z、σ_x（定義） -/
@@ -89,6 +91,7 @@ theorem bdd1 (δ : ℝ) : CFT.LimitPoint.Bdd δ fun _ => 1 :=
 theorem maxDom0 : CFT.LimitPoint.MaxDom 1 1 (fun _ => 1) (fun _ => 1) (fun _ => 1)
     (fun _ => 0) (fun _ => 0) (fun _ => 0) (fun _ => 0) := by
   constructor <;> first
+    | exact MeasureTheory.zero_mem_ℒp'
     | simp
     | (intro a b _ _ _; simp)
 
@@ -169,15 +172,8 @@ theorem nv_Z5_const_of_discrete : hyp% CFT.Z5.const_of_discrete := by
     by norm_num, trivial⟩
 
 theorem nv_Z5_flow_E0 : hyp% CFT.Z5.flow_E0 := by
-  refine ⟨1, Real.sin, Real.cos, fun s => -Real.sin s, 1, CFT.HypothesisType.sin_one_pos.ne',
-    CFT.HypothesisType.cos_one_pos.ne', Real.hasDerivAt_sin 1, Real.hasDerivAt_cos 1,
-    (Real.hasDerivAt_sin 1).neg.congr_deriv ?_, trivial⟩
-  have hs := CFT.HypothesisType.sin_one_pos.ne'
-  have hc := CFT.HypothesisType.cos_one_pos.ne'
-  have h : Real.cos 1 ^ 2 = 1 - Real.sin 1 ^ 2 := by have := Real.sin_sq_add_cos_sq 1; linarith
-  unfold CFT.Z5.r3f CFT.Z5.nfun CFT.Z5.prf
-  rw [h]
-  field_simp <;> ring
+  exact ⟨1, fun s => 1 + s, fun _ => 1, fun _ => 0, 0, by norm_num, by norm_num, (hasDerivAt_id 0).const_add 1, by nvc,
+    by nvc [CFT.Z5.r3f], trivial⟩
 
 theorem nv_RJ_rj_color_dumbbell : hyp% CFT.RJ.rj_color_dumbbell := by
   obtain ⟨j, hj⟩ := CFT.RJ.rj_color_nonempty 1 1 0 2
@@ -303,7 +299,7 @@ theorem nv_LimitPoint_limitPoint_of_half_le : hyp% CFT.LimitPoint.limitPoint_of_
 
 theorem nv_LimitPoint_weyl_one_dim : hyp% CFT.LimitPoint.weyl_one_dim := by
   exact ⟨1, 1, by norm_num, by norm_num, fun _ => 1, fun _ => 1, fun _ => 1, fun _ => 0, fun _ => 0, fun _ => 0, fun _ => 0, 0, continuousOn_const, continuousOn_const,
-    continuousOn_const, ⟨1, by intros; simp⟩, ⟨1, by intros; simp⟩, ⟨1, by intros; simp⟩, isSol0, isSol0, by simp, by simp, by simp, by simp, 1 / 2, by norm_num, trivial⟩
+    continuousOn_const, ⟨1, by intros; simp⟩, ⟨1, by intros; simp⟩, ⟨1, by intros; simp⟩, isSol0, isSol0, MeasureTheory.zero_mem_ℒp', MeasureTheory.zero_mem_ℒp', MeasureTheory.zero_mem_ℒp', MeasureTheory.zero_mem_ℒp', 1 / 2, by norm_num, trivial⟩
 
 theorem nv_LimitPoint_cap_limitPoint : hyp% CFT.LimitPoint.cap_limitPoint := by
   exact ⟨fun _ => 1, fun _ => 1, bdd1 1, bdd1 1, trivial⟩

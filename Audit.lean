@@ -3199,6 +3199,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.TrigField.si_sq_add_co_sq
 #print axioms CFT.TrigField.si_ne
 #print axioms CFT.TrigField.co_ne
+#print axioms CFT.TrigField.charZeroK
 #print axioms CFT.TrigField.cap_sphD
 #print axioms CFT.TrigField.neck_sphD
 #print axioms CFT.Variation.hasVariation_iff
