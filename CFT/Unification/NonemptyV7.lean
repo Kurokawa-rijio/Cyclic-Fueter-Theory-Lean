@@ -1,5 +1,8 @@
 import CFT.Foundations.TrigFunctionField
 import CFT.Quantum.CapStressHeadline
+import CFT.Quantum.HemisphereDiracHeatKernel
+import CFT.Quantum.HeatKernelA4Derivation
+import CFT.Quantum.QuantumStressBackreactionAssembly
 
 /-!
 # V.7 の定理の仮定をみたす例（帽子 a = cos η と、a = e^s）
@@ -63,13 +66,62 @@ theorem gam_le : 4 * CFT.CapStress.gam 1 1 1 0 0 * 1 ≤ ((1 : ℝ) ^ 2) ^ 2 := 
     linarith
   linarith
 
+theorem gam_one : CFT.CapStress.gam 1 1 1 0 0 ≤ 1 := by
+  have h := gam_le
+  have h0 := (CFT.CapStress.v7_headline.2.2.2 1 1 1 1 0 0 one_pos one_pos one_pos (by norm_num)).1
+  linarith
+
+theorem cst (c s : ℝ) : HasDerivAt (fun _ : ℝ => c) 0 s := hasDerivAt_const s c
+theorem nv_x0_deriv : hyp% CFT.DiracMode.x0_deriv :=
+  ⟨fun _ => 1, fun _ => 0, fun _ => 0, fun _ => 0, fun _ => 1, 0, 0, 1, 0, cst 1, cst 0, cst 0, cst 0 0,
+    fun s => by simpa using cst 1 s, fun s => by norm_num, trivial⟩
+theorem nv_z0_deriv : hyp% CFT.DiracMode.z0_deriv :=
+  ⟨fun _ => 1, fun _ => 0, fun _ => 0, fun _ => 0, fun _ => 1, 0, 0, 1, 0, cst 1, cst 0, cst 0, cst 0 0,
+    fun s => by simpa using cst 1 s, fun s => by norm_num, trivial⟩
+theorem nv_y1_deriv : hyp% CFT.DiracMode.y1_deriv :=
+  ⟨fun _ => 1, fun _ => 0, fun _ => 0, fun _ => 0, fun _ => 1, 0, 0, 1, 0, cst 1, cst 0, cst 0, cst 0 0,
+    fun s => by simpa using cst 1 s, fun s => by norm_num, trivial⟩
+theorem nv_x2_deriv : hyp% CFT.DiracMode.x2_deriv :=
+  ⟨fun _ => 1, fun _ => 0, fun _ => 0, fun _ => 0, fun _ => 1, 0, 0, 1, 0, cst 1, cst 0, cst 0, cst 0 0,
+    fun s => by simpa using cst 1 s, fun s => by norm_num, trivial⟩
+theorem nv_z2_deriv : hyp% CFT.DiracMode.z2_deriv :=
+  ⟨fun _ => 1, fun _ => 0, fun _ => 0, fun _ => 0, fun _ => 1, 0, 0, 1, 0, cst 1, cst 0, cst 0, cst 0 0,
+    fun s => by simpa using cst 1 s, fun s => by norm_num, trivial⟩
+theorem nv_y3_deriv : hyp% CFT.DiracMode.y3_deriv :=
+  ⟨fun _ => 1, fun _ => 0, fun _ => 0, fun _ => 0, fun _ => 1, 0, 0, 1, 0, cst 1, cst 0, cst 0, cst 0 0,
+    fun s => by simpa using cst 1 s, fun s => by norm_num, trivial⟩
+theorem nv_sg0_deriv : hyp% CFT.VectorMode.sg0_deriv :=
+  ⟨fun _ => 1, fun _ => 0, fun _ => 0, fun _ => 0, fun _ => 1, fun _ => 1, 0, 1, 0, cst 1, cst 0, cst 0, cst 0 0,
+    fun s => by simpa using cst 1 s, fun s => by simpa using cst 1 s, trivial⟩
+theorem nv_sp_deriv : hyp% CFT.VectorMode.sp_deriv :=
+  ⟨fun _ => 1, fun _ => 0, fun _ => 0, fun _ => 0, fun _ => 1, fun _ => 1, 0, 1, 0, cst 1, cst 0, cst 0, cst 0 0,
+    fun s => by simpa using cst 1 s, fun s => by simpa using cst 1 s, trivial⟩
+theorem nv_sp1_deriv : hyp% CFT.VectorMode.sp1_deriv :=
+  ⟨fun _ => 1, fun _ => 0, fun _ => 0, fun _ => 0, fun _ => 1, fun _ => 1, 0, 1, 0, cst 1, cst 0, cst 0, cst 0 0,
+    fun s => by simpa using cst 1 s, fun s => by simpa using cst 1 s, trivial⟩
+theorem nv_lg0_deriv : hyp% CFT.VectorMode.lg0_deriv :=
+  ⟨fun _ => 1, fun _ => 0, fun _ => 0, fun _ => 0, fun _ => 1, fun _ => 1, 0, 1, 0, cst 1, cst 0, cst 0, cst 0 0,
+    fun s => by simpa using cst 1 s, fun s => by simpa using cst 1 s, trivial⟩
+theorem nv_lg2_deriv : hyp% CFT.VectorMode.lg2_deriv :=
+  ⟨fun _ => 1, fun _ => 0, fun _ => 0, fun _ => 0, fun _ => 1, fun _ => 1, 0, 1, 0, cst 1, cst 0, cst 0, cst 0 0,
+    fun s => by simpa using cst 1 s, fun s => by simpa using cst 1 s, trivial⟩
+theorem nv_lp_deriv : hyp% CFT.VectorMode.lp_deriv :=
+  ⟨fun _ => 1, fun _ => 0, fun _ => 0, fun _ => 0, fun _ => 1, fun _ => 1, 0, 1, 0, cst 1, cst 0, cst 0, cst 0 0,
+    fun s => by simpa using cst 1 s, fun s => by simpa using cst 1 s, trivial⟩
+theorem nv_lp1_deriv : hyp% CFT.VectorMode.lp1_deriv :=
+  ⟨fun _ => 1, fun _ => 0, fun _ => 0, fun _ => 0, fun _ => 1, fun _ => 1, 0, 1, 0, cst 1, cst 0, cst 0, cst 0 0,
+    fun s => by simpa using cst 1 s, fun s => by simpa using cst 1 s, trivial⟩
+theorem nv_energy_form : hyp% CFT.VectorMode.energy_form := ⟨1, 0, 0, 0, one_ne_zero, trivial⟩
+theorem nv_long_log : hyp% CFT.VectorMode.long_log := ⟨1, 0, 1, 1, 1, 0, one_ne_zero, trivial⟩
+
 theorem nv_v7_headline : hyp% CFT.CapStress.v7_headline := by
   obtain ⟨b, x, hb, hx, hx1, hx2⟩ := root_ex
-  have hr := (CFT.CapStress.v7_headline.2.2.2 1 1 1 1 0 0 one_pos one_pos one_pos (by norm_num)).2.2.2 1 one_ne_zero
+  have hr := (CFT.CapStress.v7_headline.2.2.2 1 1 1 1 0 0 one_pos one_pos one_pos (by norm_num)).2.2.2.2 1 one_ne_zero
   obtain ⟨y, hy, -⟩ := hr.2.1 gam_le
   nonvac_split
   all_goals first
     | exact ⟨1, 0, 0, 0, one_pos, trivial⟩
+    | exact ⟨1, 1, 1, 1, 0, 0, one_pos, one_pos, one_pos, by norm_num, gam_one, trivial⟩
     | exact ⟨1, 1, 1, 1, exp, exp, exp, exp, exp 0, 0, hasDerivAt_exp, hasDerivAt_exp, hasDerivAt_exp, hasDerivAt_exp 0,
         fun s => (exp_pos s).ne', _, (exp_pos 0).ne', (CFT.CapStress.v7_headline.2.1 1 1 1 1 exp exp exp exp (exp 0) 0
           hasDerivAt_exp hasDerivAt_exp hasDerivAt_exp (hasDerivAt_exp 0) fun s => (exp_pos s).ne').1, trivial⟩

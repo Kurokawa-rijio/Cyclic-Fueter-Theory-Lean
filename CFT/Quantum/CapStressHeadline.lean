@@ -11,8 +11,8 @@ import CFT.Foundations.HypothesisType
 エネルギー密度は、モードの和から断熱展開の 4 次まで（S³ の曲率は 2 次に数える）の積分を引き、時間方向に ε 離して
 m → +0、ε → +0 の順に極限を取ったもの（定義。和は質量 0 の値、引く項は質量 m の値なので、m → +0 を先に取る）。
 ゲージ場は、質量 m のベクトル場から最小結合のスカラー場 1 個を引いて m → +0 としたもの（定義）：モードの和では、横波と、
-縦波 − スカラーのうち κ² = n² − 1 ≠ 0 のモードを取る。後の組は m → 0 で打ち消し合う（`goldstone`）ので、和は横波だけになる。
-引く積分は両方とも重み n² で取る。スカラーだけにある κ = 0 のモードは、共形真空がないので除く。
+縦波 − スカラーのうち κ² = n² − 1 ≠ 0 のモードの組は、m → 0 で打ち消し合うものとして 0 とする（定義。一つのモードのエネルギーの式が
+m → 0 で一致することは `goldstone`）。引く積分は両方とも重み n² で取る。スカラーだけにある κ = 0 のモードは、縦波に相手がないので除く（定義）。
 圧力はモードから計算せず、保存則から決める。
 -/
 
@@ -45,7 +45,7 @@ noncomputable def X (a a1 : ℝ) : ℝ := ((a1 / a) ^ 2 + 1) / a ^ 2
 noncomputable def gam (hb G : ℝ) (nS nD nV : ℕ) : ℝ := 8 * π * G / 3 * (hb * al nS nD nV / (960 * π ^ 2))
 
 /-- 定理（中）：縦波は m → 0 で最小結合のスカラー場になる。縦波のエネルギー ½Z²(β′² + Ω²β²)、Z² = κ²m²a²/Ω²、Ω² = κ² + m²a² は、
-    β = φ/m と書くと、m → 0 で最小結合のスカラー場のエネルギー ½a²(φ′² + κ²φ²) に等しくなる（κ ≠ 0） -/
+    β = φ/m と書くと（φ、φ′ は m によらない）、一つのモードごとに m → 0 で最小結合のスカラー場のエネルギー ½a²(φ′² + κ²φ²) に等しくなる（κ ≠ 0） -/
 theorem goldstone {κ : ℝ} (hκ : κ ≠ 0) (a φ φ1 : ℝ) :
     Tendsto (fun m : ℝ => 1 / 2 * (κ ^ 2 * (m * a) ^ 2 / (κ ^ 2 + (m * a) ^ 2)) * ((φ1 / m) ^ 2 + (κ ^ 2 + (m * a) ^ 2) * (φ / m) ^ 2))
       (𝓝[≠] 0) (𝓝 (1 / 2 * a ^ 2 * (φ1 ^ 2 + κ ^ 2 * φ ^ 2))) := by
@@ -83,8 +83,8 @@ theorem small_le {γ A L y : ℝ} (hγ : 0 < γ) (hb : 4 * γ * L ≤ A ^ 2) (hy
     (4) R² の対項を β の部分が消えるように選んだとき、古典の輻射 3L/(8πGa⁴) を加えた Friedmann 方程式は
         x = a²X = (a′/a)² + 1 についての二次方程式 γx² − a²x + L = 0 で、x の実数解は 4γL ≤ a⁴ のときに限ってある。
     (5) そのとき小さい方の根 x₋ は L/a² < x₋ ≤ 2L/a² をみたす（古典の値 L/a² より大きい）。
-    (6) a′ が実数（x ≥ 1）で γx² ≤ L（小さい方の根の枝）なら a² ≤ L + γ で、等号は x = 1（a′ = 0）で成り立つ：
-        (L + γ − a²)x = (x − 1)(L − γx)。最大の a² は古典の値 L から γ だけ増える。
+    (6) a′ が実数（x ≥ 1）で γx² ≤ L（小さい方の根の枝）なら a² ≤ L + γ：(L + γ − a²)x = (x − 1)(L − γx)。
+        γ ≤ L のとき、a² = L + γ は x = 1（a′ = 0）でこの枝の上にあるので、最大の a² は古典の値 L から γ だけ増える。
     (2) の跡は、保存則を課すとただ一つに決まる（a′ ≠ 0） -/
 theorem v7_headline :
     (∀ a a1 a2 a3 : ℝ, 0 < a →
@@ -111,6 +111,7 @@ theorem v7_headline :
           = total hb nS nD nV (l * cos η) (-(l * sin η)) (-(l * cos η)) (l * sin η)) ∧
     (∀ (hb G L : ℝ) (nS nD nV : ℕ), 0 < hb → 0 < G → 0 < L → 0 < nS + nD + nV →
       0 < gam hb G nS nD nV ∧ gam hb G nS nD nV = hb * G * (al nS nD nV / 360) / π ∧
+      (gam hb G nS nD nV ≤ L → gam hb G nS nD nV * 1 ^ 2 - (L + gam hb G nS nD nV) * 1 + L = 0 ∧ gam hb G nS nD nV * 1 ^ 2 ≤ L) ∧
       (∀ a a1 a2 a3 : ℝ, a ≠ 0 →
         (X a a1 = 8 * π * G / 3 * (3 * L / (8 * π * G * a ^ 4)
             + (total hb nS nD nV a a1 a2 a3 - hb * be nS nD nV * rhoB a a1 a2 a3 / (2880 * π ^ 2)))
@@ -162,7 +163,7 @@ theorem v7_headline :
       have h3 : (0 : ℝ) ≤ nV := Nat.cast_nonneg _
       linarith
     have hg : 0 < gam hb G nS nD nV := by unfold gam; positivity
-    refine ⟨hg, ?_, ?_, ?_⟩
+    refine ⟨hg, ?_, fun hl => ⟨by ring, by linarith⟩, ?_, ?_⟩
     · unfold gam; field_simp; ring
     · intro a a1 a2 a3 ha
       have e : total hb nS nD nV a a1 a2 a3 - hb * be nS nD nV * rhoB a a1 a2 a3 / (2880 * π ^ 2)

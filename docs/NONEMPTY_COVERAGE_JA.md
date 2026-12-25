@@ -2,7 +2,7 @@
 
 `scripts/NonemptyCoverage.py` で作る。範囲は、台帳の「完」の行の**定理名の欄**にある定理。
 
-- 項目 149、定理 978、例の証明があるもの 978、ないもの 0
+- 項目 149、定理 991、例の証明があるもの 991、ないもの 0
 - 例は、定理の型の表に出た仮定（∧ の枝ごと、宇宙 0。↔・∃・¬・≠・∀ᶠ の内側と定義の中は開かない）をみたす値。定数や 0 のこともある
 
 ## 仮定を一つだけ外した残りについて示したもの
@@ -59,7 +59,7 @@
 | V.2 (Z18-a) | `CFT.AlphaV.SS_singlet` → `CFT.NonemptyA.nv_AlphaV_SS_singlet`<br>`CFT.AlphaV.level_shift` → `CFT.NonemptyA.nv_AlphaV_level_shift`<br>`CFT.AlphaV.level_triplet` → `CFT.NonemptyA.nv_AlphaV_level_triplet` |
 | V.4 (Z19) | `CFT.AlphaV.gauss_compactness` → `CFT.NonemptyA.nv_AlphaV_gauss_compactness`<br>`CFT.AlphaV.gauss_vacuum` → `CFT.NonemptyHandA.nv_AlphaV_gauss_vacuum`<br>`CFT.GaussMass.sin_sq_chi_eq_two_Gm_div_r` → `CFT.NonemptyHandA.nv_GaussMass_sin_sq_chi_eq_two_Gm_div_r` |
 | V.5 (Z29) | `CFT.AlphaIntegrals.endpoint_F` → `CFT.NonemptyA.nv_AlphaIntegrals_endpoint_F`<br>`CFT.Endpoint.xy_system` → `CFT.NonemptyA.nv_Endpoint_xy_system`<br>`CFT.LimitPoint.v5_headline` → `CFT.NonemptyHandA.nv_LimitPoint_v5_headline`<br>`CFT.LimitPoint.endpoint_zero` → `CFT.NonemptyHandA.nv_LimitPoint_endpoint_zero`<br>`CFT.LimitPoint.limitPoint_of_half_le` → `CFT.NonemptyHandA.nv_LimitPoint_limitPoint_of_half_le`<br>`CFT.LimitPoint.not_limitPoint_of_lt_half` → `CFT.NonemptyA.nv_LimitPoint_not_limitPoint_of_lt_half`<br>`CFT.LimitPoint.weyl_one_dim` → `CFT.NonemptyHandA.nv_LimitPoint_weyl_one_dim`<br>`CFT.LimitPoint.cap_limitPoint` → `CFT.NonemptyHandA.nv_LimitPoint_cap_limitPoint`<br>`CFT.LimitPoint.cap_left_pole` → `CFT.NonemptyHandA.nv_LimitPoint_cap_left_pole`<br>`CFT.LimitPoint.cap_right_pole` → `CFT.NonemptyHandA.nv_LimitPoint_cap_right_pole` |
-| V.7 (Z31) | `CFT.CapStress.v7_headline` → `CFT.NonemptyV7.nv_v7_headline`<br>`CFT.CapStress.goldstone` → `CFT.NonemptyV7.nv_goldstone`<br>`CFT.FRWCurvature.curvature` → `CFT.NonemptyV7.exCap`<br>`CFT.ScalarTraceAnomaly.box_eq` → `CFT.NonemptyV7.nv_box_eq`<br>`CFT.ScalarTraceAnomaly.trace_anomaly` → `CFT.NonemptyV7.nv_trace_anomaly`<br>`CFT.ConformalTrace.conserved` → `CFT.NonemptyV7.nv_conserved`<br>`CFT.AdiabaticMode.mode_iff` → `CFT.NonemptyV7.nv_mode_iff`<br>`CFT.AdiabaticMode.w2_deriv` → `CFT.NonemptyV7.nv_w2_deriv`<br>`CFT.AdiabaticMode.wkb_expansion` → `CFT.NonemptyV7.nv_wkb_expansion`<br>`CFT.DiracMode.bloch` → `CFT.NonemptyV7.nv_bloch`<br>`CFT.DiracMode.algebra` → `CFT.NonemptyV7.nv_algebra`<br>`CFT.VectorMode.longitudinal` → `CFT.NonemptyV7.nv_longitudinal`<br>`CFT.VectorMode.scalar_exp` → `CFT.NonemptyV7.nv_scalar_exp`<br>`CFT.VectorMode.long_exp` → `CFT.NonemptyV7.nv_long_exp`<br>`CFT.VectorMode.IsExp.expansion` → `CFT.NonemptyV7.nv_expansion`<br>`CFT.VectorMode.diff_energy` → `CFT.NonemptyV7.nv_diff_energy`<br>`CFT.QuantumStressJTZeroMode.v7_backreaction_roots` → `CFT.NonemptyV7.nv_roots`<br>`CFT.AlphaV.a4_meron` → `CFT.NonemptyV7.nv_a4_meron`<br>`CFT.A4.curvature_traceless` → `CFT.NonemptyV7.nv_curvature_traceless`<br>`CFT.QuantumStressAssembly.quantum_stress_backreaction` → `CFT.NonemptyV7.nv_quantum_stress_backreaction` |
+| V.7 (Z31) | `CFT.CapStress.v7_headline` → `CFT.NonemptyV7.nv_v7_headline`<br>`CFT.CapStress.goldstone` → `CFT.NonemptyV7.nv_goldstone`<br>`CFT.FRWCurvature.curvature` → `CFT.NonemptyV7.exCap`<br>`CFT.ScalarTraceAnomaly.box_eq` → `CFT.NonemptyV7.nv_box_eq`<br>`CFT.ScalarTraceAnomaly.trace_anomaly` → `CFT.NonemptyV7.nv_trace_anomaly`<br>`CFT.ConformalTrace.conserved` → `CFT.NonemptyV7.nv_conserved`<br>`CFT.AdiabaticMode.mode_iff` → `CFT.NonemptyV7.nv_mode_iff`<br>`CFT.AdiabaticMode.w2_deriv` → `CFT.NonemptyV7.nv_w2_deriv`<br>`CFT.AdiabaticMode.wkb_expansion` → `CFT.NonemptyV7.nv_wkb_expansion`<br>`CFT.DiracMode.bloch` → `CFT.NonemptyV7.nv_bloch`<br>`CFT.DiracMode.algebra` → `CFT.NonemptyV7.nv_algebra`<br>`CFT.DiracMode.x0_deriv` → `CFT.NonemptyV7.nv_x0_deriv`<br>`CFT.DiracMode.z0_deriv` → `CFT.NonemptyV7.nv_z0_deriv`<br>`CFT.DiracMode.y1_deriv` → `CFT.NonemptyV7.nv_y1_deriv`<br>`CFT.DiracMode.x2_deriv` → `CFT.NonemptyV7.nv_x2_deriv`<br>`CFT.DiracMode.z2_deriv` → `CFT.NonemptyV7.nv_z2_deriv`<br>`CFT.DiracMode.y3_deriv` → `CFT.NonemptyV7.nv_y3_deriv`<br>`CFT.VectorMode.longitudinal` → `CFT.NonemptyV7.nv_longitudinal`<br>`CFT.VectorMode.scalar_exp` → `CFT.NonemptyV7.nv_scalar_exp`<br>`CFT.VectorMode.long_exp` → `CFT.NonemptyV7.nv_long_exp`<br>`CFT.VectorMode.IsExp.expansion` → `CFT.NonemptyV7.nv_expansion`<br>`CFT.VectorMode.diff_energy` → `CFT.NonemptyV7.nv_diff_energy`<br>`CFT.VectorMode.energy_form` → `CFT.NonemptyV7.nv_energy_form`<br>`CFT.VectorMode.long_log` → `CFT.NonemptyV7.nv_long_log`<br>`CFT.VectorMode.sg0_deriv` → `CFT.NonemptyV7.nv_sg0_deriv`<br>`CFT.VectorMode.sp_deriv` → `CFT.NonemptyV7.nv_sp_deriv`<br>`CFT.VectorMode.sp1_deriv` → `CFT.NonemptyV7.nv_sp1_deriv`<br>`CFT.VectorMode.lg0_deriv` → `CFT.NonemptyV7.nv_lg0_deriv`<br>`CFT.VectorMode.lg2_deriv` → `CFT.NonemptyV7.nv_lg2_deriv`<br>`CFT.VectorMode.lp_deriv` → `CFT.NonemptyV7.nv_lp_deriv`<br>`CFT.VectorMode.lp1_deriv` → `CFT.NonemptyV7.nv_lp1_deriv`<br>`CFT.QuantumStressJTZeroMode.v7_backreaction_roots` → `CFT.NonemptyV7.nv_roots`<br>`CFT.QuantumStressAssembly.quantum_stress_backreaction` → `CFT.NonemptyV7.nv_quantum_stress_backreaction` |
 | VI.3 (U21′) | `CFT.VIStatic.static_S3_YM_impossible` → `CFT.NonemptyHandB.nv_VIStatic_static_S3_YM_impossible`<br>`CFT.AlphaVI.s3_not_ultrastatic` → `CFT.NonemptyB.nv_AlphaVI_s3_not_ultrastatic`<br>`CFT.SmoothBridge.static_S3_YM_impossible_smooth` → `CFT.NonemptyHandB.nv_SmoothBridge_static_S3_YM_impossible_smooth` |
 | VI.4 (Z33) | `CFT.WKB2.wdw_exact_of` → `CFT.NonemptyHandB.nv_WKB2_wdw_exact_of`<br>`CFT.WKB2.wdw_exact_neg` → `CFT.NonemptyHandB.nv_WKB2_wdw_exact_neg`<br>`CFT.WKB2.wdw_exact_LB` → `CFT.NonemptyHandB.nv_WKB2_wdw_exact_LB`<br>`CFT.WKB2.wdw_exact_LB_neg` → `CFT.NonemptyHandB.nv_WKB2_wdw_exact_LB_neg` |
 | VII.1 (Z24〜26) | `CFT.Bundle.dirac_quantization` → `CFT.NonemptyB.nv_Bundle_dirac_quantization`<br>`CFT.Bundle.chern_eq_two_q` → `CFT.NonemptyB.nv_Bundle_chern_eq_two_q`<br>`CFT.MagneticChargeAssembly.magnetic_charge_quantization` → `CFT.NonemptyB.nv_MagneticChargeAssembly_magnetic_charge_quantization` |
@@ -179,7 +179,7 @@
 
 ## 本文か索引（`CFT/Index.lean`）にだけ名前が出る定理
 
-257 本のうち、例の証明があるもの 242。ないものは、差し替えた旧い定理、仮定が両立しないか首にあてはまらない旧い部品、別の定理に置き換わった旧い組立て（XV.26 の周期解の枝は、例があるかを調べていない）：
+259 本のうち、例の証明があるもの 244。ないものは、差し替えた旧い定理、仮定が両立しないか首にあてはまらない旧い部品、別の定理に置き換わった旧い組立て（XV.26 の周期解の枝は、例があるかを調べていない）：
 
 - `CFT.Assembly.headline_cylinder_family`（XIV.2、XIV.2（索引））
 - `CFT.BetaNeckEllipsoidClassification.neck_backreaction_sign`（V.7（索引））
@@ -204,6 +204,7 @@
 
 | 定理 | 項目 | 例 |
 |---|---|---|
+| `CFT.A4.curvature_traceless` | V.7（索引） | `CFT.NonemptyV7.nv_curvature_traceless` |
 | `CFT.Action.spin_antisymmetric` | II.1 (Z2) | `CFT.NonemptyText.nv_Action_spin_antisymmetric` |
 | `CFT.AlphaCompleteB.quantum_metric` | I.4（索引） | `CFT.NonemptyIndexHand.nv_AlphaCompleteB_quantum_metric` |
 | `CFT.AlphaI.det_lorentz` | I.3（索引） | `CFT.NonemptyIndex.nv_AlphaI_det_lorentz` |
@@ -213,6 +214,7 @@
 | `CFT.AlphaI.rho_mul` | I.3（索引） | `CFT.NonemptyIndex.nv_AlphaI_rho_mul` |
 | `CFT.AlphaI_AW.trG_B` | I.6 (Y5) | `CFT.NonemptyText.nv_AlphaI_AW_trG_B` |
 | `CFT.AlphaI_AW.trG_W` | I.6 (Y5) | `CFT.NonemptyText.nv_AlphaI_AW_trG_W` |
+| `CFT.AlphaV.a4_meron` | V.7（索引） | `CFT.NonemptyV7.nv_a4_meron` |
 | `CFT.AreaRadiusTrace.trace_solution_radius_wave` | XV.2、XV.2（索引） | `CFT.NonemptyText.nv_AreaRadiusTrace_trace_solution_radius_wave` |
 | `CFT.AttractorHawkingPageCore.xi2_extremal_attractor_headline` | XI.2（索引） | `CFT.NonemptyIndexHand.nv_AttractorHawkingPageCore_xi2_extremal_attractor_headline` |
 | `CFT.AttractorHawkingPageCore.xi5_attractor_headline` | XI.5（索引） | `CFT.NonemptyIndex.nv_AttractorHawkingPageCore_xi5_attractor_headline` |
