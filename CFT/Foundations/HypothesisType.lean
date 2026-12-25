@@ -131,16 +131,14 @@ elab "nonvac" : tactic => do
 elab "#hyp_survey " Ts:ident* : command => do
   for T in Ts do
     Command.liftTermElabM do
-      let n := T.getId
+      let n ← realizeGlobalConstNoOverload T
       let ls ← leavesOf n
       let mut bad : Array Format := #[]
       for l in ls do
         let m ← mkFreshExprSyntheticOpaqueMVar l
         let ok ← tryCatchRuntimeEx
           (do let r ← IO.mkRef false
-              let _ ← Tactic.run m.mvarId! (do
-                let b ← solve (← getMainGoal); r.set b
-                (← getGoals).forM fun h => h.admit)
+              let _ ← Tactic.run m.mvarId! (do r.set (← solve (← getMainGoal)))
               r.get)
           (fun _ => return false)
         unless ok do bad := bad.push (← ppExpr l)
