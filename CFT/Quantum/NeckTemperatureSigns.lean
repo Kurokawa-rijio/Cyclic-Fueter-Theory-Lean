@@ -14,7 +14,7 @@ namespace CFT.NeckTemperatureSigns
 theorem accel_sq {φ l I N : ℝ} (hl : l ≠ 0) (hN : N ≠ 0) (hN2 : N ^ 2 = φ ^ 2 / l ^ 2 - I) :
     (φ / (l ^ 2 * N)) ^ 2 * N ^ 2 / N ^ 2 = 1 / l ^ 2 + I / (l ^ 2 * N ^ 2) := by
   have h : φ ^ 2 = l ^ 2 * (N ^ 2 + I) := by
-    rw [hN2]; field_simp
+    rw [hN2]; field_simp <;> ring
   rw [mul_div_assoc, div_self (pow_ne_zero 2 hN), mul_one, div_pow, h]
   field_simp <;> ring
 

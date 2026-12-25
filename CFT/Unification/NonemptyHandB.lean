@@ -110,9 +110,9 @@ theorem nv_SmoothBridge_static_S3_YM_impossible_smooth : hypExcept% CFT.SmoothBr
 
 theorem nv_WKB2_wdw_exact_of : hyp% CFT.WKB2.wdw_exact_of := by
   have hs : HasDerivAt (fun y : ℝ => 1 + 1 / 2 * (y - 1)) (1 / 2) 1 := by
-    simpa using (((hasDerivAt_id (1 : ℝ)).sub_const 1).const_mul (1 / 2)).const_add 1
+    exact ((((hasDerivAt_id (1 : ℝ)).sub_const 1).const_mul (1 / 2)).const_add 1).congr_deriv (by norm_num)
   have hA : HasDerivAt (fun y : ℝ => 1 - 1 / 2 * (y - 1)) (-(1 / 2)) 1 := by
-    simpa using (((hasDerivAt_id (1 : ℝ)).sub_const 1).const_mul (1 / 2)).const_sub 1
+    exact ((((hasDerivAt_id (1 : ℝ)).sub_const 1).const_mul (1 / 2)).const_sub 1).congr_deriv (by norm_num)
   exact ⟨1 / 2, 1, 1, fun y => 1 - 1 / 2 * (y - 1), fun y => 1 + 1 / 2 * (y - 1), 1, by norm_num, by norm_num,
     3, 1, 1, 1, 1 / 2, -(1 / 2), by norm_num, by norm_num [CFT.WKB.Q], by norm_num, by norm_num, hs, hA, by norm_num,
     by norm_num, _, _, CFT.WKB.hasDerivAt_Psia_a _ _ _ _ _, CFT.WKB.hasDerivAt_Psia_b _ _ _ _ _ _ _ hA hs, trivial⟩
