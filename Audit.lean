@@ -327,6 +327,7 @@ import CFT.Quantum.ConstraintJets
 import CFT.Quantum.ConstraintUniqueness
 import CFT.Quantum.CoupledTensorModes
 import CFT.Quantum.CylinderDiracReduction
+import CFT.Quantum.CylinderNoStatic
 import CFT.Quantum.DiracDecisionConsequences
 import CFT.Quantum.DiracEigenvalueIdentification
 import CFT.Quantum.DiracEndpointAsymptotics
@@ -1071,6 +1072,7 @@ import CFT.Unification.NonemptyD
 import CFT.Unification.NonemptyHandA
 import CFT.Unification.NonemptyHandB
 import CFT.Unification.NonemptyHandC
+import CFT.Unification.NonemptyHandD
 import CFT.Unification.NonemptyHeadlines
 import CFT.Unification.NonemptyRestA
 import CFT.Unification.NonemptyRestB
@@ -6198,6 +6200,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.S3Op.cyl_reduction
 #print axioms CFT.S3Op.cap_conformal_reduction
 #print axioms CFT.S3Op.massless_dirac_iff
+#print axioms CFT.CylinderNoStatic.no_static_cylinder
+#print axioms CFT.CylinderNoStatic.no_static_nonempty
 #print axioms CFT.DiracDecisionConsequences.chiral_angle_unique_mod_pi
 #print axioms CFT.DiracDecisionConsequences.thetaPhase_ne_zero_all_chiral
 #print axioms CFT.DiracDecisionConsequences.thetaPhase_periodic
@@ -16732,6 +16736,88 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonemptyHandC.nv_BridgeThermal_junction_tan
 #print axioms CFT.NonemptyHandC.nv_RootJunction_no_C2_junction
 #print axioms CFT.NonemptyHandC.nv_StrongClaimRange_x14_headline_assembly
+#print axioms CFT.NonemptyHandD.two_lt_pi
+#print axioms CFT.NonemptyHandD.eta_sq
+#print axioms CFT.NonemptyHandD.eta_det
+#print axioms CFT.NonemptyHandD.xi3v
+#print axioms CFT.NonemptyHandD.hq
+#print axioms CFT.NonemptyHandD.pE0
+#print axioms CFT.NonemptyHandD.pC0
+#print axioms CFT.NonemptyHandD.g6
+#print axioms CFT.NonemptyHandD.l23
+#print axioms CFT.NonemptyHandD.conf
+#print axioms CFT.NonemptyHandD.capI
+#print axioms CFT.NonemptyHandD.capR
+#print axioms CFT.NonemptyHandD.capP
+#print axioms CFT.NonemptyHandD.capS
+#print axioms CFT.NonemptyHandD.nrp
+#print axioms CFT.NonemptyHandD.nv_FixDyn_extremal_lighter
+#print axioms CFT.NonemptyHandD.nv_FixDyn_neck_shrinks
+#print axioms CFT.NonemptyHandD.nv_XIAssembly_xi2_extremal_lighter_and_neck_shrinks
+#print axioms CFT.NonemptyHandD.nv_QuarticMaxwell_stress_from_action
+#print axioms CFT.NonemptyHandD.nv_XIAssembly_xi3_marginal_exactly_at_front_before_collapse
+#print axioms CFT.NonemptyHandD.nv_XI3Assembly_xi3_marginal_at_front_and_neck
+#print axioms CFT.NonemptyHandD.nv_HiggsNeck_hardy_neck
+#print axioms CFT.NonemptyHandD.nv_HiggsNeck_no_growing_mode
+#print axioms CFT.NonemptyHandD.nv_XIAssembly_xi4_higgs_neck_exact_and_stable
+#print axioms CFT.NonemptyHandD.nv_HiggsConf_hardy_coercive
+#print axioms CFT.NonemptyHandD.nv_HiggsConf_neck_mode_bounded
+#print axioms CFT.NonemptyHandD.nv_HiggsConf_energy_conserved
+#print axioms CFT.NonemptyHandD.nv_HiggsConf_xi4_headline
+#print axioms CFT.NonemptyHandD.nv_DyonNeck_dilaton_effective_potential
+#print axioms CFT.NonemptyHandD.nv_DyonNeck_xi5_headline
+#print axioms CFT.NonemptyHandD.nv_XI6Lambda_xi6_phase_in_temperature
+#print axioms CFT.NonemptyHandD.nv_OC_oc_higgs_vev
+#print axioms CFT.NonemptyHandD.nv_HiggsConf_higgs_reduction
+#print axioms CFT.NonemptyHandD.nv_HiggsConf_cap_symmetric_iff
+#print axioms CFT.NonemptyHandD.nv_HiggsConf_xi7_headline
+#print axioms CFT.NonemptyHandD.nv_WGC_wgc_lambda_eq
+#print axioms CFT.NonemptyHandD.nv_Assembly_polar_exists_unique
+#print axioms CFT.NonemptyHandD.nv_Polar_polar_exists
+#print axioms CFT.NonemptyHandD.nv_Polar_polar_unique
+#print axioms CFT.NonemptyHandD.nv_Polar_boost_from_square
+#print axioms CFT.NonemptyHandD.nv_Polar_sphere_meets_hyperboloid
+#print axioms CFT.NonemptyHandD.nv_SelfDual4_proper_time
+#print axioms CFT.NonemptyHandD.nv_SelfDual_friedmann_selfdual
+#print axioms CFT.NonemptyHandD.nv_SelfDualCapAssembly_xii3_cap_selfdual_headline
+#print axioms CFT.NonemptyHandD.nv_Assembly_xii5_common_conformal_clock
+#print axioms CFT.NonemptyHandD.nv_JU_ju_jump_fixed
+#print axioms CFT.NonemptyHandD.nv_JU_ju_theorem_A
+#print axioms CFT.NonemptyHandD.nv_CapNeckAssembly_xiii4A_full
+#print axioms CFT.NonemptyHandD.nv_Conformal_quantized
+#print axioms CFT.NonemptyHandD.nv_SemiclassicalThroat_semiclassical_quantization
+#print axioms CFT.NonemptyHandD.nv_Reinforce_esu_ym_on_functions
+#print axioms CFT.NonemptyHandD.nv_Assembly_headline_uniform_mode_quantization
+#print axioms CFT.NonemptyHandD.nv_LinearOde_confining_spectrum
+#print axioms CFT.NonemptyHandD.nv_LinearOde_domain_symm
+#print axioms CFT.NonemptyHandD.nv_KS_ks_hj_solves
+#print axioms CFT.NonemptyHandD.nv_CAN_can_mass_constraint
+#print axioms CFT.NonemptyHandD.nv_FAM_fam_birkhoff_slice
+#print axioms CFT.NonemptyHandD.nv_CanonicalQuantumFamous_xv15_birkhoff_slice_mass_F
+#print axioms CFT.NonemptyHandD.nv_Reinforce_hagedorn_below
+#print axioms CFT.NonemptyHandD.nv_Reinforce_hagedorn_above
+#print axioms CFT.NonemptyHandD.nv_ClaimAssemblyXV19_xv19_static_multiplier_no_neck
+#print axioms CFT.NonemptyHandD.nv_XV19Assembly_xv19_volume_headline_assembly
+#print axioms CFT.NonemptyHandD.nv_TwistDirac_action_sphere_4d
+#print axioms CFT.NonemptyHandD.nv_TwistDirac_density_sph
+#print axioms CFT.NonemptyHandD.nv_TwistDirac_spacetime_reduction
+#print axioms CFT.NonemptyHandD.nv_TwistDirac_dumbbell_mass_and_mode
+#print axioms CFT.NonemptyHandD.nv_Assembly_fer_ym_constraint_prop
+#print axioms CFT.NonemptyHandD.nv_ClaimAssemblyXV19_xv24_focusing_equality
+#print axioms CFT.NonemptyHandD.nv_XV24Assembly_xv24_shape_parametrization
+#print axioms CFT.NonemptyHandD.nv_SF_sf_area_const_rigid
+#print axioms CFT.NonemptyHandD.nv_CA_ca_constraint
+#print axioms CFT.NonemptyHandD.nv_CA_ca_soliton
+#print axioms CFT.NonemptyHandD.nv_CA_ca_collapse
+#print axioms CFT.NonemptyHandD.nv_ConstantArea_profile_data
+#print axioms CFT.NonemptyHandD.nv_ConstantArea_xv26_headline
+#print axioms CFT.NonemptyHandD.nv_ConstantArea_slice_constraint
+#print axioms CFT.NonemptyHandD.nv_WgcCasimirDirac_xv27_tau_coefficient_unique
+#print axioms CFT.NonemptyHandD.nv_EYMD_weyl_alone_current
+#print axioms CFT.NonemptyHandD.nv_SC_sc_second_law
+#print axioms CFT.NonemptyHandD.nv_ClaimAssemblyXV19_xv28_cone_coefficients
+#print axioms CFT.NonemptyHandD.nv_ClaimAssemblyXV19_xv28_second_law_area
+#print axioms CFT.NonemptyHandD.nv_XV28Assembly_xv28_thermodynamics_assembly
 #print axioms CFT.NonemptyRestA.nv_EYM_phase_neck
 #print axioms CFT.NonemptyRestA.nv_Assembly_energy_deriv_nonneg
 #print axioms CFT.NonemptyRestA.nv_AlphaIV_energy_deriv
