@@ -622,6 +622,7 @@ import CFT.Quantum.S3LaplaceCompleteness
 import CFT.Quantum.S3LeftFrame
 import CFT.Quantum.S3YangMillsPartitionFunction
 import CFT.Quantum.S9DiracPerturbation
+import CFT.Quantum.SchwarzianClassical
 import CFT.Quantum.SchwarzianDensityEnsembles
 import CFT.Quantum.SchwarzianLaplace
 import CFT.Quantum.SchwarzianThermoJuttnerCore
@@ -10996,6 +10997,13 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Z28d.vol_coefficient
 #print axioms CFT.Z28d.z28d_normalized
 #print axioms CFT.Z28d.z28d_values
+#print axioms CFT.SchwClassical.sch_exp
+#print axioms CFT.SchwClassical.lagrangian
+#print axioms CFT.SchwClassical.eom_iff
+#print axioms CFT.SchwClassical.energy
+#print axioms CFT.SchwClassical.hamilton
+#print axioms CFT.SchwClassical.shift
+#print axioms CFT.SchwClassical.example_sech
 #print axioms CFT.FixDyn.micro_exact_deriv
 #print axioms CFT.FixDyn.coth_eq
 #print axioms CFT.FixDyn.micro_exact_inv_T

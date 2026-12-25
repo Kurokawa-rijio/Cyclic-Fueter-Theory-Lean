@@ -36,7 +36,8 @@ theorem odd_gauss (b : ℝ) : ∫ x : ℝ, x * rexp (-b * x ^ 2) = 0 := by
     refine Eq.trans ?_ (integral_neg_eq_self (fun x : ℝ => x * rexp (-b * x ^ 2)) volume)
     refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
     show -(x * rexp (-b * x ^ 2)) = -x * rexp (-b * (-x) ^ 2)
-    rw [neg_sq, neg_mul]
+    rw [neg_sq]
+    ring
   linarith
 
 theorem moment_form {b : ℝ} (hb : 0 < b) (a x : ℝ) : x * rexp (a * x - b * x ^ 2)
