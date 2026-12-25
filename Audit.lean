@@ -634,6 +634,7 @@ import CFT.Quantum.S3LeftFrame
 import CFT.Quantum.S3YangMillsPartitionFunction
 import CFT.Quantum.S9DiracPerturbation
 import CFT.Quantum.ScalarStressCap
+import CFT.Quantum.ScalarTraceAnomaly
 import CFT.Quantum.SchwarzianAmplitude
 import CFT.Quantum.SchwarzianClassical
 import CFT.Quantum.SchwarzianDensityEnsembles
@@ -11146,6 +11147,9 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ScalarStressCap.scalar_energy
 #print axioms CFT.ScalarStressCap.deSitter_value
 #print axioms CFT.ScalarStressCap.cap_value
+#print axioms CFT.ScalarTraceAnomaly.box_eq
+#print axioms CFT.ScalarTraceAnomaly.trace_anomaly
+#print axioms CFT.ScalarTraceAnomaly.cap_stress
 #print axioms CFT.SchwEigen.sinh_le
 #print axioms CFT.SchwEigen.kp_cont
 #print axioms CFT.SchwEigen.kp_int
