@@ -10,7 +10,8 @@
   * 量子化は、L² で正規直交な実のモードの振幅に正準交換関係と正のエネルギーを置いたもの。Einstein–Hilbert の作用の 2 次の項から
     規格化と符号を出すことは含まない。Fock 空間の完備化、零点のエネルギーの繰り込みも含まない。
   * 場はモードごとに扱い、無限個のモードの和と、固有テンソルによる展開の完全性は扱わない。
-  * Yang–Mills の系列は振動数の式 √((m + 2)² − 3)（計量を止めた球対称・磁気的な摂動、`TolmanMagneticModes`）との比較だけ。
+  * Yang–Mills の系列は振動数の式 √((m + 2)² − 3)（計量を止めた球対称・磁気的（実の W）な摂動、`TolmanMagneticModes`）との
+    数の比較だけ。
 -/
 import CFT.Quantum.TensorPerturbation
 import CFT.Quantum.TTTensorReal
