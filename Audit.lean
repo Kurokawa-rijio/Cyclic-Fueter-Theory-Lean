@@ -16954,6 +16954,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonemptyHandE.nv_S4J_gauss_tube
 #print axioms CFT.NonemptyHandE.nv_IsraelAssembly_gauss_shellfree_gnn_eq
 #print axioms CFT.NonemptyHandE.nv_S5_goursat_W
+#print axioms CFT.NonemptyHandF.dz
+#print axioms CFT.NonemptyHandF.d1z
 #print axioms CFT.NonemptyHandF.neckH
 #print axioms CFT.NonemptyHandF.pE_fst
 #print axioms CFT.NonemptyHandF.pC_fst

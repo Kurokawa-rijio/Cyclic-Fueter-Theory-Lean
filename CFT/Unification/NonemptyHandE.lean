@@ -54,12 +54,14 @@ theorem neck_sphN : CFT.S4.SphN (CFT.TrigField.d K) (CFT.TrigField.co K 0) 1 (CF
   all_goals simp [CFT.TrigField.d_co, CFT.TrigField.d_si, Derivation.leibniz]
 
 /-! 主系列の重さ 0 のベクトルと、離散系列の最低の重さのベクトル -/
-theorem ps_ne : (Finsupp.single 0 1 : ℤ →₀ ℂ) ≠ 0 := Finsupp.single_ne_zero.mpr one_ne_zero
+theorem ps_ne : (Finsupp.single 0 1 : ℤ →₀ ℂ) ≠ 0 := by
+  rw [Ne, Finsupp.single_eq_zero]; exact one_ne_zero
 theorem ps_H : CFT.TwoN.pH 0 (Finsupp.single 0 1) = (0 : ℂ) • (Finsupp.single 0 1 : ℤ →₀ ℂ) := by
   rw [CFT.TwoN.pH, CFT.TwoN.sh_single]; simp
 theorem ps_H' : CFT.TwoN.pH 0 (Finsupp.single 0 1) = ((0 : ℝ) : ℂ) • (Finsupp.single 0 1 : ℤ →₀ ℂ) := by
   rw [ps_H, Complex.ofReal_zero]
-theorem lv_ne : (Finsupp.single 0 1 : ℕ →₀ ℂ) ≠ 0 := Finsupp.single_ne_zero.mpr one_ne_zero
+theorem lv_ne : (Finsupp.single 0 1 : ℕ →₀ ℂ) ≠ 0 := by
+  rw [Ne, Finsupp.single_eq_zero]; exact one_ne_zero
 theorem lv_F : CFT.TwoN.Osc.lF (Finsupp.single 0 1) = 0 := by
   rw [CFT.TwoN.Osc.lF, CFT.TwoN.sh_single]; simp [CFT.TwoN.Osc.be]
 theorem lv_H' : CFT.TwoN.Osc.lH (Finsupp.single 0 1) = ((1 / 4 : ℝ) : ℂ) • (Finsupp.single 0 1 : ℕ →₀ ℂ) := by

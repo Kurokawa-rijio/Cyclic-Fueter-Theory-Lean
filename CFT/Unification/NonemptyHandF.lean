@@ -20,6 +20,9 @@ section TrigNeck
 
 variable (K : Type) [Field K] [Algebra CFT.TrigField.P K] [IsFractionRing CFT.TrigField.P K]
 
+theorem dz (j : Fin 4) : CFT.TrigField.d K j 0 = 0 := map_zero _
+theorem d1z (j : Fin 4) : CFT.TrigField.d K j 1 = 0 := Derivation.map_one_eq_zero _
+
 open CFT.TrigField in
 theorem neckH : CFT.S2.Hα (d K 0) (d K 1) (co K 0) 1 0 1 = 0 ∧ CFT.S2.Mα (d K 0) (d K 1) (co K 0) 1 0 1 = 0 ∧
     CFT.S2.ePα (d K 0) (d K 1) (co K 0) 1 0 1 = 0 ∧ CFT.S2.eKxα (d K 0) (d K 1) (co K 0) 1 0 1 = 0 ∧
@@ -45,22 +48,22 @@ abbrev K := FractionRing CFT.TrigField.P
 
 theorem pE_fst {g : ℝ → ℝ} {g' : ℝ} {p : ℝ × ℝ} (h : HasDerivAt g g' p.1) :
     CFT.DAlembert.pE (fun q => g q.1) p = g' := by
-  have := h.comp_hasFDerivAt p hasFDerivAt_fst
+  have := h.comp_hasFDerivAt p (hasFDerivAt_fst (𝕜 := ℝ))
   unfold CFT.DAlembert.pE
   rw [show (fun q : ℝ × ℝ => g q.1) = g ∘ Prod.fst from rfl, this.fderiv]; simp
 theorem pC_fst {g : ℝ → ℝ} {g' : ℝ} {p : ℝ × ℝ} (h : HasDerivAt g g' p.1) :
     CFT.DAlembert.pC (fun q => g q.1) p = 0 := by
-  have := h.comp_hasFDerivAt p hasFDerivAt_fst
+  have := h.comp_hasFDerivAt p (hasFDerivAt_fst (𝕜 := ℝ))
   unfold CFT.DAlembert.pC
   rw [show (fun q : ℝ × ℝ => g q.1) = g ∘ Prod.fst from rfl, this.fderiv]; simp
 theorem pC_snd {g : ℝ → ℝ} {g' : ℝ} {p : ℝ × ℝ} (h : HasDerivAt g g' p.2) :
     CFT.DAlembert.pC (fun q => g q.2) p = g' := by
-  have := h.comp_hasFDerivAt p hasFDerivAt_snd
+  have := h.comp_hasFDerivAt p (hasFDerivAt_snd (𝕜 := ℝ))
   unfold CFT.DAlembert.pC
   rw [show (fun q : ℝ × ℝ => g q.2) = g ∘ Prod.snd from rfl, this.fderiv]; simp
 theorem pE_snd {g : ℝ → ℝ} {g' : ℝ} {p : ℝ × ℝ} (h : HasDerivAt g g' p.2) :
     CFT.DAlembert.pE (fun q => g q.2) p = 0 := by
-  have := h.comp_hasFDerivAt p hasFDerivAt_snd
+  have := h.comp_hasFDerivAt p (hasFDerivAt_snd (𝕜 := ℝ))
   unfold CFT.DAlembert.pE
   rw [show (fun q : ℝ × ℝ => g q.2) = g ∘ Prod.snd from rfl, this.fderiv]; simp
 theorem pEc (c : ℝ) : CFT.DAlembert.pE (fun _ => c) = fun _ => 0 := by funext p; simp [CFT.DAlembert.pE]
@@ -220,15 +223,12 @@ theorem sO_traceless : CFT.TraceKey.EinsteinTraceless 1 sO (CFT.TraceKey.ricOmeg
 
 theorem nv_ReducedNeckAssembly_alpha_first_variation_boundary : hyp% CFT.ReducedNeckAssembly.alpha_first_variation_boundary := by
   nonvac_split
-  · exact ⟨K, inferInstance, CFT.TrigField.charZeroK K, CFT.TrigField.d K, 0, CFT.TrigField.co K 0, 1, CFT.TrigField.si K 2, CFT.TrigField.co K 2, 1, CFT.TrigField.neck_sphD K, map_zero _, map_zero _,
-      Derivation.map_one_eq_zero _, Derivation.map_one_eq_zero _, one_ne_zero, neckH K, CFT.TrigField.d K 2, fun f => CFT.TrigField.d_comm K 2 0 f,
-      fun f => CFT.TrigField.d_comm K 2 1 f, Derivation.map_one_eq_zero _, trivial⟩
-  · exact ⟨K, inferInstance, CFT.TrigField.charZeroK K, CFT.TrigField.d K, 0, CFT.TrigField.co K 0, 1, CFT.TrigField.si K 2, CFT.TrigField.co K 2, 1, CFT.TrigField.neck_sphD K, map_zero _, map_zero _,
-      Derivation.map_one_eq_zero _, Derivation.map_one_eq_zero _, one_ne_zero, neckH K, CFT.TrigField.d K 2, fun f => CFT.TrigField.d_comm K 2 0 f,
-      fun f => CFT.TrigField.d_comm K 2 1 f, Derivation.map_one_eq_zero _, 0, 0, trivial⟩
-  · exact ⟨K, inferInstance, CFT.TrigField.charZeroK K, CFT.TrigField.d K, 0, CFT.TrigField.co K 0, 1, CFT.TrigField.si K 2, CFT.TrigField.co K 2, 1, CFT.TrigField.neck_sphD K, map_zero _, map_zero _,
-      Derivation.map_one_eq_zero _, Derivation.map_one_eq_zero _, one_ne_zero, neckH K, CFT.TrigField.d K 2, fun f => CFT.TrigField.d_comm K 2 0 f,
-      fun f => CFT.TrigField.d_comm K 2 1 f, Derivation.map_one_eq_zero _, 0, 0, trivial⟩
+  · exact ⟨K, inferInstance, CFT.TrigField.charZeroK K, CFT.TrigField.d K, 0, CFT.TrigField.co K 0, 1, CFT.TrigField.si K 2, CFT.TrigField.co K 2, 1, CFT.TrigField.neck_sphD K, dz K 2, dz K 3, d1z K 0, d1z K 1, one_ne_zero, neckH K, CFT.TrigField.d K 2, fun f => CFT.TrigField.d_comm K 2 0 f,
+      fun f => CFT.TrigField.d_comm K 2 1 f, d1z K 2, trivial⟩
+  · exact ⟨K, inferInstance, CFT.TrigField.charZeroK K, CFT.TrigField.d K, 0, CFT.TrigField.co K 0, 1, CFT.TrigField.si K 2, CFT.TrigField.co K 2, 1, CFT.TrigField.neck_sphD K, dz K 2, dz K 3, d1z K 0, d1z K 1, one_ne_zero, neckH K, CFT.TrigField.d K 2, fun f => CFT.TrigField.d_comm K 2 0 f,
+      fun f => CFT.TrigField.d_comm K 2 1 f, d1z K 2, 0, 0, trivial⟩
+  · exact ⟨K, inferInstance, CFT.TrigField.charZeroK K, CFT.TrigField.d K, 0, CFT.TrigField.co K 0, 1, CFT.TrigField.si K 2, CFT.TrigField.co K 2, 1, CFT.TrigField.neck_sphD K, dz K 2, dz K 3, d1z K 0, d1z K 1, one_ne_zero, neckH K, CFT.TrigField.d K 2, fun f => CFT.TrigField.d_comm K 2 0 f,
+      fun f => CFT.TrigField.d_comm K 2 1 f, d1z K 2, 0, 0, trivial⟩
 
 theorem nv_ConstantArea_constant_area_only_neck : hyp% CFT.ConstantArea.constant_area_only_neck := by
   exact ⟨Set.Ioo (-1) 1 ×ˢ Set.univ, isOpen_Ioo.prod isOpen_univ, 1, 1, one_ne_zero, one_pos, cA, fun _ => 0, cA_c2.contDiffOn,
