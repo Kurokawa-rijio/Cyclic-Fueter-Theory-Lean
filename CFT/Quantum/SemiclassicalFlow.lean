@@ -9,7 +9,7 @@
   そのような正の測度 ν があること（Bochner の定理）と、そこから「ν は h = 0 の上にあり、流れで不変」を出すことは、ここには含まない。
 
   一様な宇宙：G = diag(1, −1)、U = x² − (1 − f²)² では x″ = −x、f″ = 2f(1 − f²)、x′² + x² = f′² + (1 − f²)²。
-  lapse の取り直し h → N h は、拘束面 h = 0 の上で流れのパラメータだけを変える。
+  拘束面 h = 0 の上の流れを dη/dt = N(q) で取り直した曲線は、−Nh/2 の流れの方程式をみたす（`lapse_reparam`）。
 -/
 import CFT.Quantum.SemiclassicalLimit
 import CFT.Quantum.UniformActionWdw
@@ -20,7 +20,7 @@ set_option synthInstance.maxHeartbeats 400000
 
 open MeasureTheory Set Filter Topology Metric
 
-namespace CFT.Semiclassical -- 再
+namespace CFT.Semiclassical
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {ι : Type} [Fintype ι] {O : Set E} {e : ι → E} {G : ι → ι → ℝ} {U : E → ℝ}
@@ -158,8 +158,7 @@ theorem hat_shell (hO : IsOpen O) (hU : ∀ n : ℕ, ContDiffOn ℝ n U O) {b : 
   simp only [← Finset.sum_mul, Finset.sum_neg_distrib]
   ring
 
-/-- 流れの記号（定理・重）：(G∂_y∂_qb − ½(y·∇U)b)^ = i·(d/dη)b̂(q(η), P(η))。右辺は −h/2 の Hamilton の流れに沿う微分。
-    仮定：q(η₀) ∈ O -/
+/-- 流れの記号（定理・重）：(G∂_y∂_qb − ½(y·∇U)b)^ = i·(d/dη)b̂(q(η), P(η))。右辺は −h/2 の Hamilton の流れに沿う微分。 -/
 theorem hat_flow (hO : IsOpen O) (hU : ∀ n : ℕ, ContDiffOn ℝ n U O) {b : E × E → ℂ} (hb : Test O b) {q : ℝ → E}
     {P : ℝ → E →L[ℝ] ℝ} (h : Flow e G U q P) (η0 : ℝ) :
     ∃ d : ℂ, HasDerivAt (fun η => hat μ b (q η) (P η)) d η0 ∧ hat μ (flowOp e G U b) (q η0) (P η0) = Complex.I * d := by
