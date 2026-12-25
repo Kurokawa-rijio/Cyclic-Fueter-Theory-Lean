@@ -11150,6 +11150,9 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ScalarTraceAnomaly.box_eq
 #print axioms CFT.ScalarTraceAnomaly.trace_anomaly
 #print axioms CFT.ScalarTraceAnomaly.cap_stress
+#print axioms CFT.ScalarTraceAnomaly.rho_split
+#print axioms CFT.ScalarTraceAnomaly.box_part_conserved
+#print axioms CFT.ScalarTraceAnomaly.cap_scheme_free
 #print axioms CFT.SchwEigen.sinh_le
 #print axioms CFT.SchwEigen.kp_cont
 #print axioms CFT.SchwEigen.kp_int

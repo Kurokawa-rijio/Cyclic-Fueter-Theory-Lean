@@ -143,7 +143,58 @@ theorem cap_stress {l η : ℝ} (hl : 0 < l) (hc : 0 < cos η) :
     ring
   · unfold T
     rw [hB]
+    generalize GB (l * cos η) (-(l * sin η)) (-(l * cos η)) = g
+    rw [div_eq_div_iff (by positivity) (by positivity)]
+    ring
+
+/-! ### 正則化の不定さ：R² の対項 -/
+
+/-- R² の対項に対応するエネルギー密度（定義）。跡は □R -/
+noncomputable def rhoB (a a1 a2 a3 : ℝ) : ℝ :=
+  3 * (2 * a1 * (a3 + a1) / a ^ 2 - 4 * a1 ^ 2 * (a2 + a) / a ^ 3 - (a2 + a) ^ 2 / a ^ 2 + 2 * (a2 + a) / a) / a ^ 4
+
+/-- 定理（中）：ρ は X² の部分（X = (ȧ² + 1)/a² = ((a′/a)² + 1)/a²、Gauss–Bonnet の部分）と、□R の部分の和 -/
+theorem rho_split {a : ℝ} (h : a ≠ 0) (a1 a2 a3 : ℝ) :
+    rho a a1 a2 a3 = (((a1 / a) ^ 2 + 1) / a ^ 2) ^ 2 / (960 * π ^ 2) + rhoB a a1 a2 a3 / (2880 * π ^ 2) := by
+  have hp := pi_ne_zero
+  unfold rho anom rhoB
+  field_simp
+  ring
+
+/-- 定理（重）：□R の部分は単独で保存則をみたし、跡は □R。だから、どの係数 β を足しても保存則は保たれ、跡に β□R が加わる -/
+theorem box_part_conserved {a a1 a2 a3 : ℝ → ℝ} {a4 t : ℝ} (h : ∀ s, HasDerivAt a (a1 s) s)
+    (h1 : ∀ s, HasDerivAt a1 (a2 s) s) (h2 : ∀ s, HasDerivAt a2 (a3 s) s) (h3 : HasDerivAt a3 a4 t) (h0 : ∀ s, a s ≠ 0) :
+    HasDerivAt (fun s => rhoB (a s) (a1 s) (a2 s) (a3 s))
+      (-(a1 t / a t) * (4 * rhoB (a t) (a1 t) (a2 t) (a3 t) + boxR (a t) (a1 t) (a2 t) (a3 t) a4)) t := by
+  have hs := h0 t
+  have e : (fun s => rhoB (a s) (a1 s) (a2 s) (a3 s)) = fun s =>
+      3 * (2 * (a s * (a1 s * (a3 s + a1 s))) - 4 * (a1 s ^ 2 * (a2 s + a s)) - a s * (a2 s + a s) ^ 2
+        + 2 * (a s ^ 2 * (a2 s + a s))) / a s ^ 7 := by
+    funext s
+    have hs := h0 s
+    unfold rhoB
     field_simp
     ring
+  rw [e]
+  have u := (h2 t).add (h t)
+  refine (((((((h t).mul ((h1 t).mul (h3.add (h1 t)))).const_mul 2).sub ((((h1 t).pow 2).mul u).const_mul 4)).sub
+    ((h t).mul (u.pow 2))).add ((((h t).pow 2).mul u).const_mul 2)).const_mul 3
+    |>.div ((h t).pow 7) (pow_ne_zero 7 hs)).congr_deriv ?_
+  unfold rhoB boxR
+  simp only [Pi.add_apply, Nat.cast_ofNat, show (2 - 1 : ℕ) = 1 from rfl, show (7 - 1 : ℕ) = 6 from rfl, pow_one]
+  field_simp
+  ring
+
+/-- 定理（中・主）：帽子（一般に R が恒等的に 0 の計量、a″ = −a）では、□R の部分は 0。
+    よってエネルギー密度は R² の対項の係数の選び方によらない -/
+theorem cap_scheme_free (β l η : ℝ) :
+    rhoB (l * cos η) (-(l * sin η)) (-(l * cos η)) (l * sin η) = 0 ∧
+    rho (l * cos η) (-(l * sin η)) (-(l * cos η)) (l * sin η) + β * rhoB (l * cos η) (-(l * sin η)) (-(l * cos η)) (l * sin η)
+      = rho (l * cos η) (-(l * sin η)) (-(l * cos η)) (l * sin η) := by
+  have e : rhoB (l * cos η) (-(l * sin η)) (-(l * cos η)) (l * sin η) = 0 := by
+    unfold rhoB
+    rw [show -(l * cos η) + l * cos η = 0 by ring, show l * sin η + -(l * sin η) = 0 by ring]
+    simp
+  exact ⟨e, by rw [e]; ring⟩
 
 end CFT.ScalarTraceAnomaly
