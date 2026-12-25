@@ -208,7 +208,7 @@ theorem scalar_exp (a a1 a2 a3 a4 i m u : ℝ) (hu : u ≠ 0) (hi : a * i = 1) :
   have ha : a ≠ 0 := left_ne_zero_of_mul_eq_one hi
   have e : i = a⁻¹ := eq_inv_of_mul_eq_one_right hi
   refine ⟨?_, ?_, ?_, ?_⟩ <;>
-  · unfold o1 o2 sg0 sG1 sp sp1 sp2 sq sE2 sE4
+  · simp only [o1, o2, sg0, sG1, sp, sp1, sp2, sq, sE2, sE4]
     rw [e]
     field_simp
     ring
@@ -219,7 +219,7 @@ theorem long_exp (a a1 a2 a3 a4 i m u : ℝ) (hu : u ≠ 0) (hi : a * i = 1) : I
   have ha : a ≠ 0 := left_ne_zero_of_mul_eq_one hi
   have e : i = a⁻¹ := eq_inv_of_mul_eq_one_right hi
   refine ⟨?_, ?_, ?_, ?_⟩ <;>
-  · unfold o1 o2 lg0 lG1 lp lp1 lp2 lq lE2 lE4 lg2 lG2
+  · simp only [o1, o2, lg0, lG1, lp, lp1, lp2, lq, lE2, lE4, lg2, lG2]
     rw [e]
     field_simp
     ring
@@ -229,6 +229,7 @@ noncomputable def d2 (a1 m u : ℝ) : ℝ := -a1^2*m^2*u^3/2
 /-- 縦波とスカラーの差、4 次（定義） -/
 noncomputable def d4 (a a1 a2 a3 m u : ℝ) : ℝ := 35*a^2*a1^4*m^6*u^9/16 + u^7*(-5*a*a1^2*a2*m^4/4 - 5*a1^4*m^4/4) + u^5*(-3*a1^2*m^2/4 + a1*a3*m^2/4 - a2^2*m^2/8 - 3*a1^4*m^2/(8*a^2))
 
+set_option maxHeartbeats 8000000 in
 /-- 定理（中）：縦波とスカラーのエネルギーの差は、2 次・4 次とも質量を含む項だけになる -/
 theorem diff_energy (a a1 a2 a3 i m u : ℝ) (hi : a * i = 1) :
     lE2 a a1 i m u - sE2 a a1 i m u = d2 a1 m u ∧
