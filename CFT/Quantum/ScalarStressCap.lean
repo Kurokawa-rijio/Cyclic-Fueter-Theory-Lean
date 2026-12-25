@@ -82,7 +82,7 @@ theorem J7 : IntegrableOn (fun x => x ^ 2 * U 1 x ^ 7) (Ioi 0) ∧ ∫ x in Ioi 
   have k := int_of (μ := 1) one_pos (P := fun s => s ^ 3 / 3 - s ^ 5 / 5) (P' := fun s => s ^ 2 - s ^ 4)
     (f := fun x => x ^ 2 * U 1 x ^ 7)
     (fun s => (((hasDerivAt_pow 3 s).div_const 3).sub ((hasDerivAt_pow 5 s).div_const 5)).congr_deriv (by norm_num))
-    (fun x => by linear_combination (x ^ 2 * U 1 x ^ 5) * U_sq one_pos x) (nn one_pos 7)
+    (fun x => by linear_combination (-(x ^ 2 * U 1 x ^ 5)) * U_sq one_pos x) (nn one_pos 7)
   exact ⟨k.1, k.2.trans (by norm_num)⟩
 theorem J9 : IntegrableOn (fun x => x ^ 2 * U 1 x ^ 9) (Ioi 0) ∧ ∫ x in Ioi (0 : ℝ), x ^ 2 * U 1 x ^ 9 = 8 / 105 := by
   have k := int_of (μ := 1) one_pos (P := fun s => s ^ 3 / 3 - 2 * (s ^ 5 / 5) + s ^ 7 / 7)
@@ -182,13 +182,16 @@ theorem int_zero {ε μ : ℝ} (hε : 0 < ε) (h : 0 ≤ μ) :
   simp only [Pi.add_apply]
   linarith
 
+set_option maxHeartbeats 1000000 in
 /-- 補題（中）：0 次の項は m → 0 で質量のない値になる -/
 theorem zero_lim {ε : ℝ} (hε : 0 < ε) :
     Tendsto (fun μ => ∫ x in Ioi (0 : ℝ), x ^ 2 * √(x ^ 2 + μ ^ 2) * exp (-(ε * x))) (𝓝[>] 0)
       (𝓝 (∫ x in Ioi (0 : ℝ), x ^ 3 * exp (-(ε * x)))) := by
+  have h3 : IntegrableOn (fun x : ℝ => x ^ 3 * exp (-(ε * x))) (Ioi 0) := int_pow_exp hε 3
+  have h2 : IntegrableOn (fun x : ℝ => x ^ 2 * exp (-(ε * x))) (Ioi 0) := int_pow_exp hε 2
+  have hb : IntegrableOn (fun x : ℝ => x ^ 3 * exp (-(ε * x)) + x ^ 2 * exp (-(ε * x))) (Ioi 0) := h3.add h2
   refine tendsto_integral_filter_of_dominated_convergence
-    (fun x => x ^ 3 * exp (-(ε * x)) + 1 * (x ^ 2 * exp (-(ε * x)))) ?_ ?_
-    ((int_pow_exp hε 3).add ((int_pow_exp hε 2).const_mul 1)) ?_
+    (fun x => x ^ 3 * exp (-(ε * x)) + x ^ 2 * exp (-(ε * x))) ?_ ?_ hb ?_
   · exact Eventually.of_forall fun μ => Continuous.aestronglyMeasurable (by fun_prop)
   · filter_upwards [Ioc_mem_nhdsGT (show (0 : ℝ) < 1 from one_pos)] with μ hμ
     refine (ae_restrict_iff' measurableSet_Ioi).mpr (Eventually.of_forall fun x hx => ?_)
@@ -276,7 +279,7 @@ theorem sub_int {a a1 a2 a3 ε m : ℝ} (ha : 0 < a) (hε : 0 < ε) (hm : 0 < m)
 /-- 定理（重）：m → +0 の極限。4 次の項は質量を 0 にしても残る -/
 theorem reg_lim {a a1 a2 a3 ε : ℝ} (ha : 0 < a) (hε : 0 < ε) :
     Tendsto (reg a a1 a2 a3 ε) (𝓝[>] 0)
-      (𝓝 (∑' n : ℕ, (n : ℝ) ^ 2 * (n / 2) * exp (-(ε * n)) - ∫ x in Ioi (0 : ℝ), x ^ 2 * (x / 2) * exp (-(ε * x))
+      (𝓝 ((∑' n : ℕ, (n : ℝ) ^ 2 * (n / 2) * exp (-(ε * n)) - ∫ x in Ioi (0 : ℝ), x ^ 2 * (x / 2) * exp (-(ε * x)))
         + anom a a1 a2 a3)) := by
   have hμ : Tendsto (fun m : ℝ => m * a) (𝓝[>] 0) (𝓝[>] 0) := by
     refine tendsto_nhdsWithin_iff.mpr ⟨?_, ?_⟩

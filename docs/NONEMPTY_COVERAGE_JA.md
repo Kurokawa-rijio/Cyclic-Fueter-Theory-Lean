@@ -175,17 +175,266 @@
 | XV.27 | `CFT.SC.sc_number` → `CFT.NonemptyD.nv_SC_sc_number`<br>`CFT.SC.sc_B_u` → `CFT.NonemptyD.nv_SC_sc_B_u`<br>`CFT.SC.sc_tau_v` → `CFT.NonemptyD.nv_SC_sc_tau_v`<br>`CFT.SC.sc_conservation` → `CFT.NonemptyD.nv_SC_sc_conservation`<br>`CFT.ClaimAssemblyXV19.xv27_fermion_number_conservation` → `CFT.NonemptyD.nv_ClaimAssemblyXV19_xv27_fermion_number_conservation`<br>`CFT.ClaimAssemblyXV19.xv27_dirac_constraint_propagation` → `CFT.NonemptyHandE.nv_ClaimAssemblyXV19_xv27_dirac_constraint_propagation`<br>`CFT.WgcCasimirDirac.xv27_tau_coefficient_unique` → `CFT.NonemptyHandD.nv_WgcCasimirDirac_xv27_tau_coefficient_unique`<br>`CFT.EYMD.xv27_headline` → `CFT.NonemptyHandF.nv_EYMD_xv27_headline`<br>`CFT.EYMD.reduction_iff` → `CFT.NonemptyHandE.nv_EYMD_reduction_iff`<br>`CFT.EYMD.xv27_neck_example` → `CFT.NonemptyD.nv_EYMD_xv27_neck_example`<br>`CFT.EYMD.weyl_alone_current` → `CFT.NonemptyHandD.nv_EYMD_weyl_alone_current`<br>`CFT.EYMD.current_variation` → `CFT.NonemptyD.nv_EYMD_current_variation` |
 | XV.28 | `CFT.SC.sc_cone` → `CFT.NonemptyD.nv_SC_sc_cone`<br>`CFT.SC.sc_cone_flat` → `CFT.NonemptyD.nv_SC_sc_cone_flat`<br>`CFT.SC.sc_temperature` → `CFT.NonemptyD.nv_SC_sc_temperature`<br>`CFT.SC.sc_second_law` → `CFT.NonemptyHandD.nv_SC_sc_second_law`<br>`CFT.ClaimAssemblyXV19.xv28_cone_coefficients` → `CFT.NonemptyHandD.nv_ClaimAssemblyXV19_xv28_cone_coefficients`<br>`CFT.ClaimAssemblyXV19.xv28_temperature_iff` → `CFT.NonemptyD.nv_ClaimAssemblyXV19_xv28_temperature_iff`<br>`CFT.ClaimAssemblyXV19.xv28_second_law_area` → `CFT.NonemptyHandD.nv_ClaimAssemblyXV19_xv28_second_law_area`<br>`CFT.XV28Assembly.xv28_thermodynamics_assembly` → `CFT.NonemptyHandD.nv_XV28Assembly_xv28_thermodynamics_assembly`<br>`CFT.XV28Assembly.xv28_smooth_period_unique` → `CFT.NonemptyD.nv_XV28Assembly_xv28_smooth_period_unique` |
 
-## 本文にだけ名前が出る定理
+## 本文か索引（`CFT/Index.lean`）にだけ名前が出る定理
 
-189 本のうち、例の証明があるもの 179。ないものは、差し替えた旧い定理と、仮定が両立しないことを台帳の本文に書いた旧い部品：
+251 本のうち、例の証明があるもの 179。ないものは、差し替えた旧い定理と、仮定が両立しないことを台帳の本文に書いた旧い部品：
 
-- `CFT.Assembly.headline_cylinder_family`（XIV.2）
+- `CFT.AlphaCompleteB.quantum_metric`（I.4（索引））
+- `CFT.AlphaI.det_lorentz`（I.3（索引））
+- `CFT.AlphaI.det_rho`（I.3（索引））
+- `CFT.AlphaI.dirac_sq`（I.4（索引））
+- `CFT.AlphaI.proj_idem`（I.4（索引））
+- `CFT.AlphaI.rho_mul`（I.3（索引））
+- `CFT.Assembly.headline_cylinder_family`（XIV.2、XIV.2（索引））
+- `CFT.AttractorHawkingPageCore.xi2_extremal_attractor_headline`（XI.2（索引））
+- `CFT.AttractorHawkingPageCore.xi5_attractor_headline`（XI.5（索引））
+- `CFT.AttractorHawkingPageCore.xi6_hawking_page_headline`（XI.6（索引））
+- `CFT.BlockOrthogonal.orth_centralizer_eq`（VII.8（索引））
+- `CFT.BridgeClock.cap_gaussian`（X.9（索引））
+- `CFT.BridgeClock.neck_centre_clock`（X.9（索引））
+- `CFT.BridgeClock.neck_gaussian`（X.9（索引））
+- `CFT.BridgeClock.on_hyperboloid`（X.9（索引））
+- `CFT.BridgeClock.same_point`（X.9（索引））
+- `CFT.BridgeClock.static_clock`（X.9（索引））
+- `CFT.BridgeClock.two_events`（X.9（索引））
+- `CFT.CapLinearGauge.cap_linear_classification`（X.11（索引））
 - `CFT.ClaimAssemblyX10B13.neck_temperature_acceleration_classification`（X.13）
-- `CFT.ClaimAssemblyXV.xv9_graviton_mode`（XV.9）
+- `CFT.ClaimAssemblyXV.xv9_graviton_mode`（XV.9、XV.9（索引））
+- `CFT.Conformal.junction_seam`（XIII.2（索引））
+- `CFT.Conformal.r_prime_conformal`（XIII.2（索引））
+- `CFT.ConformalWignerGauge.conformal_correspondence_assembly`（V.1（索引））
+- `CFT.DiracEigenId.vii7_integer_charge_of_identification`（VII.7（索引））
+- `CFT.DiracSphereReduction.dirac_charge_quantization`（VII.7（索引））
 - `CFT.DumbbellAssembly.collapse_before_half_period`（IV.5 (Z9-c)）
-- `CFT.IX10Reduction.spherical_reduction_density_phi`（IX.10）
-- `CFT.NeckDilatonKilling.neck_temperature_killing_classification`（X.13）
+- `CFT.DyonHiggsQuantization.xv8_reduced_gauge_assembly`（XV.8（索引））
+- `CFT.EYM.cap_stress`（IX.17（索引））
+- `CFT.EntropyFunctionCritical.entropy_critical_iff_attractor`（VIII.3（索引））
+- `CFT.FixGeo.cap_friedmann_l`（IX.17（索引））
+- `CFT.FixGeo.cap_rho`（IX.17（索引））
+- `CFT.FixGeo.no_killing_spinor_local`（VIII.7（索引））
+- `CFT.Fluid.cap_radiation`（IX.17（索引））
+- `CFT.FueterC.rank_three`（I.2（索引））
+- `CFT.FueterC.right_kernel`（I.2（索引））
+- `CFT.FueterC.singular`（I.2（索引））
+- `CFT.IX10Reduction.spherical_reduction_density_phi`（IX.10、IX.10（索引））
+- `CFT.Lichnerowicz.index_zero`（VII.6（索引））
+- `CFT.MagneticWinding.magnetic_charge_from_winding`（VII.1（索引））
+- `CFT.NeckDilatonKilling.neck_temperature_killing_classification`（X.13、X.13（索引））
 - `CFT.NeckSelection.xv7_neck_unique_from_field_equations`（XV.7）
 - `CFT.NoKillingSpinorAssembly.no_killing_spinor_cap_assembly`（VIII.7 (Z44)）
-- `CFT.NonemptyYamabeNeck.neck_temperature_of_dilaton`（X.13）
-- `CFT.XV9Graviton.xv9_graviton_general_solution`（XV.9）
+- `CFT.NoetherWkbDegree.neck_wavefront_wkb_data`（X.2（索引））
+- `CFT.NonemptyYamabeNeck.neck_temperature_of_dilaton`（X.13、X.13（索引））
+- `CFT.NonemptyYamabeNeck.yamabe_nat_degree_classification`（X.10_B（索引））
+- `CFT.NumericCertification.headline_cap_testfield_spectrum`（X.11（索引））
+- `CFT.NumericWedgeWeylJump.weyl_growth_ratio`（X.11（索引））
+- `CFT.OC.oc_ads_global`（XII.5（索引））
+- `CFT.OC.oc_ads_sync`（XII.5（索引））
+- `CFT.OC.oc_focus`（XII.5（索引））
+- `CFT.OC.oc_omega_level`（XV.4（索引））
+- `CFT.OQ.oq_classical_scale`（XV.4（索引））
+- `CFT.OQ.oq_energy_coeff`（XV.4（索引））
+- `CFT.OQ.oq_quantized_scale`（XV.4（索引））
+- `CFT.OdeWellPosedness.IsSolutionOn.exists_extension`（XI.7（索引））
+- `CFT.OdeWellPosedness.exists_solution_linear_scalar`（XIV.8（索引））
+- `CFT.ReducedVariationConverse.alpha_imp_three_faces`（IX.0（索引））
+- `CFT.RemainingSteps.xv26_phase_portrait_assembly`（XV.26（索引））
+- `CFT.RepresentationIrreducibility.equivariant_eq_zero_or_bijective`（XV.10_T（索引））
+- `CFT.SchwarzianThermoJuttnerCore.ix27_juttner_assembly`（IX.27（索引））
+- `CFT.SchwarzianThermoJuttnerCore.ix29_density_thermo_assembly`（IX.29（索引））
+- `CFT.SelfDual.end_phase`（XII.5（索引））
+- `CFT.Smooth.cylinder_family`（XIV.2（索引））
+- `CFT.Smooth.cylinder_max`（XIV.2（索引））
+- `CFT.SphericalReductionDerivation.first_variation_boundary_iff_el_reduced`（IX.0（索引））
+- `CFT.SphericalReductionDerivation.spherical_reduction_derivation`（IX.10（索引））
+- `CFT.TwistZeroModeAssembly.zero_mode_unique_both_signs`（X.12（索引））
+- `CFT.WgcCasimirDirac.xiv7_casimir_ranges_meet_only_at_boundary`（XIV.7（索引））
+- `CFT.XV2526.xv26_headline_assembly`（XV.26（索引））
+- `CFT.XV9Graviton.xv9_graviton_general_solution`（XV.9、XV.9（索引））
+- `CFT.Z44Cap.no_killing_spinor_cap`（VIII.7（索引））
+
+仮定を一つだけ外した残りについて示したもの：
+
+- `CFT.LiftingSteps.no_superposition_open`：13 番を外した。例 `CFT.NonemptyTextHandB.nv_LiftingSteps_no_superposition_open`
+- `CFT.PolePhase.no_phase_switch_at_pole`：9 番を外した。例 `CFT.NonemptyTextHandC.nv_PolePhase_no_phase_switch_at_pole`
+
+| 定理 | 項目 | 例 |
+|---|---|---|
+| `CFT.Action.spin_antisymmetric` | II.1 (Z2) | `CFT.NonemptyText.nv_Action_spin_antisymmetric` |
+| `CFT.AlphaI_AW.trG_B` | I.6 (Y5) | `CFT.NonemptyText.nv_AlphaI_AW_trG_B` |
+| `CFT.AlphaI_AW.trG_W` | I.6 (Y5) | `CFT.NonemptyText.nv_AlphaI_AW_trG_W` |
+| `CFT.AreaRadiusTrace.trace_solution_radius_wave` | XV.2、XV.2（索引） | `CFT.NonemptyText.nv_AreaRadiusTrace_trace_solution_radius_wave` |
+| `CFT.BPSDPhi.dPhi_expand` | I.7 (Y6) | `CFT.NonemptyText.nv_BPSDPhi_dPhi_expand` |
+| `CFT.BPSDeriv.inv_E_deriv` | I.7 (Y6) | `CFT.NonemptyText.nv_BPSDeriv_inv_E_deriv` |
+| `CFT.BPSDeriv.p_over_E_deriv` | I.7 (Y6) | `CFT.NonemptyText.nv_BPSDeriv_p_over_E_deriv` |
+| `CFT.BPSDeriv.pj_over_E_deriv` | I.7 (Y6) | `CFT.NonemptyText.nv_BPSDeriv_pj_over_E_deriv` |
+| `CFT.BerryChain.a_times_linear_deriv` | I.7 (Y6) | `CFT.NonemptyText.nv_BerryChain_a_times_linear_deriv` |
+| `CFT.BerryChain.berry_a_times_linear_deriv` | I.7 (Y6) | `CFT.NonemptyText.nv_BerryChain_berry_a_times_linear_deriv` |
+| `CFT.BerryWignerDerivation.not_gaugeTransform_wignerFrame_berryFrame` | I.6 (Y5) | `CFT.NonemptyTextHandA.nv_BerryWignerDerivation_not_gaugeTransform_wignerFrame_berryFrame` |
+| `CFT.BerryWignerGauge.berry_wigner_not_gauge_equivalent` | I.6 (Y5) | `CFT.NonemptyTextHandA.nv_BerryWignerGauge_berry_wigner_not_gauge_equivalent` |
+| `CFT.BerryWignerHeadline.berry_wigner_headline_assembly` | I.6 (Y5)、I.6（索引） | `CFT.NonemptyTextHandA.nv_BerryWignerHeadline_berry_wigner_headline_assembly` |
+| `CFT.CANEL.cov_density_eq_lag` | XV.11 | `CFT.NonemptyText.nv_CANEL_cov_density_eq_lag` |
+| `CFT.CANEL.scal_conformal` | XV.11 | `CFT.NonemptyText.nv_CANEL_scal_conformal` |
+| `CFT.CANEL.total_deriv_W` | XV.11 | `CFT.NonemptyText.nv_CANEL_total_deriv_W` |
+| `CFT.CANEL.total_deriv_r` | XV.11 | `CFT.NonemptyText.nv_CANEL_total_deriv_r` |
+| `CFT.Canon.cap_example` | XV.12 | `CFT.NonemptyText.nv_Canon_cap_example` |
+| `CFT.Canon.neck_example` | XV.12 | `CFT.NonemptyText.nv_Canon_neck_example` |
+| `CFT.CapDiracPartner.cap_zero_mode_and_tower` | XV.21、XV.21（索引） | `CFT.NonemptyText.nv_CapDiracPartner_cap_zero_mode_and_tower` |
+| `CFT.CapDiracPartner.mass_sign_change_and_peak` | XV.21 | `CFT.NonemptyText.nv_CapDiracPartner_mass_sign_change_and_peak` |
+| `CFT.CapDiracPartner.neck_zero_mode_and_energy` | XV.21 | `CFT.NonemptyTextHandA.nv_CapDiracPartner_neck_zero_mode_and_energy` |
+| `CFT.CapExpansion.xi3_marginally_trapped_front_before_collapse` | XI.3、XI.3（索引） | `CFT.NonemptyTextHandA.nv_CapExpansion_xi3_marginally_trapped_front_before_collapse` |
+| `CFT.CapLinear.amplitude_excluded` | X.11 | `CFT.NonemptyText.nv_CapLinear_amplitude_excluded` |
+| `CFT.CapLinear.wRes_deriv` | X.11 | `CFT.NonemptyTextHandA.nv_CapLinear_wRes_deriv` |
+| `CFT.CapNeckBridge.xiii1_box_iff_scalar_flat` | XIII.1 | `CFT.NonemptyTextHandA.nv_CapNeckBridge_xiii1_box_iff_scalar_flat` |
+| `CFT.CapNeckBridge.xiii1_box_of_traceless` | XIII.1 | `CFT.NonemptyTextHandA.nv_CapNeckBridge_xiii1_box_of_traceless` |
+| `CFT.CapNeckBridge.xiii1_cap_neck_scalar_flat` | XIII.1、XIII.1（索引） | `CFT.NonemptyTextHandA.nv_CapNeckBridge_xiii1_cap_neck_scalar_flat` |
+| `CFT.CapNeckBridge.xiii1_static_box_iff` | XIII.1 | `CFT.NonemptyText.nv_CapNeckBridge_xiii1_static_box_iff` |
+| `CFT.CapNeckBridge.xiii3_cap_determines_scale_and_G` | XIII.3 | `CFT.NonemptyTextHandA.nv_CapNeckBridge_xiii3_cap_determines_scale_and_G` |
+| `CFT.CapNeckBridge.xiii3_eta_all_points_iff` | XIII.3、XIII.3（索引） | `CFT.NonemptyText.nv_CapNeckBridge_xiii3_eta_all_points_iff` |
+| `CFT.CapNeckBridge.xiii3_scale_sign` | XIII.3 | `CFT.NonemptyText.nv_CapNeckBridge_xiii3_scale_sign` |
+| `CFT.CapNeckFullAssembly.neck_coordinate_tendsto_ends` | XIII.1 | `CFT.NonemptyText.nv_CapNeckFullAssembly_neck_coordinate_tendsto_ends` |
+| `CFT.CapNeckFullAssembly.xiii1_full` | XIII.1、XIII.1（索引） | `CFT.NonemptyTextHandA.nv_CapNeckFullAssembly_xiii1_full` |
+| `CFT.ClosedMassInversionEntry.ks_constant_sector_sign_flip_iff` | XV.9-I | `CFT.NonemptyText.nv_ClosedMassInversionEntry_ks_constant_sector_sign_flip_iff` |
+| `CFT.ClosedMassInversionEntry.ks_inversion_defect` | XV.9-I | `CFT.NonemptyText.nv_ClosedMassInversionEntry_ks_inversion_defect` |
+| `CFT.ClosedMassInversionEntry.ks_inversion_sqrt_two_counterexample` | XV.9-I | `CFT.NonemptyText.nv_ClosedMassInversionEntry_ks_inversion_sqrt_two_counterexample` |
+| `CFT.ClosedMassInversionEntry.no_end_cap_profile` | X.4 | `CFT.NonemptyText.nv_ClosedMassInversionEntry_no_end_cap_profile` |
+| `CFT.ClosedMassInversionEntry.no_spatial_infinity_end_of_compact` | X.4 | `CFT.NonemptyTextHandA.nv_ClosedMassInversionEntry_no_spatial_infinity_end_of_compact` |
+| `CFT.ClosedMassInversionEntry.x4_closed_mass_assembly` | X.4、X.4（索引） | `CFT.NonemptyTextHandA.nv_ClosedMassInversionEntry_x4_closed_mass_assembly` |
+| `CFT.ClosedMassInversionEntry.xv9i_inversion_exact_range` | XV.9-I、XV.9_I（索引） | `CFT.NonemptyText.nv_ClosedMassInversionEntry_xv9i_inversion_exact_range` |
+| `CFT.ClosedSliceMass.closed_dumbbell_total_energy_zero` | X.8、X.8（索引） | `CFT.NonemptyTextHandA.nv_ClosedSliceMass_closed_dumbbell_total_energy_zero` |
+| `CFT.ConformalKilling.exists_ck_and_const_D_of_deriv_eq_zero` | XV.6 | `CFT.NonemptyTextHandA.nv_ConformalKilling_exists_ck_and_const_D_of_deriv_eq_zero` |
+| `CFT.ConformalScalarCurvature.eh_density_conformal_frame_derived` | XV.1、XV.1（索引） | `CFT.NonemptyTextHandA.nv_ConformalScalarCurvature_eh_density_conformal_frame_derived` |
+| `CFT.ConvexWzwDensity.convex_weighted_no_massless` | VII.8-C (Z28-f)、VII.8_C（索引） | `CFT.NonemptyTextHandA.nv_ConvexWzwDensity_convex_weighted_no_massless` |
+| `CFT.ConvexWzwDensity.wzw_level_general_convention` | VIII.5 (Z38, 42)、VIII.5（索引） | `CFT.NonemptyText.nv_ConvexWzwDensity_wzw_level_general_convention` |
+| `CFT.DAlembert.const_eq_diff_imp_zero` | XV.2 | `CFT.NonemptyText.nv_DAlembert_const_eq_diff_imp_zero` |
+| `CFT.DiracEigenId.xv20_hedgehog_of_identification` | XV.20、XV.20（索引） | `CFT.NonemptyTextHandA.nv_DiracEigenId_xv20_hedgehog_of_identification` |
+| `CFT.DyonHiggsQuantization.xi5_dyon_neck_assembly` | XI.5、XI.5（索引） | `CFT.NonemptyText.nv_DyonHiggsQuantization_xi5_dyon_neck_assembly` |
+| `CFT.DyonHiggsQuantization.xi7_higgs_cap_neck_assembly` | XI.7、XI.7（索引） | `CFT.NonemptyText.nv_DyonHiggsQuantization_xi7_higgs_cap_neck_assembly` |
+| `CFT.DyonNeck.W_linearized` | XI.5 | `CFT.NonemptyText.nv_DyonNeck_W_linearized` |
+| `CFT.DyonNeck.bf_violated` | XI.5 | `CFT.NonemptyText.nv_DyonNeck_bf_violated` |
+| `CFT.DyonNeck.dyon_EB` | XI.5 | `CFT.NonemptyText.nv_DyonNeck_dyon_EB` |
+| `CFT.DyonNeck.source_effective_potential` | XI.5 | `CFT.NonemptyText.nv_DyonNeck_source_effective_potential` |
+| `CFT.FrontFlatAssembly.iii2_null_front_assembly` | III.2 (Z7)、III.2（索引） | `CFT.NonemptyTextHandA.nv_FrontFlatAssembly_iii2_null_front_assembly` |
+| `CFT.FrontFlatAssembly.iii6_flat_limit_assembly` | III.6 (Z0-f)、III.6（索引） | `CFT.NonemptyText.nv_FrontFlatAssembly_iii6_flat_limit_assembly` |
+| `CFT.FrontFlatAssembly.iv2_jump_transport_assembly` | IV.2 (Z8)、IV.2（索引） | `CFT.NonemptyTextHandA.nv_FrontFlatAssembly_iv2_jump_transport_assembly` |
+| `CFT.FrontFlatAssembly.iv7_gd_neck_front_assembly` | IV.7 (Z10)、IV.7（索引） | `CFT.NonemptyTextHandB.nv_FrontFlatAssembly_iv7_gd_neck_front_assembly` |
+| `CFT.FrontFlatAssembly.iv8_arrival_cap_lifetime_assembly` | IV.8 (Z10′)、IV.8（索引） | `CFT.NonemptyText.nv_FrontFlatAssembly_iv8_arrival_cap_lifetime_assembly` |
+| `CFT.GaugeConnectionFull.gauge_field_connection_force_curvature_full` | X.3、X.3（索引） | `CFT.NonemptyTextHandB.nv_GaugeConnectionFull_gauge_field_connection_force_curvature_full` |
+| `CFT.GaugeConnectionFull.rho_surjective_isSU2` | X.3 | `CFT.NonemptyText.nv_GaugeConnectionFull_rho_surjective_isSU2` |
+| `CFT.GaugeCov.curvature_gauge_covariant` | I.6 (Y5) | `CFT.NonemptyText.nv_GaugeCov_curvature_gauge_covariant` |
+| `CFT.GaugeCovSmooth.curvature_gauge_covariant_smooth` | I.6 (Y5) | `CFT.NonemptyText.nv_GaugeCovSmooth_curvature_gauge_covariant_smooth` |
+| `CFT.HeadlineAssemblyYangMillsMassBackreaction.ix4_ym_first_variation_assembly` | IX.4、IX.4（索引） | `CFT.NonemptyText.nv_HeadlineAssemblyYangMillsMassBackreaction_ix4_ym_first_variation_assembly` |
+| `CFT.HeadlineAssemblyYangMillsMassBackreaction.x11c_backreaction_assembly` | X.11-C、X.11_C（索引） | `CFT.NonemptyTextHandB.nv_HeadlineAssemblyYangMillsMassBackreaction_x11c_backreaction_assembly` |
+| `CFT.HeadlineAssemblyYangMillsMassBackreaction.x4_mass_assembly` | X.4、X.4（索引） | `CFT.NonemptyTextHandB.nv_HeadlineAssemblyYangMillsMassBackreaction_x4_mass_assembly` |
+| `CFT.HeadlineAssemblyYangMillsMassBackreaction.xi7c_monopole_partition_assembly` | XI.7-C、XI.7_C（索引） | `CFT.NonemptyText.nv_HeadlineAssemblyYangMillsMassBackreaction_xi7c_monopole_partition_assembly` |
+| `CFT.HeadlineAssemblyYangMillsMassBackreaction.xiii4d_spin_connection_saturation_assembly` | XIII.4-D、XIII.4_D（索引） | `CFT.NonemptyTextHandB.nv_HeadlineAssemblyYangMillsMassBackreaction_xiii4d_spin_connection_saturation_assembly` |
+| `CFT.HjWkbFunction.hj_wkb_wdw_function` | IV.12 (Z13)、IV.12（索引） | `CFT.NonemptyTextHandB.nv_HjWkbFunction_hj_wkb_wdw_function` |
+| `CFT.HjWkbSigma.exists_sigma` | IV.12 (Z13) | `CFT.NonemptyTextHandB.nv_HjWkbSigma_exists_sigma` |
+| `CFT.HjWkbSigma.hj_wkb_wdw_with_sigma_exists` | IV.12 (Z13)、IV.12（索引） | `CFT.NonemptyTextHandB.nv_HjWkbSigma_hj_wkb_wdw_with_sigma_exists` |
+| `CFT.IV5CollapseHeadline.iv5_finite_collapse_headline_assembly` | IV.5 (Z9-c)、IV.5（索引） | `CFT.NonemptyTextHandB.nv_IV5CollapseHeadline_iv5_finite_collapse_headline_assembly` |
+| `CFT.IsraelWeakAssembly.normal_stress_jump_identified` | III.1 (Z6) | `CFT.NonemptyText.nv_IsraelWeakAssembly_normal_stress_jump_identified` |
+| `CFT.IsraelWeakAssembly.slice_dumbbell_weak_shellfree` | III.9 (Z23)、III.9（索引） | `CFT.NonemptyText.nv_IsraelWeakAssembly_slice_dumbbell_weak_shellfree` |
+| `CFT.IsraelWeakAssembly.slice_weak_shell_density` | III.9 (Z23) | `CFT.NonemptyTextHandB.nv_IsraelWeakAssembly_slice_weak_shell_density` |
+| `CFT.IsraelWeakAssembly.timelike_obstructions_identified` | III.1 (Z6)、III.1（索引） | `CFT.NonemptyTextHandB.nv_IsraelWeakAssembly_timelike_obstructions_identified` |
+| `CFT.JunctionClassificationAssembly.junction_classification_assembly` | III.9 (Z23)、III.9（索引） | `CFT.NonemptyTextHandB.nv_JunctionClassificationAssembly_junction_classification_assembly` |
+| `CFT.Juttner.boost_measure` | IX.27 | `CFT.NonemptyTextHandB.nv_Juttner_boost_measure` |
+| `CFT.LiftingSteps.juttner_bound_integrable` | IX.27 | `CFT.NonemptyText.nv_LiftingSteps_juttner_bound_integrable` |
+| `CFT.LiftingSteps.juttner_integral_to_maxwell` | IX.27、IX.27（索引） | `CFT.NonemptyText.nv_LiftingSteps_juttner_integral_to_maxwell` |
+| `CFT.LiftingSteps.no_superposition_open` | XIV.8、XIV.8（索引） | `CFT.NonemptyTextHandB.nv_LiftingSteps_no_superposition_open` |
+| `CFT.LovelockFourD.lovelock_4d_unique` | II.1 (Z2) | `CFT.NonemptyTextHandB.nv_LovelockFourD_lovelock_4d_unique` |
+| `CFT.Mixing.invariant_top` | XV.10-T | `CFT.NonemptyTextHandB.nv_Mixing_invariant_top` |
+| `CFT.MixingLevelEndpoint.endpoint_limit_point_assembly` | V.5 (Z29)、V.5（索引） | `CFT.NonemptyTextHandB.nv_MixingLevelEndpoint_endpoint_limit_point_assembly` |
+| `CFT.MixingLevelEndpoint.levels_assembly` | V.2 (Z18-a)、V.2（索引） | `CFT.NonemptyText.nv_MixingLevelEndpoint_levels_assembly` |
+| `CFT.MixingLevelEndpoint.reducedOp_eigenspaces` | V.2 (Z18-a) | `CFT.NonemptyText.nv_MixingLevelEndpoint_reducedOp_eigenspaces` |
+| `CFT.NeckExactAssembly.neck_eym_components` | IX.11 | `CFT.NonemptyTextHandB.nv_NeckExactAssembly_neck_eym_components` |
+| `CFT.NeckExactAssembly.neck_ricci_eigenvalues` | IX.11 | `CFT.NonemptyTextHandC.exS` |
+| `CFT.NoetherWkbDegree.noether_charge_constant` | X.1、X.1（索引） | `CFT.NonemptyText.nv_NoetherWkbDegree_noether_charge_constant` |
+| `CFT.NoetherWkbDegree.noether_total_derivative` | X.1 | `CFT.NonemptyText.nv_NoetherWkbDegree_noether_total_derivative` |
+| `CFT.NullSplit.split_existsUnique` | XV.24 | `CFT.NonemptyTextHandC.nv_NullSplit_split_existsUnique` |
+| `CFT.NullSplit.split_iff` | XV.24 | `CFT.NonemptyTextHandC.nv_NullSplit_split_iff` |
+| `CFT.NullSplit.split_shape` | XV.24 | `CFT.NonemptyTextHandC.nv_NullSplit_split_shape` |
+| `CFT.PatiSalamEmbeddingNeck.ix15_complex_dimension_classification` | IX.15 | `CFT.NonemptyText.nv_PatiSalamEmbeddingNeck_ix15_complex_dimension_classification` |
+| `CFT.PatiSalamEmbeddingNeck.ix15_neck_dimension_assembly` | IX.15、IX.15（索引） | `CFT.NonemptyText.nv_PatiSalamEmbeddingNeck_ix15_neck_dimension_assembly` |
+| `CFT.PatiSalamEmbeddingNeck.ix15_real_dimension_iff` | IX.15 | `CFT.NonemptyText.nv_PatiSalamEmbeddingNeck_ix15_real_dimension_iff` |
+| `CFT.PatiSalamEmbeddingNeck.vii8_commute_iff_cross_block_zero` | VII.8 (Z28-f) | `CFT.NonemptyText.nv_PatiSalamEmbeddingNeck_vii8_commute_iff_cross_block_zero` |
+| `CFT.PatiSalamEmbeddingNeck.vii8_one_neutrality_not_enough` | VII.8 (Z28-f) | `CFT.NonemptyText.nv_PatiSalamEmbeddingNeck_vii8_one_neutrality_not_enough` |
+| `CFT.PatiSalamEmbeddingNeck.vii8_pati_salam_generation_assembly` | VII.8 (Z28-f)、VII.8（索引） | `CFT.NonemptyTextHandC.nv_PatiSalamEmbeddingNeck_vii8_pati_salam_generation_assembly` |
+| `CFT.PolePhase.no_phase_switch_at_pole` | II.3 (Z3) | `CFT.NonemptyTextHandC.nv_PolePhase_no_phase_switch_at_pole` |
+| `CFT.QBij.qinv_left` | I.5 (Y4) | `CFT.NonemptyText.nv_QBij_qinv_left` |
+| `CFT.QBij.qinv_right` | I.5 (Y4) | `CFT.NonemptyText.nv_QBij_qinv_right` |
+| `CFT.QuantumStressJTZeroMode.vii7_chirality_sign_classification` | VII.7 (Z28-f) | `CFT.NonemptyTextHandC.nv_QuantumStressJTZeroMode_vii7_chirality_sign_classification` |
+| `CFT.QuantumStressJTZeroMode.vii7_half_charge_of_identification` | VII.7 (Z28-f)、VII.7（索引） | `CFT.NonemptyTextHandC.nv_QuantumStressJTZeroMode_vii7_half_charge_of_identification` |
+| `CFT.QuantumStressJTZeroMode.vii7_negative_half_charge_of_identification` | VII.7 (Z28-f) | `CFT.NonemptyTextHandC.nv_QuantumStressJTZeroMode_vii7_negative_half_charge_of_identification` |
+| `CFT.QuantumStressJTZeroMode.xv16_potential_sign_and_slope` | XV.16、XV.16（索引） | `CFT.NonemptyText.nv_QuantumStressJTZeroMode_xv16_potential_sign_and_slope` |
+| `CFT.QuantumStressJTZeroMode.xv16_w_potential_classification` | XV.16 | `CFT.NonemptyText.nv_QuantumStressJTZeroMode_xv16_w_potential_classification` |
+| `CFT.QuarticMaxwell.inner_extremal_heavier` | XI.2 | `CFT.NonemptyTextHandC.nv_QuarticMaxwell_inner_extremal_heavier` |
+| `CFT.QuarticMaxwell.maxwell_divergence` | XI.2 | `CFT.NonemptyText.nv_QuarticMaxwell_maxwell_divergence` |
+| `CFT.QuarticMaxwell.outer_extremal_unique` | XI.2 | `CFT.NonemptyText.nv_QuarticMaxwell_outer_extremal_unique` |
+| `CFT.ReducedAction.partial_sq2` | IX.0 | `CFT.NonemptyText.nv_ReducedAction_partial_sq2` |
+| `CFT.ReducedAction.sphDh_realized` | IX.0、IX.10 | `CFT.NonemptyText.nv_ReducedAction_sphDh_realized` |
+| `CFT.ReducedAction.ymdA_realized` | IX.0 | `CFT.NonemptyText.nv_ReducedAction_ymdA_realized` |
+| `CFT.Reinforce.penrose_hypotheses_satisfiable` | III.3 (Z0)、III.3（索引） | `CFT.NonemptyText.nv_Reinforce_penrose_hypotheses_satisfiable` |
+| `CFT.Residual.neck_linearized` | XV.6 | `CFT.NonemptyText.nv_Residual_neck_linearized` |
+| `CFT.Residual.neck_not_rigid` | XV.6 | `CFT.NonemptyText.nv_Residual_neck_not_rigid` |
+| `CFT.RotatingNeck.kn_einstein_tensor` | XV.24 | `CFT.NonemptyTextHandC.nv_RotatingNeck_kn_einstein_tensor` |
+| `CFT.RotatingNeck.kn_limit` | XV.24 | `CFT.NonemptyTextHandC.nv_RotatingNeck_kn_limit` |
+| `CFT.RotatingNeck.kn_maxwell` | XV.24 | `CFT.NonemptyTextHandC.nv_RotatingNeck_kn_maxwell` |
+| `CFT.RotatingNeck.sec_area` | XV.24 | `CFT.NonemptyTextHandC.nv_RotatingNeck_sec_area` |
+| `CFT.RotatingNeck.sec_gauss_const_iff` | XV.24 | `CFT.NonemptyTextHandC.nv_RotatingNeck_sec_gauss_const_iff` |
+| `CFT.RotatingNeck.xv24_headline` | XV.24 | `CFT.NonemptyTextHandC.nv_RotatingNeck_xv24_headline` |
+| `CFT.S3M.min_mass_from_constraints` | III.7 (Z0-m) | `CFT.NonemptyTextHandC.nv_S3M_min_mass_from_constraints` |
+| `CFT.S3Partition.partition_function_eq_one_iff` | XV.18 | `CFT.NonemptyText.nv_S3Partition_partition_function_eq_one_iff` |
+| `CFT.S5.constraint_prop_u` | XV.11 | `CFT.NonemptyTextHandC.exL` |
+| `CFT.SchwarzschildSectionalDerivation.schwarzschild_sectional_derived` | III.5 (Z0′)、III.5（索引） | `CFT.NonemptyText.nv_SchwarzschildSectionalDerivation_schwarzschild_sectional_derived` |
+| `CFT.SelfDual4.cF_eq` | XII.3 | `CFT.NonemptyText.nv_SelfDual4_cF_eq` |
+| `CFT.SelfDual4.scalar_eq` | XII.3 | `CFT.NonemptyText.nv_SelfDual4_scalar_eq` |
+| `CFT.SelfDualPhaseClassification.xi6_mass_entropy_free_energy` | XI.6 | `CFT.NonemptyText.nv_SelfDualPhaseClassification_xi6_mass_entropy_free_energy` |
+| `CFT.SelfDualPhaseClassification.xi6_temperature_transition_complete` | XI.6、XI.6（索引） | `CFT.NonemptyTextHandC.nv_SelfDualPhaseClassification_xi6_temperature_transition_complete` |
+| `CFT.SelfDualPhaseClassification.xi6_temperature_two_radii` | XI.6 | `CFT.NonemptyTextHandC.nv_SelfDualPhaseClassification_xi6_temperature_two_radii` |
+| `CFT.SelfDualPhaseClassification.xii3_cap_polar_and_injective` | XII.3 | `CFT.NonemptyText.nv_SelfDualPhaseClassification_xii3_cap_polar_and_injective` |
+| `CFT.SelfDualPhaseClassification.xii3_friedmann_iff_selfdual` | XII.3、XII.3（索引） | `CFT.NonemptyTextHandD.nv_SelfDualPhaseClassification_xii3_friedmann_iff_selfdual` |
+| `CFT.SelfDualPhaseClassification.xii4_extrinsic_evolution_sign` | XII.4 | `CFT.NonemptyTextHandD.nv_SelfDualPhaseClassification_xii4_extrinsic_evolution_sign` |
+| `CFT.SelfDualPhaseClassification.xii4_neck_phase_arg_abs` | XII.4、XII.4（索引） | `CFT.NonemptyText.nv_SelfDualPhaseClassification_xii4_neck_phase_arg_abs` |
+| `CFT.SliceInterval.flat_interval` | II.3 (Z3) | `CFT.NonemptyTextHandD.nv_SliceInterval_flat_interval` |
+| `CFT.SliceInterval.s3_interval` | II.3 (Z3) | `CFT.NonemptyTextHandD.nv_SliceInterval_s3_interval` |
+| `CFT.SlicePhase.phase_constant` | II.3 (Z3) | `CFT.NonemptyText.nv_SlicePhase_phase_constant` |
+| `CFT.SmoothBridge.abelian_gauge_invariance_smooth` | X.3 | `CFT.NonemptyText.nv_SmoothBridge_abelian_gauge_invariance_smooth` |
+| `CFT.SpinFrameDeriv.frame_derivatives` | II.1 (Z2) | `CFT.NonemptyText.nv_SpinFrameDeriv_frame_derivatives` |
+| `CFT.TolmanEhrenfest.neck_tolman_existence_uniqueness` | IX.25、IX.25（索引） | `CFT.NonemptyTextHandD.nv_TolmanEhrenfest_neck_tolman_existence_uniqueness` |
+| `CFT.TraceKey.trace_equation_at` | XV.1、XV.2 | `CFT.NonemptyTextHandD.nv_TraceKey_trace_equation_at` |
+| `CFT.UniformEYM.bounce_uniform` | X.11-B | `CFT.NonemptyText.nv_UniformEYM_bounce_uniform` |
+| `CFT.UniformEYM.linearized_operator` | X.11-B | `CFT.NonemptyText.nv_UniformEYM_linearized_operator` |
+| `CFT.UniformEYM.linearized_rate` | X.11-B | `CFT.NonemptyText.nv_UniformEYM_linearized_rate` |
+| `CFT.UniformYM.sphaleron_linearization_assembly` | X.11-B | `CFT.NonemptyText.nv_UniformYM_sphaleron_linearization_assembly` |
+| `CFT.V2LevelsAssembly.v2_levels_assembly` | V.2 (Z18-a)、V.2（索引） | `CFT.NonemptyText.nv_V2LevelsAssembly_v2_levels_assembly` |
+| `CFT.VII1Assembly.magnetic_ym_thooft_assembly` | VII.1 (Z24〜26)、VII.1（索引） | `CFT.NonemptyTextHandD.nv_VII1Assembly_magnetic_ym_thooft_assembly` |
+| `CFT.WgcCasimirDirac.xi8_electric_magnetic_wgc_iff` | XI.8、XI.8（索引） | `CFT.NonemptyText.nv_WgcCasimirDirac_xi8_electric_magnetic_wgc_iff` |
+| `CFT.WgcCasimirDirac.xv27_B_tau_derivatives` | XV.27 | `CFT.NonemptyText.nv_WgcCasimirDirac_xv27_B_tau_derivatives` |
+| `CFT.XIII3EtaAssembly.xiii3_eta_component_full` | XIII.3、XIII.3（索引） | `CFT.NonemptyTextHandD.nv_XIII3EtaAssembly_xiii3_eta_component_full` |
+| `CFT.XISignEquality.xi2_extremal_mass_sign_classification` | XI.2、XI.2（索引） | `CFT.NonemptyTextHandD.nv_XISignEquality_xi2_extremal_mass_sign_classification` |
+| `CFT.XISignEquality.xi2_neck_radius_sign_classification` | XI.2 | `CFT.NonemptyText.nv_XISignEquality_xi2_neck_radius_sign_classification` |
+| `CFT.XISignEquality.xi3_expansion_sign_trichotomy` | XI.3、XI.3（索引） | `CFT.NonemptyText.nv_XISignEquality_xi3_expansion_sign_trichotomy` |
+| `CFT.XISignEquality.xi3_marginal_time_unique_before_collapse` | XI.3 | `CFT.NonemptyText.nv_XISignEquality_xi3_marginal_time_unique_before_collapse` |
+| `CFT.XISignEquality.xi4_bf_bound_equality_minimizer` | XI.4、XI.4（索引） | `CFT.NonemptyTextHandD.nv_XISignEquality_xi4_bf_bound_equality_minimizer` |
+| `CFT.XISignEquality.xi4_potential_minimum_classification` | XI.4 | `CFT.NonemptyTextHandD.nv_XISignEquality_xi4_potential_minimum_classification` |
+| `CFT.XV12XV13XV15Bridges.xv12_deriv_massFunction_eq_of_constraints` | XV.12、XV.12（索引） | `CFT.NonemptyTextHandD.nv_XV12XV13XV15Bridges_xv12_deriv_massFunction_eq_of_constraints` |
+| `CFT.XV12XV13XV15Bridges.xv12_hasDerivAt_massFunction` | XV.12 | `CFT.NonemptyText.nv_XV12XV13XV15Bridges_xv12_hasDerivAt_massFunction` |
+| `CFT.XV12XV13XV15Bridges.xv12_massFunction_integral_eq_sub` | XV.12 | `CFT.NonemptyTextHandD.nv_XV12XV13XV15Bridges_xv12_massFunction_integral_eq_sub` |
+| `CFT.XV12XV13XV15Bridges.xv12_mass_eq_coefficient_sharp` | XV.12 | `CFT.NonemptyText.nv_XV12XV13XV15Bridges_xv12_mass_eq_coefficient_sharp` |
+| `CFT.XV12XV13XV15Bridges.xv15_rn_factorization_and_roots` | XV.15 | `CFT.NonemptyText.nv_XV12XV13XV15Bridges_xv15_rn_factorization_and_roots` |
+| `CFT.XV12XV13XV15Bridges.xv15_rn_positive_horizon_iff` | XV.15、XV.15（索引） | `CFT.NonemptyText.nv_XV12XV13XV15Bridges_xv15_rn_positive_horizon_iff` |
+| `CFT.XV15Headline.xv15_headline_assembly` | XV.15、XV.15（索引） | `CFT.NonemptyTextHandD.nv_XV15Headline_xv15_headline_assembly` |
+| `CFT.XV16Headline.xv16_headline_assembly` | XV.16、XV.16（索引） | `CFT.NonemptyTextHandD.nv_XV16Headline_xv16_headline_assembly` |
+| `CFT.XV17Assembly.xv17_extremal_temperature` | XV.17 | `CFT.NonemptyText.nv_XV17Assembly_xv17_extremal_temperature` |
+| `CFT.XV17Headline.xv17_headline_assembly` | XV.17、XV.17（索引） | `CFT.NonemptyText.nv_XV17Headline_xv17_headline_assembly` |
+| `CFT.XV24Assembly.xv24_focusing_sign_and_equality` | XV.24 | `CFT.NonemptyTextHandD.nv_XV24Assembly_xv24_focusing_sign_and_equality` |
+| `CFT.XV24Assembly.xv24_kn_area_minimum_and_strict` | XV.24 | `CFT.NonemptyText.nv_XV24Assembly_xv24_kn_area_minimum_and_strict` |
+| `CFT.XV24Assembly.xv24_shape_parametrization_shear_trace` | XV.24、XV.24（索引） | `CFT.NonemptyTextHandD.nv_XV24Assembly_xv24_shape_parametrization_shear_trace` |
+| `CFT.XV2526.xv25_headline_assembly` | XV.25、XV.25（索引） | `CFT.NonemptyTextHandD.nv_XV2526_xv25_headline_assembly` |
+| `CFT.XV28Assembly.xv28_second_law_strict_iff` | XV.28 | `CFT.NonemptyTextHandD.nv_XV28Assembly_xv28_second_law_strict_iff` |
+| `CFT.XV28Headline.xv28_headline_assembly` | XV.28、XV.28（索引） | `CFT.NonemptyTextHandD.nv_XV28Headline_xv28_headline_assembly` |
+| `CFT.XV5InvariantAssembly.xv5_invariant_regular_cap_neck` | XV.5、XV.5（索引） | `CFT.NonemptyText.nv_XV5InvariantAssembly_xv5_invariant_regular_cap_neck` |
+| `CFT.XV9KIXV23XV29Assembly.xv23_conservation_constraint_propagation` | XV.23、XV.23（索引） | `CFT.NonemptyTextHandD.nv_XV9KIXV23XV29Assembly_xv23_conservation_constraint_propagation` |
+| `CFT.XV9KIXV23XV29Assembly.xv9i_inversion_action` | XV.9-I、XV.9_I（索引） | `CFT.NonemptyText.nv_XV9KIXV23XV29Assembly_xv9i_inversion_action` |
+| `CFT.XV9KIXV23XV29Assembly.xv9k_ks_minisuperspace` | XV.9-K、XV.9_K（索引） | `CFT.NonemptyTextHandD.nv_XV9KIXV23XV29Assembly_xv9k_ks_minisuperspace` |
+| `CFT.attractor_entropy_assembly` | VIII.3 (Z41)、VIII.3（索引） | `CFT.NonemptyTextHandD.nv_attractor_entropy_assembly` |
+| `CFT.noether_from_lagrangian` | X.1、X.1（索引） | `CFT.NonemptyText.nv_noether_from_lagrangian` |

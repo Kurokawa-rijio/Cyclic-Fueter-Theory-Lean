@@ -1090,6 +1090,7 @@ import CFT.Unification.NonemptyHandE
 import CFT.Unification.NonemptyHandF
 import CFT.Unification.NonemptyHandG
 import CFT.Unification.NonemptyHeadlines
+import CFT.Unification.NonemptyIndex
 import CFT.Unification.NonemptyNew
 import CFT.Unification.NonemptyRestA
 import CFT.Unification.NonemptyRestB
@@ -4006,6 +4007,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Index.VIII_7_no_killing_spinor_cap
 #print axioms CFT.Index.VIII_7_cap_unique_local
 #print axioms CFT.Index.VIII_7_no_killing_spinor_local
+#print axioms CFT.Index.VIII_7_no_killing_spinor_region
 #print axioms CFT.Index.IX_0_el_iff_alpha
 #print axioms CFT.Index.IX_0_full_4d_iff_alpha
 #print axioms CFT.Index.IX_0_palais_free
@@ -4508,6 +4510,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Index.XV_7_invariant_omega_eq_neck
 #print axioms CFT.Index.XV_9_graviton_general_solution
 #print axioms CFT.Index.IX_10_spherical_reduction_density_phi
+#print axioms CFT.Index.IX_10_spherical_reduction_density_field
 #print axioms CFT.Index.IX_14_long_neck_schwarzian_assembly
 #print axioms CFT.Index.IX_33_canonical_and_condensation
 #print axioms CFT.Index.IX_34_hedgehog_winding_degree
@@ -4561,6 +4564,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Index.I_6_berry_wigner_headline_assembly
 #print axioms CFT.Index.IX_15_neck_w_mode_mass_dimension
 #print axioms CFT.Index.X_13_neck_temperature_killing_classification
+#print axioms CFT.Index.X_13_neck_killing_signs
 #print axioms CFT.Index.XI_3_xi3_marginally_trapped_front_before_collapse
 #print axioms CFT.Index.IV_5_iv5_finite_collapse_headline_assembly
 #print axioms CFT.Index.XV_15_xv15_headline_assembly
@@ -4573,6 +4577,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Index.XII_5_xii5_common_conformal_clock
 #print axioms CFT.Index.XIII_2_headline_seam
 #print axioms CFT.Index.XIV_2_headline_cylinder_family
+#print axioms CFT.Index.XIV_2_cylinder_family_all
 #print axioms CFT.Index.XV_4_headline_uniform_mode_quantization
 #print axioms CFT.Index.III_2_iii2_null_front_assembly
 #print axioms CFT.Index.III_6_iii6_flat_limit_assembly
@@ -17179,6 +17184,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonemptyHandG.nv_Mixing_lower_index_none
 #print axioms CFT.NonemptyHandG.nv_GaugePert_ymT_deriv
 #print axioms CFT.NonemptyHandG.nv_Coupled_tmT_deriv
+#print axioms CFT.NonemptyIndex.nv_NullSplit_raychaudhuri
+#print axioms CFT.NonemptyIndex.nv_NullSplit_constraint_uu
 #print axioms CFT.NonemptyNew.nv_SchwEigen_psi_eq
 #print axioms CFT.NonemptyNew.nv_SchwEigen_psi_asymptotic
 #print axioms CFT.NonemptyNew.nv_SchwEigen_gamma_sq

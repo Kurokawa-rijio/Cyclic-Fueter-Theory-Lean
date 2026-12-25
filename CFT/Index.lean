@@ -232,6 +232,11 @@ import CFT.Quantum.BerryWignerHeadlineAssembly
 import CFT.Unification.NeckDilatonKillingAssembly
 import CFT.Quantum.CapArealRadiusExpansionAssembly
 import CFT.Quantum.NeckWModeDimensionAssembly
+import CFT.Quantum.NeckKillingSigns
+import CFT.Quantum.CylinderNoStatic
+import CFT.Quantum.SphericalReductionField
+import CFT.Spherical.NoKillingSpinorRegion
+import CFT.Spherical.NeckCollapseExact
 
 namespace CFT.Index
 
@@ -742,14 +747,17 @@ alias VIII_5_wzw_level := CFT.Z38.wzw_level
 /-- VIII.7(ダンベル、部（推論欠落）、旧:完（連言）の部品):Killing スピノル不存在(超対称性の障害)、帽子の領域だけの仮定で。運動学:帽子 a = ℓ cos η(0 ≤ η < π/2)。作用:EYM。力学:Killing スピノルはない -/
 alias VIII_7_cap_unique := CFT.Z44Cap.cap_unique
 
-/-- VIII.7(ダンベル、部（推論欠落）、旧:完（連言）の部品):Killing スピノル不存在(超対称性の障害)、帽子の領域だけの仮定で。運動学:帽子 a = ℓ cos η(0 ≤ η < π/2)。作用:EYM。力学:Killing スピノルはない -/
+/-- VIII.7(ダンベル、部（推論欠落）、旧:完（連言）の部品):Killing スピノル不存在(超対称性の障害)、帽子の領域だけの仮定で。運動学:帽子 a = ℓ cos η(0 ≤ η < π/2)。作用:EYM。力学:Killing スピノルはない。**2026-12-26 差し替え**：仮定が両立しない（η = π/2 で割り算をしている）。`CFT.NoKillingSpinorRegion.no_killing_spinor_region` に差し替えた -/
 alias VIII_7_no_killing_spinor_cap := CFT.Z44Cap.no_killing_spinor_cap
 
 /-- VIII.7(ダンベル、部（推論欠落）、旧:完（連言）の部品):Killing スピノル不存在(超対称性の障害)、帽子の領域だけの仮定で。運動学:帽子 a = ℓ cos η(0 ≤ η < π/2)。作用:EYM。力学:Killing スピノルはない -/
 alias VIII_7_cap_unique_local := CFT.FixGeo.cap_unique_local
 
-/-- VIII.7(ダンベル、部（推論欠落）、旧:完（連言）の部品):Killing スピノル不存在(超対称性の障害)、帽子の領域だけの仮定で。運動学:帽子 a = ℓ cos η(0 ≤ η < π/2)。作用:EYM。力学:Killing スピノルはない -/
+/-- VIII.7(ダンベル、部（推論欠落）、旧:完（連言）の部品):Killing スピノル不存在(超対称性の障害)、帽子の領域だけの仮定で。運動学:帽子 a = ℓ cos η(0 ≤ η < π/2)。作用:EYM。力学:Killing スピノルはない。**2026-12-26 差し替え**：仮定が両立しない（η = π/2 で割り算をしている）。`CFT.NoKillingSpinorRegion.no_killing_spinor_region` に差し替えた -/
 alias VIII_7_no_killing_spinor_local := CFT.FixGeo.no_killing_spinor_local
+
+/-- VIII.7(完（連言）):代表定理。a ≠ 0 の領域だけで仮定する -/
+alias VIII_7_no_killing_spinor_region := CFT.NoKillingSpinorRegion.no_killing_spinor_region
 
 
 /-! ## α-IX 作用原理からの帰結 -/
@@ -2285,8 +2293,11 @@ alias XV_7_invariant_omega_eq_neck := CFT.NeckInvariant.invariant_omega_eq_neck
 /-- XV.9:旧い部品 `CFT.XV9Graviton.xv9_graviton_general_solution`。すべての時刻で a ≠ 0 と a″ = −a を同時に仮定していて、みたす a がない。見出しは `XV_9_graviton_headline` -/
 alias XV_9_graviton_general_solution := CFT.XV9Graviton.xv9_graviton_general_solution
 
-/-- IX.10(部（推論欠落）):代表定理 `CFT.IX10Reduction.spherical_reduction_density_phi`。留保:密度が角度によらない量×sinθ の形であることの導出、全微分を境界項として落とす境界条件が型外 -/
+/-- IX.10(部（推論欠落）):代表定理 `CFT.IX10Reduction.spherical_reduction_density_phi`。留保:密度が角度によらない量×sinθ の形であることの導出、全微分を境界項として落とす境界条件が型外。**2026-12-26 差し替え**：微分作用素が実数の上に作用する形で、首の関数にあてはめられない。一般の体の上の定理は次の別名 -/
 alias IX_10_spherical_reduction_density_phi := CFT.IX10Reduction.spherical_reduction_density_phi
+
+/-- IX.10(完（連言）):密度の恒等式を一般の体の上で述べた代表定理 -/
+alias IX_10_spherical_reduction_density_field := CFT.SphericalReductionField.spherical_reduction_density_field
 
 /-- IX.14(部（推論欠落）):代表定理 `CFT.LongNeckSchwarzian.long_neck_schwarzian_assembly`。留保:log Z の形の厳密性と Schwarzian の前提の同定、接合条件の幾何からの導出が型外 -/
 alias IX_14_long_neck_schwarzian_assembly := CFT.LongNeckSchwarzian.long_neck_schwarzian_assembly
@@ -2309,7 +2320,7 @@ alias X_6_nonempty_color_explicit_witness := CFT.NonemptyYamabeNeck.nonempty_col
 /-- X.10-B(完（連言）):形の揺らぎの二次の項の部品。見出しを述べる定理は `CFT.SphereVar.x10b_curvature_headline`・`x10b_curvature_S9` -/
 alias X_10_B_yamabe_nat_degree_classification := CFT.NonemptyYamabeNeck.yamabe_nat_degree_classification
 
-/-- X.13(部（推論欠落）):代表定理 `CFT.NonemptyYamabeNeck.neck_temperature_of_dilaton`。留保:温度と表面重力の関係、Killing ベクトルの構成、lapse の同定が型外 -/
+/-- X.13(部（推論欠落）):代表定理 `CFT.NonemptyYamabeNeck.neck_temperature_of_dilaton`。留保:温度と表面重力の関係、Killing ベクトルの構成、lapse の同定が型外。**2026-12-26 差し替え**：A² + B² − C² < 0 の枝が空。`CFT.NeckKillingSigns.neck_killing_signs` に差し替えた -/
 alias X_13_neck_temperature_of_dilaton := CFT.NonemptyYamabeNeck.neck_temperature_of_dilaton
 
 /-- XI.5(部（推論欠落）):代表定理 `CFT.DyonHiggsQuantization.xi5_dyon_neck_assembly`。留保:有効ポテンシャル表示の導出、E·B の係数同定とアノマリー式、電場による有効質量ずれの公式が型外 -/
@@ -2444,8 +2455,11 @@ alias I_6_berry_wigner_headline_assembly := CFT.BerryWignerHeadline.berry_wigner
 /-- IX.15(完（連言）):代表定理 `CFT.NeckWModeAssembly.neck_w_mode_mass_dimension`。留保:μ=−(傾き) の同定は型に明示し、その導出と1ループ行列式は含めない -/
 alias IX_15_neck_w_mode_mass_dimension := CFT.NeckWModeAssembly.neck_w_mode_mass_dimension
 
-/-- X.13(完（連言）):代表定理 `CFT.NeckDilatonKilling.neck_temperature_killing_classification`。留保:温度と表面重力の関係と lapse の同定は仮定として型に明示 -/
+/-- X.13(完（連言）):代表定理 `CFT.NeckDilatonKilling.neck_temperature_killing_classification`。留保:温度と表面重力の関係と lapse の同定は仮定として型に明示。**2026-12-26 差し替え**：A² + B² − C² < 0 の枝が空。`CFT.NeckKillingSigns.neck_killing_signs` に差し替えた -/
 alias X_13_neck_temperature_killing_classification := CFT.NeckDilatonKilling.neck_temperature_killing_classification
+
+/-- X.13(完（連言）):代表定理。温度を仮定せず、A² + B² − C² < 0 では実数の温度がないことまで述べる -/
+alias X_13_neck_killing_signs := CFT.NeckKillingSigns.neck_killing_signs
 
 /-- XI.3(完（連言）):代表定理 `CFT.CapExpansion.xi3_marginally_trapped_front_before_collapse`。留保:θ±は面積半径のヌル方向対数微分として与え、計量のヌル膨張との比例係数は含めない -/
 alias XI_3_xi3_marginally_trapped_front_before_collapse := CFT.CapExpansion.xi3_marginally_trapped_front_before_collapse
@@ -2480,8 +2494,11 @@ alias XII_5_xii5_common_conformal_clock := CFT.Assembly.xii5_common_conformal_cl
 /-- XIII.2(完（連言）):代表定理 `CFT.Assembly.headline_seam` -/
 alias XIII_2_headline_seam := CFT.Assembly.headline_seam
 
-/-- XIV.2(完（連言）):代表定理 `CFT.Assembly.headline_cylinder_family`。留保:円柱の方程式は型に明示し、解の名称の同定は含めない -/
+/-- XIV.2(完（連言）):代表定理 `CFT.Assembly.headline_cylinder_family`。留保:円柱の方程式は型に明示し、解の名称の同定は含めない。**2026-12-26 差し替え**：実数の k を仮定に置くので 2ℓ² < R² の枝が空。次の別名の定理に差し替えた -/
 alias XIV_2_headline_cylinder_family := CFT.Assembly.headline_cylinder_family
+
+/-- XIV.2(完（連言）):代表定理。実数の k を仮定しない -/
+alias XIV_2_cylinder_family_all := CFT.CylinderNoStatic.cylinder_family
 
 /-- XV.4(完（連言）):代表定理 `CFT.Assembly.headline_uniform_mode_quantization`。留保:準位と障壁の頂上の値の同定は型に明示し、固有値としての扱いは含めない -/
 alias XV_4_headline_uniform_mode_quantization := CFT.Assembly.headline_uniform_mode_quantization
