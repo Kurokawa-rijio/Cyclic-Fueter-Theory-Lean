@@ -107,7 +107,7 @@ theorem ric_00 (H : SphD d a a (a * X) s c) (F : Frame d a a1 a2 X Y) :
   have ha := H.hN
   have hX : X ≠ 0 := right_ne_zero_of_mul H.hR
   simp only [Derivation.leibniz, smul_eq_mul, map_add, map_neg, hX0, hX1, hY0, hY1, ha1, ha11, h1, h2, mul_inv, mul_zero, zero_mul,
-    add_zero, zero_add, mul_neg, neg_zero]
+    add_zero, zero_add, mul_neg, neg_zero, map_zero]
   have hi : a * a⁻¹ = 1 := mul_inv_cancel₀ ha
   have hx : X * X⁻¹ = 1 := mul_inv_cancel₀ hX
   have hq : s * s⁻¹ = 1 := mul_inv_cancel₀ H.hs
@@ -124,7 +124,7 @@ theorem ric_11 (H : SphD d a a (a * X) s c) (F : Frame d a a1 a2 X Y) :
   have ha := H.hN
   have hX : X ≠ 0 := right_ne_zero_of_mul H.hR
   simp only [Derivation.leibniz, smul_eq_mul, map_add, map_neg, hX0, hX1, hY0, hY1, ha1, ha11, h1, h2, mul_inv, mul_zero, zero_mul,
-    add_zero, zero_add, mul_neg, neg_zero]
+    add_zero, zero_add, mul_neg, neg_zero, map_zero]
   have hi : a * a⁻¹ = 1 := mul_inv_cancel₀ ha
   have hx : X * X⁻¹ = 1 := mul_inv_cancel₀ hX
   have hq : s * s⁻¹ = 1 := mul_inv_cancel₀ H.hs
@@ -141,7 +141,7 @@ theorem ric_22 (H : SphD d a a (a * X) s c) (F : Frame d a a1 a2 X Y) :
   have ha := H.hN
   have hX : X ≠ 0 := right_ne_zero_of_mul H.hR
   simp only [Derivation.leibniz, smul_eq_mul, map_add, map_neg, hX0, hX1, hY0, hY1, ha1, ha11, h1, h2, mul_inv, mul_zero, zero_mul,
-    add_zero, zero_add, mul_neg, neg_zero]
+    add_zero, zero_add, mul_neg, neg_zero, map_zero]
   have hi : a * a⁻¹ = 1 := mul_inv_cancel₀ ha
   have hx : X * X⁻¹ = 1 := mul_inv_cancel₀ hX
   have hq : s * s⁻¹ = 1 := mul_inv_cancel₀ H.hs
@@ -158,7 +158,7 @@ theorem ric_33 (H : SphD d a a (a * X) s c) (F : Frame d a a1 a2 X Y) :
   have ha := H.hN
   have hX : X ≠ 0 := right_ne_zero_of_mul H.hR
   simp only [Derivation.leibniz, smul_eq_mul, map_add, map_neg, hX0, hX1, hY0, hY1, ha1, ha11, h1, h2, mul_inv, mul_zero, zero_mul,
-    add_zero, zero_add, mul_neg, neg_zero]
+    add_zero, zero_add, mul_neg, neg_zero, map_zero]
   have hi : a * a⁻¹ = 1 := mul_inv_cancel₀ ha
   have hx : X * X⁻¹ = 1 := mul_inv_cancel₀ hX
   have hq : s * s⁻¹ = 1 := mul_inv_cancel₀ H.hs
@@ -175,7 +175,7 @@ theorem scalar_curvature (H : SphD d a a (a * X) s c) (F : Frame d a a1 a2 X Y) 
   have ha := H.hN
   have hX : X ≠ 0 := right_ne_zero_of_mul H.hR
   simp only [Derivation.leibniz, smul_eq_mul, map_add, map_neg, hX0, hX1, hY0, hY1, ha1, ha11, h1, h2, mul_inv, mul_zero, zero_mul,
-    add_zero, zero_add, mul_neg, neg_zero]
+    add_zero, zero_add, mul_neg, neg_zero, map_zero]
   have hi : a * a⁻¹ = 1 := mul_inv_cancel₀ ha
   have hx : X * X⁻¹ = 1 := mul_inv_cancel₀ hX
   have hq : s * s⁻¹ = 1 := mul_inv_cancel₀ H.hs
@@ -193,7 +193,7 @@ theorem kretschmann (H : SphD d a a (a * X) s c) (F : Frame d a a1 a2 X Y) :
   have ha := H.hN
   have hX : X ≠ 0 := right_ne_zero_of_mul H.hR
   simp only [Derivation.leibniz, smul_eq_mul, map_add, map_neg, hX0, hX1, hY0, hY1, ha1, ha11, h1, h2, mul_inv, mul_zero, zero_mul,
-    add_zero, zero_add, mul_neg, neg_zero]
+    add_zero, zero_add, mul_neg, neg_zero, map_zero]
   have hi : a * a⁻¹ = 1 := mul_inv_cancel₀ ha
   have hx : X * X⁻¹ = 1 := mul_inv_cancel₀ hX
   have hq : s * s⁻¹ = 1 := mul_inv_cancel₀ H.hs
@@ -206,8 +206,11 @@ set_option maxHeartbeats 0 in
 theorem ric_01 (H : SphD d a a (a * X) s c) (F : Frame d a a1 a2 X Y) : Ric d (GD d a a (a * X) s c) 0 1 = 0 := by
   rw [S4.ricD_01 d a a (a * X) s c H]
   obtain ⟨h1, h2, ha1, ha11, hX0, hX1, hY0, hY1, hY⟩ := F
+  have ha := H.hN
+  have hX : X ≠ 0 := right_ne_zero_of_mul H.hR
   simp only [Derivation.leibniz, smul_eq_mul, map_add, map_neg, hX0, hX1, hY0, hY1, ha1, ha11, h1, h2, mul_inv, mul_zero, zero_mul,
-    add_zero, zero_add, mul_neg, neg_zero]
+    add_zero, zero_add, mul_neg, neg_zero, map_zero]
+  field_simp
   ring
 
 /-- Ricci テンソルの 2 乗 R_bc R^bc（対角な計量、定義） -/
@@ -259,8 +262,14 @@ theorem curvature (H : SphD d a a (a * X) s c) (F : Frame d a a1 a2 X Y) :
   · rw [hR]; field_simp
   · unfold gaussBonnet
     rw [kretschmann d a a1 a2 X Y s c H F, ric_sq d a a1 a2 X Y s c H F, hR]
-    field_simp
-    ring
+    have e : 24 * ((a * a2 - a1 ^ 2) / a ^ 2) * (a1 ^ 2 / a ^ 2 + 1) / a ^ 4
+        = 24 * (a2 * a⁻¹ - a1 ^ 2 * a⁻¹ ^ 2) * (a1 ^ 2 * a⁻¹ ^ 2 + 1) * a⁻¹ ^ 4 := by
+      field_simp
+      ring
+    rw [e]
+    have hi : a * a⁻¹ = 1 := mul_inv_cancel₀ ha
+    generalize a⁻¹ = i at hi ⊢
+    linear_combination (36 * a * i ^ 5 + 72 * a2 * i ^ 5 + 36 * i ^ 4) * hi
   · unfold boxT
     have e : a * a * (a * X) ^ 2 * s * (-(a⁻¹ ^ 2)) * d 0 f = (-(X ^ 2 * s)) * (a ^ 2 * d 0 f) := by
       field_simp

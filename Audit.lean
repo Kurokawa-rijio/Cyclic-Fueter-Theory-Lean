@@ -311,6 +311,7 @@ import CFT.Quantum.CapOrbitSolutions
 import CFT.Quantum.CapPhaseGauge
 import CFT.Quantum.CapPhaseSpace
 import CFT.Quantum.CapQuantumStates
+import CFT.Quantum.CapStressHeadline
 import CFT.Quantum.CasimirAbel
 import CFT.Quantum.ClaimAssemblyXV5To9
 import CFT.Quantum.ClosedUniverseSinglets
@@ -6009,6 +6010,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.CapPhase.solutions_isotropic
 #print axioms CFT.CapPhase.xv8_local
 #print axioms CFT.CapPhase.constraint_phases
+#print axioms CFT.CapStress.total_eq
+#print axioms CFT.CapStress.v7_headline
 #print axioms CFT.CasimirAbel.cube_choose
 #print axioms CFT.CasimirAbel.hasSum_cube
 #print axioms CFT.CasimirAbel.sum_cosh
