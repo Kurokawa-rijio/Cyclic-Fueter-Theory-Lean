@@ -383,6 +383,7 @@ import CFT.Quantum.FwBetaNeckAssembly
 import CFT.Quantum.GaugeCurvature
 import CFT.Quantum.GaugeFieldRealization
 import CFT.Quantum.GaugeInvariantL0
+import CFT.Quantum.GaugePerturbation
 import CFT.Quantum.GeometryRederivation
 import CFT.Quantum.GravitonFock
 import CFT.Quantum.GravitonHeadline

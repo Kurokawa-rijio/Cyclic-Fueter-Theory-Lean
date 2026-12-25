@@ -386,6 +386,7 @@ import CFT.Quantum.FwBetaNeckAssembly
 import CFT.Quantum.GaugeCurvature
 import CFT.Quantum.GaugeFieldRealization
 import CFT.Quantum.GaugeInvariantL0
+import CFT.Quantum.GaugePerturbation
 import CFT.Quantum.GeometryRederivation
 import CFT.Quantum.GravitonFock
 import CFT.Quantum.GravitonHeadline
@@ -7456,6 +7457,24 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.GaugeL0.vacuum_frequency
 #print axioms CFT.GaugeL0.pure_gauge_l0_zero_point
 #print axioms CFT.GaugeL0.low_mode_counts
+#print axioms CFT.GaugePert.J1.neg
+#print axioms CFT.GaugePert.J1_fs
+#print axioms CFT.GaugePert.J1_dfs
+#print axioms CFT.GaugePert.J1_dgi
+#print axioms CFT.GaugePert.J1_fu
+#print axioms CFT.GaugePert.J1_dfu
+#print axioms CFT.GaugePert.J1_ymR
+#print axioms CFT.GaugePert.gauge_eq
+#print axioms CFT.GaugePert.gjet_pa
+#print axioms CFT.GaugePert.gauge_JG
+#print axioms CFT.GaugePert.rotL_map
+#print axioms CFT.GaugePert.yml_map
+#print axioms CFT.GaugePert.ymb_map
+#print axioms CFT.GaugePert.ymT_deriv
+#print axioms CFT.GaugePert.rotL_cm
+#print axioms CFT.GaugePert.yml_succ
+#print axioms CFT.GaugePert.ym_tensor
+#print axioms CFT.GaugePert.ym_tensor_iff
 #print axioms CFT.GeoRe.cs_from_maurer_cartan
 #print axioms CFT.GeoRe.ijk
 #print axioms CFT.GeoRe.iota_bracket
@@ -11531,6 +11550,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.TensorPert.ctx_dual
 #print axioms CFT.TensorPert.ctx_zero
 #print axioms CFT.TensorPert.pj_J1
+#print axioms CFT.TensorPert.metric_JJ
 #print axioms CFT.TensorPert.einT_deriv
 #print axioms CFT.TensorPert.lin1_succ
 #print axioms CFT.TensorPert.background_fluid

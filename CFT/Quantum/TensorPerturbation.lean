@@ -550,19 +550,21 @@ section main
 
 variable {U U1 U2 h h1 h2 : ℝ → ℂ} {q : Fin 3 → Fin 3 → S3 → ℂ}
 
-/-- 種類：定理（重）。計量の族 g_t = U(m + t h q̂) の Einstein テンソルの t = 0 での値と微分：
-    G_ij(g_0) = m_ij·bgc i、 d/dt G_ij(g_t)|₀ = (lin1)_ij。時間を含む成分の微分は 0 -/
-theorem einT_deriv (H : IsTT q) {η : ℝ} (hU : ∀ᶠ s in nhds η, HasDerivAt U (U1 s) s) (hU1 : HasDerivAt U1 (U2 η) η)
-    (hh : ∀ᶠ s in nhds η, HasDerivAt h (h1 s) s) (hh1 : HasDerivAt h1 (h2 η) η) (hη : U η ≠ 0) (p : S3) (i j : Fin 4) :
-    einT (metric U h q 0) i j η p = (mm i j : ℂ) * bgc (U η) (U η)⁻¹ (U1 η) (U2 η) (1 / 2) i ∧
-      HasDerivAt (fun t => einT (metric U h q t) i j η p)
-        (sy (lin1 (U η) (U η)⁻¹ (U1 η) (U2 η) (1 / 2) (fun m => h η * cm q m p) (dD (h η) (h1 η) q p)
-          (dDD (h η) (h1 η) (h2 η) q p)) i j) 0 := by
+/-- 計量の族の 1 次の微分のデータ（定義、双対数の上） -/
+noncomputable def dualK (U U1 U2 h h1 h2 : ℂ) (q : Fin 3 → Fin 3 → S3 → ℂ) (p : S3) : Jet ℂ[ε] :=
+  pj (ι U) (ι U⁻¹) (ι U1) (ι U2) DualNumber.eps (fun m => ι (h * cm q m p)) (fun k m => ι (dD h h1 q p k m))
+    (fun k l m => ι (dDD h h1 h2 q p k l m))
+
+/-- 種類：定理（重）。計量の族のデータ（逆行列と枠の微分を含む）の t = 0 での値と微分は `dualK` -/
+theorem metric_JJ (H : IsTT q) {η : ℝ} (hU : ∀ᶠ s in nhds η, HasDerivAt U (U1 s) s) (hU1 : HasDerivAt U1 (U2 η) η)
+    (hh : ∀ᶠ s in nhds η, HasDerivAt h (h1 s) s) (hh1 : HasDerivAt h1 (h2 η) η) (hη : U η ≠ 0) (p : S3) :
+    JJ (fun t => jetOf (metric U h q t) η p) (dualK (U η) (U1 η) (U2 η) (h η) (h1 η) (h2 η) q p) := by
   set P : Fin 6 → ℂ := fun m => h η * cm q m p with hP
   set D := dD (h η) (h1 η) q p with hD
   set DD := dDD (h η) (h1 η) (h2 η) q p with hDD
   let K : Jet ℂ[ε] := pj (ι (U η)) (ι (U η)⁻¹) (ι (U1 η)) (ι (U2 η)) DualNumber.eps (fun m => ι (P m)) (fun k m => ι (D k m))
     (fun k l m => ι (DD k l m))
+  show JJ (fun t => jetOf (metric U h q t) η p) K
   haveI cd : Ctx (ι (U η)) (ι (U η)⁻¹) (DualNumber.eps : ℂ[ε]) (ι (1 / 2)) := ctx_dual hη
   haveI cz : Ctx (U η) (U η)⁻¹ (0 : ℂ) (1 / 2) := ctx_zero hη
   have pd := fun t => jet_pj H hU hU1 hh hh1 (U η)⁻¹ t p
@@ -581,7 +583,7 @@ theorem einT_deriv (H : IsTT q) {η : ℝ} (hU : ∀ᶠ s in nhds η, HasDerivAt
       rw [← (pd 0).1 i k]
       rfl
     exact (Matrix.isUnit_det_of_right_inverse m).ne_zero
-  have jj : JJ (fun t => jetOf (metric U h q t) η p) K :=
+  exact
     { gi := fun i j => inv_J1 (N := fun t => Matrix.of fun i j => metric U h q t i j η p) (A := K.g) (B := K.gi) g1 det0
         (fun i j => pj_inv (U := ι (U η)) (Ui := ι (U η)⁻¹) (e := (DualNumber.eps : ℂ[ε])) (hf := ι (1 / 2)) i j) i j
       g := g1
@@ -593,6 +595,22 @@ theorem einT_deriv (H : IsTT q) {η : ℝ} (hU : ∀ᶠ s in nhds η, HasDerivAt
         rw [show (fun t => (jetOf (metric U h q t) η p).ddg k l i j)
           = fun t => (pj (U η) (U η)⁻¹ (U1 η) (U2 η) t P D DD).ddg k l i j from funext fun t => (pd t).2.2 k l i j]
         exact j3 k l i j }
+
+/-- 種類：定理（重）。計量の族 g_t = U(m + t h q̂) の Einstein テンソルの t = 0 での値と微分：
+    G_ij(g_0) = m_ij·bgc i、 d/dt G_ij(g_t)|₀ = (lin1)_ij。時間を含む成分の微分は 0 -/
+theorem einT_deriv (H : IsTT q) {η : ℝ} (hU : ∀ᶠ s in nhds η, HasDerivAt U (U1 s) s) (hU1 : HasDerivAt U1 (U2 η) η)
+    (hh : ∀ᶠ s in nhds η, HasDerivAt h (h1 s) s) (hh1 : HasDerivAt h1 (h2 η) η) (hη : U η ≠ 0) (p : S3) (i j : Fin 4) :
+    einT (metric U h q 0) i j η p = (mm i j : ℂ) * bgc (U η) (U η)⁻¹ (U1 η) (U2 η) (1 / 2) i ∧
+      HasDerivAt (fun t => einT (metric U h q t) i j η p)
+        (sy (lin1 (U η) (U η)⁻¹ (U1 η) (U2 η) (1 / 2) (fun m => h η * cm q m p) (dD (h η) (h1 η) q p)
+          (dDD (h η) (h1 η) (h2 η) q p)) i j) 0 := by
+  set P : Fin 6 → ℂ := fun m => h η * cm q m p with hP
+  set D := dD (h η) (h1 η) q p with hD
+  set DD := dDD (h η) (h1 η) (h2 η) q p with hDD
+  let K : Jet ℂ[ε] := pj (ι (U η)) (ι (U η)⁻¹) (ι (U1 η)) (ι (U2 η)) DualNumber.eps (fun m => ι (P m)) (fun k m => ι (D k m))
+    (fun k l m => ι (DD k l m))
+  haveI cd : Ctx (ι (U η)) (ι (U η)⁻¹) (DualNumber.eps : ℂ[ε]) (ι (1 / 2)) := ctx_dual hη
+  have jj : JJ (fun t => jetOf (metric U h q t) η p) K := metric_JJ H hU hU1 hh hh1 hη p
   have k := jj.ein (1 / 2) i j
   have r : TTRel (fun m => ι (P m)) (fun k m => ι (D k m)) (fun k l m => ι (DD k l m)) := ttrel_map ι (ttrel H (h η) (h1 η) (h2 η) p)
   have e := ein_all (U := ι (U η)) (Ui := ι (U η)⁻¹) (U1 := ι (U1 η)) (U2 := ι (U2 η)) (e := (DualNumber.eps : ℂ[ε]))
