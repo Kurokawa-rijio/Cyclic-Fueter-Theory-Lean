@@ -381,6 +381,7 @@ import CFT.Quantum.F6HawkingModes
 import CFT.Quantum.F7InputsClosure
 import CFT.Quantum.F7MeronOneLoop
 import CFT.Quantum.F7RunningCoupling
+import CFT.Quantum.FRWCurvature
 import CFT.Quantum.FRWQuantumStress
 import CFT.Quantum.FermionDiracSpectrum
 import CFT.Quantum.FermionTorsionAnomaly

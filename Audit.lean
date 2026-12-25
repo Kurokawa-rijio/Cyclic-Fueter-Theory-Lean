@@ -384,6 +384,7 @@ import CFT.Quantum.F6HawkingModes
 import CFT.Quantum.F7InputsClosure
 import CFT.Quantum.F7MeronOneLoop
 import CFT.Quantum.F7RunningCoupling
+import CFT.Quantum.FRWCurvature
 import CFT.Quantum.FRWQuantumStress
 import CFT.Quantum.FermionDiracSpectrum
 import CFT.Quantum.FermionTorsionAnomaly
@@ -7210,6 +7211,17 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.F7.ellSqRun_grows
 #print axioms CFT.F7.gSq_decreases
 #print axioms CFT.F7.ellSqRun_mul_gSq
+#print axioms CFT.FRWCurvature.ric_off
+#print axioms CFT.FRWCurvature.ric_10
+#print axioms CFT.FRWCurvature.ric_00
+#print axioms CFT.FRWCurvature.ric_11
+#print axioms CFT.FRWCurvature.ric_22
+#print axioms CFT.FRWCurvature.ric_33
+#print axioms CFT.FRWCurvature.scalar_curvature
+#print axioms CFT.FRWCurvature.kretschmann
+#print axioms CFT.FRWCurvature.ric_01
+#print axioms CFT.FRWCurvature.ric_sq
+#print axioms CFT.FRWCurvature.curvature
 #print axioms CFT.FRW.frw_subs
 #print axioms CFT.FRW.frw_r0
 #print axioms CFT.FRW.frw_r1

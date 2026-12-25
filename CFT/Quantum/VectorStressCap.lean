@@ -10,7 +10,7 @@ m → 0 とする。縦波とスカラーの 0 次のエネルギーは等しい
 
 open Real Filter Topology MeasureTheory Set
 
-namespace CFT.VectorStressCap -- 再
+namespace CFT.VectorStressCap
 
 open CFT.ScalarStressCap CFT.CasimirAbel CFT.DiracStressCap
 
