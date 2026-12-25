@@ -182,8 +182,10 @@ theorem quad_dir {A B D : ℝ} (hD : D ≠ 0) : (∃ p s : ℝ, (p, s) ≠ (0, 0
   · intro h
     refine ⟨(-B + √(B ^ 2 - 4 * D * A)) / (2 * D), 1, fun q => one_ne_zero (Prod.mk.inj q).2, ?_⟩
     have q := Real.sq_sqrt h
-    field_simp
-    linear_combination q
+    have hp : 2 * D * ((-B + √(B ^ 2 - 4 * D * A)) / (2 * D)) = -B + √(B ^ 2 - 4 * D * A) := mul_div_cancel₀ _ (mul_ne_zero two_ne_zero hD)
+    generalize (-B + √(B ^ 2 - 4 * D * A)) / (2 * D) = p at hp ⊢
+    refine mul_left_cancel₀ (mul_ne_zero (four_ne_zero) hD) ?_
+    linear_combination q + (2 * D * p + B + √(B ^ 2 - 4 * D * A)) * hp
 
 /-- 種類：定理。0 < 1 − W² のとき、共形平坦な解の実のヌル方向の向き (r_u, W_u) ≠ 0 がある ⇔ r² + ℓ²W² ≤ ℓ² -/
 theorem direction_iff_disc {r W l : ℝ} (hr : r ≠ 0) (hW : 0 < 1 - W ^ 2) :
