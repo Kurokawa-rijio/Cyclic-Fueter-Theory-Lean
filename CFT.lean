@@ -1092,6 +1092,10 @@ import CFT.Unification.NonemptyRestD
 import CFT.Unification.NonemptyShapes
 import CFT.Unification.NonemptySuperposition
 import CFT.Unification.NonemptyText
+import CFT.Unification.NonemptyTextHandA
+import CFT.Unification.NonemptyTextHandB
+import CFT.Unification.NonemptyTextHandC
+import CFT.Unification.NonemptyTextHandD
 import CFT.Unification.NonemptyYamabeNeckAssembly
 import CFT.Unification.PatiSalamChargeUnique
 import CFT.Unification.PatiSalamEmbeddingNeckBridges
