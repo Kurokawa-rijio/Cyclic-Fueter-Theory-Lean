@@ -110,6 +110,7 @@ import CFT.Foundations.HeadlineAssemblyI234
 import CFT.Foundations.HeadlineAssemblySeamCylinderQuantum
 import CFT.Foundations.HeadlineAssemblyYangMillsMassBackreaction
 import CFT.Foundations.HilbertSchmidtOp
+import CFT.Foundations.HypothesisType
 import CFT.Foundations.InvariantInnerProductUniqueness
 import CFT.Foundations.LichnerowiczIndexZero
 import CFT.Foundations.LinearCharacteristicStability
@@ -1038,6 +1039,7 @@ import CFT.Unification.NeckDilatonKillingAssembly
 import CFT.Unification.NoetherFromLagrangian
 import CFT.Unification.NoetherWkbDegreeBridges
 import CFT.Unification.NoetherWkbNeck
+import CFT.Unification.NonemptyHeadlines
 import CFT.Unification.NonemptyYamabeNeckAssembly
 import CFT.Unification.PatiSalamChargeUnique
 import CFT.Unification.PatiSalamEmbeddingNeckBridges
