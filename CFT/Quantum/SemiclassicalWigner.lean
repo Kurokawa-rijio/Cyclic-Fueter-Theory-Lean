@@ -24,7 +24,7 @@ set_option synthInstance.maxHeartbeats 400000
 
 open MeasureTheory Set Filter Topology Metric
 
-namespace CFT.Semiclassical
+namespace CFT.Semiclassical -- 再
 
 /-! ### 1. 部分積分 -/
 

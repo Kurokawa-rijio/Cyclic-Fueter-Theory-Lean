@@ -285,7 +285,7 @@ theorem quartic_flow (f0 p0 : ℝ) : ∃ f p : ℝ → ℝ, f 0 = f0 ∧ p 0 = p
   have hAu : A = univ := hA.eq_univ ⟨0, by
     show (y 0).2 ^ 2 + (1 - (y 0).1 ^ 2) ^ 2 = E0
     rw [y0, hE0]⟩
-  refine ⟨fun t => (y t).1, fun t => (y t).2, by rw [y0], by rw [y0], fun t => ?_⟩
+  refine ⟨fun t => (y t).1, fun t => (y t).2, congrArg Prod.fst y0, congrArg Prod.snd y0, fun t => ?_⟩
   have ht : t ∈ A := hAu ▸ mem_univ t
   obtain ⟨s1, s2⟩ := small _ _ ht
   have e1 := d1 t
@@ -372,7 +372,7 @@ theorem uniform_family_exists {R : ℝ} (hR : 0 < R) : ∃ (ε : ℕ → ℝ) (�
   have one : ∀ ε : ℝ, 0 < ε → ∃ Ψ : ℝ × ℝ → ℂ, Sol (Ioo 0 R ×ˢ univ) e2 G2 U2 ε Ψ ∧
       IntegrableOn (fun q => ‖Ψ q‖ ^ 2) (Ioo 0 R ×ˢ univ) ∧ ∫ q in Ioo 0 R ×ˢ univ, ‖Ψ q‖ ^ 2 = 1 := by
     intro ε hε
-    obtain ⟨S, E, φ, φ', D, D', -, hS, -, hφ, ho, -, hD, -, -, -⟩ := CFT.UniformStates.uniform_states hε
+    obtain ⟨S, E, φ, φ', D, D', e0, hS, -, hφ, ho, -, hD, -, -, -⟩ := CFT.UniformStates.uniform_states hε
     obtain ⟨c, hc⟩ := hS.nonempty
     have h1 := (hφ ⟨c, hc⟩).1
     obtain ⟨h2, -, x1, -, hx1⟩ := hD ⟨c, hc⟩
@@ -446,8 +446,8 @@ theorem uniform_family_exists {R : ℝ} (hR : 0 < R) : ∃ (ε : ℕ → ℝ) (�
   have hpos : ∀ k : ℕ, (0 : ℝ) < 1 / ((k : ℝ) + 1) := fun k => by positivity
   refine ⟨fun k => 1 / ((k : ℝ) + 1), fun k => F (1 / ((k : ℝ) + 1)),
     ⟨hpos, tendsto_one_div_add_atTop_nhds_zero_nat, fun k => hF1 _ (hpos k), fun K hK hKO => ⟨1, fun k => ?_⟩⟩, fun k => hF3 _ (hpos k)⟩
-  rw [← hF3 _ (hpos k)]
-  exact setIntegral_mono_set (hF2 _ (hpos k)) (Eventually.of_forall fun q => sq_nonneg _) (HasSubset.Subset.eventuallyLE hKO)
+  exact (setIntegral_mono_set (hF2 _ (hpos k)) (Eventually.of_forall fun q => sq_nonneg _)
+    (HasSubset.Subset.eventuallyLE hKO)).trans (hF3 _ (hpos k)).le
 
 /-! ### 4. 因数分解 -/
 
