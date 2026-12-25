@@ -759,6 +759,7 @@ import CFT.Spherical.DumbbellC1SequenceReconstruction
 import CFT.Spherical.DumbbellClock
 import CFT.Spherical.DumbbellClockLift
 import CFT.Spherical.DumbbellClockSequence
+import CFT.Spherical.DumbbellClosedSlice
 import CFT.Spherical.DumbbellShapeAssembly
 import CFT.Spherical.DumbbellShapeBasics
 import CFT.Spherical.DumbbellShapeCircle
