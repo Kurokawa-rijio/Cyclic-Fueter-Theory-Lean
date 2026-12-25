@@ -235,14 +235,14 @@ theorem clock_unique {l : ℝ} (hl : 0 < l) {θ₁ θ₂ : ℝ → ℝ} (h1 : Is
       obtain ⟨t, ht⟩ := mem_range_of_exists_le_of_exists_ge (c := π + m * (2 * π)) c ⟨x, by linarith⟩
         ⟨0, by nlinarith⟩
       have := one t
-      rw [ht, Real.cos_add_int_mul_two_pi, Real.cos_pi] at this
+      rw [show θ₂ t - θ₁ t = _ from ht, Real.cos_add_int_mul_two_pi, Real.cos_pi] at this
       linarith
     · have k' : (n : ℝ) + 1 ≤ m := by exact_mod_cast k
       have k'' := mul_le_mul_of_nonneg_right k' (by linarith : (0 : ℝ) ≤ 2 * π)
       obtain ⟨t, ht⟩ := mem_range_of_exists_le_of_exists_ge (c := π + n * (2 * π)) c ⟨0, by linarith⟩
         ⟨x, by nlinarith⟩
       have := one t
-      rw [ht, Real.cos_add_int_mul_two_pi, Real.cos_pi] at this
+      rw [show θ₂ t - θ₁ t = _ from ht, Real.cos_add_int_mul_two_pi, Real.cos_pi] at this
       linarith
   refine ⟨n, fun x => ?_⟩
   obtain ⟨m, hm⟩ := (Real.cos_eq_one_iff _).mp (one x)
