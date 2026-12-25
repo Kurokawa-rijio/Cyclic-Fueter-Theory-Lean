@@ -76,6 +76,12 @@ theorem Z_deriv {C β : ℝ} (hC : 0 < C) (hβ : 0 < β) :
   filter_upwards [eventually_gt_nhds hβ] with b hb
   exact (partition hC hb).1
 
+theorem sqrt_aux {p b r : ℝ} (hb : 0 < b) (hr : 0 < r) (h : r ^ 2 = p / b) : p * -(b ^ 2)⁻¹ / (2 * r) = -(r / (2 * b)) := by
+  have e : p = r ^ 2 * b := by rw [h, div_mul_cancel₀ _ hb.ne']
+  subst e
+  field_simp
+  ring
+
 /-- 種類：定理。正準集団の平均のエネルギー ⟨E⟩ = 3/(2β) + 2π²C/β² -/
 theorem mean_energy {C β : ℝ} (hC : 0 < C) (hβ : 0 < β) :
     (∫ E in Ioi (0 : ℝ), E * (rho C E * rexp (-β * E))) / Zs C β = 3 / (2 * β) + 2 * π ^ 2 * C / β ^ 2 := by
@@ -99,12 +105,7 @@ theorem mean_energy {C β : ℝ} (hC : 0 < C) (hβ : 0 < β) :
     positivity
   have w : (∫ E in Ioi (0 : ℝ), E * (rho C E * rexp (-β * E))) = -_ := (neg_eq_iff_eq_neg.mp u)
   rw [div_eq_iff zp.ne', z β hβ, w]
-  have q : π * -(β ^ 2)⁻¹ / (2 * √(π / β)) = -(√(π / β) / (2 * β)) := by
-    rw [div_eq_iff (by positivity)]
-    have : π = √(π / β) ^ 2 * β := by rw [s2]; field_simp
-    nth_rewrite 1 [this]
-    field_simp
-    ring
+  have q : π * -(β ^ 2)⁻¹ / (2 * √(π / β)) = -(√(π / β) / (2 * β)) := sqrt_aux hβ sb s2
   rw [q]
   field_simp
   ring

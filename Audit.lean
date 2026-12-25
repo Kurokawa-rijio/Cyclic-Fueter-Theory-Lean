@@ -11049,6 +11049,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SchwEigen.rho_cont
 #print axioms CFT.SchwEigen.rho_nonneg
 #print axioms CFT.SchwEigen.Z_deriv
+#print axioms CFT.SchwEigen.sqrt_aux
 #print axioms CFT.SchwEigen.mean_energy
 #print axioms CFT.SchwEigen.ix29_headline
 #print axioms CFT.SchwEigen.dom
