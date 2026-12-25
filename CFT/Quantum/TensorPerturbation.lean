@@ -191,10 +191,18 @@ noncomputable def Ed (k : Fin 4) (F : ℝ → S3 → ℂ) (η : ℝ) (p : S3) : 
 
 /-- 計量の成分 G_ij(η, p) から作るデータ（定義）：本当の逆行列と、枠の微分 -/
 noncomputable def jetOf (G : Fin 4 → Fin 4 → ℝ → S3 → ℂ) (η : ℝ) (p : S3) : Jet ℂ where
-  gi := (Matrix.of fun i j => G i j η p)⁻¹
+  gi i j := ((Matrix.of fun i j => G i j η p : Matrix (Fin 4) (Fin 4) ℂ)⁻¹ : Matrix (Fin 4) (Fin 4) ℂ) i j
   g i j := G i j η p
   dg k i j := Ed k (G i j) η p
   ddg k l i j := Ed k (Ed l (G i j)) η p
+
+/-- 定義の確認：計量が可逆なら、`jetOf` の gi は本当の逆行列 Σ_k g_ik g^kj = δ_ij -/
+theorem jetOf_inv (G : Fin 4 → Fin 4 → ℝ → S3 → ℂ) (η : ℝ) (p : S3)
+    (hG : (Matrix.of fun i j => G i j η p : Matrix (Fin 4) (Fin 4) ℂ).det ≠ 0) (i j : Fin 4) :
+    ∑ k, (jetOf G η p).g i k * (jetOf G η p).gi k j = if i = j then 1 else 0 := by
+  have m := congrFun (congrFun (Matrix.mul_nonsing_inv _ (isUnit_iff_ne_zero.mpr hG)) i) j
+  rw [Matrix.mul_apply, Matrix.one_apply] at m
+  exact m
 
 /-- 計量 G の Einstein テンソルの枠 (∂_η, X_a) での成分（定義） -/
 noncomputable def einT (G : Fin 4 → Fin 4 → ℝ → S3 → ℂ) (i j : Fin 4) (η : ℝ) (p : S3) : ℂ :=
@@ -588,7 +596,8 @@ theorem einT_deriv (H : IsTT q) (hU : ∀ s, HasDerivAt U (U1 s) s) (hU1 : ∀ s
       ι_apply, ι_apply, TrivSqZeroExt.fst_inl, zero_mul, add_zero]
   have f2 : ∀ (z : ℤ) (a b : ℂ), ((z : ℂ[ε]) * ι a + DualNumber.eps * ι b).snd = b := fun z a b => by
     rw [TrivSqZeroExt.snd_add, DualNumber.snd_mul, DualNumber.snd_mul, TrivSqZeroExt.snd_intCast, DualNumber.fst_eps,
-      DualNumber.snd_eps, ι_apply, ι_apply, TrivSqZeroExt.snd_inl, TrivSqZeroExt.fst_inl]
+      DualNumber.snd_eps, ι_apply, ι_apply]
+    simp only [TrivSqZeroExt.snd_inl, TrivSqZeroExt.fst_inl]
     ring
   exact ⟨k'.1.trans (f1 _ _ _), k'.2.congr_deriv (f2 _ _ _)⟩
 

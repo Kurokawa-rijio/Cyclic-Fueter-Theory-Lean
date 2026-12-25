@@ -11244,6 +11244,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.TensorPert.det_diff
 #print axioms CFT.TensorPert.inv_diff
 #print axioms CFT.TensorPert.inv_J1
+#print axioms CFT.TensorPert.jetOf_inv
 #print axioms CFT.TensorPert.emb_zero
 #print axioms CFT.TensorPert.emb_succ
 #print axioms CFT.TensorPert.Ed_fl0
