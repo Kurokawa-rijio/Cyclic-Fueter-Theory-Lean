@@ -237,7 +237,7 @@ def useMore (ps : Array MVarId) : TacticM Unit := do
       unless ← h.isAssigned do close h (← dataTac 1 0)
 
 /-- 計算の上限を、この手順だけの分として数え直す -/
-def limited (x : TacticM α) : TacticM α := do
+def limited {α : Type} (x : TacticM α) : TacticM α := do
   let now ← IO.getNumHeartbeats
   withTheReader Core.Context
     (fun c => { c with initHeartbeats := now, maxHeartbeats := 20000 * 1000 }) x
