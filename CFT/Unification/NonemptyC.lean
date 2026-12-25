@@ -1,13 +1,10 @@
-import CFT.Foundations.CartanEinstein
 import CFT.Foundations.ClaimAssembly
 import CFT.Foundations.ClaimReinforcement
 import CFT.Foundations.GaugeConnectionCurvature
 import CFT.Foundations.GaugeConnectionSU2LeviCivita
-import CFT.Foundations.HeadlineAssemblyClock
 import CFT.Foundations.HypothesisType
 import CFT.Foundations.QuaternionBasics
 import CFT.Foundations.SmoothFunctionDerivations
-import CFT.Foundations.SpecialRelativityLaws
 import CFT.Geometry.EuclideanNeckHyperbolicCurvature
 import CFT.Geometry.StrongClaimRangeAssembly
 import CFT.Junction.BridgeInitialData
@@ -19,300 +16,301 @@ import CFT.Quantum.EntropyTemperatureMagneticAction
 import CFT.Quantum.JTFromReduction
 import CFT.Quantum.JuttnerMaxwell
 import CFT.Quantum.KMSFluctuationDissipation
-import CFT.Quantum.MagneticCanonicalWeights
 import CFT.Quantum.MagneticChargeThermo
-import CFT.Quantum.MagneticPhaseSelection
 import CFT.Quantum.NeckDensityPhaseDegreeAssembly
-import CFT.Quantum.NeckExactAssembly
 import CFT.Quantum.NeckGeometricOptics
-import CFT.Quantum.NeckOpticsRays
-import CFT.Quantum.NeckWModeDimensionAssembly
 import CFT.Quantum.OmegaQuantumGeometry
-import CFT.Quantum.ReducedActionFourDim
-import CFT.Quantum.ReducedFirstVariation
 import CFT.Quantum.ReducedNeckAssembly
 import CFT.Quantum.SecondLawPhaseTransitions
-import CFT.Quantum.SphericalJetRealization
 import CFT.Quantum.SphericalReductionAngleDensity
-import CFT.Quantum.SphericalReductionIntegral
-import CFT.Quantum.TolmanEhrenfestDerivation
-import CFT.Quantum.TwistDiracReduction
-import CFT.Quantum.TwistDumbbellExample
-import CFT.Quantum.TwistZeroModes
-import CFT.Quantum.TwistZeroModesGlobal
 import CFT.Quantum.UniformEinsteinYangMills
 import CFT.Quantum.UniformSphaleron
 import CFT.Spherical.ELAlphaMatching
-import CFT.Spherical.FourDimensionalMatch
 import CFT.Spherical.OmegaLastItems
 import CFT.Spherical.OpenItemsSplit
 import CFT.Spherical.ReducedActionVariation
 import CFT.Spherical.SliceGlobalPhases
 import CFT.Spherical.UniformYangMillsLinearization
-import CFT.Unification.BianchiFaradayChargeConservation
 import CFT.Unification.BridgeNeckTemperature
 import CFT.Unification.BridgeTwistDirac
 import CFT.Unification.ClaimAssemblyX
 import CFT.Unification.ClaimAssemblyX10B13
-import CFT.Unification.ColorChargeAssembly
 import CFT.Unification.IdeaChecks
 import CFT.Unification.MaxwellEquationsDerivation
 import CFT.Unification.MaxwellFirstVariationSmooth
 import CFT.Unification.MaxwellFromAction
-import CFT.Unification.MaxwellGaussAmpereSmooth
-import CFT.Unification.MaxwellStressConservationSmooth
-import CFT.Unification.MaxwellVectorEquations
 import CFT.Unification.NoetherWkbNeck
-import CFT.Unification.PerfectFluidSmooth
 import CFT.Unification.RelativisticFluidMHD
 import CFT.Unification.SelfDualConnection
-import CFT.Unification.SphereConformalCurvature
 import CFT.Unification.SphereHarmonics
-import CFT.Unification.SphereIsotropy
 import CFT.Unification.SphereShapeCurvatureHeadline
-import CFT.Unification.SphereShapeHeadline
-import CFT.Unification.SphereShapeVariation
 import CFT.Unification.UnificationConsistencyChecks
 import CFT.Unification.YangMillsVariation
 
 /-!
-# 台帳の「完」の定理の仮定をみたす例（IX・X）
+# 台帳の「完」の定理の仮定をみたす例（IX・X、簡単な値で済むもの）
 -/
 
 namespace CFT.NonemptyC
 
-set_option format.width 100000
-set_option maxHeartbeats 40000
+theorem nv_S2_el_iff_alpha : hyp% CFT.S2.el_iff_alpha := by nonvac
 
-#hyp_survey CFT.S2.el_iff_alpha
-#hyp_survey CFT.S2M.full_4d_iff_alpha
-#hyp_survey CFT.S2M.palais_free
-#hyp_survey CFT.ReducedNeckAssembly.alpha_iff_el_coefficients_vanish
-#hyp_survey CFT.ReducedNeckAssembly.alpha_first_variation_boundary
-#hyp_survey CFT.ReducedAction.ix0_headline
-#hyp_survey CFT.ReducedAction.first_variation_iff_alpha
-#hyp_survey CFT.ReducedAction.alpha_iff_four_dim
-#hyp_survey CFT.ReducedAction.shift_action
-#hyp_survey CFT.ReducedAction.neck_alpha
-#hyp_survey CFT.SmoothBridge.first_variation_smooth
-#hyp_survey CFT.CartanEinstein.first_variation
-#hyp_survey CFT.S2.first_variation
-#hyp_survey CFT.Maxwell.first_variation
-#hyp_survey CFT.Classical.first_variation
-#hyp_survey CFT.Classical.gauss
-#hyp_survey CFT.Classical.ampere
-#hyp_survey CFT.Classical.maxwell_gauss_ampere
-#hyp_survey CFT.SmoothBridge.maxwell_gauss_ampere_smooth
-#hyp_survey CFT.Classical.bianchi_div
-#hyp_survey CFT.Classical.faraday
-#hyp_survey CFT.BianchiFaradayCharge.bianchi_faraday_charge_conservation
-#hyp_survey CFT.IXYM.ym_first_variation
-#hyp_survey CFT.IXYM.u1_projection
-#hyp_survey CFT.StrongClaimRange.ix5_headline_assembly
-#hyp_survey CFT.Juttner.gauss_integral
-#hyp_survey CFT.Classical.gauss_integral
-#hyp_survey CFT.Reinforce.stress_conserved
-#hyp_survey CFT.Classical.stress_divergence
-#hyp_survey CFT.SmoothBridge.stress_conserved_smooth
-#hyp_survey CFT.SmoothBridge.dust_lorentz_smooth
-#hyp_survey CFT.Classical.dust_lorentz
-#hyp_survey CFT.SmoothBridge.particle_el_smooth
-#hyp_survey CFT.Classical.particle_el
-#hyp_survey CFT.Classical.hamilton
-#hyp_survey CFT.SpecialRel.mass_shell
-#hyp_survey CFT.Classical.mass_shell
-#hyp_survey CFT.SelfDual.mass_shell
-#hyp_survey CFT.JT.reduction_identity
-#hyp_survey CFT.JT.potential_from_YM
-#hyp_survey CFT.ReducedNeckAssembly.spherical_reduction_density
-#hyp_survey CFT.IX10Reduction.angle_integral_const_density
-#hyp_survey CFT.IX10Reduction.spherical_reduction_density_phi
-#hyp_survey CFT.ReducedAction.ix10_headline
-#hyp_survey CFT.ReducedAction.reduced_action
-#hyp_survey CFT.ReducedAction.dens4_eq
-#hyp_survey CFT.ReducedAction.sphDdh_realized
-#hyp_survey CFT.JT.neck_metric_curvature
-#hyp_survey CFT.FixGeo.neck_einstein
-#hyp_survey CFT.ReducedNeckAssembly.neck_exact_iff
-#hyp_survey CFT.ReducedNeckAssembly.neck_solution_einstein
-#hyp_survey CFT.NeckExactAssembly.neck_exact_solution
-#hyp_survey CFT.Bridge.neck_exact
-#hyp_survey CFT.JT.neck_exact
-#hyp_survey CFT.JT.jt_expansion
-#hyp_survey CFT.JT.jt_kinetic
-#hyp_survey CFT.JT.ground_entropy
-#hyp_survey CFT.ThermoAssembly.ground_entropy_from_area_law
-#hyp_survey CFT.ThermoAssembly.ground_entropy_nonempty
-#hyp_survey CFT.JT.delta_roots
-#hyp_survey CFT.JT.neck_mode_below_BF
-#hyp_survey CFT.IXAssembly.ix15_neck_mode_dimension_characterization
-#hyp_survey CFT.NeckWModeAssembly.neck_w_mode_mass_dimension
-#hyp_survey CFT.Fluid.fluid_euler
-#hyp_survey CFT.SmoothBridge.fluid_energy_smooth
-#hyp_survey CFT.SmoothBridge.fluid_euler_smooth
-#hyp_survey CFT.Assembly.ix17_cap_radiation_max_radius_friedmann
-#hyp_survey CFT.SmoothBridge.kelvin_smooth
-#hyp_survey CFT.Fluid.kelvin
-#hyp_survey CFT.SmoothBridge.flux_freezing_smooth
-#hyp_survey CFT.Fluid.flux_freezing
-#hyp_survey CFT.SmoothBridge.helicity_balance_smooth
-#hyp_survey CFT.Fluid.helicity_balance
-#hyp_survey CFT.Thermo.conical_period
-#hyp_survey CFT.Thermo.rn_slope
-#hyp_survey CFT.ThermoAssembly.hawking_temperature_conical
-#hyp_survey CFT.ThermoAssembly.rn_hawking_temperature
-#hyp_survey CFT.ThermoAssembly.rn_extremal_temperature_zero
-#hyp_survey CFT.Thermo.euclid_neck_curvature
-#hyp_survey CFT.EuclideanNeck.euclidean_neck_gauss_curvature
-#hyp_survey CFT.Assembly.rn_first_law_smarr_extremal
-#hyp_survey CFT.Thermo.first_law
-#hyp_survey CFT.Thermo.smarr
-#hyp_survey CFT.FixThermo.maxwell_magnetic
-#hyp_survey CFT.FixThermo.magnetic_action
-#hyp_survey CFT.ThermoAssembly.magnetic_euclidean_action
-#hyp_survey CFT.FixGeo.christoffel_static
-#hyp_survey CFT.FixGeo.static_euler
-#hyp_survey CFT.Thermo.tolman
-#hyp_survey CFT.FixGeo.neck_tolman
-#hyp_survey CFT.TolmanEhrenfest.neck_tolman_temperature_of_conservation
-#hyp_survey CFT.Stat.kms
-#hyp_survey CFT.FixThermo.juttner_to_maxwell
-#hyp_survey CFT.FixThermo.nr_monotone
-#hyp_survey CFT.Thermo.q_coordinate
-#hyp_survey CFT.IXAssembly.ix27_juttner_dominated_limit_and_q_coordinate
-#hyp_survey CFT.Juttner.ix27_headline
-#hyp_survey CFT.Assembly.stefan_boltzmann_integral
-#hyp_survey CFT.Stat.bose_integral
-#hyp_survey CFT.Stat.stefan_boltzmann
-#hyp_survey CFT.Assembly.fdt_coth
-#hyp_survey CFT.FixThermo.kms_weights
-#hyp_survey CFT.FixThermo.fdt_spectral
-#hyp_survey CFT.FixGeo.jacobi_neck
-#hyp_survey CFT.FixGeo.lyapunov_neck
-#hyp_survey CFT.FixThermo.small_branch_preferred
-#hyp_survey CFT.FixThermo.heat_capacity_sign
-#hyp_survey CFT.Second.landau
-#hyp_survey CFT.IXAssembly.ix33_small_branch_preferred_and_stable
-#hyp_survey CFT.IXAssembly.ix33_landau_global_minima
-#hyp_survey CFT.MagneticCanonical.magnetic_action_eq_beta_free_energy
-#hyp_survey CFT.MagneticCanonical.ix33_canonical_and_condensation
-#hyp_survey CFT.PhaseSelection.ix33_headline
-#hyp_survey CFT.FixUnify.noether
-#hyp_survey CFT.FixUnify.cyclic_from_noether
-#hyp_survey CFT.ClaimAssemblyX.cyclic_momentum_conserved
-#hyp_survey CFT.Classical.charge_conservation
-#hyp_survey CFT.Unify.charge_conservation
-#hyp_survey CFT.FixUnify.wkb_2d
-#hyp_survey CFT.FixUnify.neck_eikonal
-#hyp_survey CFT.ClaimAssemblyX.wkb_eikonal_reduction
-#hyp_survey CFT.NeckOptics.x2_full
-#hyp_survey CFT.NeckOptics.wkb_expansion
-#hyp_survey CFT.NeckOptics.wkb_iff
-#hyp_survey CFT.NeckOptics.eikonal_iff_hj
-#hyp_survey CFT.NeckOptics.wave_solves
-#hyp_survey CFT.NeckOptics.exact_waves
-#hyp_survey CFT.NeckOptics.ray_laws
-#hyp_survey CFT.NeckOptics.ray_family
-#hyp_survey CFT.Unify.abelian_gauge_invariance
-#hyp_survey CFT.GaugeConnection.curvature_gaugeTransform
-#hyp_survey CFT.GaugeConnection.curvature_gaugeTransform_smooth
-#hyp_survey CFT.GaugeConnectionSU2LC.gauge_field_connection_su2_levi_civita
-#hyp_survey CFT.GaugeConnectionSU2LC.rho_unit_isSU2
-#hyp_survey CFT.GaugeConnectionSU2LC.curvature_su2_valued
-#hyp_survey CFT.Assembly.cap_first_law_pressure
-#hyp_survey CFT.FixUnify.cap_ms_mass
-#hyp_survey CFT.FixUnify.cap_first_law
-#hyp_survey CFT.Unify.weak_discontinuity_no_mass
-#hyp_survey CFT.FixUnify.witten_Ftr
-#hyp_survey CFT.FixUnify.color_charge_vanishes
-#hyp_survey CFT.ClaimAssemblyX.color_charge_jump_zero
-#hyp_survey CFT.ColorChargeAssembly.color_charge_conserved_at_junction
-#hyp_survey CFT.RR.rr_ms_constraint
-#hyp_survey CFT.RR.rr_closed_total_zero
-#hyp_survey CFT.RR.rr_cap_mass
-#hyp_survey CFT.ClaimAssemblyX.closed_density_total_zero
-#hyp_survey CFT.ClaimAssemblyX.cap_equator_eq_neck_mass
-#hyp_survey CFT.Assembly.x9_common_gaussian_clock
-#hyp_survey CFT.SphereVar.x10b_curvature_headline
-#hyp_survey CFT.SphereVar.x10b_curvature_S9
-#hyp_survey CFT.SphereVar.x10b_headline
-#hyp_survey CFT.SphereVar.x10b_S9
-#hyp_survey CFT.SphereVar.scal_confW
-#hyp_survey CFT.SphereVar.total_scal_confW
-#hyp_survey CFT.SphereVar.round_critical
-#hyp_survey CFT.SphereVar.shape_second_variation
-#hyp_survey CFT.SphereVar.shape_second_variation_normalized
-#hyp_survey CFT.SphereVar.totAct_rot
-#hyp_survey CFT.SphereVar.shapeB_invariant
-#hyp_survey CFT.SphereVar.so_invariant_form
-#hyp_survey CFT.SphereVar.Harm.eigen
-#hyp_survey CFT.SphereVar.harm2_iff
-#hyp_survey CFT.SphereVar.finrank_harm2_ten
-#hyp_survey CFT.OS.os_yamabe_factor
-#hyp_survey CFT.OS.os_yamabe_l1
-#hyp_survey CFT.OS.os_yamabe_l2
-#hyp_survey CFT.OS.os_shape_S9
-#hyp_survey CFT.ID.id_yamabe_k0
-#hyp_survey CFT.ClaimAssemblyX10B13.yamabe_coefficient_sign_classification
-#hyp_survey CFT.RR.rr_mode1
-#hyp_survey CFT.RR.rr_eta_integrability
-#hyp_survey CFT.RR.rr_cos_mode_excluded
-#hyp_survey CFT.OQ.oq_osc_unique
-#hyp_survey CFT.OQ.oq_osc_solution
-#hyp_survey CFT.OQ.oq_fc_over_sin
-#hyp_survey CFT.ClaimAssemblyX10B13.cap_linear_integrability_chi_ode
-#hyp_survey CFT.CapLinear.eymRes_deriv
-#hyp_survey CFT.CapLinear.equations_of_linear
-#hyp_survey CFT.CapLinear.cap_linear_rigidity
-#hyp_survey CFT.CapLinear.x11_headline
-#hyp_survey CFT.OL.ol_ym_energy
-#hyp_survey CFT.OL.ol_sphaleron_rate
-#hyp_survey CFT.OL.ol_geometry_rigid
-#hyp_survey CFT.UniformYM.sphaleron_linearization_coefficient
-#hyp_survey CFT.UniformYM.sphaleron_linearized_solution
-#hyp_survey CFT.UniformEYM.x11b_headline
-#hyp_survey CFT.UniformEYM.uniform_eym_iff
-#hyp_survey CFT.UniformEYM.cap_uniform
-#hyp_survey CFT.UniformEYM.barrier_top
-#hyp_survey CFT.UniformEYM.growth_bounds
-#hyp_survey CFT.Assembly.os_backreaction_deriv_ne
-#hyp_survey CFT.OS.os_area_linear
-#hyp_survey CFT.OS.os_Q_eq
-#hyp_survey CFT.OS.os_backreaction
-#hyp_survey CFT.OS.os_backreaction_ne
-#hyp_survey CFT.BridgeTwist.gauge_singlet
-#hyp_survey CFT.BridgeTwist.eps_xsT
-#hyp_survey CFT.BridgeTwist.xs_sq
-#hyp_survey CFT.BridgeTwist.pole_singlet
-#hyp_survey CFT.BridgeTwist.conformal_transfer
-#hyp_survey CFT.BridgeTwist.twist_cancel
-#hyp_survey CFT.BridgeTwist.system_reduce
-#hyp_survey CFT.BridgeTwist.localization
-#hyp_survey CFT.ClaimAssemblyX10B13.twist_zero_mode_residual_localization
-#hyp_survey CFT.TwistDirac.x12_headline
-#hyp_survey CFT.TwistDirac.twist_dirac_singlet
-#hyp_survey CFT.TwistDirac.yukawa_zero_iff
-#hyp_survey CFT.TwistDirac.twist_zero_modes_iff
-#hyp_survey CFT.TwistDirac.twist_cap_localization
-#hyp_survey CFT.TwistDirac.Dumbbell.dumbbell_zero_modes
-#hyp_survey CFT.AlphaI.chi_deriv
-#hyp_survey CFT.BridgeTwist.chi_deriv
-#hyp_survey CFT.BridgeThermal.dilaton_invariant
-#hyp_survey CFT.BridgeThermal.dilaton_grad
-#hyp_survey CFT.BridgeThermal.xi_norm
-#hyp_survey CFT.BridgeThermal.accel_formula
-#hyp_survey CFT.BridgeThermal.accel_identity
-#hyp_survey CFT.BridgeThermal.deser_levin
-#hyp_survey CFT.BridgeThermal.three_classes
-#hyp_survey CFT.BridgeThermal.rindler_lapse
-#hyp_survey CFT.BridgeThermal.unit_observer
-#hyp_survey CFT.BridgeThermal.junction_tan
-#hyp_survey CFT.ClaimAssemblyX10B13.neck_temperature_acceleration_classification
-#hyp_survey CFT.RootJunction.curvature_jump
-#hyp_survey CFT.RootJunction.stress_jump
-#hyp_survey CFT.RootJunction.hamC_quadratic
-#hyp_survey CFT.RootJunction.junction_two_values
-#hyp_survey CFT.RootJunction.no_C2_junction
-#hyp_survey CFT.StrongClaimRange.x14_headline_assembly
+theorem nv_ReducedNeckAssembly_alpha_iff_el_coefficients_vanish : hyp% CFT.ReducedNeckAssembly.alpha_iff_el_coefficients_vanish := by nonvac
+
+theorem nv_SmoothBridge_first_variation_smooth : hyp% CFT.SmoothBridge.first_variation_smooth := by nonvac
+
+theorem nv_S2_first_variation : hyp% CFT.S2.first_variation := by nonvac
+
+theorem nv_Maxwell_first_variation : hyp% CFT.Maxwell.first_variation := by nonvac
+
+theorem nv_Classical_first_variation : hyp% CFT.Classical.first_variation := by nonvac
+
+theorem nv_Classical_gauss : hyp% CFT.Classical.gauss := by nonvac
+
+theorem nv_Classical_ampere : hyp% CFT.Classical.ampere := by nonvac
+
+theorem nv_Classical_bianchi_div : hyp% CFT.Classical.bianchi_div := by nonvac
+
+theorem nv_Classical_faraday : hyp% CFT.Classical.faraday := by nonvac
+
+theorem nv_IXYM_ym_first_variation : hyp% CFT.IXYM.ym_first_variation := by nonvac
+
+theorem nv_IXYM_u1_projection : hyp% CFT.IXYM.u1_projection := by nonvac
+
+theorem nv_StrongClaimRange_ix5_headline_assembly : hyp% CFT.StrongClaimRange.ix5_headline_assembly := by nonvac
+
+theorem nv_Juttner_gauss_integral : hyp% CFT.Juttner.gauss_integral := by nonvac
+
+theorem nv_Classical_gauss_integral : hyp% CFT.Classical.gauss_integral := by nonvac
+
+theorem nv_Reinforce_stress_conserved : hyp% CFT.Reinforce.stress_conserved := by nonvac
+
+theorem nv_Classical_stress_divergence : hyp% CFT.Classical.stress_divergence := by nonvac
+
+theorem nv_Classical_dust_lorentz : hyp% CFT.Classical.dust_lorentz := by nonvac
+
+theorem nv_Classical_particle_el : hyp% CFT.Classical.particle_el := by nonvac
+
+theorem nv_Classical_hamilton : hyp% CFT.Classical.hamilton := by nonvac
+
+theorem nv_SelfDual_mass_shell : hyp% CFT.SelfDual.mass_shell := by nonvac
+
+theorem nv_IX10Reduction_angle_integral_const_density : hyp% CFT.IX10Reduction.angle_integral_const_density := by nonvac
+
+theorem nv_JT_neck_metric_curvature : hyp% CFT.JT.neck_metric_curvature := by nonvac
+
+theorem nv_FixGeo_neck_einstein : hyp% CFT.FixGeo.neck_einstein := by nonvac
+
+theorem nv_ReducedNeckAssembly_neck_exact_iff : hyp% CFT.ReducedNeckAssembly.neck_exact_iff := by nonvac
+
+theorem nv_Bridge_neck_exact : hyp% CFT.Bridge.neck_exact := by nonvac
+
+theorem nv_JT_jt_expansion : hyp% CFT.JT.jt_expansion := by nonvac
+
+theorem nv_JT_jt_kinetic : hyp% CFT.JT.jt_kinetic := by nonvac
+
+theorem nv_ThermoAssembly_ground_entropy_nonempty : hyp% CFT.ThermoAssembly.ground_entropy_nonempty := by nonvac
+
+theorem nv_JT_delta_roots : hyp% CFT.JT.delta_roots := by nonvac
+
+theorem nv_JT_neck_mode_below_BF : hyp% CFT.JT.neck_mode_below_BF := by nonvac
+
+theorem nv_IXAssembly_ix15_neck_mode_dimension_characterization : hyp% CFT.IXAssembly.ix15_neck_mode_dimension_characterization := by nonvac
+
+theorem nv_SmoothBridge_helicity_balance_smooth : hyp% CFT.SmoothBridge.helicity_balance_smooth := by nonvac
+
+theorem nv_Fluid_helicity_balance : hyp% CFT.Fluid.helicity_balance := by nonvac
+
+theorem nv_Thermo_conical_period : hyp% CFT.Thermo.conical_period := by nonvac
+
+theorem nv_Thermo_rn_slope : hyp% CFT.Thermo.rn_slope := by nonvac
+
+theorem nv_ThermoAssembly_hawking_temperature_conical : hyp% CFT.ThermoAssembly.hawking_temperature_conical := by nonvac
+
+theorem nv_ThermoAssembly_rn_hawking_temperature : hyp% CFT.ThermoAssembly.rn_hawking_temperature := by nonvac
+
+theorem nv_ThermoAssembly_rn_extremal_temperature_zero : hyp% CFT.ThermoAssembly.rn_extremal_temperature_zero := by nonvac
+
+theorem nv_Thermo_euclid_neck_curvature : hyp% CFT.Thermo.euclid_neck_curvature := by nonvac
+
+theorem nv_EuclideanNeck_euclidean_neck_gauss_curvature : hyp% CFT.EuclideanNeck.euclidean_neck_gauss_curvature := by nonvac
+
+theorem nv_Assembly_rn_first_law_smarr_extremal : hyp% CFT.Assembly.rn_first_law_smarr_extremal := by nonvac
+
+theorem nv_Thermo_first_law : hyp% CFT.Thermo.first_law := by nonvac
+
+theorem nv_Thermo_smarr : hyp% CFT.Thermo.smarr := by nonvac
+
+theorem nv_FixThermo_maxwell_magnetic : hyp% CFT.FixThermo.maxwell_magnetic := by nonvac
+
+theorem nv_FixGeo_christoffel_static : hyp% CFT.FixGeo.christoffel_static := by nonvac
+
+theorem nv_FixGeo_static_euler : hyp% CFT.FixGeo.static_euler := by nonvac
+
+theorem nv_FixGeo_neck_tolman : hyp% CFT.FixGeo.neck_tolman := by nonvac
+
+theorem nv_Stat_kms : hyp% CFT.Stat.kms := by nonvac
+
+theorem nv_FixThermo_juttner_to_maxwell : hyp% CFT.FixThermo.juttner_to_maxwell := by nonvac
+
+theorem nv_FixThermo_nr_monotone : hyp% CFT.FixThermo.nr_monotone := by nonvac
+
+theorem nv_Thermo_q_coordinate : hyp% CFT.Thermo.q_coordinate := by nonvac
+
+theorem nv_IXAssembly_ix27_juttner_dominated_limit_and_q_coordinate : hyp% CFT.IXAssembly.ix27_juttner_dominated_limit_and_q_coordinate := by nonvac
+
+theorem nv_Assembly_stefan_boltzmann_integral : hyp% CFT.Assembly.stefan_boltzmann_integral := by nonvac
+
+theorem nv_Stat_bose_integral : hyp% CFT.Stat.bose_integral := by nonvac
+
+theorem nv_Stat_stefan_boltzmann : hyp% CFT.Stat.stefan_boltzmann := by nonvac
+
+theorem nv_FixThermo_kms_weights : hyp% CFT.FixThermo.kms_weights := by nonvac
+
+theorem nv_FixThermo_fdt_spectral : hyp% CFT.FixThermo.fdt_spectral := by nonvac
+
+theorem nv_FixGeo_jacobi_neck : hyp% CFT.FixGeo.jacobi_neck := by nonvac
+
+theorem nv_FixGeo_lyapunov_neck : hyp% CFT.FixGeo.lyapunov_neck := by nonvac
+
+theorem nv_FixThermo_heat_capacity_sign : hyp% CFT.FixThermo.heat_capacity_sign := by nonvac
+
+theorem nv_Second_landau : hyp% CFT.Second.landau := by nonvac
+
+theorem nv_IXAssembly_ix33_landau_global_minima : hyp% CFT.IXAssembly.ix33_landau_global_minima := by nonvac
+
+theorem nv_FixUnify_noether : hyp% CFT.FixUnify.noether := by nonvac
+
+theorem nv_FixUnify_cyclic_from_noether : hyp% CFT.FixUnify.cyclic_from_noether := by nonvac
+
+theorem nv_ClaimAssemblyX_cyclic_momentum_conserved : hyp% CFT.ClaimAssemblyX.cyclic_momentum_conserved := by nonvac
+
+theorem nv_Unify_charge_conservation : hyp% CFT.Unify.charge_conservation := by nonvac
+
+theorem nv_FixUnify_wkb_2d : hyp% CFT.FixUnify.wkb_2d := by nonvac
+
+theorem nv_FixUnify_neck_eikonal : hyp% CFT.FixUnify.neck_eikonal := by nonvac
+
+theorem nv_ClaimAssemblyX_wkb_eikonal_reduction : hyp% CFT.ClaimAssemblyX.wkb_eikonal_reduction := by nonvac
+
+theorem nv_NeckOptics_eikonal_iff_hj : hyp% CFT.NeckOptics.eikonal_iff_hj := by nonvac
+
+theorem nv_Unify_abelian_gauge_invariance : hyp% CFT.Unify.abelian_gauge_invariance := by nonvac
+
+theorem nv_GaugeConnection_curvature_gaugeTransform : hyp% CFT.GaugeConnection.curvature_gaugeTransform := by nonvac
+
+theorem nv_GaugeConnection_curvature_gaugeTransform_smooth : hyp% CFT.GaugeConnection.curvature_gaugeTransform_smooth := by nonvac
+
+theorem nv_GaugeConnectionSU2LC_rho_unit_isSU2 : hyp% CFT.GaugeConnectionSU2LC.rho_unit_isSU2 := by nonvac
+
+theorem nv_Assembly_cap_first_law_pressure : hyp% CFT.Assembly.cap_first_law_pressure := by nonvac
+
+theorem nv_FixUnify_cap_first_law : hyp% CFT.FixUnify.cap_first_law := by nonvac
+
+theorem nv_Unify_weak_discontinuity_no_mass : hyp% CFT.Unify.weak_discontinuity_no_mass := by nonvac
+
+theorem nv_RR_rr_closed_total_zero : hyp% CFT.RR.rr_closed_total_zero := by nonvac
+
+theorem nv_RR_rr_cap_mass : hyp% CFT.RR.rr_cap_mass := by nonvac
+
+theorem nv_ClaimAssemblyX_cap_equator_eq_neck_mass : hyp% CFT.ClaimAssemblyX.cap_equator_eq_neck_mass := by nonvac
+
+theorem nv_SphereVar_totAct_rot : hyp% CFT.SphereVar.totAct_rot := by nonvac
+
+theorem nv_SphereVar_harm2_iff : hyp% CFT.SphereVar.harm2_iff := by nonvac
+
+theorem nv_SphereVar_finrank_harm2_ten : hyp% CFT.SphereVar.finrank_harm2_ten := by nonvac
+
+theorem nv_OS_os_yamabe_factor : hyp% CFT.OS.os_yamabe_factor := by nonvac
+
+theorem nv_OS_os_yamabe_l1 : hyp% CFT.OS.os_yamabe_l1 := by nonvac
+
+theorem nv_OS_os_yamabe_l2 : hyp% CFT.OS.os_yamabe_l2 := by nonvac
+
+theorem nv_OS_os_shape_S9 : hyp% CFT.OS.os_shape_S9 := by nonvac
+
+theorem nv_ID_id_yamabe_k0 : hyp% CFT.ID.id_yamabe_k0 := by nonvac
+
+theorem nv_ClaimAssemblyX10B13_yamabe_coefficient_sign_classification : hyp% CFT.ClaimAssemblyX10B13.yamabe_coefficient_sign_classification := by nonvac
+
+theorem nv_RR_rr_mode1 : hyp% CFT.RR.rr_mode1 := by nonvac
+
+theorem nv_RR_rr_eta_integrability : hyp% CFT.RR.rr_eta_integrability := by nonvac
+
+theorem nv_OQ_oq_osc_solution : hyp% CFT.OQ.oq_osc_solution := by nonvac
+
+theorem nv_CapLinear_cap_linear_rigidity : hyp% CFT.CapLinear.cap_linear_rigidity := by nonvac
+
+theorem nv_OL_ol_ym_energy : hyp% CFT.OL.ol_ym_energy := by nonvac
+
+theorem nv_OL_ol_sphaleron_rate : hyp% CFT.OL.ol_sphaleron_rate := by nonvac
+
+theorem nv_OL_ol_geometry_rigid : hyp% CFT.OL.ol_geometry_rigid := by nonvac
+
+theorem nv_UniformYM_sphaleron_linearization_coefficient : hyp% CFT.UniformYM.sphaleron_linearization_coefficient := by nonvac
+
+theorem nv_UniformYM_sphaleron_linearized_solution : hyp% CFT.UniformYM.sphaleron_linearized_solution := by nonvac
+
+theorem nv_UniformEYM_x11b_headline : hyp% CFT.UniformEYM.x11b_headline := by nonvac
+
+theorem nv_UniformEYM_uniform_eym_iff : hyp% CFT.UniformEYM.uniform_eym_iff := by nonvac
+
+theorem nv_UniformEYM_cap_uniform : hyp% CFT.UniformEYM.cap_uniform := by nonvac
+
+theorem nv_UniformEYM_barrier_top : hyp% CFT.UniformEYM.barrier_top := by nonvac
+
+theorem nv_UniformEYM_growth_bounds : hyp% CFT.UniformEYM.growth_bounds := by nonvac
+
+theorem nv_Assembly_os_backreaction_deriv_ne : hyp% CFT.Assembly.os_backreaction_deriv_ne := by nonvac
+
+theorem nv_OS_os_area_linear : hyp% CFT.OS.os_area_linear := by nonvac
+
+theorem nv_OS_os_Q_eq : hyp% CFT.OS.os_Q_eq := by nonvac
+
+theorem nv_OS_os_backreaction : hyp% CFT.OS.os_backreaction := by nonvac
+
+theorem nv_OS_os_backreaction_ne : hyp% CFT.OS.os_backreaction_ne := by nonvac
+
+theorem nv_BridgeTwist_gauge_singlet : hyp% CFT.BridgeTwist.gauge_singlet := by nonvac
+
+theorem nv_BridgeTwist_eps_xsT : hyp% CFT.BridgeTwist.eps_xsT := by nonvac
+
+theorem nv_BridgeTwist_xs_sq : hyp% CFT.BridgeTwist.xs_sq := by nonvac
+
+theorem nv_BridgeTwist_pole_singlet : hyp% CFT.BridgeTwist.pole_singlet := by nonvac
+
+theorem nv_BridgeTwist_conformal_transfer : hyp% CFT.BridgeTwist.conformal_transfer := by nonvac
+
+theorem nv_BridgeTwist_twist_cancel : hyp% CFT.BridgeTwist.twist_cancel := by nonvac
+
+theorem nv_BridgeTwist_system_reduce : hyp% CFT.BridgeTwist.system_reduce := by nonvac
+
+theorem nv_BridgeTwist_localization : hyp% CFT.BridgeTwist.localization := by nonvac
+
+theorem nv_ClaimAssemblyX10B13_twist_zero_mode_residual_localization : hyp% CFT.ClaimAssemblyX10B13.twist_zero_mode_residual_localization := by nonvac
+
+theorem nv_AlphaI_chi_deriv : hyp% CFT.AlphaI.chi_deriv := by nonvac
+
+theorem nv_BridgeThermal_dilaton_invariant : hyp% CFT.BridgeThermal.dilaton_invariant := by nonvac
+
+theorem nv_BridgeThermal_dilaton_grad : hyp% CFT.BridgeThermal.dilaton_grad := by nonvac
+
+theorem nv_BridgeThermal_xi_norm : hyp% CFT.BridgeThermal.xi_norm := by nonvac
+
+theorem nv_BridgeThermal_accel_identity : hyp% CFT.BridgeThermal.accel_identity := by nonvac
+
+theorem nv_BridgeThermal_three_classes : hyp% CFT.BridgeThermal.three_classes := by nonvac
+
+theorem nv_BridgeThermal_rindler_lapse : hyp% CFT.BridgeThermal.rindler_lapse := by nonvac
+
+theorem nv_BridgeThermal_unit_observer : hyp% CFT.BridgeThermal.unit_observer := by nonvac
+
+theorem nv_RootJunction_curvature_jump : hyp% CFT.RootJunction.curvature_jump := by nonvac
+
+theorem nv_RootJunction_stress_jump : hyp% CFT.RootJunction.stress_jump := by nonvac
+
+theorem nv_RootJunction_hamC_quadratic : hyp% CFT.RootJunction.hamC_quadratic := by nonvac
+
+theorem nv_RootJunction_junction_two_values : hyp% CFT.RootJunction.junction_two_values := by nonvac
 
 end CFT.NonemptyC

@@ -1,120 +1,95 @@
 import CFT.Foundations.ClaimAssembly
 import CFT.Foundations.ClaimReinforcement
 import CFT.Foundations.HypothesisType
-import CFT.Quantum.EllipsoidGaussEquation
-import CFT.Quantum.EllipsoidMasslessModes
 import CFT.Quantum.MonopoleDiracGauge
-import CFT.Quantum.MonopoleZeroModeComplete
-import CFT.Quantum.MonopoleZeroModeHeadline
 import CFT.Quantum.MonopoleZeroModes
 import CFT.Quantum.NeckWDWReducedPhase
-import CFT.Quantum.OddDiracIndexMonopoleZeroMode
 import CFT.Quantum.SpinCurvatureS3
-import CFT.Quantum.WDWTwoBranches
 import CFT.Quantum.ZeroModeL2Condition
 import CFT.Spherical.GoursatEvolutionConstraints
-import CFT.Spherical.NoKillingSpinorAssembly
 import CFT.Spherical.NoKillingSpinorCap
 import CFT.Spherical.SliceGlobalPhases
-import CFT.Spherical.UltrastaticSphereNoGo
-import CFT.Spherical.UltrastaticSphereSmooth
 import CFT.Unification.BridgeTwistDirac
 import CFT.Unification.ClaimAssemblyVIIVIII
 import CFT.Unification.EllipsoidSymmetryAlgebra
 import CFT.Unification.EllipsoidSymmetryExp
 import CFT.Unification.GaugeStandardEmbedding
-import CFT.Unification.HyperchargeCommutantAssembly
-import CFT.Unification.HyperchargeObstructionAssembly
 import CFT.Unification.MagneticChargeQuantizationAssembly
 import CFT.Unification.MonopoleBundleChern
 import CFT.Unification.MonopoleDiracGenerations
 import CFT.Unification.N1ObstructionBreaking
-import CFT.Unification.PatiSalamChargeUnique
 import CFT.Unification.PatiSalamGeneration
 import CFT.Unification.S9ToPatiSalam
-import CFT.Unification.SpinorPatiSalamDecomposition
 import CFT.Unification.SpinorSixteen
 import CFT.Unification.StringAttractorDilaton
 import CFT.Unification.WZWLevelObstruction
 
 /-!
-# 台帳の「完」の定理の仮定をみたす例（VI〜VIII）
+# 台帳の「完」の定理の仮定をみたす例（VI〜VIII、簡単な値で済むもの）
 -/
 
 namespace CFT.NonemptyB
 
-set_option format.width 100000
-set_option maxHeartbeats 40000
+theorem nv_AlphaVI_s3_not_ultrastatic : hyp% CFT.AlphaVI.s3_not_ultrastatic := by nonvac
 
-#hyp_survey CFT.VIStatic.static_S3_YM_impossible
-#hyp_survey CFT.AlphaVI.s3_not_ultrastatic
-#hyp_survey CFT.SmoothBridge.static_S3_YM_impossible_smooth
-#hyp_survey CFT.WKB2.wdw_exact_of
-#hyp_survey CFT.WKB2.wdw_exact_neg
-#hyp_survey CFT.WKB2.wdw_exact_LB
-#hyp_survey CFT.WKB2.wdw_exact_LB_neg
-#hyp_survey CFT.Bundle.dirac_quantization
-#hyp_survey CFT.Bundle.chern_eq_two_q
-#hyp_survey CFT.MagneticChargeAssembly.magnetic_charge_quantization
-#hyp_survey CFT.N1.center_pure_trivial
-#hyp_survey CFT.N1.no_mixing
-#hyp_survey CFT.HyperchargeObstructionAssembly.hypercharge_left_obstruction
-#hyp_survey CFT.HyperchargeCommutantAssembly.hypercharge_obstruction_so4
-#hyp_survey CFT.OddIndexMonopole.vii6_odd_dirac_index_zero
-#hyp_survey CFT.Reinforce.index_eq_zero_finrank
-#hyp_survey CFT.AlphaVII.monopole_zero_modes
-#hyp_survey CFT.ZeroModeL2.zero_mode_L2
-#hyp_survey CFT.AssemblyVIIVIII.zero_modes_integer_charge
-#hyp_survey CFT.AssemblyVIIVIII.zero_modes_half_charge
-#hyp_survey CFT.AssemblyVIIVIII.zero_mode_other_not_L2
-#hyp_survey CFT.MonopoleDirac.vii7_headline
-#hyp_survey CFT.MonopoleDirac.zeroModes_eq_span
-#hyp_survey CFT.MonopoleDirac.vii7_modes_regular
-#hyp_survey CFT.MonopoleDirac.flux_monopole
-#hyp_survey CFT.AlphaCompleteD.zero_mode
-#hyp_survey CFT.BridgeTwist.zero_mode
-#hyp_survey CFT.SO10.ellipsoid_breaks
-#hyp_survey CFT.SO10.spinor16_charges
-#hyp_survey CFT.N1.charges_leptons
-#hyp_survey CFT.AssemblyVIIVIII.ellipsoid_cross_block_zero
-#hyp_survey CFT.PatiSalamGeneration.vii8_headline
-#hyp_survey CFT.PatiSalamGeneration.charge_generator_unique
-#hyp_survey CFT.PatiSalamGeneration.charge_table_qn
-#hyp_survey CFT.PatiSalamGeneration.color_centralizer
-#hyp_survey CFT.PatiSalamGeneration.BL_unique
-#hyp_survey CFT.PatiSalamGeneration.color_action
-#hyp_survey CFT.EllipsoidSymmetry.sphere_isometry_iff
-#hyp_survey CFT.EllipsoidSymmetry.ellipsoid_symmetry_SO
-#hyp_survey CFT.EllipsoidSymmetry.mem_stab_iff_exp
-#hyp_survey CFT.Spinor16.isClifford_G
-#hyp_survey CFT.Spinor16.weight_spaces
-#hyp_survey CFT.SpinorPatiSalam.intertwine
-#hyp_survey CFT.FixGauge.scal_pos_of_convex
-#hyp_survey CFT.FixGauge.ellipsoid_II_pos
-#hyp_survey CFT.FixGauge.no_massless_internal
-#hyp_survey CFT.AssemblyVIIVIII.convex_no_massless_internal
-#hyp_survey CFT.EllipsoidDirac.vii8c_headline
-#hyp_survey CFT.EllipsoidDirac.vii8c_S9
-#hyp_survey CFT.EllipsoidDirac.lichnerowicz_bochner
-#hyp_survey CFT.EllipsoidDirac.gauss_equation
-#hyp_survey CFT.EllipsoidDirac.scal_eq
-#hyp_survey CFT.Assembly.twist_charge_unique_zero_mode
-#hyp_survey CFT.FixGauge.twist_charge
-#hyp_survey CFT.FixGauge.twist_zero_mode
-#hyp_survey CFT.SpinCurvature.spin_curvature
-#hyp_survey CFT.FixGauge.spin_curvature
-#hyp_survey CFT.StringAttractor.string_attractor
-#hyp_survey CFT.StringAttractor.no_attractor_magnetic
-#hyp_survey CFT.StringAttractor.veff_min
-#hyp_survey CFT.AssemblyVIIVIII.attractor_entropy_veff
-#hyp_survey CFT.Z38.ell_witten
-#hyp_survey CFT.Z38.wzw_level
-#hyp_survey CFT.AssemblyVIIVIII.witten_wzw_level_quarter
-#hyp_survey CFT.Z44Cap.no_killing_spinor_cap
-#hyp_survey CFT.FixGeo.cap_unique_local
-#hyp_survey CFT.FixGeo.no_killing_spinor_local
-#hyp_survey CFT.NoKillingSpinorAssembly.no_killing_spinor_cap_assembly
-#hyp_survey CFT.S5.cap_unique
-#hyp_survey CFT.Z44Cap.cap_unique
+theorem nv_Bundle_dirac_quantization : hyp% CFT.Bundle.dirac_quantization := by nonvac
+
+theorem nv_Bundle_chern_eq_two_q : hyp% CFT.Bundle.chern_eq_two_q := by nonvac
+
+theorem nv_MagneticChargeAssembly_magnetic_charge_quantization : hyp% CFT.MagneticChargeAssembly.magnetic_charge_quantization := by nonvac
+
+theorem nv_N1_no_mixing : hyp% CFT.N1.no_mixing := by nonvac
+
+theorem nv_Reinforce_index_eq_zero_finrank : hyp% CFT.Reinforce.index_eq_zero_finrank := by nonvac
+
+theorem nv_AlphaVII_monopole_zero_modes : hyp% CFT.AlphaVII.monopole_zero_modes := by nonvac
+
+theorem nv_ZeroModeL2_zero_mode_L2 : hyp% CFT.ZeroModeL2.zero_mode_L2 := by nonvac
+
+theorem nv_AssemblyVIIVIII_zero_modes_half_charge : hyp% CFT.AssemblyVIIVIII.zero_modes_half_charge := by nonvac
+
+theorem nv_AssemblyVIIVIII_zero_mode_other_not_L2 : hyp% CFT.AssemblyVIIVIII.zero_mode_other_not_L2 := by nonvac
+
+theorem nv_MonopoleDirac_flux_monopole : hyp% CFT.MonopoleDirac.flux_monopole := by nonvac
+
+theorem nv_AlphaCompleteD_zero_mode : hyp% CFT.AlphaCompleteD.zero_mode := by nonvac
+
+theorem nv_BridgeTwist_zero_mode : hyp% CFT.BridgeTwist.zero_mode := by nonvac
+
+theorem nv_SO10_spinor16_charges : hyp% CFT.SO10.spinor16_charges := by nonvac
+
+theorem nv_N1_charges_leptons : hyp% CFT.N1.charges_leptons := by nonvac
+
+theorem nv_PatiSalamGeneration_charge_table_qn : hyp% CFT.PatiSalamGeneration.charge_table_qn := by nonvac
+
+theorem nv_PatiSalamGeneration_color_action : hyp% CFT.PatiSalamGeneration.color_action := by nonvac
+
+theorem nv_EllipsoidSymmetry_ellipsoid_symmetry_SO : hyp% CFT.EllipsoidSymmetry.ellipsoid_symmetry_SO := by nonvac
+
+theorem nv_EllipsoidSymmetry_mem_stab_iff_exp : hyp% CFT.EllipsoidSymmetry.mem_stab_iff_exp := by nonvac
+
+theorem nv_Spinor16_isClifford_G : hyp% CFT.Spinor16.isClifford_G := by nonvac
+
+theorem nv_Assembly_twist_charge_unique_zero_mode : hyp% CFT.Assembly.twist_charge_unique_zero_mode := by nonvac
+
+theorem nv_FixGauge_twist_charge : hyp% CFT.FixGauge.twist_charge := by nonvac
+
+theorem nv_FixGauge_twist_zero_mode : hyp% CFT.FixGauge.twist_zero_mode := by nonvac
+
+theorem nv_SpinCurvature_spin_curvature : hyp% CFT.SpinCurvature.spin_curvature := by nonvac
+
+theorem nv_FixGauge_spin_curvature : hyp% CFT.FixGauge.spin_curvature := by nonvac
+
+theorem nv_StringAttractor_veff_min : hyp% CFT.StringAttractor.veff_min := by nonvac
+
+theorem nv_Z38_ell_witten : hyp% CFT.Z38.ell_witten := by nonvac
+
+theorem nv_Z38_wzw_level : hyp% CFT.Z38.wzw_level := by nonvac
+
+theorem nv_FixGeo_cap_unique_local : hyp% CFT.FixGeo.cap_unique_local := by nonvac
+
+theorem nv_S5_cap_unique : hyp% CFT.S5.cap_unique := by nonvac
+
+theorem nv_Z44Cap_cap_unique : hyp% CFT.Z44Cap.cap_unique := by nonvac
 
 end CFT.NonemptyB
