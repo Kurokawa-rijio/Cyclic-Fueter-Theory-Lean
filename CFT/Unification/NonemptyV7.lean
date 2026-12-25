@@ -45,11 +45,10 @@ theorem root_ex : ∃ a x : ℝ, a ≠ 0 ∧ CFT.CapStress.gam 1 1 1 0 0 * x ^ 2
   have h1 := h.2.1
   have hp := pi_gt_three
   have e : CFT.CapStress.al 1 0 0 = 1 := by norm_num [CFT.CapStress.al]
-  have h2 : 1 * 1 * (1 / 360) / π ≤ 1 := by
-    rw [div_le_iff₀ (by linarith)]
+  have h2 : CFT.CapStress.gam 1 1 1 0 0 ≤ 1 := by
+    rw [h1, e, div_le_iff₀ (by linarith)]
     linarith
-  rw [← e, ← h1] at h2
-  refine ⟨√(CFT.CapStress.gam 1 1 1 0 0 + 1), 1, (Real.sqrt_pos.mpr (by linarith)).ne', ?_, le_refl _, by rw [e] at h2; linarith⟩
+  refine ⟨√(CFT.CapStress.gam 1 1 1 0 0 + 1), 1, (Real.sqrt_pos.mpr (by linarith)).ne', ?_, le_refl _, by linarith⟩
   rw [Real.sq_sqrt (by linarith)]
   ring
 
