@@ -128,7 +128,8 @@ def propTac : TermElabM Syntax :=
     | (show _ ∧ _ ∧ _; refine ⟨?_, ?_, ?_⟩ <;> norm_num [one_lt_pi, half_lt_pi]; done)
     | (refine ⟨?_, ?_⟩ <;> intros <;> norm_num; done)
     | (intros; ext <;> simp; done)
-    | (simp [Matrix.trace, Matrix.det_fin_two]; done))
+    | (simp [Matrix.trace, Matrix.det_fin_two]; done)
+    | fail "no proof")
 
 /-- 一つのタクティクで閉じる。閉じなければ失敗する -/
 def close (g : MVarId) (tac : Syntax) : TacticM Unit := do
