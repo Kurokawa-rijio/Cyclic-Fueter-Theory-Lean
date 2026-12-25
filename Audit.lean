@@ -1056,6 +1056,7 @@ import CFT.Unification.NonemptyA
 import CFT.Unification.NonemptyB
 import CFT.Unification.NonemptyC
 import CFT.Unification.NonemptyD
+import CFT.Unification.NonemptyHandA
 import CFT.Unification.NonemptyHeadlines
 import CFT.Unification.NonemptyRestA
 import CFT.Unification.NonemptyRestB
@@ -16373,6 +16374,80 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonemptyD.nv_SC_sc_temperature
 #print axioms CFT.NonemptyD.nv_ClaimAssemblyXV19_xv28_temperature_iff
 #print axioms CFT.NonemptyD.nv_XV28Assembly_xv28_smooth_period_unique
+#print axioms CFT.NonemptyHandA.szz
+#print axioms CFT.NonemptyHandA.sxx
+#print axioms CFT.NonemptyHandA.szx
+#print axioms CFT.NonemptyHandA.sxz
+#print axioms CFT.NonemptyHandA.bb
+#print axioms CFT.NonemptyHandA.b11
+#print axioms CFT.NonemptyHandA.b22
+#print axioms CFT.NonemptyHandA.b33
+#print axioms CFT.NonemptyHandA.b1b
+#print axioms CFT.NonemptyHandA.b2b
+#print axioms CFT.NonemptyHandA.b3b
+#print axioms CFT.NonemptyHandA.b21
+#print axioms CFT.NonemptyHandA.b31
+#print axioms CFT.NonemptyHandA.b32
+#print axioms CFT.NonemptyHandA.nr1
+#print axioms CFT.NonemptyHandA.bdd1
+#print axioms CFT.NonemptyHandA.maxDom0
+#print axioms CFT.NonemptyHandA.isSol0
+#print axioms CFT.NonemptyHandA.nv_HeadlineAssemblyI234_i3_rho_su2_lorentz_real_structures
+#print axioms CFT.NonemptyHandA.nv_TwoFaces_two_faces
+#print axioms CFT.NonemptyHandA.nv_G1_g1_tau1_fixed_det
+#print axioms CFT.NonemptyHandA.nv_G1_g1_tau2_fixed_lorentz
+#print axioms CFT.NonemptyHandA.nv_HeadlineAssemblyI234_i4_dirac_projector_quantum_metric
+#print axioms CFT.NonemptyHandA.nv_AlphaI_qD_unit
+#print axioms CFT.NonemptyHandA.nv_AlphaI_AW_berry_not_gauge_wigner
+#print axioms CFT.NonemptyHandA.nv_BerryWignerJet_wigner_curvature_jet
+#print axioms CFT.NonemptyHandA.nv_BerryWignerJet_berry_curvature_jet
+#print axioms CFT.NonemptyHandA.nv_AlphaCompleteC2_bps
+#print axioms CFT.NonemptyHandA.nv_AlphaCompleteC2_bps_closed
+#print axioms CFT.NonemptyHandA.nv_ActionUniq_spin_unique
+#print axioms CFT.NonemptyHandA.nv_Action_lambda_zero
+#print axioms CFT.NonemptyHandA.nv_EYM_phase_form
+#print axioms CFT.NonemptyHandA.nv_Diagonal_diagonal_class_degenerate
+#print axioms CFT.NonemptyHandA.nv_Diagonal_flow_s1
+#print axioms CFT.NonemptyHandA.nv_Z5_static_classification
+#print axioms CFT.NonemptyHandA.nv_Z5_static_W_trichotomy
+#print axioms CFT.NonemptyHandA.nv_Z5_const_of_discrete
+#print axioms CFT.NonemptyHandA.nv_Z5_flow_E0
+#print axioms CFT.NonemptyHandA.nv_RJ_rj_color_dumbbell
+#print axioms CFT.NonemptyHandA.nv_IsraelAssembly_timelike_shellfree_impossible
+#print axioms CFT.NonemptyHandA.nv_RJ_rj_slice_dumbbell
+#print axioms CFT.NonemptyHandA.nv_RJ_rj_null_real
+#print axioms CFT.NonemptyHandA.nv_RJ_rj_front_tangential
+#print axioms CFT.NonemptyHandA.nv_Shape_penrose_from_constraints
+#print axioms CFT.NonemptyHandA.nv_NeckNoFlat_neck_radius_and_no_flat
+#print axioms CFT.NonemptyHandA.nv_Glue_no_flat_from_constraints
+#print axioms CFT.NonemptyHandA.nv_Assembly_ell_min_mass_of_einstein
+#print axioms CFT.NonemptyHandA.nv_AlphaIV_jump_const
+#print axioms CFT.NonemptyHandA.nv_RJ_rj_Wu_transport
+#print axioms CFT.NonemptyHandA.nv_RJ_rj_ruu_corner
+#print axioms CFT.NonemptyHandA.nv_AlphaCompleteA_center_ode
+#print axioms CFT.NonemptyHandA.nv_HjWkb_hj_wkb_wdw_exact
+#print axioms CFT.NonemptyHandA.nv_AlphaCompleteA_hj_exact
+#print axioms CFT.NonemptyHandA.nv_AlphaVI_wdw_exact
+#print axioms CFT.NonemptyHandA.nv_AlphaIV_wdw_exact
+#print axioms CFT.NonemptyHandA.nv_Wigner_transport
+#print axioms CFT.NonemptyHandA.nv_Wigner_berry_fueter_gauge
+#print axioms CFT.NonemptyHandA.nv_FWOrder_fw_order2
+#print axioms CFT.NonemptyHandA.nv_FixFW_second_fw
+#print axioms CFT.NonemptyHandA.nv_FwBetaNeckAssembly_fw_two_steps
+#print axioms CFT.NonemptyHandA.nv_FixFW_double_comm_pi
+#print axioms CFT.NonemptyHandA.nv_FwBetaNeckAssembly_double_comm_pi_sum
+#print axioms CFT.NonemptyHandA.nv_AlphaV_fw_generator
+#print axioms CFT.NonemptyHandA.nv_FrameDirac_v1_conformal_headline
+#print axioms CFT.NonemptyHandA.nv_BerryFueterForms_v1_connection_headline
+#print axioms CFT.NonemptyHandA.nv_AlphaV_gauss_vacuum
+#print axioms CFT.NonemptyHandA.nv_GaussMass_sin_sq_chi_eq_two_Gm_div_r
+#print axioms CFT.NonemptyHandA.nv_LimitPoint_v5_headline
+#print axioms CFT.NonemptyHandA.nv_LimitPoint_endpoint_zero
+#print axioms CFT.NonemptyHandA.nv_LimitPoint_limitPoint_of_half_le
+#print axioms CFT.NonemptyHandA.nv_LimitPoint_weyl_one_dim
+#print axioms CFT.NonemptyHandA.nv_LimitPoint_cap_limitPoint
+#print axioms CFT.NonemptyHandA.nv_LimitPoint_cap_left_pole
+#print axioms CFT.NonemptyHandA.nv_LimitPoint_cap_right_pole
 #print axioms CFT.NonemptyRestA.nv_EYM_phase_neck
 #print axioms CFT.NonemptyRestA.nv_Assembly_energy_deriv_nonneg
 #print axioms CFT.NonemptyRestA.nv_AlphaIV_energy_deriv
