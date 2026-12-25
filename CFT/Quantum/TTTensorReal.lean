@@ -3,7 +3,9 @@
 
   `finrank_eigL` は複素数値のテンソルの複素次元 2(n² − 4)。∇² は複素共役と可換なので、固有空間は実部と虚部に分かれ、
   実数値の TT テンソルで ∇²q = −(n² − 3)q をみたすもの（`eigR`）の実次元も 2(n² − 4)（`finrank_eigR`）。
-  `modeBasis` は、L² の内積 ∫ Σ_ab r_ab s_ab（S³ の不変な測度）について正規直交なその基底で、実の重力波のモードの添字になる。
+  `modeBasis` は、L² の内積 ∫ Σ_ab r_ab s_ab について正規直交なその基底で、実の重力波のモードの添字になる。
+  違う殻のモードは直交する（`pr_eig_ne`）。測度は Mathlib の不変な（Haar）測度で、全体の値は決めていない。だから正規直交は、
+  共通の正の定数倍を除いて標準のもの。
 -/
 import CFT.Quantum.TTTensorMultiplicity
 import Mathlib.Data.Complex.FiniteDimensional
@@ -263,5 +265,107 @@ noncomputable def modeBasis {n : ℕ} (hn : 3 ≤ n) : Basis (Fin (2 * (n ^ 2 - 
 theorem modeBasis_orth {n : ℕ} (hn : 3 ≤ n) (i j : Fin (2 * (n ^ 2 - 4))) :
     pr (ofR (modeBasis hn i).1) (ofR (modeBasis hn j).1) = if i = j then 1 else 0 :=
   (exists_orthonormal hn).choose_spec i j
+
+/-! ### 違う殻の直交性 -/
+
+theorem mean_lin {f g : S3 → ℂ} (hf : Sm f) (hg : Sm g) (x y : ℂ) :
+    mean (fun p => x * f p + y * g p) = x * mean f + y * mean g := by
+  rw [mean_add (hf.cmul x).continuous (hg.cmul y).continuous, mean_cmul, mean_cmul]
+
+/-- 種類：定理。∇² の枠の部分 ΣX_a² は対称 -/
+theorem lap_symm {f g : S3 → ℂ} (hf : Sm f) (hg : Sm g) :
+    mean (fun p => lap f p * bar g p) = mean (fun p => f p * bar (lap g) p) := by
+  have k : ∀ a, mean (fun p => Xd a (Xd a f) p * bar g p) = mean (fun p => f p * bar (Xd a (Xd a g)) p) := fun a => by
+    have t1 := mean_ibp (hf.xd a) (bar_sm hg) a
+    have t2 := mean_ibp hf (bar_sm (hg.xd a)) a
+    rw [Xd_bar hg] at t1
+    rw [Xd_bar (hg.xd a)] at t2
+    rw [t1, t2, neg_neg]
+  have sl : ∀ a, Sm fun p => Xd a (Xd a f) p * bar g p := fun a => ((hf.xd a).xd a).mul (bar_sm hg)
+  have sr : ∀ a, Sm fun p => f p * bar (Xd a (Xd a g)) p := fun a => hf.mul (bar_sm ((hg.xd a).xd a))
+  have e1 : (fun p => lap f p * bar g p)
+      = fun p => (Xd 0 (Xd 0 f) p * bar g p + Xd 1 (Xd 1 f) p * bar g p) + Xd 2 (Xd 2 f) p * bar g p := funext fun p => by
+    rw [lap_three]
+    ring
+  have e2 : (fun p => f p * bar (lap g) p) = fun p => (f p * bar (Xd 0 (Xd 0 g)) p + f p * bar (Xd 1 (Xd 1 g)) p)
+      + f p * bar (Xd 2 (Xd 2 g)) p := funext fun p => by
+    show f p * (starRingEnd ℂ) (lap g p) = (f p * (starRingEnd ℂ) (Xd 0 (Xd 0 g) p) + f p * (starRingEnd ℂ) (Xd 1 (Xd 1 g) p))
+      + f p * (starRingEnd ℂ) (Xd 2 (Xd 2 g) p)
+    rw [lap_three, map_add, map_add]
+    ring
+  rw [e1, e2, mean_add ((sl 0).add (sl 1)).continuous (sl 2).continuous, mean_add (sl 0).continuous (sl 1).continuous,
+    mean_add ((sr 0).add (sr 1)).continuous (sr 2).continuous, mean_add (sr 0).continuous (sr 1).continuous, k, k, k]
+
+/-- 種類：定理。枠の回転 D は対称 -/
+theorem dT_symm {q r : T3} (hq : IsTT q) (hr : IsTT r) : pr (dT q) r = pr q (dT r) := by
+  let M : Fin 3 → Fin 3 → Fin 3 → Fin 3 → ℂ := fun c a a' b => mean (fun p => q a b p * bar (Xd c (r a' b)) p)
+  have L : ∀ c d a b, mean (fun p => (Xd c (q d b) p - Xd d (q c b) p) * bar (r a b) p) = -M c d a b + M d c a b := by
+    intro c d a b
+    have t1 := mean_ibp (hq.sm d b) (bar_sm (hr.sm a b)) c
+    have t2 := mean_ibp (hq.sm c b) (bar_sm (hr.sm a b)) d
+    rw [Xd_bar (hr.sm a b)] at t1 t2
+    have e : (fun p => (Xd c (q d b) p - Xd d (q c b) p) * bar (r a b) p)
+        = fun p => 1 * (Xd c (q d b) p * bar (r a b) p) + (-1) * (Xd d (q c b) p * bar (r a b) p) := funext fun p => by ring
+    rw [e, mean_lin (((hq.sm d b).xd c).mul (bar_sm (hr.sm a b))) (((hq.sm c b).xd d).mul (bar_sm (hr.sm a b))), t1, t2]
+    ring
+  have R : ∀ c d a b, mean (fun p => q a b p * bar (fun p => Xd c (r d b) p - Xd d (r c b) p) p) = M c a d b - M d a c b := by
+    intro c d a b
+    have e : (fun p => q a b p * bar (fun p => Xd c (r d b) p - Xd d (r c b) p) p)
+        = fun p => 1 * (q a b p * bar (Xd c (r d b)) p) + (-1) * (q a b p * bar (Xd d (r c b)) p) := funext fun p => by
+      show q a b p * (starRingEnd ℂ) (Xd c (r d b) p - Xd d (r c b) p)
+        = 1 * (q a b p * (starRingEnd ℂ) (Xd c (r d b) p)) + (-1) * (q a b p * (starRingEnd ℂ) (Xd d (r c b) p))
+      rw [map_sub]
+      ring
+    rw [e, mean_lin ((hq.sm a b).mul (bar_sm ((hr.sm d b).xd c))) ((hq.sm a b).mul (bar_sm ((hr.sm c b).xd d)))]
+    ring
+  have l0 : ∀ b, mean (fun p => dT q 0 b p * bar (r 0 b) p) = -M 1 2 0 b + M 2 1 0 b := fun b => L 1 2 0 b
+  have l1 : ∀ b, mean (fun p => dT q 1 b p * bar (r 1 b) p) = -M 2 0 1 b + M 0 2 1 b := fun b => L 2 0 1 b
+  have l2 : ∀ b, mean (fun p => dT q 2 b p * bar (r 2 b) p) = -M 0 1 2 b + M 1 0 2 b := fun b => L 0 1 2 b
+  have r0 : ∀ b, mean (fun p => q 0 b p * bar (dT r 0 b) p) = M 1 0 2 b - M 2 0 1 b := fun b => R 1 2 0 b
+  have r1 : ∀ b, mean (fun p => q 1 b p * bar (dT r 1 b) p) = M 2 1 0 b - M 0 1 2 b := fun b => R 2 0 1 b
+  have r2 : ∀ b, mean (fun p => q 2 b p * bar (dT r 2 b) p) = M 0 2 1 b - M 1 2 0 b := fun b => R 0 1 2 b
+  unfold pr
+  rw [Fin.sum_univ_three, Fin.sum_univ_three, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib,
+    ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun b _ => ?_
+  rw [l0, l1, l2, r0, r1, r2]
+  ring
+
+/-- 種類：定理。固有値（実数）の違う TT の固有テンソルは直交する -/
+theorem pr_eig_ne {κ κ' : ℝ} (hk : κ ≠ κ') {q r : T3} (hq : q ∈ eigL (κ : ℂ)) (hr : r ∈ eigL (κ' : ℂ)) : pr q r = 0 := by
+  have lq : ∀ a b p, lap (q a b) p = 4 * dT q a b p + (6 - (κ : ℂ)) * q a b p := fun a b p => by
+    have k := hq.2 a b p
+    rw [lapT_frame hq.1] at k
+    linear_combination k
+  have lr : ∀ a b p, lap (r a b) p = 4 * dT r a b p + (6 - (κ' : ℂ)) * r a b p := fun a b p => by
+    have k := hr.2 a b p
+    rw [lapT_frame hr.1] at k
+    linear_combination k
+  have A : ∑ a, ∑ b, mean (fun p => lap (q a b) p * bar (r a b) p) = 4 * pr (dT q) r + (6 - (κ : ℂ)) * pr q r := by
+    unfold pr
+    simp only [Finset.mul_sum, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
+    rw [← mean_lin (((dT_tt hq.1).sm a b).mul (bar_sm (hr.1.sm a b))) ((hq.1.sm a b).mul (bar_sm (hr.1.sm a b)))]
+    congr 1
+    funext p
+    rw [lq]
+    ring
+  have B : ∑ a, ∑ b, mean (fun p => q a b p * bar (lap (r a b)) p) = 4 * pr q (dT r) + (6 - (κ' : ℂ)) * pr q r := by
+    unfold pr
+    simp only [Finset.mul_sum, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
+    rw [← mean_lin ((hq.1.sm a b).mul (bar_sm ((dT_tt hr.1).sm a b))) ((hq.1.sm a b).mul (bar_sm (hr.1.sm a b)))]
+    congr 1
+    funext p
+    show q a b p * (starRingEnd ℂ) (lap (r a b) p)
+      = 4 * (q a b p * (starRingEnd ℂ) (dT r a b p)) + (6 - (κ' : ℂ)) * (q a b p * (starRingEnd ℂ) (r a b p))
+    rw [lr, map_add, map_mul, map_mul, map_sub, Complex.conj_ofReal, map_ofNat, map_ofNat]
+    ring
+  have C : ∑ a, ∑ b, mean (fun p => lap (q a b) p * bar (r a b) p) = ∑ a, ∑ b, mean (fun p => q a b p * bar (lap (r a b)) p) :=
+    Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => lap_symm (hq.1.sm a b) (hr.1.sm a b)
+  have D := dT_symm hq.1 hr.1
+  rw [A, B, D] at C
+  have E : ((κ' : ℂ) - (κ : ℂ)) * pr q r = 0 := by linear_combination C
+  exact (mul_eq_zero.mp E).resolve_left (sub_ne_zero.mpr fun h => hk (Complex.ofReal_injective h).symm)
 
 end CFT.TTS3

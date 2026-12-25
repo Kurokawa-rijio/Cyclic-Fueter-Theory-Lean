@@ -172,9 +172,27 @@ theorem gq_ne (i : GMode) : ∃ a b p, ofR (gq i) a b p ≠ 0 := by
   funext a b p
   exact Complex.ofReal_eq_zero.mp (h a b p)
 
-/-- 種類：定理。モードの正規直交性（同じ殻の中） -/
-theorem gq_orth (k : ℕ) (i j : Fin (2 * ((k + 3) ^ 2 - 4))) :
-    pr (ofR (gq ⟨k, i⟩)) (ofR (gq ⟨k, j⟩)) = if i = j then 1 else 0 := modeBasis_orth (n := k + 3) (Nat.le_add_left 3 k) i j
+/-- 種類：定理。モードの正規直交性（すべての殻について） -/
+theorem gq_orth (i j : GMode) : pr (ofR (gq i)) (ofR (gq j)) = if i = j then 1 else 0 := by
+  obtain ⟨k, x⟩ := i
+  obtain ⟨l, y⟩ := j
+  by_cases hkl : k = l
+  · subst hkl
+    have e : pr (ofR (gq ⟨k, x⟩)) (ofR (gq ⟨k, y⟩)) = if x = y then 1 else 0 :=
+      modeBasis_orth (n := k + 3) (Nat.le_add_left 3 k) x y
+    rw [e]
+    by_cases hxy : x = y
+    · subst hxy
+      rw [if_pos rfl, if_pos rfl]
+    · rw [if_neg hxy, if_neg]
+      intro h
+      exact hxy (eq_of_heq (Sigma.mk.inj_iff.mp h).2)
+  · rw [if_neg fun h => hkl (congrArg Sigma.fst h)]
+    refine pr_eig_ne (fun h => hkl ?_) (gq_mem ⟨k, x⟩) (gq_mem ⟨l, y⟩)
+    have h2 : ((k + 3 : ℕ) : ℝ) ^ 2 = ((l + 3 : ℕ) : ℝ) ^ 2 := by linarith
+    have h3 : (k + 3) ^ 2 = (l + 3) ^ 2 := by exact_mod_cast h2
+    have h4 := Nat.pow_left_injective (le_refl 2) h3
+    omega
 
 /-- 種類：定理（重）。量子化した重力波は線形化した Einstein 方程式をみたす：どのモード i、状態 p、占有数 s についても、
     行列要素 μ(η) = (μ̂_i(η) p)_s を入れた計量 g_t = a²(−dη² + (δ + t(μ/a)q_i)θθ) について成り立つ -/
@@ -186,7 +204,7 @@ theorem quantum_graviton (i : GMode) (p : Fock GMode) (s : GMode →₀ ℕ) {a 
   graviton_solution (gq_mem i).1 (gq_ne i) (gq_eig i) ha ha1 (fun η => mu_deriv (ω := gω) i p s η)
     (fun η => pi_deriv (ω := gω) i p s η) hη
 
-/-- 種類：定理。YM の系列の振動数 √((m + 2)² − 3)（m = 0, 1, …）は、重力波の振動数 n ≥ 3 のどれとも一致しない。
+/-- 種類：定理。計量を止めた実の W の YM の系列の振動数 √((m + 2)² − 3)（m = 0, 1, …）は、重力波の振動数 n ≥ 3 のどれとも一致しない。
     （m = 0 だけは整数 1 で、Ω の振動数と同じ） -/
 theorem frequencies (m : ℕ) {n : ℕ} (hn : 3 ≤ n) : Real.sqrt (((m : ℝ) + 2) ^ 2 - 3) ≠ n := by
   intro e
@@ -216,8 +234,10 @@ theorem frequencies (m : ℕ) {n : ℕ} (hn : 3 ≤ n) : Real.sqrt (((m : ℝ) +
         π̂_i′ = −n²μ̂_i = i[H, π̂_i]、1 モードのエネルギーは ½(π̂_i² + n²μ̂_i²) = n(a_i†a_i + ½)。h = μ̂_i/a の行列要素は
         線形化した Einstein 方程式の解になる。
     (5) 内積は正定値、真空は（定数倍を除いて）一つ、H = Σ_i n_i a_i†a_i、モード i の 1 粒子のエネルギー（共形時間の振動数）は整数 n。
-    (6) ほかの系列：Ω = ℓx の作用は 4 次元の作用を S³ の上で積分して 3π²/g²·[(x² − x′²) + …] + 全微分（運動項の符号は負、
-        x″ = −x、振動数 1）。YM の振動数 √((m + 2)² − 3)、m = 0, 1, … は、どれも n ≥ 3 と一致しない -/
+    (6) ほかの系列：一様等方な部分 (Ω, f) では、作用は 4 次元の作用を S³ の上で積分して 3π²/g²·[(x² − x′²) + …] + 全微分、Ω = ℓx
+        （Ω の運動項の符号は負）。4 次元の Einstein–Yang–Mills の方程式から Ω″ = −Ω（振動数 1）。計量を止めた球対称・磁気的
+        （実の W）な YM の摂動の振動数 √((m + 2)² − 3)、m = 0, 1, … は、どれも n ≥ 3 と一致しない（数の比較。式の導出は
+        `TolmanMagneticModes`。f の不安定なモードはこの系列に入らない） -/
 theorem xv9_headline :
     (∀ κ : ℂ, (∃ q, IsTT q ∧ (∃ a b p, q a b p ≠ 0) ∧ ∀ a b p, lapT q a b p = -κ * q a b p)
       ↔ ∃ n : ℕ, 3 ≤ n ∧ κ = (n : ℂ) ^ 2 - 3) ∧
@@ -233,7 +253,7 @@ theorem xv9_headline :
             h2 + 2 * ((a1 η : ℂ) / (a η : ℂ)) * h1 η + ((n : ℂ) ^ 2 - 1) * h η = 0)) ∧
       ∃ μ1 : ℝ → ℂ, ∃ μ2 : ℂ, (∀ᶠ s in nhds η, HasDerivAt (fun s => (a s : ℂ) * h s) (μ1 s) s) ∧ HasDerivAt μ1 μ2 η ∧
         (h2 + 2 * ((a1 η : ℂ) / (a η : ℂ)) * h1 η + ((n : ℂ) ^ 2 - 1) * h η = 0 ↔ μ2 = -(n : ℂ) ^ 2 * ((a η : ℂ) * h η))) ∧
-    ((∀ (k : ℕ) (i j : Fin (2 * ((k + 3) ^ 2 - 4))), pr (ofR (gq ⟨k, i⟩)) (ofR (gq ⟨k, j⟩)) = if i = j then 1 else 0) ∧
+    ((∀ i j : GMode, pr (ofR (gq i)) (ofR (gq j)) = if i = j then 1 else 0) ∧
       (∀ (i : GMode) (η : ℝ) (p q : Fock GMode), bf (muOp gω i η p) q = bf p (muOp gω i η q) ∧
         bf (piOp gω i η p) q = bf p (piOp gω i η q)) ∧
       (∀ (i j : GMode) (η : ℝ) (p : Fock GMode),
@@ -261,12 +281,17 @@ theorem xv9_headline :
         ∀ η : ℝ, 0 < x η → ∃ d : ℝ, HasDerivAt (fun η => 3 * Real.pi ^ 2 / g ^ 2 * (x η * deriv x η)) d η ∧
           CFT.UniformEYM.lagS3 G g (fun η => l * x η) f η
             = 3 * Real.pi ^ 2 / g ^ 2 * ((x η ^ 2 - deriv x η ^ 2) + (deriv f η ^ 2 - (1 - f η ^ 2) ^ 2)) + d) ∧
+      (∀ (l : ℝ) (Om f : ℝ → ℝ), ContDiff ℝ 2 Om → ContDiff ℝ 2 f → ∀ η : ℝ, Om η ≠ 0 →
+        (CFT.UniformEYM.UniformEYM l Om f η ↔
+          (deriv (deriv f) η = 2 * f η * (1 - f η ^ 2) ∧ deriv (deriv Om) η = -Om η ∧
+            deriv Om η ^ 2 + Om η ^ 2 = l ^ 2 * (deriv f η ^ 2 + (1 - f η ^ 2) ^ 2)))) ∧
       ∀ m n : ℕ, 3 ≤ n → Real.sqrt (((m : ℝ) + 2) ^ 2 - 3) ≠ n) := by
   refine ⟨lapT_spectrum, fun n hn => ?_, ?_, ⟨gq_orth, fun i η p q => ⟨mu_herm i η p q, pi_herm i η p q⟩, fun i j η p => ?_,
     fun i η p => ⟨heisenberg i η p, heisenberg_pi i η p, fun s => ⟨mu_deriv i p s η, pi_deriv i p s η⟩, mode_energy (gω_pos i) η p⟩,
     fun i p s a a1 ha ha1 η hη => quantum_graviton i p s ha ha1 hη⟩,
     ⟨bf_pos, vacuum_iff, fun s T hT => ham_number s hT, fun i => ⟨rfl, ham_one i⟩⟩,
-    fun G g l hG hg hl hs x f hx hf η h0 => CFT.UniformEYM.uniform_action hG hg hl hs hx hf h0, fun m n hn => frequencies m hn⟩
+    fun G g l hG hg hl hs x f hx hf η h0 => CFT.UniformEYM.uniform_action hG hg hl hs hx hf h0,
+    fun l Om f hOm hf η hO => CFT.UniformEYM.uniform_eym_iff l hOm hf hO, fun m n hn => frequencies m hn⟩
   · obtain ⟨d1, d2, d3⟩ := finrank_eigC hn
     exact ⟨(finrank_eigR hn).2, d1, d2, d3⟩
   · intro n q H hne hl a a1 h h1 ha ha1 η h2 hh hh1 hη

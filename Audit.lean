@@ -11249,6 +11249,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.TTS3.pr_self_nonneg
 #print axioms CFT.TTS3.exists_orthonormal
 #print axioms CFT.TTS3.modeBasis_orth
+#print axioms CFT.TTS3.mean_lin
+#print axioms CFT.TTS3.lap_symm
+#print axioms CFT.TTS3.dT_symm
+#print axioms CFT.TTS3.pr_eig_ne
 #print axioms CFT.TTS3.fin3
 #print axioms CFT.TTS3.ec000
 #print axioms CFT.TTS3.ec001
