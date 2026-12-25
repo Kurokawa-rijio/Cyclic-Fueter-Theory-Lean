@@ -1074,6 +1074,7 @@ import CFT.Unification.NonemptyHandB
 import CFT.Unification.NonemptyHandC
 import CFT.Unification.NonemptyHandD
 import CFT.Unification.NonemptyHandE
+import CFT.Unification.NonemptyHandF
 import CFT.Unification.NonemptyHeadlines
 import CFT.Unification.NonemptyRestA
 import CFT.Unification.NonemptyRestB
@@ -16910,6 +16911,54 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonemptyHandE.nv_S4J_gauss_tube
 #print axioms CFT.NonemptyHandE.nv_IsraelAssembly_gauss_shellfree_gnn_eq
 #print axioms CFT.NonemptyHandE.nv_S5_goursat_W
+#print axioms CFT.NonemptyHandF.neckH
+#print axioms CFT.NonemptyHandF.pE_fst
+#print axioms CFT.NonemptyHandF.pC_fst
+#print axioms CFT.NonemptyHandF.pC_snd
+#print axioms CFT.NonemptyHandF.pE_snd
+#print axioms CFT.NonemptyHandF.pEc
+#print axioms CFT.NonemptyHandF.pCc
+#print axioms CFT.NonemptyHandF.KTc
+#print axioms CFT.NonemptyHandF.Dgc
+#print axioms CFT.NonemptyHandF.cA_c2
+#print axioms CFT.NonemptyHandF.cA_pos
+#print axioms CFT.NonemptyHandF.cA_K
+#print axioms CFT.NonemptyHandF.neck_alpha
+#print axioms CFT.NonemptyHandF.sR_c2
+#print axioms CFT.NonemptyHandF.sW_c2
+#print axioms CFT.NonemptyHandF.gR
+#print axioms CFT.NonemptyHandF.gW
+#print axioms CFT.NonemptyHandF.sR_E
+#print axioms CFT.NonemptyHandF.sR_C
+#print axioms CFT.NonemptyHandF.sW_C
+#print axioms CFT.NonemptyHandF.sW_E
+#print axioms CFT.NonemptyHandF.sR_D
+#print axioms CFT.NonemptyHandF.sR_KE
+#print axioms CFT.NonemptyHandF.s_aT
+#print axioms CFT.NonemptyHandF.s_aH
+#print axioms CFT.NonemptyHandF.Ue_open
+#print axioms CFT.NonemptyHandF.e_mem
+#print axioms CFT.NonemptyHandF.e_rect
+#print axioms CFT.NonemptyHandF.Ue_pos
+#print axioms CFT.NonemptyHandF.ew_c2
+#print axioms CFT.NonemptyHandF.uv_fd
+#print axioms CFT.NonemptyHandF.ew_du
+#print axioms CFT.NonemptyHandF.ew_dvdu
+#print axioms CFT.NonemptyHandF.ew_Om
+#print axioms CFT.NonemptyHandF.e_du
+#print axioms CFT.NonemptyHandF.e_dv
+#print axioms CFT.NonemptyHandF.e_evol
+#print axioms CFT.NonemptyHandF.e_Cuu
+#print axioms CFT.NonemptyHandF.e_Cvv
+#print axioms CFT.NonemptyHandF.eG
+#print axioms CFT.NonemptyHandF.eC
+#print axioms CFT.NonemptyHandF.sO_ne
+#print axioms CFT.NonemptyHandF.sO_traceless
+#print axioms CFT.NonemptyHandF.nv_ReducedNeckAssembly_alpha_first_variation_boundary
+#print axioms CFT.NonemptyHandF.nv_ConstantArea_constant_area_only_neck
+#print axioms CFT.NonemptyHandF.nv_ConstantArea_area_starts_shrinking
+#print axioms CFT.NonemptyHandF.nv_EYMD_xv27_headline
+#print axioms CFT.NonemptyHandF.nv_TraceKey_trace_equation
 #print axioms CFT.NonemptyRestA.nv_EYM_phase_neck
 #print axioms CFT.NonemptyRestA.nv_Assembly_energy_deriv_nonneg
 #print axioms CFT.NonemptyRestA.nv_AlphaIV_energy_deriv
