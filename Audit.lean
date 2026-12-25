@@ -653,6 +653,7 @@ import CFT.Quantum.SuperpositionNoGo
 import CFT.Quantum.TTTensorMultiplicity
 import CFT.Quantum.TTTensorReal
 import CFT.Quantum.TTTensorSpectrum
+import CFT.Quantum.TensorMixingHeadline
 import CFT.Quantum.TensorPerturbation
 import CFT.Quantum.ThetaZeroConsequences
 import CFT.Quantum.ThetaZeroDefinition
@@ -11590,6 +11591,14 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.TTS3.curl_eigenvalue
 #print axioms CFT.TTS3.curl_spectrum
 #print axioms CFT.TTS3.lapT_spectrum
+#print axioms CFT.Coupled.Path.neg
+#print axioms CFT.Coupled.Path.zero
+#print axioms CFT.Coupled.Path.sq
+#print axioms CFT.Coupled.cap_path
+#print axioms CFT.Coupled.pull_ne
+#print axioms CFT.Coupled.parity_solution
+#print axioms CFT.Coupled.cap_equations
+#print axioms CFT.Coupled.xv10t_headline
 #print axioms CFT.TensorPert.J1.add
 #print axioms CFT.TensorPert.J1.sub
 #print axioms CFT.TensorPert.J1.mul
