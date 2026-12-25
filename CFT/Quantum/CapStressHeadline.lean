@@ -91,7 +91,7 @@ theorem v7_headline :
     rw [e]
     refine ((conserved (al nS nD nV) (be nS nD nV) h h1 h2 h3 h0).const_mul hb).congr_deriv ?_
     rw [total_eq hb nS nD nV (h0 t)]
-    unfold TC
+    unfold ConformalTrace.TC
     ring
   · intro hb nS nD nV l η hl hc
     have hB := (cap_scheme_free 0 l η).1
@@ -128,7 +128,7 @@ theorem v7_headline :
       have hd : L / a ^ 4 * a ^ 4 = L := div_mul_cancel₀ L ha4
       constructor
       · intro h
-        linear_combination (-(a ^ 4)) * h + hd
+        linear_combination (-(a ^ 4)) * h - hd
       · intro h
         have : (x - (L / a ^ 4 + γ * x ^ 2)) * a ^ 4 = 0 := by linear_combination (-1) * h - hd
         have := (mul_eq_zero.mp this).resolve_right ha4
