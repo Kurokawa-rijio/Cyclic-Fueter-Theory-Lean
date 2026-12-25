@@ -622,6 +622,7 @@ import CFT.Quantum.S3LaplaceCompleteness
 import CFT.Quantum.S3LeftFrame
 import CFT.Quantum.S3YangMillsPartitionFunction
 import CFT.Quantum.S9DiracPerturbation
+import CFT.Quantum.SchwarzianAmplitude
 import CFT.Quantum.SchwarzianClassical
 import CFT.Quantum.SchwarzianDensityEnsembles
 import CFT.Quantum.SchwarzianEigenfunction
@@ -11000,6 +11001,24 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Z28d.vol_coefficient
 #print axioms CFT.Z28d.z28d_normalized
 #print axioms CFT.Z28d.z28d_values
+#print axioms CFT.SchwEigen.sinh_le
+#print axioms CFT.SchwEigen.kp_cont
+#print axioms CFT.SchwEigen.kp_int
+#print axioms CFT.SchwEigen.parts
+#print axioms CFT.SchwEigen.wt_pos
+#print axioms CFT.SchwEigen.wt_cont
+#print axioms CFT.SchwEigen.wt_int
+#print axioms CFT.SchwEigen.gamma_line
+#print axioms CFT.SchwEigen.line_int
+#print axioms CFT.SchwEigen.line_sin
+#print axioms CFT.SchwEigen.shift_form
+#print axioms CFT.SchwEigen.sh_meas
+#print axioms CFT.SchwEigen.sh_bound
+#print axioms CFT.SchwEigen.sh_lim
+#print axioms CFT.SchwEigen.nu_limit
+#print axioms CFT.SchwEigen.psi_asymptotic
+#print axioms CFT.SchwEigen.gamma_sq
+#print axioms CFT.SchwEigen.amplitude_inv
 #print axioms CFT.SchwClassical.sch_exp
 #print axioms CFT.SchwClassical.lagrangian
 #print axioms CFT.SchwClassical.eom_iff

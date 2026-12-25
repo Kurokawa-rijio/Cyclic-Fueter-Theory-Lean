@@ -49,7 +49,10 @@ theorem dom {a : ℝ} (ha : 0 < a) (k : ℕ) (t : ℝ) : cosh t ^ k * rexp (-a *
         ring
 
 theorem exp_int : IntegrableOn (fun t : ℝ => rexp (-t)) (Ioi 0) := by
-  simpa using exp_neg_integrableOn_Ioi 0 one_pos
+  by_contra n
+  have h := integral_exp_neg_Ioi_zero
+  rw [integral_undef n] at h
+  exact zero_ne_one h
 
 /-- 被積分関数（定義） -/
 noncomputable def ker (k : ℕ) (ν z t : ℝ) : ℝ := cosh t ^ k * rexp (-z * cosh t) * cos (ν * t)
@@ -94,7 +97,7 @@ theorem KI_deriv {z : ℝ} (hz : 0 < z) (k : ℕ) (ν : ℝ) : HasDerivAt (KI k 
       have d : HasDerivAt (fun y : ℝ => rexp (-y * cosh t)) (rexp (-y * cosh t) * (-1 * cosh t)) y :=
         (((hasDerivAt_id y).neg).mul_const (cosh t)).exp
       refine ((d.const_mul (cosh t ^ k)).mul_const (cos (ν * t))).congr_deriv ?_
-      unfold ker
+      show _ = -(cosh t ^ (k + 1) * rexp (-y * cosh t) * cos (ν * t))
       rw [pow_succ]
       ring)).2
   rw [integral_neg] at key
@@ -140,10 +143,11 @@ theorem bessel {z : ℝ} (hz : 0 < z) (ν : ℝ) : z ^ 2 * KI 2 ν z - z * KI 1 
   have i2 := (ker_int hz 2 ν).const_mul (z ^ 2)
   have i1 := (ker_int hz 1 ν).const_mul z
   have i0 := (ker_int hz 0 ν).const_mul (z ^ 2 - ν ^ 2)
-  have v := integral_Ioi_of_hasDerivAt_of_tendsto' (fun t _ => d t) ((i2.sub i1).sub i0) lim
+  have i21 : Integrable (fun t => z ^ 2 * ker 2 ν z t - z * ker 1 ν z t) (volume.restrict (Ioi 0)) := i2.sub i1
+  have v := integral_Ioi_of_hasDerivAt_of_tendsto' (fun t _ => d t) (i21.sub i0) lim
   have s : ∫ t in Ioi (0 : ℝ), (z ^ 2 * ker 2 ν z t - z * ker 1 ν z t - (z ^ 2 - ν ^ 2) * ker 0 ν z t)
       = z ^ 2 * KI 2 ν z - z * KI 1 ν z - (z ^ 2 - ν ^ 2) * KI 0 ν z := by
-    rw [integral_sub (i2.sub i1) i0, integral_sub i2 i1, integral_mul_left, integral_mul_left, integral_mul_left]
+    rw [integral_sub i21 i0, integral_sub i2 i1, integral_mul_left, integral_mul_left, integral_mul_left]
     rfl
   rw [s] at v
   simp only [Real.sinh_zero, mul_zero, zero_mul, Real.sin_zero, add_zero, sub_zero] at v
