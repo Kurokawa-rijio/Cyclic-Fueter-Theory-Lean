@@ -33,11 +33,17 @@ structure Prim {V : Type*} [AddCommGroup V] [Module F V] (h e : Module.End F V) 
 section one
 variable {V : Type*} [AddCommGroup V] [Module F V] {h e f : Module.End F V}
 
+theorem two_app (w : V) : (2 : Module.End F V) w = (2 : F) • w := by
+  rw [show (2 : Module.End F V) = algebraMap F (Module.End F V) 2 by simp [map_ofNat], Module.algebraMap_end_apply]
+
+theorem four_app (w : V) : (4 : Module.End F V) w = (4 : F) • w := by
+  rw [show (4 : Module.End F V) = algebraMap F (Module.End F V) 4 by simp [map_ofNat], Module.algebraMap_end_apply]
+
 theorem Rep.h_f (R : Rep h e f) (v : V) : h (f v) = f (h v) - (2 : F) • f v := by
   have := LinearMap.congr_fun R.hf v
   simp only [LinearMap.sub_apply, LinearMap.mul_apply, LinearMap.neg_apply] at this
   rw [sub_eq_iff_eq_add] at this
-  rw [this, show (2 : Module.End F V) (f v) = (2 : F) • f v by rw [two_smul]; rfl]
+  rw [this, two_app]
   abel
 
 theorem Rep.e_f (R : Rep h e f) (v : V) : e (f v) = f (e v) + h v := by
@@ -46,10 +52,7 @@ theorem Rep.e_f (R : Rep h e f) (v : V) : e (f v) = f (e v) + h v := by
   rw [← this]; abel
 
 theorem cas_apply (v : V) : cas h e f v = h (h v) + (2 : F) • h v + (4 : F) • f (e v) := by
-  have h2 : (2 : Module.End F V) (h v) = (2 : F) • h v := by rw [two_smul]; rfl
-  have h4 : ∀ w : V, (4 : Module.End F V) w = (4 : F) • w := fun w => by
-    rw [show (4 : Module.End F V) = algebraMap F (Module.End F V) 4 by simp [map_ofNat], Module.algebraMap_end_apply]
-  simp only [cas, LinearMap.add_apply, LinearMap.mul_apply, h2, h4]
+  simp only [cas, LinearMap.add_apply, LinearMap.mul_apply, two_app, four_app]
 
 /-- 補題（中）：C は f と交換する -/
 theorem Rep.cas_f (R : Rep h e f) (v : V) : cas h e f (f v) = f (cas h e f v) := by
@@ -125,7 +128,7 @@ theorem joint_independent {V : Type*} [AddCommGroup V] [Module F V] {ι : Type*}
       have c0 := congrArg (fun r => Polynomial.coeff r 0) h0
       have c1 := congrArg (fun r => Polynomial.coeff r 1) h0
       have c2 := congrArg (fun r => Polynomial.coeff r 2) h0
-      simp [p, Polynomial.coeff_X, Polynomial.coeff_C, Polynomial.coeff_X_pow, sub_eq_zero] at c0 c1 c2
+      simp [-map_sub, -Polynomial.C_sub, p, Polynomial.coeff_X, Polynomial.coeff_C, Polynomial.coeff_X_pow, sub_eq_zero] at c0 c1 c2
       exact hd _ _ c0 c1 c2
     obtain ⟨t, ht⟩ := hf.infinite_compl.nonempty
     refine ⟨t, fun i j hij => ?_⟩
@@ -240,8 +243,8 @@ theorem top_prim (R : Rep hv ev fv) (S : Rep hw ew fw) {x : V} {w : W} {a b s : 
     rw [top, map_sum, Finset.smul_sum]
     refine Finset.sum_congr rfl fun j hj => ?_
     have hj' : j ≤ s := by simpa [Nat.lt_succ_iff] using hj
-    rw [map_smul, tot_tmul, string_h R P, string_h S Q, smul_tmul', tmul_smul, ← add_smul, smul_comm]
-    congr 2
+    rw [map_smul, tot_tmul, string_h R P, string_h S Q, ← smul_tmul', tmul_smul, ← add_smul, smul_comm]
+    congr 1
     rw [Nat.cast_sub hj', Nat.cast_sub (by omega)]
     push_cast; ring
   ev := by
@@ -257,7 +260,7 @@ theorem top_prim (R : Rep hv ev fv) (S : Rep hw ew fw) {x : V} {w : W} {a b s : 
     have hs : (s : F) - j = m + 1 := by
       have : s = j + m + 1 := by omega
       rw [this]; push_cast; ring
-    rw [hm, hm2, string_e R P, string_e S Q, smul_tmul', tmul_smul, smul_smul, smul_smul, ← add_smul]
+    rw [hm, hm2, string_e R P, string_e S Q, ← smul_tmul', tmul_smul, smul_smul, smul_smul, ← add_smul]
     have k := coef_rec (F := F) ha hb hj'
     rw [hs] at k
     have e : (a : F) - s + j + 1 = a - m := by linear_combination (-1 : F) * hs
@@ -280,9 +283,13 @@ theorem top_cas (R : Rep hv ev fv) (S : Rep hw ew fw) {x : V} {w : W} {a b s : �
     | tmul v w => simp only [tot_tmul, map_add, LinearMap.lTensor_tmul, S.cas_f]
   induction i with
   | zero =>
-    simp only [pow_zero, LinearMap.one_apply, top, map_sum, Finset.smul_sum, map_smul, LinearMap.rTensor_tmul, LinearMap.lTensor_tmul,
-      string_cas R P, string_cas S Q, smul_tmul', tmul_smul]
-    exact ⟨Finset.sum_congr rfl fun j _ => smul_comm _ _ _, Finset.sum_congr rfl fun j _ => smul_comm _ _ _⟩
+    constructor
+    · rw [pow_zero, LinearMap.one_apply, top, map_sum, Finset.smul_sum]
+      refine Finset.sum_congr rfl fun j _ => ?_
+      rw [map_smul, LinearMap.rTensor_tmul, string_cas R P, ← smul_tmul', smul_comm]
+    · rw [pow_zero, LinearMap.one_apply, top, map_sum, Finset.smul_sum]
+      refine Finset.sum_congr rfl fun j _ => ?_
+      rw [map_smul, LinearMap.lTensor_tmul, string_cas S Q, tmul_smul, smul_comm]
   | succ i ih =>
     rw [pow_succ', LinearMap.mul_apply, c1, c2, ih.1, ih.2, map_smul, map_smul]
     exact ⟨rfl, rfl⟩
@@ -308,6 +315,7 @@ theorem count (a b : ℕ) : ∑ s : Fin (min a b + 1), (a + b - 2 * (s : ℕ) + 
     rw [min_eq_right h, show b + c + b = b + (b + c) by ring, key]
     ring
 
+set_option maxHeartbeats 2000000 in
 /-- 定理（重・主）：V（最高の重さ a、次元 a + 1）と W（最高の重さ b_q のベクトル、次元の和 Σ(b_q + 1)、b_q はたがいに違う）について、
     V ⊗ W には、全体のカシミールの固有ベクトルから成る基底がある：固有値は n(n + 2)、n = a + b_q − 2s（s ≤ min(a, b_q)）で、
     それぞれ n + 1 本 -/
@@ -322,7 +330,9 @@ theorem decomposition [FiniteDimensional F V] [FiniteDimensional F W] (R : Rep h
     top_prim R S P (Pw j.1) (by have := j.2.1.2; omega) (by have := j.2.1.2; omega)
   have inj : ∀ m n : ℕ, (m : F) * (m + 2) = n * (n + 2) → m = n := fun m n hmn => by
     have : m * (m + 2) = n * (n + 2) := by exact_mod_cast hmn
-    nlinarith [mul_self_nonneg ((m : ℤ) - n), Nat.lt_trichotomy m n |>.elim (fun h => absurd this (by nlinarith)) (fun h => h.elim id fun h => absurd this (by nlinarith))]
+    have h2 : (m + 1) ^ 2 = (n + 1) ^ 2 := by linarith [(by ring : (m + 1) ^ 2 = m * (m + 2) + 1), (by ring : (n + 1) ^ 2 = n * (n + 2) + 1)]
+    have h3 := Nat.pow_left_injective one_le_two h2
+    omega
   have li : LinearIndependent F y :=
     joint_independent ((cas hw ew fw).lTensor V) (cas (tot hv hw) (tot ev ew) (tot fv fw)) (tot hv hw)
       (fun j => (b j.1 : F) * (b j.1 + 2)) (fun j => ((a + b j.1 - 2 * j.2.1 : ℕ) : F) * ((a + b j.1 - 2 * j.2.1 : ℕ) + 2))

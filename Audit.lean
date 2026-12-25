@@ -3189,6 +3189,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SelfDual4.decomp
 #print axioms CFT.SelfDual4.selfDual_of_right_zero
 #print axioms CFT.SelfDual4.antiSelfDual_of_left_zero
+#print axioms CFT.Sl2Strings.two_app
+#print axioms CFT.Sl2Strings.four_app
 #print axioms CFT.Sl2Strings.Rep.h_f
 #print axioms CFT.Sl2Strings.Rep.e_f
 #print axioms CFT.Sl2Strings.cas_apply
