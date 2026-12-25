@@ -140,11 +140,35 @@ elab "#hyp_survey " Ts:ident* : command => do
           (do let r ← IO.mkRef false
               let _ ← Tactic.run m.mvarId! (do
                 let b ← solve (← getMainGoal); r.set b
-                (← getMainGoal).admit)
+                (← getGoals).forM fun h => h.admit)
               r.get)
           (fun _ => return false)
         unless ok do bad := bad.push (← ppExpr l)
       if bad.isEmpty then logInfo m!"HS-OK {n} {ls.size}"
       else logInfo m!"HS-NG {n} {ls.size} ;; {Format.joinSep bad.toList " ;; "}"
+
+/-! ### 動作の確認 -/
+
+/-- 確認用：枝ごとに分かれる仮定 -/
+theorem sample (l : ℝ) (hl : 0 < l) :
+    0 < l ^ 2 ∧ ∀ k : ℕ, k ≠ 0 → 0 < l * k :=
+  ⟨by positivity, fun k hk => by have := Nat.pos_of_ne_zero hk; positivity⟩
+
+/-- `hyp%` が作る命題は、手で書いたものと定義の展開で一致する -/
+theorem sample_statement :
+    (hyp% sample) = ((∃ l : ℝ, ∃ _ : 0 < l, True) ∧
+      ∃ l : ℝ, ∃ _ : 0 < l, ∃ k : ℕ, ∃ _ : k ≠ 0, True) := rfl
+
+theorem sample_nonempty : hyp% sample := by nonvac
+
+/-- 満たせない仮定をもつ定理 -/
+theorem sample_empty (x : ℝ) (h : x < x) : x = 0 := absurd h (lt_irrefl x)
+
+/-- 満たせない仮定は、証明できないだけでなく否定が証明できる -/
+theorem sample_empty_detected : ¬ hyp% sample_empty := by
+  rintro ⟨x, h, -⟩
+  exact lt_irrefl x h
+
+#hyp_survey sample sample_empty
 
 end CFT.HypothesisType

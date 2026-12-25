@@ -2637,6 +2637,11 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.HSOp.hsOp_continuous
 #print axioms CFT.HSOp.functional_compact
 #print axioms CFT.HSOp.hsOp_compact
+#print axioms CFT.HypothesisType.sample
+#print axioms CFT.HypothesisType.sample_statement
+#print axioms CFT.HypothesisType.sample_nonempty
+#print axioms CFT.HypothesisType.sample_empty
+#print axioms CFT.HypothesisType.sample_empty_detected
 #print axioms CFT.InvariantInnerProduct.eq_of_forall_inner_eq
 #print axioms CFT.InvariantInnerProduct.exists_smul_of_commute_of_irreducible
 #print axioms CFT.InvariantInnerProduct.exists_real_smul_of_symmetric_commute_of_irreducible
