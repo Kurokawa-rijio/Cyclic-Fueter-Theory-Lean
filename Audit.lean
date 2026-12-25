@@ -280,6 +280,7 @@ import CFT.Junction.RealFunctionJunction
 import CFT.Junction.RootJunctionJump
 import CFT.Junction.SphericalJunction
 import CFT.Quantum.AffineQuantizationInnerProduct
+import CFT.Quantum.AffineSemigroupFrullani
 import CFT.Quantum.AlphaSectorL2Identification
 import CFT.Quantum.AmbientThroatDerivation
 import CFT.Quantum.AreaRadiusDAlembert
@@ -5506,6 +5507,14 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Affine.affine_commutator
 #print axioms CFT.Affine.K_positive
 #print axioms CFT.Affine.sector_sign
+#print axioms CFT.PhysInner.window
+#print axioms CFT.PhysInner.window_lim
+#print axioms CFT.PhysInner.frullani
+#print axioms CFT.PhysInner.form_eq
+#print axioms CFT.PhysInner.norm_anti
+#print axioms CFT.PhysInner.diag_frullani
+#print axioms CFT.PhysInner.pol_frullani
+#print axioms CFT.PhysInner.op_frullani
 #print axioms CFT.AlphaSectorL2.topologyPartial_succ
 #print axioms CFT.AlphaSectorL2.topologyPartial_eq
 #print axioms CFT.AlphaSectorL2.summable_topology_iff
