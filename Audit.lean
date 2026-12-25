@@ -633,6 +633,7 @@ import CFT.Quantum.S3LaplaceCompleteness
 import CFT.Quantum.S3LeftFrame
 import CFT.Quantum.S3YangMillsPartitionFunction
 import CFT.Quantum.S9DiracPerturbation
+import CFT.Quantum.ScalarStressCap
 import CFT.Quantum.SchwarzianAmplitude
 import CFT.Quantum.SchwarzianClassical
 import CFT.Quantum.SchwarzianDensityEnsembles
@@ -11115,6 +11116,30 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Z28d.vol_coefficient
 #print axioms CFT.Z28d.z28d_normalized
 #print axioms CFT.Z28d.z28d_values
+#print axioms CFT.ScalarStressCap.U_pos
+#print axioms CFT.ScalarStressCap.U_sq
+#print axioms CFT.ScalarStressCap.U_cont
+#print axioms CFT.ScalarStressCap.s_deriv
+#print axioms CFT.ScalarStressCap.s_lim
+#print axioms CFT.ScalarStressCap.int_of
+#print axioms CFT.ScalarStressCap.nn
+#print axioms CFT.ScalarStressCap.J5
+#print axioms CFT.ScalarStressCap.J7
+#print axioms CFT.ScalarStressCap.J9
+#print axioms CFT.ScalarStressCap.J11
+#print axioms CFT.ScalarStressCap.scale
+#print axioms CFT.ScalarStressCap.scale_lim
+#print axioms CFT.ScalarStressCap.int_pow_exp
+#print axioms CFT.ScalarStressCap.root_le
+#print axioms CFT.ScalarStressCap.int_zero
+#print axioms CFT.ScalarStressCap.zero_lim
+#print axioms CFT.ScalarStressCap.int_U
+#print axioms CFT.ScalarStressCap.int5
+#print axioms CFT.ScalarStressCap.sub_int
+#print axioms CFT.ScalarStressCap.reg_lim
+#print axioms CFT.ScalarStressCap.scalar_energy
+#print axioms CFT.ScalarStressCap.deSitter_value
+#print axioms CFT.ScalarStressCap.cap_value
 #print axioms CFT.SchwEigen.sinh_le
 #print axioms CFT.SchwEigen.kp_cont
 #print axioms CFT.SchwEigen.kp_int

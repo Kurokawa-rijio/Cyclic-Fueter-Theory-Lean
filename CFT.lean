@@ -630,6 +630,7 @@ import CFT.Quantum.S3LaplaceCompleteness
 import CFT.Quantum.S3LeftFrame
 import CFT.Quantum.S3YangMillsPartitionFunction
 import CFT.Quantum.S9DiracPerturbation
+import CFT.Quantum.ScalarStressCap
 import CFT.Quantum.SchwarzianAmplitude
 import CFT.Quantum.SchwarzianClassical
 import CFT.Quantum.SchwarzianDensityEnsembles

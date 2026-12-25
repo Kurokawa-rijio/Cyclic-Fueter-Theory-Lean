@@ -23,6 +23,7 @@ theorem amp_d1 {W W1 : ℝ → ℝ} {t : ℝ} (h : HasDerivAt W (W1 t) t) (h0 : 
   refine (((h.const_mul 2).sqrt (by positivity)).inv hs.ne').congr_deriv ?_
   rw [hq]
   field_simp
+  ring
 
 /-- 定理（中）：χ = A e^(−iθ)（θ′ = W）が χ″ + ω²χ = 0 をみたすことは A″ + (ω² − W²)A = 0 と同じで
     （虚部の式 2A′W + AW′ = 0 は A の形から自動でみたされる）、これは
@@ -127,6 +128,7 @@ theorem w2_deriv {a a1 a2 a3 u : ℝ → ℝ} {a4 b t : ℝ} (h : ∀ s, HasDeri
       |>.sub (((h t).mul h3).add (((h1 t).mul (h2 t)).const_mul 3) |>.mul ((hu t).pow 3) |>.const_mul (b / 4))).congr_deriv ?_
     unfold w22; push_cast; ring
 
+set_option maxHeartbeats 2000000 in
 /-- 定理（重）：W = ω + ε²w₂ + ε⁴w₄ は、時間微分に ε を一つずつつけた W の方程式を ε⁶ × （ε の連続関数）の誤差で
     みたし、エネルギーは同じ誤差で ω/2 + ε²E₂ + ε⁴E₄ になる。q₁、q₂ は w₄ の微分で、値によらない -/
 theorem wkb_expansion (a a1 a2 a3 a4 b u : ℝ) (hu : u ≠ 0) (q1 q2 : ℝ) :
