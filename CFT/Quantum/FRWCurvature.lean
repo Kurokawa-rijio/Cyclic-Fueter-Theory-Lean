@@ -263,13 +263,12 @@ theorem curvature (H : SphD d a a (a * X) s c) (F : Frame d a a1 a2 X Y) :
   · unfold gaussBonnet
     rw [kretschmann d a a1 a2 X Y s c H F, ric_sq d a a1 a2 X Y s c H F, hR]
     have e : 24 * ((a * a2 - a1 ^ 2) / a ^ 2) * (a1 ^ 2 / a ^ 2 + 1) / a ^ 4
-        = 24 * (a2 * a⁻¹ - a1 ^ 2 * a⁻¹ ^ 2) * (a1 ^ 2 * a⁻¹ ^ 2 + 1) * a⁻¹ ^ 4 := by
-      field_simp
-      ring
+        = 24 * ((a * a2 - a1 ^ 2) * a⁻¹ ^ 2) * (a1 ^ 2 * a⁻¹ ^ 2 + 1) * a⁻¹ ^ 4 := by
+      simp only [div_eq_mul_inv, inv_pow]
     rw [e]
     have hi : a * a⁻¹ = 1 := mul_inv_cancel₀ ha
     generalize a⁻¹ = i at hi ⊢
-    linear_combination (36 * a * i ^ 5 + 72 * a2 * i ^ 5 + 36 * i ^ 4) * hi
+    linear_combination (36 * a * i ^ 5 + 72 * a2 * i ^ 5 + 36 * i ^ 4 - 24 * a2 * i ^ 5 * (a1 ^ 2 * i ^ 2 + 1)) * hi
   · unfold boxT
     have e : a * a * (a * X) ^ 2 * s * (-(a⁻¹ ^ 2)) * d 0 f = (-(X ^ 2 * s)) * (a ^ 2 * d 0 f) := by
       field_simp

@@ -1113,6 +1113,7 @@ import CFT.Unification.NonemptyTextHandA
 import CFT.Unification.NonemptyTextHandB
 import CFT.Unification.NonemptyTextHandC
 import CFT.Unification.NonemptyTextHandD
+import CFT.Unification.NonemptyV7
 import CFT.Unification.NonemptyYamabeNeckAssembly
 import CFT.Unification.PatiSalamChargeUnique
 import CFT.Unification.PatiSalamEmbeddingNeckBridges
@@ -17807,6 +17808,21 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonemptyTextHandD.nv_XV9KIXV23XV29Assembly_xv23_conservation_constraint_propagation
 #print axioms CFT.NonemptyTextHandD.nv_XV9KIXV23XV29Assembly_xv9k_ks_minisuperspace
 #print axioms CFT.NonemptyTextHandD.nv_attractor_entropy_assembly
+#print axioms CFT.NonemptyV7.exCap
+#print axioms CFT.NonemptyV7.nv_curvature
+#print axioms CFT.NonemptyV7.gam_le
+#print axioms CFT.NonemptyV7.nv_v7_headline
+#print axioms CFT.NonemptyV7.nv_conserved
+#print axioms CFT.NonemptyV7.nv_scalar_energy
+#print axioms CFT.NonemptyV7.nv_dirac_energy
+#print axioms CFT.NonemptyV7.nv_vector_energy
+#print axioms CFT.NonemptyV7.nv_wkb_expansion
+#print axioms CFT.NonemptyV7.nv_mode_iff
+#print axioms CFT.NonemptyV7.nv_algebra
+#print axioms CFT.NonemptyV7.nv_scalar_exp
+#print axioms CFT.NonemptyV7.nv_long_exp
+#print axioms CFT.NonemptyV7.nv_longitudinal
+#print axioms CFT.NonemptyV7.nv_expansion
 #print axioms CFT.NonemptyYamabeNeck.nonempty_color_explicit_witness
 #print axioms CFT.NonemptyYamabeNeck.nonempty_slice_explicit_witness
 #print axioms CFT.NonemptyYamabeNeck.yamabe_nat_degree_classification
