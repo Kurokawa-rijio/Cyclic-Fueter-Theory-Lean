@@ -256,8 +256,9 @@ theorem background_iff {κ : ℂ} {O O1 O2 : ℝ → ℂ} (H : IsTT q) {η : ℝ
           * ((1 + -(1 + f η)) * (1 + -(1 + f η)) - 1)))
         = ((O η)⁻¹ * (O η)⁻¹) * ((O1 η ^ 2 + O η ^ 2 - κ / 2 * S) - 2 * O η * (O2 η + O η)) := by
       show _ = ((O η)⁻¹ * (O η)⁻¹) * ((O1 η ^ 2 + O η ^ 2 - κ / 2 * (f1 η ^ 2 + (1 - f η ^ 2) ^ 2)) - 2 * O η * (O2 η + O η))
-      field_simp
-      ring
+      rw [mul_inv]
+      linear_combination (3 * O1 η ^ 2 * (O η)⁻¹ ^ 2 * (O η * (O η)⁻¹ + 1) * (O η ^ 2 * (O η)⁻¹ ^ 2 + 1)
+        - (2 * O2 η * O η + 2 * O1 η ^ 2) * (O η)⁻¹ ^ 2 * (O η * (O η)⁻¹ + 1)) * ui
     rcases fin3 a with rfl | rfl | rfl <;> exact k
   have i0 : (O η)⁻¹ * (O η)⁻¹ ≠ 0 := mul_ne_zero (inv_ne_zero hη) (inv_ne_zero hη)
   constructor
