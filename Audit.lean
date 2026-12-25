@@ -1086,6 +1086,7 @@ import CFT.Unification.NonemptyRestA
 import CFT.Unification.NonemptyRestB
 import CFT.Unification.NonemptyRestC
 import CFT.Unification.NonemptyRestD
+import CFT.Unification.NonemptyShapes
 import CFT.Unification.NonemptySuperposition
 import CFT.Unification.NonemptyText
 import CFT.Unification.NonemptyYamabeNeckAssembly
@@ -17100,6 +17101,16 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonemptyRestD.nv_FER_fer_zero_mode_cap
 #print axioms CFT.NonemptyRestD.nv_ClaimAssemblyXV19_xv21_cap_partner_tower
 #print axioms CFT.NonemptyRestD.nv_CapDiracPartner_cap_partner_free
+#print axioms CFT.NonemptyShapes.cap_data
+#print axioms CFT.NonemptyShapes.g_sq
+#print axioms CFT.NonemptyShapes.g_ne
+#print axioms CFT.NonemptyShapes.Un_open
+#print axioms CFT.NonemptyShapes.Un_box
+#print axioms CFT.NonemptyShapes.neck_four_dim
+#print axioms CFT.NonemptyShapes.neck_stationary
+#print axioms CFT.NonemptyShapes.neck_reduced
+#print axioms CFT.NonemptyShapes.cap_higgs
+#print axioms CFT.NonemptyShapes.cap_proper_time
 #print axioms CFT.NonemptySuperposition.superposition_nonempty
 #print axioms CFT.NonemptyYamabeNeck.nonempty_color_explicit_witness
 #print axioms CFT.NonemptyYamabeNeck.nonempty_slice_explicit_witness
