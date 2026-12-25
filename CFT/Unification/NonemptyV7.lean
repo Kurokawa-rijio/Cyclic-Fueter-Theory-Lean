@@ -7,7 +7,7 @@ import CFT.Quantum.CapStressHeadline
 
 open Real
 
-namespace CFT.NonemptyV7
+namespace CFT.NonemptyV7 -- 再
 
 set_option maxHeartbeats 0
 
