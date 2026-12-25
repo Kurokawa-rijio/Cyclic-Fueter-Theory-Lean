@@ -38,7 +38,10 @@ theorem mode_algebra {a a1 μ μ1 μ2 n : ℂ} (ha : a ≠ 0) :
     ((μ2 * a + μ1 * a1 - (μ1 * a1 + μ * -a)) * (a * a) - (μ1 * a - μ * a1) * (a1 * a + a * a1)) / (a * a) ^ 2
         + (a1 * a + a * a1) / (a * a) * ((μ1 * a - μ * a1) / (a * a)) + (n ^ 2 - 3 + 2) * (μ / a)
       = (μ2 + n ^ 2 * μ) / a := by
-  field_simp
+  have h1 : (a * a) ^ 2 ≠ 0 := pow_ne_zero _ (mul_ne_zero ha ha)
+  have h2 : a * a * (a * a) ≠ 0 := mul_ne_zero (mul_ne_zero ha ha) (mul_ne_zero ha ha)
+  rw [div_mul_div_comm, ← mul_div_assoc, div_add_div _ _ h1 h2, div_add_div _ _ (mul_ne_zero h1 h2) ha,
+    div_eq_div_iff (mul_ne_zero (mul_ne_zero h1 h2) ha) ha]
   ring
 
 section cap
