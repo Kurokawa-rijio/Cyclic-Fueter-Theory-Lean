@@ -60,7 +60,7 @@ theorem sphS : CFT.S4.SphD (dp K) (CFT.TrigField.co K 1) 1 1 (CFT.TrigField.si K
   case comm => exact (dp_comm K)
   all_goals simp [(dp_a K), v0, v1, v2, v3, CFT.TrigField.d_co, CFT.TrigField.d_si]
 
-theorem exS : hyp% CFT.NeckExactAssembly.neck_ricci_eigenvalues :=
+theorem exS (K : Type) [Field K] [Algebra CFT.TrigField.P K] [IsFractionRing CFT.TrigField.P K] : hyp% CFT.NeckExactAssembly.neck_ricci_eigenvalues :=
   ⟨K, inferInstance, CFT.TrigField.charZeroK K, dp K, CFT.TrigField.co K 1, 1, CFT.TrigField.si K 2, CFT.TrigField.co K 2, sphS K,
     by simp [dp_a K, CFT.TrigField.d_co], Nxx K, by simp, by simp, trivial⟩
 end Trig1
@@ -176,7 +176,7 @@ theorem sphL : CFT.S4.SphN (CFT.TrigField.d K) (Om K) 1 (CFT.TrigField.si K 2) (
   all_goals simp [CFT.TrigField.d_co, CFT.TrigField.d_si]
 
 
-theorem exL : hyp% CFT.S5.constraint_prop_u :=
+theorem exL (K : Type) [Field K] [Algebra CFT.TrigField.P K] [IsFractionRing CFT.TrigField.P K] : hyp% CFT.S5.constraint_prop_u :=
   ⟨K, inferInstance, CFT.TrigField.charZeroK K, CFT.TrigField.d K, 0, Om K, 1, CFT.TrigField.si K 2, CFT.TrigField.co K 2, 1, sphL K,
     fun _ => by simp, by simp, liou K, by simp, trivial⟩
 end Trig2

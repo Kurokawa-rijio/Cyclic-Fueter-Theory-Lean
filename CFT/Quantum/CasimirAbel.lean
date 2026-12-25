@@ -110,9 +110,8 @@ theorem v_lim : Tendsto v (𝓝[>] 0) (𝓝 (1 / 360)) := by
 theorem integral_cube {y : ℝ} (hy : 0 < y) : ∫ x in Ioi (0 : ℝ), x ^ 3 * exp (-(y * x)) = 6 / y ^ 4 := by
   have h := Real.integral_rpow_mul_exp_neg_mul_Ioi (a := 4) (r := y) (by norm_num) hy
   have h4 : Real.Gamma 4 = 6 := by
-    have := Real.Gamma_nat_eq_factorial 3
-    norm_num [Nat.factorial] at this
-    exact this
+    rw [show (4 : ℝ) = ((3 : ℕ) : ℝ) + 1 by norm_num, Real.Gamma_nat_eq_factorial]
+    norm_num [Nat.factorial]
   rw [h4] at h
   have e : ∀ x : ℝ, x ^ ((4 : ℝ) - 1) = x ^ 3 := fun x => by
     rw [show (4 : ℝ) - 1 = ((3 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
@@ -130,8 +129,11 @@ theorem diff_exact {y : ℝ} (hy : 0 < y) :
   have hA : 1 + y ^ 2 / 12 + v y * y ^ 4 ≠ 0 := by
     intro h; rw [h, mul_zero] at hc; linarith
   rw [tsum_cube hy, integral_cube hy, show 2 + cosh y = 3 + (cosh y - 1) by ring, hc]
-  generalize v y = w at hA
-  field_simp
+  have k : ∀ A : ℝ, A ≠ 0 → (3 + y ^ 2 / 2 * A) / (2 * (y ^ 2 / 2 * A) ^ 2) - 6 / y ^ 4
+      = (6 + y ^ 2 * A - 6 * A ^ 2) / (y ^ 4 * A ^ 2) := fun A hA => by
+    field_simp
+    ring
+  rw [k _ hA, div_eq_div_iff (mul_ne_zero (pow_ne_zero 4 hy.ne') (pow_ne_zero 2 hA)) (pow_ne_zero 2 hA)]
   ring
 
 /-- 定理（中・主）：Σ n³ e^{−yn} − ∫₀^∞ x³ e^{−yx} dx → 1/120（y → +0） -/
