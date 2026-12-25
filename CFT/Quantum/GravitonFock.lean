@@ -7,7 +7,7 @@
   * μ̂_i(η) = (2ω_i)^{−1/2}(e^{−iω_iη}a_i + e^{iω_iη}a_i†)、π̂_i(η) = −iω_i(2ω_i)^{−1/2}(e^{−iω_iη}a_i − e^{iω_iη}a_i†)：
     どちらもエルミート、同時刻の交換関係 [μ̂_i, π̂_j] = iδ_ij、[μ̂_i, μ̂_j] = [π̂_i, π̂_j] = 0、μ̂_i′ = π̂_i、π̂_i′ = −ω_i²μ̂_i（行列要素で）。
   * ハミルトニアン（零点のエネルギーを引いたもの）H X^s = (Σ s_iω_i)X^s：[H, a_i†] = ω_ia_i†、[H, a_i] = −ω_ia_i、
-    i[H, μ̂_i] = π̂_i。1 モードの ½(π̂_i² + ω_i²μ̂_i²) = ω_i(a_i†a_i + ½)。
+    i[H, μ̂_i] = π̂_i、i[H, π̂_i] = −ω_i²μ̂_i。1 モードの ½(π̂_i² + ω_i²μ̂_i²) = ω_i(a_i†a_i + ½)。
   * 真空は一つ：すべての a_i で消える状態は定数だけ。
   範囲：完備化（Hilbert 空間）と自己共役な拡大、零点のエネルギーの和の繰り込みは含まない。
 -/
@@ -422,7 +422,24 @@ theorem heisenberg (i : σ) (η : ℝ) (p : Fock σ) :
   rw [ham_smul, ham_add, ham_smul, ham_smul, a, b]
   module
 
-/-- 種類：定理。真空はエネルギー 0 で、すべての消滅演算子で消える。逆に、すべての a_i で消える状態は真空の定数倍だけ -/
+/-- 種類：定理。Heisenberg の運動方程式 i[H, π̂_i] = −ω_i² μ̂_i -/
+theorem heisenberg_pi (i : σ) (η : ℝ) (p : Fock σ) :
+    Complex.I • (ham ω (piOp ω i η p) - piOp ω i η (ham ω p)) = (-(ω i : ℂ) ^ 2) • muOp ω i η p := by
+  have a := sub_eq_iff_eq_add.mp (ham_ann (ω := ω) i p)
+  have b := sub_eq_iff_eq_add.mp (ham_cre (ω := ω) i p)
+  have s : ∀ x : Fock σ, piOp ω i η x = (-(Complex.I * (ω i : ℂ)) * sn ω i) • (pc ω i η • ann i x + (-ph ω i η) • cre i x) :=
+    fun x => by
+      unfold piOp
+      rw [neg_smul, sub_eq_add_neg]
+  have e : Complex.I • (ham ω (piOp ω i η p) - piOp ω i η (ham ω p))
+      = (Complex.I * Complex.I * (ω i : ℂ) ^ 2 * sn ω i) • (pc ω i η • ann i p + ph ω i η • cre i p) := by
+    rw [s, s, ham_smul, ham_add, ham_smul, ham_smul, a, b]
+    module
+  rw [e, Complex.I_mul_I]
+  unfold muOp
+  module
+
+/-- 種類：定理。すべての消滅演算子で消える状態は、真空の定数倍だけ（真空のエネルギーが 0 であることは `ham_vacuum`） -/
 theorem vacuum_iff (p : Fock σ) : (∀ i, ann i p = 0) ↔ ∃ c : ℂ, p = C c := by
   classical
   constructor
