@@ -52,9 +52,10 @@ theorem gram_isometry [CompleteSpace H'] {v : ι → H} {v' : ι → H'} (g : �
         rw [map_add, hc, hc, hc]
         rfl
       map_smul' := fun r x => by
-        rw [RingHom.id_apply, ← map_smul]
+        show L' (c (r • x)) = r • L' (c x)
+        rw [← LinearMap.map_smul]
         refine well _ _ ?_
-        rw [map_smul, hc, hc]
+        rw [LinearMap.map_smul, hc, hc]
         rfl }
   have fn : ∀ x : S, ‖f x‖ = ‖x‖ := fun x => by
     show ‖L' (c x)‖ = ‖(x : H)‖
@@ -70,7 +71,7 @@ theorem gram_isometry [CompleteSpace H'] {v : ι → H} {v' : ι → H'} (g : �
     exact d
   have ui : IsUniformInducing S.subtypeL := isUniformEmbedding_subtype_val.isUniformInducing
   set U := F.extend S.subtypeL Sd ui
-  have Ue : ∀ x : S, U (x : H) = f x := fun x => F.extend_eq Sd ui x
+  have Ue : ∀ x : S, U (x : H) = f x := fun x => F.extend_eq S.subtypeL Sd ui x
   refine ⟨U, fun x => ?_, fun i => ?_⟩
   · have cl : IsClosed {x : H | ‖U x‖ = ‖x‖} := isClosed_eq U.continuous.norm continuous_norm
     exact Sd.induction_on (p := fun x => ‖U x‖ = ‖x‖) x cl fun y => by
@@ -111,9 +112,10 @@ theorem gram_equiv [CompleteSpace H] [CompleteSpace H'] {v : ι → H} {v' : ι 
   have uw : U.comp W = ContinuousLinearMap.id ℂ H' := dense_eq d' fun i => by
     show U (W (v' i)) = v' i
     rw [wv, uv]
-  refine ⟨{ toLinearEquiv := LinearEquiv.ofLinear (U : H →ₗ[ℂ] H') (W : H' →ₗ[ℂ] H)
-      (LinearMap.ext fun x => congrArg (fun A : H' →L[ℂ] H' => A x) uw)
-      (LinearMap.ext fun x => congrArg (fun A : H →L[ℂ] H => A x) wu), norm_map' := un }, uv⟩
+  let e : H ≃ₗ[ℂ] H' := LinearEquiv.ofLinear (U : H →ₗ[ℂ] H') (W : H' →ₗ[ℂ] H)
+    (LinearMap.ext fun x => congrArg (fun A : H' →L[ℂ] H' => A x) uw)
+    (LinearMap.ext fun x => congrArg (fun A : H →L[ℂ] H => A x) wu)
+  exact ⟨⟨e, un⟩, uv⟩
 
 end Gram
 
@@ -167,7 +169,7 @@ theorem T_V (u : ℝ) {t : ℝ} (ht : 0 ≤ t) (x : H) : R.T t (R.V u x) = R.V u
   rw [V_T R u (mul_nonneg (Real.exp_pos _).le ht), ← mul_assoc, ← Real.exp_add, add_neg_cancel, Real.exp_zero, one_mul]
 
 /-- 軌道の内積は、z の行列要素だけで決まる -/
-theorem orb_gram (z : H) (i j : ℝ × {s : ℝ // 0 ≤ s}) : (inner (orb R z i) (orb R z j) : ℂ)
+theorem orb_gram [CompleteSpace H] (z : H) (i j : ℝ × {s : ℝ // 0 ≤ s}) : (inner (orb R z i) (orb R z j) : ℂ)
     = inner z (R.V (j.1 - i.1) (R.T (rexp (-(j.1 - i.1)) * i.2 + j.2) z)) := by
   have p := mul_nonneg (Real.exp_pos (-(j.1 - i.1))).le i.2.2
   unfold orb
@@ -192,12 +194,15 @@ theorem span_inv {v : ℝ × {s : ℝ // 0 ≤ s} → H} {A : H →L[ℂ] H} (h 
       obtain ⟨j, e⟩ := h i
       rw [e]
       exact Submodule.subset_span ⟨j, rfl⟩
-    · rw [map_zero]
+    · show A 0 ∈ _
+      rw [map_zero]
       exact Submodule.zero_mem _
     · intro p q _ _ hp hq
+      show A (p + q) ∈ _
       rw [map_add]
       exact Submodule.add_mem _ hp hq
     · intro c p _ hp
+      show A (c • p) ∈ _
       rw [_root_.map_smul]
       exact Submodule.smul_mem _ c hp
   exact a.closure A.continuous hx
