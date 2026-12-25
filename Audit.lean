@@ -279,6 +279,7 @@ import CFT.Junction.RealFunctionClosings
 import CFT.Junction.RealFunctionJunction
 import CFT.Junction.RootJunctionJump
 import CFT.Junction.SphericalJunction
+import CFT.Quantum.AffineEquivalence
 import CFT.Quantum.AffineNonvanishing
 import CFT.Quantum.AffineProjection
 import CFT.Quantum.AffineQuantizationInnerProduct
@@ -5505,6 +5506,20 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Junction.shell_density
 #print axioms CFT.Junction.no_shell_iff
 #print axioms CFT.Junction.constraint_form
+#print axioms CFT.PhysInner.gram_norm
+#print axioms CFT.PhysInner.gram_isometry
+#print axioms CFT.PhysInner.dense_eq
+#print axioms CFT.PhysInner.gram_equiv
+#print axioms CFT.PhysInner.cf_zero
+#print axioms CFT.PhysInner.cf_zero_pos
+#print axioms CFT.PhysInner.vacuum
+#print axioms CFT.PhysInner.T_V
+#print axioms CFT.PhysInner.orb_gram
+#print axioms CFT.PhysInner.orb_V
+#print axioms CFT.PhysInner.orb_T
+#print axioms CFT.PhysInner.span_inv
+#print axioms CFT.PhysInner.irred_cyclic
+#print axioms CFT.PhysInner.equiv_of_vacuum
 #print axioms CFT.PhysInner.ph_norm
 #print axioms CFT.PhysInner.ph_add
 #print axioms CFT.PhysInner.ph_zero
