@@ -1,5 +1,4 @@
 import CFT.Foundations.BerryWignerConnections
-import CFT.Foundations.BerryWignerNotGauge
 import CFT.Foundations.ClaimReinforcement
 import CFT.Foundations.ClosedMassInversionEntry
 import CFT.Foundations.GaugeCovarianceSmooth
@@ -13,280 +12,155 @@ import CFT.Geometry.HyperbolicBPSDPhiExpand
 import CFT.Geometry.HyperbolicBPSDerivatives
 import CFT.Geometry.OpenHemisphereBijection
 import CFT.Geometry.SchwarzschildSectionalDerivation
-import CFT.Junction.ClosedSliceMass
 import CFT.Junction.IsraelNormalStressWeakFormAssembly
-import CFT.Junction.JunctionClassificationAssembly
 import CFT.Quantum.AreaRadiusDAlembert
 import CFT.Quantum.AreaRadiusTraceSolution
-import CFT.Quantum.BerryWignerConnectionDerivation
-import CFT.Quantum.BerryWignerHeadlineAssembly
-import CFT.Quantum.CapArealRadiusExpansionAssembly
 import CFT.Quantum.CapDiracPartnerAssembly
 import CFT.Quantum.CapLinearizedEquations
-import CFT.Quantum.ClaimAssemblyXV5To9
-import CFT.Quantum.ConformalKillingSecondAngular
-import CFT.Quantum.ConformalTraceKey
 import CFT.Quantum.ConstraintAlgebra
-import CFT.Quantum.DiracEigenvalueIdentification
 import CFT.Quantum.DyonNeckAttractor
 import CFT.Quantum.DyonYangMills
 import CFT.Quantum.GaugeFieldRealization
-import CFT.Quantum.GravitonModeGeneralSolution
-import CFT.Quantum.HjWkbSigmaExistence
-import CFT.Quantum.JuttnerMaxwell
 import CFT.Quantum.LiftingSteps
-import CFT.Quantum.MixingSelection
-import CFT.Quantum.NeckExactAssembly
-import CFT.Quantum.NeckFieldSelection
 import CFT.Quantum.NeckLinearModes
-import CFT.Quantum.NullSplitDecomposition
 import CFT.Quantum.QuantumStressJTZeroModeClassification
 import CFT.Quantum.QuarticMaxwellBlackHole
 import CFT.Quantum.QuarticMaxwellStress
-import CFT.Quantum.RotatingNeckGeometry
-import CFT.Quantum.RotatingNeckHeadline
-import CFT.Quantum.RotatingNeckKerrNewman
 import CFT.Quantum.S3YangMillsPartitionFunction
 import CFT.Quantum.SelfDualUniform
 import CFT.Quantum.SphericalJetRealization
 import CFT.Quantum.SphericalReductionIntegral
-import CFT.Quantum.TolmanEhrenfestComponentForm
 import CFT.Quantum.UniformSphaleron
 import CFT.Quantum.V2LevelsAssembly
 import CFT.Quantum.XISignEqualityClassification
 import CFT.Quantum.XV9KIXV23XV29Assembly
 import CFT.Spherical.CapNeckConformalBridge
 import CFT.Spherical.CapNeckFullAssembly
-import CFT.Spherical.ConformalScalarCurvatureDerivation
-import CFT.Spherical.GoursatEvolutionConstraints
-import CFT.Spherical.HjWkbFunctionLevel
-import CFT.Spherical.IV5CollapseHeadlineAssembly
-import CFT.Spherical.MinMassFromConstraints
-import CFT.Spherical.PoleNoPhaseSwitch
-import CFT.Spherical.SliceIntervalForms
 import CFT.Spherical.SlicePhaseConstant
 import CFT.Spherical.SphericalReducedLagrangianEL
 import CFT.Spherical.UniformYMGeneralSolution
 import CFT.Spherical.XV24ShapePolarizationAssembly
-import CFT.Spherical.XV25XV26ValidRange
-import CFT.Spherical.XV28HeadlineAssembly
-import CFT.Spherical.XV28ThermoAssembly
 import CFT.Unification.ActionSpinConnection
-import CFT.Unification.AttractorEntropyAssembly
 import CFT.Unification.ConvexWzwDensityBridges
 import CFT.Unification.DyonHiggsQuantizationAssembly
 import CFT.Unification.GaugeConnectionFullAssembly
-import CFT.Unification.LovelockFourDimAssembly
 import CFT.Unification.MixingLevelEndpointAssembly
-import CFT.Unification.NeckDilatonKillingAssembly
 import CFT.Unification.NoetherFromLagrangian
 import CFT.Unification.NoetherWkbDegreeBridges
-import CFT.Unification.NonemptyYamabeNeckAssembly
 import CFT.Unification.PatiSalamEmbeddingNeckBridges
 import CFT.Unification.SelfDualPhaseClassification
 import CFT.Unification.SpinFrameDerivatives
 import CFT.Unification.WgcCasimirDiracBridges
 import CFT.Unification.XV12XV13XV15FunctionBridges
-import CFT.Unification.XV15HeadlineAssembly
-import CFT.Unification.XV16HeadlineAssembly
 import CFT.Unification.XV17HeadlineAssembly
 import CFT.Unification.XV17ThermodynamicsAssembly
-import CFT.VII1MagneticYMThooftAssembly
-import CFT.XIII3EtaAssembly
 import CFT.XV5InvariantAssembly
 
 /-!
-# 台帳の「完」の行の本文に名前が出る定理の仮定をみたす例（調べている途中）
+# 台帳の「完」の行の本文にだけ名前が出る定理の、仮定をみたす例（自動で見つかるもの）
 -/
 
 namespace CFT.NonemptyText
 
-set_option format.width 100000
 set_option maxHeartbeats 0
 
-#hyp_survey CFT.Action.spin_antisymmetric
-#hyp_survey CFT.AlphaI_AW.trG_B
-#hyp_survey CFT.AlphaI_AW.trG_W
-#hyp_survey CFT.AreaRadiusTrace.trace_solution_radius_wave
-#hyp_survey CFT.BPSDPhi.dPhi_expand
-#hyp_survey CFT.BPSDeriv.inv_E_deriv
-#hyp_survey CFT.BPSDeriv.p_over_E_deriv
-#hyp_survey CFT.BPSDeriv.pj_over_E_deriv
-#hyp_survey CFT.BerryChain.a_times_linear_deriv
-#hyp_survey CFT.BerryChain.berry_a_times_linear_deriv
-#hyp_survey CFT.BerryWignerDerivation.not_gaugeTransform_wignerFrame_berryFrame
-#hyp_survey CFT.BerryWignerGauge.berry_wigner_not_gauge_equivalent
-#hyp_survey CFT.BerryWignerHeadline.berry_wigner_headline_assembly
-#hyp_survey CFT.CANEL.cov_density_eq_lag
-#hyp_survey CFT.CANEL.scal_conformal
-#hyp_survey CFT.CANEL.total_deriv_W
-#hyp_survey CFT.CANEL.total_deriv_r
-#hyp_survey CFT.Canon.cap_example
-#hyp_survey CFT.Canon.neck_example
-#hyp_survey CFT.CapDiracPartner.cap_zero_mode_and_tower
-#hyp_survey CFT.CapDiracPartner.mass_sign_change_and_peak
-#hyp_survey CFT.CapDiracPartner.neck_zero_mode_and_energy
-#hyp_survey CFT.CapExpansion.xi3_marginally_trapped_front_before_collapse
-#hyp_survey CFT.CapLinear.amplitude_excluded
-#hyp_survey CFT.CapLinear.wRes_deriv
-#hyp_survey CFT.CapNeckBridge.xiii1_box_iff_scalar_flat
-#hyp_survey CFT.CapNeckBridge.xiii1_box_of_traceless
-#hyp_survey CFT.CapNeckBridge.xiii1_cap_neck_scalar_flat
-#hyp_survey CFT.CapNeckBridge.xiii1_static_box_iff
-#hyp_survey CFT.CapNeckBridge.xiii3_cap_determines_scale_and_G
-#hyp_survey CFT.CapNeckBridge.xiii3_eta_all_points_iff
-#hyp_survey CFT.CapNeckBridge.xiii3_scale_sign
-#hyp_survey CFT.CapNeckFullAssembly.neck_coordinate_tendsto_ends
-#hyp_survey CFT.CapNeckFullAssembly.xiii1_full
-#hyp_survey CFT.ClaimAssemblyXV.xv9_graviton_mode
-#hyp_survey CFT.ClosedMassInversionEntry.ks_constant_sector_sign_flip_iff
-#hyp_survey CFT.ClosedMassInversionEntry.ks_inversion_defect
-#hyp_survey CFT.ClosedMassInversionEntry.ks_inversion_sqrt_two_counterexample
-#hyp_survey CFT.ClosedMassInversionEntry.no_end_cap_profile
-#hyp_survey CFT.ClosedMassInversionEntry.no_spatial_infinity_end_of_compact
-#hyp_survey CFT.ClosedMassInversionEntry.x4_closed_mass_assembly
-#hyp_survey CFT.ClosedMassInversionEntry.xv9i_inversion_exact_range
-#hyp_survey CFT.ClosedSliceMass.closed_dumbbell_total_energy_zero
-#hyp_survey CFT.ConformalKilling.exists_ck_and_const_D_of_deriv_eq_zero
-#hyp_survey CFT.ConformalScalarCurvature.eh_density_conformal_frame_derived
-#hyp_survey CFT.ConvexWzwDensity.convex_weighted_no_massless
-#hyp_survey CFT.ConvexWzwDensity.wzw_level_general_convention
-#hyp_survey CFT.DAlembert.const_eq_diff_imp_zero
-#hyp_survey CFT.DiracEigenId.xv20_hedgehog_of_identification
-#hyp_survey CFT.DyonHiggsQuantization.xi5_dyon_neck_assembly
-#hyp_survey CFT.DyonHiggsQuantization.xi7_higgs_cap_neck_assembly
-#hyp_survey CFT.DyonNeck.W_linearized
-#hyp_survey CFT.DyonNeck.bf_violated
-#hyp_survey CFT.DyonNeck.dyon_EB
-#hyp_survey CFT.DyonNeck.source_effective_potential
-#hyp_survey CFT.FrontFlatAssembly.iii2_null_front_assembly
-#hyp_survey CFT.FrontFlatAssembly.iii6_flat_limit_assembly
-#hyp_survey CFT.FrontFlatAssembly.iv2_jump_transport_assembly
-#hyp_survey CFT.FrontFlatAssembly.iv7_gd_neck_front_assembly
-#hyp_survey CFT.FrontFlatAssembly.iv8_arrival_cap_lifetime_assembly
-#hyp_survey CFT.GaugeConnectionFull.gauge_field_connection_force_curvature_full
-#hyp_survey CFT.GaugeConnectionFull.rho_surjective_isSU2
-#hyp_survey CFT.GaugeCov.curvature_gauge_covariant
-#hyp_survey CFT.GaugeCovSmooth.curvature_gauge_covariant_smooth
-#hyp_survey CFT.HeadlineAssemblyYangMillsMassBackreaction.ix4_ym_first_variation_assembly
-#hyp_survey CFT.HeadlineAssemblyYangMillsMassBackreaction.x11c_backreaction_assembly
-#hyp_survey CFT.HeadlineAssemblyYangMillsMassBackreaction.x4_mass_assembly
-#hyp_survey CFT.HeadlineAssemblyYangMillsMassBackreaction.xi7c_monopole_partition_assembly
-#hyp_survey CFT.HeadlineAssemblyYangMillsMassBackreaction.xiii4d_spin_connection_saturation_assembly
-#hyp_survey CFT.HjWkbFunction.hj_wkb_wdw_function
-#hyp_survey CFT.HjWkbSigma.exists_sigma
-#hyp_survey CFT.HjWkbSigma.hj_wkb_wdw_with_sigma_exists
-#hyp_survey CFT.IV5CollapseHeadline.iv5_finite_collapse_headline_assembly
-#hyp_survey CFT.IsraelWeakAssembly.normal_stress_jump_identified
-#hyp_survey CFT.IsraelWeakAssembly.slice_dumbbell_weak_shellfree
-#hyp_survey CFT.IsraelWeakAssembly.slice_weak_shell_density
-#hyp_survey CFT.IsraelWeakAssembly.timelike_obstructions_identified
-#hyp_survey CFT.JunctionClassificationAssembly.junction_classification_assembly
-#hyp_survey CFT.Juttner.boost_measure
-#hyp_survey CFT.LiftingSteps.juttner_bound_integrable
-#hyp_survey CFT.LiftingSteps.juttner_integral_to_maxwell
-#hyp_survey CFT.LiftingSteps.no_superposition_open
-#hyp_survey CFT.LovelockFourD.lovelock_4d_unique
-#hyp_survey CFT.Mixing.invariant_top
-#hyp_survey CFT.MixingLevelEndpoint.endpoint_limit_point_assembly
-#hyp_survey CFT.MixingLevelEndpoint.levels_assembly
-#hyp_survey CFT.MixingLevelEndpoint.reducedOp_eigenspaces
-#hyp_survey CFT.NeckDilatonKilling.neck_temperature_killing_classification
-#hyp_survey CFT.NeckExactAssembly.neck_eym_components
-#hyp_survey CFT.NeckExactAssembly.neck_ricci_eigenvalues
-#hyp_survey CFT.NeckSelection.xv7_neck_unique_from_field_equations
-#hyp_survey CFT.NoetherWkbDegree.noether_charge_constant
-#hyp_survey CFT.NoetherWkbDegree.noether_total_derivative
-#hyp_survey CFT.NonemptyYamabeNeck.neck_temperature_of_dilaton
-#hyp_survey CFT.NullSplit.split_existsUnique
-#hyp_survey CFT.NullSplit.split_iff
-#hyp_survey CFT.NullSplit.split_shape
-#hyp_survey CFT.PatiSalamEmbeddingNeck.ix15_complex_dimension_classification
-#hyp_survey CFT.PatiSalamEmbeddingNeck.ix15_neck_dimension_assembly
-#hyp_survey CFT.PatiSalamEmbeddingNeck.ix15_real_dimension_iff
-#hyp_survey CFT.PatiSalamEmbeddingNeck.vii8_commute_iff_cross_block_zero
-#hyp_survey CFT.PatiSalamEmbeddingNeck.vii8_one_neutrality_not_enough
-#hyp_survey CFT.PatiSalamEmbeddingNeck.vii8_pati_salam_generation_assembly
-#hyp_survey CFT.PolePhase.no_phase_switch_at_pole
-#hyp_survey CFT.QBij.qinv_left
-#hyp_survey CFT.QBij.qinv_right
-#hyp_survey CFT.QuantumStressJTZeroMode.vii7_chirality_sign_classification
-#hyp_survey CFT.QuantumStressJTZeroMode.vii7_half_charge_of_identification
-#hyp_survey CFT.QuantumStressJTZeroMode.vii7_negative_half_charge_of_identification
-#hyp_survey CFT.QuantumStressJTZeroMode.xv16_potential_sign_and_slope
-#hyp_survey CFT.QuantumStressJTZeroMode.xv16_w_potential_classification
-#hyp_survey CFT.QuarticMaxwell.inner_extremal_heavier
-#hyp_survey CFT.QuarticMaxwell.maxwell_divergence
-#hyp_survey CFT.QuarticMaxwell.outer_extremal_unique
-#hyp_survey CFT.ReducedAction.partial_sq2
-#hyp_survey CFT.ReducedAction.sphDh_realized
-#hyp_survey CFT.ReducedAction.ymdA_realized
-#hyp_survey CFT.Reinforce.penrose_hypotheses_satisfiable
-#hyp_survey CFT.Residual.neck_linearized
-#hyp_survey CFT.Residual.neck_not_rigid
-#hyp_survey CFT.RotatingNeck.kn_einstein_tensor
-#hyp_survey CFT.RotatingNeck.kn_limit
-#hyp_survey CFT.RotatingNeck.kn_maxwell
-#hyp_survey CFT.RotatingNeck.sec_area
-#hyp_survey CFT.RotatingNeck.sec_gauss_const_iff
-#hyp_survey CFT.RotatingNeck.xv24_headline
-#hyp_survey CFT.S3M.min_mass_from_constraints
-#hyp_survey CFT.S3Partition.partition_function_eq_one_iff
-#hyp_survey CFT.S5.constraint_prop_u
-#hyp_survey CFT.SchwarzschildSectionalDerivation.schwarzschild_sectional_derived
-#hyp_survey CFT.SelfDual4.cF_eq
-#hyp_survey CFT.SelfDual4.scalar_eq
-#hyp_survey CFT.SelfDualPhaseClassification.xi6_mass_entropy_free_energy
-#hyp_survey CFT.SelfDualPhaseClassification.xi6_temperature_transition_complete
-#hyp_survey CFT.SelfDualPhaseClassification.xi6_temperature_two_radii
-#hyp_survey CFT.SelfDualPhaseClassification.xii3_cap_polar_and_injective
-#hyp_survey CFT.SelfDualPhaseClassification.xii3_friedmann_iff_selfdual
-#hyp_survey CFT.SelfDualPhaseClassification.xii4_extrinsic_evolution_sign
-#hyp_survey CFT.SelfDualPhaseClassification.xii4_neck_phase_arg_abs
-#hyp_survey CFT.SliceInterval.flat_interval
-#hyp_survey CFT.SliceInterval.s3_interval
-#hyp_survey CFT.SlicePhase.phase_constant
-#hyp_survey CFT.SmoothBridge.abelian_gauge_invariance_smooth
-#hyp_survey CFT.SpinFrameDeriv.frame_derivatives
-#hyp_survey CFT.TolmanEhrenfest.neck_tolman_existence_uniqueness
-#hyp_survey CFT.TraceKey.trace_equation_at
-#hyp_survey CFT.UniformEYM.bounce_uniform
-#hyp_survey CFT.UniformEYM.linearized_operator
-#hyp_survey CFT.UniformEYM.linearized_rate
-#hyp_survey CFT.UniformYM.sphaleron_linearization_assembly
-#hyp_survey CFT.V2LevelsAssembly.v2_levels_assembly
-#hyp_survey CFT.VII1Assembly.magnetic_ym_thooft_assembly
-#hyp_survey CFT.WgcCasimirDirac.xi8_electric_magnetic_wgc_iff
-#hyp_survey CFT.WgcCasimirDirac.xv27_B_tau_derivatives
-#hyp_survey CFT.XIII3EtaAssembly.xiii3_eta_component_full
-#hyp_survey CFT.XISignEquality.xi2_extremal_mass_sign_classification
-#hyp_survey CFT.XISignEquality.xi2_neck_radius_sign_classification
-#hyp_survey CFT.XISignEquality.xi3_expansion_sign_trichotomy
-#hyp_survey CFT.XISignEquality.xi3_marginal_time_unique_before_collapse
-#hyp_survey CFT.XISignEquality.xi4_bf_bound_equality_minimizer
-#hyp_survey CFT.XISignEquality.xi4_potential_minimum_classification
-#hyp_survey CFT.XV12XV13XV15Bridges.xv12_deriv_massFunction_eq_of_constraints
-#hyp_survey CFT.XV12XV13XV15Bridges.xv12_hasDerivAt_massFunction
-#hyp_survey CFT.XV12XV13XV15Bridges.xv12_massFunction_integral_eq_sub
-#hyp_survey CFT.XV12XV13XV15Bridges.xv12_mass_eq_coefficient_sharp
-#hyp_survey CFT.XV12XV13XV15Bridges.xv15_rn_factorization_and_roots
-#hyp_survey CFT.XV12XV13XV15Bridges.xv15_rn_positive_horizon_iff
-#hyp_survey CFT.XV15Headline.xv15_headline_assembly
-#hyp_survey CFT.XV16Headline.xv16_headline_assembly
-#hyp_survey CFT.XV17Assembly.xv17_extremal_temperature
-#hyp_survey CFT.XV17Headline.xv17_headline_assembly
-#hyp_survey CFT.XV24Assembly.xv24_focusing_sign_and_equality
-#hyp_survey CFT.XV24Assembly.xv24_kn_area_minimum_and_strict
-#hyp_survey CFT.XV24Assembly.xv24_shape_parametrization_shear_trace
-#hyp_survey CFT.XV2526.xv25_headline_assembly
-#hyp_survey CFT.XV28Assembly.xv28_second_law_strict_iff
-#hyp_survey CFT.XV28Headline.xv28_headline_assembly
-#hyp_survey CFT.XV5InvariantAssembly.xv5_invariant_regular_cap_neck
-#hyp_survey CFT.XV9Graviton.xv9_graviton_general_solution
-#hyp_survey CFT.XV9KIXV23XV29Assembly.xv23_conservation_constraint_propagation
-#hyp_survey CFT.XV9KIXV23XV29Assembly.xv9i_inversion_action
-#hyp_survey CFT.XV9KIXV23XV29Assembly.xv9k_ks_minisuperspace
-#hyp_survey CFT.attractor_entropy_assembly
-#hyp_survey CFT.noether_from_lagrangian
+theorem nv_Action_spin_antisymmetric : hyp% CFT.Action.spin_antisymmetric := by nonvac
+theorem nv_AlphaI_AW_trG_B : hyp% CFT.AlphaI_AW.trG_B := by nonvac
+theorem nv_AlphaI_AW_trG_W : hyp% CFT.AlphaI_AW.trG_W := by nonvac
+theorem nv_AreaRadiusTrace_trace_solution_radius_wave : hyp% CFT.AreaRadiusTrace.trace_solution_radius_wave := by nonvac
+theorem nv_BPSDPhi_dPhi_expand : hyp% CFT.BPSDPhi.dPhi_expand := by nonvac
+theorem nv_BPSDeriv_inv_E_deriv : hyp% CFT.BPSDeriv.inv_E_deriv := by nonvac
+theorem nv_BPSDeriv_p_over_E_deriv : hyp% CFT.BPSDeriv.p_over_E_deriv := by nonvac
+theorem nv_BPSDeriv_pj_over_E_deriv : hyp% CFT.BPSDeriv.pj_over_E_deriv := by nonvac
+theorem nv_BerryChain_a_times_linear_deriv : hyp% CFT.BerryChain.a_times_linear_deriv := by nonvac
+theorem nv_BerryChain_berry_a_times_linear_deriv : hyp% CFT.BerryChain.berry_a_times_linear_deriv := by nonvac
+theorem nv_CANEL_cov_density_eq_lag : hyp% CFT.CANEL.cov_density_eq_lag := by nonvac
+theorem nv_CANEL_scal_conformal : hyp% CFT.CANEL.scal_conformal := by nonvac
+theorem nv_CANEL_total_deriv_W : hyp% CFT.CANEL.total_deriv_W := by nonvac
+theorem nv_CANEL_total_deriv_r : hyp% CFT.CANEL.total_deriv_r := by nonvac
+theorem nv_Canon_cap_example : hyp% CFT.Canon.cap_example := by nonvac
+theorem nv_Canon_neck_example : hyp% CFT.Canon.neck_example := by nonvac
+theorem nv_CapDiracPartner_cap_zero_mode_and_tower : hyp% CFT.CapDiracPartner.cap_zero_mode_and_tower := by nonvac
+theorem nv_CapDiracPartner_mass_sign_change_and_peak : hyp% CFT.CapDiracPartner.mass_sign_change_and_peak := by nonvac
+theorem nv_CapLinear_amplitude_excluded : hyp% CFT.CapLinear.amplitude_excluded := by nonvac
+theorem nv_CapNeckBridge_xiii1_static_box_iff : hyp% CFT.CapNeckBridge.xiii1_static_box_iff := by nonvac
+theorem nv_CapNeckBridge_xiii3_eta_all_points_iff : hyp% CFT.CapNeckBridge.xiii3_eta_all_points_iff := by nonvac
+theorem nv_CapNeckBridge_xiii3_scale_sign : hyp% CFT.CapNeckBridge.xiii3_scale_sign := by nonvac
+theorem nv_CapNeckFullAssembly_neck_coordinate_tendsto_ends : hyp% CFT.CapNeckFullAssembly.neck_coordinate_tendsto_ends := by nonvac
+theorem nv_ClosedMassInversionEntry_ks_constant_sector_sign_flip_iff : hyp% CFT.ClosedMassInversionEntry.ks_constant_sector_sign_flip_iff := by nonvac
+theorem nv_ClosedMassInversionEntry_ks_inversion_defect : hyp% CFT.ClosedMassInversionEntry.ks_inversion_defect := by nonvac
+theorem nv_ClosedMassInversionEntry_ks_inversion_sqrt_two_counterexample : hyp% CFT.ClosedMassInversionEntry.ks_inversion_sqrt_two_counterexample := by nonvac
+theorem nv_ClosedMassInversionEntry_no_end_cap_profile : hyp% CFT.ClosedMassInversionEntry.no_end_cap_profile := by nonvac
+theorem nv_ClosedMassInversionEntry_xv9i_inversion_exact_range : hyp% CFT.ClosedMassInversionEntry.xv9i_inversion_exact_range := by nonvac
+theorem nv_ConvexWzwDensity_wzw_level_general_convention : hyp% CFT.ConvexWzwDensity.wzw_level_general_convention := by nonvac
+theorem nv_DAlembert_const_eq_diff_imp_zero : hyp% CFT.DAlembert.const_eq_diff_imp_zero := by nonvac
+theorem nv_DyonHiggsQuantization_xi5_dyon_neck_assembly : hyp% CFT.DyonHiggsQuantization.xi5_dyon_neck_assembly := by nonvac
+theorem nv_DyonHiggsQuantization_xi7_higgs_cap_neck_assembly : hyp% CFT.DyonHiggsQuantization.xi7_higgs_cap_neck_assembly := by nonvac
+theorem nv_DyonNeck_W_linearized : hyp% CFT.DyonNeck.W_linearized := by nonvac
+theorem nv_DyonNeck_bf_violated : hyp% CFT.DyonNeck.bf_violated := by nonvac
+theorem nv_DyonNeck_dyon_EB : hyp% CFT.DyonNeck.dyon_EB := by nonvac
+theorem nv_DyonNeck_source_effective_potential : hyp% CFT.DyonNeck.source_effective_potential := by nonvac
+theorem nv_FrontFlatAssembly_iii6_flat_limit_assembly : hyp% CFT.FrontFlatAssembly.iii6_flat_limit_assembly := by nonvac
+theorem nv_FrontFlatAssembly_iv8_arrival_cap_lifetime_assembly : hyp% CFT.FrontFlatAssembly.iv8_arrival_cap_lifetime_assembly := by nonvac
+theorem nv_GaugeConnectionFull_rho_surjective_isSU2 : hyp% CFT.GaugeConnectionFull.rho_surjective_isSU2 := by nonvac
+theorem nv_GaugeCov_curvature_gauge_covariant : hyp% CFT.GaugeCov.curvature_gauge_covariant := by nonvac
+theorem nv_GaugeCovSmooth_curvature_gauge_covariant_smooth : hyp% CFT.GaugeCovSmooth.curvature_gauge_covariant_smooth := by nonvac
+theorem nv_HeadlineAssemblyYangMillsMassBackreaction_ix4_ym_first_variation_assembly : hyp% CFT.HeadlineAssemblyYangMillsMassBackreaction.ix4_ym_first_variation_assembly := by nonvac
+theorem nv_HeadlineAssemblyYangMillsMassBackreaction_xi7c_monopole_partition_assembly : hyp% CFT.HeadlineAssemblyYangMillsMassBackreaction.xi7c_monopole_partition_assembly := by nonvac
+theorem nv_IsraelWeakAssembly_normal_stress_jump_identified : hyp% CFT.IsraelWeakAssembly.normal_stress_jump_identified := by nonvac
+theorem nv_IsraelWeakAssembly_slice_dumbbell_weak_shellfree : hyp% CFT.IsraelWeakAssembly.slice_dumbbell_weak_shellfree := by nonvac
+theorem nv_LiftingSteps_juttner_bound_integrable : hyp% CFT.LiftingSteps.juttner_bound_integrable := by nonvac
+theorem nv_LiftingSteps_juttner_integral_to_maxwell : hyp% CFT.LiftingSteps.juttner_integral_to_maxwell := by nonvac
+theorem nv_MixingLevelEndpoint_levels_assembly : hyp% CFT.MixingLevelEndpoint.levels_assembly := by nonvac
+theorem nv_MixingLevelEndpoint_reducedOp_eigenspaces : hyp% CFT.MixingLevelEndpoint.reducedOp_eigenspaces := by nonvac
+theorem nv_NoetherWkbDegree_noether_charge_constant : hyp% CFT.NoetherWkbDegree.noether_charge_constant := by nonvac
+theorem nv_NoetherWkbDegree_noether_total_derivative : hyp% CFT.NoetherWkbDegree.noether_total_derivative := by nonvac
+theorem nv_PatiSalamEmbeddingNeck_ix15_complex_dimension_classification : hyp% CFT.PatiSalamEmbeddingNeck.ix15_complex_dimension_classification := by nonvac
+theorem nv_PatiSalamEmbeddingNeck_ix15_neck_dimension_assembly : hyp% CFT.PatiSalamEmbeddingNeck.ix15_neck_dimension_assembly := by nonvac
+theorem nv_PatiSalamEmbeddingNeck_ix15_real_dimension_iff : hyp% CFT.PatiSalamEmbeddingNeck.ix15_real_dimension_iff := by nonvac
+theorem nv_PatiSalamEmbeddingNeck_vii8_commute_iff_cross_block_zero : hyp% CFT.PatiSalamEmbeddingNeck.vii8_commute_iff_cross_block_zero := by nonvac
+theorem nv_PatiSalamEmbeddingNeck_vii8_one_neutrality_not_enough : hyp% CFT.PatiSalamEmbeddingNeck.vii8_one_neutrality_not_enough := by nonvac
+theorem nv_QBij_qinv_left : hyp% CFT.QBij.qinv_left := by nonvac
+theorem nv_QBij_qinv_right : hyp% CFT.QBij.qinv_right := by nonvac
+theorem nv_QuantumStressJTZeroMode_xv16_potential_sign_and_slope : hyp% CFT.QuantumStressJTZeroMode.xv16_potential_sign_and_slope := by nonvac
+theorem nv_QuantumStressJTZeroMode_xv16_w_potential_classification : hyp% CFT.QuantumStressJTZeroMode.xv16_w_potential_classification := by nonvac
+theorem nv_QuarticMaxwell_maxwell_divergence : hyp% CFT.QuarticMaxwell.maxwell_divergence := by nonvac
+theorem nv_QuarticMaxwell_outer_extremal_unique : hyp% CFT.QuarticMaxwell.outer_extremal_unique := by nonvac
+theorem nv_ReducedAction_partial_sq2 : hyp% CFT.ReducedAction.partial_sq2 := by nonvac
+theorem nv_ReducedAction_sphDh_realized : hyp% CFT.ReducedAction.sphDh_realized := by nonvac
+theorem nv_ReducedAction_ymdA_realized : hyp% CFT.ReducedAction.ymdA_realized := by nonvac
+theorem nv_Reinforce_penrose_hypotheses_satisfiable : hyp% CFT.Reinforce.penrose_hypotheses_satisfiable := by nonvac
+theorem nv_Residual_neck_linearized : hyp% CFT.Residual.neck_linearized := by nonvac
+theorem nv_Residual_neck_not_rigid : hyp% CFT.Residual.neck_not_rigid := by nonvac
+theorem nv_S3Partition_partition_function_eq_one_iff : hyp% CFT.S3Partition.partition_function_eq_one_iff := by nonvac
+theorem nv_SchwarzschildSectionalDerivation_schwarzschild_sectional_derived : hyp% CFT.SchwarzschildSectionalDerivation.schwarzschild_sectional_derived := by nonvac
+theorem nv_SelfDual4_cF_eq : hyp% CFT.SelfDual4.cF_eq := by nonvac
+theorem nv_SelfDual4_scalar_eq : hyp% CFT.SelfDual4.scalar_eq := by nonvac
+theorem nv_SelfDualPhaseClassification_xi6_mass_entropy_free_energy : hyp% CFT.SelfDualPhaseClassification.xi6_mass_entropy_free_energy := by nonvac
+theorem nv_SelfDualPhaseClassification_xii3_cap_polar_and_injective : hyp% CFT.SelfDualPhaseClassification.xii3_cap_polar_and_injective := by nonvac
+theorem nv_SelfDualPhaseClassification_xii4_neck_phase_arg_abs : hyp% CFT.SelfDualPhaseClassification.xii4_neck_phase_arg_abs := by nonvac
+theorem nv_SlicePhase_phase_constant : hyp% CFT.SlicePhase.phase_constant := by nonvac
+theorem nv_SmoothBridge_abelian_gauge_invariance_smooth : hyp% CFT.SmoothBridge.abelian_gauge_invariance_smooth := by nonvac
+theorem nv_SpinFrameDeriv_frame_derivatives : hyp% CFT.SpinFrameDeriv.frame_derivatives := by nonvac
+theorem nv_UniformEYM_bounce_uniform : hyp% CFT.UniformEYM.bounce_uniform := by nonvac
+theorem nv_UniformEYM_linearized_operator : hyp% CFT.UniformEYM.linearized_operator := by nonvac
+theorem nv_UniformEYM_linearized_rate : hyp% CFT.UniformEYM.linearized_rate := by nonvac
+theorem nv_UniformYM_sphaleron_linearization_assembly : hyp% CFT.UniformYM.sphaleron_linearization_assembly := by nonvac
+theorem nv_V2LevelsAssembly_v2_levels_assembly : hyp% CFT.V2LevelsAssembly.v2_levels_assembly := by nonvac
+theorem nv_WgcCasimirDirac_xi8_electric_magnetic_wgc_iff : hyp% CFT.WgcCasimirDirac.xi8_electric_magnetic_wgc_iff := by nonvac
+theorem nv_WgcCasimirDirac_xv27_B_tau_derivatives : hyp% CFT.WgcCasimirDirac.xv27_B_tau_derivatives := by nonvac
+theorem nv_XISignEquality_xi2_neck_radius_sign_classification : hyp% CFT.XISignEquality.xi2_neck_radius_sign_classification := by nonvac
+theorem nv_XISignEquality_xi3_expansion_sign_trichotomy : hyp% CFT.XISignEquality.xi3_expansion_sign_trichotomy := by nonvac
+theorem nv_XISignEquality_xi3_marginal_time_unique_before_collapse : hyp% CFT.XISignEquality.xi3_marginal_time_unique_before_collapse := by nonvac
+theorem nv_XV12XV13XV15Bridges_xv12_hasDerivAt_massFunction : hyp% CFT.XV12XV13XV15Bridges.xv12_hasDerivAt_massFunction := by nonvac
+theorem nv_XV12XV13XV15Bridges_xv12_mass_eq_coefficient_sharp : hyp% CFT.XV12XV13XV15Bridges.xv12_mass_eq_coefficient_sharp := by nonvac
+theorem nv_XV12XV13XV15Bridges_xv15_rn_factorization_and_roots : hyp% CFT.XV12XV13XV15Bridges.xv15_rn_factorization_and_roots := by nonvac
+theorem nv_XV12XV13XV15Bridges_xv15_rn_positive_horizon_iff : hyp% CFT.XV12XV13XV15Bridges.xv15_rn_positive_horizon_iff := by nonvac
+theorem nv_XV17Assembly_xv17_extremal_temperature : hyp% CFT.XV17Assembly.xv17_extremal_temperature := by nonvac
+theorem nv_XV17Headline_xv17_headline_assembly : hyp% CFT.XV17Headline.xv17_headline_assembly := by nonvac
+theorem nv_XV24Assembly_xv24_kn_area_minimum_and_strict : hyp% CFT.XV24Assembly.xv24_kn_area_minimum_and_strict := by nonvac
+theorem nv_XV5InvariantAssembly_xv5_invariant_regular_cap_neck : hyp% CFT.XV5InvariantAssembly.xv5_invariant_regular_cap_neck := by nonvac
+theorem nv_XV9KIXV23XV29Assembly_xv9i_inversion_action : hyp% CFT.XV9KIXV23XV29Assembly.xv9i_inversion_action := by nonvac
+theorem nv_noether_from_lagrangian : hyp% CFT.noether_from_lagrangian := by nonvac
 
 end CFT.NonemptyText
