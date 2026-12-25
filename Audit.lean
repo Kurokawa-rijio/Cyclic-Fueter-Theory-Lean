@@ -756,6 +756,7 @@ import CFT.Spherical.DumbbellC1EnvelopeClassification
 import CFT.Spherical.DumbbellC1GluingEnumeration
 import CFT.Spherical.DumbbellC1InfiniteSequence
 import CFT.Spherical.DumbbellC1SequenceReconstruction
+import CFT.Spherical.DumbbellClock
 import CFT.Spherical.DumbbellShapeAssembly
 import CFT.Spherical.DumbbellShapeBasics
 import CFT.Spherical.DumbbellShapeCircle
@@ -12765,6 +12766,14 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.DumbbellC1Seq.capNeckCap_solution
 #print axioms CFT.DumbbellC1Seq.exists_solution_neck_list_aux
 #print axioms CFT.DumbbellC1Seq.exists_isSolutionWithNecks_iff
+#print axioms CFT.DumbbellClock.IsClock.abs_le
+#print axioms CFT.DumbbellClock.IsClock.continuous
+#print axioms CFT.DumbbellClock.clock_cos
+#print axioms CFT.DumbbellClock.clock_solution
+#print axioms CFT.DumbbellClock.comp_at
+#print axioms CFT.DumbbellClock.next_run
+#print axioms CFT.DumbbellClock.reflect
+#print axioms CFT.DumbbellClock.prev_run
 #print axioms CFT.DumbbellAssembly.circle_and_branch
 #print axioms CFT.DumbbellAssembly.cap_reaches_neck_point
 #print axioms CFT.DumbbellAssembly.w_deriv_jump_at_junction
