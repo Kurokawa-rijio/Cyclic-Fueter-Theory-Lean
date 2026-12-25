@@ -1,3 +1,4 @@
+import CFT.Quantum.CapStressHeadline
 /-
   命題群 α の索引:各項目を「運動学(ダンベルの部品と量)・作用・力学」の形で並べ、代表の Lean 定理への
   別名(alias)を置く。区分:運動学 = 幾何そのもの(作用なし)、ダンベル = ダンベルの量に作用を入れて
@@ -579,10 +580,10 @@ alias V_5_endpoint_F := CFT.AlphaIntegrals.endpoint_F
 /-- V.5(ダンベル、部（推論欠落）、旧:完(外)):端点 Dirac 方程式の limit-point 性。運動学:帽子の端点。作用:Dirac の作用。力学:limit-point 性 -/
 alias V_5_xy_system := CFT.Endpoint.xy_system
 
-/-- V.7(ダンベル、部（推論欠落）、旧:完(外)):量子応力と反作用(共形場、共形真空、背景 SU(2) に結合しない場)。運動学:帽子。作用:共形場の有効作用(アノマリー)。力学:反作用 -/
+/-- V.7（ダンベル、完（連言））の旧い部品。代表定理は `CFT.CapStress.v7_headline` -/
 alias V_7_a4_meron := CFT.AlphaV.a4_meron
 
-/-- V.7(ダンベル、部（推論欠落）、旧:完(外)):量子応力と反作用(共形場、共形真空、背景 SU(2) に結合しない場)。運動学:帽子。作用:共形場の有効作用(アノマリー)。力学:反作用 -/
+/-- V.7（ダンベル、完（連言））の旧い部品。代表定理は `CFT.CapStress.v7_headline` -/
 alias V_7_curvature_traceless := CFT.A4.curvature_traceless
 
 /-- V.7′(ダンベル、部（推論欠落）、旧:完(外)):背景 SU(2) 場の量子揺らぎと反作用(β 関数の項 ∝ F²)。運動学:帽子 a(t)、X = ℓ²/a⁴。作用:1 ループの YM の有効作用。力学:結合定数が帽子の尺度で走る、反作用全体が保存、古典との比 −2g²β_gℓ⁴/a⁴ -/
@@ -2407,7 +2408,7 @@ alias XV_15_xv15_rn_positive_horizon_iff := CFT.XV12XV13XV15Bridges.xv15_rn_posi
 /-- XV.16(部（推論欠落）):代表定理 `CFT.QuantumStressJTZeroMode.xv16_potential_sign_and_slope`。留保:密度への縮約と Gauss–Bonnet・エントロピーとの同定が入力 -/
 alias XV_16_xv16_potential_sign_and_slope := CFT.QuantumStressJTZeroMode.xv16_potential_sign_and_slope
 
-/-- V.7(部（推論欠落）):代表定理 `CFT.QuantumStressJTZeroMode.v7_density_exists_unique`。留保:トレースアノマリーそのものの導出と状態の項の分類が入力 -/
+/-- V.7（完（連言））の部品：跡を与えた保存則をみたす密度の分類。代表定理は `CFT.CapStress.v7_headline` -/
 alias V_7_v7_density_exists_unique := CFT.QuantumStressJTZeroMode.v7_density_exists_unique
 
 /-- VII.7(部（推論欠落）):代表定理 `CFT.QuantumStressJTZeroMode.vii7_half_charge_of_identification`。留保:Dirac 作用素の二乗と還元二階作用素の同定、完全性が入力 -/
@@ -2712,5 +2713,11 @@ alias IX_29_density_headline := CFT.SchwEigen.ix29_headline
 
 /-- XIII.4-B(完（連言）):ダンベルの形の定理 `CFT.DumbbellClock.xiii4b_headline`。質量の形・共形平坦の式・輸送の式は入力 -/
 alias XIII_4B_shape_headline := CFT.DumbbellClock.xiii4b_headline
+
+/-- V.7（完（連言））：帽子の上の量子応力と反作用（モードの和から）。代表定理 `CFT.CapStress.v7_headline` -/
+alias V_7_headline := CFT.CapStress.v7_headline
+
+/-- V.7（完（連言））：a(η)²(−dη² + dΩ₃) の曲率（Levi-Civita 接続から） -/
+alias V_7_curvature := CFT.FRWCurvature.curvature
 
 end CFT.Index

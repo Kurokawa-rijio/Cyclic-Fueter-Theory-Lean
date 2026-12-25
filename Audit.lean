@@ -4660,6 +4660,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Index.XV_10_T_mixing_headline
 #print axioms CFT.Index.IX_29_density_headline
 #print axioms CFT.Index.XIII_4B_shape_headline
+#print axioms CFT.Index.V_7_headline
+#print axioms CFT.Index.V_7_curvature
 #print axioms CFT.BridgeQ.bridgeQ_conserved
 #print axioms CFT.BridgeQ.cap_Q_zero
 #print axioms CFT.BridgeQ.neck_Q
@@ -17816,6 +17818,16 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonemptyV7.root_ex
 #print axioms CFT.NonemptyV7.gam_le
 #print axioms CFT.NonemptyV7.nv_v7_headline
+#print axioms CFT.NonemptyV7.nv_box_eq
+#print axioms CFT.NonemptyV7.nv_trace_anomaly
+#print axioms CFT.NonemptyV7.nv_w2_deriv
+#print axioms CFT.NonemptyV7.nv_bloch
+#print axioms CFT.NonemptyV7.nv_diff_energy
+#print axioms CFT.NonemptyV7.nv_roots
+#print axioms CFT.NonemptyV7.nv_a4_meron
+#print axioms CFT.NonemptyV7.nv_curvature_traceless
+#print axioms CFT.NonemptyV7.nv_quantum_stress_backreaction
+#print axioms CFT.NonemptyV7.nv_density
 #print axioms CFT.NonemptyV7.nv_goldstone
 #print axioms CFT.NonemptyV7.nv_small_le
 #print axioms CFT.NonemptyV7.nv_conserved

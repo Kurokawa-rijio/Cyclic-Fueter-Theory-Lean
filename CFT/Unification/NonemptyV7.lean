@@ -85,6 +85,44 @@ theorem nv_v7_headline : hyp% CFT.CapStress.v7_headline := by
     | exact ⟨1, 1, 1, 1, 0, 0, one_pos, one_pos, one_pos, by norm_num, 1, one_ne_zero, trivial⟩
     | exact ⟨1, 1, 1, 1, 0, 0, one_pos, one_pos, one_pos, by norm_num, 1, one_ne_zero, gam_le, trivial⟩
 
+theorem nv_box_eq : hyp% CFT.ScalarTraceAnomaly.box_eq :=
+  ⟨exp, exp, exp, exp, exp 0, 0, hasDerivAt_exp, hasDerivAt_exp, hasDerivAt_exp, hasDerivAt_exp 0, fun s => (exp_pos s).ne', trivial⟩
+theorem nv_trace_anomaly : hyp% CFT.ScalarTraceAnomaly.trace_anomaly := by
+  have h := (CFT.ScalarTraceAnomaly.trace_anomaly hasDerivAt_exp hasDerivAt_exp hasDerivAt_exp (hasDerivAt_exp 0)
+    fun s => (exp_pos s).ne').1
+  nonvac_split
+  all_goals first
+    | exact ⟨exp, exp, exp, exp, exp 0, 0, hasDerivAt_exp, hasDerivAt_exp, hasDerivAt_exp, hasDerivAt_exp 0, fun s => (exp_pos s).ne', trivial⟩
+    | exact ⟨exp, exp, exp, exp, exp 0, 0, hasDerivAt_exp, hasDerivAt_exp, hasDerivAt_exp, hasDerivAt_exp 0, fun s => (exp_pos s).ne',
+        (exp_pos 0).ne', _, h, trivial⟩
+theorem nv_w2_deriv : hyp% CFT.AdiabaticMode.w2_deriv := by
+  have k : ∀ c s : ℝ, HasDerivAt (fun _ : ℝ => c) 0 s := fun c s => hasDerivAt_const s c
+  have hu : ∀ s : ℝ, HasDerivAt (fun _ : ℝ => (1 : ℝ)) (-(1 * 1 * 0 * 1 ^ 3)) s := fun s => by simpa using k 1 s
+  nonvac_split
+  all_goals first
+    | exact ⟨fun _ => 1, fun _ => 0, fun _ => 0, fun _ => 0, fun _ => 1, 0, 1, 0, k 1, k 0, k 0, k 0 0, hu, trivial⟩
+    | exact ⟨fun _ => 1, fun _ => 0, fun _ => 0, fun _ => 0, fun _ => 1, 0, 1, 0, k 1, k 0, k 0, k 0 0, hu, 0, trivial⟩
+theorem nv_bloch : hyp% CFT.DiracMode.bloch :=
+  ⟨sin, fun _ => 0, fun _ => 0, cos, 1, 0, 0, by simpa using hasDerivAt_sin 0, by simpa using hasDerivAt_const (0 : ℝ) (0 : ℝ),
+    by simpa using hasDerivAt_const (0 : ℝ) (0 : ℝ), by simpa using hasDerivAt_cos 0, trivial⟩
+theorem nv_diff_energy : hyp% CFT.VectorMode.diff_energy := ⟨1, 0, 0, 0, 1, 1, 1, one_mul 1, trivial⟩
+theorem nv_roots : hyp% CFT.QuantumStressJTZeroMode.v7_backreaction_roots :=
+  ⟨1, 1, 2, one_pos, one_pos, two_ne_zero, by norm_num, trivial⟩
+theorem nv_a4_meron : hyp% CFT.AlphaV.a4_meron := trivial
+theorem nv_curvature_traceless : hyp% CFT.A4.curvature_traceless := ⟨1, 0, 0, trivial⟩
+theorem nv_quantum_stress_backreaction : hyp% CFT.QuantumStressAssembly.quantum_stress_backreaction :=
+  ⟨1, 1, -(1 * 1 / (8 * π ^ 2)), 1, 1, 1, 1, 2, _, one_pos, one_pos, one_pos, one_pos, two_ne_zero, by norm_num,
+    by field_simp; ring, rfl, by
+      have hp := pi_gt_three
+      have e : 8 * π * 1 / 3 * (1 * (3 * 1 / (8 * π ^ 2))) = 1 / π := by field_simp; ring
+      rw [e]
+      have : 1 / π ≤ 1 := by rw [div_le_iff₀ (by linarith)]; linarith
+      norm_num at this ⊢
+      linarith, trivial⟩
+theorem nv_density : hyp% CFT.QuantumStressJTZeroMode.v7_density_exists_unique :=
+  ⟨0, 1, fun _ => 1, fun _ => 0, fun _ => 0, fun _ => 0, fun _ => 0, 0, 0, ⟨0, by simp⟩, fun t _ => hasDerivAt_const t 1,
+    fun t _ => hasDerivAt_const t 0, fun _ _ => one_ne_zero, fun t _ => by simpa using hasDerivAt_const t (0 : ℝ),
+    fun _ _ => by simp, trivial⟩
 theorem nv_goldstone : hyp% CFT.CapStress.goldstone := ⟨1, one_ne_zero, 1, 1, 1, trivial⟩
 theorem nv_small_le : hyp% CFT.CapStress.small_le := ⟨1, 2, 1, 1, by norm_num, by norm_num, by norm_num, trivial⟩
 theorem nv_conserved : hyp% CFT.ConformalTrace.conserved :=
