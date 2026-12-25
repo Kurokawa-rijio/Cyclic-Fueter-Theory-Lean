@@ -94,45 +94,61 @@ def dataTac (s i : Nat) : TermElabM Syntax := do
     | exact default
     | exact Classical.arbitrary _)
 
-/-- 仮定を確かめる手順 -/
-def propTac : TermElabM Syntax :=
-  `(tactic| first
-    | assumption
-    | infer_instance
-    | rfl
-    | positivity
-    | (norm_num; done)
-    | (simp; done)
-    | (intros; positivity)
-    | (intros; norm_num; done)
-    | fun_prop
-    | (intros; simpa using hasDerivAt_const _ _)
-    | (intros; fun_prop)
-    | (field_simp; done)
-    | (field_simp; ring)
-    | (constructor <;> norm_num; done)
-    | nlinarith [Real.pi_gt_three, Real.pi_lt_four]
-    | exact isOpen_univ
-    | (intros; exact hasDerivAt_const _ _)
-    | (intros; exact (hasDerivAt_const _ _).hasDerivWithinAt)
-    | (intros; exact differentiableAt_const _)
-    | exact contDiffOn_const
-    | exact contDiff_const
-    | exact one_lt_pi_half
-    | exact Set.mem_univ _
-    | (norm_num [one_lt_pi, one_lt_pi_half, half_lt_pi, half_lt_pi_half, sin_one_pos, sin_one_pos.ne',
-        cos_one_pos, cos_one_pos.ne', sin_half_pos, sin_half_pos.ne', cos_half_pos, cos_half_pos.ne',
-        Real.pi_pos, Real.pi_ne_zero]; done)
-    | (intros; norm_num [one_lt_pi, one_lt_pi_half, sin_one_pos.ne', cos_one_pos.ne',
-        Real.pi_ne_zero]; done)
-    | (field_simp [Real.pi_ne_zero]; done)
-    | (field_simp [Real.pi_ne_zero]; ring)
-    | (show _ ∧ _; constructor <;> norm_num [one_lt_pi, half_lt_pi, half_lt_pi_half]; done)
-    | (show _ ∧ _ ∧ _; refine ⟨?_, ?_, ?_⟩ <;> norm_num [one_lt_pi, half_lt_pi]; done)
-    | (refine ⟨?_, ?_⟩ <;> intros <;> norm_num; done)
-    | (intros; ext <;> simp; done)
-    | (simp [Matrix.trace, Matrix.det_fin_two]; done)
-    | fail "no proof")
+/-- 仮定を確かめる手順。前から順に、互いに独立に試す -/
+def propTacs (hd : Option Name) : TermElabM (List Syntax) := do
+  let base : List Syntax := [
+    ← `(tactic| assumption),
+    ← `(tactic| infer_instance),
+    ← `(tactic| rfl),
+    ← `(tactic| positivity),
+    ← `(tactic| exact sin_one_pos.ne'),
+    ← `(tactic| exact cos_one_pos.ne'),
+    ← `(tactic| exact sin_half_pos.ne'),
+    ← `(tactic| exact cos_half_pos.ne'),
+    ← `(tactic| exact one_lt_pi),
+    ← `(tactic| exact one_lt_pi_half),
+    ← `(tactic| exact half_lt_pi_half),
+    ← `(tactic| exact half_lt_pi),
+    ← `(tactic| exact Set.mem_univ _),
+    ← `(tactic| exact isOpen_univ),
+    ← `(tactic| exact contDiffOn_const),
+    ← `(tactic| exact contDiff_const),
+    ← `(tactic| (intros; exact hasDerivAt_const _ _)),
+    ← `(tactic| (intros; exact differentiableAt_const _)),
+    ← `(tactic| exact Real.sq_sqrt (by positivity)),
+    ← `(tactic| norm_num),
+    ← `(tactic| simp),
+    ← `(tactic| (intros; positivity)),
+    ← `(tactic| (intros; norm_num)),
+    ← `(tactic| (norm_num [one_lt_pi, one_lt_pi_half, half_lt_pi, half_lt_pi_half, sin_one_pos,
+        sin_one_pos.ne', cos_one_pos, cos_one_pos.ne', sin_half_pos, sin_half_pos.ne',
+        cos_half_pos, cos_half_pos.ne', Real.pi_pos, Real.pi_ne_zero])),
+    ← `(tactic| (intros; norm_num [one_lt_pi, one_lt_pi_half, sin_one_pos.ne', cos_one_pos.ne',
+        Real.pi_ne_zero])),
+    ← `(tactic| fun_prop),
+    ← `(tactic| (intros; fun_prop)),
+    ← `(tactic| (intros; simpa using hasDerivAt_const _ _)),
+    ← `(tactic| field_simp [Real.pi_ne_zero]),
+    ← `(tactic| (field_simp [Real.pi_ne_zero]; ring)),
+    ← `(tactic| (show _ ∧ _; constructor <;> norm_num [one_lt_pi, half_lt_pi, half_lt_pi_half])),
+    ← `(tactic| (show _ ∧ _ ∧ _; refine ⟨?_, ?_, ?_⟩ <;> norm_num [one_lt_pi, half_lt_pi])),
+    ← `(tactic| (refine ⟨?_, ?_⟩ <;> intros <;> norm_num)),
+    ← `(tactic| (intros; ext <;> simp)),
+    ← `(tactic| simp [Matrix.trace, Matrix.det_fin_two]),
+    ← `(tactic| (constructor <;> intros <;> first | fun_prop | norm_num | simp)),
+    ← `(tactic| nlinarith [Real.pi_gt_three, Real.pi_lt_four, Real.pi_lt_d2])]
+  match hd with
+  | none => return base
+  | some n =>
+    let i := mkIdent n
+    return base ++ [
+      ← `(tactic| simp [$i:ident]),
+      ← `(tactic| (intros; simp [$i:ident])),
+      ← `(tactic| norm_num [$i:ident, one_lt_pi, half_lt_pi, half_lt_pi_half]),
+      ← `(tactic| (unfold $i:ident; fun_prop)),
+      ← `(tactic| (unfold $i:ident; refine ⟨?_, ?_⟩ <;> intros <;> first | fun_prop | norm_num)),
+      ← `(tactic| (unfold $i:ident; refine ⟨?_, ?_, ?_⟩ <;> intros <;> first | fun_prop | norm_num)),
+      ← `(tactic| (unfold $i:ident; intros; norm_num))]
 
 /-- 一つのタクティクで閉じる。閉じなければ失敗する -/
 def close (g : MVarId) (tac : Syntax) : TacticM Unit := do
@@ -154,7 +170,13 @@ partial def openAll (g : MVarId) (ds ps : Array MVarId) : TacticM (Array MVarId 
     let mut ds := ds
     let mut ps := ps
     if isP then ps := ps.push m.mvarId!
-    else if α.isSort || (← isClass? α).isSome then close m.mvarId! (← dataTac 0 0)
+    else if α.isSort then close m.mvarId! (← dataTac 0 0)
+    else if (← isClass? α).isSome then
+      let st ← saveState
+      try close m.mvarId! (← dataTac 0 0)
+      catch _ =>
+        st.restore
+        ds := ds.push m.mvarId!
     else ds := ds.push m.mvarId!
     let b ← mkFreshExprSyntheticOpaqueMVar (p.beta #[← instantiateMVars m])
     g.assign (mkApp4 (mkConst ``Exists.intro t.getAppFn.constLevels!) α p m b)
@@ -182,6 +204,15 @@ def useMore (ps : Array MVarId) : TacticM Unit := do
       if x.isMVar then
         if ← isDefEq (← inferType x) (mkConst ``Nat) then
           unless ← x.mvarId!.isAssigned do x.mvarId!.assign t.appFn!.appArg!
+    -- ?x² = e で e に未定の変数がないときは x = √e
+    if t.isAppOfArity ``Eq 3 then
+      let l := t.appFn!.appArg!
+      if l.isAppOfArity ``HPow.hPow 6 then
+        let x := l.appFn!.appArg!
+        if x.isMVar && !t.appArg!.hasExprMVar && l.appArg!.nat? == some 2 then
+        if ← isDefEq (← inferType x) (mkConst ``Real) then
+          unless ← x.mvarId!.isAssigned do
+            x.mvarId!.assign (← mkAppM ``Real.sqrt #[t.appArg!])
     -- l² = 4πG/g² は G について解く
     if t.isAppOfArity ``Eq 3 then
       let l2 := t.appFn!.appArg!
@@ -204,6 +235,24 @@ def useMore (ps : Array MVarId) : TacticM Unit := do
     if let some h := hd then
       unless ← h.isAssigned do close h (← dataTac 1 0)
 
+/-- 一つの仮定を証明する -/
+def prove (q : MVarId) : TacticM Unit := do
+  let t := (← instantiateMVars (← q.getType)).consumeMData
+  let hd ← forallTelescope t fun _ b => do
+    let f := b.getAppFn
+    let some n := f.constName? | return none
+    if n == ``Eq || n == ``Ne || n == ``Membership.mem then
+      let some a := b.getAppArgs.find? fun a => match a.getAppFn.constName? with
+        | some m => m.getRoot == `CFT
+        | none => false | return none
+      return a.getAppFn.constName?
+    if n.getRoot == `CFT then return some n else return none
+  for tac in ← propTacs hd do
+    let st ← saveState
+    if ← tryCatchRuntimeEx (do Core.withCurrHeartbeats (close q tac); return true)
+        (fun _ => do st.restore; return false) then return
+  throwError "stuck at {t}"
+
 /-- `s` 番目の値で全部の仮定を確かめる。`eqs` のときは等式を先に使う -/
 def fill (s : Nat) (eqs more : Bool) (g : MVarId) : TacticM Unit := do
   let (ds, ps) ← openAll g #[] #[]
@@ -212,11 +261,13 @@ def fill (s : Nat) (eqs more : Bool) (g : MVarId) : TacticM Unit := do
   let mut i := 0
   for d in ds do
     unless ← d.isAssigned do
-      close d (← dataTac s i)
+      let α ← instantiateMVars (← d.getType)
+      if α.isAppOf ``Matrix && s < 3 then
+        close d (← if s = 1 then `(tactic| exact 0) else if s = 2 then `(tactic| exact 2)
+          else `(tactic| exact 1))
+      else close d (← dataTac s i)
       i := i + 1
-  for q in ps do
-    try close q (← propTac)
-    catch _ => throwError "stuck at {← instantiateMVars (← q.getType)}"
+  for q in ps do prove q
 
 /-- 失敗しても止まらずに試す -/
 def attempt (x : TacticM Unit) : TacticM Bool := do
@@ -238,8 +289,6 @@ partial def solve (g : MVarId) : TacticM Bool := g.withContext do
     if ← attempt (fill s false false g) then return true
   for s in [0, 2, 5, 3, 1, 9, 6, 7, 8, 4] do
     if ← attempt (fill s true true g) then return true
-  if ← isTracingEnabledFor `Meta.debug then
-    try fill 0 true true g catch e => logInfo m!"{e.toMessageData}"
   return false
 
 /-- 簡単な値を入れて仮定を確かめる -/
@@ -254,16 +303,20 @@ elab "#hyp_survey " Ts:ident* : command => do
       let n ← realizeGlobalConstNoOverload T
       let ls ← leavesOf n
       let mut bad : Array Format := #[]
+      let why ← IO.mkRef ([] : List MessageData)
       for l in ls do
         let m ← mkFreshExprSyntheticOpaqueMVar l
         let ok ← tryCatchRuntimeEx
           (do let r ← IO.mkRef false
               let _ ← Tactic.run m.mvarId! (do r.set (← solve (← getMainGoal)))
+              unless ← r.get do
+                try let _ ← Tactic.run m.mvarId! (do fill 0 true true (← getMainGoal))
+                catch e => why.modify (e.toMessageData :: ·)
               r.get)
           (fun _ => return false)
         unless ok do bad := bad.push (← ppExpr l)
       if bad.isEmpty then logInfo m!"HS-OK {n} {ls.size}"
-      else logInfo m!"HS-NG {n} {ls.size} ;; {Format.joinSep bad.toList " ;; "}"
+      else logInfo m!"HS-NG {n} {ls.size} ;; {Format.joinSep bad.toList " ;; "} @@ {← why.get}"
 
 /-! ### 動作の確認 -/
 
@@ -290,6 +343,13 @@ theorem sample_more (l g G χ : ℝ) (f f1 : ℝ → ℝ) (_ : g ≠ 0) (_ : l ^
 
 theorem sample_more_nonempty : hyp% sample_more := by nonvac
 
+/-- 平方・行列・角度の例 -/
+theorem sample_three (a s u : ℝ) (M : Matrix (Fin 2) (Fin 2) ℝ) (_ : a ^ 2 = 2)
+    (_ : M.det = 1) (_ : Real.sin u ≠ 0) (_ : u < Real.pi) (_ : 0 < s) : 0 < a ^ 2 := by
+  simp [*]
+
+theorem sample_three_nonempty : hyp% sample_three := by nonvac
+
 theorem sample_nonempty : hyp% sample := by nonvac
 
 /-- 満たせない仮定をもつ定理 -/
@@ -300,6 +360,6 @@ theorem sample_empty_detected : ¬ hyp% sample_empty := by
   rintro ⟨x, h, -⟩
   exact lt_irrefl x h
 
-#hyp_survey sample sample_empty
+#hyp_survey sample sample_three sample_empty
 
 end CFT.HypothesisType

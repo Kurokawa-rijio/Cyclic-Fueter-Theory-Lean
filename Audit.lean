@@ -2664,6 +2664,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.HypothesisType.sample_eq_nonempty
 #print axioms CFT.HypothesisType.sample_more
 #print axioms CFT.HypothesisType.sample_more_nonempty
+#print axioms CFT.HypothesisType.sample_three
+#print axioms CFT.HypothesisType.sample_three_nonempty
 #print axioms CFT.HypothesisType.sample_nonempty
 #print axioms CFT.HypothesisType.sample_empty
 #print axioms CFT.HypothesisType.sample_empty_detected
