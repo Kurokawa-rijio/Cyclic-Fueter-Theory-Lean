@@ -586,7 +586,7 @@ theorem exists_limit (hO : IsOpen O) (h : Family μ O e G U ε Ψ) :
 
 /-- VI.8-A（定理・重）：どの半古典の解の族にも収束する部分列があり、どの部分列の極限 m も
     (i) 拘束面の方程式 m(G∂_y∂_yb − Ub) = 0 (ii) 流れの方程式 m(G∂_y∂_qb − ½(y·∇U)b) = 0 をみたす。
-    時計は選ばない。仮定：O は開集合、G は実対称、U は O で滑らかな実数値関数 -/
+    部分列は b によらない。時計は選ばない。極限が 0 でないことは主張しない（m = 0 もありうる）。仮定：O は開集合、G は実対称、U は O で滑らかな実数値関数 -/
 theorem time_emergence (hO : IsOpen O) (hG : ∀ A B, G A B = G B A) (hU : ∀ n : ℕ, ContDiffOn ℝ n U O)
     (h : Family μ O e G U ε Ψ) :
     (∃ (φ : ℕ → ℕ) (m : (E × E → ℂ) → ℂ), StrictMono φ ∧

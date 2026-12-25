@@ -5,7 +5,8 @@
     (G∂_y∂_yb − Ub)^ = −h b̂、 h = Σ G_AB P(e_A)P(e_B) + U（`hat_shell`）
     (G∂_y∂_qb − ½(y·∇U)b)^ = i·(d/dη)b̂(q(η), P(η))（`hat_flow`）
   ここで q′ = −Σ G_AB P(e_B)e_A、P′ = ½dU は −h/2 の Hamilton の流れ。
-  極限が m(b) = ∫ b̂ dν の形（ν は半古典測度）なら、(i) は h が ν の上で 0、(ii) は ν がこの流れで不変、という意味になる。
+  極限が m(b) = ∫ b̂ dν の形なら、(i) は ∫ h b̂ dν = 0、(ii) は ∫ (d/dη)|₀ b̂∘Φ_η dν = 0 と同値（`measure_meaning`）。
+  そのような正の測度 ν があること（Bochner の定理）と、そこから「ν は h = 0 の上にあり、流れで不変」を出すことは、ここには含まない。
 
   一様な宇宙：G = diag(1, −1)、U = x² − (1 − f²)² では x″ = −x、f″ = 2f(1 − f²)、x′² + x² = f′² + (1 − f²)²。
   lapse の取り直し h → N h は、拘束面 h = 0 の上で流れのパラメータだけを変える。
@@ -253,7 +254,7 @@ theorem hat_flow (hO : IsOpen O) (hU : ∀ n : ℕ, ContDiffOn ℝ n U O) {b : E
     have key := hasDerivAt_integral_of_dominated_loc_of_deriv_le (μ := μ) (F := F) (F' := F') (x₀ := η0) hr
       (Eventually.of_forall fun η => (iF η).aestronglyMeasurable) (iF η0) cF'.aestronglyMeasurable
       (Eventually.of_forall fun y η hη => hbound y η hη) ic (Eventually.of_forall fun y η _ => dF η y)
-    exact ⟨_, key.2, hat_flow_value hO hU hb h η0⟩
+    exact ⟨_, key.2, hat_flow_value hO hU hb q P η0⟩
   · -- b̂ は η₀ の近くで 0
     have hcl : IsClosed (Prod.fst '' tsupport b) := (hb.cpt.isCompact.image continuous_fst).isClosed
     have ev : ∀ᶠ η in 𝓝 η0, q η ∉ Prod.fst '' tsupport b := (cq η0).eventually (hcl.isOpen_compl.mem_nhds hq0)
@@ -271,8 +272,8 @@ theorem hat_flow (hO : IsOpen O) (hU : ∀ n : ℕ, ContDiffOn ℝ n U O) {b : E
       rw [closure_union]
       exact union_subset (quad_supp b _ _) (closure_mono (Function.support_mul_subset_left _ _))
 where
-  hat_flow_value (hO : IsOpen O) (hU : ∀ n : ℕ, ContDiffOn ℝ n U O) {b : E × E → ℂ} (hb : Test O b) {q : ℝ → E}
-      {P : ℝ → E →L[ℝ] ℝ} (_ : Flow e G U q P) (η0 : ℝ) : hat μ (flowOp e G U b) (q η0) (P η0)
+  hat_flow_value (hO : IsOpen O) (hU : ∀ n : ℕ, ContDiffOn ℝ n U O) {b : E × E → ℂ} (hb : Test O b) (q : ℝ → E)
+      (P : ℝ → E →L[ℝ] ℝ) (η0 : ℝ) : hat μ (flowOp e G U b) (q η0) (P η0)
         = Complex.I * ∫ y, (fderiv ℝ b (q η0, y) (vel e G (P η0), 0)
           + b (q η0, y) * (Complex.I * ((1 / 2 * fderiv ℝ U (q η0) y : ℝ) : ℂ))) * Complex.exp (Complex.I * P η0 y) ∂μ := by
     have t2 : Test O fun p : E × E => b p * ((-(fderiv ℝ U p.1 p.2 / 2) : ℝ) : ℂ) := hb.mul hO fun n => by
@@ -416,10 +417,10 @@ theorem uniform_flow {q : ℝ → ℝ × ℝ} {P : ℝ → ℝ × ℝ →L[ℝ] 
     rw [es]
     constructor <;> intro k <;> linarith
 
-/-- lapse の取り直し（定理・中）：流れ (q, P) が拘束面 h = 0 にあるとき、dη/dt = N(q) で取り直した曲線は
+/-- lapse の取り直し（定理・中）：流れ (q, P) が拘束面 h = 0 にあり、N が q だけの微分できる関数のとき、dη/dt = N(q) で取り直した曲線は
     N·h の Hamilton の流れ（−Nh/2）に従う：q̇ = N·vel、Ṗ = ½(N dU + h dN + …) のうち dN に比例する項は h = 0 で消える。
-    つまり軌道は同じで、パラメータだけが変わる -/
-theorem lapse_reparam {q : ℝ → E} {P : ℝ → E →L[ℝ] ℝ} (h : Flow e G U q P) (N : E → ℝ) {τ : ℝ → ℝ}
+    つまり N ≠ 0 なら軌道は同じで、パラメータだけが変わる。h ≠ 0 では成り立たない -/
+theorem lapse_reparam {q : ℝ → E} {P : ℝ → E →L[ℝ] ℝ} (h : Flow e G U q P) (N : E → ℝ) (_hN : ∀ η, DifferentiableAt ℝ N (q η)) {τ : ℝ → ℝ}
     (hτ : ∀ t, HasDerivAt τ (N (q (τ t))) t) (h0 : ∀ η, sym e G U (q η) (P η) = 0) (t : ℝ) :
     HasDerivAt (fun t => q (τ t)) (N (q (τ t)) • vel e G (P (τ t))) t ∧
     HasDerivAt (fun t => P (τ t)) ((1 / 2 : ℝ) • (N (q (τ t)) • fderiv ℝ U (q (τ t))

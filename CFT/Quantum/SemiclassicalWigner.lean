@@ -4,8 +4,8 @@
   ε²G^{AB}∂_A∂_BΨ = UΨ（U は実数値）の解の族について、
     W_ε(b) = ∬ b(q, y) Ψ(q + εy/2) conj Ψ(q − εy/2) dq dy
   の、どの極限 m も、すべての試験関数 b について
-    (i)  m(G^{AB}∂_{y_A}∂_{y_B}b − U b) = 0      （拘束面 h = G^{AB}P_AP_B + U = 0 の上にある）
-    (ii) m(G^{AB}∂_{q_A}∂_{y_B}b − ½(y·∇U)b) = 0  （h の Hamilton の流れで不変）
+    (i)  m(G^{AB}∂_{y_A}∂_{y_B}b − U b) = 0      （記号は −h b̂、h = G^{AB}P_AP_B + U）
+    (ii) m(G^{AB}∂_{q_A}∂_{y_B}b − ½(y·∇U)b) = 0  （記号は −h/2 の Hamilton の流れに沿う b̂ の微分の i 倍）
   をみたす。時計の変数は選ばない。
 
   証明：ρ = Ψ(q + εy/2)conj Ψ(q − εy/2) は

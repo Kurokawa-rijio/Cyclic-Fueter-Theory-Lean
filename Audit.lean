@@ -618,6 +618,7 @@ import CFT.Quantum.SechFourthIntegral
 import CFT.Quantum.SecondLawPhaseTransitions
 import CFT.Quantum.SelfDualCurvature
 import CFT.Quantum.SelfDualUniform
+import CFT.Quantum.SemiclassicalExamples
 import CFT.Quantum.SemiclassicalFlow
 import CFT.Quantum.SemiclassicalLimit
 import CFT.Quantum.SemiclassicalWigner
@@ -10559,6 +10560,19 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SelfDual4.cap_eym
 #print axioms CFT.SelfDual4.cap_phase
 #print axioms CFT.SelfDual4.xii3_headline
+#print axioms CFT.Semiclassical.hat_deriv
+#print axioms CFT.Semiclassical.hat_flow_point
+#print axioms CFT.Semiclassical.global_bdd
+#print axioms CFT.Semiclassical.cl_eq
+#print axioms CFT.Semiclassical.cl_abs
+#print axioms CFT.Semiclassical.cl_lip
+#print axioms CFT.Semiclassical.quartic_flow
+#print axioms CFT.Semiclassical.uniform_flow_exists
+#print axioms CFT.Semiclassical.c2_of
+#print axioms CFT.Semiclassical.ode_zero
+#print axioms CFT.Semiclassical.uniform_family_exists
+#print axioms CFT.Semiclassical.uniform_factor
+#print axioms CFT.Semiclassical.two_factor
 #print axioms CFT.Semiclassical.flow_conserves
 #print axioms CFT.Semiclassical.slice_cpt
 #print axioms CFT.Semiclassical.exp_cont
