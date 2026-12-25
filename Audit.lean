@@ -459,6 +459,7 @@ import CFT.Quantum.OddDiracIndexMonopoleZeroMode
 import CFT.Quantum.OmegaQuantumGeometry
 import CFT.Quantum.OscillatorHilbert
 import CFT.Quantum.OscillatorSl2
+import CFT.Quantum.ParityPullback
 import CFT.Quantum.PhysicalBranchAffine
 import CFT.Quantum.PhysicalInnerProductAssembly
 import CFT.Quantum.PhysicalInnerProductIntegral
@@ -8440,6 +8441,37 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.TwoN.Osc.toFun_intertwines
 #print axioms CFT.TwoN.Osc.flip_unitary
 #print axioms CFT.TwoN.Osc.quantum_n
+#print axioms CFT.Parity.e0v
+#print axioms CFT.Parity.e1v
+#print axioms CFT.Parity.e2v
+#print axioms CFT.Parity.M_real
+#print axioms CFT.Parity.star_smooth
+#print axioms CFT.Parity.M_sm
+#print axioms CFT.Parity.Xd_M_form
+#print axioms CFT.Parity.Xd_M
+#print axioms CFT.Parity.M_val
+#print axioms CFT.Parity.M_row
+#print axioms CFT.Parity.M_col
+#print axioms CFT.Parity.M_cof
+#print axioms CFT.Parity.iv_iv
+#print axioms CFT.Parity.star_mul_one
+#print axioms CFT.Parity.turn
+#print axioms CFT.Parity.star_frame
+#print axioms CFT.Parity.iv_sm
+#print axioms CFT.Parity.Xd_iv
+#print axioms CFT.Parity.pull_exp
+#print axioms CFT.Parity.term_sm
+#print axioms CFT.Parity.pull_sm
+#print axioms CFT.Parity.Xd_term
+#print axioms CFT.Parity.Xd_pull
+#print axioms CFT.Parity.pull_tr
+#print axioms CFT.Parity.pull_tt
+#print axioms CFT.Parity.dT_pull
+#print axioms CFT.Parity.pull_mem
+#print axioms CFT.Parity.gauge_turn
+#print axioms CFT.Parity.gauge_pull
+#print axioms CFT.Parity.M_iv
+#print axioms CFT.Parity.pull_pull
 #print axioms CFT.Phys2.physical_branch
 #print axioms CFT.Phys2.K_minus_min
 #print axioms CFT.Phys2.K_gt_min

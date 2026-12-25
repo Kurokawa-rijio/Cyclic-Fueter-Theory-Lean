@@ -228,8 +228,10 @@ theorem background_iff {κ : ℂ} {O O1 O2 : ℝ → ℂ} (H : IsTT q) {η : ℝ
       ((fun s => O2 s * O s + O1 s * O1 s + (O1 s * O1 s + O s * O2 s)) η) η :=
     (hO1.mul hO.self_of_nhds).add (hO.self_of_nhds.mul hO1)
   have hη2 : O η * O η ≠ 0 := mul_ne_zero hη hη
-  have T := fun p μ ν => (tmT_deriv (al2 := fun s => -(f2 s)) H hU hU1 hh hh1 hη2 ha ha1 hp hp1 p μ ν).1
-  have E := fun p μ ν => (einT_deriv H hU hU1 hh hh1 hη2 p μ ν).1
+  have T := fun p μ ν => (tmT_deriv (U2 := fun s => O2 s * O s + O1 s * O1 s + (O1 s * O1 s + O s * O2 s))
+    (al2 := fun s => -(f2 s)) H hU hU1 hh hh1 hη2 ha ha1 hp hp1 p μ ν).1
+  have E := fun p μ ν => (einT_deriv (U2 := fun s => O2 s * O s + O1 s * O1 s + (O1 s * O1 s + O s * O2 s))
+    H hU hU1 hh hh1 hη2 p μ ν).1
   have m00 : ((mm 0 0 : ℤ) : ℂ) = -1 := by rw [show mm 0 0 = -1 from by decide]; norm_num
   have m11 : ((mm 1 1 : ℤ) : ℂ) = 1 := by rw [show mm 1 1 = 1 from by decide]; norm_num
   have ui : O η * (O η)⁻¹ = 1 := mul_inv_cancel₀ hη
