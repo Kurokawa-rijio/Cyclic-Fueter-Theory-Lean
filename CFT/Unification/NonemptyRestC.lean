@@ -61,37 +61,60 @@ import CFT.Unification.SphereShapeVariation
 namespace CFT.NonemptyRestC
 
 set_option format.width 100000
-set_option maxHeartbeats 60000
+
+theorem nv_ReducedAction_ix0_headline : hyp% CFT.ReducedAction.ix0_headline := by nonvac2
+
+theorem nv_ReducedAction_first_variation_iff_alpha : hyp% CFT.ReducedAction.first_variation_iff_alpha := by nonvac2
+
+theorem nv_ReducedAction_alpha_iff_four_dim : hyp% CFT.ReducedAction.alpha_iff_four_dim := by nonvac2
+
+theorem nv_ReducedAction_shift_action : hyp% CFT.ReducedAction.shift_action := by nonvac2
+
+theorem nv_ReducedAction_neck_alpha : hyp% CFT.ReducedAction.neck_alpha := by nonvac2
+
+theorem nv_CartanEinstein_first_variation : hyp% CFT.CartanEinstein.first_variation := by nonvac2
+
+theorem nv_SmoothBridge_dust_lorentz_smooth : hyp% CFT.SmoothBridge.dust_lorentz_smooth := by nonvac2
+
+theorem nv_SmoothBridge_particle_el_smooth : hyp% CFT.SmoothBridge.particle_el_smooth := by nonvac2
+
+theorem nv_JT_potential_from_YM : hyp% CFT.JT.potential_from_YM := by nonvac2
+
+theorem nv_ReducedAction_ix10_headline : hyp% CFT.ReducedAction.ix10_headline := by nonvac2
+
+theorem nv_ReducedAction_reduced_action : hyp% CFT.ReducedAction.reduced_action := by nonvac2
+
+theorem nv_ReducedAction_dens4_eq : hyp% CFT.ReducedAction.dens4_eq := by nonvac2
+
+theorem nv_ReducedAction_sphDdh_realized : hyp% CFT.ReducedAction.sphDdh_realized := by nonvac2
+
+theorem nv_JT_ground_entropy : hyp% CFT.JT.ground_entropy := by nonvac2
+
+theorem nv_NeckOptics_ray_family : hyp% CFT.NeckOptics.ray_family := by nonvac2
+
+theorem nv_SphereVar_total_scal_confW : hyp% CFT.SphereVar.total_scal_confW := by nonvac2
+
+theorem nv_SphereVar_so_invariant_form : hyp% CFT.SphereVar.so_invariant_form := by nonvac2
+
+theorem nv_OQ_oq_osc_unique : hyp% CFT.OQ.oq_osc_unique := by nonvac2
+
+set_option maxHeartbeats 20000
 
 #hyp_survey CFT.S2M.full_4d_iff_alpha
 #hyp_survey CFT.S2M.palais_free
 #hyp_survey CFT.ReducedNeckAssembly.alpha_first_variation_boundary
-#hyp_survey CFT.ReducedAction.ix0_headline
-#hyp_survey CFT.ReducedAction.first_variation_iff_alpha
-#hyp_survey CFT.ReducedAction.alpha_iff_four_dim
-#hyp_survey CFT.ReducedAction.shift_action
-#hyp_survey CFT.ReducedAction.neck_alpha
-#hyp_survey CFT.CartanEinstein.first_variation
 #hyp_survey CFT.Classical.maxwell_gauss_ampere
 #hyp_survey CFT.SmoothBridge.maxwell_gauss_ampere_smooth
 #hyp_survey CFT.BianchiFaradayCharge.bianchi_faraday_charge_conservation
 #hyp_survey CFT.SmoothBridge.stress_conserved_smooth
-#hyp_survey CFT.SmoothBridge.dust_lorentz_smooth
-#hyp_survey CFT.SmoothBridge.particle_el_smooth
 #hyp_survey CFT.SpecialRel.mass_shell
 #hyp_survey CFT.Classical.mass_shell
 #hyp_survey CFT.JT.reduction_identity
-#hyp_survey CFT.JT.potential_from_YM
 #hyp_survey CFT.ReducedNeckAssembly.spherical_reduction_density
 #hyp_survey CFT.IX10Reduction.spherical_reduction_density_phi
-#hyp_survey CFT.ReducedAction.ix10_headline
-#hyp_survey CFT.ReducedAction.reduced_action
-#hyp_survey CFT.ReducedAction.dens4_eq
-#hyp_survey CFT.ReducedAction.sphDdh_realized
 #hyp_survey CFT.ReducedNeckAssembly.neck_solution_einstein
 #hyp_survey CFT.NeckExactAssembly.neck_exact_solution
 #hyp_survey CFT.JT.neck_exact
-#hyp_survey CFT.JT.ground_entropy
 #hyp_survey CFT.ThermoAssembly.ground_entropy_from_area_law
 #hyp_survey CFT.NeckWModeAssembly.neck_w_mode_mass_dimension
 #hyp_survey CFT.Fluid.fluid_euler
@@ -120,7 +143,6 @@ set_option maxHeartbeats 60000
 #hyp_survey CFT.NeckOptics.wave_solves
 #hyp_survey CFT.NeckOptics.exact_waves
 #hyp_survey CFT.NeckOptics.ray_laws
-#hyp_survey CFT.NeckOptics.ray_family
 #hyp_survey CFT.GaugeConnectionSU2LC.gauge_field_connection_su2_levi_civita
 #hyp_survey CFT.GaugeConnectionSU2LC.curvature_su2_valued
 #hyp_survey CFT.FixUnify.cap_ms_mass
@@ -136,15 +158,12 @@ set_option maxHeartbeats 60000
 #hyp_survey CFT.SphereVar.x10b_headline
 #hyp_survey CFT.SphereVar.x10b_S9
 #hyp_survey CFT.SphereVar.scal_confW
-#hyp_survey CFT.SphereVar.total_scal_confW
 #hyp_survey CFT.SphereVar.round_critical
 #hyp_survey CFT.SphereVar.shape_second_variation
 #hyp_survey CFT.SphereVar.shape_second_variation_normalized
 #hyp_survey CFT.SphereVar.shapeB_invariant
-#hyp_survey CFT.SphereVar.so_invariant_form
 #hyp_survey CFT.SphereVar.Harm.eigen
 #hyp_survey CFT.RR.rr_cos_mode_excluded
-#hyp_survey CFT.OQ.oq_osc_unique
 #hyp_survey CFT.OQ.oq_fc_over_sin
 #hyp_survey CFT.ClaimAssemblyX10B13.cap_linear_integrability_chi_ode
 #hyp_survey CFT.CapLinear.eymRes_deriv

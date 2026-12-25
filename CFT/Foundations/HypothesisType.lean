@@ -295,6 +295,22 @@ partial def solve (g : MVarId) : TacticM Bool := g.withContext do
     if ← attempt (fill s true true g) then return true
   return false
 
+/-- `solve` の短い版：下限・結合定数の関係・微分の仮定・等式を先に使い、六通りだけ試す -/
+partial def solve2 (g : MVarId) : TacticM Bool := g.withContext do
+  let t := (← instantiateMVars (← g.getType)).consumeMData
+  if t.isAppOfArity ``And 2 then
+    let mut r := true
+    for h in ← g.apply (mkConst ``And.intro) do r := (← solve2 h) && r
+    return r
+  for s in [0, 1, 2, 7, 8, 5] do
+    if ← attempt (fill s true true g) then return true
+  return false
+
+/-- `nonvac` の短い版 -/
+elab "nonvac2" : tactic => do
+  let g ← getMainGoal
+  if ← solve2 g then replaceMainGoal [] else throwError "nonvac2 failed"
+
 /-- 簡単な値を入れて仮定を確かめる -/
 elab "nonvac" : tactic => do
   let g ← getMainGoal
@@ -312,7 +328,7 @@ elab "#hyp_survey " Ts:ident* : command => do
         let m ← mkFreshExprSyntheticOpaqueMVar l
         let ok ← tryCatchRuntimeEx
           (do let r ← IO.mkRef false
-              let _ ← Tactic.run m.mvarId! (do r.set (← solve (← getMainGoal)))
+              let _ ← Tactic.run m.mvarId! (do r.set (← solve2 (← getMainGoal)))
               unless ← r.get do
                 try let _ ← Tactic.run m.mvarId! (do fill 0 true true (← getMainGoal))
                 catch e => why.modify (e.toMessageData :: ·)

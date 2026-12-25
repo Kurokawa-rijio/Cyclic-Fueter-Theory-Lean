@@ -30,7 +30,16 @@ import CFT.Unification.StringAttractorDilaton
 namespace CFT.NonemptyRestB
 
 set_option format.width 100000
-set_option maxHeartbeats 60000
+
+theorem nv_N1_center_pure_trivial : hyp% CFT.N1.center_pure_trivial := by nonvac2
+
+theorem nv_SpinorPatiSalam_intertwine : hyp% CFT.SpinorPatiSalam.intertwine := by nonvac2
+
+theorem nv_FixGauge_scal_pos_of_convex : hyp% CFT.FixGauge.scal_pos_of_convex := by nonvac2
+
+theorem nv_AssemblyVIIVIII_convex_no_massless_internal : hyp% CFT.AssemblyVIIVIII.convex_no_massless_internal := by nonvac2
+
+set_option maxHeartbeats 20000
 
 #hyp_survey CFT.VIStatic.static_S3_YM_impossible
 #hyp_survey CFT.SmoothBridge.static_S3_YM_impossible_smooth
@@ -38,7 +47,6 @@ set_option maxHeartbeats 60000
 #hyp_survey CFT.WKB2.wdw_exact_neg
 #hyp_survey CFT.WKB2.wdw_exact_LB
 #hyp_survey CFT.WKB2.wdw_exact_LB_neg
-#hyp_survey CFT.N1.center_pure_trivial
 #hyp_survey CFT.HyperchargeObstructionAssembly.hypercharge_left_obstruction
 #hyp_survey CFT.HyperchargeCommutantAssembly.hypercharge_obstruction_so4
 #hyp_survey CFT.OddIndexMonopole.vii6_odd_dirac_index_zero
@@ -54,11 +62,8 @@ set_option maxHeartbeats 60000
 #hyp_survey CFT.PatiSalamGeneration.BL_unique
 #hyp_survey CFT.EllipsoidSymmetry.sphere_isometry_iff
 #hyp_survey CFT.Spinor16.weight_spaces
-#hyp_survey CFT.SpinorPatiSalam.intertwine
-#hyp_survey CFT.FixGauge.scal_pos_of_convex
 #hyp_survey CFT.FixGauge.ellipsoid_II_pos
 #hyp_survey CFT.FixGauge.no_massless_internal
-#hyp_survey CFT.AssemblyVIIVIII.convex_no_massless_internal
 #hyp_survey CFT.EllipsoidDirac.vii8c_headline
 #hyp_survey CFT.EllipsoidDirac.vii8c_S9
 #hyp_survey CFT.EllipsoidDirac.lichnerowicz_bochner

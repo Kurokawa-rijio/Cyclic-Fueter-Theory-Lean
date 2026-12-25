@@ -91,7 +91,24 @@ import CFT.Unification.XV15BirkhoffRNAssembly
 namespace CFT.NonemptyRestD
 
 set_option format.width 100000
-set_option maxHeartbeats 60000
+
+theorem nv_DyonNeck_ym_iff : hyp% CFT.DyonNeck.ym_iff := by nonvac2
+
+theorem nv_WGC_wgc_W : hyp% CFT.WGC.wgc_W := by nonvac2
+
+theorem nv_WGC_wgc_lambda_g : hyp% CFT.WGC.wgc_lambda_g := by nonvac2
+
+theorem nv_XI8WgcHeadline_xi8_wgc_headline_assembly : hyp% CFT.XI8WgcHeadline.xi8_wgc_headline_assembly := by nonvac2
+
+theorem nv_ClaimAssemblyXIXII_xi8_wgc_window_and_bounds : hyp% CFT.ClaimAssemblyXIXII.xi8_wgc_window_and_bounds := by nonvac2
+
+theorem nv_ClaimAssemblyXIXII_xii4_neck_rotation_boost : hyp% CFT.ClaimAssemblyXIXII.xii4_neck_rotation_boost := by nonvac2
+
+theorem nv_Canon_slice_constraints : hyp% CFT.Canon.slice_constraints := by nonvac2
+
+theorem nv_UniformEYM_uniform_action : hyp% CFT.UniformEYM.uniform_action := by nonvac2
+
+set_option maxHeartbeats 20000
 
 #hyp_survey CFT.FixDyn.extremal_lighter
 #hyp_survey CFT.FixDyn.neck_shrinks
@@ -107,7 +124,6 @@ set_option maxHeartbeats 60000
 #hyp_survey CFT.HiggsConf.neck_mode_bounded
 #hyp_survey CFT.HiggsConf.xi4_headline
 #hyp_survey CFT.HiggsConf.energy_conserved
-#hyp_survey CFT.DyonNeck.ym_iff
 #hyp_survey CFT.DyonNeck.dilaton_effective_potential
 #hyp_survey CFT.DyonNeck.xi5_headline
 #hyp_survey CFT.XI6Lambda.xi6_phase_in_temperature
@@ -118,11 +134,7 @@ set_option maxHeartbeats 60000
 #hyp_survey CFT.HiggsConf.higgs_reduction
 #hyp_survey CFT.HiggsConf.cap_symmetric_iff
 #hyp_survey CFT.HiggsConf.xi7_headline
-#hyp_survey CFT.WGC.wgc_W
 #hyp_survey CFT.WGC.wgc_lambda_eq
-#hyp_survey CFT.WGC.wgc_lambda_g
-#hyp_survey CFT.XI8WgcHeadline.xi8_wgc_headline_assembly
-#hyp_survey CFT.ClaimAssemblyXIXII.xi8_wgc_window_and_bounds
 #hyp_survey CFT.Assembly.polar_exists_unique
 #hyp_survey CFT.Polar.polar_exists
 #hyp_survey CFT.Polar.polar_unique
@@ -134,7 +146,6 @@ set_option maxHeartbeats 60000
 #hyp_survey CFT.SelfDual.friedmann_selfdual
 #hyp_survey CFT.ClaimAssemblyXIXII.xii3_cap_selfdual_phase_modulus
 #hyp_survey CFT.SelfDualCapAssembly.xii3_cap_selfdual_headline
-#hyp_survey CFT.ClaimAssemblyXIXII.xii4_neck_rotation_boost
 #hyp_survey CFT.XII4NeckAssembly.xii4_neck_rotation_boost_complete
 #hyp_survey CFT.NeckSpin.xii4_headline
 #hyp_survey CFT.NeckSpin.neck_lc_iff
@@ -195,8 +206,6 @@ set_option maxHeartbeats 60000
 #hyp_survey CFT.CapPhase.capS_from_action
 #hyp_survey CFT.CapPhase.constraints_linearized
 #hyp_survey CFT.CapPhase.gauge_lagrangian
-#hyp_survey CFT.Canon.slice_constraints
-#hyp_survey CFT.UniformEYM.uniform_action
 #hyp_survey CFT.UniformEYM.gravity_free_wave_negative
 #hyp_survey CFT.LinearOde.confining_spectrum
 #hyp_survey CFT.LinearOde.domain_symm

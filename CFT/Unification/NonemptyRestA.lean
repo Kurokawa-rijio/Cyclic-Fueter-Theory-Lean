@@ -44,7 +44,14 @@ import CFT.Unification.SpinConnectionUnique
 namespace CFT.NonemptyRestA
 
 set_option format.width 100000
-set_option maxHeartbeats 60000
+
+theorem nv_Assembly_energy_deriv_nonneg : hyp% CFT.Assembly.energy_deriv_nonneg := by nonvac2
+
+theorem nv_AlphaIV_energy_deriv : hyp% CFT.AlphaIV.energy_deriv := by nonvac2
+
+theorem nv_UniformFactor_hj_exact : hyp% CFT.UniformFactor.hj_exact := by nonvac2
+
+set_option maxHeartbeats 20000
 
 #hyp_survey CFT.HeadlineAssemblyI234.i3_rho_su2_lorentz_real_structures
 #hyp_survey CFT.HeadlineAssemblyI234.i4_dirac_projector_quantum_metric
@@ -83,12 +90,9 @@ set_option maxHeartbeats 60000
 #hyp_survey CFT.RJ.rj_Wu_transport
 #hyp_survey CFT.RJ.rj_ruu_corner
 #hyp_survey CFT.AlphaCompleteA.center_ode
-#hyp_survey CFT.Assembly.energy_deriv_nonneg
-#hyp_survey CFT.AlphaIV.energy_deriv
 #hyp_survey CFT.Z9.r_lt
 #hyp_survey CFT.DumbbellAssembly.collapse_before_half_period
 #hyp_survey CFT.HjWkb.hj_wkb_wdw_exact
-#hyp_survey CFT.UniformFactor.hj_exact
 #hyp_survey CFT.AlphaCompleteA.hj_exact
 #hyp_survey CFT.AlphaVI.wdw_exact
 #hyp_survey CFT.AlphaIV.wdw_exact
