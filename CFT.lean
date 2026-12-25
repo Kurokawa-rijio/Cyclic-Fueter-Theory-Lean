@@ -754,6 +754,7 @@ import CFT.Spherical.DumbbellC1GluingEnumeration
 import CFT.Spherical.DumbbellC1InfiniteSequence
 import CFT.Spherical.DumbbellC1SequenceReconstruction
 import CFT.Spherical.DumbbellClock
+import CFT.Spherical.DumbbellClockLift
 import CFT.Spherical.DumbbellShapeAssembly
 import CFT.Spherical.DumbbellShapeBasics
 import CFT.Spherical.DumbbellShapeCircle
