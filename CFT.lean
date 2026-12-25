@@ -619,10 +619,12 @@ import CFT.Quantum.S3LaplaceCompleteness
 import CFT.Quantum.S3LeftFrame
 import CFT.Quantum.S3YangMillsPartitionFunction
 import CFT.Quantum.S9DiracPerturbation
+import CFT.Quantum.SchwarzianAmplitude
 import CFT.Quantum.SchwarzianClassical
 import CFT.Quantum.SchwarzianDensityEnsembles
 import CFT.Quantum.SchwarzianEigenfunction
 import CFT.Quantum.SchwarzianLaplace
+import CFT.Quantum.SchwarzianStateDensity
 import CFT.Quantum.SchwarzianThermoJuttnerCore
 import CFT.Quantum.SchwarzschildEuclideanAction
 import CFT.Quantum.SchwarzschildScalarFlat
