@@ -110,27 +110,27 @@ theorem curl3 : ∃ q, q ∈ TTS3.eigC 3 ∧ ∃ a b p, q a b p ≠ 0 := by
 theorem lap3 : ∃ q, TTS3.IsTT q ∧ (∃ a b p, q a b p ≠ 0) ∧
     ∀ a b p, TTS3.lapT q a b p = -(((3 : ℕ) : ℂ) ^ 2 - 3) * q a b p :=
   (TTS3.lapT_spectrum _).2 ⟨3, le_rfl, rfl⟩
-theorem bgE {q : Fin 3 → Fin 3 → S3Dirac.S3 → ℂ} (H : TTS3.IsTT q) :
+theorem bgE {q : Fin 3 → Fin 3 → S3Op.S3 → ℂ} (H : TTS3.IsTT q) :
     Coupled.BackgroundE 2 (fun s => Oc s * Oc s) (fun _ => 1) (fun _ => 0) (fun _ => 1) q 0 :=
   (Coupled.background_iff (O2 := Oc2) (h1 := fun _ => 0) (h2 := fun _ => 0) (f1 := fun _ => 0) (f2 := fun _ => 0)
     (φ1 := fun _ => 0) (φ2 := fun _ => 0) H pO.d1 pO.d2 O_ne (ev 1) (ev0 0) (ev 0) (ev0 0) (ev 1) (ev0 0)).2
     ⟨by simp [Oc, Oc2], by simp [Oc, Oc1]⟩
 def i0 : Graviton.GMode := ⟨0, ⟨0, by norm_num⟩⟩
-theorem yy0 (f : S3Dirac.S3 → ℂ) (h : ∀ p, f p = 0) (k : ℂ) (p : S3Dirac.S3) :
+theorem yy0 (f : S3Op.S3 → ℂ) (h : ∀ p, f p = 0) (k : ℂ) (p : S3Op.S3) :
     TTS3.Yd 0 (TTS3.Yd 0 f) p + TTS3.Yd 1 (TTS3.Yd 1 f) p + TTS3.Yd 2 (TTS3.Yd 2 f) p = k * f p := by
   rw [TTS3.Yd_zero_of (fun p => TTS3.Yd_zero_of h 0 p), TTS3.Yd_zero_of (fun p => TTS3.Yd_zero_of h 1 p),
     TTS3.Yd_zero_of (fun p => TTS3.Yd_zero_of h 2 p), h]
   ring
-theorem xx0 (f : S3Dirac.S3 → ℂ) (h : ∀ p, f p = 0) (k : ℂ) (p : S3Dirac.S3) :
+theorem xx0 (f : S3Op.S3 → ℂ) (h : ∀ p, f p = 0) (k : ℂ) (p : S3Op.S3) :
     S3Op.Xd 0 (S3Op.Xd 0 f) p + S3Op.Xd 1 (S3Op.Xd 1 f) p + S3Op.Xd 2 (S3Op.Xd 2 f) p = k * f p := by
   rw [TTS3.Xd_zero_of (fun p => TTS3.Xd_zero_of h 0 p), TTS3.Xd_zero_of (fun p => TTS3.Xd_zero_of h 1 p),
     TTS3.Xd_zero_of (fun p => TTS3.Xd_zero_of h 2 p), h]
   ring
-theorem j0 (v : Fin 3 → S3Dirac.S3 → ℂ) (h : ∀ a p, v a p = 0) (k a : Fin 3) (p : S3Dirac.S3) : Mixing.jv k v a p = 0 := by
+theorem j0 (v : Fin 3 → S3Op.S3 → ℂ) (h : ∀ a p, v a p = 0) (k a : Fin 3) (p : S3Op.S3) : Mixing.jv k v a p = 0 := by
   unfold Mixing.jv
   rw [TTS3.Xd_zero_of (h a), h, h, h]
   ring
-theorem jj0 (v : Fin 3 → S3Dirac.S3 → ℂ) (h : ∀ a p, v a p = 0) (k : ℂ) (a : Fin 3) (p : S3Dirac.S3) :
+theorem jj0 (v : Fin 3 → S3Op.S3 → ℂ) (h : ∀ a p, v a p = 0) (k : ℂ) (a : Fin 3) (p : S3Op.S3) :
     Mixing.jv 0 (Mixing.jv 0 v) a p + Mixing.jv 1 (Mixing.jv 1 v) a p + Mixing.jv 2 (Mixing.jv 2 v) a p = k * v a p := by
   rw [j0 _ (fun a p => j0 v h 0 a p), j0 _ (fun a p => j0 v h 1 a p), j0 _ (fun a p => j0 v h 2 a p), h]
   ring
