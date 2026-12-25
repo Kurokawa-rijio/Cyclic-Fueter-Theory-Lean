@@ -212,7 +212,8 @@ theorem sO_traceless : CFT.TraceKey.EinsteinTraceless 1 sO (CFT.TraceKey.ricOmeg
   have hz : CFT.TraceKey.scalOmega sO (η, χ) θ = 0 :=
     (CFT.TraceKey.scalar_zero_iff_box sO η χ θ h.1 h.2 hθ (sO_ne _ h)).2
       ((CFT.Superposition.xiv8_superposition_headline (1 / 2) 1 1 (by norm_num) one_ne_zero one_ne_zero).1 η χ θ h.1 h.2 hθ)
-  have hz' : ∑ k, ∑ l, CFT.TraceKey.gInv (sO (η, χ)) (Real.sin (η, χ).2) (Real.sin θ) k l * CFT.TraceKey.ricOmega sO (η, χ) θ k l = 0 := hz
+  have hz' := hz
+  unfold CFT.TraceKey.scalOmega CFT.ConformalScalarCurvature.scalOf at hz'
   rw [hz, hz']; ring
 
 /-! ### 例 -/
