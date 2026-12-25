@@ -27,7 +27,7 @@ import CFT.Unification.StringAttractorDilaton
 # 台帳の「完」の定理の仮定をみたす例（VI〜VIII、個別に作るもの）
 -/
 
-namespace CFT.NonemptyRestB -- 再
+namespace CFT.NonemptyRestB
 
 set_option format.width 100000
 set_option maxHeartbeats 0
@@ -40,40 +40,5 @@ theorem nv_SpinorPatiSalam_intertwine : hyp% CFT.SpinorPatiSalam.intertwine := b
 
 theorem nv_FixGauge_scal_pos_of_convex : hyp% CFT.FixGauge.scal_pos_of_convex := by nonvac2
 
-#hyp_survey CFT.VIStatic.static_S3_YM_impossible
-#hyp_survey CFT.SmoothBridge.static_S3_YM_impossible_smooth
-#hyp_survey CFT.WKB2.wdw_exact_of
-#hyp_survey CFT.WKB2.wdw_exact_neg
-#hyp_survey CFT.WKB2.wdw_exact_LB
-#hyp_survey CFT.WKB2.wdw_exact_LB_neg
-#hyp_survey CFT.HyperchargeObstructionAssembly.hypercharge_left_obstruction
-#hyp_survey CFT.HyperchargeCommutantAssembly.hypercharge_obstruction_so4
-#hyp_survey CFT.OddIndexMonopole.vii6_odd_dirac_index_zero
-#hyp_survey CFT.AssemblyVIIVIII.zero_modes_integer_charge
-#hyp_survey CFT.MonopoleDirac.vii7_headline
-#hyp_survey CFT.MonopoleDirac.zeroModes_eq_span
-#hyp_survey CFT.MonopoleDirac.vii7_modes_regular
-#hyp_survey CFT.SO10.ellipsoid_breaks
-#hyp_survey CFT.AssemblyVIIVIII.ellipsoid_cross_block_zero
-#hyp_survey CFT.PatiSalamGeneration.vii8_headline
-#hyp_survey CFT.PatiSalamGeneration.charge_generator_unique
-#hyp_survey CFT.PatiSalamGeneration.BL_unique
-#hyp_survey CFT.EllipsoidSymmetry.sphere_isometry_iff
-#hyp_survey CFT.Spinor16.weight_spaces
-#hyp_survey CFT.FixGauge.ellipsoid_II_pos
-#hyp_survey CFT.FixGauge.no_massless_internal
-#hyp_survey CFT.AssemblyVIIVIII.convex_no_massless_internal
-#hyp_survey CFT.EllipsoidDirac.vii8c_headline
-#hyp_survey CFT.EllipsoidDirac.vii8c_S9
-#hyp_survey CFT.EllipsoidDirac.lichnerowicz_bochner
-#hyp_survey CFT.EllipsoidDirac.gauss_equation
-#hyp_survey CFT.EllipsoidDirac.scal_eq
-#hyp_survey CFT.StringAttractor.string_attractor
-#hyp_survey CFT.StringAttractor.no_attractor_magnetic
-#hyp_survey CFT.AssemblyVIIVIII.attractor_entropy_veff
-#hyp_survey CFT.AssemblyVIIVIII.witten_wzw_level_quarter
-#hyp_survey CFT.Z44Cap.no_killing_spinor_cap
-#hyp_survey CFT.FixGeo.no_killing_spinor_local
-#hyp_survey CFT.NoKillingSpinorAssembly.no_killing_spinor_cap_assembly
 
 end CFT.NonemptyRestB

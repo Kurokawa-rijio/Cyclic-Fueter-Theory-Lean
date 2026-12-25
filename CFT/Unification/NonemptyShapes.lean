@@ -40,7 +40,7 @@ theorem Un_box : Icc (-1 / 2 : ℝ) (1 / 2) ×ˢ Icc (0 : ℝ) 1 ⊆ Un := fun p
 theorem neck_four_dim {p : ℝ × ℝ} (hp : p ∈ Un) :
     CFT.ReducedAction.FourDimEYM 1 cA (fun _ => 1) (fun _ => 0) p :=
   (CFT.ReducedAction.alpha_iff_four_dim Un_open 1 cA_c2.contDiffOn contDiffOn_const contDiffOn_const
-    (fun _ h => cA_pos h) (fun _ _ => one_pos) hp).1 (neck_alpha hp)
+    (fun _ h => cA_pos h) (fun _ _ => one_pos) hp).1 (cap_neck_eqs hp)
 
 /-- 定理（中）：首は、4 次元の作用の、球対称なすべての変分に対する停留点である（IX.0 を首にあてはめた形） -/
 theorem neck_stationary (n a be r w : ℝ × ℝ → ℝ)
@@ -54,7 +54,7 @@ theorem neck_stationary (n a be r w : ℝ × ℝ → ℝ)
   (CFT.ReducedAction.first_variation_iff_alpha Un_open 1 (2 * √π) 1 one_ne_zero g_ne one_ne_zero g_sq
     cA_c2.contDiffOn contDiffOn_const contDiffOn_const (by norm_num) zero_le_one Un_box
     (fun _ h => cA_pos h) (fun _ _ => one_pos)).2
-    (fun _ h => neck_alpha (Un_box ⟨Ioo_subset_Icc_self h.1, Ioo_subset_Icc_self h.2⟩)) n a be r w hn ha hbe hr hw
+    (fun _ h => cap_neck_eqs (Un_box ⟨Ioo_subset_Icc_self h.1, Ioo_subset_Icc_self h.2⟩)) n a be r w hn ha hbe hr hw
 
 /-- 定理（中）：首の 4 次元の作用は、2 次元の作用と境界の項に縮約される（IX.10 を首にあてはめた形） -/
 theorem neck_reduced :

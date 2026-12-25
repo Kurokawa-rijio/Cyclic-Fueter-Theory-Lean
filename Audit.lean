@@ -17039,7 +17039,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonemptyHandF.cA_c2
 #print axioms CFT.NonemptyHandF.cA_pos
 #print axioms CFT.NonemptyHandF.cA_K
-#print axioms CFT.NonemptyHandF.neck_alpha
+#print axioms CFT.NonemptyHandF.cap_neck_eqs
 #print axioms CFT.NonemptyHandF.sR_c2
 #print axioms CFT.NonemptyHandF.sW_c2
 #print axioms CFT.NonemptyHandF.gR

@@ -84,7 +84,7 @@ theorem cA_K : CFT.ReducedAction.Kxf cA = fun q => Real.sin q.1 * (Real.cos q.1)
   have : CFT.DAlembert.pE cA p = -Real.sin p.1 := pE_fst (Real.hasDerivAt_cos p.1)
   unfold CFT.ReducedAction.Kxf
   rw [this]; unfold cA; ring
-theorem neck_alpha {p : ℝ × ℝ} (h : p ∈ Set.Ioo (-1 : ℝ) 1 ×ˢ (Set.univ : Set ℝ)) :
+theorem cap_neck_eqs {p : ℝ × ℝ} (h : p ∈ Set.Ioo (-1 : ℝ) 1 ×ˢ (Set.univ : Set ℝ)) :
     CFT.ReducedAction.AlphaEqs 1 cA (fun _ => 1) (fun _ => 0) p := by
   have hc : Real.cos p.1 ≠ 0 := (cA_pos h).ne'
   have hK : CFT.DAlembert.pE (fun q : ℝ × ℝ => Real.sin q.1 * (Real.cos q.1)⁻¹) p
@@ -232,7 +232,7 @@ theorem nv_ReducedNeckAssembly_alpha_first_variation_boundary : hyp% CFT.Reduced
 
 theorem nv_ConstantArea_constant_area_only_neck : hyp% CFT.ConstantArea.constant_area_only_neck := by
   exact ⟨Set.Ioo (-1) 1 ×ˢ Set.univ, isOpen_Ioo.prod isOpen_univ, 1, 1, one_ne_zero, one_pos, cA, fun _ => 0, cA_c2.contDiffOn,
-    contDiffOn_const, fun p h => cA_pos h, fun p h => neck_alpha h, (0, 0), ⟨by norm_num, Set.mem_univ _⟩, trivial⟩
+    contDiffOn_const, fun p h => cA_pos h, fun p h => cap_neck_eqs h, (0, 0), ⟨by norm_num, Set.mem_univ _⟩, trivial⟩
 
 theorem nv_ConstantArea_area_starts_shrinking : hyp% CFT.ConstantArea.area_starts_shrinking := by
   exact ⟨Set.univ, isOpen_univ, 1, 27 / 28, 0, 0, one_ne_zero, fun _ => 1, sR, sW, contDiffOn_const, sR_c2.contDiffOn, sW_c2.contDiffOn,

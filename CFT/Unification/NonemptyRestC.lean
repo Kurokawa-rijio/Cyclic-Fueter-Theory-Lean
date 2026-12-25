@@ -58,7 +58,7 @@ import CFT.Unification.SphereShapeVariation
 # 台帳の「完」の定理の仮定をみたす例（IX・X、個別に作るもの）
 -/
 
-namespace CFT.NonemptyRestC -- 再
+namespace CFT.NonemptyRestC
 
 set_option format.width 100000
 set_option maxHeartbeats 0
@@ -127,73 +127,5 @@ theorem nv_OQ_oq_osc_unique : hyp% CFT.OQ.oq_osc_unique := by nonvac2
 
 theorem nv_OQ_oq_fc_over_sin : hyp% CFT.OQ.oq_fc_over_sin := by nonvac2
 
-#hyp_survey CFT.S2M.full_4d_iff_alpha
-#hyp_survey CFT.S2M.palais_free
-#hyp_survey CFT.ReducedNeckAssembly.alpha_first_variation_boundary
-#hyp_survey CFT.SmoothBridge.maxwell_gauss_ampere_smooth
-#hyp_survey CFT.SmoothBridge.stress_conserved_smooth
-#hyp_survey CFT.SpecialRel.mass_shell
-#hyp_survey CFT.Classical.mass_shell
-#hyp_survey CFT.JT.reduction_identity
-#hyp_survey CFT.ReducedNeckAssembly.spherical_reduction_density
-#hyp_survey CFT.IX10Reduction.spherical_reduction_density_phi
-#hyp_survey CFT.JT.neck_exact
-#hyp_survey CFT.ThermoAssembly.ground_entropy_from_area_law
-#hyp_survey CFT.NeckWModeAssembly.neck_w_mode_mass_dimension
-#hyp_survey CFT.Fluid.fluid_euler
-#hyp_survey CFT.SmoothBridge.fluid_energy_smooth
-#hyp_survey CFT.SmoothBridge.fluid_euler_smooth
-#hyp_survey CFT.SmoothBridge.kelvin_smooth
-#hyp_survey CFT.SmoothBridge.flux_freezing_smooth
-#hyp_survey CFT.FixThermo.magnetic_action
-#hyp_survey CFT.ThermoAssembly.magnetic_euclidean_action
-#hyp_survey CFT.Thermo.tolman
-#hyp_survey CFT.TolmanEhrenfest.neck_tolman_temperature_of_conservation
-#hyp_survey CFT.Juttner.ix27_headline
-#hyp_survey CFT.Assembly.fdt_coth
-#hyp_survey CFT.FixThermo.small_branch_preferred
-#hyp_survey CFT.IXAssembly.ix33_small_branch_preferred_and_stable
-#hyp_survey CFT.MagneticCanonical.magnetic_action_eq_beta_free_energy
-#hyp_survey CFT.MagneticCanonical.ix33_canonical_and_condensation
-#hyp_survey CFT.PhaseSelection.ix33_headline
-#hyp_survey CFT.NeckOptics.x2_full
-#hyp_survey CFT.NeckOptics.wkb_expansion
-#hyp_survey CFT.NeckOptics.wkb_iff
-#hyp_survey CFT.NeckOptics.ray_laws
-#hyp_survey CFT.GaugeConnectionSU2LC.gauge_field_connection_su2_levi_civita
-#hyp_survey CFT.FixUnify.cap_ms_mass
-#hyp_survey CFT.FixUnify.witten_Ftr
-#hyp_survey CFT.FixUnify.color_charge_vanishes
-#hyp_survey CFT.ClaimAssemblyX.color_charge_jump_zero
-#hyp_survey CFT.ColorChargeAssembly.color_charge_conserved_at_junction
-#hyp_survey CFT.RR.rr_ms_constraint
-#hyp_survey CFT.ClaimAssemblyX.closed_density_total_zero
-#hyp_survey CFT.Assembly.x9_common_gaussian_clock
-#hyp_survey CFT.SphereVar.x10b_curvature_headline
-#hyp_survey CFT.SphereVar.x10b_curvature_S9
-#hyp_survey CFT.SphereVar.x10b_headline
-#hyp_survey CFT.SphereVar.x10b_S9
-#hyp_survey CFT.SphereVar.scal_confW
-#hyp_survey CFT.SphereVar.shape_second_variation
-#hyp_survey CFT.SphereVar.shape_second_variation_normalized
-#hyp_survey CFT.SphereVar.shapeB_invariant
-#hyp_survey CFT.SphereVar.Harm.eigen
-#hyp_survey CFT.ClaimAssemblyX10B13.cap_linear_integrability_chi_ode
-#hyp_survey CFT.CapLinear.eymRes_deriv
-#hyp_survey CFT.CapLinear.equations_of_linear
-#hyp_survey CFT.CapLinear.x11_headline
-#hyp_survey CFT.TwistDirac.x12_headline
-#hyp_survey CFT.TwistDirac.twist_dirac_singlet
-#hyp_survey CFT.TwistDirac.yukawa_zero_iff
-#hyp_survey CFT.TwistDirac.twist_zero_modes_iff
-#hyp_survey CFT.TwistDirac.twist_cap_localization
-#hyp_survey CFT.TwistDirac.Dumbbell.dumbbell_zero_modes
-#hyp_survey CFT.BridgeTwist.chi_deriv
-#hyp_survey CFT.BridgeThermal.accel_formula
-#hyp_survey CFT.BridgeThermal.deser_levin
-#hyp_survey CFT.BridgeThermal.junction_tan
-#hyp_survey CFT.ClaimAssemblyX10B13.neck_temperature_acceleration_classification
-#hyp_survey CFT.RootJunction.no_C2_junction
-#hyp_survey CFT.StrongClaimRange.x14_headline_assembly
 
 end CFT.NonemptyRestC
