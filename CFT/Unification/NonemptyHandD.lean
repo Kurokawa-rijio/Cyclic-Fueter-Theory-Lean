@@ -74,6 +74,8 @@ theorem hq (u : ℝ) : HasDerivAt (fun u : ℝ => (u - 1) * (2 - u)) (3 - 2 * u)
 theorem pE0 : CFT.DAlembert.pE (fun _ => 0) = fun _ => 0 := by funext p; simp [CFT.DAlembert.pE]
 theorem pC0 : CFT.DAlembert.pC (fun _ => 0) = fun _ => 0 := by funext p; simp [CFT.DAlembert.pC]
 
+theorem mk0 : CFT.EYMD.mk8 0 0 (-0) 0 0 0 0 0 = 0 := by
+  rw [neg_zero]; funext i j k; fin_cases i <;> fin_cases j <;> fin_cases k <;> rfl
 theorem KT1 : CFT.ReducedAction.KTf (fun _ => 1) = fun _ => 0 := by
   funext p; simp [CFT.ReducedAction.KTf, CFT.DAlembert.pE]
 theorem Dg1 : CFT.ReducedAction.Dg (fun _ => 1) (fun _ => 1) = fun _ => 0 := by
@@ -374,7 +376,7 @@ theorem nv_WgcCasimirDirac_xv27_tau_coefficient_unique : hyp% CFT.WgcCasimirDira
 
 theorem nv_EYMD_weyl_alone_current : hyp% CFT.EYMD.weyl_alone_current := by
   nonvac_split
-  · exact ⟨0, 0, by simp [CFT.EYMD.curD, CFT.EYMD.mk8, CFT.EYMD.pairL], trivial⟩
+  · exact ⟨0, 0, by rw [mk0]; simp [CFT.EYMD.curD, CFT.EYMD.pairL, CFT.EYMD.inn], trivial⟩
 
 theorem nv_SC_sc_second_law : hyp% CFT.SC.sc_second_law := by
   exact ⟨1, -1, -1, by norm_num, by norm_num, by norm_num, trivial⟩

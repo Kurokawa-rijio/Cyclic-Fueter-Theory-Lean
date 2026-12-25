@@ -38,6 +38,7 @@ import CFT.Unification.XV15BirkhoffRNAssembly
 namespace CFT.NonemptyHandE
 
 set_option maxHeartbeats 0
+set_option synthInstance.maxHeartbeats 400000
 
 /-! ### 共通の部品 -/
 
@@ -53,12 +54,12 @@ theorem neck_sphN : CFT.S4.SphN (CFT.TrigField.d K) (CFT.TrigField.co K 0) 1 (CF
   all_goals simp [CFT.TrigField.d_co, CFT.TrigField.d_si, Derivation.leibniz]
 
 /-! 主系列の重さ 0 のベクトルと、離散系列の最低の重さのベクトル -/
-theorem ps_ne : (Finsupp.single 0 1 : ℤ →₀ ℂ) ≠ 0 := by simp
+theorem ps_ne : (Finsupp.single 0 1 : ℤ →₀ ℂ) ≠ 0 := Finsupp.single_ne_zero.mpr one_ne_zero
 theorem ps_H : CFT.TwoN.pH 0 (Finsupp.single 0 1) = (0 : ℂ) • (Finsupp.single 0 1 : ℤ →₀ ℂ) := by
   rw [CFT.TwoN.pH, CFT.TwoN.sh_single]; simp
 theorem ps_H' : CFT.TwoN.pH 0 (Finsupp.single 0 1) = ((0 : ℝ) : ℂ) • (Finsupp.single 0 1 : ℤ →₀ ℂ) := by
   rw [ps_H, Complex.ofReal_zero]
-theorem lv_ne : (Finsupp.single 0 1 : ℕ →₀ ℂ) ≠ 0 := by simp
+theorem lv_ne : (Finsupp.single 0 1 : ℕ →₀ ℂ) ≠ 0 := Finsupp.single_ne_zero.mpr one_ne_zero
 theorem lv_F : CFT.TwoN.Osc.lF (Finsupp.single 0 1) = 0 := by
   rw [CFT.TwoN.Osc.lF, CFT.TwoN.sh_single]; simp [CFT.TwoN.Osc.be]
 theorem lv_H' : CFT.TwoN.Osc.lH (Finsupp.single 0 1) = ((1 / 4 : ℝ) : ℂ) • (Finsupp.single 0 1 : ℕ →₀ ℂ) := by
@@ -249,8 +250,9 @@ theorem nv_SemiclassicalThroat_no_superposition_pointwise : hypExcept% CFT.Semic
     beta_reduce
     rw [h1]
     first
-      | ring
-      | (field_simp <;> ring)
+      | ring1
+      | (field_simp; ring1)
+      | (field_simp; done)
 
 theorem nv_Superposition_no_superposition : hyp% CFT.Superposition.no_superposition := by
   exact ⟨1, 1, 1, one_ne_zero, one_ne_zero, one_ne_zero, fun _ => 0, U0, U0_open, ⟨_, U0_mem⟩, U0_sub, fun _ _ => differentiableAt_const _, U0_ne, trivial⟩
@@ -271,7 +273,8 @@ theorem nv_TraceKey_xv2_area_radius_headline : hyp% CFT.TraceKey.xv2_area_radius
   · exact ⟨CFT.NeckIsometry.neckO 1, neckO_c2, neckO_ne, fun p hp => wave_const (c := 1) (fun q hq => neck_area q hq) p hp, trivial⟩
 
 theorem nv_TraceKey_xv2_area_radius_at : hyp% CFT.TraceKey.xv2_area_radius_at := by
-  exact ⟨CFT.NeckIsometry.neckO 1, neckO_c2, fun p hp => wave_const (c := 1) (fun q hq => neck_area q hq) p hp, trivial⟩
+  nonvac_split
+  · exact ⟨CFT.NeckIsometry.neckO 1, neckO_c2, fun p hp => wave_const (c := 1) (fun q hq => neck_area q hq) p hp, trivial⟩
 
 theorem nv_DAlembert_dalembert_general : hyp% CFT.DAlembert.dalembert_general := by
   exact ⟨fun _ => 1, contDiffOn_const, fun p hp => wave_const (c := 1) (fun _ _ => rfl) p hp, trivial⟩
@@ -299,7 +302,7 @@ theorem nv_ConformalKilling_conformal_killing_ansatz_necessity_assembly : hyp% C
   · refine ⟨fun _ _ θ _ => θ, fun _ _ _ _ => 0, fun _ _ _ _ => 0, fun _ _ _ _ => 0, fun h => ?_, trivial⟩
     have := h (fun η _ _ _ => η) (by intros; rfl) 0 0 1 0
     simp [CFT.ConformalKilling.actionOn4] at this
-  · exact ⟨fun _ _ _ _ => 1, fun _ _ _ _ => 0, fun _ _ _ _ => 0, fun _ _ _ _ => 0, by constructor <;> intros <;> simp,
+  · exact ⟨fun _ _ _ _ => 1, fun _ _ _ _ => 0, fun _ _ _ _ => 0, fun _ _ _ _ => 0, by constructor <;> intros <;> first | exact continuous_const | (simp; done) | (simp; exact continuous_const),
       ⟨by intros; simp [CFT.ConformalKilling.actionOn4], by intros; simp [CFT.ConformalKilling.actionOn4]⟩, trivial⟩
 
 theorem nv_NeckIsometry_xv7_headline_strip : hyp% CFT.NeckIsometry.xv7_headline_strip := by
@@ -326,7 +329,7 @@ theorem nv_CapPhase_solutions_isotropic : hyp% CFT.CapPhase.solutions_isotropic 
 
 theorem nv_CapPhase_gauge_lagrangian : hyp% CFT.CapPhase.gauge_lagrangian := by
   nonvac_split
-  · exact ⟨1, 0, one_ne_zero, by simp, 0, 0, 0, by funext i; fin_cases i <;> simp [CFT.CapPhase.gv], trivial⟩
+  · exact ⟨1, 0, one_ne_zero, by simp, 0, 0, 0, by funext i; fin_cases i <;> (simp [CFT.CapPhase.gv]; try rfl), trivial⟩
   · exact ⟨1, 0, one_ne_zero, by simp, 0, fun B => by rw [CFT.CapPhase.om6_eq]; simp, trivial⟩
 
 theorem nv_Canon_xv12_headline : hyp% CFT.Canon.xv12_headline := by
@@ -351,7 +354,8 @@ theorem nv_Canon_riccati_form : hyp% CFT.Canon.riccati_form := by
 theorem nv_XV15Assembly_xv15_slice_mass_const_F : hyp% CFT.XV15Assembly.xv15_slice_mass_const_F := by
   have hs : ∀ x : ℝ, 0 < √(1 + x ^ 2) := fun x => Real.sqrt_pos.mpr (by positivity)
   have h2 : ∀ x : ℝ, 1 + x ^ 2 = √(1 + x ^ 2) ^ 2 := fun x => (Real.sq_sqrt (by positivity)).symm
-  have w : hyp% CFT.XV15Assembly.xv15_slice_mass_const_F := by
+  nonvac_split
+  all_goals
     refine ⟨fun _ => 1 / 2, fun x => 1 + x ^ 2, fun x => 2 * x, fun _ => 2, fun x => 2 * √(1 + x ^ 2), fun x => 2 * x / √(1 + x ^ 2),
       fun _ => 0, fun _ => 0, fun _ => 0, fun _ => 0, fun _ => 1, fun _ => 0, 1, fun x => by positivity,
       fun x => mul_ne_zero two_ne_zero (hs x).ne', fun _ => by norm_num, fun _ => rfl, fun _ => rfl, fun x => ?_, fun _ => by norm_num,
@@ -372,7 +376,6 @@ theorem nv_XV15Assembly_xv15_slice_mass_const_F : hyp% CFT.XV15Assembly.xv15_sli
       generalize √(1 + x ^ 2) = s at *
       rw [hh]; field_simp <;> ring
     · first | trivial | exact ⟨1, trivial⟩ | exact ⟨1, 0, trivial⟩
-  exact w
 
 theorem nv_S3Op_xv20_headline : hyp% CFT.S3Op.xv20_headline := by
   nonvac_split
@@ -419,7 +422,7 @@ theorem nv_TwistDirac_cap_mode_unique : hyp% CFT.TwistDirac.cap_mode_unique := b
 
 theorem nv_ClaimAssemblyXV19_xv27_dirac_constraint_propagation : hyp% CFT.ClaimAssemblyXV19.xv27_dirac_constraint_propagation := by
   exact ⟨1, 0, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, trivial⟩
+    by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, trivial⟩
 
 theorem nv_EYMD_reduction_iff : hyp% CFT.EYMD.reduction_iff := by
   exact ⟨Set.univ, isOpen_univ, 1, 1, √(1 / (16 * √2 * Real.pi)), √(4 * Real.pi), one_ne_zero, one_ne_zero,
