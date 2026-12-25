@@ -1091,6 +1091,7 @@ import CFT.Unification.NonemptyHandF
 import CFT.Unification.NonemptyHandG
 import CFT.Unification.NonemptyHeadlines
 import CFT.Unification.NonemptyIndex
+import CFT.Unification.NonemptyIndexHand
 import CFT.Unification.NonemptyNew
 import CFT.Unification.NonemptyRestA
 import CFT.Unification.NonemptyRestB
@@ -17186,6 +17187,73 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonemptyHandG.nv_Coupled_tmT_deriv
 #print axioms CFT.NonemptyIndex.nv_NullSplit_raychaudhuri
 #print axioms CFT.NonemptyIndex.nv_NullSplit_constraint_uu
+#print axioms CFT.NonemptyIndex.nv_AlphaI_det_lorentz
+#print axioms CFT.NonemptyIndex.nv_AlphaI_det_rho
+#print axioms CFT.NonemptyIndex.nv_AlphaI_proj_idem
+#print axioms CFT.NonemptyIndex.nv_AlphaI_rho_mul
+#print axioms CFT.NonemptyIndex.nv_AttractorHawkingPageCore_xi5_attractor_headline
+#print axioms CFT.NonemptyIndex.nv_AttractorHawkingPageCore_xi6_hawking_page_headline
+#print axioms CFT.NonemptyIndex.nv_BridgeClock_cap_gaussian
+#print axioms CFT.NonemptyIndex.nv_BridgeClock_neck_gaussian
+#print axioms CFT.NonemptyIndex.nv_BridgeClock_on_hyperboloid
+#print axioms CFT.NonemptyIndex.nv_BridgeClock_same_point
+#print axioms CFT.NonemptyIndex.nv_BridgeClock_two_events
+#print axioms CFT.NonemptyIndex.nv_Conformal_junction_seam
+#print axioms CFT.NonemptyIndex.nv_Conformal_r_prime_conformal
+#print axioms CFT.NonemptyIndex.nv_ConformalWignerGauge_conformal_correspondence_assembly
+#print axioms CFT.NonemptyIndex.nv_DiracSphereReduction_dirac_charge_quantization
+#print axioms CFT.NonemptyIndex.nv_DyonHiggsQuantization_xv8_reduced_gauge_assembly
+#print axioms CFT.NonemptyIndex.nv_EYM_cap_stress
+#print axioms CFT.NonemptyIndex.nv_EntropyFunctionCritical_entropy_critical_iff_attractor
+#print axioms CFT.NonemptyIndex.nv_FixGeo_cap_friedmann_l
+#print axioms CFT.NonemptyIndex.nv_FixGeo_cap_rho
+#print axioms CFT.NonemptyIndex.nv_Fluid_cap_radiation
+#print axioms CFT.NonemptyIndex.nv_FueterC_rank_three
+#print axioms CFT.NonemptyIndex.nv_FueterC_right_kernel
+#print axioms CFT.NonemptyIndex.nv_FueterC_singular
+#print axioms CFT.NonemptyIndex.nv_Lichnerowicz_index_zero
+#print axioms CFT.NonemptyIndex.nv_MagneticWinding_magnetic_charge_from_winding
+#print axioms CFT.NonemptyIndex.nv_NoetherWkbDegree_neck_wavefront_wkb_data
+#print axioms CFT.NonemptyIndex.nv_NonemptyYamabeNeck_yamabe_nat_degree_classification
+#print axioms CFT.NonemptyIndex.nv_NumericWedgeWeylJump_weyl_growth_ratio
+#print axioms CFT.NonemptyIndex.nv_OC_oc_ads_global
+#print axioms CFT.NonemptyIndex.nv_OC_oc_ads_sync
+#print axioms CFT.NonemptyIndex.nv_OC_oc_omega_level
+#print axioms CFT.NonemptyIndex.nv_OQ_oq_classical_scale
+#print axioms CFT.NonemptyIndex.nv_OQ_oq_energy_coeff
+#print axioms CFT.NonemptyIndex.nv_OdeWellPosedness_exists_solution_linear_scalar
+#print axioms CFT.NonemptyIndex.nv_SchwarzianThermoJuttnerCore_ix27_juttner_assembly
+#print axioms CFT.NonemptyIndex.nv_SchwarzianThermoJuttnerCore_ix29_density_thermo_assembly
+#print axioms CFT.NonemptyIndex.nv_SelfDual_end_phase
+#print axioms CFT.NonemptyIndex.nv_Smooth_cylinder_family
+#print axioms CFT.NonemptyIndex.nv_Smooth_cylinder_max
+#print axioms CFT.NonemptyIndex.nv_TwistZeroModeAssembly_zero_mode_unique_both_signs
+#print axioms CFT.NonemptyIndexHand.dcos1
+#print axioms CFT.NonemptyIndexHand.c_ne
+#print axioms CFT.NonemptyIndexHand.dE
+#print axioms CFT.NonemptyIndexHand.dl_a
+#print axioms CFT.NonemptyIndexHand.v0
+#print axioms CFT.NonemptyIndexHand.v1
+#print axioms CFT.NonemptyIndexHand.v2
+#print axioms CFT.NonemptyIndexHand.v3
+#print axioms CFT.NonemptyIndexHand.exR
+#print axioms CFT.NonemptyIndexHand.nv_AlphaCompleteB_quantum_metric
+#print axioms CFT.NonemptyIndexHand.nv_AlphaI_dirac_sq
+#print axioms CFT.NonemptyIndexHand.nv_AttractorHawkingPageCore_xi2_extremal_attractor_headline
+#print axioms CFT.NonemptyIndexHand.nv_BlockOrthogonal_orth_centralizer_eq
+#print axioms CFT.NonemptyIndexHand.nv_BridgeClock_neck_centre_clock
+#print axioms CFT.NonemptyIndexHand.nv_BridgeClock_static_clock
+#print axioms CFT.NonemptyIndexHand.nv_CapLinearGauge_cap_linear_classification
+#print axioms CFT.NonemptyIndexHand.nv_DiracEigenId_vii7_integer_charge_of_identification
+#print axioms CFT.NonemptyIndexHand.nv_NumericCertification_headline_cap_testfield_spectrum
+#print axioms CFT.NonemptyIndexHand.nv_OC_oc_focus
+#print axioms CFT.NonemptyIndexHand.nv_OQ_oq_quantized_scale
+#print axioms CFT.NonemptyIndexHand.nv_OdeWellPosedness_IsSolutionOn_exists_extension
+#print axioms CFT.NonemptyIndexHand.nv_ReducedVariationConverse_alpha_imp_three_faces
+#print axioms CFT.NonemptyIndexHand.nv_RepresentationIrreducibility_equivariant_eq_zero_or_bijective
+#print axioms CFT.NonemptyIndexHand.nv_SphericalReductionDerivation_first_variation_boundary_iff_el_reduced
+#print axioms CFT.NonemptyIndexHand.nv_WgcCasimirDirac_xiv7_casimir_ranges_meet_only_at_boundary
+#print axioms CFT.NonemptyIndexHand.nv_XV2526_xv26_headline_assembly
 #print axioms CFT.NonemptyNew.nv_SchwEigen_psi_eq
 #print axioms CFT.NonemptyNew.nv_SchwEigen_psi_asymptotic
 #print axioms CFT.NonemptyNew.nv_SchwEigen_gamma_sq

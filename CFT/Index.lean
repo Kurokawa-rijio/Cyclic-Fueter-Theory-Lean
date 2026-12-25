@@ -2653,7 +2653,7 @@ alias XI_6_headline := CFT.AttractorHawkingPageCore.xi6_hawking_page_headline
 /-- XI.2(🔒):極限質量の臨界点と符号 `CFT.AttractorHawkingPageCore.xi2_extremal_attractor_headline`。留保:補正係数の符号の同定は含めない -/
 alias XI_2_headline := CFT.AttractorHawkingPageCore.xi2_extremal_attractor_headline
 
-/-- IX.10(🔒):球対称縮約の導出 `CFT.SphericalReductionDerivation.spherical_reduction_derivation`。留保:曲率の表示と密度の同定の入力は型に明示 -/
+/-- IX.10(🔒):球対称縮約の導出 `CFT.SphericalReductionDerivation.spherical_reduction_derivation`。留保:曲率の表示と密度の同定の入力は型に明示。微分作用素が実数の上に作用する旧い形で、代表は `CFT.ReducedAction.ix10_headline` -/
 alias IX_10_spherical_reduction_derivation := CFT.SphericalReductionDerivation.spherical_reduction_derivation
 
 /-- IX.0(🔒):第一変分の対応 `CFT.SphericalReductionDerivation.first_variation_boundary_iff_el_reduced`。留保:変分の豊富さは仮定として明示 -/
@@ -2680,7 +2680,7 @@ alias XIV_8_linear_scalar_existence := CFT.OdeWellPosedness.exists_solution_line
 /-- XI.7-B(🔒):解の延長 `CFT.OdeWellPosedness.IsSolutionOn.exists_extension`。留保:中心の正則性と遠方漸近を狙う大域的な構成は含めない -/
 alias XI_7_B_solution_extension := CFT.OdeWellPosedness.IsSolutionOn.exists_extension
 
-/-- XV.26(部（主張が強い）):位相平面の組立て `CFT.RemainingSteps.xv26_phase_portrait_assembly`。留保:半軌道そのものの構成は含めない -/
+/-- XV.26(部（主張が強い）):位相平面の組立て `CFT.RemainingSteps.xv26_phase_portrait_assembly`。留保:半軌道そのものの構成は含めない旧い組立て。周期解の存在は `CFT.ConstantArea.periodic_profile` -/
 alias XV_26_phase_portrait := CFT.RemainingSteps.xv26_phase_portrait_assembly
 
 /-- XII.8(部（主張が強い）):有限次元固有値の組立て `CFT.RemainingSteps.xii8_finite_eigen_assembly`。留保:非調和ハミルトニアンのスペクトルと摂動評価は含めない -/
