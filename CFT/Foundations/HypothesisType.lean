@@ -17,6 +17,20 @@ open Lean Meta Elab Term Tactic
 
 namespace CFT.HypothesisType
 
+/-! ### 角度についての事実 -/
+
+theorem one_lt_pi : (1 : ℝ) < Real.pi := by linarith [Real.pi_gt_three]
+theorem one_lt_pi_half : (1 : ℝ) < Real.pi / 2 := by linarith [Real.pi_gt_three]
+theorem half_lt_pi : (1 / 2 : ℝ) < Real.pi := by linarith [Real.pi_gt_three]
+theorem half_lt_pi_half : (1 / 2 : ℝ) < Real.pi / 2 := by linarith [Real.pi_gt_three]
+theorem sin_one_pos : 0 < Real.sin 1 := Real.sin_pos_of_pos_of_lt_pi one_pos one_lt_pi
+theorem sin_half_pos : 0 < Real.sin (1 / 2) :=
+  Real.sin_pos_of_pos_of_lt_pi (by norm_num) half_lt_pi
+theorem cos_one_pos : 0 < Real.cos 1 :=
+  Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three], one_lt_pi_half⟩
+theorem cos_half_pos : 0 < Real.cos (1 / 2) :=
+  Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three], half_lt_pi_half⟩
+
 /-- 枝ごとの ∃ の列を集める -/
 partial def leaves (e : Expr) (k : Expr → MetaM Expr) : MetaM (Array Expr) := do
   match e with
@@ -62,6 +76,7 @@ def dataTac (s i : Nat) : TermElabM Syntax := do
     | _ => `(-1)
   `(tactic| first
     | infer_instance
+    | exact Set.univ
     | exact ($c : ℝ)
     | exact ($a : ℕ)
     | exact (1 : ℤ)
@@ -71,6 +86,9 @@ def dataTac (s i : Nat) : TermElabM Syntax := do
     | exact ℝ
     | exact Fin 1
     | exact ($c : ℂ)
+    | exact $c
+    | exact fun _ => $c
+    | exact EuclideanSpace.single ⟨0, by norm_num⟩ 1
     | exact 1
     | exact 0
     | exact default
@@ -93,7 +111,24 @@ def propTac : TermElabM Syntax :=
     | (field_simp; done)
     | (field_simp; ring)
     | (constructor <;> norm_num; done)
-    | nlinarith [Real.pi_gt_three, Real.pi_lt_four])
+    | nlinarith [Real.pi_gt_three, Real.pi_lt_four]
+    | exact isOpen_univ
+    | exact contDiffOn_const
+    | exact contDiff_const
+    | exact one_lt_pi_half
+    | exact Set.mem_univ _
+    | (norm_num [one_lt_pi, one_lt_pi_half, half_lt_pi, half_lt_pi_half, sin_one_pos, sin_one_pos.ne',
+        cos_one_pos, cos_one_pos.ne', sin_half_pos, sin_half_pos.ne', cos_half_pos, cos_half_pos.ne',
+        Real.pi_pos, Real.pi_ne_zero]; done)
+    | (intros; norm_num [one_lt_pi, one_lt_pi_half, sin_one_pos.ne', cos_one_pos.ne',
+        Real.pi_ne_zero]; done)
+    | (field_simp [Real.pi_ne_zero]; done)
+    | (field_simp [Real.pi_ne_zero]; ring)
+    | (show _ ∧ _; constructor <;> norm_num [one_lt_pi, half_lt_pi, half_lt_pi_half]; done)
+    | (show _ ∧ _ ∧ _; refine ⟨?_, ?_, ?_⟩ <;> norm_num [one_lt_pi, half_lt_pi]; done)
+    | (refine ⟨?_, ?_⟩ <;> intros <;> norm_num; done)
+    | (intros; ext <;> simp; done)
+    | (simp [Matrix.trace, Matrix.det_fin_two]; done))
 
 /-- 一つのタクティクで閉じる。閉じなければ失敗する -/
 def close (g : MVarId) (tac : Syntax) : TacticM Unit := do
@@ -132,9 +167,41 @@ def useEqs (ps : Array MVarId) : TacticM Unit := do
           let e ← instantiateMVars e
           unless (e.findMVar? (· == x.mvarId!)).isSome do x.mvarId!.assign e
 
+/-- 下限・結合定数の関係・微分の仮定から値を決める -/
+def useMore (ps : Array MVarId) : TacticM Unit := do
+  for q in ps do
+    let t := (← instantiateMVars (← q.getType)).consumeMData
+    -- 自然数の下限 e ≤ ?n
+    if t.isAppOfArity ``LE.le 4 then
+      let x := t.appArg!
+      if x.isMVar && (← isDefEq (← inferType x) (mkConst ``Nat)) then
+        unless ← x.mvarId!.isAssigned do x.mvarId!.assign t.appFn!.appArg!
+    -- l² = 4πG/g² は G について解く
+    if t.isAppOfArity ``Eq 3 then
+      let l2 := t.appFn!.appArg!
+      let r := t.appArg!
+      if r.isAppOfArity ``HDiv.hDiv 6 then
+        let num := r.appFn!.appArg!
+        let g2 := r.appArg!
+        if num.isAppOfArity ``HMul.hMul 6 then
+          let G := num.appArg!
+          let k := num.appFn!.appArg!
+          if G.isMVar && !k.hasExprMVar then
+            unless ← G.mvarId!.isAssigned do
+              G.mvarId!.assign (← mkAppM ``HDiv.hDiv #[← mkAppM ``HMul.hMul #[l2, g2], k])
+    -- 導関数が変数のときは 0 とする
+    let hd ← withReducible <| forallTelescope t fun _ b => do
+      if b.isAppOf ``HasDerivAt && b.getAppNumArgs == 8 then
+        let h := (b.getArg! 6).getAppFn
+        if h.isMVar then return some h.mvarId! else return none
+      else return none
+    if let some h := hd then
+      unless ← h.isAssigned do close h (← dataTac 1 0)
+
 /-- `s` 番目の値で全部の仮定を確かめる。`eqs` のときは等式を先に使う -/
-def fill (s : Nat) (eqs : Bool) (g : MVarId) : TacticM Unit := do
+def fill (s : Nat) (eqs more : Bool) (g : MVarId) : TacticM Unit := do
   let (ds, ps) ← openAll g #[] #[]
+  if more then useMore ps
   if eqs then useEqs ps
   let mut i := 0
   for d in ds do
@@ -158,9 +225,11 @@ partial def solve (g : MVarId) : TacticM Bool := g.withContext do
     for h in ← g.apply (mkConst ``And.intro) do r := (← solve h) && r
     return r
   for s in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] do
-    if ← attempt (fill s true g) then return true
+    if ← attempt (fill s true false g) then return true
   for s in [0, 1, 7] do
-    if ← attempt (fill s false g) then return true
+    if ← attempt (fill s false false g) then return true
+  for s in [0, 2, 5, 3, 1, 9, 6, 7, 8, 4] do
+    if ← attempt (fill s true true g) then return true
   return false
 
 /-- 簡単な値を入れて仮定を確かめる -/
@@ -203,6 +272,13 @@ theorem sample_eq (m2 l μ : ℝ) (hl : l ≠ 0) (h : μ = m2 * l ^ 2) : m2 = μ
   rw [h]; field_simp
 
 theorem sample_eq_nonempty : hyp% sample_eq := by nonvac
+
+/-- 結合定数の関係と微分の仮定の例 -/
+theorem sample_more (l g G χ : ℝ) (f f1 : ℝ → ℝ) (_ : g ≠ 0) (_ : l ^ 2 = 4 * Real.pi * G / g ^ 2)
+    (_ : 0 < χ) (_ : χ < Real.pi) (_ : ∀ x, HasDerivAt f (f1 x) x) (_ : f 0 ≠ 0) :
+    0 ≤ l ^ 2 := sq_nonneg l
+
+theorem sample_more_nonempty : hyp% sample_more := by nonvac
 
 theorem sample_nonempty : hyp% sample := by nonvac
 
