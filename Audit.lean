@@ -279,7 +279,9 @@ import CFT.Junction.RealFunctionClosings
 import CFT.Junction.RealFunctionJunction
 import CFT.Junction.RootJunctionJump
 import CFT.Junction.SphericalJunction
+import CFT.Quantum.AffineProjection
 import CFT.Quantum.AffineQuantizationInnerProduct
+import CFT.Quantum.AffineSemigroupFrullani
 import CFT.Quantum.AlphaSectorL2Identification
 import CFT.Quantum.AmbientThroatDerivation
 import CFT.Quantum.AreaRadiusDAlembert
@@ -5501,11 +5503,36 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Junction.shell_density
 #print axioms CFT.Junction.no_shell_iff
 #print axioms CFT.Junction.constraint_form
+#print axioms CFT.PhysInner.T_mul_apply
+#print axioms CFT.PhysInner.decay_nat
+#print axioms CFT.PhysInner.decay
+#print axioms CFT.PhysInner.B_apply
+#print axioms CFT.PhysInner.T_comm_apply
+#print axioms CFT.PhysInner.B_symm
+#print axioms CFT.PhysInner.V_B
+#print axioms CFT.PhysInner.BB_le
+#print axioms CFT.PhysInner.B_comm
+#print axioms CFT.PhysInner.sandwich
+#print axioms CFT.PhysInner.exp_abs_int
+#print axioms CFT.PhysInner.sandwich_cont
+#print axioms CFT.PhysInner.P_int
+#print axioms CFT.PhysInner.P_apply
+#print axioms CFT.PhysInner.V_adj
+#print axioms CFT.PhysInner.P_inner
+#print axioms CFT.PhysInner.P_symm
 #print axioms CFT.Affine.affine_group_law
 #print axioms CFT.Affine.affine_unitary
 #print axioms CFT.Affine.affine_commutator
 #print axioms CFT.Affine.K_positive
 #print axioms CFT.Affine.sector_sign
+#print axioms CFT.PhysInner.window
+#print axioms CFT.PhysInner.window_lim
+#print axioms CFT.PhysInner.frullani
+#print axioms CFT.PhysInner.form_eq
+#print axioms CFT.PhysInner.norm_anti
+#print axioms CFT.PhysInner.diag_frullani
+#print axioms CFT.PhysInner.pol_frullani
+#print axioms CFT.PhysInner.op_frullani
 #print axioms CFT.AlphaSectorL2.topologyPartial_succ
 #print axioms CFT.AlphaSectorL2.topologyPartial_eq
 #print axioms CFT.AlphaSectorL2.summable_topology_iff
