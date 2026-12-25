@@ -378,6 +378,7 @@ import CFT.Quantum.FoldyWouthuysenSecond
 import CFT.Quantum.FoldyWouthuysenStaticField
 import CFT.Quantum.FrameEinsteinAttr
 import CFT.Quantum.FrameEinsteinLinear
+import CFT.Quantum.FrameYangMillsLinear
 import CFT.Quantum.FwBetaNeckAssembly
 import CFT.Quantum.GaugeCurvature
 import CFT.Quantum.GaugeFieldRealization
