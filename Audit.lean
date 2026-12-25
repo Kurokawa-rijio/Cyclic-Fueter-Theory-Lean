@@ -342,6 +342,7 @@ import CFT.Quantum.DiracEndpointAsymptotics
 import CFT.Quantum.DiracFundamentalDecision
 import CFT.Quantum.DiracLimitPoint
 import CFT.Quantum.DiracLimitPointCap
+import CFT.Quantum.DiracMode
 import CFT.Quantum.DiracSphereReduction
 import CFT.Quantum.DiracZeroModeAmplitude
 import CFT.Quantum.DyonNeckAttractor
@@ -6420,6 +6421,14 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.LimitPoint.cap_left_pole
 #print axioms CFT.LimitPoint.cap_right_pole
 #print axioms CFT.LimitPoint.v5_headline
+#print axioms CFT.DiracMode.bloch
+#print axioms CFT.DiracMode.x0_deriv
+#print axioms CFT.DiracMode.z0_deriv
+#print axioms CFT.DiracMode.y1_deriv
+#print axioms CFT.DiracMode.x2_deriv
+#print axioms CFT.DiracMode.z2_deriv
+#print axioms CFT.DiracMode.y3_deriv
+#print axioms CFT.DiracMode.algebra
 #print axioms CFT.DiracSphereReduction.azimuthalMode_shift
 #print axioms CFT.DiracSphereReduction.phaseFactor_add
 #print axioms CFT.DiracSphereReduction.phaseFactor_eq_one_iff
