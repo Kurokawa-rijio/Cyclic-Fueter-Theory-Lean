@@ -8160,6 +8160,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.MeronModeSum.B_bound
 #print axioms CFT.MeronModeSum.cont
 #print axioms CFT.MeronModeSum.sums
+#print axioms CFT.MeronModeSum.w_lim
+#print axioms CFT.MeronModeSum.SA_lim
+#print axioms CFT.MeronModeSum.summable_diff
+#print axioms CFT.MeronModeSum.meron_log
 #print axioms CFT.Reduction.kext_divergence
 #print axioms CFT.Reduction.ghy_boundary
 #print axioms CFT.Reduction.action_with_ghy

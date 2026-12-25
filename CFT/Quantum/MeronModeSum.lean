@@ -34,13 +34,15 @@ theorem t_facts {x β : ℝ} (hx : 2 ≤ x) (hβ : |β| ≤ 3) :
   have e : (√(x ^ 2 + β) - x) * (√(x ^ 2 + β) + x) = β := by linear_combination h2
   have k : |√(x ^ 2 + β) - x| ≤ 3 / x := by
     rw [le_div_iff₀ hx0]
-    have : |√(x ^ 2 + β) - x| * (√(x ^ 2 + β) + x) = |β| := by
-      rw [← e, abs_mul, abs_of_nonneg (by linarith : 0 ≤ √(x ^ 2 + β) + x)]
+    have k1 : |(√(x ^ 2 + β) - x) * (√(x ^ 2 + β) + x)| = |√(x ^ 2 + β) - x| * (√(x ^ 2 + β) + x) := by
+      rw [abs_mul, abs_of_nonneg (by linarith : 0 ≤ √(x ^ 2 + β) + x)]
+    rw [e] at k1
     nlinarith [abs_nonneg (√(x ^ 2 + β) - x)]
   refine ⟨√(x ^ 2 + β) - x, by ring, by linear_combination e, k, k.trans ?_⟩
   rw [div_le_div_iff₀ hx0 (by norm_num)]
   linarith
 
+set_option maxHeartbeats 4000000 in
 /-- 補題（重）：0 < ε ≤ ½、x ≥ 2、|β| ≤ 3 なら |h − 主要部| ≤ 100/x⁴ -/
 theorem h_bound {ε x β : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 2) (hx : 2 ≤ x) (hβ : |β| ≤ 3) :
     |h ε (x ^ 2 + β) - main ε x β| ≤ 100 / x ^ 4 := by
@@ -90,7 +92,7 @@ theorem h_bound {ε x β : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 2) (hx : 2 ≤
     ring
   -- 差の分解
   have hmain : h ε (x ^ 2 + β) - main ε x β
-      = E * (-(t ^ 2 * (b + t) * i ^ 2 / 4)) + E * ε * (t ^ 2 * (b + t) * i / 4)
+      = E * (t ^ 2 * (b + t) * i ^ 2 / 4) + E * ε * (t ^ 2 * (b + t) * i / 4)
         + E * ε ^ 2 * (-(t ^ 2 * (b + t) / 4) + t ^ 3 / 2) + E * (x + t) * r := by
     have e2 : exp (-(ε * t)) = r + (1 - ε * t + (ε * t) ^ 2 / 2) := by rw [hr]; ring
     have hβ2 : β = 2 * x * b := by rw [hb]; linear_combination (-β) * hix
@@ -101,7 +103,7 @@ theorem h_bound {ε x β : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 2) (hx : 2 ≤
     have m2 : β / 2 + β ^ 2 / (8 * x ^ 2) = x * b + b ^ 2 / 2 := by rw [hβ2]; field_simp; ring
     have m3 : β ^ 2 / (8 * x) = x * b ^ 2 / 2 := by rw [hβ2]; field_simp; ring
     rw [← hE, m1, m2, m3]
-    have c0 : x + t - (x + b - b ^ 2 * i / 2) = -(t ^ 2 * (b + t) * i ^ 2 / 4) := by
+    have c0 : x + t - (x + b - b ^ 2 * i / 2) = t ^ 2 * (b + t) * i ^ 2 / 4 := by
       linear_combination (-1 : ℝ) * hbt + (i / 2) * (b + t) * hbt
     have c1 : -(t * (x + t)) + (x * b + b ^ 2 / 2) = t ^ 2 * (b + t) * i / 4 := by
       linear_combination (x + (b + t) / 2) * hbt + (t ^ 2 / 2) * hix
@@ -126,8 +128,8 @@ theorem h_bound {ε x β : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 2) (hx : 2 ≤
   have hEe2 : E * ε ^ 2 ≤ 2 * i ^ 2 := by
     have : E * ε ^ 2 = (ε * x) ^ 2 * E * i ^ 2 := by linear_combination (-(E * ε ^ 2) * (i * x + 1)) * hix
     rw [this]; nlinarith [sq_nonneg i]
-  have n1 : |E * (-(t ^ 2 * (b + t) * i ^ 2 / 4))| ≤ 6 * i ^ 4 := by
-    rw [abs_mul, abs_of_pos hE0, abs_neg, show t ^ 2 * (b + t) * i ^ 2 / 4 = t ^ 2 * (b + t) * (i ^ 2 / 4) by ring, abs_mul,
+  have n1 : |E * (t ^ 2 * (b + t) * i ^ 2 / 4)| ≤ 6 * i ^ 4 := by
+    rw [abs_mul, abs_of_pos hE0, show t ^ 2 * (b + t) * i ^ 2 / 4 = t ^ 2 * (b + t) * (i ^ 2 / 4) by ring, abs_mul,
       abs_of_pos (by positivity : 0 < i ^ 2 / 4)]
     calc E * (|t ^ 2 * (b + t)| * (i ^ 2 / 4)) ≤ 1 * (81 / 2 * i ^ 3 * (i ^ 2 / 4)) :=
           mul_le_mul hE1 (mul_le_mul_of_nonneg_right hq (by positivity)) (by positivity) (by norm_num)
@@ -167,8 +169,8 @@ theorem h_bound {ε x β : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 2) (hx : 2 ≤
       _ ≤ 58 * i ^ 4 := by nlinarith [pow_pos hi0 4]
   rw [hmain, show 100 / x ^ 4 = 100 * i ^ 4 by rw [hi]; field_simp]
   refine (abs_add_le _ _).trans ?_
-  have a1 := abs_add_le (E * (-(t ^ 2 * (b + t) * i ^ 2 / 4)) + E * ε * (t ^ 2 * (b + t) * i / 4)) (E * ε ^ 2 * (-(t ^ 2 * (b + t) / 4) + t ^ 3 / 2))
-  have a2 := abs_add_le (E * (-(t ^ 2 * (b + t) * i ^ 2 / 4))) (E * ε * (t ^ 2 * (b + t) * i / 4))
+  have a1 := abs_add_le (E * (t ^ 2 * (b + t) * i ^ 2 / 4) + E * ε * (t ^ 2 * (b + t) * i / 4)) (E * ε ^ 2 * (-(t ^ 2 * (b + t) / 4) + t ^ 3 / 2))
+  have a2 := abs_add_le (E * (t ^ 2 * (b + t) * i ^ 2 / 4)) (E * ε * (t ^ 2 * (b + t) * i / 4))
   linarith
 
 /-! ### 2. 重みをつけた項 -/
@@ -182,6 +184,7 @@ noncomputable def B (ε x : ℝ) : ℝ :=
 noncomputable def A (ε x : ℝ) : ℝ :=
   (-8 * x + 4 * ε * x ^ 2 - 11 / 2 / x - 3 / 2 * ε + 7 / 2 * ε ^ 2 * x) * exp (-(ε * x))
 
+set_option maxHeartbeats 4000000 in
 /-- 補題（重）：|B − A| ≤ 2000/x² -/
 theorem B_bound {ε x : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 2) (hx : 2 ≤ x) : |B ε x - A ε x| ≤ 2000 / x ^ 2 := by
   have hx0 : 0 < x := by linarith
@@ -248,6 +251,7 @@ theorem cont (x : ℝ) : Continuous fun ε : ℝ => B ε x - A ε x := by
 
 /-! ### 3. 主要部の和 -/
 
+set_option maxHeartbeats 1000000 in
 /-- 補題（中）：Σ_{n≥1} の幾何級数の和 -/
 theorem sums {ε : ℝ} (hε : 0 < ε) :
     HasSum (fun m : ℕ => A ε (m + 1))
@@ -291,5 +295,110 @@ theorem sums {ε : ℝ} (hε : 0 < ε) :
     ring
   · field_simp
     ring
+
+/-- 主要部の和（定義、`sums` の右辺） -/
+noncomputable def SA (ε : ℝ) : ℝ :=
+  -8 * (exp (-ε) / (1 - exp (-ε)) ^ 2) + 4 * ε * (exp (-ε) * (1 + exp (-ε)) / (1 - exp (-ε)) ^ 3)
+    + 11 / 2 * log (1 - exp (-ε)) - 3 / 2 * ε * (exp (-ε) / (1 - exp (-ε))) + 7 / 2 * ε ^ 2 * (exp (-ε) / (1 - exp (-ε)) ^ 2)
+
+/-- 補題（中）：w = (e^{−ε} − 1 + ε − ε²/2)/ε³ → −1/6 -/
+theorem w_lim : Tendsto (fun ε : ℝ => (exp (-ε) - 1 + ε - ε ^ 2 / 2) / ε ^ 3) (𝓝[>] 0) (𝓝 (-1 / 6)) := by
+  rw [tendsto_iff_norm_sub_tendsto_zero]
+  have hb : Tendsto (fun y : ℝ => y) (𝓝[>] 0) (𝓝 0) := tendsto_id.mono_left nhdsWithin_le_nhds
+  refine squeeze_zero' (Eventually.of_forall fun _ => norm_nonneg _) ?_ hb
+  filter_upwards [Ioo_mem_nhdsGT (show (0 : ℝ) < 1 by norm_num)] with y hy
+  have h3 := Real.exp_bound (x := -y) (by rw [abs_neg, abs_of_pos hy.1]; exact hy.2.le) (n := 4) (by norm_num)
+  simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.factorial] at h3
+  rw [abs_neg, abs_of_pos hy.1] at h3
+  have hy3 : 0 < y ^ 3 := pow_pos hy.1 3
+  have e : (exp (-y) - 1 + y - y ^ 2 / 2) / y ^ 3 - -1 / 6 = (exp (-y) - 1 + y - y ^ 2 / 2 + y ^ 3 / 6) / y ^ 3 := by
+    field_simp; ring
+  rw [Real.norm_eq_abs, e, abs_div, abs_of_pos hy3, div_le_iff₀ hy3]
+  refine le_trans (le_of_eq ?_) (h3.trans ?_)
+  · congr 1; push_cast; ring
+  · push_cast
+    nlinarith [pow_pos hy.1 4]
+
+/-- 定理（中）：主要部の和 − (11/2) ln ε → 8/3 -/
+theorem SA_lim : Tendsto (fun ε : ℝ => SA ε - 11 / 2 * log ε) (𝓝[>] 0) (𝓝 (8 / 3)) := by
+  have hb : Tendsto (fun y : ℝ => y) (𝓝[>] 0) (𝓝 0) := tendsto_id.mono_left nhdsWithin_le_nhds
+  have hr : Tendsto (fun y : ℝ => exp (-y)) (𝓝[>] 0) (𝓝 1) := by
+    have := (Real.continuous_exp.tendsto _).comp hb.neg
+    simpa using this
+  have hs : Tendsto (fun y : ℝ => 1 - y / 2 - (exp (-y) - 1 + y - y ^ 2 / 2) / y ^ 3 * y ^ 2) (𝓝[>] 0) (𝓝 1) := by
+    have := ((tendsto_const_nhds (x := (1 : ℝ))).sub (hb.div_const 2)).sub (w_lim.mul (hb.pow 2))
+    simpa using this
+  have hl := (Real.continuousAt_log one_ne_zero).tendsto.comp hs
+  have h1 := ((hr.const_mul 4).div (hs.pow 3) (by norm_num)).mul
+    (((tendsto_const_nhds (x := (1 / 2 : ℝ))).add (w_lim.mul hb)).add (w_lim.const_mul 2))
+  have h2 := ((h1.add (hl.const_mul (11 / 2))).sub ((hr.div hs one_ne_zero).const_mul (3 / 2))).add
+    ((hr.div (hs.pow 2) (by norm_num)).const_mul (7 / 2))
+  have e : (4 * 1 / 1 ^ 3 * (1 / 2 + -1 / 6 * 0 + 2 * (-1 / 6)) + 11 / 2 * log 1 - 3 / 2 * (1 / 1) + 7 / 2 * (1 / 1 ^ 2) : ℝ) = 8 / 3 := by
+    rw [log_one]; norm_num
+  rw [e] at h2
+  refine h2.congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with y hy
+  have hy0 : 0 < y := hy
+  have hr1 : exp (-y) < 1 := by rw [exp_lt_one_iff]; linarith
+  have es : 1 - y / 2 - (exp (-y) - 1 + y - y ^ 2 / 2) / y ^ 3 * y ^ 2 = (1 - exp (-y)) / y := by field_simp; ring
+  have ew : 1 / 2 + (exp (-y) - 1 + y - y ^ 2 / 2) / y ^ 3 * y + 2 * ((exp (-y) - 1 + y - y ^ 2 / 2) / y ^ 3)
+      = (1 + exp (-y) - 2 * ((1 - exp (-y)) / y)) / y ^ 2 := by field_simp; ring
+  have h1r : 0 < 1 - exp (-y) := by linarith
+  simp only [Pi.div_apply, Function.comp_apply]
+  rw [es, ew, log_div h1r.ne' hy0.ne']
+  unfold SA
+  generalize log (1 - exp (-y)) = L
+  generalize exp (-y) = r at h1r
+  have := h1r.ne'
+  field_simp
+  ring
+
+/-! ### 4. 差の極限 -/
+
+/-- 補題（中）：B の和は収束する -/
+theorem summable_diff {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 2) : Summable fun m : ℕ => B ε (m + 1) - A ε (m + 1) := by
+  rw [← summable_nat_add_iff 1]
+  have hs : Summable fun m : ℕ => 2000 * (1 / ((m + 2 : ℕ) : ℝ) ^ 2) :=
+    ((summable_nat_add_iff 2).mpr (Real.summable_one_div_nat_pow.mpr one_lt_two)).mul_left 2000
+  refine Summable.of_norm_bounded _ hs fun m => ?_
+  have h := B_bound hε hε1 (x := (m : ℝ) + 2) (by linarith [(Nat.cast_nonneg m : (0 : ℝ) ≤ m)])
+  rw [Real.norm_eq_abs]
+  push_cast
+  rw [show (m : ℝ) + 1 + 1 = m + 2 by ring, mul_one_div]
+  exact h
+
+/-- 定理（重・主）：メロンの背景と真空の、モードの和の差は (11/4) ln ε + 定数。1/ε⁴ と 1/ε² の項はない -/
+theorem meron_log : ∃ C : ℝ, (∀ ε : ℝ, 0 < ε → ε ≤ 1 / 2 → Summable fun m : ℕ => B ε (m + 1)) ∧
+    Tendsto (fun ε : ℝ => 1 / 2 * ∑' m : ℕ, B ε (m + 1) - 11 / 4 * log ε) (𝓝[>] 0) (𝓝 C) := by
+  have hs : Summable fun m : ℕ => 2000 * (1 / ((m + 2 : ℕ) : ℝ) ^ 2) :=
+    ((summable_nat_add_iff 2).mpr (Real.summable_one_div_nat_pow.mpr one_lt_two)).mul_left 2000
+  have hI : ∀ᶠ ε : ℝ in 𝓝[>] 0, 0 < ε ∧ ε ≤ 1 / 2 := by
+    filter_upwards [Ioo_mem_nhdsGT (show (0 : ℝ) < 1 / 2 by norm_num)] with y hy using ⟨hy.1, hy.2.le⟩
+  have hc : ∀ x : ℝ, Tendsto (fun ε => B ε x - A ε x) (𝓝[>] 0) (𝓝 (B 0 x - A 0 x)) := fun x =>
+    ((cont x).tendsto 0).mono_left nhdsWithin_le_nhds
+  have ht := tendsto_tsum_of_dominated_convergence (𝓕 := 𝓝[>] (0 : ℝ)) (f := fun (ε : ℝ) (m : ℕ) => B ε ((m : ℝ) + 2) - A ε ((m : ℝ) + 2))
+    (g := fun m : ℕ => B 0 ((m : ℝ) + 2) - A 0 ((m : ℝ) + 2)) hs (fun m => hc _) (by
+      filter_upwards [hI] with ε hε m
+      have h := B_bound hε.1 hε.2 (x := (m : ℝ) + 2) (by linarith [(Nat.cast_nonneg m : (0 : ℝ) ≤ m)])
+      rw [Real.norm_eq_abs]
+      push_cast
+      rw [mul_one_div]
+      exact h)
+  have hsum : ∀ ε : ℝ, 0 < ε → ε ≤ 1 / 2 → Summable fun m : ℕ => B ε (m + 1) := fun ε h0 h1 => by
+    have := (summable_diff h0 h1).add (sums h0).summable
+    simpa using this
+  refine ⟨_, hsum, ((((hc 1).add ht).add SA_lim).const_mul (1 / 2)).congr' ?_⟩
+  filter_upwards [hI] with ε hε
+  have e1 : ∑' m : ℕ, B ε ((m : ℝ) + 1) = ∑' m : ℕ, (B ε ((m : ℝ) + 1) - A ε ((m : ℝ) + 1)) + SA ε := by
+    rw [tsum_sub (hsum ε hε.1 hε.2) (sums hε.1).summable, (sums hε.1).tsum_eq]
+    unfold SA
+    ring
+  have e2 : ∑' m : ℕ, (B ε ((m : ℝ) + 1) - A ε ((m : ℝ) + 1))
+      = (B ε 1 - A ε 1) + ∑' m : ℕ, (B ε ((m : ℝ) + 2) - A ε ((m : ℝ) + 2)) := by
+    rw [tsum_eq_zero_add (summable_diff hε.1 hε.2)]
+    have : ∀ m : ℕ, (((m + 1 : ℕ) : ℝ) + 1) = (m : ℝ) + 2 := fun m => by push_cast; ring
+    simp only [this, Nat.cast_zero, zero_add]
+  rw [e1, e2]
+  ring
 
 end CFT.MeronModeSum
