@@ -16,7 +16,7 @@
   * IX.27 Jüttner:E = √(m² + p²) は m + p²/2m − p⁴/8m³ ≤ E ≤ m + p²/2m(p² ≤ 8m²)(`nr_bounds`)。
       したがって e^{−βE} = e^{−βm}e^{−βp²/2m}(1 + O(p⁴)):非相対論の極限で Maxwell 分布。
       Q の座標 m/E ∈ (0, 1](`q_coordinate`)。不変測度 d³p/E と規格化(Bessel K₂)は外部。
-  * IX.29 状態密度:ρ(E) ∝ e^{S₀} sinh(2π√(2CE)) の Laplace 変換(外部の標準積分)で現れる指数
+  * IX.29 状態密度:ρ(E) ∝ e^{S₀} sinh(2π√(2CE)) の Laplace 変換(`CFT.SchwLaplace.density_laplace`)で現れる指数
       (2π√(2C))²/(4β) = 2π²C/β は IX.14 の Z と一致(`laplace_exponent`)。微視的なエントロピー
       S(E) = S₀ + 2π√(2CE) は E = 2π²CT² で S₀ + 4π²CT(`micro_macro`)、dS/dE = 1/T(`micro_temperature`)。
   * XI.2 高階補正と穏やかな WGC:L = −F²/4 + α(F²)² の磁気的な解では、エネルギー密度の補正は

@@ -4611,6 +4611,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Index.XII_3_selfdual_connection
 #print axioms CFT.Index.XV_9_graviton_headline
 #print axioms CFT.Index.XV_10_T_mixing_headline
+#print axioms CFT.Index.IX_29_density_headline
 #print axioms CFT.BridgeQ.bridgeQ_conserved
 #print axioms CFT.BridgeQ.cap_Q_zero
 #print axioms CFT.BridgeQ.neck_Q

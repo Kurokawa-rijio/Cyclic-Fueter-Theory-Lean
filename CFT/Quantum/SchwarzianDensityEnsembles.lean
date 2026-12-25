@@ -8,7 +8,7 @@
       coth x = 1 + 2/(e^{2x} − 1)(`coth_eq`)なので、主要項 4π²C/x との差は指数関数的に小さい
       (`micro_exact_bound`)。主要項からは E = 2π²CT²。正準集団の ⟨E⟩ = 3T/2 + 2π²CT²(IX.14)との相対的な差は
       3/(4π²CT)(`canonical_vs_micro`):C = φ_r/(2G) が大きい(首が古典的な)ほど二つの集団は一致する。
-      ρ(E) の Laplace 変換が Z(IX.14)になることは外部(Stanford–Witten)。
+      ρ(E) の Laplace 変換が Z(IX.14)の形になることは `CFT.SchwLaplace.density_laplace`(経路積分との同値は外部)。
   * V.7′(運動学:帽子 a(τ)。作用:1 ループの YM の有効作用)
       反作用の二つの項(⁽³⁾H の項 β_g(−3X²) と走る結合の項 ρ_β)を合わせた全体が保存する(`total_conserved`):
         ρ̇_tot = −3(ȧ/a)(ρ_tot + p_tot)、p_β = ρ_β/3 + 2c/a⁴。

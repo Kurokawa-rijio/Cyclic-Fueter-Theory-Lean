@@ -5,6 +5,7 @@
   別名は元の定理とまったく同じ主張をもつ(新しい仮定は加えない)。
 -/
 import CFT.Quantum.GravitonHeadline
+import CFT.Quantum.SchwarzianDensityHeadline
 import CFT.Quantum.TensorMixingHeadline
 import CFT.Quantum.ResidualGauge
 import CFT.Quantum.SelfDualUniform
@@ -938,22 +939,22 @@ alias IX_28_bose_integral := CFT.Stat.bose_integral
 /-- IX.28(一般、完（単一）、旧:完):Planck の積分 π⁴/15、Stefan–Boltzmann。運動学:輻射。作用:—。力学:π⁴/15 -/
 alias IX_28_stefan_boltzmann := CFT.Stat.stefan_boltzmann
 
-/-- IX.29(ダンベル、部（推論欠落）、旧:完(外)):Schwarzian の状態密度と熱力学の整合(厳密な ρ ∝ sinh(2π√(2CE)))。運動学:首の JT。作用:JT。力学:1/T = 4π²C coth x/x、主要項との差は指数関数的に小さい、正準集団との差 3/(4π²CT) -/
+/-- IX.29(ダンベル、完（連言）、旧:🔒):旧い部品。見出しは `IX_29_density_headline` -/
 alias IX_29_laplace_exponent := CFT.Thermo.laplace_exponent
 
-/-- IX.29(ダンベル、部（推論欠落）、旧:完(外)):Schwarzian の状態密度と熱力学の整合(厳密な ρ ∝ sinh(2π√(2CE)))。運動学:首の JT。作用:JT。力学:1/T = 4π²C coth x/x、主要項との差は指数関数的に小さい、正準集団との差 3/(4π²CT) -/
+/-- IX.29(ダンベル、完（連言）、旧:🔒):旧い部品。見出しは `IX_29_density_headline` -/
 alias IX_29_micro_temperature := CFT.Thermo.micro_temperature
 
-/-- IX.29(ダンベル、部（推論欠落）、旧:完(外)):Schwarzian の状態密度と熱力学の整合(厳密な ρ ∝ sinh(2π√(2CE)))。運動学:首の JT。作用:JT。力学:1/T = 4π²C coth x/x、主要項との差は指数関数的に小さい、正準集団との差 3/(4π²CT) -/
+/-- IX.29(ダンベル、完（連言）、旧:🔒):旧い部品。見出しは `IX_29_density_headline` -/
 alias IX_29_micro_exact_deriv := CFT.FixDyn.micro_exact_deriv
 
-/-- IX.29(ダンベル、部（推論欠落）、旧:完(外)):Schwarzian の状態密度と熱力学の整合(厳密な ρ ∝ sinh(2π√(2CE)))。運動学:首の JT。作用:JT。力学:1/T = 4π²C coth x/x、主要項との差は指数関数的に小さい、正準集団との差 3/(4π²CT) -/
+/-- IX.29(ダンベル、完（連言）、旧:🔒):旧い部品。見出しは `IX_29_density_headline` -/
 alias IX_29_coth_eq := CFT.FixDyn.coth_eq
 
-/-- IX.29(ダンベル、部（推論欠落）、旧:完(外)):Schwarzian の状態密度と熱力学の整合(厳密な ρ ∝ sinh(2π√(2CE)))。運動学:首の JT。作用:JT。力学:1/T = 4π²C coth x/x、主要項との差は指数関数的に小さい、正準集団との差 3/(4π²CT) -/
+/-- IX.29(ダンベル、完（連言）、旧:🔒):旧い部品。見出しは `IX_29_density_headline` -/
 alias IX_29_micro_exact_bound := CFT.FixDyn.micro_exact_bound
 
-/-- IX.29(ダンベル、部（推論欠落）、旧:完(外)):Schwarzian の状態密度と熱力学の整合(厳密な ρ ∝ sinh(2π√(2CE)))。運動学:首の JT。作用:JT。力学:1/T = 4π²C coth x/x、主要項との差は指数関数的に小さい、正準集団との差 3/(4π²CT) -/
+/-- IX.29(ダンベル、完（連言）、旧:🔒):旧い部品。見出しは `IX_29_density_headline` -/
 alias IX_29_canonical_vs_micro := CFT.FixDyn.canonical_vs_micro
 
 /-- IX.30(一般、完（単一）、旧:完):揺動散逸の関係(有限系、KMS から)。運動学:有限系。作用:—。力学:S(ω) = coth(βω/2)χ″(ω) -/
@@ -2334,7 +2335,7 @@ alias VII_8_C_convex_weighted_no_massless := CFT.ConvexWzwDensity.convex_weighte
 /-- VIII.5(部（推論欠落）):代表定理 `CFT.ConvexWzwDensity.wzw_level_general_convention`。留保:係数の規約選択と弦理論の関係式の同定が入力 -/
 alias VIII_5_wzw_level_general_convention := CFT.ConvexWzwDensity.wzw_level_general_convention
 
-/-- IX.29(部（推論欠落）):代表定理 `CFT.ConvexWzwDensity.ix29_general_energy_temperature`。留保:Laplace 変換の値と分配関数との同定が型外 -/
+/-- IX.29:部品 `CFT.ConvexWzwDensity.ix29_general_energy_temperature`（小正準の温度）。見出しは `IX_29_density_headline` -/
 alias IX_29_ix29_general_energy_temperature := CFT.ConvexWzwDensity.ix29_general_energy_temperature
 
 /-- XI.8(部（推論欠落）):代表定理 `CFT.WgcCasimirDirac.xi8_electric_magnetic_wgc_iff`。留保:WGC と Festina Lente は外部の予想、安定条件の導出と宇宙定数の形の同定が入力 -/
@@ -2619,7 +2620,7 @@ alias XIV_6_headline := CFT.NumericEllipsoidBM.xiv6_headline
 /-- IX.14(🔒):Schwarzian 熱力学の組立て `CFT.SchwarzianThermoJuttnerCore.ix14_schwarzian_thermo_assembly`。留保:分配関数の形と係数の同定は含めない -/
 alias IX_14_assembly := CFT.SchwarzianThermoJuttnerCore.ix14_schwarzian_thermo_assembly
 
-/-- IX.29(🔒):状態密度の熱力学の組立て `CFT.SchwarzianThermoJuttnerCore.ix29_density_thermo_assembly`。留保:密度の形の導出は含めない -/
+/-- IX.29:旧い部品 `CFT.SchwarzianThermoJuttnerCore.ix29_density_thermo_assembly`（密度の形を与えた上の熱力学）。見出しは `IX_29_density_headline` -/
 alias IX_29_assembly := CFT.SchwarzianThermoJuttnerCore.ix29_density_thermo_assembly
 
 /-- IX.27(🔒):Jüttner 分布の非相対論極限 `CFT.SchwarzianThermoJuttnerCore.ix27_juttner_assembly`。留保:規格化定数の収束は含めない -/
@@ -2687,5 +2688,8 @@ alias XV_9_graviton_headline := CFT.Graviton.xv9_headline
 
 /-- XV.10-T(完（連言）):重力波とゲージ場の混合 `CFT.Coupled.xv10t_headline`。線形の運動方程式の範囲 -/
 alias XV_10_T_mixing_headline := CFT.Coupled.xv10t_headline
+
+/-- IX.29(完（連言）):Schwarzian の状態密度と熱力学 `CFT.SchwEigen.ix29_headline`。C > 0 は入力、固有関数の完全性は含まない -/
+alias IX_29_density_headline := CFT.SchwEigen.ix29_headline
 
 end CFT.Index
