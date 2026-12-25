@@ -8,6 +8,9 @@
   * 選択則は、回転と可換な線形作用素の全体についての定理。線形化した EYM の作用素が、この形でない一般の摂動の上でも回転と可換なことは
     型に入れていない（連立 2 本はそれを使わず、成分の計算で出している）。
   * ラプス・シフト・δA₀・TT でない部分は、同じ量子数の多重項がないこと（`lower_index_none`）まで。
+  * 宇宙項とほかの物質はなし。背景の Yang–Mills の式 f″ = 2f(1 − f²) は `UniformEYM.uniform_eym_iff` にあり、ここでは仮定も結論もしない
+    （帽子 f ≡ 0 では自明に成り立つ）。関数は複素数値で、主張は時刻ごと。
+  * 引き戻し・ゲージ変換と、`metric`・`gauge` の成分との同定は定義の読み。
   * 線形の運動方程式。2 次の作用と量子化は含まない。モードごとに扱い、無限個のモードの和と展開の完全性は扱わない。
 -/
 import CFT.Quantum.CoupledTensorModes
@@ -114,17 +117,20 @@ theorem cap_equations {c : ℂ} (hq : q ∈ eigC c) (hne : ∃ a b p, q a b p �
     (1) n ≥ 3、c = ±n の TT テンソルの空間 V_c は、SU(2)_L × SU(2)_R（SU(2)_R はゲージの回転との対角）の量子数 (c − 1)(c − 3)、
         (c + 1)(c + 3) をもつ 3 × 3 テンソル（対称もトレース 0 も発散 0 も仮定しない）の全体に等しく、次元は (n − 2)(n + 2)。
         c = n は (j − 1, j + 1)、c = −n は (j + 1, j − 1)（n = 2j + 1）。二つの共通部分は 0 で、合わせて 2(n² − 4)。
-        だから計量 δg_ab にもゲージ場 δA^i_a にも、同じ多重項がちょうど一つずつある。
+        （ΣY² = −4j_L(j_L + 1)、Σ𝒥² = −4j_R(j_R + 1)。型にあるのは Casimir の値と次元。）だから計量 δg_ab にもゲージ場 δA^i_a にも、同じ多重項がちょうど一つずつある。
     (2) 足が 1 本以下の場（ラプス、シフト、δA₀）には、この量子数の多重項はない。
-    (3) 背景 αδ_ab は両方の SU(2) で不変。回転と可換な線形作用素の 2 × 2 の組は、V_c の上では定数の 2 × 2 行列。
+    (3) 背景 αδ_ab は両方の SU(2) で不変（無限小の作用で 0）。回転と可換な線形作用素の 2 × 2 の組は、V_c の上では定数の 2 × 2 行列。
     (4) 背景 Ω²(−dη² + δ_ab θ^aθ^b)、A = −(1 + f)θ^a e_a/2 が G = κT をみたす ⇔ Ω″ = −Ω かつ Ω′² + Ω² = (κ/2)(f′² + (1 − f²)²)。
-        帽子 f = 0、Ω = ℓcos η、κ = 2ℓ² はその解。
+        帽子 f = 0、Ω = ℓcos η、κ = 2ℓ² は G = κT の解。
     (5) 線形化した Einstein–Yang–Mills の全成分 ⇔ φ と h の二つの式（`eqφ`、`eqh`）。
-    (6) 帽子の上では φ″ + (c² + 1)φ = bμ、μ″ + (c² + 4/cos²η)μ = bφ、μ = (cos η)h/s、b = sc/cos η、s² = 8：混合の強さは G にも g にもよらない。
+    (6) 帽子の上では φ″ + (c² + 1)φ = bμ、μ″ + (c² + 4/cos²η)μ = bφ、μ = (cos η)h/s、b = sc/cos η、s² = 8。共形時間で測り、
+        φ を F = dA + ½εAA の規格化で測るとき、|b| は G にも g にもよらない（一般には √(4κ)c/Ω で、ℓ² = κ/2 のため）。
     (7) パリティ：反転 p → p⁻¹ の引き戻し P は V_c を V_{−c} に移し、P² = 1。背景 A は、反転の引き戻しと g = p のゲージ変換で f → −f。
         解 (f, h, φ, q) ⇔ 解 (−f, h, −φ, Pq)。帽子 f = 0 では (h, φ, q) ⇔ (h, −φ, Pq)：左右のヘリシティに差は出ない。
-    (8) 連立の係数が左右対称なのは f = f′ = f″ = 0 のときに限る。φ の係数の左右の差は 4nf。真空 f² = 1（f′ = f″ = 0）では
-        h の式は φ と切れて、c² だけによる：f ≠ 0 でも重力波に左右の差は出ない。重力波に差が出るのは混合を通してだけ -/
+    (8) (h, φ) → (h, −φ) という対応で、f を変えずに連立の係数が左右対称なのは f = f′ = f″ = 0 のときに限る（ほかの対応がないこと、
+        観測できる差が出ることまでは言わない）。φ の係数の差は 4cf（番号 c の付け方による分を含む）。重力波の式で φ = φ′ = 0 とおくと
+        c² だけによる：c の符号による項は φ との混合の項だけ。f² = 1、f′ = f″ = 0 では二つの式は切れる（係数の恒等式）。
+        実数の背景 (4) では f² = 1、f′ = 0 は起こらない（Ω = 0 になる） -/
 theorem xv10t_headline :
     (∀ n : ℕ, 3 ≤ n → ∀ c : ℂ, c = n ∨ c = -(n : ℂ) →
       ({q : T3 | (∀ a b, Sm (q a b)) ∧
@@ -165,7 +171,9 @@ theorem xv10t_headline :
         (LinearEYM (2 * (l : ℂ) ^ 2) (fun s => ((l * Real.cos s : ℝ) : ℂ) * ((l * Real.cos s : ℝ) : ℂ)) h (fun _ => 0) φ q η ↔
           LinearEYM (2 * (l : ℂ) ^ 2) (fun s => ((l * Real.cos s : ℝ) : ℂ) * ((l * Real.cos s : ℝ) : ℂ)) h (fun _ => 0)
             (fun s => -φ s) (pull q) η)) ∧
-    ((∀ (c : ℂ) (q : T3), q ∈ eigC c → pull q ∈ eigC (-c) ∧ ∀ a b p, pull (pull q) a b p = q a b p) ∧
+    ((∀ (p : S3) (k : Fin 3), star (fld k (p : ℍ[ℝ]))
+        = (-Mr 0 k p) • fld 0 (iv p : ℍ[ℝ]) + (-Mr 1 k p) • fld 1 (iv p : ℍ[ℝ]) + (-Mr 2 k p) • fld 2 (iv p : ℍ[ℝ])) ∧
+      (∀ (c : ℂ) (q : T3), q ∈ eigC c → pull q ∈ eigC (-c) ∧ ∀ a b p, pull (pull q) a b p = q a b p) ∧
       (∀ (f : ℝ) (p : S3) (v : ℍ[ℝ]), star v * (p : ℍ[ℝ]) + star (p : ℍ[ℝ]) * v = 0 →
         star (p : ℍ[ℝ]) * bgA f (star (p : ℍ[ℝ])) (star v) * p + star (p : ℍ[ℝ]) * v = bgA (-f) p v) ∧
       ∀ (p : S3) (Q : Fin 3 → Fin 3 → ℝ) (b : Fin 3),
@@ -176,12 +184,15 @@ theorem xv10t_headline :
         eqh (-c) x y f f1 h h1 h2 (-φ) (-φ1) = eqh c x y f f1 h h1 h2 φ φ1) ↔ f = 0 ∧ f1 = 0 ∧ f2 = 0) ∧
       (c ^ 2 + 2 * c * f + 1) - ((-c) ^ 2 + 2 * (-c) * f + 1) = 4 * c * f ∧
       (f ^ 2 = 1 → ∀ h h1 h2 φ φ1 φ2 : ℂ, eqφ c f 0 0 h h1 φ φ2 = φ2 + (c + f) ^ 2 * φ ∧
-        eqh c x y f 0 h h1 h2 φ φ1 = h2 + x * h1 + (c ^ 2 - 1) * h)) := by
+        eqh c x y f 0 h h1 h2 φ φ1 = h2 + x * h1 + (c ^ 2 - 1) * h) ∧
+      ∀ h h1 h2 : ℂ, eqh (-c) x y f f1 h h1 h2 0 0 = eqh c x y f f1 h h1 h2 0 0) ∧
+    (∀ O O1 f f1 κ : ℝ, O ≠ 0 → O1 ^ 2 + O ^ 2 = κ / 2 * (f1 ^ 2 + (1 - f ^ 2) ^ 2) → ¬(f ^ 2 = 1 ∧ f1 = 0)) := by
   refine ⟨fun n hn c hc => ⟨same_numbers hn hc, lower_index_none hn hc, fun L hL => selection_rule hn hc hL⟩,
     fun n hn => ⟨fun q h1 h2 => helicity_disjoint hn h1 h2, ?_⟩, background_invariant, ?_, ?_,
-    ⟨fun c q hq => ⟨pull_mem hq, pull_pull hq.1⟩, parity_background, gauge_pull⟩,
+    ⟨star_frame, fun c q hq => ⟨pull_mem hq, pull_pull hq.1⟩, parity_background, gauge_pull⟩,
     fun c x y f f1 f2 hc => ⟨symmetric_iff c x y f f1 f2 hc, (helicity_split c f hc).2.1,
-      fun hf h h1 h2 φ φ1 φ2 => vacuum_decouples c x y f h h1 h2 φ φ1 φ2 hf⟩⟩
+      fun hf h h1 h2 φ φ1 φ2 => vacuum_decouples c x y f h h1 h2 φ φ1 φ2 hf,
+      fun h h1 h2 => by unfold eqh; ring⟩, ?_⟩
   · rw [(same_numbers hn (Or.inl rfl)).2, (same_numbers hn (Or.inr rfl)).2]
     obtain ⟨m, rfl⟩ : ∃ m, n = m + 2 := ⟨n - 2, by omega⟩
     have k : (m + 2) ^ 2 - 4 = m * (m + 4) := by
@@ -199,5 +210,13 @@ theorem xv10t_headline :
     refine ⟨b, fun s hs => cap_equations hq hne hl hc hh hp hs, ?_⟩
     have k := (parity_solution hq hne (cap_path l η) (Complex.ofReal_ne_zero.mpr (mul_ne_zero hl hc)) hh (Path.zero η) hp b).2
     simpa only [neg_zero] using k
+  · rintro O O1 f f1 κ o0 k ⟨a, b⟩
+    rw [a, b] at k
+    have z : O1 ^ 2 + O ^ 2 = 0 := by
+      rw [k]
+      ring
+    have := pow_pos (abs_pos.mpr o0) 2
+    rw [sq_abs] at this
+    linarith [sq_nonneg O1]
 
 end CFT.Coupled
