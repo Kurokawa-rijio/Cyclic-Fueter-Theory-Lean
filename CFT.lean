@@ -276,6 +276,7 @@ import CFT.Junction.RealFunctionClosings
 import CFT.Junction.RealFunctionJunction
 import CFT.Junction.RootJunctionJump
 import CFT.Junction.SphericalJunction
+import CFT.Quantum.AdiabaticMode
 import CFT.Quantum.AffineEquivalence
 import CFT.Quantum.AffineNonvanishing
 import CFT.Quantum.AffineProjection
