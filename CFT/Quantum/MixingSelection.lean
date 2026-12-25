@@ -14,7 +14,8 @@
 import CFT.Quantum.TTTensorMultiplicity
 import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 
-set_option maxHeartbeats 1000000
+set_option maxHeartbeats 2000000
+set_option synthInstance.maxHeartbeats 400000
 
 namespace CFT.Mixing
 
