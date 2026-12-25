@@ -324,6 +324,7 @@ import CFT.Quantum.ConformalKillingBracket
 import CFT.Quantum.ConformalKillingClassification
 import CFT.Quantum.ConformalKillingGaugeAlgebra
 import CFT.Quantum.ConformalKillingSecondAngular
+import CFT.Quantum.ConformalTrace
 import CFT.Quantum.ConformalTraceKey
 import CFT.Quantum.ConformalWignerGaugeAssembly
 import CFT.Quantum.ConstantAreaData
@@ -700,6 +701,8 @@ import CFT.Quantum.UniformModeStates
 import CFT.Quantum.UniformSphaleron
 import CFT.Quantum.UnstartedLayersAssembly
 import CFT.Quantum.V2LevelsAssembly
+import CFT.Quantum.VectorMode
+import CFT.Quantum.VectorStressCap
 import CFT.Quantum.WDWAffineVariable
 import CFT.Quantum.WDWBoundaryConditions
 import CFT.Quantum.WDWBranchCombination

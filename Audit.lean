@@ -327,6 +327,7 @@ import CFT.Quantum.ConformalKillingBracket
 import CFT.Quantum.ConformalKillingClassification
 import CFT.Quantum.ConformalKillingGaugeAlgebra
 import CFT.Quantum.ConformalKillingSecondAngular
+import CFT.Quantum.ConformalTrace
 import CFT.Quantum.ConformalTraceKey
 import CFT.Quantum.ConformalWignerGaugeAssembly
 import CFT.Quantum.ConstantAreaData
@@ -703,6 +704,8 @@ import CFT.Quantum.UniformModeStates
 import CFT.Quantum.UniformSphaleron
 import CFT.Quantum.UnstartedLayersAssembly
 import CFT.Quantum.V2LevelsAssembly
+import CFT.Quantum.VectorMode
+import CFT.Quantum.VectorStressCap
 import CFT.Quantum.WDWAffineVariable
 import CFT.Quantum.WDWBoundaryConditions
 import CFT.Quantum.WDWBranchCombination
@@ -6166,6 +6169,11 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ConformalKilling.exists_second_angular_component_not_excluded
 #print axioms CFT.ConformalKilling.actionOn4_eq_ck_of_theta_phi_indep
 #print axioms CFT.ConformalKilling.conformal_killing_second_angular_assembly
+#print axioms CFT.ConformalTrace.scalar_form
+#print axioms CFT.ConformalTrace.dirac_form
+#print axioms CFT.ConformalTrace.vector_form
+#print axioms CFT.ConformalTrace.conserved
+#print axioms CFT.ConformalTrace.cap_rho
 #print axioms CFT.TraceKey.gInv_contract_g
 #print axioms CFT.TraceKey.trace_removed
 #print axioms CFT.TraceKey.scalar_zero_of_traceless
@@ -12246,6 +12254,25 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.UnstartedLayers.mixing_eigenvector
 #print axioms CFT.UnstartedLayers.nonlinear_superposition_defect
 #print axioms CFT.V2LevelsAssembly.v2_levels_assembly
+#print axioms CFT.VectorMode.longitudinal
+#print axioms CFT.VectorMode.IsExp.expansion
+#print axioms CFT.VectorMode.energy_form
+#print axioms CFT.VectorMode.sg0_deriv
+#print axioms CFT.VectorMode.sp_deriv
+#print axioms CFT.VectorMode.sp1_deriv
+#print axioms CFT.VectorMode.lg0_deriv
+#print axioms CFT.VectorMode.lg2_deriv
+#print axioms CFT.VectorMode.lp_deriv
+#print axioms CFT.VectorMode.lp1_deriv
+#print axioms CFT.VectorMode.long_log
+#print axioms CFT.VectorMode.scalar_exp
+#print axioms CFT.VectorMode.long_exp
+#print axioms CFT.VectorMode.diff_energy
+#print axioms CFT.VectorStressCap.tsum_id
+#print axioms CFT.VectorStressCap.casimir_vector
+#print axioms CFT.VectorStressCap.sub_int
+#print axioms CFT.VectorStressCap.reg_lim
+#print axioms CFT.VectorStressCap.vector_energy
 #print axioms CFT.WDWAffine.log_integral_subst
 #print axioms CFT.WDWAffine.log_integral_subst_complex
 #print axioms CFT.WDWAffine.weighted_inner_subst
