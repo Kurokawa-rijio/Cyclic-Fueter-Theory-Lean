@@ -624,6 +624,7 @@ import CFT.Quantum.S3YangMillsPartitionFunction
 import CFT.Quantum.S9DiracPerturbation
 import CFT.Quantum.SchwarzianClassical
 import CFT.Quantum.SchwarzianDensityEnsembles
+import CFT.Quantum.SchwarzianEigenfunction
 import CFT.Quantum.SchwarzianLaplace
 import CFT.Quantum.SchwarzianThermoJuttnerCore
 import CFT.Quantum.SchwarzschildEuclideanAction
@@ -11021,6 +11022,18 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.FixDyn.extremal_mass
 #print axioms CFT.FixDyn.extremal_lighter
 #print axioms CFT.FixDyn.neck_shrinks
+#print axioms CFT.SchwEigen.dom
+#print axioms CFT.SchwEigen.exp_int
+#print axioms CFT.SchwEigen.ker_cont
+#print axioms CFT.SchwEigen.ker_le
+#print axioms CFT.SchwEigen.ker_int
+#print axioms CFT.SchwEigen.KI_deriv
+#print axioms CFT.SchwEigen.bessel
+#print axioms CFT.SchwEigen.arg_deriv
+#print axioms CFT.SchwEigen.psi_deriv
+#print axioms CFT.SchwEigen.psi_eq
+#print axioms CFT.SchwEigen.psi_eigen
+#print axioms CFT.SchwEigen.psi_decay
 #print axioms CFT.SchwLaplace.square_form
 #print axioms CFT.SchwLaplace.gauss_integrable
 #print axioms CFT.SchwLaplace.gauss_integral
