@@ -623,6 +623,7 @@ import CFT.Quantum.S3LeftFrame
 import CFT.Quantum.S3YangMillsPartitionFunction
 import CFT.Quantum.S9DiracPerturbation
 import CFT.Quantum.SchwarzianDensityEnsembles
+import CFT.Quantum.SchwarzianLaplace
 import CFT.Quantum.SchwarzianThermoJuttnerCore
 import CFT.Quantum.SchwarzschildEuclideanAction
 import CFT.Quantum.SchwarzschildScalarFlat
@@ -11011,6 +11012,16 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.FixDyn.extremal_mass
 #print axioms CFT.FixDyn.extremal_lighter
 #print axioms CFT.FixDyn.neck_shrinks
+#print axioms CFT.SchwLaplace.square_form
+#print axioms CFT.SchwLaplace.gauss_integrable
+#print axioms CFT.SchwLaplace.gauss_integral
+#print axioms CFT.SchwLaplace.odd_gauss
+#print axioms CFT.SchwLaplace.moment_form
+#print axioms CFT.SchwLaplace.moment_integrable
+#print axioms CFT.SchwLaplace.moment_integral
+#print axioms CFT.SchwLaplace.fold
+#print axioms CFT.SchwLaplace.sinh_laplace
+#print axioms CFT.SchwLaplace.density_laplace
 #print axioms CFT.SchwarzianThermoJuttnerCore.schwarzian_affine
 #print axioms CFT.SchwarzianThermoJuttnerCore.schwarzian_exp_data
 #print axioms CFT.SchwarzianThermoJuttnerCore.schwarzian_composition
