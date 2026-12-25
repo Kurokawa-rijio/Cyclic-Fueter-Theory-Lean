@@ -61,6 +61,7 @@ theorem clock_solution {l : ℝ} (hl : 0 < l) {θ : ℝ → ℝ} (h : IsClock θ
   · have d : HasDerivAt (fun x => x / l) (1 / l) y := (hasDerivAt_id y).div_const l
     refine (((clock_cos h (y / l)).comp y d).const_mul l).congr_deriv ?_
     field_simp
+    ring
   · linear_combination l ^ 2 * Real.sin_sq_add_cos_sq (θ (y / l))
 
 /-- 正則な点の成分は長さ πℓ -/
