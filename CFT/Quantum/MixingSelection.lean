@@ -12,6 +12,7 @@
   表現の分解の一般論（Peter–Weyl、Clebsch–Gordan）は使わない。
 -/
 import CFT.Quantum.TTTensorMultiplicity
+import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 
 set_option maxHeartbeats 1000000
 
@@ -24,10 +25,10 @@ open Quaternion CFT.S3Dirac CFT.S3Op CFT.TTS3 CFT.Sl2Mult Module
 /-- ΣX_a² は X_a と可換 -/
 theorem lap_Xd {f : S3 → ℂ} (h : Sm f) (a : Fin 3) (p : S3) : lap (Xd a f) p = Xd a (lap f) p := by
   have e : ∀ k, Yd k (Yd k (Xd a f)) p = Xd a (Yd k (Yd k f)) p := fun k => by
-    rw [show Yd k (Xd a f) = Xd a (Yd k f) from funext fun p => (XY_comm h a k p).symm, XY_comm (h.yd k) a k p]
+    rw [show Yd k (Xd a f) = Xd a (Yd k f) from funext fun p => (XY_comm h a k p).symm, XY_comm (Sm.yd h k) a k p]
   have l : lap f = fun p => (Yd 0 (Yd 0 f) p + Yd 1 (Yd 1 f) p) + Yd 2 (Yd 2 f) p := funext fun p => (lapY_eq h p).symm
-  rw [← lapY_eq (h.xd a), e, e, e, l, Xd_add (((h.yd 0).yd 0).add ((h.yd 1).yd 1)) ((h.yd 2).yd 2),
-    Xd_add ((h.yd 0).yd 0) ((h.yd 1).yd 1)]
+  rw [← lapY_eq (h.xd a), e, e, e, l, Xd_add ((Sm.yd (Sm.yd h 0) 0).add (Sm.yd (Sm.yd h 1) 1)) (Sm.yd (Sm.yd h 2) 2),
+    Xd_add (Sm.yd (Sm.yd h 0) 0) (Sm.yd (Sm.yd h 1) 1)]
 
 theorem dT_sm {q : T3} (h : ∀ a b, Sm (q a b)) (a b : Fin 3) : Sm (dT q a b) := by
   have k : ∀ {f g : S3 → ℂ}, Sm f → Sm g → Sm fun p => f p - g p := fun {f g} hf hg => by
@@ -371,7 +372,7 @@ structure Equivariant (L : T3 →ₗ[ℂ] T3) : Prop where
   hJ : ∀ q, (∀ a b, Sm (q a b)) → ∀ k, L (jd k q) = jd k (L q)
   hY : ∀ q, (∀ a b, Sm (q a b)) → ∀ k, L (yd k q) = yd k (L q)
 
-theorem yd_sm {q : T3} (h : ∀ a b, Sm (q a b)) (k a b : Fin 3) : Sm (yd k q a b) := (h a b).yd k
+theorem yd_sm {q : T3} (h : ∀ a b, Sm (q a b)) (k a b : Fin 3) : Sm (yd k q a b) := Sm.yd (h a b) k
 
 /-- 種類：定理（重）。回転と可換な線形作用素は V_c（c = ±n）を V_c に移し、その上で定数倍 -/
 theorem equivariant_scalar {n : ℕ} (hn : 3 ≤ n) {c : ℂ} (hc : c = n ∨ c = -(n : ℂ)) {L : T3 →ₗ[ℂ] T3} (hL : Equivariant L) :
