@@ -381,6 +381,7 @@ import CFT.Quantum.FoldyWouthuysenSecond
 import CFT.Quantum.FoldyWouthuysenStaticField
 import CFT.Quantum.FrameEinsteinAttr
 import CFT.Quantum.FrameEinsteinLinear
+import CFT.Quantum.FrameStressLinear
 import CFT.Quantum.FrameYangMillsLinear
 import CFT.Quantum.FwBetaNeckAssembly
 import CFT.Quantum.GaugeCurvature
@@ -7311,6 +7312,37 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.FrameEin.ein32
 #print axioms CFT.FrameEin.ein33
 #print axioms CFT.FrameEin.ein_all
+#print axioms CFT.FrameEin.fs_zero
+#print axioms CFT.FrameEin.fl_v10
+#print axioms CFT.FrameEin.fl_v11
+#print axioms CFT.FrameEin.fl_v12
+#print axioms CFT.FrameEin.fl_v13
+#print axioms CFT.FrameEin.fl_v20
+#print axioms CFT.FrameEin.fl_v21
+#print axioms CFT.FrameEin.fl_v22
+#print axioms CFT.FrameEin.fl_v23
+#print axioms CFT.FrameEin.fl_v30
+#print axioms CFT.FrameEin.fl_v31
+#print axioms CFT.FrameEin.fl_v32
+#print axioms CFT.FrameEin.fl_v33
+#print axioms CFT.FrameEin.fsq_lin
+#print axioms CFT.FrameEin.tm00
+#print axioms CFT.FrameEin.tm01
+#print axioms CFT.FrameEin.tm02
+#print axioms CFT.FrameEin.tm03
+#print axioms CFT.FrameEin.tm10
+#print axioms CFT.FrameEin.tm11
+#print axioms CFT.FrameEin.tm12
+#print axioms CFT.FrameEin.tm13
+#print axioms CFT.FrameEin.tm20
+#print axioms CFT.FrameEin.tm21
+#print axioms CFT.FrameEin.tm22
+#print axioms CFT.FrameEin.tm23
+#print axioms CFT.FrameEin.tm30
+#print axioms CFT.FrameEin.tm31
+#print axioms CFT.FrameEin.tm32
+#print axioms CFT.FrameEin.tm33
+#print axioms CFT.FrameEin.tm_all
 #print axioms CFT.FrameEin.st_ep
 #print axioms CFT.FrameEin.ep_v0
 #print axioms CFT.FrameEin.ep_v1

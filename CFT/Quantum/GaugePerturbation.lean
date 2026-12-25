@@ -317,7 +317,7 @@ theorem ym_tensor {c : ℂ} (hq : q ∈ eigC c) {η : ℝ} (hU : ∀ᶠ s in nhd
           + (f η ^ 2 - 1) * (c + f η) * h η) * q a b p))) 0 := by
   have ha : ∀ᶠ s in nhds η, HasDerivAt (fun s => -(1 + f s)) (-(f1 s)) s := hf.mono fun s k => (k.const_add 1).neg
   have ha1 : HasDerivAt (fun s => -(f1 s)) ((fun s => -(f2 s)) η) η := hf1.neg
-  have k := fun ν => (ymT_deriv hq.1 hU hU1 hh hh1 hη ha ha1 hp hp1 p a.succ ν (Fin.succ_ne_zero a)).2
+  have k := fun ν => (ymT_deriv (al2 := fun s => -(f2 s)) hq.1 hU hU1 hh hh1 hη ha ha1 hp hp1 p a.succ ν (Fin.succ_ne_zero a)).2
   constructor
   · refine (k 0).congr_deriv ?_
     have z : ∀ x : Fin 6 → ℂ, sy x a.succ 0 = 0 := fun x => by rcases fin3 a with rfl | rfl | rfl <;> rfl
