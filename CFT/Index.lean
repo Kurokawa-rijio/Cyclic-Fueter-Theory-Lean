@@ -5,6 +5,7 @@
   別名は元の定理とまったく同じ主張をもつ(新しい仮定は加えない)。
 -/
 import CFT.Quantum.GravitonHeadline
+import CFT.Spherical.DumbbellShapeHeadline
 import CFT.Quantum.SchwarzianDensityHeadline
 import CFT.Quantum.TensorMixingHeadline
 import CFT.Quantum.ResidualGauge
@@ -1538,25 +1539,25 @@ alias XIII_4A_ju_jump_fixed := CFT.JU.ju_jump_fixed
 /-- XIII.4-A(ダンベル、完（連言）、旧:完):定理 A(つなぎ方の一意性):球対称・磁気的で W = r′ の類の中では、帽子と首のつなぎ方に選択の余地がない。面積半径が連続になる場所は赤道 x = πℓ/2 だけ、そこで r′ は自動的に一致(C¹)、r″ は −1/ℓ と 0 で拘束の根はこの二つだけ(C² にできない)、時間的な管ではつなげず、ヌルの前線の上で [W_u] = 1/(√2ℓ) のまま。「なぜつなぐのか」(定理 B)は含まない。運動学:帽子・首(赤道の球面)。作用:EYM(拘束)。力学:つなぐならこの形しかない -/
 alias XIII_4A_ju_theorem_A := CFT.JU.ju_theorem_A
 
-/-- XIII.4-B(ダンベル、部（主張が強い）、旧:完):ダンベルの形の定理:時間対称・W = r′・共形平坦な切り口は(W² ≠ 1 なら)1 階の方程式 r² + ℓ²r′² = ℓ² をみたす。(r, ℓW) の平面で帽子は円を一周し、首は円の上の一点 (ℓ, 0)、帽子の時空の全体は円板の中。この方程式の解は各点で r″ = −r/ℓ²(帽子、正則な解)か r′ = 0(首、特異解 = 帽子の族の包絡線)。ダンベルは正則な解と特異解を C¹ でつないだもので、C¹ で C² でないこと(定理 A)は包絡線に接することの言いかえ。共形平坦な解のヌル方向の傾き dW/dr は二次方程式の根で、実の根があるのは円板の中だけ、円の上で重なる(C¹ の解すべての分類は未形式化)。運動学:帽子・首。作用:EYM(拘束)と共形平坦。力学:首は帽子の包絡線 -/
+/-- XIII.4-B(ダンベル、完（連言）、旧:🔒):部品。見出しは `XIII_4B_shape_headline` -/
 alias XIII_4B_ds_circle_of_flat := CFT.DS.ds_circle_of_flat
 
-/-- XIII.4-B(ダンベル、部（主張が強い）、旧:完):ダンベルの形の定理:時間対称・W = r′・共形平坦な切り口は(W² ≠ 1 なら)1 階の方程式 r² + ℓ²r′² = ℓ² をみたす。(r, ℓW) の平面で帽子は円を一周し、首は円の上の一点 (ℓ, 0)、帽子の時空の全体は円板の中。この方程式の解は各点で r″ = −r/ℓ²(帽子、正則な解)か r′ = 0(首、特異解 = 帽子の族の包絡線)。ダンベルは正則な解と特異解を C¹ でつないだもので、C¹ で C² でないこと(定理 A)は包絡線に接することの言いかえ。共形平坦な解のヌル方向の傾き dW/dr は二次方程式の根で、実の根があるのは円板の中だけ、円の上で重なる(C¹ の解すべての分類は未形式化)。運動学:帽子・首。作用:EYM(拘束)と共形平坦。力学:首は帽子の包絡線 -/
+/-- XIII.4-B(ダンベル、完（連言）、旧:🔒):部品。見出しは `XIII_4B_shape_headline` -/
 alias XIII_4B_ds_cap_on_circle := CFT.DS.ds_cap_on_circle
 
-/-- XIII.4-B(ダンベル、部（主張が強い）、旧:完):ダンベルの形の定理:時間対称・W = r′・共形平坦な切り口は(W² ≠ 1 なら)1 階の方程式 r² + ℓ²r′² = ℓ² をみたす。(r, ℓW) の平面で帽子は円を一周し、首は円の上の一点 (ℓ, 0)、帽子の時空の全体は円板の中。この方程式の解は各点で r″ = −r/ℓ²(帽子、正則な解)か r′ = 0(首、特異解 = 帽子の族の包絡線)。ダンベルは正則な解と特異解を C¹ でつないだもので、C¹ で C² でないこと(定理 A)は包絡線に接することの言いかえ。共形平坦な解のヌル方向の傾き dW/dr は二次方程式の根で、実の根があるのは円板の中だけ、円の上で重なる(C¹ の解すべての分類は未形式化)。運動学:帽子・首。作用:EYM(拘束)と共形平坦。力学:首は帽子の包絡線 -/
+/-- XIII.4-B(ダンベル、完（連言）、旧:🔒):部品。見出しは `XIII_4B_shape_headline` -/
 alias XIII_4B_ds_neck_on_circle := CFT.DS.ds_neck_on_circle
 
-/-- XIII.4-B(ダンベル、部（主張が強い）、旧:完):ダンベルの形の定理:時間対称・W = r′・共形平坦な切り口は(W² ≠ 1 なら)1 階の方程式 r² + ℓ²r′² = ℓ² をみたす。(r, ℓW) の平面で帽子は円を一周し、首は円の上の一点 (ℓ, 0)、帽子の時空の全体は円板の中。この方程式の解は各点で r″ = −r/ℓ²(帽子、正則な解)か r′ = 0(首、特異解 = 帽子の族の包絡線)。ダンベルは正則な解と特異解を C¹ でつないだもので、C¹ で C² でないこと(定理 A)は包絡線に接することの言いかえ。共形平坦な解のヌル方向の傾き dW/dr は二次方程式の根で、実の根があるのは円板の中だけ、円の上で重なる(C¹ の解すべての分類は未形式化)。運動学:帽子・首。作用:EYM(拘束)と共形平坦。力学:首は帽子の包絡線 -/
+/-- XIII.4-B(ダンベル、完（連言）、旧:🔒):部品。見出しは `XIII_4B_shape_headline` -/
 alias XIII_4B_ds_cap_disc := CFT.DS.ds_cap_disc
 
-/-- XIII.4-B(ダンベル、部（主張が強い）、旧:完):ダンベルの形の定理:時間対称・W = r′・共形平坦な切り口は(W² ≠ 1 なら)1 階の方程式 r² + ℓ²r′² = ℓ² をみたす。(r, ℓW) の平面で帽子は円を一周し、首は円の上の一点 (ℓ, 0)、帽子の時空の全体は円板の中。この方程式の解は各点で r″ = −r/ℓ²(帽子、正則な解)か r′ = 0(首、特異解 = 帽子の族の包絡線)。ダンベルは正則な解と特異解を C¹ でつないだもので、C¹ で C² でないこと(定理 A)は包絡線に接することの言いかえ。共形平坦な解のヌル方向の傾き dW/dr は二次方程式の根で、実の根があるのは円板の中だけ、円の上で重なる(C¹ の解すべての分類は未形式化)。運動学:帽子・首。作用:EYM(拘束)と共形平坦。力学:首は帽子の包絡線 -/
+/-- XIII.4-B(ダンベル、完（連言）、旧:🔒):部品。見出しは `XIII_4B_shape_headline` -/
 alias XIII_4B_ds_slope_disc := CFT.DS.ds_slope_disc
 
-/-- XIII.4-B(ダンベル、部（主張が強い）、旧:完):ダンベルの形の定理:時間対称・W = r′・共形平坦な切り口は(W² ≠ 1 なら)1 階の方程式 r² + ℓ²r′² = ℓ² をみたす。(r, ℓW) の平面で帽子は円を一周し、首は円の上の一点 (ℓ, 0)、帽子の時空の全体は円板の中。この方程式の解は各点で r″ = −r/ℓ²(帽子、正則な解)か r′ = 0(首、特異解 = 帽子の族の包絡線)。ダンベルは正則な解と特異解を C¹ でつないだもので、C¹ で C² でないこと(定理 A)は包絡線に接することの言いかえ。共形平坦な解のヌル方向の傾き dW/dr は二次方程式の根で、実の根があるのは円板の中だけ、円の上で重なる(C¹ の解すべての分類は未形式化)。運動学:帽子・首。作用:EYM(拘束)と共形平坦。力学:首は帽子の包絡線 -/
+/-- XIII.4-B(ダンベル、完（連言）、旧:🔒):部品。見出しは `XIII_4B_shape_headline` -/
 alias XIII_4B_ds_slope_real := CFT.DS.ds_slope_real
 
-/-- XIII.4-B(ダンベル、部（主張が強い）、旧:完):ダンベルの形の定理:時間対称・W = r′・共形平坦な切り口は(W² ≠ 1 なら)1 階の方程式 r² + ℓ²r′² = ℓ² をみたす。(r, ℓW) の平面で帽子は円を一周し、首は円の上の一点 (ℓ, 0)、帽子の時空の全体は円板の中。この方程式の解は各点で r″ = −r/ℓ²(帽子、正則な解)か r′ = 0(首、特異解 = 帽子の族の包絡線)。ダンベルは正則な解と特異解を C¹ でつないだもので、C¹ で C² でないこと(定理 A)は包絡線に接することの言いかえ。共形平坦な解のヌル方向の傾き dW/dr は二次方程式の根で、実の根があるのは円板の中だけ、円の上で重なる(C¹ の解すべての分類は未形式化)。運動学:帽子・首。作用:EYM(拘束)と共形平坦。力学:首は帽子の包絡線 -/
+/-- XIII.4-B(ダンベル、完（連言）、旧:🔒):部品。見出しは `XIII_4B_shape_headline` -/
 alias XIII_4B_ds_branch := CFT.DS.ds_branch
 
 /-- XIII.4-C(ダンベル、部品完、旧:完):Weyl 曲率 = 質量 − 磁気の自己エネルギー:球対称な EYM で Weyl の不変量は 3(2m/r − ℓ²(1 − W²)²/r²)(m は Misner–Sharp の質量)。共形平坦 ⇔ 2mr = ℓ²(1 − W²)²(各球面で極限 RN と同じ関係)。N = 2mr − ℓ²(1 − W²)² は輸送の式 N_u − (r_u/r)N = Σ_u に従う。Weyl 曲率と Misner–Sharp の質量とエネルギー密度の一般の関係は既知で、これはその EYM の場合。運動学:球対称な EYM の全体。作用:EYM。力学:共形平坦 = 質量がすべて磁気の自己エネルギー -/
@@ -2185,7 +2186,7 @@ alias VI_6_physical_inner_product_uniqueness_assembly := CFT.PhysInnerUniqueness
 /-- X.3(部品完):代表定理 `CFT.GaugeConnectionSU2LC.gauge_field_connection_su2_levi_civita`。留保:ρの像の全射性と計量同定が入力 -/
 alias X_3_gauge_field_connection_su2_levi_civita := CFT.GaugeConnectionSU2LC.gauge_field_connection_su2_levi_civita
 
-/-- XIII.4-B(部（主張が強い）):代表定理 `CFT.DumbbellC1Seq.dumbbell_c1_infinite_sequence_assembly`。留保:成分列の被覆と両方向無限列からの構成が残る -/
+/-- XIII.4-B:旧い部品 `CFT.DumbbellC1Seq.dumbbell_c1_infinite_sequence_assembly`（列として並んだ場合の必要条件）。見出しは `XIII_4B_shape_headline` -/
 alias XIII_4B_dumbbell_c1_infinite_sequence_assembly := CFT.DumbbellC1Seq.dumbbell_c1_infinite_sequence_assembly
 
 /-- XV.1(部品完):代表定理 `CFT.ConformalFreeField.conformal_frame_separation`。留保:スカラー曲率の共形変換公式とYM密度の同定が入力 -/
@@ -2691,5 +2692,8 @@ alias XV_10_T_mixing_headline := CFT.Coupled.xv10t_headline
 
 /-- IX.29(完（連言）):Schwarzian の状態密度と熱力学 `CFT.SchwEigen.ix29_headline`。C > 0 は入力、固有関数の完全性は含まない -/
 alias IX_29_density_headline := CFT.SchwEigen.ix29_headline
+
+/-- XIII.4-B(完（連言）):ダンベルの形の定理 `CFT.DumbbellClock.xiii4b_headline`。質量の形・共形平坦の式・輸送の式は入力 -/
+alias XIII_4B_shape_headline := CFT.DumbbellClock.xiii4b_headline
 
 end CFT.Index
