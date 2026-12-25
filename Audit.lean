@@ -387,6 +387,7 @@ import CFT.Quantum.GaugeFieldRealization
 import CFT.Quantum.GaugeInvariantL0
 import CFT.Quantum.GeometryRederivation
 import CFT.Quantum.GravitonFock
+import CFT.Quantum.GravitonHeadline
 import CFT.Quantum.GravitonModeGeneralSolution
 import CFT.Quantum.H1BilocalAction
 import CFT.Quantum.H1MatterCoupling
@@ -7375,6 +7376,17 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.GravFock.vacuum_iff
 #print axioms CFT.GravFock.ham_vacuum
 #print axioms CFT.GravFock.ham_one
+#print axioms CFT.Graviton.mode_algebra
+#print axioms CFT.Graviton.cap_data
+#print axioms CFT.Graviton.background_exists
+#print axioms CFT.Graviton.graviton_equation
+#print axioms CFT.Graviton.gω_pos
+#print axioms CFT.Graviton.gq_mem
+#print axioms CFT.Graviton.gq_eig
+#print axioms CFT.Graviton.gq_ne
+#print axioms CFT.Graviton.quantum_graviton
+#print axioms CFT.Graviton.frequencies
+#print axioms CFT.Graviton.xv9_headline
 #print axioms CFT.XV9Graviton.mode_equation_iff
 #print axioms CFT.XV9Graviton.oscillator_unique
 #print axioms CFT.XV9Graviton.oscillator_general_solution
@@ -11344,6 +11356,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.TensorPert.pj_J1
 #print axioms CFT.TensorPert.einT_deriv
 #print axioms CFT.TensorPert.lin1_succ
+#print axioms CFT.TensorPert.background_fluid
 #print axioms CFT.TensorPert.linear_einstein
 #print axioms CFT.ThetaZeroConsequences.half_period_phase_eq_one_iff
 #print axioms CFT.ThetaZeroConsequences.c0_not_unique

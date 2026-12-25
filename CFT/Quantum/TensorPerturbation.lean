@@ -1,5 +1,5 @@
 /-
-  鍵 K3（XV.9 の線形化）：帽子の上の重力波の方程式を、Einstein 方程式の ε での微分から導く。
+  鍵 K3（XV.9 の線形化）：非等方な応力の摂動がないとき、テンソル（TT）の摂動の方程式を、Einstein 方程式の微分から導く。
 
   * 計量の族：g_t = U(η)(−dη² + (δ_ab + t h(η) q_ab)θ^aθ^b)、U = a²、q は S³ の上のなめらかな TT テンソル（`metric`）。
     枠 E₀ = ∂_η、E_a = X_a の微分 `Ed` で成分・1 階・2 階の微分を作り、逆行列は本当の逆行列をとる（`jetOf`）。
@@ -9,7 +9,11 @@
   * 流体の応力（`fluid`）：T_00 = −ρ g_00、T_0a = w_a、T_ab = p g_ab（非等方な応力なし）。係数 8πG と宇宙項は ρ, p に含める。
   * 結論（`linear_einstein`）：背景が方程式をみたすとき、1 次の方程式が全成分で成り立つ
       ⇔ δρ = 0、δp = 0、δw = 0 かつ h″ + (U′/U)h′ + (κ + 2)h = 0（∇²q = −κq、q ≠ 0）。
-  範囲：複素数値の摂動、横波・トレース 0 の部分だけ（スカラー型・ベクトル型の摂動は含まない）。場の量子化は別のモジュール。
+  範囲：複素数値の摂動。計量の摂動は TT の部分だけで、δρ・δp・δw は任意（それらが 0 になるのは、計量のスカラー型・ベクトル型の
+    摂動を 0 と置いた帰結）。宇宙項は定数とする。ρ + p = 0 のとき δw = 0 から流速の摂動が 0 とは言えない。
+  非等方な応力の摂動がないことは仮定である。Yang–Mills 場を背景とする場合には自動的には成り立たず（場の枠の成分を固定して計量だけを
+    揺らすと (E² − B²)h に比例する非等方な応力が 1 次で出る）、YM の揺らぎとの混合はここには含まない（台帳 XV.10）。
+  `FrameEin.ric` が標準の Ricci テンソルであることは定義の読みによる（計量との両立とねじれのないことは `koszul_ok`）。
 -/
 import CFT.Quantum.FrameEinsteinLinear
 import CFT.Quantum.TTTensorMultiplicity
@@ -227,9 +231,9 @@ noncomputable def metric (U h : ℝ → ℂ) (q : Fin 3 → Fin 3 → S3 → ℂ
 /-- A(η) + B(η) f(p) の形の場（定義） -/
 def fl (A B : ℝ → ℂ) (f : S3 → ℂ) (η : ℝ) (p : S3) : ℂ := A η + B η * f p
 
-theorem Ed_fl0 {A B A1 B1 : ℝ → ℂ} (hA : ∀ s, HasDerivAt A (A1 s) s) (hB : ∀ s, HasDerivAt B (B1 s) s) (f : S3 → ℂ) :
-    Ed 0 (fl A B f) = fl A1 B1 f :=
-  funext fun η => funext fun p => ((hA η).add ((hB η).mul_const (f p))).deriv
+theorem Ed_fl0 {A B : ℝ → ℂ} {x y : ℂ} {η : ℝ} (hA : HasDerivAt A x η) (hB : HasDerivAt B y η) (f : S3 → ℂ) (p : S3) :
+    Ed 0 (fl A B f) η p = x + y * f p :=
+  (hA.add (hB.mul_const (f p))).deriv
 
 theorem Ed_fls {f : S3 → ℂ} (hf : Sm f) (A B : ℝ → ℂ) (c : Fin 3) : Ed c.succ (fl A B f) = fl (fun _ => 0) B (Xd c f) := by
   funext η p
@@ -293,8 +297,8 @@ theorem metric_eq (U h : ℝ → ℂ) (q : Fin 3 → Fin 3 → S3 → ℂ) (t : 
   ring
 
 /-- 種類：定理。計量の族の成分と、その枠での 1 階・2 階の微分は `FrameEin.pj` のデータ（逆行列は別） -/
-theorem jet_pj (H : IsTT q) (hU : ∀ s, HasDerivAt U (U1 s) s) (hU1 : ∀ s, HasDerivAt U1 (U2 s) s)
-    (hh : ∀ s, HasDerivAt h (h1 s) s) (hh1 : ∀ s, HasDerivAt h1 (h2 s) s) (Ui t : ℂ) (η : ℝ) (p : S3) :
+theorem jet_pj (H : IsTT q) {η : ℝ} (hU : ∀ᶠ s in nhds η, HasDerivAt U (U1 s) s) (hU1 : HasDerivAt U1 (U2 η) η)
+    (hh : ∀ᶠ s in nhds η, HasDerivAt h (h1 s) s) (hh1 : HasDerivAt h1 (h2 η) η) (Ui t : ℂ) (p : S3) :
     let J := pj (U η) Ui (U1 η) (U2 η) t (fun m => h η * cm q m p) (dD (h η) (h1 η) q p) (dDD (h η) (h1 η) (h2 η) q p)
     (∀ i j, (jetOf (metric U h q t) η p).g i j = J.g i j) ∧ (∀ k i j, (jetOf (metric U h q t) η p).dg k i j = J.dg k i j) ∧
       ∀ k l i j, (jetOf (metric U h q t) η p).ddg k l i j = J.ddg k l i j := by
@@ -314,16 +318,21 @@ theorem jet_pj (H : IsTT q) (hU : ∀ s, HasDerivAt U (U1 s) s) (hU1 : ∀ s, Ha
   have hcd : ∀ c d i j, sy (dDD (h η) (h1 η) (h2 η) q p (Fin.succ c) (Fin.succ d)) i j = h η * Xd c (Xd d (emb q i j)) p :=
     fun c d i j => sy_map (fun f : S3 → ℂ => h η * Xd c (Xd d f) p)
       (by show h η * Xd c (Xd d (0 : S3 → ℂ)) p = 0; rw [XXd_zero, mul_zero]) (cm q) i j
-  have a0 : ∀ i j : Fin 4, ∀ s, HasDerivAt (fun s => U s * (mm i j : ℂ)) (U1 s * (mm i j : ℂ)) s := fun i j s =>
-    (hU s).mul_const _
-  have a1 : ∀ i j : Fin 4, ∀ s, HasDerivAt (fun s => U1 s * (mm i j : ℂ)) (U2 s * (mm i j : ℂ)) s := fun i j s =>
-    (hU1 s).mul_const _
-  have b0 : ∀ s, HasDerivAt (fun s => t * (U s * h s)) (t * (U1 s * h s + U s * h1 s)) s := fun s =>
-    ((hU s).mul (hh s)).const_mul t
-  have b1 : ∀ s, HasDerivAt (fun s => t * (U1 s * h s + U s * h1 s))
-      (t * ((U2 s * h s + U1 s * h1 s) + (U1 s * h1 s + U s * h2 s))) s := fun s =>
-    (((hU1 s).mul (hh s)).add ((hU s).mul (hh1 s))).const_mul t
-  have z0 : ∀ s : ℝ, HasDerivAt (fun _ : ℝ => (0 : ℂ)) ((fun _ : ℝ => (0 : ℂ)) s) s := fun s => hasDerivAt_const s 0
+  have hUη := hU.self_of_nhds
+  have hhη := hh.self_of_nhds
+  have a0 : ∀ (i j : Fin 4) (s : ℝ), HasDerivAt U (U1 s) s →
+      HasDerivAt (fun s => U s * (mm i j : ℂ)) (U1 s * (mm i j : ℂ)) s := fun i j s k => k.mul_const _
+  have a1 : ∀ i j : Fin 4, HasDerivAt (fun s => U1 s * (mm i j : ℂ)) (U2 η * (mm i j : ℂ)) η := fun i j => hU1.mul_const _
+  have b0 : ∀ s, HasDerivAt U (U1 s) s → HasDerivAt h (h1 s) s →
+      HasDerivAt (fun s => t * (U s * h s)) (t * (U1 s * h s + U s * h1 s)) s := fun s k l => (k.mul l).const_mul t
+  have b1 : HasDerivAt (fun s => t * (U1 s * h s + U s * h1 s))
+      (t * ((U2 η * h η + U1 η * h1 η) + (U1 η * h1 η + U η * h2 η))) η :=
+    ((hU1.mul hhη).add (hUη.mul hh1)).const_mul t
+  have z0 : HasDerivAt (fun _ : ℝ => (0 : ℂ)) 0 η := hasDerivAt_const η 0
+  -- η の近くの時刻で、時間微分 1 回の形
+  have ev : ∀ i j, ∀ᶠ s in nhds η, ∀ p, Ed 0 (fl (fun s => U s * (mm i j : ℂ)) (fun s => t * (U s * h s)) (emb q i j)) s p
+      = fl (fun s => U1 s * (mm i j : ℂ)) (fun s => t * (U1 s * h s + U s * h1 s)) (emb q i j) s p := fun i j =>
+    (hU.and hh).mono fun s hs p => Ed_fl0 (a0 i j s hs.1) (b0 s hs.1 hs.2) _ p
   refine ⟨fun i j => ?_, fun k i j => ?_, fun k l i j => ?_⟩
   · show U η * ((mm i j : ℂ) + t * (h η * emb q i j p)) = U η * ((mm i j : ℂ) + t * sy (fun m => h η * cm q m p) i j)
     rw [hP]
@@ -331,8 +340,7 @@ theorem jet_pj (H : IsTT q) (hU : ∀ s, HasDerivAt U (U1 s) s) (hU1 : ∀ s, Ha
       + t * ((tz k : ℂ) * U1 η * sy (fun m => h η * cm q m p) i j + U η * sy (dD (h η) (h1 η) q p k) i j)
     rw [metric_eq, hP]
     refine Fin.cases ?_ (fun c => ?_) k
-    · rw [Ed_fl0 (a0 i j) b0, hD0, tz_zero]
-      show U1 η * (mm i j : ℂ) + t * (U1 η * h η + U η * h1 η) * emb q i j p = _
+    · rw [Ed_fl0 (a0 i j η hUη) (b0 η hUη hhη), hD0, tz_zero]
       ring
     · rw [Ed_fls (sm_emb H i j), hDc, tz_succ]
       show 0 + t * (U η * h η) * Xd c (emb q i j) p = _
@@ -342,18 +350,21 @@ theorem jet_pj (H : IsTT q) (hU : ∀ s, HasDerivAt U (U1 s) s) (hU1 : ∀ s, Ha
         + (tz l : ℂ) * U1 η * sy (dD (h η) (h1 η) q p k) i j + U η * sy (dDD (h η) (h1 η) (h2 η) q p k l) i j)
     rw [metric_eq, hP]
     refine Fin.cases ?_ (fun d => ?_) l
-    · rw [Ed_fl0 (a0 i j) b0]
-      refine Fin.cases ?_ (fun c => ?_) k
-      · rw [Ed_fl0 (a1 i j) b1, hD0, h00, tz_zero]
-        show U2 η * (mm i j : ℂ) + t * ((U2 η * h η + U1 η * h1 η) + (U1 η * h1 η + U η * h2 η)) * emb q i j p = _
+    · refine Fin.cases ?_ (fun c => ?_) k
+      · have e : Ed 0 (Ed 0 (fl (fun s => U s * (mm i j : ℂ)) (fun s => t * (U s * h s)) (emb q i j))) η p
+            = Ed 0 (fl (fun s => U1 s * (mm i j : ℂ)) (fun s => t * (U1 s * h s + U s * h1 s)) (emb q i j)) η p :=
+          Filter.EventuallyEq.deriv_eq ((ev i j).mono fun s hs => hs p)
+        rw [e, Ed_fl0 (a1 i j) b1, hD0, h00, tz_zero]
         ring
-      · rw [Ed_fls (sm_emb H i j), hD0, hDc, hc0, tz_zero, tz_succ]
+      · have e : Ed (Fin.succ c) (Ed 0 (fl (fun s => U s * (mm i j : ℂ)) (fun s => t * (U s * h s)) (emb q i j))) η p
+            = Ed (Fin.succ c) (fl (fun s => U1 s * (mm i j : ℂ)) (fun s => t * (U1 s * h s + U s * h1 s)) (emb q i j)) η p :=
+          congrArg (fun F : S3 → ℂ => Xd c F p) (funext (ev i j).self_of_nhds)
+        rw [e, Ed_fls (sm_emb H i j), hD0, hDc, hc0, tz_zero, tz_succ]
         show 0 + t * (U1 η * h η + U η * h1 η) * Xd c (emb q i j) p = _
         ring
     · rw [Ed_fls (sm_emb H i j)]
       refine Fin.cases ?_ (fun c => ?_) k
-      · rw [Ed_fl0 z0 b0, hD0, hDc, h0c, tz_zero, tz_succ]
-        show 0 + t * (U1 η * h η + U η * h1 η) * Xd d (emb q i j) p = _
+      · rw [Ed_fl0 z0 (b0 η hUη hhη), hD0, hDc, h0c, tz_zero, tz_succ]
         ring
       · rw [Ed_fls ((sm_emb H i j).xd d), hDc, hDc, hcd, tz_succ, tz_succ]
         show 0 + t * (U η * h η) * Xd c (Xd d (emb q i j)) p = _
@@ -541,8 +552,8 @@ variable {U U1 U2 h h1 h2 : ℝ → ℂ} {q : Fin 3 → Fin 3 → S3 → ℂ}
 
 /-- 種類：定理（重）。計量の族 g_t = U(m + t h q̂) の Einstein テンソルの t = 0 での値と微分：
     G_ij(g_0) = m_ij·bgc i、 d/dt G_ij(g_t)|₀ = (lin1)_ij。時間を含む成分の微分は 0 -/
-theorem einT_deriv (H : IsTT q) (hU : ∀ s, HasDerivAt U (U1 s) s) (hU1 : ∀ s, HasDerivAt U1 (U2 s) s)
-    (hh : ∀ s, HasDerivAt h (h1 s) s) (hh1 : ∀ s, HasDerivAt h1 (h2 s) s) {η : ℝ} (hη : U η ≠ 0) (p : S3) (i j : Fin 4) :
+theorem einT_deriv (H : IsTT q) {η : ℝ} (hU : ∀ᶠ s in nhds η, HasDerivAt U (U1 s) s) (hU1 : HasDerivAt U1 (U2 η) η)
+    (hh : ∀ᶠ s in nhds η, HasDerivAt h (h1 s) s) (hh1 : HasDerivAt h1 (h2 η) η) (hη : U η ≠ 0) (p : S3) (i j : Fin 4) :
     einT (metric U h q 0) i j η p = (mm i j : ℂ) * bgc (U η) (U η)⁻¹ (U1 η) (U2 η) (1 / 2) i ∧
       HasDerivAt (fun t => einT (metric U h q t) i j η p)
         (sy (lin1 (U η) (U η)⁻¹ (U1 η) (U2 η) (1 / 2) (fun m => h η * cm q m p) (dD (h η) (h1 η) q p)
@@ -554,7 +565,7 @@ theorem einT_deriv (H : IsTT q) (hU : ∀ s, HasDerivAt U (U1 s) s) (hU1 : ∀ s
     (fun k l m => ι (DD k l m))
   haveI cd : Ctx (ι (U η)) (ι (U η)⁻¹) (DualNumber.eps : ℂ[ε]) (ι (1 / 2)) := ctx_dual hη
   haveI cz : Ctx (U η) (U η)⁻¹ (0 : ℂ) (1 / 2) := ctx_zero hη
-  have pd := fun t => jet_pj H hU hU1 hh hh1 (U η)⁻¹ t η p
+  have pd := fun t => jet_pj H hU hU1 hh hh1 (U η)⁻¹ t p
   obtain ⟨j1, j2, j3⟩ := pj_J1 (U η) (U η)⁻¹ (U1 η) (U2 η) P D DD
   have g1 : ∀ i j, J1 (fun t => (jetOf (metric U h q t) η p).g i j) (K.g i j) := fun i j => by
     rw [show (fun t => (jetOf (metric U h q t) η p).g i j) = fun t => (pj (U η) (U η)⁻¹ (U1 η) (U2 η) t P D DD).g i j from
@@ -678,13 +689,48 @@ theorem lin1_succ (H : IsTT q) (U Ui U1 U2 h h1 h2 : ℂ) (p : S3) (a b : Fin 3)
 def fluid (ρ P : ℂ) (w : Fin 3 → ℂ) (g : Fin 4 → Fin 4 → ℂ) (i j : Fin 4) : ℂ :=
   Fin.cases (Fin.cases (-ρ * g 0 0) (fun b => w b) j) (fun a => Fin.cases (w a) (fun b => P * g a.succ b.succ) j) i
 
+/-- 種類：定理。背景 g_0 = U(−dη² + 丸い S³) は、時刻 η で U ≠ 0 なら、ある ρ₀, P₀ の流体の方程式をみたす -/
+theorem background_fluid (H : IsTT q) {η : ℝ} (hU : ∀ᶠ s in nhds η, HasDerivAt U (U1 s) s) (hU1 : HasDerivAt U1 (U2 η) η)
+    (hh : ∀ᶠ s in nhds η, HasDerivAt h (h1 s) s) (hh1 : HasDerivAt h1 (h2 η) η) (hη : U η ≠ 0) :
+    ∃ ρ₀ P₀ : ℂ, ∀ i j p, einT (metric U h q 0) i j η p = fluid ρ₀ P₀ 0 (fun i j => metric U h q 0 i j η p) i j := by
+  have ui : U η * (U η)⁻¹ = 1 := mul_inv_cancel₀ hη
+  refine ⟨(3 + 3 * U1 η * U1 η * (U η)⁻¹ * (U η)⁻¹ * (1 / 2) * (1 / 2)) * (U η)⁻¹,
+    3 * U1 η * U1 η * (U η)⁻¹ * (U η)⁻¹ * (U η)⁻¹ * (1 / 2) * (1 / 2) - U2 η * (U η)⁻¹ * (U η)⁻¹ - (U η)⁻¹, fun i j p => ?_⟩
+  rw [(einT_deriv H hU hU1 hh hh1 hη p i j).1]
+  have m00 : ((mm 0 0 : ℤ) : ℂ) = -1 := by rw [show mm 0 0 = -1 from by decide]; norm_num
+  have m0a : ∀ a : Fin 3, ((mm 0 a.succ : ℤ) : ℂ) = 0 := fun a => by
+    have : mm 0 a.succ = 0 := by revert a; decide
+    rw [this, Int.cast_zero]
+  have ma0 : ∀ a : Fin 3, ((mm a.succ 0 : ℤ) : ℂ) = 0 := fun a => by
+    have : mm a.succ 0 = 0 := by revert a; decide
+    rw [this, Int.cast_zero]
+  refine Fin.cases ?_ (fun a => ?_) i
+  · refine Fin.cases ?_ (fun b => ?_) j
+    · show (mm 0 0 : ℂ) * (-(3 + 3 * U1 η * U1 η * (U η)⁻¹ * (U η)⁻¹ * (1 / 2) * (1 / 2)))
+        = -((3 + 3 * U1 η * U1 η * (U η)⁻¹ * (U η)⁻¹ * (1 / 2) * (1 / 2)) * (U η)⁻¹)
+          * (U η * ((mm 0 0 : ℂ) + 0 * (h η * emb q 0 0 p)))
+      rw [m00]
+      linear_combination (-(3 + 3 * U1 η * U1 η * (U η)⁻¹ * (U η)⁻¹ * (1 / 2) * (1 / 2))) * ui
+    · show (mm 0 b.succ : ℂ) * _ = 0
+      rw [m0a, zero_mul]
+  · refine Fin.cases ?_ (fun b => ?_) j
+    · show (mm a.succ 0 : ℂ) * _ = 0
+      rw [ma0, zero_mul]
+    · have k : bgc (U η) (U η)⁻¹ (U1 η) (U2 η) (1 / 2) a.succ = (3 * U1 η * U1 η * (U η)⁻¹ * (U η)⁻¹ * (U η)⁻¹ * (1 / 2) * (1 / 2)
+          - U2 η * (U η)⁻¹ * (U η)⁻¹ - (U η)⁻¹) * U η := by
+        rcases fin3 a with rfl | rfl | rfl <;> rfl
+      rw [k]
+      show _ = (3 * U1 η * U1 η * (U η)⁻¹ * (U η)⁻¹ * (U η)⁻¹ * (1 / 2) * (1 / 2) - U2 η * (U η)⁻¹ * (U η)⁻¹ - (U η)⁻¹)
+        * (U η * ((mm a.succ b.succ : ℂ) + 0 * (h η * emb q a.succ b.succ p)))
+      ring
+
 /-- 種類：定理（重）。Einstein 方程式の線形化。S³ の上の TT テンソル q ≠ 0 が ∇²q = −κq をみたし、
     背景 g_0 = U(−dη² + 丸い S³) が時刻 η で G(g_0) = T(ρ₀, P₀) をみたすとする。
     g_t = U(−dη² + (δ + t h q)θθ)、ρ₀ + tδρ、P₀ + tδP、w = tδw について
       「全成分で d/dt|₀ (G(g_t) − T_t) = 0」 ⇔ δρ = 0、δP = 0、δw = 0 かつ h″ + (U′/U)h′ + (κ + 2)h = 0 -/
 theorem linear_einstein (H : IsTT q) (hne : ∃ a b p, q a b p ≠ 0) {κ : ℂ} (hl : ∀ a b p, lapT q a b p = -κ * q a b p)
-    (hU : ∀ s, HasDerivAt U (U1 s) s) (hU1 : ∀ s, HasDerivAt U1 (U2 s) s)
-    (hh : ∀ s, HasDerivAt h (h1 s) s) (hh1 : ∀ s, HasDerivAt h1 (h2 s) s) {η : ℝ} (hη : U η ≠ 0)
+    {η : ℝ} (hU : ∀ᶠ s in nhds η, HasDerivAt U (U1 s) s) (hU1 : HasDerivAt U1 (U2 η) η)
+    (hh : ∀ᶠ s in nhds η, HasDerivAt h (h1 s) s) (hh1 : HasDerivAt h1 (h2 η) η) (hη : U η ≠ 0)
     {ρ₀ P₀ : ℂ} (hbg : ∀ i j p, einT (metric U h q 0) i j η p = fluid ρ₀ P₀ 0 (fun i j => metric U h q 0 i j η p) i j)
     (δρ δP : S3 → ℂ) (δw : Fin 3 → S3 → ℂ) :
     (∀ i j p, HasDerivAt (fun t => einT (metric U h q t) i j η p
