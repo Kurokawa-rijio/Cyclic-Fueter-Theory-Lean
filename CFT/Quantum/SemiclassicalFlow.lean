@@ -487,8 +487,11 @@ theorem uniform_time_emergence {O : Set (ℝ × ℝ)} (hO : IsOpen O) {ε : ℕ 
       ∀ b, Test O b → Tendsto (fun k => wig volume (ε (φ k) / 2) (Ψ (φ k)) b) atTop (𝓝 (m b))) ∧
     ∀ (φ : ℕ → ℕ) (m : ((ℝ × ℝ) × (ℝ × ℝ) → ℂ) → ℂ), StrictMono φ →
       (∀ b, Test O b → Tendsto (fun k => wig volume (ε (φ k) / 2) (Ψ (φ k)) b) atTop (𝓝 (m b))) →
-      ∀ b, Test O b → m (shellOp e2 G2 U2 b) = 0 ∧ m (flowOp e2 G2 U2 b) = 0 :=
-  time_emergence hO G2_symm (fun n => U2_smooth n O)
+      ∀ b, Test O b → m (shellOp e2 G2 U2 b) = 0 ∧ m (flowOp e2 G2 U2 b) = 0 := by
+  haveI : (volume : Measure (ℝ × ℝ)).IsAddHaarMeasure := by
+    rw [Measure.volume_eq_prod]
+    infer_instance
+  exact time_emergence hO G2_symm (fun n => U2_smooth n O)
     ⟨h0, hl, fun k => (uniform_sol hO (hΨ k)).2 (heq k), hb⟩
 
 end CFT.Semiclassical
