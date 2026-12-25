@@ -15,7 +15,7 @@ set_option synthInstance.maxHeartbeats 400000
 
 open MeasureTheory Set Filter Topology Metric
 
-namespace CFT.Semiclassical -- 再
+namespace CFT.Semiclassical
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 

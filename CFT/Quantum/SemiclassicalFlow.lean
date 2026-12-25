@@ -427,4 +427,68 @@ theorem lapse_reparam {q : ℝ → E} {P : ℝ → E →L[ℝ] ℝ} (h : Flow e 
   refine ⟨(h.dq (τ t)).scomp t (hτ t), ((h.dP (τ t)).scomp t (hτ t)).congr_deriv ?_⟩
   rw [h0, zero_smul, add_zero, smul_comm]
 
+/-- 線に沿う 2 階の微分（補題・中）：∂²/∂x² と ∂²/∂f² は 2 階の Fréchet 微分の対角成分 -/
+theorem slice_second {O : Set (ℝ × ℝ)} (hO : IsOpen O) {Ψ : ℝ × ℝ → ℂ} (hΨ : ContDiffOn ℝ 2 Ψ O) {q : ℝ × ℝ} (hq : q ∈ O) :
+    deriv (deriv fun x => Ψ (x, q.2)) q.1 = fderiv ℝ (fderiv ℝ Ψ) q (1, 0) (1, 0) ∧
+    deriv (deriv fun f => Ψ (q.1, f)) q.2 = fderiv ℝ (fderiv ℝ Ψ) q (0, 1) (0, 1) := by
+  have c1 : ContDiffOn ℝ 1 (fderiv ℝ Ψ) O := hΨ.fderiv_of_isOpen hO (by norm_num)
+  have d1 : ∀ p ∈ O, HasFDerivAt Ψ (fderiv ℝ Ψ p) p := fun p hp =>
+    ((hΨ.differentiableOn (by norm_num)).differentiableAt (hO.mem_nhds hp)).hasFDerivAt
+  have d2 : HasFDerivAt (fderiv ℝ Ψ) (fderiv ℝ (fderiv ℝ Ψ) q) q :=
+    ((c1.differentiableOn le_rfl).differentiableAt (hO.mem_nhds hq)).hasFDerivAt
+  constructor
+  · have l : ∀ x : ℝ, HasDerivAt (fun x : ℝ => ((x, q.2) : ℝ × ℝ)) (1, 0) x := fun x => (hasDerivAt_id' x).prod (hasDerivAt_const x q.2)
+    have ev : (deriv fun x => Ψ (x, q.2)) =ᶠ[𝓝 q.1] fun x => fderiv ℝ Ψ (x, q.2) (1, 0) := by
+      filter_upwards [(l q.1).continuousAt.eventually (hO.mem_nhds hq)] with x hx
+      exact ((d1 _ hx).comp_hasDerivAt x (l x)).deriv
+    rw [ev.deriv_eq]
+    have h := (HasFDerivAt.comp_hasDerivAt (f := fun x : ℝ => ((x, q.2) : ℝ × ℝ)) q.1 d2 (l q.1)).clm_apply
+      (hasDerivAt_const q.1 ((1, 0) : ℝ × ℝ))
+    simpa using h.deriv
+  · have l : ∀ f : ℝ, HasDerivAt (fun f : ℝ => ((q.1, f) : ℝ × ℝ)) (0, 1) f := fun f => (hasDerivAt_const f q.1).prod (hasDerivAt_id' f)
+    have ev : (deriv fun f => Ψ (q.1, f)) =ᶠ[𝓝 q.2] fun f => fderiv ℝ Ψ (q.1, f) (0, 1) := by
+      filter_upwards [(l q.2).continuousAt.eventually (hO.mem_nhds hq)] with f hf
+      exact ((d1 _ hf).comp_hasDerivAt f (l f)).deriv
+    rw [ev.deriv_eq]
+    have h := (HasFDerivAt.comp_hasDerivAt (f := fun f : ℝ => ((q.1, f) : ℝ × ℝ)) q.2 d2 (l q.2)).clm_apply
+      (hasDerivAt_const q.2 ((0, 1) : ℝ × ℝ))
+    simpa using h.deriv
+
+/-- 一様な宇宙の Wheeler–DeWitt 方程式（定理・中）：C² 級の Ψ について
+    ε²(∂_x² − ∂_f²)Ψ = (x² − (1 − f²)²)Ψ（O の上）は、G = diag(1, −1)、U = x² − (1 − f²)² の `Sol` と同値。
+    ε = ħg²/(6π²) と作用からの導出は `CFT.UniformEYM.uniform_action`・`wdw_from_action` -/
+theorem uniform_sol {O : Set (ℝ × ℝ)} (hO : IsOpen O) {ε : ℝ} {Ψ : ℝ × ℝ → ℂ} (hΨ : ContDiffOn ℝ 2 Ψ O) :
+    Sol O e2 G2 U2 ε Ψ ↔ ∀ q ∈ O, (ε : ℂ) ^ 2 * (deriv (deriv fun x => Ψ (x, q.2)) q.1 - deriv (deriv fun f => Ψ (q.1, f)) q.2)
+      = ((q.1 ^ 2 - CFT.UniformStates.pot q.2 : ℝ) : ℂ) * Ψ q := by
+  have k : ∀ q ∈ O, ∑ A, ∑ B, (G2 A B : ℂ) * fderiv ℝ (fderiv ℝ Ψ) q (e2 A) (e2 B)
+      = deriv (deriv fun x => Ψ (x, q.2)) q.1 - deriv (deriv fun f => Ψ (q.1, f)) q.2 := fun q hq => by
+    obtain ⟨a, b⟩ := slice_second hO hΨ hq
+    rw [a, b, Fin.sum_univ_two, Fin.sum_univ_two, Fin.sum_univ_two]
+    show ((1 : ℝ) : ℂ) * fderiv ℝ (fderiv ℝ Ψ) q (1, 0) (1, 0) + ((0 : ℝ) : ℂ) * fderiv ℝ (fderiv ℝ Ψ) q (1, 0) (0, 1)
+      + (((0 : ℝ) : ℂ) * fderiv ℝ (fderiv ℝ Ψ) q (0, 1) (1, 0) + ((-1 : ℝ) : ℂ) * fderiv ℝ (fderiv ℝ Ψ) q (0, 1) (0, 1)) = _
+    push_cast
+    ring
+  constructor
+  · intro h q hq
+    rw [← k q hq]
+    exact h.eq q hq
+  · intro h
+    exact ⟨hΨ, fun q hq => by rw [k q hq]; exact h q hq⟩
+
+/-- VI.8-A の一様な宇宙の形（組立て・重）：Wheeler–DeWitt 方程式の C² 級の解の族（ε_k → 0、局所的に L² 有界）には
+    収束する部分列があり、どの極限も拘束面と流れの方程式をみたす。流れは `uniform_flow` の x″ = −x、f″ = 2f(1 − f²)。
+    極限が 0 でないことは主張しない（VI.8-B） -/
+theorem uniform_time_emergence {O : Set (ℝ × ℝ)} (hO : IsOpen O) {ε : ℕ → ℝ} (h0 : ∀ k, 0 < ε k) (hl : Tendsto ε atTop (𝓝 0))
+    {Ψ : ℕ → ℝ × ℝ → ℂ} (hΨ : ∀ k, ContDiffOn ℝ 2 (Ψ k) O)
+    (heq : ∀ k, ∀ q ∈ O, (ε k : ℂ) ^ 2 * (deriv (deriv fun x => Ψ k (x, q.2)) q.1 - deriv (deriv fun f => Ψ k (q.1, f)) q.2)
+      = ((q.1 ^ 2 - CFT.UniformStates.pot q.2 : ℝ) : ℂ) * Ψ k q)
+    (hb : ∀ K, IsCompact K → K ⊆ O → ∃ B, ∀ k, ∫ q in K, ‖Ψ k q‖ ^ 2 ≤ B) :
+    (∃ (φ : ℕ → ℕ) (m : ((ℝ × ℝ) × (ℝ × ℝ) → ℂ) → ℂ), StrictMono φ ∧
+      ∀ b, Test O b → Tendsto (fun k => wig volume (ε (φ k) / 2) (Ψ (φ k)) b) atTop (𝓝 (m b))) ∧
+    ∀ (φ : ℕ → ℕ) (m : ((ℝ × ℝ) × (ℝ × ℝ) → ℂ) → ℂ), StrictMono φ →
+      (∀ b, Test O b → Tendsto (fun k => wig volume (ε (φ k) / 2) (Ψ (φ k)) b) atTop (𝓝 (m b))) →
+      ∀ b, Test O b → m (shellOp e2 G2 U2 b) = 0 ∧ m (flowOp e2 G2 U2 b) = 0 :=
+  time_emergence hO G2_symm (fun n => U2_smooth n O)
+    ⟨h0, hl, fun k => (uniform_sol hO (hΨ k)).2 (heq k), hb⟩
+
 end CFT.Semiclassical

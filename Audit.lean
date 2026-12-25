@@ -10573,6 +10573,9 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Semiclassical.U2_smooth
 #print axioms CFT.Semiclassical.uniform_flow
 #print axioms CFT.Semiclassical.lapse_reparam
+#print axioms CFT.Semiclassical.slice_second
+#print axioms CFT.Semiclassical.uniform_sol
+#print axioms CFT.Semiclassical.uniform_time_emergence
 #print axioms CFT.Semiclassical.room
 #print axioms CFT.Semiclassical.pt_mem
 #print axioms CFT.Semiclassical.taylor
