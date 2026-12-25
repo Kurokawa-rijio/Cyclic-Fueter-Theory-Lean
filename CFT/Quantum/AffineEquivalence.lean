@@ -173,7 +173,7 @@ theorem orb_gram [CompleteSpace H] (z : H) (i j : ℝ × {s : ℝ // 0 ≤ s}) :
     = inner z (R.V (j.1 - i.1) (R.T (rexp (-(j.1 - i.1)) * i.2 + j.2) z)) := by
   have p := mul_nonneg (Real.exp_pos (-(j.1 - i.1))).le i.2.2
   unfold orb
-  rw [V_adj, V_mul_apply, R.T_symm _ i.2.2, T_V R _ i.2.2, T_mul_apply R p j.2.2, neg_add_eq_sub]
+  rw [V_adj, V_mul_apply, R.T_symm _ i.2.2, T_V R _ i.2.2, neg_add_eq_sub, T_mul_apply R p j.2.2]
 
 /-- 要請 (P3)（定義）：T と V で不変な閉部分空間は 0 と全体だけ -/
 def Irred : Prop := ∀ K : Submodule ℂ H, IsClosed (K : Set H) → (∀ t, 0 ≤ t → ∀ x ∈ K, R.T t x ∈ K) → (∀ u, ∀ x ∈ K, R.V u x ∈ K) →
