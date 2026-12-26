@@ -300,3 +300,4 @@ noncomputable def cornerTerm (G l : ℝ) (D : Region F E V) : ℝ := -(1 / (8 * 
 end headline
 
 end CFT.NeckPatch
+

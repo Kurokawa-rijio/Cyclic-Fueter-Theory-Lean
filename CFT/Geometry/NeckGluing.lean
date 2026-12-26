@@ -106,4 +106,3 @@ theorem VRel.eq_of {F E V : Type} {e : F × Fin 4 → E} {v : F × Fin 4 → V} 
   | trans _ _ i j => exact i.trans j
 
 end CFT.NeckPatch
-
