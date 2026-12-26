@@ -585,6 +585,7 @@ import CFT.Quantum.PacketLimit
 import CFT.Quantum.PacketMain
 import CFT.Quantum.PacketMult
 import CFT.Quantum.PacketObs
+import CFT.Quantum.PacketObsEst
 import CFT.Quantum.PacketOperator
 import CFT.Quantum.PacketOrbit
 import CFT.Quantum.PacketOverlap
@@ -10055,6 +10056,11 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.WavePacket.cur_est
 #print axioms CFT.WavePacket.Sq2.mul
 #print axioms CFT.WavePacket.obs_diff
+#print axioms CFT.WavePacket.Nk_le
+#print axioms CFT.WavePacket.Nk_nn
+#print axioms CFT.WavePacket.psi_one
+#print axioms CFT.WavePacket.sup_sq
+#print axioms CFT.WavePacket.obs_est
 #print axioms CFT.WavePacket.Box_abs
 #print axioms CFT.WavePacket.ker_cont
 #print axioms CFT.WavePacket.Loc.sh_le
