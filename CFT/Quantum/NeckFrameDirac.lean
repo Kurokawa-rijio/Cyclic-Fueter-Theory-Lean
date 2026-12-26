@@ -115,4 +115,3 @@ theorem lconn_neck {a : ℝ → ℝ} {a1 l : ℝ} {x : X4} (ha : HasDerivAt a a1
     simp [cT, wN, gN, dg, dl, s0, s1, s2, s3] <;> (try field_simp) <;> (try ring_nf)
 
 end CFT.NeckDirac
-

@@ -243,7 +243,7 @@ theorem phi_complete {f : ℝ → ℝ} (hf : ContinuousOn f (Icc 0 π)) (h : ∀
     have hi := integral_mono_on (μ := volume) hpi.le ((csq.sub ((cs.mul (p.continuous.comp continuous_cos).continuousOn))).intervalIntegrable_of_Icc hpi.le)
       ((continuous_const (y := ε * M)).intervalIntegrable 0 π) b
     refine hi.trans (le_of_eq ?_)
-    rw [integral_const, sub_zero, smul_eq_mul]
+    rw [intervalIntegral.integral_const, sub_zero, smul_eq_mul]
     ring
   have hz : ∫ χ in (0 : ℝ)..π, f χ ^ 2 * sin χ ^ 2 ≤ 0 := by
     refine le_of_forall_pos_le_add fun δ hδ => ?_
@@ -267,3 +267,4 @@ theorem phi_complete {f : ℝ → ℝ} (hf : ContinuousOn f (Icc 0 π)) (h : ∀
   exact this hχ
 
 end CFT.CapGeg
+

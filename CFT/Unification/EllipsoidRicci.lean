@@ -37,7 +37,7 @@ theorem chr1_Dc (r : Fin n → ℝ) (a b c : Fin n) : chr1 (Dc r) a b c = -(kd b
 theorem chr1_Hc {M : Fin n → Fin n → ℝ} (Ms : ∀ i j, M i j = M j i) (β : ℝ) (e f b d : Fin n) :
     chr1 (Hc M β e) f b d = -(1 / 2) * (kd b d * M f e + kd e b * M f d + kd e d * M f b) + β * kd b d * kd e f := by
   unfold chr1 Hc
-  rw [Ms e f, Ms e b, Ms e d, Ms d b, Ms d f, Ms b f, kd_comm d b, kd_comm f b, kd_comm f d]
+  rw [Ms d b, Ms e b, Ms b f, kd_comm d b, kd_comm f b, kd_comm f d]
   ring
 
 section calc_

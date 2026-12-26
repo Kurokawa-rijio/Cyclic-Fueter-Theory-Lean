@@ -139,4 +139,3 @@ theorem no_transition {X : Type*} [TopologicalSpace X] {S : Set X} (hS : IsPreco
   · exact hab (h1.trans h2.symm)
 
 end CFT.ConformalEinstein
-
