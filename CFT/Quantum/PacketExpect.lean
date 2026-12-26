@@ -70,13 +70,13 @@ noncomputable def Nk (ε R : ℝ) : ℝ := 3 * √(5 * Real.pi / (R ^ 2 / (2 * �
 theorem sup_norm (hε : 0 < ε) (hR : 0 < R) (h : CF A (psi R S s α β)) (h1 : ∑ i ∈ s, (α i ^ 2 + β i ^ 2) ≤ 1) :
     ∫ q, ‖sup nu0 (psi R S s α β) q‖ ^ 2 ≤ Nk ε R * (2 * Real.pi) := by
   have hk : 0 < R ^ 2 / (2 * ε) := by positivity
-  have k := (inner_sup (ν := nu0) h.fam h.nn (sup_meas h.fam) ENNReal.toReal_nonneg (sup_le h.fam)).2
+  have k := (inner_sup (ν := nu0) h.fam h.nn (sup_meas (ν := nu0) h.fam) ENNReal.toReal_nonneg (sup_le h.fam)).2
   have e : ∀ q, (starRingEnd ℂ) (sup nu0 (psi R S s α β) q) * sup nu0 (psi R S s α β) q = ((‖sup nu0 (psi R S s α β) q‖ ^ 2 : ℝ) : ℂ) := fun q => by
     rw [mul_comm, mul_conj, normSq_eq_abs, ← Complex.norm_eq_abs]
   have r : ∫ q, ((‖sup nu0 (psi R S s α β) q‖ ^ 2 : ℝ) : ℂ) = ((∫ q, ‖sup nu0 (psi R S s α β) q‖ ^ 2 : ℝ) : ℂ) := integral_ofReal
   simp only [e] at k
   rw [r] at k
-  have b : ‖∫ η, ∫ q, (starRingEnd ℂ) (sup nu0 (psi R S s α β) q) * psi R S s α β η q ∂nu0‖ ≤ Nk ε R * (nu0 univ).toReal := by
+  have b : ‖∫ η, (∫ q, (starRingEnd ℂ) (sup nu0 (psi R S s α β) q) * psi R S s α β η q) ∂nu0‖ ≤ Nk ε R * (nu0 univ).toReal := by
     refine norm_integral_le_of_norm_le_const (ae_restrict_of_forall_mem measurableSet_Ioc fun η hη => ?_)
     rw [inner_kf hε h]
     exact (Kf_lap h1).tot hk (abs_le.2 ⟨hη.1.le, hη.2⟩)
@@ -100,7 +100,7 @@ theorem expect (hε : 0 < ε) (hR : 0 < R) (h : CF A (psi R S s α β)) (h' : Fa
   obtain ⟨i2, -⟩ := inner_sup (ν := nu0) h.fam h.nn (sup_meas (ν := nu0) h.fam) ENNReal.toReal_nonneg (sup_le h.fam)
   have j2 : Integrable (fun η => ∫ q, (starRingEnd ℂ) (sup nu0 (psi R S s α β) q) * psi R S s α β η q) nu0 := i2.integral_prod_left
   have j3 : Integrable (fun η => β' η * ∫ q, (starRingEnd ℂ) (sup nu0 (psi R S s α β) q) * psi R S s α β η q) nu0 := j2.bdd_mul mβ.aestronglyMeasurable ⟨M, bβ⟩
-  have a2 : ‖(∫ η, β' η * ∫ q, (starRingEnd ℂ) (sup nu0 (psi R S s α β) q) * psi R S s α β η q ∂nu0) - kap R S s α β * ∫ η, β' η ∂nu0‖
+  have a2 : ‖(∫ η, β' η * (∫ q, (starRingEnd ℂ) (sup nu0 (psi R S s α β) q) * psi R S s α β η q) ∂nu0) - kap R S s α β * ∫ η, β' η ∂nu0‖
       ≤ M * (Real.pi * Real.exp (-(R ^ 2 / (2 * ε)))) * (nu0 univ).toReal := by
     rw [← integral_mul_left, ← integral_sub j3 (iβ.const_mul _)]
     refine norm_integral_le_of_norm_le_const (Eventually.of_forall fun η => ?_)
@@ -113,7 +113,7 @@ theorem expect (hε : 0 < ε) (hR : 0 < R) (h : CF A (psi R S s α β)) (h' : Fa
       have w := (Kf_lap (R := R) (S := S) h1).win hk hη
       rwa [intervalIntegral.integral_of_le (by linarith [Real.pi_pos])] at w
   rw [nu0_univ] at a2
-  refine (norm_sub_le_norm_sub_add_norm_sub _ (∫ η, β' η * ∫ q, (starRingEnd ℂ) (sup nu0 (psi R S s α β) q) * psi R S s α β η q ∂nu0) _).trans (add_le_add ?_ a2)
+  refine (norm_sub_le_norm_sub_add_norm_sub _ (∫ η, β' η * (∫ q, (starRingEnd ℂ) (sup nu0 (psi R S s α β) q) * psi R S s α β η q) ∂nu0) _).trans (add_le_add ?_ a2)
   refine a1.trans ?_
   have := Real.sqrt_le_sqrt (sup_norm hε hR h h1)
   gcongr
