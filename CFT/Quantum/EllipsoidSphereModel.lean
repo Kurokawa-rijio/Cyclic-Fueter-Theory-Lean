@@ -139,6 +139,7 @@ theorem yp_mem (hm : ∀ j, 0 < m j) (w : sphere (0 : Eu N) 1) : yp m w ∈ ell 
   rw [yp_apply, u_sp]
   have := (hm j).ne'
   field_simp
+  ring
 
 theorem norm_A_yp (hm : ∀ j, 0 < m j) (w : sphere (0 : Eu N) 1) : ‖diagA (fun j => m j ^ 2) (yp m w)‖ = wF m w := by
   have h : ‖diagA (fun j => m j ^ 2) (yp m w)‖ ^ 2 = wF m w ^ 2 := by
