@@ -128,7 +128,7 @@ theorem gen_res (x : H) : ∃ g, Gen W g (x - g) := by
     have q := (Real.hasDerivAt_exp 0).neg.tendsto_slope_zero_right
     rw [Real.exp_zero] at q
     refine ((Complex.continuous_ofReal.tendsto (-1)).comp (q.congr fun h => ?_)).smul_const g
-    rw [smul_eq_mul, zero_add, Real.exp_zero]
+    rw [smul_eq_mul, zero_add]
     ring
   have l2 : Tendsto (fun h : ℝ => ((rexp h : ℝ) : ℂ) • ((h⁻¹ : ℝ) : ℂ) • I h) (𝓝[>] 0) (𝓝 ((1 : ℂ) • x)) := by
     have q := (ψc.integral_hasStrictDerivAt 0 0).hasDerivAt.tendsto_slope_zero_right
@@ -274,44 +274,58 @@ noncomputable def khat : H →ₗ.[ℂ] H := genP R.T 1
 /-- D̂：V(u) = e^{−iuD̂/ħ} となる向き、D̂x = iħ·(d/du)V(u)x|₀（定義） -/
 noncomputable def dhat (hb : ℝ) : H →ₗ.[ℂ] H := genP R.V (-(Complex.I * hb))
 
+theorem khat_eq {x y : H} (h : Gen R.T x y) (m : x ∈ (khat R).domain) : khat R ⟨x, m⟩ = y :=
+  (genP_eq (c := 1) ⟨x, m⟩ h).trans (one_smul ℂ y)
+
+theorem khat_spec (x : (khat R).domain) : ∃ y, Gen R.T x y ∧ khat R x = y := by
+  obtain ⟨y, h⟩ := x.2
+  exact ⟨y, h, khat_eq R h x.2⟩
+
+theorem dhat_eq {hb : ℝ} {x y : H} (h : Gen R.V x y) (m : x ∈ (dhat R hb).domain) : dhat R hb ⟨x, m⟩ = (-(Complex.I * hb)) • y :=
+  genP_eq (c := -(Complex.I * hb)) ⟨x, m⟩ h
+
+theorem dhat_spec {hb : ℝ} (x : (dhat R hb).domain) : ∃ y, Gen R.V x y ∧ dhat R hb x = (-(Complex.I * hb)) • y := by
+  obtain ⟨y, h⟩ := x.2
+  exact ⟨y, h, dhat_eq R h x.2⟩
+
 /-- 種類：定理。k̂ は自己共役 -/
 theorem khat_sa [CompleteSpace H] : IsSelfAdjoint (khat R) := by
   have r : ∀ z, ∃ x : (khat R).domain, khat R x + (1 : ℂ) • (x : H) = z := fun z => by
     obtain ⟨x, y, h, e⟩ := gen_range (cs_T R) z
     refine ⟨⟨x, genP_mem h⟩, ?_⟩
-    rw [khat, genP_eq _ h, one_smul, one_smul]
+    rw [khat_eq R h, one_smul]
     exact e
   refine sa_of_range (gen_dense (cs_T R) 1) (fun x y => ?_) 1 r (by rw [map_one]; exact r)
-  obtain ⟨a, ha, ea⟩ := genP_spec x
-  obtain ⟨b, hb, eb⟩ := genP_spec y
-  rw [ea, eb, one_smul, one_smul]
+  obtain ⟨a, ha, ea⟩ := khat_spec R x
+  obtain ⟨b, hb, eb⟩ := khat_spec R y
+  rw [ea, eb]
   exact gen_adj (fun t ht => R.T_symm t ht.le) ha hb
 
 /-- 種類：定理。D̂ は自己共役 -/
 theorem dhat_sa [CompleteSpace H] {hb : ℝ} (h0 : hb ≠ 0) : IsSelfAdjoint (dhat R hb) := by
   have c0 : Complex.I * (hb : ℂ) ≠ 0 := mul_ne_zero Complex.I_ne_zero (Complex.ofReal_ne_zero.mpr h0)
   refine sa_of_range (gen_dense (cs_V R) _) (fun x y => ?_) (-(Complex.I * hb)) (fun z => ?_) fun z => ?_
-  · obtain ⟨a, ha, ea⟩ := genP_spec x
-    obtain ⟨b, hb', eb⟩ := genP_spec y
+  · obtain ⟨a, ha, ea⟩ := dhat_spec R x
+    obtain ⟨b, hb', eb⟩ := dhat_spec R y
     have k := gen_adj (fun t _ x y => V_adj R t x y) ha ((gen_V_neg R).mp hb')
     rw [ea, eb, inner_smul_left, inner_smul_right, k, inner_neg_right, map_neg, map_mul, Complex.conj_I, Complex.conj_ofReal]
     ring
   · obtain ⟨x, y, h, e⟩ := gen_range (cs_V R) ((-(Complex.I * hb))⁻¹ • z)
     refine ⟨⟨x, genP_mem h⟩, ?_⟩
-    rw [dhat, genP_eq _ h]
+    rw [dhat_eq R h]
     show -(Complex.I * hb) • y + -(Complex.I * hb) • x = z
     rw [← smul_add, e, smul_smul, mul_inv_cancel₀ (neg_ne_zero.mpr c0), one_smul]
   · obtain ⟨x, y, h, e⟩ := gen_range (cs_Vn R) ((Complex.I * hb)⁻¹ • z)
     have h' : Gen R.V x (-y) := (gen_V_neg R).mpr (by rw [neg_neg]; exact h)
     refine ⟨⟨x, genP_mem h'⟩, ?_⟩
-    rw [dhat, genP_eq _ h', map_neg, map_mul, Complex.conj_I, Complex.conj_ofReal, neg_mul, neg_neg]
+    rw [dhat_eq R h', map_neg, map_mul, Complex.conj_I, Complex.conj_ofReal, neg_mul, neg_neg]
     show -(Complex.I * hb) • (-y) + (Complex.I * hb) • x = z
     rw [neg_smul_neg, ← smul_add, e, smul_smul, mul_inv_cancel₀ c0, one_smul]
 
 /-- 種類：定理。k̂ ≥ 0 -/
 theorem khat_nonneg (x : (khat R).domain) : 0 ≤ RCLike.re (inner (x : H) (khat R x) : ℂ) := by
-  obtain ⟨y, h, e⟩ := genP_spec x
-  rw [show khat R x = y from e.trans (one_smul ℂ y)]
+  obtain ⟨y, h, e⟩ := khat_spec R x
+  rw [e]
   have l : Tendsto (fun t : ℝ => RCLike.re (inner (x : H) (((t⁻¹ : ℝ) : ℂ) • ((x : H) - R.T t x)) : ℂ)) (𝓝[>] 0) (𝓝 (RCLike.re (inner (x : H) y : ℂ))) :=
     (RCLike.continuous_re.tendsto _).comp (Tendsto.inner tendsto_const_nhds h)
   refine ge_of_tendsto l ?_
@@ -342,7 +356,7 @@ theorem gen_T_zero {x : H} (h : Gen R.T x 0) : x = 0 := by
   have fix : ∀ s : ℝ, 0 < s → R.T s x = x := fun s hs => by
     have q : Tendsto (fun n : ℕ => s / ((n : ℝ) + 1)) atTop (𝓝[>] 0) := by
       refine tendsto_nhdsWithin_iff.mpr ⟨?_, Eventually.of_forall fun n => div_pos hs (Nat.cast_add_one_pos n)⟩
-      have k := (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).const_mul s
+      have k := (tendsto_one_div_add_atTop_nhds_zero_nat : Tendsto (fun n : ℕ => 1 / ((n : ℝ) + 1)) atTop (𝓝 0)).const_mul s
       rw [mul_zero] at k
       exact k.congr fun n => by rw [mul_one_div]
     have k := ((h.comp q).norm).const_mul s
@@ -363,8 +377,8 @@ theorem gen_T_zero {x : H} (h : Gen R.T x 0) : x = 0 := by
 
 /-- 種類：定理。k̂ の核は 0（≥ 0 と合わせて K̂ − K₀ > 0） -/
 theorem khat_inj (x : (khat R).domain) (h : khat R x = 0) : (x : H) = 0 := by
-  obtain ⟨y, g, e⟩ := genP_spec x
-  rw [show y = 0 from (one_smul ℂ y).symm.trans (e.symm.trans h)] at g
+  obtain ⟨y, g, e⟩ := khat_spec R x
+  rw [show y = 0 from e.symm.trans h] at g
   exact gen_T_zero R g
 
 /-- k̂V(u) = e^{−u}V(u)k̂（生成子の形） -/
@@ -388,10 +402,9 @@ theorem gen_T_V {x y : H} (h : Gen R.T x y) (u : ℝ) : Gen R.T (R.V u x) (((rex
 /-- 種類：定理。V(u) は k̂ の定義域を保ち、k̂V(u)x = e^{−u}V(u)k̂x -/
 theorem khat_comm (u : ℝ) (x : (khat R).domain) :
     ∃ m : R.V u (x : H) ∈ (khat R).domain, khat R ⟨R.V u x, m⟩ = ((rexp (-u) : ℝ) : ℂ) • R.V u (khat R x) := by
-  obtain ⟨y, h, e⟩ := genP_spec x
+  obtain ⟨y, h, e⟩ := khat_spec R x
   have g := gen_T_V R h u
-  refine ⟨genP_mem g, ?_⟩
-  rw [show khat R x = y from e.trans (one_smul ℂ y)]
-  exact (genP_eq (c := 1) ⟨R.V u x, genP_mem g⟩ g).trans (one_smul ℂ _)
+  rw [e]
+  exact ⟨genP_mem g, khat_eq R g _⟩
 
 end CFT.PhysInner
