@@ -56,9 +56,13 @@ theorem rect_ds (L a h : ℝ) (p : ℝ × ℝ) : ds (rect L a h) p = (L : ℂ) �
   have k := line_ds ((rect_smooth L a h).differentiable (by norm_num)) s t
   constructor
   · have g : HasDerivAt (fun s : ℝ => L * s) L s := ((hasDerivAt_id' s).const_mul L).congr_deriv (mul_one L)
-    exact k.1.unique (g.ofReal_comp.add_const _)
+    have g2 : HasDerivAt (fun s : ℝ => ((L * s : ℝ) : ℂ) + ((a + h * t : ℝ) : ℂ) * Complex.I) (L : ℂ) s :=
+      g.ofReal_comp.add_const (((a + h * t : ℝ) : ℂ) * Complex.I)
+    exact k.1.unique g2
   · have g : HasDerivAt (fun t : ℝ => a + h * t) h t := (((hasDerivAt_id' t).const_mul h).congr_deriv (mul_one h)).const_add a
-    exact k.2.unique ((g.ofReal_comp.mul_const Complex.I).const_add _)
+    have g2 : HasDerivAt (fun t : ℝ => ((L * s : ℝ) : ℂ) + ((a + h * t : ℝ) : ℂ) * Complex.I) ((h : ℂ) * Complex.I) t :=
+      (g.ofReal_comp.mul_const Complex.I).const_add ((L * s : ℝ) : ℂ)
+    exact k.2.unique g2
 
 theorem rect_patch {L a h : ℝ} (hL : 0 < L) (ha : 0 < a) (hh : 0 < h) (k : a + h < π) : Patch (rect L a h) := by
   refine ⟨rect_smooth L a h, fun p hp => ?_, fun p _ => ?_⟩
@@ -92,11 +96,11 @@ noncomputable def box {Φ : ℝ × ℝ → ℂ} (H : Patch Φ) : Region Unit (Fi
   e := fun x => x.2
   v := fun x => x.2
   two := fun ε => Or.inl (by revert ε; decide)
-  glue := fun x y h k => absurd (Prod.ext rfl k) h
+  glue := fun x y h k => absurd (show x = y from Prod.ext rfl k) h
   vert := fun x y => ⟨fun h => by
       have : x = y := Prod.ext rfl h
       rw [this]
-      exact VRel.refl y, fun h => h.eq_of (v := fun x : Unit × Fin 4 => x.2) fun a c h1 h2 => absurd (Prod.ext rfl h2) h1⟩
+      exact VRel.refl y, fun h => VRel.eq_of (e := fun x : Unit × Fin 4 => x.2) (v := fun x : Unit × Fin 4 => x.2) (h := fun a c h1 h2 => absurd (show c = a from Prod.ext rfl h2) h1) h⟩
   vsurj := fun w => ⟨((), w), rfl⟩
   bd_inj := fun x y _ _ h => Prod.ext rfl h
   bd_next := fun x _ => ⟨nxt x, by generalize nxt x = y; revert y; decide, rfl⟩
@@ -170,7 +174,7 @@ noncomputable def band {L a h : ℝ} (hL : 0 < L) (ha : 0 < a) (hh : 0 < h) (k :
   Φ := bandΦ L a h
   patch := fun f => by
     fin_cases f
-    · exact rect_patch hL ha hh (by linarith)
+    · exact rect_patch (L := L) (a := a) (h := h) hL ha hh (by linarith)
     · exact rect_patch (a := a + h) hL (by linarith) hh k
   e := bandE
   v := bandV
@@ -211,16 +215,16 @@ noncomputable def band {L a h : ℝ} (hL : 0 < L) (ha : 0 < a) (hh : 0 < h) (k :
   vsurj := by decide
   bd_inj := band_inj
   bd_next := band_next
-  full := fun w h => by
+  full := fun w hw => by
     rw [Finset.sum_congr rfl fun x _ => band_corner L a h x, Finset.sum_const]
     have c : w = 0 ∨ w = 1 ∨ w = 2 := by revert w; decide
     rcases c with rfl | rfl | rfl
-    · exact absurd (by decide) (h (0, 0) (by decide))
+    · exact absurd (by decide) (hw (0, 0) (by decide))
     · have : (Finset.univ.filter fun x => bandV x = 1).card = 4 := by decide
       rw [this, nsmul_eq_mul]
       push_cast
       ring
-    · exact absurd (by decide) (h (1, 2) (by decide))
+    · exact absurd (by decide) (hw (1, 2) (by decide))
 
 theorem band_chi {L a h : ℝ} (hL : 0 < L) (ha : 0 < a) (hh : 0 < h) (k : a + h + h < π) : (band hL ha hh k).chi = 0 := by
   unfold Region.chi
@@ -276,3 +280,4 @@ theorem xiii4e_headline (D : Region F E V) {G l : ℝ} (hG : G ≠ 0) (hl : l �
     ring
 
 end CFT.NeckPatch
+

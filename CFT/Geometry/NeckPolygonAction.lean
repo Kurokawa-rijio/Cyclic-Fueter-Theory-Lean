@@ -58,11 +58,11 @@ def Region.EB : Finset E := Finset.univ.filter fun ε => (Finset.univ.filter fun
 def Region.VB : Finset V := (Finset.univ.filter fun x => (Finset.univ.filter fun z => D.e z = D.e x).card = 1).image D.v
 
 theorem Region.count (ε : E) : (Finset.univ.filter fun x => D.e x = ε).card = if ε ∈ D.EB then 1 else 2 := by
-  unfold Region.EB
-  rw [Finset.mem_filter]
-  split_ifs with h
-  · exact h.2
-  · exact (D.two ε).resolve_left fun k => h ⟨Finset.mem_univ _, k⟩
+  by_cases h : ε ∈ D.EB
+  · rw [if_pos h]
+    exact (Finset.mem_filter.1 h).2
+  · rw [if_neg h]
+    exact (D.two ε).resolve_left fun k => h (Finset.mem_filter.2 ⟨Finset.mem_univ _, k⟩)
 
 /-- 定理（中）：境界の辺と頂点は同じ数 -/
 theorem Region.closed : D.EB.card = D.VB.card := by
@@ -90,6 +90,7 @@ theorem Region.closed : D.EB.card = D.VB.card := by
 
 /-- 定理（重）：内側の辺では、曲率が打ち消す -/
 theorem Region.cancel (ε : E) (h : ε ∉ D.EB) : ∑ x ∈ Finset.univ.filter (fun x => D.e x = ε), sideK (D.Φ x.1) x.2 = 0 := by
+  classical
   have h2 := D.count ε
   rw [if_neg h] at h2
   obtain ⟨x, y, hxy, hs⟩ := Finset.card_eq_two.1 h2
