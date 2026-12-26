@@ -442,6 +442,7 @@ import CFT.Quantum.MagneticChargeThermo
 import CFT.Quantum.MagneticPhaseSelection
 import CFT.Quantum.MeronAction
 import CFT.Quantum.MeronFields
+import CFT.Quantum.MeronHeadline
 import CFT.Quantum.MeronLevels
 import CFT.Quantum.MeronModeCount
 import CFT.Quantum.MeronModeSum
@@ -8275,6 +8276,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.MeronFields.pw_weight
 #print axioms CFT.MeronFields.qq_independent
 #print axioms CFT.MeronFields.qq_prim
+#print axioms CFT.MeronHeadline.v7p_headline
 #print axioms CFT.MeronLevels.mem_Vk
 #print axioms CFT.MeronLevels.map_Vk
 #print axioms CFT.MeronLevels.f_Vk
@@ -8289,7 +8291,9 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.MeronLevels.jj_ad
 #print axioms CFT.MeronLevels.L1gen_comm
 #print axioms CFT.MeronLevels.s3_rel
+#print axioms CFT.MeronLevels.vector_functions_gen
 #print axioms CFT.MeronLevels.vector_functions
+#print axioms CFT.MeronLevels.scalar_functions_gen
 #print axioms CFT.MeronLevels.scalar_functions
 #print axioms CFT.MeronModeCount.idx_sum
 #print axioms CFT.MeronModeCount.lev_range
