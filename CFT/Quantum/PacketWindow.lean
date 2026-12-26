@@ -66,7 +66,7 @@ def Dd1 (L B : ℝ) : ℝ := 2 * L ^ 2 * (4 + Ku B)
 /-- 定理（重・主）：密度 -/
 theorem dens_win (hε : 0 < ε) (h1 : ε ≤ 1) (hR : 0 < R) (h2 : ε ≤ (R / 2) ^ 2) (ho : Orb R B c P) {S : Eig ε ι} {s : Finset ι} {α β : ι → ℝ}
     (g : Good ε B (c 0) (P 0) S s α β) (hm : Pos M L m) (z : ∀ q : ℝ × ℝ, q.1 ≤ 0 → m q = 0) :
-    ‖(∫ q, (starRingEnd ℂ) (psiT R S s α β q) * ((m q : ℂ) * psiT R S s α β q)) - kap R S s α β * ∫ η, mo R m c (fun _ => 1) η ∂nu0‖
+    Integrable (fun q => (starRingEnd ℂ) (psiT R S s α β q) * ((m q : ℂ) * psiT R S s α β q)) ∧ ‖(∫ q, (starRingEnd ℂ) (psiT R S s α β q) * ((m q : ℂ) * psiT R S s α β q)) - kap R S s α β * ∫ η, mo R m c (fun _ => 1) η ∂nu0‖
       ≤ Co R (Dd1 L B) (M * 1) (4 * M ^ 2 / R ^ 4) * √(√ε) ^ 3 := by
   have M0 : 0 ≤ M := (abs_nonneg _).trans (hm.bd 0)
   obtain ⟨A, h⟩ := psi_cf hε hR.le S s α β
@@ -105,7 +105,7 @@ def Dd2 (R M L B : ℝ) : ℝ := 2 * M ^ 2 * 4 + 4 * R ^ 2 * L ^ 2 * (4 + Ku B)
 /-- 定理（重・主）：Klein–Gordon の流れ -/
 theorem cur_win (hε : 0 < ε) (h1 : ε ≤ 1) (hR : 0 < R) (h2 : 2 * ε ≤ (R / 2) ^ 2) (ho : Orb R B c P) {S : Eig ε ι} {s : Finset ι} {α β : ι → ℝ}
     (g : Good ε B (c 0) (P 0) S s α β) (hm : Pos M L m) (z : ∀ q : ℝ × ℝ, q.1 ≤ 0 → m q = 0) :
-    ‖(∫ q, (starRingEnd ℂ) (psiT R S s α β q) * ((m q : ℂ) * (-I * ε * psiTx R S s α β q))) - kap R S s α β * ∫ η, mo R m c (fun η => -(R * Real.sin η)) η ∂nu0‖
+    Integrable (fun q => (starRingEnd ℂ) (psiT R S s α β q) * ((m q : ℂ) * (-I * ε * psiTx R S s α β q))) ∧ ‖(∫ q, (starRingEnd ℂ) (psiT R S s α β q) * ((m q : ℂ) * (-I * ε * psiTx R S s α β q))) - kap R S s α β * ∫ η, mo R m c (fun η => -(R * Real.sin η)) η ∂nu0‖
       ≤ Co R (Dd2 R M L B) (M * R) (128 * M ^ 2 / R ^ 2) * √(√ε) ^ 3 := by
   have M0 : 0 ≤ M := (abs_nonneg _).trans (hm.bd 0)
   have h2' : ε ≤ (R / 2) ^ 2 := by linarith

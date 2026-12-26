@@ -69,7 +69,7 @@ theorem obs_est (hε : 0 < ε) (h1 : ε ≤ 1) (hR : 0 < R) (h2 : ε ≤ (R / 2)
     (hD : ∀ η, |η| ≤ Real.pi → ∫ q, ‖Φ η q - β' η * psi R S s α β η q‖ ^ 2 ≤ Dc * ε) (zΦ : ∀ η (q : ℝ × ℝ), q.1 ≤ 0 → Φ η q = 0)
     {T Tr : ℝ × ℝ → ℂ} {G' : ℝ × ℝ → ℝ} (eT : ∀ q, T q = sup nu0 Φ q + Tr q) (mt : StronglyMeasurable Tr) (zr : ∀ q : ℝ × ℝ, q.1 ≤ 0 → Tr q = 0)
     (iG' : Integrable G') (g0' : ∀ q, 0 ≤ G' q) (hr' : ∀ q : ℝ × ℝ, 0 < q.1 → ‖Tr q‖ ^ 2 ≤ G' q) (hI : ∫ q, G' q ≤ I0 * ε ^ 2) (I00 : 0 ≤ I0) :
-    ‖(∫ q, (starRingEnd ℂ) (psiT R S s α β q) * T q) - kap R S s α β * ∫ η, β' η ∂nu0‖ ≤ Co R Dc M I0 * √(√ε) ^ 3 := by
+    Integrable (fun q => (starRingEnd ℂ) (psiT R S s α β q) * T q) ∧ ‖(∫ q, (starRingEnd ℂ) (psiT R S s α β q) * T q) - kap R S s α β * ∫ η, β' η ∂nu0‖ ≤ Co R Dc M I0 * √(√ε) ^ 3 := by
   have M0 : 0 ≤ M := (norm_nonneg _).trans (bβ 0)
   have a1 := expect hε hR h h' hs mβ bβ zβ hD
   -- 重ね合わせの大きさ
@@ -97,7 +97,7 @@ theorem obs_est (hε : 0 < ε) (h1 : ε ≤ 1) (hR : 0 < R) (h2 : ε ≤ (R / 2)
       rw [sub_neg_eq_add, sub_add_cancel, norm_neg] at this
       linarith [t1 q]
     · rw [integral_add (iD.const_mul 2) (iψ.const_mul _), integral_mul_left, integral_mul_left]
-      have := mul_le_mul_of_nonneg_left (psi_one (R := R) hε hs η) (by positivity : 0 ≤ 2 * M ^ 2)
+      have := mul_le_mul_of_nonneg_left (psi_one (R := R) (S := S) hε hs η) (by positivity : 0 ≤ 2 * M ^ 2)
       linarith [hD η hη]
   obtain ⟨t0, n1⟩ := sup_sq h' nQ
   have n0 := sup_norm hε hR h hs
@@ -111,11 +111,11 @@ theorem obs_est (hε : 0 < ε) (h1 : ε ≤ 1) (hR : 0 < R) (h2 : ε ≤ (R / 2)
   have z0 : ∀ q : ℝ × ℝ, q.1 ≤ 0 → sup nu0 Φ q = 0 := fun q hq => by
     unfold sup
     simp only [zΦ _ q hq, integral_zero]
-  have a2 := obs_diff hε h1 (psiT_split S s α β) eT s0 t0 (psir_meas hε hR S s α β h1') mt z0 zr iG iG' (halfr_nn S s α β) g0' hr hr'
+  obtain ⟨iF, a2⟩ := obs_diff hε h1 (psiT_split S s α β) eT s0 t0 (psir_meas hε hR S s α β h1') mt z0 zr iG iG' (halfr_nn S s α β) g0' hr hr'
   -- 大きさ
   have tri := (norm_sub_le_norm_sub_add_norm_sub (∫ q, (starRingEnd ℂ) (psiT R S s α β q) * T q) (∫ q, (starRingEnd ℂ) (sup nu0 (psi R S s α β) q) * sup nu0 Φ q)
     (kap R S s α β * ∫ η, β' η ∂nu0)).trans (add_le_add a2 a1)
-  refine tri.trans ?_
+  refine ⟨iF, tri.trans ?_⟩
   set t := √ε with ht
   set u := √t with hu
   have t0' : 0 < t := Real.sqrt_pos.2 hε
@@ -167,4 +167,3 @@ theorem obs_est (hε : 0 < ε) (h1 : ε ≤ 1) (hR : 0 < R) (h2 : ε ≤ (R / 2)
   ring
 
 end CFT.WavePacket
-
