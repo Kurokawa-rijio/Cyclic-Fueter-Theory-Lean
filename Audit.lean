@@ -8323,6 +8323,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.MeronLevels.jj_ad
 #print axioms CFT.MeronLevels.L1gen_comm
 #print axioms CFT.MeronLevels.s3_rel
+#print axioms CFT.MeronLevels.s3_comm
+#print axioms CFT.MeronLevels.s3_act
+#print axioms CFT.MeronLevels.eig_of_act
+#print axioms CFT.MeronLevels.jj_act
 #print axioms CFT.MeronLevels.vector_functions_gen
 #print axioms CFT.MeronLevels.vector_functions
 #print axioms CFT.MeronLevels.scalar_functions_gen

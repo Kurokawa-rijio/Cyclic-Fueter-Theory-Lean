@@ -71,7 +71,7 @@ theorem X_Vk (hm : m ≤ k) (a : Fin 3) : ∀ v ∈ Vk k m, XF a v ∈ Vk k m :=
 /-- 座標 ι（定義）：c ↦ Σ c_i f^i q_m -/
 noncomputable def iota (k m : ℕ) : (Fin (k + 1) → ℂ) →ₗ[ℂ] F := Fintype.linearCombination ℂ ℂ fun i : Fin (k + 1) => (fF ^ (i : ℕ)) (qq k m)
 
-theorem iota_apply (c : Fin (k + 1) → ℂ) : iota k m c = ∑ i, c i • (fF ^ (i : ℕ)) (qq k m) := Fintype.linearCombination_apply _ _ _ _
+theorem iota_apply (c : Fin (k + 1) → ℂ) : iota k m c = ∑ i, c i • (fF ^ (i : ℕ)) (qq k m) := Fintype.linearCombination_apply _ _ _
 
 theorem iota_mem {x : F} : x ∈ Vk k m ↔ ∃ c, iota k m c = x := by
   simp only [iota_apply]; exact mem_span_range_iff_exists_fun ℂ
@@ -207,39 +207,50 @@ theorem s3_rel : Su2 s3.X1 s3.X2 s3.X3 ∧ Su2 (s3.br s3.e1 : Module.End ℂ Nf)
 /-- 固有値（定義） -/
 noncomputable def ev (k n : ℕ) : ℂ := (k : ℂ) * (k + 2) / 2 + (n : ℂ) * (n + 2) / 2 - 2
 
+/-- 補題（中）：X_a は定数の切断との括弧と可換 -/
+theorem s3_comm (a : Fin 3) (x : Nf) (hx : (XF a).compLeft (Fin 3) x = 0) (u : Nf) : (XF a).compLeft (Fin 3) (brN x u) = brN x ((XF a).compLeft (Fin 3) u) := by
+  rw [s3_rel.2.2 a x u, hx, map_zero, LinearMap.zero_apply, zero_add]
+
+/-- 補題（中）：4L₁ の行列の作用 -/
+theorem s3_act (a1 a2 a3 : Nf) : act (L1gen s3.X1 s3.X2 s3.X3 (s3.br s3.e1) (s3.br s3.e2) (s3.br s3.e3)) ![a1, a2, a3]
+    = (4 : ℂ) • ![s3.l1 a1 a2 a3, s3.l2 a1 a2 a3, s3.l3 a1 a2 a3] := by
+  have c := s3.const
+  exact (s3.operators a1 a2 a3).2 s3_rel.1 s3_rel.2.1 (s3_comm 0 _ c.2.1) (s3_comm 1 _ c.2.2.2.1) (s3_comm 1 _ c.2.2.2.2.2.1)
+    (s3_comm 2 _ c.2.2.2.2.2.2.2.1) (s3_comm 2 _ c.2.2.2.2.2.2.1) (s3_comm 0 _ c.2.2.1)
+
+/-- 補題（中）：4L₁ の固有ベクトルなら L₁ の固有ベクトル -/
+theorem eig_of_act {a1 a2 a3 : Nf} {r : ℂ} (h : act (L1gen s3.X1 s3.X2 s3.X3 (s3.br s3.e1) (s3.br s3.e2) (s3.br s3.e3)) ![a1, a2, a3] = (4 * r) • ![a1, a2, a3]) :
+    s3.l1 a1 a2 a3 = r • a1 ∧ s3.l2 a1 a2 a3 = r • a2 ∧ s3.l3 a1 a2 a3 = r • a3 := by
+  rw [s3_act, mul_smul] at h
+  have h' : ![s3.l1 a1 a2 a3, s3.l2 a1 a2 a3, s3.l3 a1 a2 a3] = r • ![a1, a2, a3] := smul_right_injective _ (by norm_num : (4 : ℂ) ≠ 0) h
+  exact ⟨congrFun h' 0, congrFun h' 1, congrFun h' 2⟩
+
+/-- 補題（中）：埋め込みは 4L₁ と両立する -/
+theorem jj_act (ι : V →ₗ[ℂ] F) {Y : Fin 3 → Module.End ℂ V} (hY : ∀ a (v : V), ι (Y a v) = XF a (ι v)) (f : Fin 3 → V ⊗[ℂ] T3) :
+    act (L1gen s3.X1 s3.X2 s3.X3 (s3.br s3.e1) (s3.br s3.e2) (s3.br s3.e3)) (fun d => jj ι (f d)) = fun d => jj ι (act (L1mat (Y 0) (Y 1) (Y 2)) f d) := by
+  funext d
+  have cm : ∀ d c (z : V ⊗[ℂ] T3), jj ι (L1mat (Y 0) (Y 1) (Y 2) d c z)
+      = L1gen s3.X1 s3.X2 s3.X3 (s3.br s3.e1) (s3.br s3.e2) (s3.br s3.e3) d c (jj ι z) := fun d c z =>
+    L1gen_comm (jj ι) (jj_X ι _ 0 (hY 0)) (jj_X ι _ 1 (hY 1)) (jj_X ι _ 2 (hY 2)) (fun z => (jj_ad ι z).1) (fun z => (jj_ad ι z).2.1) (fun z => (jj_ad ι z).2.2) d c z
+  rw [act_apply, act_apply, map_add, map_add, cm, cm, cm]
+
 /-- 補題（重）：V が X_a で不変な水準 k の空間のとき、L₁ の固有関数 -/
-theorem vector_functions_gen {ι : V →ₗ[ℂ] F} (hι : Function.Injective ι) {Y : Fin 3 → Module.End ℂ V} (hY : ∀ a (v : V), ι (Y a v) = XF a (ι v)) (H : Level (Y 0) (Y 1) (Y 2) k) : ∃ b : Idx k bv → Fin 3 → Nf, LinearIndependent ℂ b ∧ ∀ j,
+theorem vector_functions_gen {ι : V →ₗ[ℂ] F} (hι : Function.Injective ι) {Y : Fin 3 → Module.End ℂ V} (hY : ∀ a (v : V), ι (Y a v) = XF a (ι v))
+    (H : Level (Y 0) (Y 1) (Y 2) k) : ∃ b : Idx k bv → Fin 3 → Nf, LinearIndependent ℂ b ∧ ∀ j,
     s3.l1 (b j 0) (b j 1) (b j 2) = ev k (wt k bv j) • b j 0 ∧ s3.l2 (b j 0) (b j 1) (b j 2) = ev k (wt k bv j) • b j 1 ∧
     s3.l3 (b j 0) (b j 1) (b j 2) = ev k (wt k bv j) • b j 2 := by
   obtain ⟨B, hB⟩ := vector_spectrum H
-  obtain ⟨hX, hA, hd⟩ := s3_rel
-  obtain ⟨c11, c12, c13, c21, c22, c23, c31, c32, c33⟩ := s3.const
-  let J : (Fin 3 → V ⊗[ℂ] T3) →ₗ[ℂ] (Fin 3 → Nf) := (jj ι).compLeft (Fin 3)
-  have hJ : Function.Injective J := fun f g e => funext fun i => jj_inj _ hι (congrFun e i)
-  refine ⟨fun j => J (B j), B.linearIndependent.map' J (LinearMap.ker_eq_bot.mpr hJ), fun j => ?_⟩
-  have key := (s3.operators (J (B j) 0) (J (B j) 1) (J (B j) 2)).2 hX hA
-    (fun u => by have := hd 0 s3.e2 u; rw [show (XF 0).compLeft (Fin 3) s3.e2 = 0 from c12, map_zero, LinearMap.zero_apply, zero_add] at this; exact this)
-    (fun u => by have := hd 1 s3.e1 u; rw [show (XF 1).compLeft (Fin 3) s3.e1 = 0 from c21, map_zero, LinearMap.zero_apply, zero_add] at this; exact this)
-    (fun u => by have := hd 1 s3.e3 u; rw [show (XF 1).compLeft (Fin 3) s3.e3 = 0 from c23, map_zero, LinearMap.zero_apply, zero_add] at this; exact this)
-    (fun u => by have := hd 2 s3.e2 u; rw [show (XF 2).compLeft (Fin 3) s3.e2 = 0 from c32, map_zero, LinearMap.zero_apply, zero_add] at this; exact this)
-    (fun u => by have := hd 2 s3.e1 u; rw [show (XF 2).compLeft (Fin 3) s3.e1 = 0 from c31, map_zero, LinearMap.zero_apply, zero_add] at this; exact this)
-    (fun u => by have := hd 0 s3.e3 u; rw [show (XF 0).compLeft (Fin 3) s3.e3 = 0 from c13, map_zero, LinearMap.zero_apply, zero_add] at this; exact this)
-  have cm : ∀ d c (z : V ⊗[ℂ] T3), jj _ (L1mat (Y 0) (Y 1) (Y 2) d c z)
-      = L1gen s3.X1 s3.X2 s3.X3 (s3.br s3.e1) (s3.br s3.e2) (s3.br s3.e3) d c (jj _ z) := fun d c z =>
-    L1gen_comm (jj _) (jj_X _ _ 0 (hY 0)) (jj_X _ _ 1 (hY 1)) (jj_X _ _ 2 (hY 2)) (fun z => (jj_ad _ z).1) (fun z => (jj_ad _ z).2.1) (fun z => (jj_ad _ z).2.2) d c z
+  have hJ : Function.Injective ((jj ι).compLeft (Fin 3)) := fun f g e => funext fun i => jj_inj ι hι (congrFun e i)
+  refine ⟨fun j d => jj ι (B j d), B.linearIndependent.map' ((jj ι).compLeft (Fin 3)) (LinearMap.ker_eq_bot.mpr hJ), fun j => ?_⟩
   have h4 := hB j
   rw [L1, LinearMap.smul_apply] at h4
   have h5 : act (L1mat (Y 0) (Y 1) (Y 2)) (B j) = (4 * ev k (wt k bv j)) • B j := by
     rw [mul_smul, show ev k (wt k bv j) • B j = _ from h4.symm, smul_smul]; norm_num
-  have fin : ∀ d, ((4 : ℂ) • ![s3.l1 (J (B j) 0) (J (B j) 1) (J (B j) 2), s3.l2 (J (B j) 0) (J (B j) 1) (J (B j) 2),
-      s3.l3 (J (B j) 0) (J (B j) 1) (J (B j) 2)]) d = (4 * ev k (wt k bv j)) • J (B j) d := fun d => by
-    rw [← key, act_apply]
-    have h6 := congrArg (jj ι) (congrFun h5 d)
-    rw [act_apply, map_add, map_add, cm, cm, cm, Pi.smul_apply, _root_.map_smul] at h6
-    exact h6
-  have can : ∀ (x y : Nf) (r : ℂ), (4 : ℂ) • x = (4 * r) • y → x = r • y := fun x y r h => by
-    rw [mul_smul] at h; exact smul_right_injective _ (by norm_num : (4 : ℂ) ≠ 0) h
-  exact ⟨can _ _ _ (fin 0), can _ _ _ (fin 1), can _ _ _ (fin 2)⟩
+  refine eig_of_act ?_
+  have e : ![jj ι (B j 0), jj ι (B j 1), jj ι (B j 2)] = fun d => jj ι (B j d) := by funext d; fin_cases d <;> rfl
+  rw [e, jj_act ι hY, h5]
+  funext d
+  rw [Pi.smul_apply, _root_.map_smul, Pi.smul_apply]
 
 /-- 定理（重・主）：実際の固有関数。水準 k と m ≤ k（右の重複 k + 1 個）ごとに、su(2) 値のなめらかな関数の三つ組の独立な族で、
     Yang–Mills の作用の二次の変分の作用素 L₁ の固有関数になるものがある（固有値 ½k(k+2) + ½n(n+2) − 2） -/
@@ -252,20 +263,20 @@ theorem vector_functions (hm : m ≤ k) : ∃ b : Idx k bv → Fin 3 → Nf, Lin
 theorem scalar_functions_gen {ι : V →ₗ[ℂ] F} (hι : Function.Injective ι) {Y : Fin 3 → Module.End ℂ V} (hY : ∀ a (v : V), ι (Y a v) = XF a (ι v)) (H : Level (Y 0) (Y 1) (Y 2) k) : ∃ b : Idx k (fun _ : Unit => 2) → Nf, LinearIndependent ℂ b ∧ ∀ j,
     s3.l0 (b j) = ev k (wt k (fun _ : Unit => 2) j) • b j := by
   obtain ⟨B, hB⟩ := scalar_spectrum H
-  refine ⟨fun j => jj _ (B j), B.linearIndependent.map' _ (LinearMap.ker_eq_bot.mpr (jj_inj _ hι)), fun j => ?_⟩
+  refine ⟨fun j => jj ι (B j), B.linearIndependent.map' _ (LinearMap.ker_eq_bot.mpr (jj_inj ι hι)), fun j => ?_⟩
   have h := congrArg (jj ι) (hB j)
-  have e1 : ∀ z, jj ι (E2 (Y 0) ad1 z) = (2 * s3.X1 + s3.br s3.e1) (jj _ z) := fun z => by
-    have t : (2 * s3.X1 : Module.End ℂ Nf) (jj _ z) = (2 : ℂ) • s3.X1 (jj _ z) := two_end _
-    rw [E2_apply, map_add, _root_.map_smul, jj_X _ _ _ (hY _), (jj_ad _ z).1, LinearMap.add_apply, t]; rfl
-  have e2 : ∀ z, jj ι (E2 (Y 1) ad2 z) = (2 * s3.X2 + s3.br s3.e2) (jj _ z) := fun z => by
-    have t : (2 * s3.X2 : Module.End ℂ Nf) (jj _ z) = (2 : ℂ) • s3.X2 (jj _ z) := two_end _
-    rw [E2_apply, map_add, _root_.map_smul, jj_X _ _ _ (hY _), (jj_ad _ z).2.1, LinearMap.add_apply, t]; rfl
-  have e3 : ∀ z, jj ι (E2 (Y 2) ad3 z) = (2 * s3.X3 + s3.br s3.e3) (jj _ z) := fun z => by
-    have t : (2 * s3.X3 : Module.End ℂ Nf) (jj _ z) = (2 : ℂ) • s3.X3 (jj _ z) := two_end _
-    rw [E2_apply, map_add, _root_.map_smul, jj_X _ _ _ (hY _), (jj_ad _ z).2.2, LinearMap.add_apply, t]; rfl
+  have e1 : ∀ z, jj ι (E2 (Y 0) ad1 z) = (2 * s3.X1 + s3.br s3.e1) (jj ι z) := fun z => by
+    have t : (2 * s3.X1 : Module.End ℂ Nf) (jj ι z) = (2 : ℂ) • s3.X1 (jj ι z) := two_end _
+    rw [E2_apply, map_add, _root_.map_smul, jj_X ι _ _ (hY _), (jj_ad ι z).1, LinearMap.add_apply, t]; rfl
+  have e2 : ∀ z, jj ι (E2 (Y 1) ad2 z) = (2 * s3.X2 + s3.br s3.e2) (jj ι z) := fun z => by
+    have t : (2 * s3.X2 : Module.End ℂ Nf) (jj ι z) = (2 : ℂ) • s3.X2 (jj ι z) := two_end _
+    rw [E2_apply, map_add, _root_.map_smul, jj_X ι _ _ (hY _), (jj_ad ι z).2.1, LinearMap.add_apply, t]; rfl
+  have e3 : ∀ z, jj ι (E2 (Y 2) ad3 z) = (2 * s3.X3 + s3.br s3.e3) (jj ι z) := fun z => by
+    have t : (2 * s3.X3 : Module.End ℂ Nf) (jj ι z) = (2 : ℂ) • s3.X3 (jj ι z) := two_end _
+    rw [E2_apply, map_add, _root_.map_smul, jj_X ι _ _ (hY _), (jj_ad ι z).2.2, LinearMap.add_apply, t]; rfl
   simp only [L0, LinearMap.smul_apply, LinearMap.add_apply, LinearMap.mul_apply, _root_.map_smul, map_add, e1, e2, e3] at h
-  have h0 := (s3.operators (jj _ (B j)) 0 0).1 (jj _ (B j))
-  have h7 : s3.l0 (jj _ (B j)) = (1 / 4 : ℂ) • ((4 : ℂ) • s3.l0 (jj _ (B j))) := by rw [smul_smul]; norm_num
+  have h0 := (s3.operators (jj ι (B j)) 0 0).1 (jj ι (B j))
+  have h7 : s3.l0 (jj ι (B j)) = (1 / 4 : ℂ) • ((4 : ℂ) • s3.l0 (jj ι (B j))) := by rw [smul_smul]; norm_num
   rw [h7, h0, smul_neg, ← neg_smul]
   exact h
 
