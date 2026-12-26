@@ -482,6 +482,7 @@ import CFT.Quantum.NeckKillingFields
 import CFT.Quantum.NeckKillingSigns
 import CFT.Quantum.NeckLinearModes
 import CFT.Quantum.NeckModeEnergy
+import CFT.Quantum.NeckModes
 import CFT.Quantum.NeckOpticsRays
 import CFT.Quantum.NeckQuantumStress
 import CFT.Quantum.NeckSpinConnection
@@ -8828,6 +8829,37 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.HiggsConf.no_exponential_mode
 #print axioms CFT.HiggsConf.standing_wave
 #print axioms CFT.HiggsConf.planck_threshold
+#print axioms CFT.NeckModes.s_pos
+#print axioms CFT.NeckModes.s_sq
+#print axioms CFT.NeckModes.s_lt
+#print axioms CFT.NeckModes.u_ge
+#print axioms CFT.NeckModes.u_pos
+#print axioms CFT.NeckModes.u_deriv
+#print axioms CFT.NeckModes.ui_deriv
+#print axioms CFT.NeckModes.log_deriv
+#print axioms CFT.NeckModes.log_tendsto
+#print axioms CFT.NeckModes.ui_integrable
+#print axioms CFT.NeckModes.Q_zero
+#print axioms CFT.NeckModes.r_facts
+#print axioms CFT.NeckModes.ui_le
+#print axioms CFT.NeckModes.pow_le
+#print axioms CFT.NeckModes.u_cont
+#print axioms CFT.NeckModes.pow_integrable
+#print axioms CFT.NeckModes.Q_nonneg
+#print axioms CFT.NeckModes.Q_le
+#print axioms CFT.NeckModes.parts_deriv
+#print axioms CFT.NeckModes.parts_tendsto
+#print axioms CFT.NeckModes.Q_rec
+#print axioms CFT.NeckModes.Q_one
+#print axioms CFT.NeckModes.decay
+#print axioms CFT.NeckModes.decay1
+#print axioms CFT.NeckModes.partial1
+#print axioms CFT.NeckModes.partial2
+#print axioms CFT.NeckModes.sum1
+#print axioms CFT.NeckModes.sum2
+#print axioms CFT.NeckModes.Q_deriv
+#print axioms CFT.NeckModes.Q_ode
+#print axioms CFT.NeckModes.Q_log
 #print axioms CFT.NeckOptics.boxR_eq
 #print axioms CFT.NeckOptics.dT_dZ
 #print axioms CFT.NeckOptics.wave_solves
