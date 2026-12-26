@@ -446,6 +446,7 @@ import CFT.Quantum.FRWCurvature
 import CFT.Quantum.FRWQuantumStress
 import CFT.Quantum.FermionDiracSpectrum
 import CFT.Quantum.FermionTorsionAnomaly
+import CFT.Quantum.FiniteWave
 import CFT.Quantum.FischerHarmonicDimension
 import CFT.Quantum.FockCompletion
 import CFT.Quantum.FoldyWouthuysenExact

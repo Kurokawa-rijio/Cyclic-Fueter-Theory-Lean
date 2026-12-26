@@ -449,6 +449,7 @@ import CFT.Quantum.FRWCurvature
 import CFT.Quantum.FRWQuantumStress
 import CFT.Quantum.FermionDiracSpectrum
 import CFT.Quantum.FermionTorsionAnomaly
+import CFT.Quantum.FiniteWave
 import CFT.Quantum.FischerHarmonicDimension
 import CFT.Quantum.FockCompletion
 import CFT.Quantum.FoldyWouthuysenExact
@@ -8160,6 +8161,15 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.FermionTA.center_path
 #print axioms CFT.FermionTA.parity_shift
 #print axioms CFT.FermionTA.no_physical_state
+#print axioms CFT.ModEnergy.cA_deriv
+#print axioms CFT.ModEnergy.cB_deriv
+#print axioms CFT.ModEnergy.cb_df
+#print axioms CFT.ModEnergy.cb_dt
+#print axioms CFT.ModEnergy.finite_wave
+#print axioms CFT.ModEnergy.cA_le
+#print axioms CFT.ModEnergy.cB_le
+#print axioms CFT.ModEnergy.cb_le
+#print axioms CFT.ModEnergy.finite_small
 #print axioms CFT.Fischer.pderiv_rSq
 #print axioms CFT.Fischer.lap_rSq_mul
 #print axioms CFT.Fischer.lap_rSq_mul_homogeneous
