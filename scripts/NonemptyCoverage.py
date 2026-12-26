@@ -84,7 +84,7 @@ extra = {t: v for t, v in extra.items() if t not in allt}
 no = sorted(t for t in extra if t not in ex)
 part2 = sorted(t for t in extra if t in ex and all(k != "hyp%" for _, k, _ in ex[t]))
 out += ["", "## 本文か索引（`CFT/Index.lean`）にだけ名前が出る定理", "",
-        f"{len(extra)} 本のうち、例の証明があるもの {len(extra) - len(no)}。ないものは、差し替えた旧い定理、仮定が両立しないか首にあてはまらない旧い部品、別の定理に置き換わった旧い組立て（XV.26 の周期解の枝は、例があるかを調べていない）：", ""]
+        f"{len(extra)} 本のうち、例の証明があるもの {len(extra) - len(no)}。ないものは、差し替えた旧い定理、仮定が両立しないか首にあてはまらない旧い部品、別の定理に置き換わった旧い組立て（XV.26 の周期解の枝は、例があるかを調べていない。II.5 の `c2_not_nonneg` は、実の点をもつ C2 枠があるか不明）：", ""]
 out += [f"- `{t}`（{'、'.join(sorted(set(extra[t])))}）" for t in no]
 out += ["", "仮定を一つだけ外した残りについて示したもの：", ""]
 out += [f"- `{t}`：{ex[t][0][2]} 番を外した。例 `{ex[t][0][0]}`" for t in part2]

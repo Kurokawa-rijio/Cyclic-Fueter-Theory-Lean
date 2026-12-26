@@ -7,7 +7,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 C2 枠の例は複素数のもの（R = ℂ、e_k = 0、w² = w − 1、λ = (−2w, 2w − 2, 2)）。
 この点では α = β = γ = 0、η ≠ 0 で、係数行列の階数は 12、f = 0、E = 0 が 21 本の式の解である。
-実の点をもつ C2 枠の例ではない（あるかどうかは未解決）。
+実の点をもつ C2 枠の例ではない（あるかどうかは、ここでは未解決）。
 -/
 
 namespace CFT.NonemptyII5

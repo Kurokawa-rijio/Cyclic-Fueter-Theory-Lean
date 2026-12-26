@@ -573,6 +573,7 @@ import CFT.Quantum.PacketExpect
 import CFT.Quantum.PacketFamily
 import CFT.Quantum.PacketGauss
 import CFT.Quantum.PacketKappa
+import CFT.Quantum.PacketMain
 import CFT.Quantum.PacketOperator
 import CFT.Quantum.PacketOverlap
 import CFT.Quantum.PacketPosition
@@ -5248,6 +5249,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Index.V_7N_backreaction
 #print axioms CFT.Index.VII_4_expansion
 #print axioms CFT.Index.VII_4_local_min
+#print axioms CFT.Index.II_5_headline
 #print axioms CFT.BridgeQ.bridgeQ_conserved
 #print axioms CFT.BridgeQ.cap_Q_zero
 #print axioms CFT.BridgeQ.neck_Q
@@ -9952,6 +9954,15 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.WavePacket.kap_real
 #print axioms CFT.WavePacket.KH_pos
 #print axioms CFT.WavePacket.kap_lower
+#print axioms CFT.WavePacket.bh_le
+#print axioms CFT.WavePacket.Orb.cont
+#print axioms CFT.WavePacket.bo_meas
+#print axioms CFT.WavePacket.hset
+#print axioms CFT.WavePacket.bo'_le
+#print axioms CFT.WavePacket.bo'_eq
+#print axioms CFT.WavePacket.CF.mono
+#print axioms CFT.WavePacket.Ku_nn
+#print axioms CFT.WavePacket.main_est
 #print axioms CFT.WavePacket.Box_abs
 #print axioms CFT.WavePacket.ker_cont
 #print axioms CFT.WavePacket.Loc.sh_le

@@ -53,7 +53,7 @@ theorem kap_lower (hε : 0 < ε) (hR : 0 < R) {c0 P0 : ℝ} (hE : P0 ^ 2 + V c0 
     have e2 : Dk R B * (R ^ 2 / (2 * ε)) = KH B * ε / (4 * ε ^ 2) := by unfold Dk; field_simp; ring
     rw [e, e2]
     exact div_le_div_of_nonneg_right sp (by positivity)
-  have h := kappa_lower hk s (w := fun i => α i ^ 2 + β i ^ 2) (δ := fun i => (S.E i - R ^ 2) / (2 * ε)) (fun i _ => by positivity) g.ge g.le1
+  have h := kappa_lower (D := Dk R B) hk s (w := fun i => α i ^ 2 + β i ^ 2) (δ := fun i => (S.E i - R ^ 2) / (2 * ε)) (fun i _ => by positivity) g.ge g.le1
     (div_nonneg (KH_pos B).le (by positivity) : 0 ≤ Dk R B) hD
   rw [kap_eq]
   refine le_trans ?_ h
