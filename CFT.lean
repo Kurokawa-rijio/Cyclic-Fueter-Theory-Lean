@@ -526,6 +526,8 @@ import CFT.Quantum.MagneticChargeThermo
 import CFT.Quantum.MagneticPhaseSelection
 import CFT.Quantum.MeasureCut
 import CFT.Quantum.MeasureLimit
+import CFT.Quantum.MeasurePositive
+import CFT.Quantum.MeasureSupport
 import CFT.Quantum.MeasureSymbol
 import CFT.Quantum.MeronAction
 import CFT.Quantum.MeronFields
