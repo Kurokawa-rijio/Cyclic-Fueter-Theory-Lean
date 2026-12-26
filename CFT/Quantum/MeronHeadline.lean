@@ -18,7 +18,7 @@ import CFT.Quantum.MeronModeCount
 
 open Real Filter Topology
 
-namespace CFT.MeronHeadline
+namespace CFT.MeronHeadline -- 再
 
 open CFT.MeronModeCount CFT.ScalarTraceAnomaly CFT.ConformalTrace
 

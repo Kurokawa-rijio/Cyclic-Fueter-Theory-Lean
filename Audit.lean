@@ -4706,6 +4706,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Index.V_7_headline
 #print axioms CFT.Index.V_7_curvature
 #print axioms CFT.Index.VI_6_headline
+#print axioms CFT.Index.V_7p_headline
+#print axioms CFT.Index.V_7p_lag_expand
 #print axioms CFT.BridgeQ.bridgeQ_conserved
 #print axioms CFT.BridgeQ.cap_Q_zero
 #print axioms CFT.BridgeQ.neck_Q
@@ -18145,6 +18147,17 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonemptyV7p.nv_v7p_headline
 #print axioms CFT.NonemptyV7p.nv_total_conserved_at
 #print axioms CFT.NonemptyV7p.nv_cap_conserved
+#print axioms CFT.NonemptyV7p.ad_q
+#print axioms CFT.NonemptyV7p.nv_vector_operator
+#print axioms CFT.NonemptyV7p.nv_operators
+#print axioms CFT.NonemptyV7p.nv_decomposition
+#print axioms CFT.NonemptyV7p.nv_idx_sum
+#print axioms CFT.NonemptyV7p.nv_running_coupling
+#print axioms CFT.NonemptyV7p.nv_total_conserved
+#print axioms CFT.NonemptyV7p.nv_cap_X
+#print axioms CFT.NonemptyV7p.nv_cap_backreaction_ratio
+#print axioms CFT.NonemptyV7p.nv_beta_density_running
+#print axioms CFT.NonemptyV7p.nv_cap_ratio_grows
 #print axioms CFT.NonemptyVI6.id_ne
 #print axioms CFT.NonemptyVI6.zero_ae
 #print axioms CFT.NonemptyVI6.exPhysModel

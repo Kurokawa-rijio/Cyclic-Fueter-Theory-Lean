@@ -1,3 +1,4 @@
+import CFT.Quantum.MeronHeadline
 import CFT.Quantum.CapStressHeadline
 /-
   命題群 α の索引:各項目を「運動学(ダンベルの部品と量)・作用・力学」の形で並べ、代表の Lean 定理への
@@ -587,22 +588,22 @@ alias V_7_a4_meron := CFT.AlphaV.a4_meron
 /-- V.7（ダンベル、完（連言））の旧い部品。代表定理は `CFT.CapStress.v7_headline` -/
 alias V_7_curvature_traceless := CFT.A4.curvature_traceless
 
-/-- V.7′(ダンベル、部（推論欠落）、旧:完(外)):背景 SU(2) 場の量子揺らぎと反作用(β 関数の項 ∝ F²)。運動学:帽子 a(t)、X = ℓ²/a⁴。作用:1 ループの YM の有効作用。力学:結合定数が帽子の尺度で走る、反作用全体が保存、古典との比 −2g²β_gℓ⁴/a⁴ -/
+/-- V.7′（ダンベル、完（連言））の旧い部品。代表定理は `CFT.MeronHeadline.v7p_headline` -/
 alias V_7p_rho_beta_unique := CFT.NeckQuantum.rho_beta_unique
 
-/-- V.7′(ダンベル、部（推論欠落）、旧:完(外)):背景 SU(2) 場の量子揺らぎと反作用(β 関数の項 ∝ F²)。運動学:帽子 a(t)、X = ℓ²/a⁴。作用:1 ループの YM の有効作用。力学:結合定数が帽子の尺度で走る、反作用全体が保存、古典との比 −2g²β_gℓ⁴/a⁴ -/
+/-- V.7′（ダンベル、完（連言））の旧い部品。代表定理は `CFT.MeronHeadline.v7p_headline` -/
 alias V_7p_running_coupling := CFT.NeckQuantum.running_coupling
 
-/-- V.7′(ダンベル、部（推論欠落）、旧:完(外)):背景 SU(2) 場の量子揺らぎと反作用(β 関数の項 ∝ F²)。運動学:帽子 a(t)、X = ℓ²/a⁴。作用:1 ループの YM の有効作用。力学:結合定数が帽子の尺度で走る、反作用全体が保存、古典との比 −2g²β_gℓ⁴/a⁴ -/
+/-- V.7′（ダンベル、完（連言））の旧い部品。代表定理は `CFT.MeronHeadline.v7p_headline` -/
 alias V_7p_total_conserved := CFT.FixDyn.total_conserved
 
-/-- V.7′(ダンベル、部（推論欠落）、旧:完(外)):背景 SU(2) 場の量子揺らぎと反作用(β 関数の項 ∝ F²)。運動学:帽子 a(t)、X = ℓ²/a⁴。作用:1 ループの YM の有効作用。力学:結合定数が帽子の尺度で走る、反作用全体が保存、古典との比 −2g²β_gℓ⁴/a⁴ -/
+/-- V.7′（ダンベル、完（連言））の旧い部品。代表定理は `CFT.MeronHeadline.v7p_headline` -/
 alias V_7p_cap_X := CFT.FixDyn.cap_X
 
-/-- V.7′(ダンベル、部（推論欠落）、旧:完(外)):背景 SU(2) 場の量子揺らぎと反作用(β 関数の項 ∝ F²)。運動学:帽子 a(t)、X = ℓ²/a⁴。作用:1 ループの YM の有効作用。力学:結合定数が帽子の尺度で走る、反作用全体が保存、古典との比 −2g²β_gℓ⁴/a⁴ -/
+/-- V.7′（ダンベル、完（連言））の旧い部品。代表定理は `CFT.MeronHeadline.v7p_headline` -/
 alias V_7p_cap_backreaction_ratio := CFT.FixDyn.cap_backreaction_ratio
 
-/-- V.7′(ダンベル、部（推論欠落）、旧:完(外)):背景 SU(2) 場の量子揺らぎと反作用(β 関数の項 ∝ F²)。運動学:帽子 a(t)、X = ℓ²/a⁴。作用:1 ループの YM の有効作用。力学:結合定数が帽子の尺度で走る、反作用全体が保存、古典との比 −2g²β_gℓ⁴/a⁴ -/
+/-- V.7′（ダンベル、完（連言））の旧い部品。代表定理は `CFT.MeronHeadline.v7p_headline` -/
 alias V_7p_backreaction_grows := CFT.FixDyn.backreaction_grows
 
 /-- V.7-N(ダンベル、部（推論欠落）、旧:完(橋)):首 AdS₂ × S² の上の共形場の量子応力。運動学:首。作用:共形場の有効作用(アノマリー)。力学:負の宇宙定数の働き、半径が縮む -/
@@ -2361,7 +2362,7 @@ alias XIV_7_xiv7_casimir_ranges_meet_only_at_boundary := CFT.WgcCasimirDirac.xiv
 /-- XV.27(部（推論欠落）):代表定理 `CFT.WgcCasimirDirac.xv27_tau_coefficient_unique`。留保:4次元から2次元作用への縮約の同定が型外 -/
 alias XV_27_xv27_tau_coefficient_unique := CFT.WgcCasimirDirac.xv27_tau_coefficient_unique
 
-/-- V.7′(部（推論欠落）):代表定理 `CFT.BetaNeckEllipsoidClassification.beta_density_exists_unique`。留保:トレースアノマリーそのものの導出が入力 -/
+/-- V.7′（ダンベル、完（連言））の旧い部品。代表定理は `CFT.MeronHeadline.v7p_headline` -/
 alias V_7p_beta_density_exists_unique := CFT.BetaNeckEllipsoidClassification.beta_density_exists_unique
 
 /-- V.7-N(部（推論欠落）):代表定理 `CFT.BetaNeckEllipsoidClassification.neck_backreaction_sign`。留保:反作用方程式の導出と状態の項の分類が入力 -/
@@ -2723,5 +2724,11 @@ alias V_7_curvature := CFT.FRWCurvature.curvature
 
 /-- VI.6(完（連言）):物理的内積の一意性 `CFT.PhysInner.vi6_headline`。交換関係は積分した形で要請する。外部の分類定理は使わない -/
 alias VI_6_headline := CFT.PhysInner.vi6_headline
+
+/-- V.7′（完（連言））：メロンの揺らぎと走る結合定数。代表定理 `CFT.MeronHeadline.v7p_headline` -/
+alias V_7p_headline := CFT.MeronHeadline.v7p_headline
+
+/-- V.7′（完（連言））：Yang–Mills の作用の二次の変分 -/
+alias V_7p_lag_expand := CFT.MeronAction.Fields.lag_expand
 
 end CFT.Index
