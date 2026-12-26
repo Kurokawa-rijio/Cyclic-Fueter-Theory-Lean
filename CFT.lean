@@ -342,6 +342,7 @@ import CFT.Quantum.ClaimAssemblyXV5To9
 import CFT.Quantum.ClosedUniverseSinglets
 import CFT.Quantum.CoherentCircle
 import CFT.Quantum.CoherentKernel
+import CFT.Quantum.CoherentRayBound
 import CFT.Quantum.ConformalConstraintsOnStrip
 import CFT.Quantum.ConformalDiracBall
 import CFT.Quantum.ConformalDiracFrame
