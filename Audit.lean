@@ -387,6 +387,7 @@ import CFT.Quantum.DiracZeroModeAmplitude
 import CFT.Quantum.DyonNeckAttractor
 import CFT.Quantum.DyonYangMills
 import CFT.Quantum.EffectiveCouplingMatching
+import CFT.Quantum.EigenEnergy
 import CFT.Quantum.EigenSystem
 import CFT.Quantum.EllipsoidArea
 import CFT.Quantum.EllipsoidCliffordAlgebra
@@ -7298,6 +7299,20 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.EffectiveCouplingMatching.betaTilde_candidate_drifts
 #print axioms CFT.EffectiveCouplingMatching.betaTilde_shift_iff
 #print axioms CFT.EffectiveCouplingMatching.matching_assembly
+#print axioms CFT.ModEnergy.De.of
+#print axioms CFT.ModEnergy.De.int
+#print axioms CFT.ModEnergy.De.lim
+#print axioms CFT.ModEnergy.De.mul11
+#print axioms CFT.ModEnergy.De.V2
+#print axioms CFT.ModEnergy.V_cont
+#print axioms CFT.ModEnergy.Eig.ps_deriv
+#print axioms CFT.ModEnergy.Eig.ps1_deriv
+#print axioms CFT.ModEnergy.Eig.ps_bound
+#print axioms CFT.ModEnergy.Eig.ps_cont
+#print axioms CFT.ModEnergy.Eig.sum0
+#print axioms CFT.ModEnergy.Eig.ps_de
+#print axioms CFT.ModEnergy.Eig.orth_int
+#print axioms CFT.ModEnergy.Eig.res_orth
 #print axioms CFT.ModEnergy.eig_exists
 #print axioms CFT.ModEnergy.Eig.cont
 #print axioms CFT.ModEnergy.Eig.co_eq

@@ -384,6 +384,7 @@ import CFT.Quantum.DiracZeroModeAmplitude
 import CFT.Quantum.DyonNeckAttractor
 import CFT.Quantum.DyonYangMills
 import CFT.Quantum.EffectiveCouplingMatching
+import CFT.Quantum.EigenEnergy
 import CFT.Quantum.EigenSystem
 import CFT.Quantum.EllipsoidArea
 import CFT.Quantum.EllipsoidCliffordAlgebra
