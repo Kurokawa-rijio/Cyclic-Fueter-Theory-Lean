@@ -40,7 +40,8 @@ theorem gm_conj (S : Eig ε ι) (α β : ι → ℝ) (i : ι) (η η' : ℝ) :
   have e : cexp ((nu ε S.E i * (η - η') : ℝ) * I) = cexp (-((nu ε S.E i * η' : ℝ) * I)) * cexp ((nu ε S.E i * η : ℝ) * I) := by
     rw [← Complex.exp_add]; congr 1; push_cast; ring
   unfold gm
-  rw [e, map_mul, ← Complex.exp_conj, map_mul, conj_I, conj_ofReal, map_add, map_mul, conj_I, conj_ofReal, conj_ofReal, mul_neg]
+  rw [e, map_mul, ← Complex.exp_conj, map_mul, conj_I, conj_ofReal, map_add, map_mul, conj_I, conj_ofReal, conj_ofReal]
+  simp only [mul_neg]
   generalize cexp (-((nu ε S.E i * η' : ℝ) * I)) = A
   generalize cexp ((nu ε S.E i * η : ℝ) * I) = A'
   push_cast
@@ -121,13 +122,13 @@ theorem uw_loc (S : Eig ε ι) (s : Finset ι) (α β : ι → ℝ) (hε : 0 < �
   · rw [uw_norm]
     exact h1
   · refine (integral_mono_of_nonneg (Eventually.of_forall fun f => by positivity) iD (Eventually.of_forall fun f => ?_)).trans g
-    show (f - c η) ^ 2 * ‖uw S s α β η f‖ ^ 2 ≤ _
+    show (f - c η) ^ 2 * ‖uw S s α β η f‖ ^ 2 ≤ dens ε (c η) (P η) _ _ _ _ f
     unfold uw
     rw [cx_sq, dens_sq]
     have := mul_le_mul_of_nonneg_right (W_ge (c η) f) (by positivity : 0 ≤ cb s 1 (cA ε S.E α β) S.χ η f ^ 2 + cb s 1 (cB ε S.E α β) S.χ η f ^ 2)
     nlinarith [sq_nonneg (ε * cb s 1 (cB ε S.E α β) S.χ1 η f - P η * cb s 1 (cA ε S.E α β) S.χ η f), sq_nonneg (ε * cb s 1 (cA ε S.E α β) S.χ1 η f + P η * cb s 1 (cB ε S.E α β) S.χ η f)]
   · refine (integral_mono_of_nonneg (Eventually.of_forall fun f => by positivity) iD (Eventually.of_forall fun f => ?_)).trans g
-    show ‖ε * uw1 S s α β η f - I * P η * uw S s α β η f‖ ^ 2 ≤ _
+    show ‖ε * uw1 S s α β η f - I * P η * uw S s α β η f‖ ^ 2 ≤ dens ε (c η) (P η) _ _ _ _ f
     unfold uw uw1
     rw [cx_D, dens_sq]
     have h0 : 0 ≤ W (c η) f := (sq_nonneg _).trans (W_ge (c η) f)
