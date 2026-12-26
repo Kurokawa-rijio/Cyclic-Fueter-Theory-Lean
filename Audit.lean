@@ -338,6 +338,7 @@ import CFT.Quantum.CanonicalAction
 import CFT.Quantum.CanonicalFormalism
 import CFT.Quantum.CapArealRadiusExpansionAssembly
 import CFT.Quantum.CapDiracPartnerAssembly
+import CFT.Quantum.CapGegenbauer
 import CFT.Quantum.CapLinearClassification
 import CFT.Quantum.CapLinearizedEquations
 import CFT.Quantum.CapOrbitGroup
@@ -347,6 +348,7 @@ import CFT.Quantum.CapPhaseSpace
 import CFT.Quantum.CapQuantumStates
 import CFT.Quantum.CapStressHeadline
 import CFT.Quantum.CapStressLocal
+import CFT.Quantum.CapTestField
 import CFT.Quantum.CasimirAbel
 import CFT.Quantum.ClaimAssemblyXV5To9
 import CFT.Quantum.ClosedUniverseSinglets
@@ -6605,6 +6607,12 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.CapDiracPartner.mass_sign_change_and_peak
 #print axioms CFT.CapDiracPartner.mass_W_over_r_sign
 #print axioms CFT.CapDiracPartner.neck_zero_mode_and_energy
+#print axioms CFT.CapGeg.phi_trig
+#print axioms CFT.CapGeg.phi_deriv
+#print axioms CFT.CapGeg.phi_cont
+#print axioms CFT.CapGeg.phi_ode
+#print axioms CFT.CapGeg.span_G
+#print axioms CFT.CapGeg.phi_complete
 #print axioms CFT.CapLinear.isOpen_capDom
 #print axioms CFT.CapLinear.mem_cap
 #print axioms CFT.CapLinear.zero_of_punctured
@@ -6736,6 +6744,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.CapStress.conserved_at
 #print axioms CFT.CapStress.total_conserved_at
 #print axioms CFT.CapStress.cap_conserved
+#print axioms CFT.CapGeg.partials
+#print axioms CFT.CapGeg.test_poles
+#print axioms CFT.CapGeg.coeff_ode
+#print axioms CFT.CapGeg.x11w_headline
 #print axioms CFT.CasimirAbel.cube_choose
 #print axioms CFT.CasimirAbel.hasSum_cube
 #print axioms CFT.CasimirAbel.sum_cosh
