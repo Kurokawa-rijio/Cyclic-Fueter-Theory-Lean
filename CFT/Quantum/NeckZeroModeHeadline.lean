@@ -15,7 +15,8 @@ namespace CFT.NeckDirac
 
 set_option maxHeartbeats 2000000
 
-open Real Set CFT.FrameDirac CFT.LorentzDirac CFT.MonopoleDirac CFT.TwistDirac
+open Real Set CFT.FrameDirac CFT.LorentzDirac CFT.TwistDirac
+open CFT.MonopoleDirac hiding sgn
 open CFT.S3Op (sgn)
 
 /-- 二重項の成分の電荷 T₃ = ±½（定義） -/

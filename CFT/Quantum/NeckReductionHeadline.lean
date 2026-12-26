@@ -8,7 +8,8 @@ namespace CFT.NeckDirac
 
 set_option maxHeartbeats 2000000
 
-open Real Set CFT.FrameDirac CFT.LorentzDirac CFT.MonopoleDirac CFT.TwistDirac
+open Real Set CFT.FrameDirac CFT.LorentzDirac CFT.TwistDirac
+open CFT.MonopoleDirac hiding sgn
 open CFT.S3Op (sgn)
 
 /-- 2 次元の場 a^{−1/2}(u, v)（定義） -/
