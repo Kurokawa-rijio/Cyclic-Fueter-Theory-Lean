@@ -25,12 +25,12 @@ theorem shg_int (hG : StronglyMeasurable G) (iG : Integrable G) (g0 : ∀ q, 0 �
     ⟨iG.comp_add_right ((c * y.1, c * y.2) : ℝ × ℝ), integral_add_right_eq_self G ((c * y.1, c * y.2) : ℝ × ℝ)⟩
   have ind : ∀ y, 0 ≤ (Box Y).indicator (fun _ => (1 : ℝ)) y := fun y => indicator_nonneg (fun _ _ => zero_le_one) y
   have v : ∀ y : ℝ × ℝ, ∫ q, shg Y c G (q, y) = (Box Y).indicator (fun _ => (1 : ℝ)) y * ∫ q, G q := fun y => by
-    unfold shg
+    show ∫ q : ℝ × ℝ, (Box Y).indicator (fun _ => (1 : ℝ)) y * G (q.1 + c * y.1, q.2 + c * y.2) = _
     rw [integral_mul_left, (t y).2]
   have iB : Integrable ((Box Y).indicator fun _ : ℝ × ℝ => (1 : ℝ)) :=
     (integrable_indicator_iff measurableSet_Icc).2 (integrableOn_const.2 (Or.inr isCompact_Icc.measure_lt_top))
   have iT : Integrable (shg Y c G) ((volume : Measure (ℝ × ℝ)).prod volume) := by
-    refine (integrable_prod_iff' m1.aestronglyMeasurable).2 ⟨Eventually.of_forall fun y => (t y).1.const_mul _, ?_⟩
+    refine (integrable_prod_iff' m1.aestronglyMeasurable).2 ⟨Eventually.of_forall fun y => (t y).1.const_mul ((Box Y).indicator (fun _ => (1 : ℝ)) y), ?_⟩
     have e : ∀ y : ℝ × ℝ, ∫ q, ‖shg Y c G (q, y)‖ = (Box Y).indicator (fun _ => (1 : ℝ)) y * ∫ q, G q := fun y => by
       rw [← v]
       refine integral_congr_ae (Eventually.of_forall fun q => ?_)
@@ -42,7 +42,7 @@ theorem shg_int (hG : StronglyMeasurable G) (iG : Integrable G) (g0 : ∀ q, 0 �
   have h := integral_prod_symm _ iT
   refine h.trans ?_
   simp only [v]
-  rw [integral_mul_right, integral_indicator measurableSet_Icc, integral_const, smul_eq_mul, mul_one]
+  rw [integral_mul_right, integral_indicator (show MeasurableSet (Box Y) from measurableSet_Icc), integral_const, smul_eq_mul, mul_one]
   rfl
 
 /-- 補題（中）：四つの大きさの不等式 -/
@@ -78,8 +78,9 @@ theorem wig_diff (hb : Sym M L b) (hs : ∀ q y, y ∉ Box Y → b (q, y) = 0) {
     exact pow_le_pow_left₀ (norm_nonneg _) (bd q) 2
   obtain ⟨j1, v1⟩ := shg_int hG iG g0 Y (ε / 2)
   obtain ⟨j2, v2⟩ := shg_int hG iG g0 Y (-(ε / 2))
-  obtain ⟨j3, v3⟩ := shg_int (m0.norm.pow 2) i0 (fun q => sq_nonneg _) Y (ε / 2)
-  obtain ⟨j4, v4⟩ := shg_int (m0.norm.pow 2) i0 (fun q => sq_nonneg _) Y (-(ε / 2))
+  have mq : StronglyMeasurable fun q => ‖Ψ0 q‖ ^ 2 := m0.norm.pow 2
+  obtain ⟨j3, v3⟩ := shg_int mq i0 (fun q => sq_nonneg _) Y (ε / 2)
+  obtain ⟨j4, v4⟩ := shg_int mq i0 (fun q => sq_nonneg _) Y (-(ε / 2))
   have mS : ∀ (F : ℝ × ℝ → ℂ), StronglyMeasurable F → ∀ c : ℝ, StronglyMeasurable fun p : (ℝ × ℝ) × (ℝ × ℝ) => F (p.1.1 + c * p.2.1, p.1.2 + c * p.2.2) := fun F hF c =>
     hF.comp_measurable (by fun_prop : Continuous fun p : (ℝ × ℝ) × (ℝ × ℝ) => (p.1.1 + c * p.2.1, p.1.2 + c * p.2.2)).measurable
   have mg : ∀ (F : ℝ × ℝ → ℂ), StronglyMeasurable F → StronglyMeasurable fun p : (ℝ × ℝ) × (ℝ × ℝ) =>
