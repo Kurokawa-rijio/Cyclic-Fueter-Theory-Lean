@@ -4,7 +4,7 @@
   C2 枠：正規直交枠で、Ric = diag(λ₀, λ₁, λ₂) は Codazzi テンソル、λ は相異なり、tr Ric と σ₂ は一定。
   x = (λ₀, λ₁, λ₂, α, β, γ, η)、f = e₂(α, β, γ, η)、E k j = e_k f_j（12 個の未知数）。
   1. C2 枠の点での値 (x, f, E) は、λ が相異なり、B = 0、e_k B = 0 と、21 本の式 A(x)E + b(x, f) = 0 をみたす。
-  2. 係数行列 A(x) は x だけで決まり、階数 12 ⇔ Δ(x) ≠ 0。
+  2. λ が相異なるとき、係数行列 A(x) は x だけで決まり、階数 12 ⇔ Δ(x) ≠ 0。
   3. 階数 12 の点は、λ が相異なる B = 0 の実の点の中で開かつ稠密（一般の点で階数 12）。
   4. 式が E について解ける ⇔ すべての左核の元 w で w·b(x, f) = 0（両立条件）。階数 12 なら E はただ一つ。
   5. B = 0 で階数 12 の点では、左核は 9 次元で、e_k B = 0 の上で独立な両立条件は高々 2 本。
@@ -253,10 +253,10 @@ theorem ii5_headline :
       ∀ (K : Type v) [Field K] [CharZero K] [Algebra ℚ K] (φ : R →+* K),
         Dist (xv F lam φ) ∧ BjX (xv F lam φ) = 0 ∧ (∀ k, Lw (pt (xv F lam φ) (fv F lam φ)) k = 0)
         ∧ ∀ ρ, Sys (xv F lam φ) (fv F lam φ) (Ev F lam φ) ρ = 0)
-    -- 2. 係数行列は x だけで決まり、階数 12 ⇔ Δ ≠ 0
+    -- 2. λ が相異なるとき、係数行列は x だけで決まり、階数 12 ⇔ Δ ≠ 0
     ∧ (∀ (K : Type v) [Field K] [CharZero K] [Algebra ℚ K] (x : Fin 7 → K), Dist x →
         (∀ f E ρ, Sys x f E ρ = (Amat x *ᵥ fun c => E c.1 c.2) ρ + Sys x f 0 ρ) ∧ ((Amat x).rank = 12 ↔ Dlt x ≠ 0))
-    -- 3. 実の点では、階数 12 の点は B = 0 の中で開かつ稠密。階数が落ちる点もある
+    -- 3. 実の点では、階数 12 の点は B = 0 の中で開かつ稠密。階数が落ちる有理点もある
     ∧ (IsOpen {y : Fin 7 → ℝ | Dist y ∧ (Amat y).rank = 12}
       ∧ (∀ x : Fin 7 → ℝ, Dist x → BjX x = 0 → x ∈ closure {y | Dist y ∧ BjX y = 0 ∧ (Amat y).rank = 12})
       ∧ ∃ x : Fin 7 → ℚ, Dist x ∧ BjX x = 0 ∧ (Amat x).rank ≠ 12)
