@@ -49,24 +49,41 @@ variable {A : ℝ} {ψ : ℝ → ℝ × ℝ → ℂ}
 theorem CF.fam (h : CF A ψ) : Fam volume (fun q => A * ee q) ψ := ⟨h.c.stronglyMeasurable, h.b, ee_sq A⟩
 theorem CF.nn (h : CF A ψ) (q : ℝ × ℝ) : 0 ≤ A * ee q := mul_nonneg h.A0 (ee_pos q).le
 
+section cont
+attribute [local irreducible] ck zc cexp
+
+theorem Xw_cont2 (ε R : ℝ) : Continuous fun p : ℝ × ℝ => Xw ε R p.2 p.1 := by
+  show Continuous fun p : ℝ × ℝ => (Nx ε R : ℂ) * ck ε (zc (R / 2) p.2) p.1
+  exact continuous_const.mul (hk_cont ε (R / 2))
+
+theorem gm_cont (S : Eig ε ι) (α β : ι → ℝ) (i : ι) : Continuous (gm S α β i) := by
+  show Continuous fun η : ℝ => ((α i : ℂ) + β i * I) * cexp ((nu ε S.E i * η : ℝ) * I)
+  exact continuous_const.mul (Complex.continuous_exp.comp ((continuous_ofReal.comp (continuous_const.mul continuous_id)).mul continuous_const))
+
+theorem uw_cont2 (S : Eig ε ι) (s : Finset ι) (α β : ι → ℝ) : Continuous fun p : ℝ × ℝ => uw S s α β p.2 p.1 := by
+  simp only [uw_eq]
+  exact continuous_finset_sum _ fun i _ => ((gm_cont S α β i).comp continuous_snd).mul (continuous_ofReal.comp ((S.cont i).comp continuous_fst))
+
+end cont
+
+section cf
+attribute [local irreducible] Xw uw
+
+theorem psi_cont (S : Eig ε ι) (s : Finset ι) (α β : ι → ℝ) : Continuous (uncurry (psi R S s α β)) := by
+  show Continuous fun p : ℝ × (ℝ × ℝ) => Xw ε R p.1 p.2.1 * uw S s α β p.1 p.2.2
+  have h1 : Continuous fun p : ℝ × (ℝ × ℝ) => Xw ε R p.1 p.2.1 := (Xw_cont2 ε R).comp ((continuous_fst.comp continuous_snd).prod_mk continuous_fst)
+  have h2 : Continuous fun p : ℝ × (ℝ × ℝ) => uw S s α β p.1 p.2.2 := (uw_cont2 S s α β).comp ((continuous_snd.comp continuous_snd).prod_mk continuous_fst)
+  exact h1.mul h2
+
+end cf
+
 /-- 定理（中）：積の波束は連続で一様に押さえられている -/
 theorem psi_cf (hε : 0 < ε) (hR : 0 ≤ R) (S : Eig ε ι) (s : Finset ι) (α β : ι → ℝ) : ∃ A, CF A (psi R S s α β) := by
   have hs := finite_small s S.E α β S.χ S.χ1 (ε := ε) S.D0 (fun i _ => S.b0 i) (fun i _ => S.b1 i)
   set C := ∑ i ∈ s, (1 + |S.E i|) * (|α i| + |β i|) * S.D i
   have C0 : 0 ≤ C := hs.C0
   have G0 := (gN_pos hε).le
-  refine ⟨2 * (gN ε * Real.exp (2 * ε + 2 * R)) * (2 * C), by positivity, ?_, fun η q => ?_⟩
-  · have h1 : Continuous fun p : ℝ × (ℝ × ℝ) => Xw ε R p.1 p.2.1 := by
-      unfold Xw
-      have h : Continuous fun p : ℝ × (ℝ × ℝ) => (zc (R / 2) p.1, p.2.1) := ((zc_cont _).comp continuous_fst).prod_mk (continuous_fst.comp continuous_snd)
-      exact continuous_const.mul ((ck_cont ε).comp h)
-    have h2 : Continuous fun p : ℝ × (ℝ × ℝ) => uw S s α β p.1 p.2.2 := by
-      have cχ : ∀ i, Continuous (S.χ i) := S.cont
-      simp only [uw_eq]
-      refine continuous_finset_sum _ fun i _ => Continuous.mul ?_ (continuous_ofReal.comp ((cχ i).comp (continuous_snd.comp continuous_snd)))
-      unfold gm
-      fun_prop
-    exact h1.mul h2
+  refine ⟨2 * (gN ε * Real.exp (2 * ε + 2 * R)) * (2 * C), by positivity, psi_cont S s α β, fun η q => ?_⟩
   · unfold psi ee
     rw [norm_mul]
     have b1 := Xw_le hε hR η q.1

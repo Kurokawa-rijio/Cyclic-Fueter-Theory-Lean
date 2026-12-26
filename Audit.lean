@@ -9914,6 +9914,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.WavePacket.ee_shift
 #print axioms CFT.WavePacket.CF.fam
 #print axioms CFT.WavePacket.CF.nn
+#print axioms CFT.WavePacket.Xw_cont2
+#print axioms CFT.WavePacket.gm_cont
+#print axioms CFT.WavePacket.uw_cont2
+#print axioms CFT.WavePacket.psi_cont
 #print axioms CFT.WavePacket.psi_cf
 #print axioms CFT.WavePacket.op_in
 #print axioms CFT.WavePacket.in_cont
