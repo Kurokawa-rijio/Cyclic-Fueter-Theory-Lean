@@ -60,7 +60,7 @@ theorem neck_einstein2 (N r k s c : S) (H : SphD d N 1 r s c) (hN0 : d 0 N = 0) 
     (-(N⁻¹ ^ 2) * Ric d (GD d N 1 r s c) 0 0 = -(k ^ 2) ∧ (1 : S)⁻¹ ^ 2 * Ric d (GD d N 1 r s c) 1 1 = -(k ^ 2) ∧
       r⁻¹ ^ 2 * Ric d (GD d N 1 r s c) 2 2 = r⁻¹ ^ 2 ∧ r⁻¹ ^ 2 * s⁻¹ ^ 2 * Ric d (GD d N 1 r s c) 3 3 = r⁻¹ ^ 2) ∧
     (let Rs := -(N⁻¹ ^ 2) * Ric d (GD d N 1 r s c) 0 0 + (1 : S)⁻¹ ^ 2 * Ric d (GD d N 1 r s c) 1 1 + r⁻¹ ^ 2 * Ric d (GD d N 1 r s c) 2 2
-        + r⁻¹ ^ 2 * s⁻¹ ^ 2 * Ric d (GD d N 1 r s c) 3 3
+        + r⁻¹ ^ 2 * s⁻¹ ^ 2 * Ric d (GD d N 1 r s c) 3 3;
       -(N⁻¹ ^ 2) * Ric d (GD d N 1 r s c) 0 0 - Rs / 2 = -(r⁻¹ ^ 2) ∧ (1 : S)⁻¹ ^ 2 * Ric d (GD d N 1 r s c) 1 1 - Rs / 2 = -(r⁻¹ ^ 2) ∧
       r⁻¹ ^ 2 * Ric d (GD d N 1 r s c) 2 2 - Rs / 2 = k ^ 2 ∧ r⁻¹ ^ 2 * s⁻¹ ^ 2 * Ric d (GD d N 1 r s c) 3 3 - Rs / 2 = k ^ 2) := by
   have hN := H.hN

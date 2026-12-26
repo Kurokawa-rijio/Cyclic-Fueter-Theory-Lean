@@ -7,7 +7,7 @@ import CFT.Foundations.HypothesisType
 
 open Real
 
-namespace CFT.NonemptyV7N
+namespace CFT.NonemptyV7N -- 再
 
 theorem nv_Q_rec : hyp% CFT.NeckModes.Q_rec := ⟨2, one_lt_two, 0, trivial⟩
 theorem nv_Q_zero : hyp% CFT.NeckModes.Q_zero := ⟨2, one_lt_two, trivial⟩
