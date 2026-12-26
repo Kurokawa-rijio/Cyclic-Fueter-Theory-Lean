@@ -103,6 +103,7 @@ import CFT.Foundations.GaugeConnectionCurvature
 import CFT.Foundations.GaugeConnectionSU2LeviCivita
 import CFT.Foundations.GaugeCovarianceSmooth
 import CFT.Foundations.GaugeCurvatureCovariance
+import CFT.Foundations.GaussOverlap
 import CFT.Foundations.GeneralCGClosedForm
 import CFT.Foundations.GeneralCGHighestWeight
 import CFT.Foundations.GeneralCGSecondHighestWeight
