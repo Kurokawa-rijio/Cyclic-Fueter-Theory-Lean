@@ -316,6 +316,7 @@ import CFT.Quantum.CapPhaseGauge
 import CFT.Quantum.CapPhaseSpace
 import CFT.Quantum.CapQuantumStates
 import CFT.Quantum.CapStressHeadline
+import CFT.Quantum.CapStressLocal
 import CFT.Quantum.CasimirAbel
 import CFT.Quantum.ClaimAssemblyXV5To9
 import CFT.Quantum.ClosedUniverseSinglets
@@ -1125,6 +1126,7 @@ import CFT.Unification.NonemptyTextHandB
 import CFT.Unification.NonemptyTextHandC
 import CFT.Unification.NonemptyTextHandD
 import CFT.Unification.NonemptyV7
+import CFT.Unification.NonemptyV7p
 import CFT.Unification.NonemptyVI6
 import CFT.Unification.NonemptyYamabeNeckAssembly
 import CFT.Unification.PatiSalamChargeUnique

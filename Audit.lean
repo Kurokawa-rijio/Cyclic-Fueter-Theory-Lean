@@ -319,6 +319,7 @@ import CFT.Quantum.CapPhaseGauge
 import CFT.Quantum.CapPhaseSpace
 import CFT.Quantum.CapQuantumStates
 import CFT.Quantum.CapStressHeadline
+import CFT.Quantum.CapStressLocal
 import CFT.Quantum.CasimirAbel
 import CFT.Quantum.ClaimAssemblyXV5To9
 import CFT.Quantum.ClosedUniverseSinglets
@@ -1128,6 +1129,7 @@ import CFT.Unification.NonemptyTextHandB
 import CFT.Unification.NonemptyTextHandC
 import CFT.Unification.NonemptyTextHandD
 import CFT.Unification.NonemptyV7
+import CFT.Unification.NonemptyV7p
 import CFT.Unification.NonemptyVI6
 import CFT.Unification.NonemptyYamabeNeckAssembly
 import CFT.Unification.PatiSalamChargeUnique
@@ -6153,6 +6155,11 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.CapStress.goldstone
 #print axioms CFT.CapStress.small_le
 #print axioms CFT.CapStress.v7_headline
+#print axioms CFT.CapStress.rhoB_at
+#print axioms CFT.CapStress.X2_at
+#print axioms CFT.CapStress.conserved_at
+#print axioms CFT.CapStress.total_conserved_at
+#print axioms CFT.CapStress.cap_conserved
 #print axioms CFT.CasimirAbel.cube_choose
 #print axioms CFT.CasimirAbel.hasSum_cube
 #print axioms CFT.CasimirAbel.sum_cosh
@@ -8330,6 +8337,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.MeronFields.pw_weight
 #print axioms CFT.MeronFields.qq_independent
 #print axioms CFT.MeronFields.qq_prim
+#print axioms CFT.MeronHeadline.background_energy
+#print axioms CFT.MeronHeadline.C0_spec
 #print axioms CFT.MeronHeadline.v7p_headline
 #print axioms CFT.MeronLevels.mem_Vk
 #print axioms CFT.MeronLevels.map_Vk
@@ -18116,6 +18125,25 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonemptyV7.nv_long_exp
 #print axioms CFT.NonemptyV7.nv_longitudinal
 #print axioms CFT.NonemptyV7.nv_expansion
+#print axioms CFT.NonemptyV7p.lev2
+#print axioms CFT.NonemptyV7p.nv_scalar_spectrum
+#print axioms CFT.NonemptyV7p.nv_vector_spectrum
+#print axioms CFT.NonemptyV7p.nv_level
+#print axioms CFT.NonemptyV7p.nv_vector_functions
+#print axioms CFT.NonemptyV7p.nv_scalar_functions
+#print axioms CFT.NonemptyV7p.nv_qq_prim
+#print axioms CFT.NonemptyV7p.nv_qq_independent
+#print axioms CFT.NonemptyV7p.nv_mag_expand
+#print axioms CFT.NonemptyV7p.nv_lag_expand
+#print axioms CFT.NonemptyV7p.nv_ghost
+#print axioms CFT.NonemptyV7p.nv_Emer_lim
+#print axioms CFT.NonemptyV7p.nv_reindex
+#print axioms CFT.NonemptyV7p.nv_meron_energy
+#print axioms CFT.NonemptyV7p.nv_meron_log
+#print axioms CFT.NonemptyV7p.nv_background_energy
+#print axioms CFT.NonemptyV7p.nv_v7p_headline
+#print axioms CFT.NonemptyV7p.nv_total_conserved_at
+#print axioms CFT.NonemptyV7p.nv_cap_conserved
 #print axioms CFT.NonemptyVI6.id_ne
 #print axioms CFT.NonemptyVI6.zero_ae
 #print axioms CFT.NonemptyVI6.exPhysModel
