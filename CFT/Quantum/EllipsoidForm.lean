@@ -19,9 +19,9 @@ theorem wi_sm (hm : ∀ j, 0 < m j) : Sm (fun x : Eu N => (wF m x)⁻¹) := Sm.i
 
 /-- B(f, g) = ∫w⟨f, g⟩dσ（定義） -/
 noncomputable def Bt (m : Fin N → ℝ) (hm : ∀ j, 0 < m j) : SV N S →ₗ[ℝ] SV N S →ₗ[ℝ] ℝ :=
-  LinearMap.mk₂ ℝ (fun f g => ⟪mulF (wF m) (wF_sm hm) f, g⟫) (fun f f' g => by rw [map_add, inner_add_left])
-    (fun c f g => by rw [map_smul, real_inner_smul_left, smul_eq_mul]) (fun f g g' => inner_add_right _ _ _)
-    (fun c f g => by rw [real_inner_smul_right, smul_eq_mul])
+  LinearMap.mk₂ ℝ (fun f g => ⟪mulF (wF m) (wF_sm hm) f, g⟫) (fun f f' g => by dsimp only; rw [map_add, inner_add_left])
+    (fun c f g => by dsimp only; rw [map_smul, real_inner_smul_left, smul_eq_mul]) (fun f g g' => inner_add_right _ _ _)
+    (fun c f g => by dsimp only; rw [real_inner_smul_right, smul_eq_mul])
 
 theorem Bt_apply (hm : ∀ j, 0 < m j) (f g : SV N S) : Bt m hm f g = ⟪mulF (wF m) (wF_sm hm) f, g⟫ := rfl
 
@@ -43,7 +43,7 @@ theorem Bt_comm (hm : ∀ j, 0 < m j) (f g : SV N S) : Bt m hm f g = Bt m hm g f
   rw [Bt_apply, Bt_apply, inner_mulF, real_inner_comm]
 
 theorem Kt_symm (hγ : IsCliff γ) (hm : ∀ j, 0 < m j) (f g : SV N S) : Bt m hm (Kt γ m hm f) g = Bt m hm f (Kt γ m hm g) := by
-  rw [Bt_comm hm f, Bt_K, Bt_K, KE_symm hγ, real_inner_comm]
+  rw [Bt_comm hm f, Bt_K, Bt_K, KE_symm hγ hm, real_inner_comm]
 
 theorem Bt_nonneg (hm : ∀ j, 0 < m j) (f : SV N S) : 0 ≤ Bt m hm f f := by
   refine MeasureTheory.integral_nonneg fun w => ?_
