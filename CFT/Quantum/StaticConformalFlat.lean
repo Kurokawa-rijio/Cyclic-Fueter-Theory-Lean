@@ -277,3 +277,4 @@ theorem static_is_neck {l a b : ℝ} {o w : ℝ → ℝ} (h0 : 0 ≤ a) (hab : a
     exact (eq_div_iff hs).2 this
 
 end CFT.ConformalEinstein
+

@@ -1192,6 +1192,8 @@ import CFT.Unification.DomainWallZeroModes
 import CFT.Unification.DyonHiggsQuantizationAssembly
 import CFT.Unification.EYMInitialData
 import CFT.Unification.Ellipsoid54Decomposition
+import CFT.Unification.EllipsoidRicci
+import CFT.Unification.EllipsoidScalar
 import CFT.Unification.EllipsoidSymmetryAlgebra
 import CFT.Unification.EllipsoidSymmetryExp
 import CFT.Unification.EntropyFunctionAttractor

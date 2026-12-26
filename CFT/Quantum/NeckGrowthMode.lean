@@ -178,4 +178,3 @@ theorem neck_mode {uc : ℝ} (h0 : 0 < uc) (h1 : uc * exp 4 ≤ π / 2) :
     exact hp (-x) ⟨by linarith, (neg_le_abs x).trans_lt hx⟩
 
 end CFT.NeckGrowth
-
