@@ -223,3 +223,4 @@ theorem ldirac_split {a : ℝ → ℝ} {l q : ℝ} {x : X4} {f ζ : ℝ × ℝ �
     simp [gN4, g0, g1, gS, p2, q0, q1, Complex.real_smul] <;> ring
 
 end CFT.NeckDirac
+

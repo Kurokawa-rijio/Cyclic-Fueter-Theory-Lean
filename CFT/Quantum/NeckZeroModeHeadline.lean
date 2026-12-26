@@ -129,3 +129,4 @@ theorem neck_index : (∀ k, Module.finrank ℂ (zeroModes (qk k)) = 1 ∧ |qk k
     norm_num
 
 end CFT.NeckDirac
+
