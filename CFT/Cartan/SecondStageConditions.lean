@@ -19,6 +19,23 @@ set_option maxRecDepth 100000
 
 variable {K : Type*} [Field K]
 
+theorem li_sub {ι V : Type*} [AddCommGroup V] [Module K V] {p : Submodule K V} {w : ι → V} (h : LinearIndependent K w) (m : ∀ s, w s ∈ p) :
+    LinearIndependent K (fun s => (⟨w s, m s⟩ : p)) := LinearIndependent.of_comp p.subtype h
+
+/-- 9 次元の空間からの線形写像が、一次独立な 7 本を 0 にするなら、像は高々 2 次元 -/
+theorem rank_le_two {V M : Type*} [AddCommGroup V] [Module K V] [FiniteDimensional K V] [AddCommGroup M] [Module K M] (Φ : V →ₗ[K] M)
+    {w : Fin 4 ⊕ Fin 3 → V} (li : LinearIndependent K w) (h : ∀ s, Φ (w s) = 0) (d : Module.finrank K V = 9) :
+    Module.finrank K (LinearMap.range Φ) ≤ 2 := by
+  have rn := LinearMap.finrank_range_add_finrank_ker Φ
+  have sp : Submodule.span K (Set.range w) ≤ LinearMap.ker Φ := by
+    rw [Submodule.span_le]
+    rintro _ ⟨s, rfl⟩
+    exact h s
+  have c := Submodule.finrank_mono sp
+  have cd : Fintype.card (Fin 4 ⊕ Fin 3) = 7 := by simp
+  rw [finrank_span_eq_card li, cd] at c
+  omega
+
 /-- 左核の 7 本（定義）。0〜3 は捩れの行だけ、残りは Hessian の捩れ (0, 1), (0, 2), (1, 2) -/
 def Wv (x : Fin 7 → K) : Fin 4 ⊕ Fin 3 → Row → K
   | .inl 0, .inl 2 => -((x 0 - x 2) ^ 4 * (x 1 - x 2) ^ 2)
@@ -336,19 +353,8 @@ theorem cond_Wv {x : Fin 7 → K} (hx : Dist x) (hB : BjX x = 0) (s : Fin 4 ⊕ 
   exact Wv_auto hx hB f.2 0 s
 
 /-- 種類：定理。両立条件のうち独立なものは高々 2 本 -/
-theorem cond_rank {x : Fin 7 → K} (hx : Dist x) (hB : BjX x = 0) (hD : Dlt x ≠ 0) : Module.finrank K (LinearMap.range (cond x)) ≤ 2 := by
-  have rn := LinearMap.finrank_range_add_finrank_ker (cond x)
-  rw [leftker_finrank hx hD] at rn
-  have li : LinearIndependent K (fun s => (⟨⟨Wv x s, Wv_mem hx s⟩, LinearMap.mem_ker.mpr (cond_Wv hx hB s)⟩ : LinearMap.ker (cond x))) := by
-    have l1 := Wv_li hx
-    rw [Fintype.linearIndependent_iff] at l1 ⊢
-    intro g hg
-    refine l1 g ?_
-    have h2 := congrArg (fun z : LinearMap.ker (cond x) => ((z : LK x) : Row → K)) hg
-    simpa only [Submodule.coe_sum, Submodule.coe_smul, Submodule.coe_zero, AddSubmonoidClass.coe_finset_sum] using h2
-  have c := li.fintype_card_le_finrank
-  have cd : Fintype.card (Fin 4 ⊕ Fin 3) = 7 := by simp
-  omega
+theorem cond_rank {x : Fin 7 → K} (hx : Dist x) (hB : BjX x = 0) (hD : Dlt x ≠ 0) : Module.finrank K (LinearMap.range (cond x)) ≤ 2 :=
+  rank_le_two (cond x) (li_sub (Wv_li hx) (Wv_mem hx)) (cond_Wv hx hB) (leftker_finrank hx hD)
 
 /-- 種類：定理。2 段目の式が解ける ⇔ すべての左核の元で両立条件が成り立つ -/
 theorem solvable_iff {x : Fin 7 → K} (hx : Dist x) (f : Fin 4 → K) :
@@ -387,7 +393,7 @@ theorem solvable_iff {x : Fin 7 → K} (hx : Dist x) (f : Fin 4 → K) :
         rw [← rep]
         have m : (fun ρ => Amat x ρ c) ∈ U := ⟨Pi.single c 1, by
           funext ρ
-          simp [Matrix.mulVecLin_apply, Matrix.mulVec, Matrix.dotProduct, Pi.single_apply]⟩
+          simp [Matrix.mulVecLin_apply, Matrix.mulVec, dotProduct, Pi.single_apply]⟩
         have := Submodule.mem_map_of_mem (f := φ) m
         rw [φU] at this
         exact (Submodule.mem_bot K).mp this

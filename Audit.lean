@@ -1433,6 +1433,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Cartan.Jet.schur_pos
 #print axioms CFT.Cartan.Jet.Bj_point
 #print axioms CFT.Cartan.Jet.c2_not_nonneg
+#print axioms CFT.Cartan.Jet.li_sub
+#print axioms CFT.Cartan.Jet.rank_le_two
 #print axioms CFT.Cartan.Jet.dcan
 #print axioms CFT.Cartan.Jet.L0_eq
 #print axioms CFT.Cartan.Jet.hess_row
