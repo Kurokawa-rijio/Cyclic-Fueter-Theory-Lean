@@ -382,6 +382,7 @@ import CFT.Quantum.EffectiveCouplingMatching
 import CFT.Quantum.EllipsoidCliffordAlgebra
 import CFT.Quantum.EllipsoidCliffordExistence
 import CFT.Quantum.EllipsoidDiracOperator
+import CFT.Quantum.EllipsoidEstimates
 import CFT.Quantum.EllipsoidGaussEquation
 import CFT.Quantum.EllipsoidMasslessModes
 import CFT.Quantum.EllipsoidMoments
@@ -7224,6 +7225,25 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.EllipsoidDirac.lap_nonpos_of_max
 #print axioms CFT.EllipsoidDirac.dirac_dirac_zero
 #print axioms CFT.EllipsoidDirac.kernel_zero
+#print axioms CFT.EllipsoidSphere.Ex.lin
+#print axioms CFT.EllipsoidSphere.Ex.quad
+#print axioms CFT.EllipsoidSphere.Ex.id
+#print axioms CFT.EllipsoidSphere.ex_lam
+#print axioms CFT.EllipsoidSphere.o1_sm
+#print axioms CFT.EllipsoidSphere.o2_sm
+#print axioms CFT.EllipsoidSphere.Tt_apply
+#print axioms CFT.EllipsoidSphere.Tt_at
+#print axioms CFT.EllipsoidSphere.norm_pt
+#print axioms CFT.EllipsoidSphere.norm_le_pt
+#print axioms CFT.EllipsoidSphere.norm_co
+#print axioms CFT.EllipsoidSphere.norm_Ws
+#print axioms CFT.EllipsoidSphere.coef_est
+#print axioms CFT.EllipsoidSphere.KE_co
+#print axioms CFT.EllipsoidSphere.Kr_Ws
+#print axioms CFT.EllipsoidSphere.KE_Ws
+#print axioms CFT.EllipsoidSphere.J_est
+#print axioms CFT.EllipsoidSphere.res_est
+#print axioms CFT.EllipsoidSphere.near_est
 #print axioms CFT.EllipsoidDirac.nu_fderiv
 #print axioms CFT.EllipsoidDirac.covT_torsion
 #print axioms CFT.EllipsoidDirac.covT_metric
