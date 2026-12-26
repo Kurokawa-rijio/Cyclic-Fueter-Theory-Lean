@@ -536,6 +536,7 @@ import CFT.Quantum.MonopoleZeroModeHeadline
 import CFT.Quantum.MonopoleZeroModePoles
 import CFT.Quantum.MonopoleZeroModes
 import CFT.Quantum.NeckDensityPhaseDegreeAssembly
+import CFT.Quantum.NeckDiracSplit
 import CFT.Quantum.NeckExactAssembly
 import CFT.Quantum.NeckFieldSelection
 import CFT.Quantum.NeckFrameDirac
@@ -549,6 +550,7 @@ import CFT.Quantum.NeckModes
 import CFT.Quantum.NeckOpticsRays
 import CFT.Quantum.NeckQuantumHeadline
 import CFT.Quantum.NeckQuantumStress
+import CFT.Quantum.NeckReductionHeadline
 import CFT.Quantum.NeckSpinConnection
 import CFT.Quantum.NeckStress
 import CFT.Quantum.NeckStressFields
@@ -556,6 +558,7 @@ import CFT.Quantum.NeckTemperatureSigns
 import CFT.Quantum.NeckUniqueOnStrip
 import CFT.Quantum.NeckWDWReducedPhase
 import CFT.Quantum.NeckWModeDimensionAssembly
+import CFT.Quantum.NeckZeroModeHeadline
 import CFT.Quantum.NiehYanCouplingIdentification
 import CFT.Quantum.NonextremalThroatLength
 import CFT.Quantum.NullFocusing
@@ -20419,9 +20422,21 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.IXYM.ym_first_variation
 #print axioms CFT.IXYM.u1_projection
 #print axioms CFT.NeckDirac.bf_bv
+#print axioms CFT.NeckDirac.chir_disj
+#print axioms CFT.NeckDirac.d2_iff
+#print axioms CFT.NeckDirac.fS_deriv
+#print axioms CFT.NeckDirac.partial_eq
+#print axioms CFT.NeckDirac.xv22_headline
+#print axioms CFT.NeckDirac.ldirac_doublet
+#print axioms CFT.NeckDirac.neck_index
+#print axioms CFT.NeckDirac.gN4_clifford
+#print axioms CFT.NeckDirac.ldirac_neck
+#print axioms CFT.NeckDirac.ldirac_split
+#print axioms CFT.NeckDirac.tens_fderiv
 #print axioms CFT.NeckDirac.gN_deriv
 #print axioms CFT.NeckDirac.lconn_neck
 #print axioms CFT.NeckDirac.strc_neck
+#print axioms CFT.SelfDualShell.xii7_full
 #print axioms CFT.VII1Assembly.magnetic_ym_thooft_assembly
 #print axioms CFT.XIII3EtaAssembly.xiii3_eta_component_full
 #print axioms CFT.XV5InvariantAssembly.xv5_invariant_regular_cap_neck
