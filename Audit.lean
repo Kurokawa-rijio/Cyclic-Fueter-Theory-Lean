@@ -3209,6 +3209,11 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Sl2Strings.top_prim
 #print axioms CFT.Sl2Strings.top_cas
 #print axioms CFT.Sl2Strings.count
+#print axioms CFT.Sl2Strings.idx_ext
+#print axioms CFT.Sl2Strings.cas_inj
+#print axioms CFT.Sl2Strings.vec_prim
+#print axioms CFT.Sl2Strings.vec_independent
+#print axioms CFT.Sl2Strings.card_idx
 #print axioms CFT.Sl2Strings.decomposition
 #print axioms CFT.SmoothBridge.mem_smooth
 #print axioms CFT.SmoothBridge.contDiff_of

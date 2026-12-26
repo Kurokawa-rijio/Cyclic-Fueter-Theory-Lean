@@ -315,47 +315,71 @@ theorem count (a b : ℕ) : ∑ s : Fin (min a b + 1), (a + b - 2 * (s : ℕ) + 
     rw [min_eq_right h, show b + c + b = b + (b + c) by ring, key]
     ring
 
-set_option maxHeartbeats 2000000 in
+/-- 成分の最高の重さ n = a + b_q − 2s（定義） -/
+def wt {Q : Type*} (a : ℕ) (b : Q → ℕ) (j : Idx a b) : ℕ := a + b j.1 - 2 * j.2.1
+
+theorem idx_ext {Q : Type*} {a : ℕ} {b : Q → ℕ} (hb : Function.Injective b) (j j' : Idx a b) (h1 : b j.1 = b j'.1) (h2 : wt a b j = wt a b j')
+    (h3 : (j.2.2 : ℕ) = (j'.2.2 : ℕ)) : j = j' := by
+  obtain ⟨q, ⟨s, hs⟩, ⟨i, hi⟩⟩ := j
+  obtain ⟨q', ⟨s', hs'⟩, ⟨i', hi'⟩⟩ := j'
+  obtain rfl := hb h1
+  simp only [wt] at h2 h3
+  have : s = s' := by omega
+  subst this
+  subst h3
+  rfl
+
+theorem cas_inj (m n : ℕ) (hmn : (m : F) * (m + 2) = n * (n + 2)) : m = n := by
+  have h1 : m * (m + 2) = n * (n + 2) := by exact_mod_cast hmn
+  have h2 : (m + 1) ^ 2 = (n + 1) ^ 2 := by linarith [(by ring : (m + 1) ^ 2 = m * (m + 2) + 1), (by ring : (n + 1) ^ 2 = n * (n + 2) + 1)]
+  have h3 := Nat.pow_left_injective two_ne_zero h2
+  simp only at h3
+  omega
+
+/-- 基底のベクトル（定義） -/
+noncomputable def vec {Q : Type*} (fv : Module.End F V) (fw : Module.End F W) (x : V) (a : ℕ) (w : Q → W) (b : Q → ℕ) (j : Idx a b) : V ⊗[F] W :=
+  (tot fv fw ^ (j.2.2 : ℕ)) (top fv fw x (w j.1) a (b j.1) j.2.1)
+
+theorem vec_prim (R : Rep hv ev fv) (S : Rep hw ew fw) {x : V} {a : ℕ} (P : Prim hv ev x a) {Q : Type*} {w : Q → W} {b : Q → ℕ}
+    (Pw : ∀ q, Prim hw ew (w q) (b q)) (j : Idx a b) :
+    Prim (tot hv hw) (tot ev ew) (top fv fw x (w j.1) a (b j.1) j.2.1) (wt a b j) :=
+  top_prim R S P (Pw j.1) (by have := j.2.1.2; omega) (by have := j.2.1.2; omega)
+
+theorem vec_independent (R : Rep hv ev fv) (S : Rep hw ew fw) {x : V} {a : ℕ} (P : Prim hv ev x a) {Q : Type*} [Finite Q] {w : Q → W} {b : Q → ℕ}
+    (hb : Function.Injective b) (Pw : ∀ q, Prim hw ew (w q) (b q)) : LinearIndependent F (vec fv fw x a w b) := by
+  have T := tot_rep R S
+  refine joint_independent ((cas hw ew fw).lTensor V) (cas (tot hv hw) (tot ev ew) (tot fv fw)) (tot hv hw)
+    (fun j => (b j.1 : F) * (b j.1 + 2)) (fun j => (wt a b j : F) * (wt a b j + 2)) (fun j => (wt a b j : F) - 2 * ((j.2.2 : ℕ) : F)) _
+    (fun j => string_ne T (vec_prim R S P Pw j) (Nat.lt_succ_iff.mp j.2.2.2))
+    (fun j => (top_cas R S P (Pw j.1) _).2) (fun j => string_cas T (vec_prim R S P Pw j) _) (fun j => string_h T (vec_prim R S P Pw j) _) ?_
+  intro j j' h1 h2 h3
+  have k2 := cas_inj _ _ h2
+  refine idx_ext hb j j' (cas_inj _ _ h1) k2 ?_
+  simp only [k2] at h3
+  have h5 : ((j.2.2 : ℕ) : F) = ((j'.2.2 : ℕ) : F) := mul_left_cancel₀ (two_ne_zero (α := F)) (sub_right_injective h3)
+  exact_mod_cast h5
+
+theorem card_idx {Q : Type*} [Fintype Q] (a : ℕ) (b : Q → ℕ) : Fintype.card (Idx a b) = (a + 1) * ∑ q, (b q + 1) := by
+  rw [Finset.mul_sum, Fintype.card_sigma]
+  refine Finset.sum_congr rfl fun q _ => ?_
+  rw [Fintype.card_sigma, ← count a (b q)]
+  simp only [Fintype.card_fin]
+
 /-- 定理（重・主）：V（最高の重さ a、次元 a + 1）と W（最高の重さ b_q のベクトル、次元の和 Σ(b_q + 1)、b_q はたがいに違う）について、
     V ⊗ W には、全体のカシミールの固有ベクトルから成る基底がある：固有値は n(n + 2)、n = a + b_q − 2s（s ≤ min(a, b_q)）で、
     それぞれ n + 1 本 -/
 theorem decomposition [FiniteDimensional F V] [FiniteDimensional F W] (R : Rep hv ev fv) (S : Rep hw ew fw) {x : V} {a : ℕ} (P : Prim hv ev x a)
-    (hV : Module.finrank F V = a + 1) {Q : Type*} [Fintype Q] {w : Q → W} {b : Q → ℕ} (hb : Function.Injective b)
+    (hV : Module.finrank F V = a + 1) {Q : Type*} [Fintype Q] [Nonempty Q] {w : Q → W} {b : Q → ℕ} (hb : Function.Injective b)
     (Pw : ∀ q, Prim hw ew (w q) (b q)) (hW : Module.finrank F W = ∑ q, (b q + 1)) :
     ∃ B : Basis (Idx a b) F (V ⊗[F] W), ∀ j,
-      cas (tot hv hw) (tot ev ew) (tot fv fw) (B j) = (((a + b j.1 - 2 * j.2.1 : ℕ) : F) * ((a + b j.1 - 2 * j.2.1 : ℕ) + 2)) • B j := by
-  have T := tot_rep R S
-  let y : Idx a b → V ⊗[F] W := fun j => (tot fv fw ^ (j.2.2 : ℕ)) (top fv fw x (w j.1) a (b j.1) j.2.1)
-  have pr : ∀ j : Idx a b, Prim (tot hv hw) (tot ev ew) (top fv fw x (w j.1) a (b j.1) j.2.1) (a + b j.1 - 2 * j.2.1) := fun j =>
-    top_prim R S P (Pw j.1) (by have := j.2.1.2; omega) (by have := j.2.1.2; omega)
-  have inj : ∀ m n : ℕ, (m : F) * (m + 2) = n * (n + 2) → m = n := fun m n hmn => by
-    have : m * (m + 2) = n * (n + 2) := by exact_mod_cast hmn
-    have h2 : (m + 1) ^ 2 = (n + 1) ^ 2 := by linarith [(by ring : (m + 1) ^ 2 = m * (m + 2) + 1), (by ring : (n + 1) ^ 2 = n * (n + 2) + 1)]
-    have h3 := Nat.pow_left_injective one_le_two h2
-    omega
-  have li : LinearIndependent F y :=
-    joint_independent ((cas hw ew fw).lTensor V) (cas (tot hv hw) (tot ev ew) (tot fv fw)) (tot hv hw)
-      (fun j => (b j.1 : F) * (b j.1 + 2)) (fun j => ((a + b j.1 - 2 * j.2.1 : ℕ) : F) * ((a + b j.1 - 2 * j.2.1 : ℕ) + 2))
-      (fun j => ((a + b j.1 - 2 * j.2.1 : ℕ) : F) - 2 * ((j.2.2 : ℕ) : F)) y
-      (fun j => string_ne T (pr j) (by have := j.2.2.2; omega))
-      (fun j => (top_cas R S P (Pw j.1) _).2) (fun j => string_cas T (pr j) _) (fun j => string_h T (pr j) _)
-      (by
-        rintro ⟨q, s, i⟩ ⟨q', s', i'⟩ h1 h2 h3
-        obtain rfl := hb (inj _ _ h1)
-        have h4 := inj _ _ h2
-        have hs : s = s' := Fin.ext (by have := s.2; have := s'.2; simp only at h4; omega)
-        subst hs
-        have h5 : ((i : ℕ) : F) = ((i' : ℕ) : F) := mul_left_cancel₀ (two_ne_zero (α := F)) (sub_right_injective h3)
-        have h6 : i = i' := Fin.ext (by exact_mod_cast h5)
-        rw [h6])
+      cas (tot hv hw) (tot ev ew) (tot fv fw) (B j) = ((wt a b j : F) * (wt a b j + 2)) • B j := by
+  have li := vec_independent (fv := fv) (fw := fw) R S P hb Pw
   have hc : Fintype.card (Idx a b) = Module.finrank F (V ⊗[F] W) := by
-    rw [Module.finrank_tensorProduct, hV, hW, Finset.mul_sum, Fintype.card_sigma]
-    refine Finset.sum_congr rfl fun q _ => ?_
-    rw [Fintype.card_sigma, ← count a (b q)]
-    simp
+    rw [Module.finrank_tensorProduct, hV, hW, card_idx]
+  haveI : Nonempty (Idx a b) := ⟨⟨Classical.arbitrary Q, 0, 0⟩⟩
   refine ⟨basisOfLinearIndependentOfCardEqFinrank li hc, fun j => ?_⟩
   rw [coe_basisOfLinearIndependentOfCardEqFinrank]
-  exact string_cas T (pr j) _
+  exact string_cas (tot_rep R S) (vec_prim R S P Pw j) _
 
 end tensor
 
