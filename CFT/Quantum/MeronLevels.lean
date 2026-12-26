@@ -14,6 +14,9 @@ namespace CFT.MeronLevels
 
 open CFT.MeronFields CFT.MeronSpectrum CFT.Sl2Strings CFT.MeronAction
 
+set_option synthInstance.maxHeartbeats 400000
+set_option maxHeartbeats 4000000
+
 /-- V_{k,m}（定義）：f^i q_m（i = 0, …, k）の張る空間 -/
 noncomputable def Vk (k m : ℕ) : Submodule ℂ F := Submodule.span ℂ (Set.range fun i : Fin (k + 1) => (fF ^ (i : ℕ)) (qq k m))
 
@@ -123,44 +126,19 @@ theorem jj_ad (V : Submodule ℂ F) (z : V ⊗[ℂ] T3) : jj V (ad1.lTensor V z)
       rw [LinearMap.lTensor_tmul, brN_apply]
       funext i
       rw [jj_tmul]
-      fin_cases i <;> simp [s3, jj_tmul, ad1_apply, ad2_apply, ad3_apply, oneF_mul, smul_smul]
+      fin_cases i <;> simp [s3, jj_tmul, ad1_apply, ad2_apply, ad3_apply, oneF_mul, smul_smul] <;> exact neg_smul _ _
 
 /-- 六つの作用素からつくる 4L₁ の成分（定義、`L1mat` と同じ形） -/
 def L1gen {N : Type*} [AddCommGroup N] [Module ℂ N] (X1 X2 X3 A1 A2 A3 : Module.End ℂ N) (d c : Fin 3) : Module.End ℂ N :=
   sqE (curlE X1 X2 X3 A1 A2 A3) d c - gradDiv X1 X2 X3 A1 A2 A3 d c + curvF X1 X2 X3 A1 A2 A3 d c
 
-set_option maxHeartbeats 2000000 in
 /-- 補題（中）：六つの作用素と両立する写像は 4L₁ とも両立する -/
 theorem L1gen_comm {N M : Type*} [AddCommGroup N] [Module ℂ N] [AddCommGroup M] [Module ℂ M] {X1 X2 X3 A1 A2 A3 : Module.End ℂ N}
     {Y1 Y2 Y3 B1 B2 B3 : Module.End ℂ M} (j : N →ₗ[ℂ] M) (h1 : ∀ z, j (X1 z) = Y1 (j z)) (h2 : ∀ z, j (X2 z) = Y2 (j z)) (h3 : ∀ z, j (X3 z) = Y3 (j z))
     (g1 : ∀ z, j (A1 z) = B1 (j z)) (g2 : ∀ z, j (A2 z) = B2 (j z)) (g3 : ∀ z, j (A3 z) = B3 (j z)) (d c : Fin 3) (z : N) :
     j (L1gen X1 X2 X3 A1 A2 A3 d c z) = L1gen Y1 Y2 Y3 B1 B2 B3 d c (j z) := by
-  let S : Subring (Module.End ℂ N × Module.End ℂ M) :=
-    { carrier := {p | ∀ z, j (p.1 z) = p.2 (j z)}
-      mul_mem' := fun {p q} hp hq z => by
-        show j (p.1 (q.1 z)) = p.2 (q.2 (j z))
-        rw [hp, hq]
-      one_mem' := fun z => rfl
-      add_mem' := fun {p q} hp hq z => by
-        show j (p.1 z + q.1 z) = p.2 (j z) + q.2 (j z)
-        rw [map_add, hp, hq]
-      zero_mem' := fun z => map_zero j
-      neg_mem' := fun {p} hp z => by
-        show j (-(p.1 z)) = -(p.2 (j z))
-        rw [map_neg, hp] }
-  have sm : ∀ (p : Module.End ℂ N × Module.End ℂ M), p ∈ S → ∀ z, j (p.1 z) = p.2 (j z) := fun p hp => hp
-  let x1 : S := ⟨(X1, Y1), h1⟩
-  let x2 : S := ⟨(X2, Y2), h2⟩
-  let x3 : S := ⟨(X3, Y3), h3⟩
-  let a1 : S := ⟨(A1, B1), g1⟩
-  let a2 : S := ⟨(A2, B2), g2⟩
-  let a3 : S := ⟨(A3, B3), g3⟩
-  let w : S := sqE (curlE x1 x2 x3 a1 a2 a3) d c - gradDiv x1 x2 x3 a1 a2 a3 d c + curvF x1 x2 x3 a1 a2 a3 d c
-  have hw : (w : Module.End ℂ N × Module.End ℂ M) = (L1gen X1 X2 X3 A1 A2 A3 d c, L1gen Y1 Y2 Y3 B1 B2 B3 d c) := by
-    fin_cases d <;> fin_cases c <;> rfl
-  have := sm _ w.2 z
-  rw [hw] at this
-  exact this
+  fin_cases d <;> fin_cases c <;>
+    simp [L1gen, sqE, curlE, gradDiv, curvF, two_app, four_app, h1, h2, h3, g1, g2, g3]
 
 /-- 補題（中）：su(2) 値の関数の空間での関係 -/
 theorem s3_rel : Su2 s3.X1 s3.X2 s3.X3 ∧ Su2 (s3.br s3.e1 : Module.End ℂ Nf) (s3.br s3.e2) (s3.br s3.e3) ∧
