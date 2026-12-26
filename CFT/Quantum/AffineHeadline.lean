@@ -59,7 +59,7 @@ theorem lc_semigroup (t : ℝ) (ψ : ℝ → ℂ) (u : ℝ) :
 
 theorem lc_surj (f : ℝ → ℂ) : ∃ ψ : ℝ → ℂ, lc ψ = f := by
   refine ⟨fun k => ((rexp (-(Real.log k / 2)) : ℝ) : ℂ) * f (Real.log k), funext fun u => ?_⟩
-  unfold lc
+  show ((rexp (u / 2) : ℝ) : ℂ) * (((rexp (-(Real.log (rexp u) / 2)) : ℝ) : ℂ) * f (Real.log (rexp u))) = f u
   rw [Real.log_exp, ← mul_assoc, ← Complex.ofReal_mul, ← Real.exp_add, add_neg_cancel, Real.exp_zero, Complex.ofReal_one, one_mul]
 
 /-! ### 生成子 -/
