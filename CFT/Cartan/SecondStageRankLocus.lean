@@ -29,6 +29,7 @@ def Dlt (x : Fin 7 → K) : K := Dl (x 0 - x 1) (x 0 - x 2) (x 1 - x 2) (gA x) (
 def M4 (P Q R a b c d : K) : Matrix (Fin 4) (Fin 4) K :=
   !![-(R ^ 2 * a), -(R * d), Q * b, P * c; Q ^ 2 * b, P * c, R * a, Q * d; P ^ 2 * c, -(Q * b), P * d, -(R * a); P * Q * R * d, -(R ^ 2 * a), -(P ^ 2 * c), Q ^ 2 * b]
 
+/-- 種類：定理。4×4 の行列式は −Δ。仮定 h は数学的には不要（使う場面ではいつも成り立つので、付けたままにしている） -/
 theorem M4_det (P Q R a b c d : K) (h : P = Q - R) : (M4 P Q R a b c d).det = -Dl P Q R a b c d := by
   rw [Matrix.det_succ_row_zero, Fin.sum_univ_four]
   simp only [Matrix.det_fin_three, Matrix.submatrix_apply,
