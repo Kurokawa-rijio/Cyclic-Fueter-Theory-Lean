@@ -9,6 +9,8 @@ namespace CFT.EllipsoidSphere
 
 open Finset Metric CFT.EllipsoidDirac CFT.SphereCalc CFT.SphereCalc.SV
 
+open scoped Pointwise
+
 local notation "⟪" x ", " y "⟫" => @inner ℝ _ _ x y
 
 variable {N : ℕ} [Nontrivial (Eu N)] {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] {γ : Eu N →L[ℝ] S →L[ℝ] S} {m : Fin N → ℝ}
@@ -41,9 +43,10 @@ theorem hF_cm {c : ℝ} (hc : 0 < c) (m : Fin N → ℝ) (x : Eu N) : hF (cm c m
     rw [mul_sum]
     exact sum_congr rfl fun j _ => by ring
   unfold hF
+  have k : c ^ 4 * (c ^ 2)⁻¹ = c ^ 2 := by
+    rw [show c ^ 4 = c ^ 2 * c ^ 2 by ring, mul_assoc, mul_inv_cancel₀ (pow_ne_zero 2 hc.ne'), mul_one]
   rw [h1, h2, aF_cm, mul_inv]
-  field_simp
-  ring
+  linear_combination -(cF m x * (aF m x)⁻¹) * k
 
 theorem Kt_cm {c : ℝ} (hc : 0 < c) (hm : ∀ j, 0 < m j) (f : SV N S) : Kt γ (cm c m) (cm_pos hc hm) f = c • Kt γ m hm f := by
   have h1 : rs γ (fun k j => cm c m k * cm c m j / 2) f = (c ^ 2) • rs γ (fun k j => m k * m j / 2) f := by
