@@ -151,3 +151,4 @@ theorem kappa_lower {ι : Type*} {k D : ℝ} (hk : 0 < k) (S : Finset ι) {w δ 
   linarith
 
 end CFT.Overlap
+
