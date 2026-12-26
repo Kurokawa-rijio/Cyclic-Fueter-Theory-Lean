@@ -146,6 +146,7 @@ import CFT.Foundations.Q5FSDistanceMetric
 import CFT.Foundations.Q5GeodesicEquation
 import CFT.Foundations.Q6AngularMomentumSU2
 import CFT.Foundations.Q6GeneralSpinComposition
+import CFT.Foundations.QuasiModeBound
 import CFT.Foundations.QuaternionBasics
 import CFT.Foundations.QuaternionCommutantSO4
 import CFT.Foundations.QuaternionConventionsNorm
@@ -3364,6 +3365,9 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Q6General.cg_step
 #print axioms CFT.Q6General.cg_singlet_iff
 #print axioms CFT.Q6General.cg_dim_sum_self
+#print axioms CFT.QuasiMode.cs
+#print axioms CFT.QuasiMode.cs_le
+#print axioms CFT.QuasiMode.lower_bound
 #print axioms CFT.AlphaI.i_sq
 #print axioms CFT.AlphaI.j_sq
 #print axioms CFT.AlphaI.k_sq

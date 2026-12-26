@@ -143,6 +143,7 @@ import CFT.Foundations.Q5FSDistanceMetric
 import CFT.Foundations.Q5GeodesicEquation
 import CFT.Foundations.Q6AngularMomentumSU2
 import CFT.Foundations.Q6GeneralSpinComposition
+import CFT.Foundations.QuasiModeBound
 import CFT.Foundations.QuaternionBasics
 import CFT.Foundations.QuaternionCommutantSO4
 import CFT.Foundations.QuaternionConventionsNorm
