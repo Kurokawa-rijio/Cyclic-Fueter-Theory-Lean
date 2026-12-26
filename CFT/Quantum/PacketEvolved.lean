@@ -41,8 +41,10 @@ theorem gm_conj (S : Eig ε ι) (α β : ι → ℝ) (i : ι) (η η' : ℝ) :
     rw [← Complex.exp_add]; congr 1; push_cast; ring
   unfold gm
   rw [e, map_mul, ← Complex.exp_conj, map_mul, conj_I, conj_ofReal, map_add, map_mul, conj_I, conj_ofReal, conj_ofReal, mul_neg]
+  generalize cexp (-((nu ε S.E i * η' : ℝ) * I)) = A
+  generalize cexp ((nu ε S.E i * η : ℝ) * I) = A'
   push_cast
-  linear_combination (-(β i : ℂ) ^ 2 * cexp (-((nu ε S.E i * η' : ℂ) * I)) * cexp ((nu ε S.E i * η : ℂ) * I)) * I_sq
+  linear_combination (-(β i : ℂ) ^ 2 * A * A') * I_sq
 
 /-- 定理（中・主）：波束どうしの内積 -/
 theorem uw_inner (S : Eig ε ι) (s : Finset ι) (α β : ι → ℝ) (η η' : ℝ) :
@@ -63,7 +65,8 @@ theorem uw_inner (S : Eig ε ι) (s : Finset ι) (α β : ι → ℝ) (η η' : 
   rw [integral_finset_sum _ fun j _ => i0 i j]
   have v : ∀ j, ∫ f, (starRingEnd ℂ) (gm S α β i η') * gm S α β j η * ((S.χ i f * S.χ j f : ℝ) : ℂ)
       = if i = j then (starRingEnd ℂ) (gm S α β i η') * gm S α β j η else 0 := fun j => by
-    rw [integral_mul_left, integral_ofReal, S.orth_int]
+    have r : ∫ f, ((S.χ i f * S.χ j f : ℝ) : ℂ) = ((∫ f, S.χ i f * S.χ j f : ℝ) : ℂ) := integral_ofReal
+    rw [integral_mul_left, r, S.orth_int]
     split_ifs <;> simp
   simp only [v]
   rw [Finset.sum_ite_eq, if_pos hi, gm_conj]
@@ -74,7 +77,8 @@ theorem uw_norm (S : Eig ε ι) (s : Finset ι) (α β : ι → ℝ) (η : ℝ) 
   have e : ∀ f, (starRingEnd ℂ) (uw S s α β η f) * uw S s α β η f = ((‖uw S s α β η f‖ ^ 2 : ℝ) : ℂ) := fun f => by
     rw [mul_comm, mul_conj, normSq_eq_abs, ← Complex.norm_eq_abs]
   simp only [e, sub_self, mul_zero, ofReal_zero, zero_mul, Complex.exp_zero, mul_one] at h
-  rw [integral_ofReal, ← ofReal_sum] at h
+  have r : ∫ f, ((‖uw S s α β η f‖ ^ 2 : ℝ) : ℂ) = ((∫ f, ‖uw S s α β η f‖ ^ 2 : ℝ) : ℂ) := integral_ofReal
+  rw [r, ← ofReal_sum] at h
   exact_mod_cast h
 
 /-- 定理（重・主）：u_η は軌道の点に集まっている -/
@@ -82,8 +86,8 @@ theorem uw_loc (S : Eig ε ι) (s : Finset ι) (α β : ι → ℝ) (hε : 0 < �
     (hP : ∀ η, HasDerivAt P (V1 (c η) / 2) η) (bc : ∀ η, |c η| ≤ B) (bP : ∀ η, |P η| ≤ B) (h1 : ∑ i ∈ s, (α i ^ 2 + β i ^ 2) ≤ 1) {K : ℝ}
     (hK : ∫ f, dens ε (c 0) (P 0) (S.ps α s f) (S.ps β s f) (S.ps1 α s f) (S.ps1 β s f) f ≤ K * ε) :
     ∃ C, ∀ η, |η| ≤ Real.pi → Loc C ε (K * Real.exp ((4 * B + 3) * Real.pi)) (c η) (P η) (uw S s α β η) (uw1 S s α β η) := by
-  have hW := finite_wave s S.E α β hε.ne' (fun i _ => S.d0 i) (fun i _ => S.d1 i)
-  have hs := finite_small s S.E α β (ε := ε) S.D0 (fun i _ => S.b0 i) (fun i _ => S.b1 i)
+  have hW := finite_wave s S.E α β S.χ S.χ1 hε.ne' (fun i _ => S.d0 i) (fun i _ => S.d1 i)
+  have hs := finite_small s S.E α β S.χ S.χ1 (ε := ε) S.D0 (fun i _ => S.b0 i) (fun i _ => S.b1 i)
   set C := ∑ i ∈ s, (1 + |S.E i|) * (|α i| + |β i|) * S.D i
   have B0 : 0 ≤ B := (abs_nonneg _).trans (bc 0)
   have z0 : Gm ε c P (cb s 1 (cA ε S.E α β) S.χ) (cb s 1 (cB ε S.E α β) S.χ) (cb s 1 (cA ε S.E α β) S.χ1) (cb s 1 (cB ε S.E α β) S.χ1) 0
