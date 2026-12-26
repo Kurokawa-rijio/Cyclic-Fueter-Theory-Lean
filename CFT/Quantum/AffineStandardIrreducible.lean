@@ -19,7 +19,10 @@ namespace CFT.PhysInner
 noncomputable def xx (u : ℝ) : ℝ := rexp (-rexp u)
 
 theorem xx_mem (u : ℝ) : xx u ∈ Ioo (0 : ℝ) 1 :=
-  ⟨Real.exp_pos _, Real.exp_lt_one (neg_lt_zero.mpr (Real.exp_pos u))⟩
+  ⟨Real.exp_pos _, by
+    show rexp (-rexp u) < 1
+    rw [← Real.exp_zero]
+    exact Real.exp_lt_exp.mpr (neg_lt_zero.mpr (Real.exp_pos u))⟩
 
 theorem xx_log (u : ℝ) : Real.log (-Real.log (xx u)) = u := by
   unfold xx
@@ -90,7 +93,11 @@ theorem laplace_unique {F : ℝ → ℂ} (hF : Integrable F)
     rw [integral_mul_left, h i, mul_zero]
   have gI : Integrable fun u => g u • F u := by
     obtain ⟨C, hC⟩ := gs.exists_bound_of_continuous gc
-    exact hF.bdd_smul (c := C) gc.aestronglyMeasurable (Eventually.of_forall hC)
+    have k : Integrable fun u => (g u : ℂ) * F u :=
+      hF.bdd_mul' (c := C) (Complex.continuous_ofReal.comp gc).aestronglyMeasurable (Eventually.of_forall fun u => by
+        rw [Complex.norm_real]
+        exact hC u)
+    exact k.congr (Eventually.of_forall fun u => Complex.real_smul.symm)
   by_contra ne
   set I := ∫ u, g u • F u
   set M := ∫ u, ‖F u‖
@@ -150,7 +157,8 @@ theorem S_irred : Irred S := by
     simp only [e, lintegral_zero]
   rw [lintegral_lintegral_swap] at d
   · have e : ∀ u, ∫⁻ w, (‖g u‖₊ : ENNReal) * ‖f (u + w)‖₊ = ‖g u‖₊ * ∫⁻ w, (‖f w‖₊ : ENNReal) := fun u => by
-      rw [lintegral_const_mul _ (mf.comp (measurable_const_add u)), lintegral_add_left_eq_self (fun w => (‖f w‖₊ : ENNReal)) u]
+      have k : Measurable fun w => (‖f (u + w)‖₊ : ENNReal) := mf.comp (measurable_const_add u)
+      rw [lintegral_const_mul _ k, lintegral_add_left_eq_self (fun w => (‖f w‖₊ : ENNReal)) u]
     simp only [e] at d
     rw [lintegral_mul_const _ mg, mul_eq_zero, lintegral_eq_zero_iff mg, lintegral_eq_zero_iff mf] at d
     have nul : ∀ q : L2R, (fun u => (‖q u‖₊ : ENNReal)) =ᵐ[volume] 0 → q = 0 := fun q hq => by
