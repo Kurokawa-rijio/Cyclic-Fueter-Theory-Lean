@@ -441,7 +441,7 @@ theorem Φ_shift (X : Module.End ℂ V) (a : Fin 3) (z : V ⊗[ℂ] (T3 ⊗[ℂ]
   congr 1
   funext d
   rw [Pi.smul_apply, Φ_X, act_apply]
-  fin_cases d <;> simp [diag2, two_end]
+  fin_cases d <;> simp [diag2, two_end] <;> first | rfl | module | simp only [two_smul]
 
 /-- 補題（中）：カシミールの形の作用 -/
 theorem act_cas {N : Type*} [AddCommGroup N] [Module ℂ N] (x1 x2 x3 a1 a2 a3 : Module.End ℂ N) (f : Fin 3 → N) :

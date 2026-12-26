@@ -8185,8 +8185,11 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PhaseSelection.flow_energy
 #print axioms CFT.PhaseSelection.ix33_headline
 #print axioms CFT.MeronModeCount.idx_sum
+#print axioms CFT.MeronModeCount.lev_range
+#print axioms CFT.MeronModeCount.lam_eq
 #print axioms CFT.MeronModeCount.lev_zero
-#print axioms CFT.MeronModeCount.lev_two
+#print axioms CFT.MeronModeCount.lev_four
+#print axioms CFT.MeronModeCount.reindex
 #print axioms CFT.MeronModeSum.t_facts
 #print axioms CFT.MeronModeSum.h_bound
 #print axioms CFT.MeronModeSum.B_bound
