@@ -18,7 +18,7 @@ namespace CFT.Cartan.Jet
 /-- Δ を a の関数とみると、恒等的に 0 ではない -/
 theorem Dl_finite {P Q R b c d : ℝ} (hR : R ≠ 0) : {a : ℝ | Dl P Q R a b c d = 0}.Finite := by
   set m := b ^ 2 * Q ^ 3 + c ^ 2 * P ^ 3 + d ^ 2 * P * Q * R
-  set p : ℝ[X] := (C (R ^ 3) * X ^ 2 + C m) ^ 2 - C (4 * P * R) * (C (c * P * R) * X - C (b * d * Q ^ 2)) ^ 2
+  set p : ℝ[X] := (C (R ^ 3) * Polynomial.X ^ 2 + C m) ^ 2 - C (4 * P * R) * (C (c * P * R) * Polynomial.X - C (b * d * Q ^ 2)) ^ 2
   have ev : ∀ a, p.eval a = Dl P Q R a b c d := fun a => by
     simp only [p, m, Dl, eval_sub, eval_mul, eval_pow, eval_add, eval_C, eval_X]
     ring
@@ -53,7 +53,14 @@ def mv (x : Fin 7 → ℝ) (e s a : ℝ) : Fin 7 → ℝ := ![x 0 - e, x 1 - e, 
 
 theorem mv_self (x : Fin 7 → ℝ) : mv x 0 1 (x 3) = x := by
   funext i
-  fin_cases i <;> simp [mv]
+  fin_cases i
+  · exact sub_zero (x 0)
+  · exact sub_zero (x 1)
+  · exact sub_zero (x 2)
+  · exact one_mul (x 3)
+  · exact one_mul (x 4)
+  · exact one_mul (x 5)
+  · exact one_mul (x 6)
 
 theorem mv_cont (x : Fin 7 → ℝ) : Continuous fun z : ℝ × ℝ × ℝ => mv x z.1 z.2.1 z.2.2 := by
   refine continuous_pi fun i => ?_
@@ -124,7 +131,9 @@ theorem gen_dense {x : Fin 7 → ℝ} (hx : Dist x) (hB : BjX x = 0) : x ∈ clo
     have Nc : Continuous N := by
       show Continuous fun a : ℝ => qa x * a ^ 2 + qb x * x 4 ^ 2 + qc x * x 5 ^ 2 + qd x * x 6 ^ 2
       fun_prop
-    have N3 : N (x 3) = -S := by linarith
+    have N3 : N (x 3) = -S := by
+      show qa x * x 3 ^ 2 + qb x * x 4 ^ 2 + qc x * x 5 ^ 2 + qd x * x 6 ^ 2 = -S
+      linarith
     have Np : 0 < N (x 3) := by linarith
     set s : ℝ → ℝ := fun a => Real.sqrt (-S / N a)
     have sc : ContinuousAt s (x 3) := Real.continuous_sqrt.continuousAt.comp (continuousAt_const.div Nc.continuousAt Np.ne')
@@ -136,7 +145,7 @@ theorem gen_dense {x : Fin 7 → ℝ} (hx : Dist x) (hB : BjX x = 0) : x ∈ clo
         (mv_cont x).continuousAt (continuousAt_const.prod (sc.prod continuousAt_id))
     have e3 : mv x 0 (s (x 3)) (x 3) = x := by rw [s3, mv_self]
     have U : ∀ᶠ a in 𝓝 (x 3), mv x 0 (s a) a ∈ t ∧ 0 < N a :=
-      (c.eventually (by rw [e3]; exact ht)).and (Nc.continuousAt.eventually (lt_mem_nhds Np))
+      (c.eventually (show ∀ᶠ y in 𝓝 (mv x 0 (s (x 3)) (x 3)), y ∈ t by rw [e3]; exact ht)).and (Nc.continuousAt.eventually (lt_mem_nhds Np))
     have bad : {a : ℝ | Dl (x 0 - x 1) (x 0 - x 2) (x 1 - x 2) (2 * qa x * a) (gB x) (gC x) (gD x) = 0}.Finite := by
       refine Set.Finite.preimage (f := fun a : ℝ => 2 * qa x * a) (Function.Injective.injOn fun a b hab => ?_) (Dl_finite r0)
       exact mul_left_cancel₀ (mul_pos two_pos qp).ne' hab
@@ -173,8 +182,11 @@ theorem gen_dense {x : Fin 7 → ℝ} (hx : Dist x) (hB : BjX x = 0) : x ∈ clo
       rw [zero_mul, zero_div, Real.sqrt_zero]
     have c : Continuous fun e => mv x e 1 (g e) := (mv_cont x).comp (continuous_id.prod_mk (continuous_const.prod_mk gc))
     have e0 : mv x 0 1 (g 0) = x := by
-      rw [g0, ← z3, mv_self]
-    have U : ∀ᶠ e in 𝓝 (0 : ℝ), mv x e 1 (g e) ∈ t := c.continuousAt.eventually (by rw [e0]; exact ht)
+      have m := mv_self x
+      rw [z3] at m
+      rw [g0]
+      exact m
+    have U : ∀ᶠ e in 𝓝 (0 : ℝ), mv x e 1 (g e) ∈ t := c.continuousAt.eventually (show ∀ᶠ y in 𝓝 (mv x 0 1 (g 0)), y ∈ t by rw [e0]; exact ht)
     obtain ⟨e, e1, e2⟩ := ((U.filter_mono nhdsWithin_le_nhds).and (self_mem_nhdsWithin : Set.Ioi (0 : ℝ) ∈ 𝓝[>] 0)).exists
     have ep : (0 : ℝ) < e := e2
     have pos : 0 < e * κ / qa x := div_pos (mul_pos ep κp) qp
