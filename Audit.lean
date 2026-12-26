@@ -557,6 +557,7 @@ import CFT.Quantum.NeckWDWReducedPhase
 import CFT.Quantum.NeckWModeDimensionAssembly
 import CFT.Quantum.NiehYanCouplingIdentification
 import CFT.Quantum.NonextremalThroatLength
+import CFT.Quantum.NullFocusing
 import CFT.Quantum.NullSplitDecomposition
 import CFT.Quantum.NullSplitFieldJet
 import CFT.Quantum.NullSplitRaychaudhuri
@@ -9771,6 +9772,16 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonextremalThroat.nonextremal_throatLength_nonneg
 #print axioms CFT.NonextremalThroat.nonextremal_throat_finite
 #print axioms CFT.NonextremalThroat.nonextremal_throat_not_tendsto_atTop
+#print axioms CFT.NullSplit.invG_inv
+#print axioms CFT.NullSplit.geodesic_uu
+#print axioms CFT.NullSplit.trace_sq_le
+#print axioms CFT.NullSplit.inv_pos_def
+#print axioms CFT.NullSplit.expan_deriv
+#print axioms CFT.NullSplit.focus_affine
+#print axioms CFT.NullSplit.ix31_focusing
+#print axioms CFT.NullSplit.ymT_uu_pos
+#print axioms CFT.NullSplit.ix31_eym
+#print axioms CFT.NullSplit.flat_cone_sharp
 #print axioms CFT.NullSplit.pos2_iff
 #print axioms CFT.NullSplit.eq_split_iff
 #print axioms CFT.NullSplit.solve2
