@@ -240,7 +240,6 @@ theorem inv {F1 F2 : X → ℝ} (hF : Ex F (fun _ => 1) F1 F2) :
   have e7 : (F t x)⁻¹ - (1 + t * -F1 x + t ^ 2 * (F1 x ^ 2 - F2 x)) = -(F t x * P t x - 1) * (F t x)⁻¹ := by
     show (F t x)⁻¹ - P t x = _
     field_simp
-    ring
   rw [e7, abs_mul, abs_neg, abs_of_pos (inv_pos.mpr hpos)]
   have e8 : (F t x)⁻¹ ≤ 4 := by
     rw [inv_le_comm₀ hpos (by norm_num)]
@@ -261,8 +260,8 @@ theorem sqrt {F1 F2 : X → ℝ} (hF : Ex F (fun _ => 1) F1 F2) (h0 : ∀ t x, 0
       rw [show F2 x / 2 - F1 x ^ 2 / 8 = F2 x * (2 : ℝ)⁻¹ + F1 x * F1 x * -(8 : ℝ)⁻¹ by ring]
       exact hC x⟩
   have one : ∃ C, ∀ x : X, |(fun _ => (1 : ℝ)) x| ≤ C := ⟨1, by simp⟩
-  let P : ℝ → X → ℝ := fun t x => 1 + t * (F1 x / 2) + t ^ 2 * (F2 x / 2 - F1 x ^ 2 / 8)
-  have hP : Ex P (fun _ => 1) (fun x => F1 x / 2) (fun x => F2 x / 2 - F1 x ^ 2 / 8) := ⟨one, g1, g2, 0, 1, one_pos, le_rfl, by simp [P]⟩
+  obtain ⟨P, hPd⟩ : ∃ P : ℝ → X → ℝ, P = fun t x => 1 + t * (F1 x / 2) + t ^ 2 * (F2 x / 2 - F1 x ^ 2 / 8) := ⟨_, rfl⟩
+  have hP : Ex P (fun _ => 1) (fun x => F1 x / 2) (fun x => F2 x / 2 - F1 x ^ 2 / 8) := ⟨one, g1, g2, 0, 1, one_pos, le_rfl, by simp [hPd]⟩
   refine ⟨one, g1, g2, ?_⟩
   obtain ⟨c, τ, h1, h1', hc⟩ := (hP.mul hP).err
   obtain ⟨a, σ, h2, _, ha⟩ := hF.err
@@ -271,7 +270,7 @@ theorem sqrt {F1 F2 : X → ℝ} (hF : Ex F (fun _ => 1) F1 F2) (h0 : ∀ t x, 0
     ((min_le_left _ _).trans (min_le_left _ _)).trans h1', fun t ht x => ?_⟩
   have e1 := hc t (ht.trans ((min_le_left _ _).trans (min_le_left _ _))) x
   have e2 := ha t (ht.trans ((min_le_left _ _).trans (min_le_right _ _))) x
-  have e3 : 1 / 2 ≤ P t x := hρ t (ht.trans (min_le_right _ _)) x
+  have e3 : 1 / 2 ≤ P t x := by rw [hPd]; exact hρ t (ht.trans (min_le_right _ _)) x
   have ht3 : 0 ≤ |t| ^ 3 := by positivity
   have hs := Real.sqrt_nonneg (F t x)
   have hq := Real.mul_self_sqrt (h0 t x)
@@ -280,13 +279,15 @@ theorem sqrt {F1 F2 : X → ℝ} (hF : Ex F (fun _ => 1) F1 F2) (h0 : ∀ t x, 0
         = 1 + t * F1 x + t ^ 2 * F2 x := by ring
     rw [k] at e1
     have e : F t x - P t x * P t x = (F t x - (1 + t * F1 x + t ^ 2 * F2 x)) - (P t x * P t x - (1 + t * F1 x + t ^ 2 * F2 x)) := by ring
-    rw [e, add_mul]
-    exact (abs_sub _ _).trans (add_le_add (e2.trans (mul_le_mul_of_nonneg_right (le_abs_self _) ht3))
-      (e1.trans (mul_le_mul_of_nonneg_right (le_abs_self _) ht3)))
+    rw [e]
+    refine (abs_sub _ _).trans ((add_le_add (e2.trans (mul_le_mul_of_nonneg_right (le_abs_self _) ht3))
+      (e1.trans (mul_le_mul_of_nonneg_right (le_abs_self _) ht3))).trans (le_of_eq ?_))
+    ring
   have e5 : F t x - P t x * P t x = (√(F t x) - P t x) * (√(F t x) + P t x) := by linear_combination -hq
   have e6 : 1 / 2 ≤ √(F t x) + P t x := by linarith
   rw [e5, abs_mul, abs_of_pos (show 0 < √(F t x) + P t x by linarith)] at e4
-  show |√(F t x) - P t x| ≤ _
+  have hPx : 1 + t * (F1 x / 2) + t ^ 2 * (F2 x / 2 - F1 x ^ 2 / 8) = P t x := by rw [hPd]
+  rw [hPx]
   have e7 : |√(F t x) - P t x| * (1 / 2) ≤ |√(F t x) - P t x| * (√(F t x) + P t x) := mul_le_mul_of_nonneg_left e6 (abs_nonneg _)
   linarith
 
@@ -299,8 +300,11 @@ theorem integral [MeasurableSpace X] (μ : Measure X) [IsFiniteMeasure μ] (hF :
   refine ⟨c * (μ Set.univ).toReal, τ, h1, h1', fun t ht _ => ?_⟩
   have e : ∫ x, F t x ∂μ - (∫ x, F0 x ∂μ + t * ∫ x, F1 x ∂μ + t ^ 2 * ∫ x, F2 x ∂μ)
       = ∫ x, (F t x - (F0 x + t * F1 x + t ^ 2 * F2 x)) ∂μ := by
-    rw [integral_sub (i t) ((i0.add (i1.const_mul t)).add (i2.const_mul _)), integral_add (i0.add (i1.const_mul t)) (i2.const_mul _),
-      integral_add i0 (i1.const_mul t), integral_mul_left, integral_mul_left]
+    have j1 : Integrable (fun x => t * F1 x) μ := i1.const_mul t
+    have j2 : Integrable (fun x => t ^ 2 * F2 x) μ := i2.const_mul _
+    have j3 : Integrable (fun x => F0 x + t * F1 x) μ := i0.add j1
+    have j4 : Integrable (fun x => F0 x + t * F1 x + t ^ 2 * F2 x) μ := j3.add j2
+    rw [integral_sub (i t) j4, integral_add j3 j2, integral_add i0 j1, integral_mul_left, integral_mul_left]
   rw [e, ← Real.norm_eq_abs]
   refine (norm_integral_le_of_norm_le_const (Filter.Eventually.of_forall fun x => hc t ht x)).trans (le_of_eq ?_)
   ring
