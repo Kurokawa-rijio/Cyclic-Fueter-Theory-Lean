@@ -254,3 +254,4 @@ theorem iota_equiv (X Y : su 2) : g4 X.1 X.1 * (iota Y).1 - (iota Y).1 * g4 X.1 
   fin_cases i <;> fin_cases j <;> simp [g4, Matrix.mul_apply, Fin.sum_univ_four] <;> ring
 
 end CFT.OrthLie
+

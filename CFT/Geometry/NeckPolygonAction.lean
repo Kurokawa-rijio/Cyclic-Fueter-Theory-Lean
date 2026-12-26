@@ -12,6 +12,8 @@
 import CFT.Geometry.NeckPatchGaussBonnet
 import CFT.Geometry.DiagonalMetricCurvature
 import CFT.Quantum.YangMillsAnsatzStress
+import Mathlib.Analysis.SpecialFunctions.Integrals
+import Mathlib.Data.Real.Pi.Bounds
 
 namespace CFT.NeckPatch
 
@@ -106,7 +108,7 @@ theorem region_gauss_bonnet {l : ℝ} (hl : l ≠ 0) :
   rw [Finset.sum_sub_distrib, Finset.sum_const, nsmul_eq_mul]
   unfold Region.chi
   push_cast
-  linear_combination hs - π * eN - π * cl
+  linear_combination hs - π * eN + π * cl
 
 end region
 
@@ -176,7 +178,8 @@ theorem curv_zero {l y θ : ℝ} (hl : l ≠ 0) (hy : sin y ≠ 0) (hθ : sin θ
     nR (fN l y) l (sin θ) (cos θ) (fN1 l y) (fN2 l y) = 0 ∧
       ymFsq (diagInv (nH (fN l y) l (sin θ))) (ymF 0 0 0 (sin θ) (cos θ)) = 2 / l ^ 4 := by
   constructor
-  · rw [nR_eq (div_ne_zero (pow_ne_zero 2 hl) (pow_ne_zero 2 hy)) hl hθ (sin_sq_add_cos_sq θ)]
+  · have hf : fN l y ≠ 0 := div_ne_zero (pow_ne_zero 2 hl) (pow_ne_zero 2 hy)
+    rw [nR_eq hf hl hθ (sin_sq_add_cos_sq θ)]
     have c2 : cos y ^ 2 = 1 - sin y ^ 2 := by linarith [sin_sq_add_cos_sq y]
     unfold fN fN1 fN2
     field_simp
@@ -273,7 +276,6 @@ theorem xiii4e_headline (D : Region F E V) {G l : ℝ} (hG : G ≠ 0) (hl : l �
   refine ⟨h1, h2, fun hk => ?_, ?_, ?_⟩
   · rw [h1, h2, hk]
     field_simp
-    ring
   · rw [h1, h2]
     unfold ghy
     field_simp
@@ -306,7 +308,7 @@ theorem patch_example : Patch fun p : ℝ × ℝ => ((p.1 : ℂ) + (1 + (p.2 : �
       have b : HasFDerivAt (fun p : ℝ × ℝ => (p.2 : ℂ)) (Complex.ofRealCLM.comp (ContinuousLinearMap.snd ℝ ℝ ℝ)) p :=
         (Complex.ofRealCLM.comp (ContinuousLinearMap.snd ℝ ℝ ℝ)).hasFDerivAt
       refine (a.add ((b.const_add 1).mul_const' Complex.I)).congr_fderiv ?_
-      ext v <;> simp
+      ext <;> simp
   refine ⟨?_, fun p hp => ?_, fun p _ => ?_⟩
   · exact (Complex.ofRealCLM.contDiff.comp contDiff_fst).add ((contDiff_const.add (Complex.ofRealCLM.contDiff.comp contDiff_snd)).mul contDiff_const)
   · have h2 := hp.2
@@ -320,3 +322,4 @@ theorem patch_example : Patch fun p : ℝ × ℝ => ((p.1 : ℂ) + (1 + (p.2 : �
 end headline
 
 end CFT.NeckPatch
+
