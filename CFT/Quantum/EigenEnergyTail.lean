@@ -67,8 +67,9 @@ theorem Eig.energy_eq (B : Eig ε ι) (hε : ε ≠ 0) (h : Nice C g g1 g2) (s :
     exact Finset.sum_eq_zero fun i hi => by rw [integral_mul_left, B.res_orth h s hi, mul_zero]
   have e1 : ∫ f, ((ε ^ 2 * B.v1 g g1 s f ^ 2 + V f * B.v g s f ^ 2) - B.v g s f * hh ε g g2 f + B.v g s f * B.ps (fun i => B.E i * B.co g i) s f)
       = (∫ f, (ε ^ 2 * B.v1 g g1 s f ^ 2 + V f * B.v g s f ^ 2)) - (∫ f, B.v g s f * hh ε g g2 f) + 0 := by
-    rw [← z, ← integral_sub i1 i2, ← integral_add (i1.sub i2) i3]
-    rfl
+    have a1 := integral_add (i1.sub i2) i3
+    simp only [Pi.sub_apply] at a1
+    rw [a1, integral_sub i1 i2, z]
   rw [e1] at ft
   linarith
 
@@ -80,7 +81,9 @@ theorem int_cs {F G : ℝ → ℝ} (h1 : Integrable fun f => F f ^ 2) (h2 : Inte
       have i1 := h1.const_mul (t * t)
       have i2 := h2.const_mul (2 * t)
       have e0 : ∀ f, (t * F f + G f) ^ 2 = t * t * F f ^ 2 + 2 * t * (F f * G f) + G f ^ 2 := fun f => by ring
-      rw [integral_congr_ae (Eventually.of_forall e0), integral_add (i1.add i2) h3, integral_add i1 i2, integral_mul_left, integral_mul_left]
+      have a1 := integral_add (i1.add i2) h3
+      simp only [Pi.add_apply] at a1
+      rw [integral_congr_ae (Eventually.of_forall e0), a1, integral_add i1 i2, integral_mul_left, integral_mul_left]
       ring
     rw [← e]
     exact integral_nonneg fun f => sq_nonneg _
