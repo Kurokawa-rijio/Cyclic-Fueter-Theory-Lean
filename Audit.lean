@@ -1722,6 +1722,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Cartan.Jet.ker_hess
 #print axioms CFT.Cartan.Jet.inj_iff
 #print axioms CFT.Cartan.Jet.rank_iff
+#print axioms CFT.Cartan.Jet.sum12
 #print axioms CFT.Cartan.Jet.Amat_mulVec
 #print axioms CFT.Cartan.Jet.GB3
 #print axioms CFT.Cartan.Jet.GB4

@@ -85,13 +85,18 @@ def AE (x : Fin 7 → K) (E : Fin 3 → Fin 4 → K) : Row → K
 def Amat (x : Fin 7 → K) : Matrix Row (Fin 3 × Fin 4) K :=
   fun ρ c => AE x (fun k j => if (k, j) = c then 1 else 0) ρ
 
+theorem sum12 {M : Type*} [AddCommMonoid M] (f : Fin 12 → M) :
+    ∑ i, f i = f 0 + f 1 + f 2 + f 3 + f 4 + f 5 + f 6 + f 7 + f 8 + f 9 + f 10 + f 11 := by
+  simp only [Fin.sum_univ_castSucc (n := 11), Fin.sum_univ_castSucc (n := 10), Fin.sum_univ_castSucc (n := 9), Fin.sum_univ_castSucc (n := 8), Fin.sum_univ_eight]
+  rfl
+
 theorem Amat_mulVec (x : Fin 7 → K) (E : Fin 3 → Fin 4 → K) (ρ : Row) : (Amat x *ᵥ fun c => E c.1 c.2) ρ = AE x E ρ := by
   show ∑ c, AE x (fun k j => if (k, j) = c then 1 else 0) ρ * E c.1 c.2 = AE x E ρ
   rcases ρ with i | ⟨k, m⟩
   · rw [Fintype.sum_prod_type]
-    fin_cases i <;> simp [Fin.sum_univ_succ, AE, Prod.ext_iff] <;> ring
+    fin_cases i <;> simp [Fin.sum_univ_three, Fin.sum_univ_four, AE, Prod.ext_iff] <;> ring
   · rw [Fintype.sum_prod_type]
-    fin_cases k <;> simp [Fin.sum_univ_succ, AE, Prod.ext_iff]
+    fin_cases k <;> simp [Fin.sum_univ_three, Fin.sum_univ_four, AE, Prod.ext_iff]
 
 theorem GB3 (x : Fin 7 → K) (f : Fin 4 → K) : GB (pt x f) 3 = gA x := by
   simp only [GB, pt, ptK, gA]
