@@ -49,7 +49,7 @@ noncomputable def ci2 (ε r ν x : ℝ) : ℂ := ∫ η in (-Real.pi)..Real.pi, 
 theorem zc_pi (r : ℝ) : zc r Real.pi = -r ∧ zc r (-Real.pi) = -r := by
   unfold zc
   constructor
-  · rw [exp_neg, exp_pi_mul_I]; simp
+  · rw [exp_neg, exp_pi_mul_I, inv_neg, inv_one, mul_neg, mul_one]
   · rw [ofReal_neg, neg_mul, neg_neg, exp_pi_mul_I, mul_neg, mul_one]
 
 theorem ph_pi (ν : ℝ) : ph ν Real.pi - ph ν (-Real.pi) = 2 * I * Real.sin (Real.pi * ν) := by
@@ -60,11 +60,14 @@ theorem ph_pi (ν : ℝ) : ph ν Real.pi - ph ν (-Real.pi) = 2 * I * Real.sin (
   linear_combination -I * h + (cexp ((Real.pi * ν : ℝ) * I) - cexp (-((Real.pi * ν : ℝ) : ℂ) * I)) * I_mul_I
 
 theorem hz_cont (r : ℝ) : Continuous fun p : ℝ × ℝ => zc r p.2 := (zc_cont r).comp continuous_snd
-theorem hk_cont (ε r : ℝ) : Continuous fun p : ℝ × ℝ => ck ε (zc r p.2) p.1 := (ck_cont ε).comp ((hz_cont r).prod_mk continuous_fst)
 theorem hp_cont (ν : ℝ) : Continuous fun p : ℝ × ℝ => ph ν p.2 := (ph_cont ν).comp continuous_snd
 theorem hx_cont : Continuous fun p : ℝ × ℝ => (p.1 : ℂ) := continuous_ofReal.comp continuous_fst
 
 attribute [local irreducible] ck ph zc
+
+theorem hk_cont (ε r : ℝ) : Continuous fun p : ℝ × ℝ => ck ε (zc r p.2) p.1 := by
+  have h : Continuous fun p : ℝ × ℝ => (zc r p.2, p.1) := (hz_cont r).prod_mk continuous_fst
+  exact (ck_cont ε).comp h
 
 theorem cont0 (ε r ν : ℝ) : Continuous (Function.uncurry fun x η : ℝ => ck ε (zc r η) x * ph ν η) := by
   show Continuous fun p : ℝ × ℝ => ck ε (zc r p.2) p.1 * ph ν p.2
@@ -112,15 +115,13 @@ theorem circle_eq (hε : ε ≠ 0) (x : ℝ) :
   have e : ∀ η : ℝ, -(ε : ℂ) ^ 2 * (ck2 ε (zc r η) x * ph ν η) + ((x : ℂ) ^ 2 - (2 * ν + 1) * ε) * (ck ε (zc r η) x * ph ν η)
       = 2 * ε * I * ((2 * x - 2 * zc r η) * (-I * zc r η) / ε * ck ε (zc r η) x * ph ν η + ck ε (zc r η) x * (ν * I * ph ν η)) := fun η => by
     have k := kernel_eq hε (zc r η) x
-    have hI : I ^ 2 = -1 := I_sq
     have k2 : (ε : ℂ) * (2 * zc r η * ((2 * x - 2 * zc r η) / ε) + 1) = 2 * zc r η * (2 * x - 2 * zc r η) + ε := by field_simp
     rw [k2] at k
-    have k3 : 2 * (ε : ℂ) * I * ((2 * x - 2 * zc r η) * (-I * zc r η) / ε * ck ε (zc r η) x * ph ν η + ck ε (zc r η) x * (ν * I * ph ν η))
-        = -I ^ 2 * (2 * zc r η * (2 * x - 2 * zc r η)) * ck ε (zc r η) x * ph ν η + 2 * ε * ν * I ^ 2 * ck ε (zc r η) x * ph ν η := by
-      field_simp
-      ring
-    rw [k3, hI]
-    linear_combination ph ν η * k
+    obtain ⟨q, hq⟩ : ∃ q : ℂ, q = (2 * x - 2 * zc r η) * zc r η / ε := ⟨_, rfl⟩
+    have hq2 : (ε : ℂ) * q = (2 * x - 2 * zc r η) * zc r η := by rw [hq]; field_simp
+    have hr : (2 * x - 2 * zc r η) * (-I * zc r η) / ε = -I * q := by rw [hq]; ring
+    rw [hr]
+    linear_combination ph ν η * k - (-2 * ε * q + 2 * ε * ν) * ck ε (zc r η) x * ph ν η * I_mul_I - 2 * ck ε (zc r η) x * ph ν η * hq2
   rw [intervalIntegral.integral_congr fun η _ => e η, intervalIntegral.integral_const_mul, ft]
   linear_combination 4 * (ε : ℂ) * Real.sin (Real.pi * ν) * ck ε (-r) x * I_mul_I
 

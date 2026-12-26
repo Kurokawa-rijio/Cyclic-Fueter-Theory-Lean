@@ -6648,9 +6648,9 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Coherent.zc_pi
 #print axioms CFT.Coherent.ph_pi
 #print axioms CFT.Coherent.hz_cont
-#print axioms CFT.Coherent.hk_cont
 #print axioms CFT.Coherent.hp_cont
 #print axioms CFT.Coherent.hx_cont
+#print axioms CFT.Coherent.hk_cont
 #print axioms CFT.Coherent.cont0
 #print axioms CFT.Coherent.lin_cont
 #print axioms CFT.Coherent.cont1
