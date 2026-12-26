@@ -81,11 +81,10 @@ theorem Gs_int {s : ℝ} (hs : 0 < s) : Integrable (Gs s : E → ℝ) μ := by
   congr 1
   ring
 
-/-- 定理（重・主） -/
-theorem husimi {ε s : ℝ} (hε : 0 < ε) (hs : 0 < s) {φ : E → ℂ} (hφ : Integrable φ μ) (hm : StronglyMeasurable φ) {K : ℝ} (bφ : ∀ z, ‖φ z‖ ≤ K) (y : E) :
+/-- 定理（重）：P の積分を先に行う -/
+theorem husimi1 {ε s : ℝ} (hs : 0 < s) {φ : E → ℂ} (hφ : Integrable φ μ) (hm : StronglyMeasurable φ) (y : E) :
     ∫ P : Vn E, ((Real.exp (-s * ‖P‖ ^ 2) : ℝ) : ℂ) * ex P y * (ov μ ε φ P * conj (ov μ ε φ P))
-      = (((Real.pi / s) ^ ((finrank ℝ E : ℝ) / 2) * ε ^ finrank ℝ E : ℝ) : ℂ) * ∫ v, (Gs s v : ℂ) * Ac μ ε φ (y - v) ∂μ := by
-  set n := finrank ℝ E
+      = (((Real.pi / s) ^ ((finrank ℝ E : ℝ) / 2) : ℝ) : ℂ) * ∫ p : E × E, φ p.1 * conj (φ p.2) * (Gs s (y - ε⁻¹ • (p.1 - p.2)) : ℂ) ∂(μ.prod μ) := by
   have gP : Integrable fun P : Vn E => Real.exp (-s * ‖P‖ ^ 2) := by
     have := (GaussianFourier.integrable_cexp_neg_mul_sq_norm_add (V := Vn E) (b := (s : ℂ)) (by rwa [ofReal_re]) 0 0).norm
     refine this.congr (Filter.Eventually.of_forall fun P => ?_)
@@ -121,7 +120,7 @@ theorem husimi {ε s : ℝ} (hε : 0 < ε) (hs : 0 < s) {φ : E → ℂ} (hφ : 
   rw [integral_congr_ae (Filter.Eventually.of_forall e1), integral_integral_swap hi]
   -- P の積分
   have e2 : ∀ p : E × E, ∫ P : Vn E, ((Real.exp (-s * ‖P‖ ^ 2) : ℝ) : ℂ) * (φ p.1 * conj (φ p.2) * ex P (y - ε⁻¹ • (p.1 - p.2)))
-      = (((Real.pi / s) ^ ((n : ℝ) / 2) : ℝ) : ℂ) * (φ p.1 * conj (φ p.2) * (Gs s (y - ε⁻¹ • (p.1 - p.2)) : ℂ)) := fun p => by
+      = (((Real.pi / s) ^ ((finrank ℝ E : ℝ) / 2) : ℝ) : ℂ) * (φ p.1 * conj (φ p.2) * (Gs s (y - ε⁻¹ • (p.1 - p.2)) : ℂ)) := fun p => by
     have : ∀ P : Vn E, ((Real.exp (-s * ‖P‖ ^ 2) : ℝ) : ℂ) * (φ p.1 * conj (φ p.2) * ex P (y - ε⁻¹ • (p.1 - p.2)))
         = φ p.1 * conj (φ p.2) * (((Real.exp (-s * ‖P‖ ^ 2) : ℝ) : ℂ) * ex P (y - ε⁻¹ • (p.1 - p.2))) := fun P => by ring
     simp only [this]
@@ -129,9 +128,14 @@ theorem husimi {ε s : ℝ} (hε : 0 < ε) (hs : 0 < s) {φ : E → ℂ} (hφ : 
     push_cast
     ring
   simp only [e2]
-  rw [integral_mul_left, ofReal_mul, mul_assoc]
-  congr 1
-  -- 変数変換
+  exact integral_mul_left _ _
+
+/-- 定理（重）：変数変換 z = z′ + ε(y − v) -/
+theorem husimi2 {ε s : ℝ} (hε : 0 < ε) (hs : 0 < s) {φ : E → ℂ} (hφ : Integrable φ μ) (hm : StronglyMeasurable φ) {K : ℝ} (bφ : ∀ z, ‖φ z‖ ≤ K) (y : E) :
+    ∫ p : E × E, φ p.1 * conj (φ p.2) * (Gs s (y - ε⁻¹ • (p.1 - p.2)) : ℂ) ∂(μ.prod μ) = ((ε ^ finrank ℝ E : ℝ) : ℂ) * ∫ v, (Gs s v : ℂ) * Ac μ ε φ (y - v) ∂μ := by
+  set n := finrank ℝ E
+  have iφ2 : Integrable (fun p : E × E => ‖φ p.1‖ * ‖φ p.2‖) (μ.prod μ) := hφ.norm.prod_mul hφ.norm
+  have mφ2 : StronglyMeasurable fun p : E × E => φ p.1 * conj (φ p.2) := (hm.comp_measurable measurable_fst).mul (continuous_conj.comp_stronglyMeasurable (hm.comp_measurable measurable_snd))
   have G1 : ∀ v : E, Gs s v ≤ 1 := fun v => Real.exp_le_one_iff.2 (by have : 0 ≤ ‖Te E v‖ ^ 2 / (4 * s) := by positivity
                                                                       linarith)
   have cG : Continuous (Gs s : E → ℝ) := by unfold Gs; have := (Te E).continuous; fun_prop
@@ -173,5 +177,11 @@ theorem husimi {ε s : ℝ} (hε : 0 < ε) (hs : 0 < s) {φ : E → ℂ} (hφ : 
   show ∫ z', (Gs s v : ℂ) * (φ (z' + ε • (y - v)) * conj (φ z')) ∂μ = _
   rw [integral_mul_left]
   rfl
+
+/-- 定理（重・主） -/
+theorem husimi {ε s : ℝ} (hε : 0 < ε) (hs : 0 < s) {φ : E → ℂ} (hφ : Integrable φ μ) (hm : StronglyMeasurable φ) {K : ℝ} (bφ : ∀ z, ‖φ z‖ ≤ K) (y : E) :
+    ∫ P : Vn E, ((Real.exp (-s * ‖P‖ ^ 2) : ℝ) : ℂ) * ex P y * (ov μ ε φ P * conj (ov μ ε φ P))
+      = (((Real.pi / s) ^ ((finrank ℝ E : ℝ) / 2) * ε ^ finrank ℝ E : ℝ) : ℂ) * ∫ v, (Gs s v : ℂ) * Ac μ ε φ (y - v) ∂μ := by
+  rw [husimi1 hs hφ hm, husimi2 hε hs hφ hm bφ, ofReal_mul, mul_assoc]
 
 end CFT.Husimi

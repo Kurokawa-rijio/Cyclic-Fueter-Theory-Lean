@@ -60,7 +60,7 @@ noncomputable def limF (h𝒰 : (𝒰 : Filter ℕ) ≤ atTop) (h : LocBdd μ) :
     rw [← ENNReal.toNNReal_add (ulim_fin 𝒰 h𝒰 h f) (ulim_fin 𝒰 h𝒰 h g)]
     congr 1
     refine ulim_eq 𝒰 (((ulim_t 𝒰 _).add (ulim_t 𝒰 _)).congr fun k => ?_)
-    rw [← lintegral_add_left (measurable_coe_nnreal_ennreal.comp f.continuous.measurable)]
+    rw [← lintegral_add_left (f := fun x => (f x : ℝ≥0∞)) (measurable_coe_nnreal_ennreal.comp f.continuous.measurable)]
     exact lintegral_congr fun x => (ENNReal.coe_add _ _).symm
   map_smul' c f := by
     show (ulim 𝒰 fun k => ∫⁻ x, (c • f) x ∂(μ k)).toNNReal = c * (ulim 𝒰 fun k => ∫⁻ x, f x ∂(μ k)).toNNReal
@@ -69,7 +69,7 @@ noncomputable def limF (h𝒰 : (𝒰 : Filter ℕ) ≤ atTop) (h : LocBdd μ) :
     rw [t]
     congr 1
     refine ulim_eq 𝒰 ((ENNReal.Tendsto.const_mul (ulim_t 𝒰 _) (Or.inr ENNReal.coe_ne_top)).congr fun k => ?_)
-    rw [← lintegral_const_mul _ (measurable_coe_nnreal_ennreal.comp f.continuous.measurable)]
+    rw [← lintegral_const_mul (f := fun x => (f x : ℝ≥0∞)) _ (measurable_coe_nnreal_ennreal.comp f.continuous.measurable)]
     exact lintegral_congr fun x => (ENNReal.coe_mul _ _).symm
 
 /-- 定理（重・主） -/
