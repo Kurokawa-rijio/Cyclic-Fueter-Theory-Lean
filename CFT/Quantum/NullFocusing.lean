@@ -6,8 +6,9 @@
   * 膨張率 θ = ½ tr(h⁻¹h_λ) = ½ e^{−f} tr(h⁻¹h_u)（定義 `expan`）は dθ/du = −e^{−f}(R_uu + ¼ tr((h⁻¹h_u)²))（`expan_deriv`）。
   * h が正定値なら tr(X²) ≥ ½(tr X)²（X = h⁻¹h_u、`trace_sq_le`）。R_uu ≥ 0 なら dθ/dλ ≤ −½θ²。
   * だから θ < 0 の点から、滑らかで h が正定値のまま進めるアフィンの長さは −2/θ より短い（`ix31_focusing`）。
-  * 断面がつぶれる点（det h = 0）に近づくと θ → −∞（`ix31_diverge`）。
-  * Einstein 方程式（宇宙定数つき）と T_uu ≥ 0 から同じ結論（`ix31_nec`）。Yang–Mills の応力ではいつも T_uu ≥ 0（`ix31_eym`）。
+  * R_uu ≥ 0 で、手前では h が正定値なら、断面がつぶれる点（det h = 0）に近づくと θ → −∞（`ix31_diverge`・`ix31_nec_diverge`）。
+    つぶれが必ず起きるとは述べない（滑らかさが先に切れることもある）。
+  * Einstein 方程式（宇宙定数つき）と T_uu ≥ 0 から同じ長さの上限（`ix31_nec`）。Yang–Mills の応力では、断面が正定値なら T_uu ≥ 0（`ix31_eym`）。
   * 縮む波面 h = (1 − u)²δ では θ = −2/(1 − u)、R_uu = 0（`flat_cone_sharp`）。
   範囲：ずれのない 2+2 の計量で、v = 一定の面の生成線の束（ねじれ 0）。共役点・最大化・大域的な不完全性は述べない。
   f, h の C² は、u の線の全体で仮定する。
@@ -315,6 +316,19 @@ theorem ix31_nec (f p s t : (Fin 4 → ℝ) → ℝ) (x : Fin 4 → ℝ) {U : �
     lam U - lam 0 < -2 / expan f p s t (Function.update x 0 0) :=
   (ix31_focusing f p s t x hU hf hp hs ht hpos hl (fun u hu => ric_uu_nonneg f p s t _ hκ (hT u hu) (hE u hu)) h0).1
 
+/-- 見出し IX.31、断面がつぶれる点（定理・重）。Einstein 方程式 G + Λg = κT（κ ≥ 0、Λ は任意）と T_uu ≥ 0 のもとで、
+    u < U で h が正定値、u = U で det h = 0 なら、u → U で θ → −∞ -/
+theorem ix31_nec_diverge (f p s t : (Fin 4 → ℝ) → ℝ) (x : Fin 4 → ℝ) {U : ℝ} (hU : 0 < U)
+    (hf : ContDiff ℝ 2 fun τ => f (Function.update x 0 τ)) (hp : ContDiff ℝ 2 fun τ => p (Function.update x 0 τ))
+    (hs : ContDiff ℝ 2 fun τ => s (Function.update x 0 τ)) (ht : ContDiff ℝ 2 fun τ => t (Function.update x 0 τ))
+    (hpos : ∀ u ∈ Ico 0 U, 0 < p (Function.update x 0 u) ∧ 0 < secD p s t (Function.update x 0 u))
+    (hend : secD p s t (Function.update x 0 U) = 0) {κ Lc : ℝ} (hκ : 0 ≤ κ)
+    (T : (Fin 4 → ℝ) → Fin 4 → Fin 4 → ℝ) (hT : ∀ u ∈ Ico 0 U, 0 ≤ T (Function.update x 0 u) 0 0)
+    (hE : ∀ u ∈ Ico 0 U, einF (nullG f p s t) (invG f p s t) (nullG_symm f p s t) (Function.update x 0 u) 0 0
+      + Lc * nullG f p s t (Function.update x 0 u) 0 0 = κ * T (Function.update x 0 u) 0 0) :
+    Tendsto (fun u => expan f p s t (Function.update x 0 u)) (𝓝[<] U) atBot :=
+  ix31_diverge f p s t x hU hf hp hs ht hpos hend fun u hu => ric_uu_nonneg f p s t _ hκ (hT u hu) (hE u hu)
+
 /-- Yang–Mills の場の応力は T_uu ≥ 0（定理・中）。仮定：断面は正定値、F_uu = 0 -/
 theorem ymT_uu_pos (f p s t : (Fin 4 → ℝ) → ℝ) (y : Fin 4 → ℝ) (hp : 0 < p y) (hD : 0 < secD p s t y)
     (F : Fin 3 → Fin 4 → Fin 4 → ℝ) (hF : ∀ a, F a 0 0 = 0) : 0 ≤ ymT (nullG f p s t y) (invG f p s t y) F 0 0 := by
@@ -329,7 +343,8 @@ theorem ymT_uu_pos (f p s t : (Fin 4 → ℝ) → ℝ) (y : Fin 4 → ℝ) (hp :
   positivity
 
 /-- 見出し IX.31、Einstein–Yang–Mills の場合（定理・重）。Einstein 方程式 G + Λg = κT の uu 成分（κ ≥ 0、宇宙定数 Λ は任意、
-    T は Yang–Mills の応力）を使う。エネルギー条件は仮定せず、`ymT_uu_pos` から出す -/
+    T は Yang–Mills の応力）を使う。エネルギー条件は仮定せず、`ymT_uu_pos` から出す。
+    `ymT` は応力の g² 倍で、κ に 1/g² を含む。F は 3 成分（SU(2)） -/
 theorem ix31_eym (f p s t : (Fin 4 → ℝ) → ℝ) (x : Fin 4 → ℝ) {U : ℝ} (hU : 0 ≤ U)
     (hf : ContDiff ℝ 2 fun τ => f (Function.update x 0 τ)) (hp : ContDiff ℝ 2 fun τ => p (Function.update x 0 τ))
     (hs : ContDiff ℝ 2 fun τ => s (Function.update x 0 τ)) (ht : ContDiff ℝ 2 fun τ => t (Function.update x 0 τ))

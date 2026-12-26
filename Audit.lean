@@ -5242,6 +5242,9 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Index.XI_7_B_solution_extension
 #print axioms CFT.Index.XV_26_phase_portrait
 #print axioms CFT.Index.XII_8_finite_eigen
+#print axioms CFT.Index.XII_8_headline
+#print axioms CFT.Index.IX_31_nec
+#print axioms CFT.Index.IX_31_diverge
 #print axioms CFT.Index.II_4_jet_classification
 #print axioms CFT.Index.XI_2_action_to_neck
 #print axioms CFT.Index.XI_5_neck_field_equations
@@ -9783,6 +9786,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NullSplit.ix31_diverge
 #print axioms CFT.NullSplit.ric_uu_nonneg
 #print axioms CFT.NullSplit.ix31_nec
+#print axioms CFT.NullSplit.ix31_nec_diverge
 #print axioms CFT.NullSplit.ymT_uu_pos
 #print axioms CFT.NullSplit.ix31_eym
 #print axioms CFT.NullSplit.flat_cone_sharp
