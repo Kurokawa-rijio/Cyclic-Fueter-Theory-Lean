@@ -131,7 +131,9 @@ theorem husimi1 {ε s : ℝ} (hs : 0 < s) {φ : E → ℂ} (hφ : Integrable φ 
   have iφ2 : Integrable (fun p : E × E => ‖φ p.1‖ * ‖φ p.2‖) (μ.prod μ) := hφ.norm.prod_mul hφ.norm
   have mφ2 : StronglyMeasurable fun p : E × E => φ p.1 * conj (φ p.2) := (hm.comp_measurable measurable_fst).mul (continuous_conj.comp_stronglyMeasurable (hm.comp_measurable measurable_snd))
   have hi : Integrable (uncurry fun (P : Vn E) (p : E × E) => ((Real.exp (-s * ‖P‖ ^ 2) : ℝ) : ℂ) * (φ p.1 * conj (φ p.2) * ex P (y - ε⁻¹ • (p.1 - p.2)))) (volume.prod (μ.prod μ)) :=
-    joint_int (g := fun P => -s * ‖P‖ ^ 2) gP (by fun_prop) mφ2 (iφ2.congr (Filter.Eventually.of_forall fun p => by rw [norm_mul, RCLike.norm_conj])) (L := fun p => y - ε⁻¹ • (p.1 - p.2)) (by fun_prop)
+    joint_int (g := fun P => -s * ‖P‖ ^ 2) gP (by fun_prop) mφ2 (iφ2.congr (Filter.Eventually.of_forall fun p => by
+      show ‖φ p.1‖ * ‖φ p.2‖ = ‖φ p.1 * conj (φ p.2)‖
+      rw [norm_mul, RCLike.norm_conj])) (L := fun p => y - ε⁻¹ • (p.1 - p.2)) (by fun_prop)
   rw [integral_congr_ae (Filter.Eventually.of_forall e1), integral_integral_swap hi]
   -- P の積分
   have e2 : ∀ p : E × E, ∫ P : Vn E, ((Real.exp (-s * ‖P‖ ^ 2) : ℝ) : ℂ) * (φ p.1 * conj (φ p.2) * ex P (y - ε⁻¹ • (p.1 - p.2)))
