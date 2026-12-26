@@ -77,9 +77,10 @@ theorem Xw_inner (hε : 0 < ε) (η η' : ℝ) :
     push_cast
     field_simp
     ring
-  rw [e4]
-  push_cast at s0 ⊢
-  field_simp
+  have key : ∀ Q A B : ℂ, Q ≠ 0 → 1 / Q * A * (Q * B) = A * B := fun Q A B h => by
+    rw [show 1 / Q * A * (Q * B) = 1 / Q * Q * (A * B) by ring, one_div_mul_cancel h, one_mul]
+  rw [e4, ofReal_div, ofReal_one]
+  exact key _ _ _ s0
 
 variable {ι : Type}
 
