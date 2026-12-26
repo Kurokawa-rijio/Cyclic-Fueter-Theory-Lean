@@ -587,6 +587,7 @@ import CFT.Quantum.PacketLimit
 import CFT.Quantum.PacketMain
 import CFT.Quantum.PacketMult
 import CFT.Quantum.PacketObs
+import CFT.Quantum.PacketObsEst
 import CFT.Quantum.PacketOperator
 import CFT.Quantum.PacketOrbit
 import CFT.Quantum.PacketOverlap
@@ -604,6 +605,7 @@ import CFT.Quantum.PacketState
 import CFT.Quantum.PacketTest
 import CFT.Quantum.PacketWigDiff
 import CFT.Quantum.PacketWigner
+import CFT.Quantum.PacketWindow
 import CFT.Quantum.ParityPullback
 import CFT.Quantum.PhysicalBranchAffine
 import CFT.Quantum.PhysicalInnerProductAssembly
@@ -10058,6 +10060,11 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.WavePacket.cur_est
 #print axioms CFT.WavePacket.Sq2.mul
 #print axioms CFT.WavePacket.obs_diff
+#print axioms CFT.WavePacket.Nk_le
+#print axioms CFT.WavePacket.Nk_nn
+#print axioms CFT.WavePacket.psi_one
+#print axioms CFT.WavePacket.sup_sq
+#print axioms CFT.WavePacket.obs_est
 #print axioms CFT.WavePacket.Box_abs
 #print axioms CFT.WavePacket.ker_cont
 #print axioms CFT.WavePacket.Loc.sh_le
@@ -10134,6 +10141,15 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.WavePacket.ee_box
 #print axioms CFT.WavePacket.tri_le
 #print axioms CFT.WavePacket.wig_eq
+#print axioms CFT.WavePacket.mo_meas
+#print axioms CFT.WavePacket.mo_le
+#print axioms CFT.WavePacket.mo_zero
+#print axioms CFT.WavePacket.mo_eq
+#print axioms CFT.WavePacket.m_fam
+#print axioms CFT.WavePacket.m_sup
+#print axioms CFT.WavePacket.Fam.mono
+#print axioms CFT.WavePacket.dens_win
+#print axioms CFT.WavePacket.cur_win
 #print axioms CFT.Parity.e0v
 #print axioms CFT.Parity.e1v
 #print axioms CFT.Parity.e2v
@@ -13201,6 +13217,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Stage4.no_static_without_lambda
 #print axioms CFT.Stage4.cesaro_bound
 #print axioms CFT.Stage4.cesaro_one
+#print axioms CFT.ConformalEinstein.const_Ioo
 #print axioms CFT.ConformalEinstein.elim_false
 #print axioms CFT.ConformalEinstein.static_is_neck
 #print axioms CFT.Semi.Q_pos_iff
@@ -15963,6 +15980,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.CANEL.total_deriv_W
 #print axioms CFT.CANEL.total_deriv_r
 #print axioms CFT.CANEL.total_deriv_omega
+#print axioms CFT.Spherical.spherical_theory_entry
 #print axioms CFT.Stage1Fields.dirac_degeneracy
 #print axioms CFT.Stage1Fields.curl_factor
 #print axioms CFT.Stage1Fields.curl_multiplicities
@@ -20485,7 +20503,6 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.IXYM.Fau_diag
 #print axioms CFT.IXYM.ym_first_variation
 #print axioms CFT.IXYM.u1_projection
-#print axioms CFT.Spherical.spherical_theory_entry
 #print axioms CFT.VII1Assembly.magnetic_ym_thooft_assembly
 #print axioms CFT.XIII3EtaAssembly.xiii3_eta_component_full
 #print axioms CFT.XV5InvariantAssembly.xv5_invariant_regular_cap_neck

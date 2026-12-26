@@ -584,6 +584,7 @@ import CFT.Quantum.PacketLimit
 import CFT.Quantum.PacketMain
 import CFT.Quantum.PacketMult
 import CFT.Quantum.PacketObs
+import CFT.Quantum.PacketObsEst
 import CFT.Quantum.PacketOperator
 import CFT.Quantum.PacketOrbit
 import CFT.Quantum.PacketOverlap
@@ -601,6 +602,7 @@ import CFT.Quantum.PacketState
 import CFT.Quantum.PacketTest
 import CFT.Quantum.PacketWigDiff
 import CFT.Quantum.PacketWigner
+import CFT.Quantum.PacketWindow
 import CFT.Quantum.ParityPullback
 import CFT.Quantum.PhysicalBranchAffine
 import CFT.Quantum.PhysicalInnerProductAssembly
