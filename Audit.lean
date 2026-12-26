@@ -769,6 +769,7 @@ import CFT.Quantum.UniformModeStates
 import CFT.Quantum.UniformSphaleron
 import CFT.Quantum.UnstartedLayersAssembly
 import CFT.Quantum.V2LevelsAssembly
+import CFT.Quantum.VII4Headline
 import CFT.Quantum.VectorMode
 import CFT.Quantum.VectorStressCap
 import CFT.Quantum.WDWAffineVariable
@@ -13259,6 +13260,14 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.UnstartedLayers.mixing_eigenvector
 #print axioms CFT.UnstartedLayers.nonlinear_superposition_defect
 #print axioms CFT.V2LevelsAssembly.v2_levels_assembly
+#print axioms CFT.EllipsoidSphere.ax_pos
+#print axioms CFT.EllipsoidSphere.bb_sum
+#print axioms CFT.EllipsoidSphere.bb_sq
+#print axioms CFT.EllipsoidSphere.Lam_congr
+#print axioms CFT.EllipsoidSphere.ax_eq
+#print axioms CFT.EllipsoidSphere.vii4_expansion
+#print axioms CFT.EllipsoidSphere.vii4_round
+#print axioms CFT.EllipsoidSphere.vii4_local_min
 #print axioms CFT.VectorMode.longitudinal
 #print axioms CFT.VectorMode.IsExp.expansion
 #print axioms CFT.VectorMode.energy_form
