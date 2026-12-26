@@ -557,6 +557,7 @@ import CFT.Quantum.NeckWDWReducedPhase
 import CFT.Quantum.NeckWModeDimensionAssembly
 import CFT.Quantum.NiehYanCouplingIdentification
 import CFT.Quantum.NonextremalThroatLength
+import CFT.Quantum.NullFocusing
 import CFT.Quantum.NullSplitDecomposition
 import CFT.Quantum.NullSplitFieldJet
 import CFT.Quantum.NullSplitRaychaudhuri
@@ -20373,15 +20374,14 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.VII1Assembly.magnetic_ym_thooft_assembly
 #print axioms CFT.XIII3EtaAssembly.xiii3_eta_component_full
 #print axioms CFT.XV5InvariantAssembly.xv5_invariant_regular_cap_neck
-#print axioms CFT.Shooting.mono_Icc
-#print axioms CFT.Shooting.pos_sys
-#print axioms CFT.Shooting.stay_pos
-#print axioms CFT.Shooting.sol_close
-#print axioms CFT.Shooting.pos_of_nonneg
-#print axioms CFT.Shooting.shooting
-#print axioms CFT.FiniteCoupling.pk_cont
-#print axioms CFT.FiniteCoupling.neg_at_one
-#print axioms CFT.FiniteCoupling.pos_at_small
-#print axioms CFT.FiniteCoupling.mem_of_decay
-#print axioms CFT.FiniteCoupling.finite_coupling_coincidence
 #print axioms CFT.FiniteCoupling.xii8_headline
+#print axioms CFT.NullSplit.expan_deriv
+#print axioms CFT.NullSplit.flat_cone_sharp
+#print axioms CFT.NullSplit.focus_affine
+#print axioms CFT.NullSplit.geodesic_uu
+#print axioms CFT.NullSplit.invG_inv
+#print axioms CFT.NullSplit.inv_pos_def
+#print axioms CFT.NullSplit.ix31_eym
+#print axioms CFT.NullSplit.ix31_focusing
+#print axioms CFT.NullSplit.trace_sq_le
+#print axioms CFT.NullSplit.ymT_uu_pos
