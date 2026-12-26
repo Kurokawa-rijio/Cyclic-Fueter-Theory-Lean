@@ -71,7 +71,7 @@ theorem recessive_deriv {r r' : ℝ → ℝ} (hr : IsSol p r r') {a : ℝ} (h1 :
   have mono : ∀ y z, a ≤ y → y ≤ z → r' y ≤ r' z := fun y z hy hyz => by
     have := mono_Ici (f := r') (f' := fun x => p x * r x) (b := y) (fun x _ => (hr x).2)
       (fun x hx => mul_nonneg (zero_le_one.trans (h1 x (hy.trans hx))) (hb x (hy.trans hx)).1.le)
-    exact this z hyz
+    exact this (mem_Ici.2 le_rfl) (mem_Ici.2 hyz) hyz
   -- r′ ≤ 0：正なら r は増大し、減衰に反する
   have neg : r' x ≤ 0 := by
     by_contra hn
@@ -95,5 +95,65 @@ theorem recessive_deriv {r r' : ℝ → ℝ} (hr : IsSol p r r') {a : ℝ} (h1 :
   rw [abs_of_nonpos neg]
   have := (hb x (by linarith)).1
   linarith
+
+/-- 補題（中）：右側での指数の減衰 -/
+theorem right_decay (hp : Continuous p) {a : ℝ} (h1 : ∀ x, a ≤ x → 1 ≤ p x) {F F' : ℝ → ℝ} (hF : IsSol p F F')
+    (hI : Integrable fun x => F x ^ 2) : ∃ C : ℝ, 0 ≤ C ∧ ∀ x, a + 1 ≤ x → |F x| ≤ C * Real.exp (-x) ∧ |F' x| ≤ C * Real.exp (-x) := by
+  obtain ⟨r, r', α, hr, hb, e, e'⟩ := right_multiple hp h1 hF hI.integrableOn
+  refine ⟨|α| * (2 * Real.exp (a + 1)), by positivity, fun x hx => ?_⟩
+  have b1 := (hb x (by linarith)).2.trans (inv_cosh_le _)
+  have b2 := (recessive_deriv hr h1 hb hx).trans ((hb (x - 1) (by linarith)).2.trans (inv_cosh_le _))
+  have e1 : 2 * Real.exp (-(x - 1 - a)) = 2 * Real.exp (a + 1) * Real.exp (-x) := by rw [mul_assoc, ← Real.exp_add]; congr 2; ring
+  have e2 : 2 * Real.exp (-(x - a)) ≤ 2 * Real.exp (-(x - 1 - a)) := by
+    have := Real.exp_le_exp.mpr (show -(x - a) ≤ -(x - 1 - a) by linarith)
+    linarith
+  constructor
+  · rw [e, abs_mul, abs_of_pos (hb x (by linarith)).1, mul_assoc]
+    exact mul_le_mul_of_nonneg_left (by linarith) (abs_nonneg _)
+  · rw [e', abs_mul, mul_assoc]
+    exact mul_le_mul_of_nonneg_left (by linarith) (abs_nonneg _)
+
+/-- 定理（中・主）：|x| ≥ a で p ≥ 1 なら、L² の解とその微分は Ce^{−|x|} 以下 -/
+theorem l2_decay (hp : Continuous p) (he : ∀ x, p (-x) = p x) {a : ℝ} (h1 : ∀ x, a ≤ x → 1 ≤ p x) {F F' : ℝ → ℝ} (hF : IsSol p F F')
+    (hI : Integrable fun x => F x ^ 2) : ∃ C : ℝ, 0 ≤ C ∧ ∀ x, |F x| ≤ C * Real.exp (-|x|) ∧ |F' x| ≤ C * Real.exp (-|x|) := by
+  obtain ⟨C1, k1, b1⟩ := right_decay hp h1 hF hI
+  obtain ⟨C2, k2, b2⟩ := right_decay hp h1 (hF.reflect he) (hI.comp_neg)
+  set R := |a| + 1
+  have cF : Continuous F := continuous_iff_continuousAt.2 fun x => (hF x).1.continuousAt
+  have cF' : Continuous F' := continuous_iff_continuousAt.2 fun x => (hF x).2.continuousAt
+  obtain ⟨M1, hM1⟩ := (isCompact_Icc (a := -R) (b := R)).exists_bound_of_continuousOn cF.continuousOn
+  obtain ⟨M2, hM2⟩ := (isCompact_Icc (a := -R) (b := R)).exists_bound_of_continuousOn cF'.continuousOn
+  have hR : a + 1 ≤ R := by have := le_abs_self a; simp only [R]; linarith
+  refine ⟨C1 + C2 + (|M1| + |M2|) * Real.exp R, by positivity, fun x => ?_⟩
+  have q0 : 0 < Real.exp (-|x|) := Real.exp_pos _
+  have qM : 0 ≤ (|M1| + |M2|) * Real.exp R := by positivity
+  rcases le_total R x with h | h
+  · have hx0 : 0 ≤ x := by have : 0 ≤ R := by positivity
+                           linarith
+    obtain ⟨c1, c2⟩ := b1 x (hR.trans h)
+    rw [abs_of_nonneg hx0] at q0 ⊢
+    constructor <;> nlinarith [mul_nonneg k2 q0.le, mul_nonneg qM q0.le]
+  · rcases le_total x (-R) with h' | h'
+    · have hx0 : x ≤ 0 := by have : 0 ≤ R := by positivity
+                             linarith
+      obtain ⟨c1, c2⟩ := b2 (-x) (by linarith)
+      simp only [neg_neg, abs_neg] at c1 c2
+      rw [abs_of_nonpos hx0] at q0 ⊢
+      simp only [neg_neg] at q0 ⊢
+      constructor <;> nlinarith [mul_nonneg k1 q0.le, mul_nonneg qM q0.le]
+    · have c1 := hM1 x ⟨h', h⟩
+      have c2 := hM2 x ⟨h', h⟩
+      rw [Real.norm_eq_abs] at c1 c2
+      have hx : |x| ≤ R := abs_le.mpr ⟨h', h⟩
+      have q1 : 1 ≤ Real.exp R * Real.exp (-|x|) := by rw [← Real.exp_add]; exact Real.one_le_exp (by linarith)
+      have q2 := mul_le_mul_of_nonneg_left q1 (by positivity : 0 ≤ |M1| + |M2|)
+      have p1 : 0 ≤ (C1 + C2) * Real.exp (-|x|) := by positivity
+      constructor
+      · have := le_abs_self M1
+        have := abs_nonneg M2
+        linarith
+      · have := le_abs_self M2
+        have := abs_nonneg M1
+        linarith
 
 end CFT.LinearOde

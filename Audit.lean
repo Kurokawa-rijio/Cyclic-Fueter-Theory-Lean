@@ -2067,6 +2067,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.LinearOde.inv_cosh_le
 #print axioms CFT.LinearOde.right_multiple
 #print axioms CFT.LinearOde.recessive_deriv
+#print axioms CFT.LinearOde.right_decay
+#print axioms CFT.LinearOde.l2_decay
 #print axioms CFT.LinearOde.gT_regular
 #print axioms CFT.LinearOde.l2_zero
 #print axioms CFT.LinearOde.domain_inverse
