@@ -431,9 +431,8 @@ theorem act_add {N : Type*} [AddCommGroup N] [Module ℂ N] (M P : Matrix (Fin 3
 /-- 補題（中）：2X_a + K_a の Φ での姿 -/
 theorem Φ_shift (X : Module.End ℂ V) (a : Fin 3) (z : V ⊗[ℂ] (T3 ⊗[ℂ] T3)) :
     act (diag2 (X.rTensor T3) + spinK (ad1.lTensor V) (ad2.lTensor V) (ad3.lTensor V) a) (Φ V z)
-      = Φ V ((2 * X.rTensor (T3 ⊗[ℂ] T3)
-        + (tot ((![ad1, ad2, ad3] : Fin 3 → Module.End ℂ T3) a) ((![ad1, ad2, ad3] : Fin 3 → Module.End ℂ T3) a)).lTensor V) z) := by
-  rw [act_add, Φ_spin, LinearMap.add_apply, map_add, LinearMap.mul_apply, two_end, _root_.map_smul]
+      = Φ V (E2 X (tot ((![ad1, ad2, ad3] : Fin 3 → Module.End ℂ T3) a) ((![ad1, ad2, ad3] : Fin 3 → Module.End ℂ T3) a)) z) := by
+  rw [act_add, Φ_spin, E2, LinearMap.add_apply, map_add, LinearMap.mul_apply, two_end, _root_.map_smul]
   congr 1
   funext d
   rw [Pi.smul_apply, Φ_X, act_apply]
@@ -503,15 +502,8 @@ theorem vector_spectrum (H : Level X1 X2 X3 k) : ∃ B : Basis (Idx k bv) ℂ (F
     funext d c
     exact vector_operator H.su2.r ad_su2.l (lift_comm _ _) (lift_comm _ _) (lift_comm _ _) (lift_comm _ _) (lift_comm _ _) (lift_comm _ _)
       (lift_comm _ _) (lift_comm _ _) (lift_comm _ _) ad_lT_sq d c
-  have v : ∀ (X : Module.End ℂ V) (K : Module.End ℂ (T3 ⊗[ℂ] T3)) (z : V ⊗[ℂ] (T3 ⊗[ℂ] T3)),
-      (2 * X.rTensor (T3 ⊗[ℂ] T3) + K.lTensor V) ((2 * X.rTensor (T3 ⊗[ℂ] T3) + K.lTensor V) z)
-        = (2 : ℂ) • X.rTensor (T3 ⊗[ℂ] T3) (X.rTensor (T3 ⊗[ℂ] T3) z) + (2 : ℂ) • tot X K (tot X K z) - K.lTensor V (K.lTensor V z) := fun X K z => by
-    have h := LinearMap.congr_fun (CFT.F7Meron.vector_casimir_form (X.rTensor (T3 ⊗[ℂ] T3)) (K.lTensor V)) z
-    rw [LinearMap.add_apply, LinearMap.mul_apply, LinearMap.mul_apply, ← eq_sub_iff_add_eq] at h
-    rw [h]
-    simp only [tot, LinearMap.mul_apply, LinearMap.add_apply, two_end]
   rw [L1, LinearMap.smul_apply, hc, act_cas]
-  simp only [Φ_shift, Φ_spin, v]
+  simp only [Φ_shift, Φ_spin, E2_sq]
   have a := rTensor_sq (W := T3 ⊗[ℂ] T3) H (B j)
   have c := hB j
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_two, Matrix.tail_cons]
