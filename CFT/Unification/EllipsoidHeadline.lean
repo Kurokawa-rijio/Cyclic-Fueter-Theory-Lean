@@ -8,6 +8,8 @@
 -/
 import CFT.Unification.EllipsoidScalar
 import CFT.Unification.EllipsoidCubic
+import CFT.Unification.CubicInvariant
+import CFT.Unification.SphereShapeCurvatureHeadline
 
 namespace CFT.SphereVar
 
@@ -243,21 +245,33 @@ end reduce
         停留点はなく、その両側で増える
     (2) 丸い球面からの、トレースのない対数の変形 α = e^{ε/k}、β = e^{−ε/(10−k)} について、E(ε)/E(0) の ε = 0 での 1、2、3 階の微分は
         0、2!·(77/540)·tr φ²/ε²、−3!·(11/540)·tr φ³/ε³。係数 77/540、−11/540 は k によらない
-    (3) 三次の不変量 1/k² − 1/(10−k)² の大きさは k = 1、9 で最大で、6 + 4（k = 4、6）でも丸い球面以外の停留点はない（(1)） -/
+    (3) 三次の不変量 tr φ³/ε³ = 1/k² − 1/(10−k)² の大きさは 80/81 以下で、等号は k = 1、9 に限る。6 + 4（k = 4、6）でも丸い球面以外の
+        停留点はない（(1)）
+    (4) 二次の係数の縮退：54 の全方向（2 次の調和関数の全体）で、∫(R − 56)√g の第二変分は同じ係数 112·11·∫f²（X.10-B の `x10b_curvature_S9`）
+    (5) 三次の不変量は一つ：対称トレースレス行列の上の SO(10) で不変な三次の形式は c·tr(A³) だけ -/
 theorem x10c_headline (s : Finset (Fin 10)) (h1 : 1 ≤ s.card) (h9 : s.card ≤ 9) :
+    (∀ α β c, 0 < α → 0 < β → 0 < c → ellE 9 (axes s (c * α) (c * β)) = ellE 9 (axes s α β)) ∧
     (∀ α β, 0 < α → 0 < β → ∃ d : ℝ, HasDerivAt (fun x => ellE 9 (axes s x β)) d α ∧
       (α < β → d < 0) ∧ (β < α → 0 < d) ∧ (d = 0 ↔ α = β)) ∧
     (∃ g : ℝ → ℝ, (∀ ε, HasDerivAt (fun ε : ℝ => ellE 9 (axes s (Real.exp (ε / s.card)) (Real.exp (-(ε / (10 - s.card))))) / ellE 9 (axes s 1 1))
         (g ε) ε) ∧ J2 g 0 0 (2 * (77 / 540) * (1 / (s.card : ℝ) + 1 / (10 - s.card)))
           (6 * -(11 / 540) * (1 / (s.card : ℝ) ^ 2 - 1 / (10 - s.card) ^ 2))) ∧
-    |1 / (s.card : ℝ) ^ 2 - 1 / (10 - s.card) ^ 2| ≤ 1 - 1 / 9 ^ 2 := by
+    (|1 / (s.card : ℝ) ^ 2 - 1 / (10 - s.card) ^ 2| ≤ 80 / 81 ∧
+      (|1 / (s.card : ℝ) ^ 2 - 1 / (10 - s.card) ^ 2| = 80 / 81 ↔ s.card = 1 ∨ s.card = 9)) ∧
+    (type_of% x10b_curvature_S9) ∧
+    (∀ B : Matrix (Fin 10) (Fin 10) ℝ →ₗ[ℝ] Matrix (Fin 10) (Fin 10) ℝ →ₗ[ℝ] Matrix (Fin 10) (Fin 10) ℝ →ₗ[ℝ] ℝ,
+      (∀ R : Matrix (Fin 10) (Fin 10) ℝ, R * R.transpose = 1 → R.det = 1 →
+        ∀ A A' A'' : Matrix (Fin 10) (Fin 10) ℝ, A.transpose = A → A.trace = 0 → A'.transpose = A' → A'.trace = 0 →
+          A''.transpose = A'' → A''.trace = 0 → B (R * A * R.transpose) (R * A' * R.transpose) (R * A'' * R.transpose) = B A A' A'') →
+      ∃ c : ℝ, ∀ A : Matrix (Fin 10) (Fin 10) ℝ, A.transpose = A → A.trace = 0 → B A A A = c * (A * A * A).trace) := by
   have hc := ind_01 s
   have hκ := ind_sum s
   have k1 : (1 : ℝ) ≤ s.card := by exact_mod_cast h1
   have k9 : (s.card : ℝ) ≤ 9 := by exact_mod_cast h9
   have E := fun {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) => ell_energy (n := 9) (s := s) (by norm_num) hα hβ
   simp only [Nat.cast_ofNat] at E
-  refine ⟨fun α β hα hβ => ?_, ?_, ?_⟩
+  refine ⟨fun α β c hα hβ h => ?_, fun α β hα hβ => ?_, ?_, ?_, x10b_curvature_S9, so_invariant_cubic (by norm_num)⟩
+  · rw [E (mul_pos h hα) (mul_pos h hβ), E hα hβ, mul_div_mul_left _ _ h.ne']
   · have ht : 0 < (β / α) ^ 2 := by positivity
     set t := (β / α) ^ 2 with htd
     obtain ⟨p1, p2, -⟩ := eE_pos (n := 9) h1 h9 (by norm_num) ht
@@ -327,16 +341,8 @@ theorem x10c_headline (s : Finset (Fin 10)) (h1 : 1 ≤ s.card) (h9 : s.card ≤
       ring
     rw [e]
     exact g1 ε
-  · have a1 : 1 / (s.card : ℝ) ^ 2 ≤ 1 := by
-      rw [div_le_one (by positivity)]
-      nlinarith
-    have a2 : 1 / 9 ^ 2 ≤ 1 / (s.card : ℝ) ^ 2 := one_div_le_one_div_of_le (by positivity) (pow_le_pow_left₀ (by linarith) k9 2)
-    have b0 : (1 : ℝ) ≤ 10 - s.card := by linarith
-    have b1 : 1 / (10 - (s.card : ℝ)) ^ 2 ≤ 1 := by
-      rw [div_le_one (by positivity)]
-      nlinarith
-    have b2 : 1 / 9 ^ 2 ≤ 1 / (10 - (s.card : ℝ)) ^ 2 := one_div_le_one_div_of_le (by positivity) (pow_le_pow_left₀ (by linarith) (by linarith) 2)
-    exact abs_le.2 ⟨by linarith, by linarith⟩
+  · have hk : s.card = 1 ∨ s.card = 2 ∨ s.card = 3 ∨ s.card = 4 ∨ s.card = 5 ∨ s.card = 6 ∨ s.card = 7 ∨ s.card = 8 ∨ s.card = 9 := by
+      omega
+    rcases hk with h | h | h | h | h | h | h | h | h <;> rw [h] <;> norm_num [abs_of_pos, abs_of_neg]
 
 end CFT.SphereVar
-

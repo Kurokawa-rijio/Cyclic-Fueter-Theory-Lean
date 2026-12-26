@@ -6,6 +6,7 @@
   「随伴 Higgs の候補」は表現の同定であり、4 次元の場としての運動項やポテンシャルは含まない。
 -/
 import CFT.Unification.DiagonalFifty
+import CFT.Unification.SphereHarmonics
 
 namespace CFT.OrthLie
 
@@ -54,8 +55,46 @@ theorem psE_lie (X Y X' Y' : su 2) (C C' : su 4) :
   · simp only [Matrix.zero_mul, zero_add, ← sub_eq_add_neg]
     exact g6_lie C.2 C'.2
 
+theorem g6_add {A B : Matrix (Fin 4) (Fin 4) ℂ} (hA : A ∈ su 4) (hB : B ∈ su 4) : g6 (A + B) = g6 A + g6 B :=
+  congrArg Subtype.val (so6EquivSu4.symm.map_add ⟨A, hA⟩ ⟨B, hB⟩)
+
+theorem g6_smul (r : ℝ) {A : Matrix (Fin 4) (Fin 4) ℂ} (hA : A ∈ su 4) : g6 (r • A) = r • g6 A :=
+  congrArg Subtype.val (so6EquivSu4.symm.map_smul r ⟨A, hA⟩)
+
+/-- 定理（中）：`psE` は線形 -/
+theorem psE_linear (r : ℝ) (X Y X' Y' : su 2) (C C' : su 4) :
+    psE (X + X') (Y + Y') (C + C') = psE X Y C + psE X' Y' C' ∧ psE (r • X) (r • Y) (r • C) = r • psE X Y C := by
+  constructor
+  · show fromBlocks (g4 (X.1 + X'.1) (Y.1 + Y'.1)) 0 0 (g6 (C.1 + C'.1)) = _
+    unfold psE
+    rw [g4_add, g6_add C.2 C'.2, fromBlocks_add, add_zero, add_zero]
+  · show fromBlocks (g4 (r • X.1) (r • Y.1)) 0 0 (g6 (r • C.1)) = _
+    unfold psE
+    rw [g4_smul, g6_smul r C.2, fromBlocks_smul, smul_zero, smul_zero]
+
+/-- 定理（中）：S⁹ の楕円体の変形（一次では 2 次の球面調和関数 f(ω) = ⟨ω, Sω⟩、X.10-B）は、対称トレースレス行列 S の全体と対応する -/
+theorem ellipsoid_harm (f : CFT.SphereVar.V 10 → ℝ) : CFT.SphereVar.Harm 2 f ↔
+    ∃ S ∈ symmTracelessSubmodule (Fin 4 ⊕ Fin 6), f = CFT.SphereVar.quad (S.submatrix (finSumFinEquiv (m := 4) (n := 6)).symm finSumFinEquiv.symm) := by
+  have tr : ∀ S : Matrix (Fin 4 ⊕ Fin 6) (Fin 4 ⊕ Fin 6) ℝ,
+      (S.submatrix (finSumFinEquiv (m := 4) (n := 6)).symm finSumFinEquiv.symm).trace = S.trace := fun S =>
+    Equiv.sum_comp (finSumFinEquiv (m := 4) (n := 6)).symm fun i => S i i
+  rw [CFT.SphereVar.harm2_iff (N := 10)]
+  constructor
+  · rintro ⟨A, h1, h2, rfl⟩
+    have e : (A.submatrix (finSumFinEquiv (m := 4) (n := 6)) finSumFinEquiv).submatrix finSumFinEquiv.symm finSumFinEquiv.symm = A := by
+      ext i j
+      simp only [Matrix.submatrix_apply, Equiv.apply_symm_apply]
+    refine ⟨A.submatrix (finSumFinEquiv (m := 4) (n := 6)) finSumFinEquiv, ⟨?_, ?_⟩, by rw [e]⟩
+    · rw [Matrix.transpose_submatrix, h1]
+    · rw [← tr, e, h2]
+  · rintro ⟨S, ⟨h1, h2⟩, rfl⟩
+    refine ⟨_, ?_, ?_, rfl⟩
+    · rw [Matrix.transpose_submatrix, h1]
+    · rw [tr, h2]
+
 /-- 見出し X.10（組立て定理・重）。
-    (0) 54（10×10 の対称トレースレス行列）は so(10) で既約。`psE` は su(2) ⊕ su(2) ⊕ su(4) からの、括弧を保つ単射
+    (0) 54（10×10 の対称トレースレス行列）は so(10) で既約。S⁹ の楕円体の変形（一次では 2 次の
+        調和関数）の全体と対応する。`psE` は su(2) ⊕ su(2) ⊕ su(4) からの、線形で括弧を保つ単射（Lie 環の準同型）
     (1) 部分環 so(4) ⊕ so(6) の元は、X, Y ∈ su(2)、C ∈ su(4) の `psE X Y C` の全体と一致する
     (2) 54 の元は四つの成分 (S₁, R, S₂, t) でただ一通りに書け（次元 9、24、20、1）、作用は成分ごと。t は動かない：(1, 1)
     (3) S₁ は su(2)_L ⊕ su(2)_R で既約、S₂ は su(4) で既約（20′）、R は全体で既約（(4, 6)）
@@ -63,6 +102,7 @@ theorem psE_lie (X Y X' Y' : su 2) (C C' : su 4) :
     (5) 対角の su(2)（X = Y）の随伴 3 は、ι によって 54 の中に単射で入り、su(4) では動かない
     (6) 対角の su(2) のもとで (3, 3) = 1 + 3 + 5：S₁ は `comb s Y T` とただ一通りに書け、作用は成分ごと（s は不変、Y は随伴、T は既約な 5） -/
 theorem x10_headline :
+    ((type_of% ellipsoid_harm) ∧ (type_of% psE_linear)) ∧
     ((∀ W : Submodule ℝ (Matrix (Fin 4 ⊕ Fin 6) (Fin 4 ⊕ Fin 6) ℝ), W ≤ symmTracelessSubmodule (Fin 4 ⊕ Fin 6) →
         (∀ M, Mᵀ = -M → ∀ S ∈ W, M * S - S * M ∈ W) → W = ⊥ ∨ W = symmTracelessSubmodule (Fin 4 ⊕ Fin 6)) ∧
       (∀ (X Y X' Y' : su 2) (C C' : su 4), psE X Y C * psE X' Y' C' - psE X' Y' C' * psE X Y C = psE ⁅X, X'⁆ ⁅Y, Y'⁆ ⁅C, C'⁆) ∧
@@ -90,7 +130,7 @@ theorem x10_headline :
         g4 X.1 X.1 * comb s Y.1 T - comb s Y.1 T * g4 X.1 X.1 = comb 0 (⁅X, Y⁆ : su 2).1 (r3 X.1 * T - T * r3 X.1)) ∧
       ∀ W : Submodule ℝ (Matrix (Fin 3) (Fin 3) ℝ), W ≤ symmTracelessSubmodule (Fin 3) →
         (∀ X : su 2, ∀ T ∈ W, r3 X.1 * T - T * r3 X.1 ∈ W) → W = ⊥ ∨ W = symmTracelessSubmodule (Fin 3)) := by
-  refine ⟨⟨fun W hW h => symmTraceless_lie_irreducible (by simp) W hW fun a b S hS => h _ (skew_trans a b) S hS, psE_lie,
+  refine ⟨⟨ellipsoid_harm, psE_linear⟩, ⟨fun W hW h => symmTraceless_lie_irreducible (by simp) W hW fun a b S hS => h _ (skew_trans a b) S hS, psE_lie,
       fun X Y X' Y' C C' h => ?_⟩, ?_, ⟨fun S hS => ?_, ellipsoid54_decomposition, psE_action⟩, ⟨sym4_irreducible, sym6_irreducible, rect46_irreducible⟩,
     ⟨theta_bijective, theta_equiv⟩, ⟨iota_injective, fun X Y C => ?_⟩,
     fun S hS => comb_unique hS, comb_action, five_irreducible⟩

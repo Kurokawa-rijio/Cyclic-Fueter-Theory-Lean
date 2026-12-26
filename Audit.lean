@@ -1209,6 +1209,7 @@ import CFT.Unification.ClaimAssemblyX10B13
 import CFT.Unification.ClaimAssemblyXIXII
 import CFT.Unification.ColorChargeAssembly
 import CFT.Unification.ConvexWzwDensityBridges
+import CFT.Unification.CubicInvariant
 import CFT.Unification.DiagonalFifty
 import CFT.Unification.DomainWallZeroModes
 import CFT.Unification.DyonHiggsQuantizationAssembly
@@ -20880,6 +20881,9 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.IXYM.Fau_diag
 #print axioms CFT.IXYM.ym_first_variation
 #print axioms CFT.IXYM.u1_projection
+#print axioms CFT.SphereVar.exists_perm3
+#print axioms CFT.SphereVar.so_invariant_cubic
+#print axioms CFT.SphereVar.sum_two_deltas
 #print axioms CFT.VII1Assembly.magnetic_ym_thooft_assembly
 #print axioms CFT.XIII3EtaAssembly.xiii3_eta_component_full
 #print axioms CFT.XV5InvariantAssembly.xv5_invariant_regular_cap_neck
