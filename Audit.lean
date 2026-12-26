@@ -130,6 +130,7 @@ import CFT.Foundations.HusimiDiff
 import CFT.Foundations.HusimiFubini
 import CFT.Foundations.HusimiGauss
 import CFT.Foundations.HusimiKernel
+import CFT.Foundations.HusimiMass
 import CFT.Foundations.HusimiSmear
 import CFT.Foundations.HypothesisType
 import CFT.Foundations.HypothesisTypeBranch
@@ -3134,6 +3135,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Husimi.D0_int
 #print axioms CFT.Husimi.D0_ex
 #print axioms CFT.Husimi.swap_ex
+#print axioms CFT.Husimi.Sb.iy
+#print axioms CFT.Husimi.bT_swap
 #print axioms CFT.Husimi.D0_bT
 #print axioms CFT.Husimi.qyv_int
 #print axioms CFT.Husimi.dens_est
@@ -3182,6 +3185,11 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Husimi.husimi1
 #print axioms CFT.Husimi.husimi2
 #print axioms CFT.Husimi.husimi
+#print axioms CFT.Husimi.dens_nn
+#print axioms CFT.Husimi.dens_meas
+#print axioms CFT.Husimi.dens_local
+#print axioms CFT.Husimi.dens_P
+#print axioms CFT.Husimi.mass_le
 #print axioms CFT.Husimi.Wd.cpt
 #print axioms CFT.Husimi.Wd.i2
 #print axioms CFT.Husimi.Wd.corr

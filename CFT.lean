@@ -127,6 +127,7 @@ import CFT.Foundations.HusimiDiff
 import CFT.Foundations.HusimiFubini
 import CFT.Foundations.HusimiGauss
 import CFT.Foundations.HusimiKernel
+import CFT.Foundations.HusimiMass
 import CFT.Foundations.HusimiSmear
 import CFT.Foundations.HypothesisType
 import CFT.Foundations.HypothesisTypeBranch
