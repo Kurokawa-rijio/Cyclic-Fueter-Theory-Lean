@@ -149,7 +149,7 @@ theorem dens_deriv (hε : ε ≠ 0) (h : Wave ε a b a1 b1 m n m1 n1) {c P : ℝ
   have G : HasDerivAt (fun η => dens ε (c η) (P η) (a η f) (b η f) (a1 η f) (b1 η f) f) _ η :=
     (((g7.const_mul (ε ^ 2)).sub (((hP η).const_mul 2).mul (g8.const_mul ε))).add (g9.mul g6)).add (g5.mul g6)
   refine G.congr_deriv ?_
-  unfold rest V V1
+  unfold rest W V V1
   push_cast
   field_simp
   ring
