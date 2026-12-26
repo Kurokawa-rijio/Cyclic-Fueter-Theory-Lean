@@ -79,6 +79,9 @@ theorem d2_iff {a : ℝ → ℝ} {y : ℝ × ℝ} (ha : DifferentiableAt ℝ a y
       + ((a y.2)⁻¹ • fderiv ℝ (fS a u v) y (0, 1) 1 + (deriv a y.2 / a y.2 ^ 2 / 2) • fS a u v y 1)) = _
     rw [D, D, ← u1, ← v2]
     simp only [fS, Complex.real_smul, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+    generalize (a y.2) ^ (-(1 / 2) : ℝ) = w0
+    generalize deriv a y.2 = a1
+    generalize a y.2 = A at hA ⊢
     push_cast
     field_simp
     ring
@@ -88,6 +91,9 @@ theorem d2_iff {a : ℝ → ℝ} {y : ℝ × ℝ} (ha : DifferentiableAt ℝ a y
       + ((a y.2)⁻¹ • fderiv ℝ (fS a u v) y (0, 1) 0 + (deriv a y.2 / a y.2 ^ 2 / 2) • fS a u v y 0)) = _
     rw [D, D, ← v1, ← u2]
     simp only [fS, Complex.real_smul, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+    generalize (a y.2) ^ (-(1 / 2) : ℝ) = w0
+    generalize deriv a y.2 = a1
+    generalize a y.2 = A at hA ⊢
     push_cast
     field_simp
     ring

@@ -160,6 +160,7 @@ import CFT.Foundations.RayleighSchrodingerPerturbation
 import CFT.Foundations.RealFormsQuantumMetric
 import CFT.Foundations.RiccatiFocusing
 import CFT.Foundations.SelfDualTwoForms
+import CFT.Foundations.ShootingInterval
 import CFT.Foundations.ShootingLevel
 import CFT.Foundations.Sl2Strings
 import CFT.Foundations.SmoothFunctionDerivations
@@ -362,6 +363,7 @@ import CFT.Quantum.ConformalConstraintsOnStrip
 import CFT.Quantum.ConformalDiracBall
 import CFT.Quantum.ConformalDiracFrame
 import CFT.Quantum.ConformalEinsteinComponents
+import CFT.Quantum.ConformalFlatHeadline
 import CFT.Quantum.ConformalFrameKinetic
 import CFT.Quantum.ConformalFrameTheorem
 import CFT.Quantum.ConformalKillingAngularExclusion
@@ -544,6 +546,8 @@ import CFT.Quantum.NeckExactAssembly
 import CFT.Quantum.NeckFieldSelection
 import CFT.Quantum.NeckFrameDirac
 import CFT.Quantum.NeckGeometricOptics
+import CFT.Quantum.NeckGrowthHeadline
+import CFT.Quantum.NeckGrowthMode
 import CFT.Quantum.NeckInvariantConfiguration
 import CFT.Quantum.NeckKillingFields
 import CFT.Quantum.NeckKillingSigns
@@ -3599,6 +3603,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SelfDual4.decomp
 #print axioms CFT.SelfDual4.selfDual_of_right_zero
 #print axioms CFT.SelfDual4.antiSelfDual_of_left_zero
+#print axioms CFT.Shooting.param_dep
+#print axioms CFT.Shooting.shooting_interval
 #print axioms CFT.Shooting.mono_Icc
 #print axioms CFT.Shooting.pos_sys
 #print axioms CFT.Shooting.stay_pos
@@ -6866,6 +6872,11 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ConformalEinstein.einConf_xx
 #print axioms CFT.ConformalEinstein.einConf_thth
 #print axioms CFT.ConformalEinstein.eym_iff_trace_and_constraints
+#print axioms CFT.ConformalEinstein.ExtSphere.values
+#print axioms CFT.ConformalEinstein.family_const
+#print axioms CFT.ConformalEinstein.neck_extremal
+#print axioms CFT.ConformalEinstein.cap_extremal
+#print axioms CFT.ConformalEinstein.xiii4_headline
 #print axioms CFT.ConformalEinstein.eh_density_negative_kinetic
 #print axioms CFT.ConformalEinstein.free_field_euler_lagrange
 #print axioms CFT.ConformalEinstein.sq_first
@@ -9607,6 +9618,16 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NeckOptics.rays
 #print axioms CFT.NeckOptics.ray_exists
 #print axioms CFT.NeckOptics.x2_headline
+#print axioms CFT.NeckGrowth.sep_partials
+#print axioms CFT.NeckGrowth.exp_d
+#print axioms CFT.NeckGrowth.modeW_eq
+#print axioms CFT.NeckGrowth.xi1_headline
+#print axioms CFT.NeckGrowth.qN_cont
+#print axioms CFT.NeckGrowth.test_two
+#print axioms CFT.NeckGrowth.must_vanish
+#print axioms CFT.NeckGrowth.sol_zero
+#print axioms CFT.NeckGrowth.sol_even
+#print axioms CFT.NeckGrowth.neck_mode
 #print axioms CFT.NeckInvariant.deltaOmega_xi0
 #print axioms CFT.NeckInvariant.deltaOmega_xi1
 #print axioms CFT.NeckInvariant.deltaOmega_xi2

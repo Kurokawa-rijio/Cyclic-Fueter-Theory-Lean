@@ -96,7 +96,7 @@ theorem extremal_values {l : ℝ} (hl : 0 < l) {Ω W : ℝ × ℝ → ℝ} (hΩ 
     have : l ^ 2 * (We * wc) = 0 := by linear_combination (1 / 16) * (f4 - f3)
     exact (mul_eq_zero.1 this).resolve_left (by positivity)
   refine ⟨hrl, ?_, ?_⟩
-  · rw [← y1, ← hwc]
+  · rw [← y1]
     exact dW.congr_of_eventuallyEq (hr.mono fun _ h => h.symm)
   · rcases mul_eq_zero.1 g4 with h | h
     · -- W_η = 0
