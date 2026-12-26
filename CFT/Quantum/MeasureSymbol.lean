@@ -133,4 +133,3 @@ theorem wig_Wy (h : Test O b) {M L Y : ℝ} (hb : Sb b M L Y) {θ : E → ℝ} {
   rw [neg_smul, add_neg_cancel_right, add_assoc, ← add_smul, add_halves]
 
 end CFT.Semiclassical
-

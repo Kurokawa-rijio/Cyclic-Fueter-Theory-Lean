@@ -810,6 +810,7 @@ import CFT.Quantum.SelfDualUniform
 import CFT.Quantum.SemiclassicalExamples
 import CFT.Quantum.SemiclassicalFlow
 import CFT.Quantum.SemiclassicalLimit
+import CFT.Quantum.SemiclassicalMeasure
 import CFT.Quantum.SemiclassicalWigner
 import CFT.Quantum.Sl2Multiplicity
 import CFT.Quantum.SphericalJetRealization
@@ -13189,6 +13190,17 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Semiclassical.shell_tendsto
 #print axioms CFT.Semiclassical.exists_limit
 #print axioms CFT.Semiclassical.time_emergence
+#print axioms CFT.Semiclassical.cR_cont
+#print axioms CFT.Semiclassical.cR_zero
+#print axioms CFT.Semiclassical.cR_dif
+#print axioms CFT.Semiclassical.bO_cont
+#print axioms CFT.Semiclassical.fR_cont
+#print axioms CFT.Semiclassical.fR_supp
+#print axioms CFT.Semiclassical.tail
+#print axioms CFT.Semiclassical.limit_measure
+#print axioms CFT.Semiclassical.dl_emb
+#print axioms CFT.Semiclassical.js_emb
+#print axioms CFT.Semiclassical.semiclassical_measure
 #print axioms CFT.Semiclassical.tsupport_dir
 #print axioms CFT.Semiclassical.mul_cont
 #print axioms CFT.Semiclassical.mul_int

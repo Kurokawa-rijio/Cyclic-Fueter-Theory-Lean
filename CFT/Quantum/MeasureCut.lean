@@ -69,7 +69,11 @@ noncomputable def ext0 (O : Set E) (Ψ : E → ℂ) : E → ℂ := O.indicator �
 
 theorem ext0_meas (hO : IsOpen O) {Ψ : E → ℂ} (hΨ : ContinuousOn Ψ O) : StronglyMeasurable (ext0 O Ψ) := by
   classical
-  have e : ext0 O Ψ = O.piecewise Ψ fun _ => 0 := by unfold ext0; rw [piecewise_eq_indicator]
+  have e : ext0 O Ψ = O.piecewise Ψ fun _ => 0 := by
+    ext z
+    by_cases hz : z ∈ O
+    · rw [piecewise_eq_of_mem _ _ _ hz]; exact indicator_of_mem hz _
+    · rw [piecewise_eq_of_not_mem _ _ _ hz]; exact indicator_of_not_mem hz _
   rw [e]
   exact (hΨ.measurable_piecewise continuousOn_const hO.measurableSet).stronglyMeasurable
 
