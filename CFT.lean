@@ -573,6 +573,7 @@ import CFT.Quantum.PacketRay
 import CFT.Quantum.PacketShift
 import CFT.Quantum.PacketShiftInt
 import CFT.Quantum.PacketSpread
+import CFT.Quantum.PacketState
 import CFT.Quantum.ParityPullback
 import CFT.Quantum.PhysicalBranchAffine
 import CFT.Quantum.PhysicalInnerProductAssembly

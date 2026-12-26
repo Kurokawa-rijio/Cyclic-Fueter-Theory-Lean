@@ -63,7 +63,7 @@ theorem ra_small (hε : 0 < ε) (hr : 0 < r) (h1 : ε ≤ r ^ 2) (hν : -(1 / 2)
     rw [e2]
     linarith
   have iE : IntegrableOn (fun τ : ℝ => Real.exp (-(x ^ 2 / (2 * ε))) * Real.exp (-(r ^ 2 / ε)) * Real.exp (-τ)) (Ioi 0) :=
-    (integrableOn_exp_neg_Ioi 0).const_mul _
+    exp_int _
   unfold ra
   refine (norm_integral_le_of_norm_le iE (ae_restrict_of_forall_mem measurableSet_Ioi b)).trans (le_of_eq ?_)
   rw [integral_mul_left, integral_exp_neg_Ioi_zero, mul_one]

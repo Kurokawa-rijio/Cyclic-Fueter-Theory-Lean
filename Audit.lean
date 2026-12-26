@@ -576,6 +576,7 @@ import CFT.Quantum.PacketRay
 import CFT.Quantum.PacketShift
 import CFT.Quantum.PacketShiftInt
 import CFT.Quantum.PacketSpread
+import CFT.Quantum.PacketState
 import CFT.Quantum.ParityPullback
 import CFT.Quantum.PhysicalBranchAffine
 import CFT.Quantum.PhysicalInnerProductAssembly
@@ -9974,6 +9975,9 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ModEnergy.spread
 #print axioms CFT.ModEnergy.Eig.v_sq
 #print axioms CFT.ModEnergy.mass
+#print axioms CFT.WavePacket.psiT_split
+#print axioms CFT.WavePacket.coef_sq
+#print axioms CFT.WavePacket.psir_f
 #print axioms CFT.Parity.e0v
 #print axioms CFT.Parity.e1v
 #print axioms CFT.Parity.e2v
