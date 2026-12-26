@@ -516,6 +516,7 @@ import CFT.Quantum.HiggsReduction
 import CFT.Quantum.HjWkbSigmaExistence
 import CFT.Quantum.IdempotentRankTrace
 import CFT.Quantum.InitialPacket
+import CFT.Quantum.InvLocal
 import CFT.Quantum.InvMeasure
 import CFT.Quantum.JTFromReduction
 import CFT.Quantum.JuttnerMaxwell

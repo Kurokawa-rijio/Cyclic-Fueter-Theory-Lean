@@ -70,4 +70,3 @@ theorem hat_second (hO : IsOpen O) (hU : ∀ n : ℕ, ContDiffOn ℝ n U O) {b :
     _ = M * t ^ 2 := by ring
 
 end CFT.Semiclassical
-

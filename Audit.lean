@@ -519,6 +519,7 @@ import CFT.Quantum.HiggsReduction
 import CFT.Quantum.HjWkbSigmaExistence
 import CFT.Quantum.IdempotentRankTrace
 import CFT.Quantum.InitialPacket
+import CFT.Quantum.InvLocal
 import CFT.Quantum.InvMeasure
 import CFT.Quantum.JTFromReduction
 import CFT.Quantum.JuttnerMaxwell
@@ -9332,6 +9333,11 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ModEnergy.Nice.mem
 #print axioms CFT.ModEnergy.Eig.v_int
 #print axioms CFT.ModEnergy.initial_dens
+#print axioms CFT.Semiclassical.cutU
+#print axioms CFT.Semiclassical.Xh_lip
+#print axioms CFT.Semiclassical.flowOp_congr
+#print axioms CFT.Semiclassical.Test.up
+#print axioms CFT.Semiclassical.flow_invariant
 #print axioms CFT.Semiclassical.Fl.neg
 #print axioms CFT.Semiclassical.Fl.lipn
 #print axioms CFT.Semiclassical.Fl.cont
@@ -9746,6 +9752,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Semiclassical.M1_nn
 #print axioms CFT.Semiclassical.sm_int
 #print axioms CFT.Semiclassical.sh_cont
+#print axioms CFT.Semiclassical.smz
 #print axioms CFT.Semiclassical.kk_dif
 #print axioms CFT.Semiclassical.sm_near
 #print axioms CFT.Semiclassical.sm_com

@@ -66,6 +66,11 @@ theorem sm_int (hw : Continuous w) {A : ℝ} (hA : ∀ z, |w z| ≤ A) {f : E ×
 
 theorem sh_cont (δ : ℝ) (z : E × (E →L[ℝ] ℝ)) : Continuous fun x : E × Vn E => z - δ • ta x := continuous_const.sub (ta_cont.const_smul δ)
 
+theorem smz {δ : ℝ} (hδ : 0 ≤ δ) (z : E × (E →L[ℝ] ℝ)) : ‖δ • z‖ = δ * ‖z‖ := by
+  have h := norm_smul δ z
+  rw [Real.norm_of_nonneg hδ] at h
+  exact h
+
 /-- 補題（中）：二つの積分の差 -/
 theorem kk_dif {f g : E × Vn E → ℝ} (i : Integrable (fun x => kk μ x * f x) (μ.prod volume)) (j : Integrable (fun x => kk μ x * g x) (μ.prod volume)) {c : ℝ}
     (h : ∀ x, |f x - g x| ≤ c * ‖ta x‖) : |(∫ x, kk μ x * f x ∂(μ.prod volume)) - ∫ x, kk μ x * g x ∂(μ.prod volume)| ≤ c * M1 μ := by
@@ -85,14 +90,14 @@ theorem sm_near (hw : Continuous w) (hA : ∀ z, |w z| ≤ A) (hL : ∀ z z', |w
   have e : c0 μ * w z = ∫ x : E × Vn E, kk μ x * w z ∂(μ.prod volume) := (integral_mul_right _ _).symm
   rw [e]
   refine kk_dif (sm_int hw hA (sh_cont δ z)) (kk_int.mul_const _) fun x => (hL _ _).trans_eq ?_
-  rw [sub_sub_cancel_left, norm_neg, norm_smul, Real.norm_of_nonneg hδ, mul_assoc]
+  rw [sub_sub_cancel_left, norm_neg, smz hδ, mul_assoc]
 
 /-- 定理（重・主）：流れとの交換 -/
 theorem sm_com (hw : Continuous w) (hA : ∀ z, |w z| ≤ A) (hL : ∀ z z', |w z - w z'| ≤ L * ‖z - z'‖) (L0 : 0 ≤ L) (hδ : 0 ≤ δ) {S : E × (E →L[ℝ] ℝ) → E × (E →L[ℝ] ℝ)} (cS : Continuous S) {κ : ℝ}
     (hS : ∀ x y, ‖S (x - y) - (S x - y)‖ ≤ κ * ‖y‖) (z : E × (E →L[ℝ] ℝ)) : |sm μ δ (fun z => w (S z)) z - sm μ δ w (S z)| ≤ L * κ * δ * M1 μ := by
   refine kk_dif (sm_int hw hA (cS.comp (sh_cont δ z))) (sm_int hw hA (sh_cont δ (S z))) fun x => (hL _ _).trans ?_
   have h := hS z (δ • ta x)
-  rw [norm_smul, Real.norm_of_nonneg hδ] at h
+  rw [smz hδ] at h
   calc _ ≤ L * (κ * (δ * ‖ta x‖)) := mul_le_mul_of_nonneg_left h L0
     _ = _ := by ring
 
