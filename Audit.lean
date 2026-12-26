@@ -160,6 +160,7 @@ import CFT.Foundations.RayleighSchrodingerPerturbation
 import CFT.Foundations.RealFormsQuantumMetric
 import CFT.Foundations.RiccatiFocusing
 import CFT.Foundations.SelfDualTwoForms
+import CFT.Foundations.ShootingLevel
 import CFT.Foundations.Sl2Strings
 import CFT.Foundations.SmoothFunctionDerivations
 import CFT.Foundations.SmoothFunctionRationalAlgebra
@@ -457,6 +458,7 @@ import CFT.Quantum.FRWCurvature
 import CFT.Quantum.FRWQuantumStress
 import CFT.Quantum.FermionDiracSpectrum
 import CFT.Quantum.FermionTorsionAnomaly
+import CFT.Quantum.FiniteCouplingLevel
 import CFT.Quantum.FiniteWave
 import CFT.Quantum.FischerHarmonicDimension
 import CFT.Quantum.FockCompletion
@@ -3573,6 +3575,12 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SelfDual4.decomp
 #print axioms CFT.SelfDual4.selfDual_of_right_zero
 #print axioms CFT.SelfDual4.antiSelfDual_of_left_zero
+#print axioms CFT.Shooting.mono_Icc
+#print axioms CFT.Shooting.pos_sys
+#print axioms CFT.Shooting.stay_pos
+#print axioms CFT.Shooting.sol_close
+#print axioms CFT.Shooting.pos_of_nonneg
+#print axioms CFT.Shooting.shooting
 #print axioms CFT.Sl2Strings.two_app
 #print axioms CFT.Sl2Strings.four_app
 #print axioms CFT.Sl2Strings.Rep.h_f
@@ -8258,6 +8266,11 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.FermionTA.center_path
 #print axioms CFT.FermionTA.parity_shift
 #print axioms CFT.FermionTA.no_physical_state
+#print axioms CFT.FiniteCoupling.pk_cont
+#print axioms CFT.FiniteCoupling.neg_at_one
+#print axioms CFT.FiniteCoupling.pos_at_small
+#print axioms CFT.FiniteCoupling.mem_of_decay
+#print axioms CFT.FiniteCoupling.finite_coupling_coincidence
 #print axioms CFT.ModEnergy.cA_deriv
 #print axioms CFT.ModEnergy.cB_deriv
 #print axioms CFT.ModEnergy.cb_df
