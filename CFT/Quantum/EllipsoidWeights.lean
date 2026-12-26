@@ -162,7 +162,7 @@ theorem coef_est (hb : ∑ j, b j = 0) : ∃ C τ : ℝ, 0 ≤ C ∧ 0 < τ ∧ 
   have a5 := ht.trans ((min_le_right _ _).trans (min_le_right _ _))
   refine ⟨fun w => (h1 t a1 w).trans (mul_le_mul_of_nonneg_right (by linarith) t0),
     fun w => (h2 t a2 w).trans (mul_le_mul_of_nonneg_right (by linarith) t0), fun k j => ?_, fun j => ?_, ?_⟩
-  · have q := h3 (k, j) t (a3.trans (hp0 _ (mem_univ _))) ()
+  · have q : |mt b t k * mt b t j - 1 * 1| ≤ c3 (k, j) * |t| := h3 (k, j) t (a3.trans (hp0 _ (mem_univ _))) ()
     have q1 : c3 (k, j) ≤ C := by
       have := single_le_sum (f := c3) (fun p _ => k3 p) (mem_univ (k, j))
       linarith
