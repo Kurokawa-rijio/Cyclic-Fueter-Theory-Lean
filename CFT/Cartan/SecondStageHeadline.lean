@@ -16,7 +16,6 @@
 import CFT.Cartan.SecondStageConditions
 import CFT.Cartan.SecondStageDensity
 import CFT.Cartan.SecondStageJetFrame
-import CFT.Cartan.SecondStageRank12
 import CFT.Cartan.TorsionRows0To2
 import CFT.Cartan.TorsionRow3
 import CFT.Cartan.TorsionRows4To5
@@ -26,7 +25,7 @@ import CFT.Cartan.TorsionRows9To11
 
 namespace CFT.Cartan.Jet
 
-set_option maxHeartbeats 0
+set_option maxHeartbeats 4000000
 set_option maxRecDepth 100000
 
 section Frame
@@ -181,11 +180,20 @@ theorem xstar_spec : Dist xstar ∧ BjX xstar = 0 ∧ (Amat xstar).rank = 12 := 
       norm_num
     · show (-4 : ℚ) - -2 ≠ 0
       norm_num
-  refine ⟨d, Bj_star, (rank_iff d).mpr ?_⟩
-  show Dl ((0 : ℚ) - -4) (0 - -2) (-4 - -2) (4 * (0 - -4) ^ 2 * (0 - -2) ^ 2 * (2 * (0 - -4) ^ 2 - (0 - -4) * (0 - -2) + 2 * (0 - -2) ^ 2) * (-1 / 32))
-    (4 * (0 - -4) ^ 2 * (-4 - -2) ^ 2 * (2 * (0 - -4) ^ 2 + (0 - -4) * (-4 - -2) + 2 * (-4 - -2) ^ 2) * (-1 / 32))
-    (4 * (0 - -2) ^ 2 * (-4 - -2) ^ 2 * (2 * (0 - -2) ^ 2 - (0 - -2) * (-4 - -2) + 2 * (-4 - -2) ^ 2) * (-1 / 16))
-    (12 * (0 - -4) ^ 2 * (0 - -2) ^ 2 * (-4 - -2) ^ 2 * (3 / 32)) ≠ 0
+  have v0 : xstar 0 = 0 := rfl
+  have v1 : xstar 1 = -4 := rfl
+  have v2 : xstar 2 = -2 := rfl
+  have v3 : xstar 3 = -1 / 32 := rfl
+  have v4 : xstar 4 = -1 / 32 := rfl
+  have v5 : xstar 5 = -1 / 16 := rfl
+  have v6 : xstar 6 = 3 / 32 := rfl
+  refine ⟨d, ?_, (rank_iff d).mpr ?_⟩
+  · unfold BjX
+    rw [v0, v1, v2, v3, v4, v5, v6, Bj_quad]
+    unfold schur
+    norm_num
+  unfold Dlt gA gB gC gD
+  rw [v0, v1, v2, v3, v4, v5, v6]
   unfold Dl
   norm_num
 
@@ -201,16 +209,20 @@ theorem xdrop_spec : Dist xdrop ∧ BjX xdrop = 0 ∧ (Amat xdrop).rank ≠ 12 :
       norm_num
     · show (-128 / 3 : ℚ) - -131 / 3 ≠ 0
       norm_num
+  have v0 : xdrop 0 = -125 / 3 := rfl
+  have v1 : xdrop 1 = -128 / 3 := rfl
+  have v2 : xdrop 2 = -131 / 3 := rfl
+  have v3 : xdrop 3 = 1 := rfl
+  have v4 : xdrop 4 = 0 := rfl
+  have v5 : xdrop 5 = 1 := rfl
+  have v6 : xdrop 6 = 0 := rfl
   refine ⟨d, ?_, fun h => (rank_iff d).mp h ?_⟩
-  · show Bj (-125 / 3 : ℚ) (-128 / 3) (-131 / 3) 1 0 1 0 = 0
-    rw [Bj_quad]
+  · unfold BjX
+    rw [v0, v1, v2, v3, v4, v5, v6, Bj_quad]
     unfold schur
     norm_num
-  · show Dl ((-125 / 3 : ℚ) - -128 / 3) (-125 / 3 - -131 / 3) (-128 / 3 - -131 / 3)
-      (4 * (-125 / 3 - -128 / 3) ^ 2 * (-125 / 3 - -131 / 3) ^ 2 * (2 * (-125 / 3 - -128 / 3) ^ 2 - (-125 / 3 - -128 / 3) * (-125 / 3 - -131 / 3) + 2 * (-125 / 3 - -131 / 3) ^ 2) * 1)
-      (4 * (-125 / 3 - -128 / 3) ^ 2 * (-128 / 3 - -131 / 3) ^ 2 * (2 * (-125 / 3 - -128 / 3) ^ 2 + (-125 / 3 - -128 / 3) * (-128 / 3 - -131 / 3) + 2 * (-128 / 3 - -131 / 3) ^ 2) * 0)
-      (4 * (-125 / 3 - -131 / 3) ^ 2 * (-128 / 3 - -131 / 3) ^ 2 * (2 * (-125 / 3 - -131 / 3) ^ 2 - (-125 / 3 - -131 / 3) * (-128 / 3 - -131 / 3) + 2 * (-128 / 3 - -131 / 3) ^ 2) * 1)
-      (12 * (-125 / 3 - -128 / 3) ^ 2 * (-125 / 3 - -131 / 3) ^ 2 * (-128 / 3 - -131 / 3) ^ 2 * 0) = 0
+  · unfold Dlt gA gB gC gD
+    rw [v0, v1, v2, v3, v4, v5, v6]
     unfold Dl
     norm_num
 
