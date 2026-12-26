@@ -256,6 +256,13 @@ theorem exBB : hyp% CFT.Cartan.Jet.e_BB_Lw := ⟨ℂ, inferInstance, inferInstan
 
 theorem exLw : hyp% CFT.Cartan.Jet.e_Lw := ⟨ℂ, inferInstance, inferInstance, fw w0, lw w0, H0, 0, 0, trivial⟩
 
+theorem exQuad : hyp% CFT.Cartan.Jet.Bj_quad := ⟨ℚ, inferInstance, inferInstance, 0, 0, 0, 0, 0, 0, 0, trivial⟩
+
+theorem exRank : hyp% CFT.Cartan.Jet.rank_iff := ⟨ℂ, inferInstance, inferInstance, x0, x0_dist, trivial⟩
+
+theorem exCond : hyp% CFT.Cartan.Jet.cond_rank :=
+  ⟨ℂ, inferInstance, inferInstance, inferInstance, x0, x0_dist, x0_B, (rank_iff x0_dist).mp x0_rank, trivial⟩
+
 theorem star_B : Bj (0 : ℝ) (-4) (-2) (-1 / 32) (-1 / 32) (-1 / 16) (3 / 32) = 0 := by
   rw [Bj_quad]
   unfold schur

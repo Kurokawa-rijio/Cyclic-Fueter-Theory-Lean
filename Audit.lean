@@ -18648,6 +18648,9 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonemptyII5.exBj
 #print axioms CFT.NonemptyII5.exBB
 #print axioms CFT.NonemptyII5.exLw
+#print axioms CFT.NonemptyII5.exQuad
+#print axioms CFT.NonemptyII5.exRank
+#print axioms CFT.NonemptyII5.exCond
 #print axioms CFT.NonemptyII5.star_B
 #print axioms CFT.NonemptyII5.exHeadline
 #print axioms CFT.NonemptyIndex.nv_NullSplit_raychaudhuri
