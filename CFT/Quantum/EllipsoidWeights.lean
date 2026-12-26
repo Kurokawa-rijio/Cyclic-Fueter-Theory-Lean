@@ -169,8 +169,7 @@ theorem coef_est (hb : ∑ j, b j = 0) : ∃ C τ : ℝ, 0 ≤ C ∧ 0 < τ ∧ 
     have q2 : c3 (k, j) * |t| ≤ C * |t| := mul_le_mul_of_nonneg_right q1 t0
     have e : mt b t k * mt b t j / 2 - 1 / 2 = (mt b t k * mt b t j - 1 * 1) / 2 := by ring
     rw [e, abs_div, abs_two]
-    have := abs_nonneg (mt b t k * mt b t j - 1 * 1)
-    linarith
+    exact (half_le_self (abs_nonneg _)).trans (q.trans q2)
   · have q := h4 j t (a4.trans (hj0 _ (mem_univ _))) ()
     have q1 : c4 j ≤ C := by
       have := single_le_sum (f := c4) (fun p _ => k4 p) (mem_univ j)
