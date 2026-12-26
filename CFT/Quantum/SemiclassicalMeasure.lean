@@ -12,7 +12,7 @@ namespace CFT.Semiclassical
 open MeasureTheory Set Filter Topology Metric CFT.Husimi CFT.Riesz
 open scoped ENNReal NNReal
 
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
 variable {O K : Set E} {b : E × E → ℂ} {ε : ℕ → ℝ} {Ψ : ℕ → E → ℂ} {g : E → ℝ} {Cw : ℝ}
 
 /-- 運動量の切り取り（定義） -/
@@ -168,3 +168,4 @@ theorem semiclassical_measure (h : SeqL μ O ε Ψ) (hO : IsOpen O) {m : (E × E
     exact ⟨(me.integrable_map_iff (f := fun p : E × (E →L[ℝ] ℝ) => hat μ b p.1 p.2)).2 i, e.trans (me.integral_map (fun p : E × (E →L[ℝ] ℝ) => hat μ b p.1 p.2)).symm⟩
 
 end CFT.Semiclassical
+

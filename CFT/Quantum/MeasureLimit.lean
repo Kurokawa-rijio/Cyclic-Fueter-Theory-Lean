@@ -12,7 +12,7 @@ namespace CFT.Semiclassical
 open MeasureTheory Set Filter Topology Metric CFT.Husimi CFT.Riesz
 open scoped ENNReal NNReal
 
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
 variable {O K : Set E} {b : E × E → ℂ} {ε : ℕ → ℝ} {Ψ : ℕ → E → ℂ} {g : E → ℝ} {Cw : ℝ}
 
 /-- 波動関数の列（定義） -/
@@ -129,4 +129,5 @@ theorem SeqL.near (h : SeqL μ O ε Ψ) (hO : IsOpen O) (hg : WL μ g Cw) (hb : 
   exact mul_le_mul_of_nonneg_left ((cutF_NF hθ hO (h.c k)).trans (hB k)) (mul_nonneg C0 (Real.sqrt_nonneg _))
 
 end CFT.Semiclassical
+
 
