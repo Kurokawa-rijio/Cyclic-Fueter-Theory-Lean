@@ -336,7 +336,7 @@ theorem x11w_headline :
   · unfold CFT.NeckInvariant.deltaW CFT.NeckIsometry.spanB phi
     simp only [G, Polynomial.eval_one]
     ring
-  · refine mode_test 0 (T1 := fun t => b * sin t + c * cos t) (fun t => ?_) fun t => ?_
+  · refine mode_test 0 (T := fun t => -b * cos t + c * sin t) (T1 := fun t => b * sin t + c * cos t) (fun t => ?_) fun t => ?_
     · exact (((hasDerivAt_cos t).const_mul (-b)).add ((hasDerivAt_sin t).const_mul c)).congr_deriv (by ring)
     · refine (((hasDerivAt_sin t).const_mul b).add ((hasDerivAt_cos t).const_mul c)).congr_deriv ?_
       push_cast

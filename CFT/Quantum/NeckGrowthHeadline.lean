@@ -155,4 +155,3 @@ theorem xi1_headline {L l uc : ℝ} (hl : 0 < l) (huc : 0 < uc) (huc2 : uc ≤ �
     exact mul_le_mul_of_nonneg_right (exp_le_exp.2 o1) (pos _ a b).le
 
 end CFT.NeckGrowth
-
