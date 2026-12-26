@@ -335,6 +335,11 @@ theorem ad_lTensor_sq (z : V ⊗[ℂ] T3) : ad1.lTensor V (ad1.lTensor V z) + ad
   | add p q hp hq => rw [smul_add, ← hp, ← hq]; simp only [map_add]; abel
   | tmul v w => simp only [LinearMap.lTensor_tmul]; rw [← tmul_add, ← tmul_add, ad_sq, tmul_smul]
 
+theorem E2_apply (X : Module.End ℂ V) (A : Module.End ℂ W) (z : V ⊗[ℂ] W) : E2 X A z = (2 : ℂ) • X.rTensor W z + A.lTensor V z := by
+  have h : (2 * X.rTensor W : Module.End ℂ (V ⊗[ℂ] W)) z = (2 : ℂ) • X.rTensor W z := two_end (X.rTensor W z)
+  rw [← h]
+  rfl
+
 /-- 補題（易）：(2X + A)² = 2X² + 2(X + A)² − A² を元に作用させたもの -/
 theorem E2_sq (X : Module.End ℂ V) (A : Module.End ℂ W) (z : V ⊗[ℂ] W) : E2 X A (E2 X A z)
     = (2 : ℂ) • X.rTensor W (X.rTensor W z) + (2 : ℂ) • tot X A (tot X A z) - A.lTensor V (A.lTensor V z) := by
@@ -432,7 +437,7 @@ theorem act_add {N : Type*} [AddCommGroup N] [Module ℂ N] (M P : Matrix (Fin 3
 theorem Φ_shift (X : Module.End ℂ V) (a : Fin 3) (z : V ⊗[ℂ] (T3 ⊗[ℂ] T3)) :
     act (diag2 (X.rTensor T3) + spinK (ad1.lTensor V) (ad2.lTensor V) (ad3.lTensor V) a) (Φ V z)
       = Φ V (E2 X (tot ((![ad1, ad2, ad3] : Fin 3 → Module.End ℂ T3) a) ((![ad1, ad2, ad3] : Fin 3 → Module.End ℂ T3) a)) z) := by
-  rw [act_add, Φ_spin, E2, LinearMap.add_apply, map_add, LinearMap.mul_apply, two_end, _root_.map_smul]
+  rw [act_add, Φ_spin, E2_apply, map_add, _root_.map_smul]
   congr 1
   funext d
   rw [Pi.smul_apply, Φ_X, act_apply]

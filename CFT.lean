@@ -433,6 +433,7 @@ import CFT.Quantum.LorentzFrameDirac
 import CFT.Quantum.MagneticCanonicalWeights
 import CFT.Quantum.MagneticChargeThermo
 import CFT.Quantum.MagneticPhaseSelection
+import CFT.Quantum.MeronModeCount
 import CFT.Quantum.MeronModeSum
 import CFT.Quantum.MeronSpectrum
 import CFT.Quantum.MinisuperspaceBoundaryTerms
