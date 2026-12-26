@@ -87,10 +87,12 @@ theorem lower_bound (hs : ∀ x y, B x y = B y x) (hp : ∀ x, 0 ≤ B x x) {u v
     rw [h1, h2]
     ring
   have e1 : B (u + χ) (u + χ) = U ^ 2 + X ^ 2 := by
-    rw [map_add, LinearMap.add_apply, map_add, map_add, hs χ u, huχ, eU, eX]
+    simp only [map_add, LinearMap.add_apply]
+    rw [hs χ u, huχ, eU, eX]
     ring
   have e2 : B (K (u + χ)) (K (u + χ)) = B (K u) (K u) + 2 * B (K u) (K χ) + Y ^ 2 := by
-    rw [map_add, map_add, LinearMap.add_apply, map_add, map_add, hs (K χ) (K u), eY]
+    simp only [map_add, LinearMap.add_apply]
+    rw [hs (K χ) (K u), eY]
     ring
   rw [e1, e2]
   exact arith hl hc hg hθ hU hY gX hX k1 k2 cross (by rw [eU]; exact hlow) hθg hd hθ1

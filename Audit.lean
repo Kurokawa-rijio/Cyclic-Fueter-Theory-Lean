@@ -160,6 +160,7 @@ import CFT.Foundations.SmoothFunctionDerivations
 import CFT.Foundations.SmoothFunctionRationalAlgebra
 import CFT.Foundations.SmoothOnOpenSet
 import CFT.Foundations.SpecialRelativityLaws
+import CFT.Foundations.SphereCalculus
 import CFT.Foundations.SphereHyperboloidDuality
 import CFT.Foundations.TrigFunctionField
 import CFT.Foundations.VariationMethod
@@ -3511,6 +3512,35 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SpecialRel.velocity_addition_gamma
 #print axioms CFT.SpecialRel.em_invariant_dot
 #print axioms CFT.SpecialRel.em_invariant_sq
+#print axioms CFT.SphereCalc.Sm.diff
+#print axioms CFT.SphereCalc.Sm.const
+#print axioms CFT.SphereCalc.Sm.add
+#print axioms CFT.SphereCalc.Sm.clm
+#print axioms CFT.SphereCalc.Sm.bil
+#print axioms CFT.SphereCalc.Sm.smul
+#print axioms CFT.SphereCalc.Sm.mul
+#print axioms CFT.SphereCalc.Sm.sum
+#print axioms CFT.SphereCalc.norm_smooth
+#print axioms CFT.SphereCalc.coord_smooth
+#print axioms CFT.SphereCalc.Sm.u
+#print axioms CFT.SphereCalc.Sm.fderiv_homog
+#print axioms CFT.SphereCalc.Sm.d
+#print axioms CFT.SphereCalc.d_const
+#print axioms CFT.SphereCalc.d_add
+#print axioms CFT.SphereCalc.d_clm
+#print axioms CFT.SphereCalc.d_bil
+#print axioms CFT.SphereCalc.d_smul
+#print axioms CFT.SphereCalc.d_mul
+#print axioms CFT.SphereCalc.d_sum
+#print axioms CFT.SphereCalc.coord_eb
+#print axioms CFT.SphereCalc.eq_sum_eb
+#print axioms CFT.SphereCalc.inner_eb
+#print axioms CFT.SphereCalc.norm_fderiv
+#print axioms CFT.SphereCalc.d_u
+#print axioms CFT.SphereCalc.sum_u_sq
+#print axioms CFT.SphereCalc.sum_u_d
+#print axioms CFT.SphereCalc.d_d
+#print axioms CFT.SphereCalc.d_comm
 #print axioms CFT.RootDuality.det_M
 #print axioms CFT.RootDuality.real_slice_unitary
 #print axioms CFT.RootDuality.imag_slice_hermitian
