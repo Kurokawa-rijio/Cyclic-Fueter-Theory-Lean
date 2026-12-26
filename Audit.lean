@@ -487,6 +487,7 @@ import CFT.Quantum.NeckLinearModes
 import CFT.Quantum.NeckModeEnergy
 import CFT.Quantum.NeckModes
 import CFT.Quantum.NeckOpticsRays
+import CFT.Quantum.NeckQuantumHeadline
 import CFT.Quantum.NeckQuantumStress
 import CFT.Quantum.NeckSpinConnection
 import CFT.Quantum.NeckStress
@@ -1143,6 +1144,7 @@ import CFT.Unification.NonemptyTextHandB
 import CFT.Unification.NonemptyTextHandC
 import CFT.Unification.NonemptyTextHandD
 import CFT.Unification.NonemptyV7
+import CFT.Unification.NonemptyV7N
 import CFT.Unification.NonemptyV7p
 import CFT.Unification.NonemptyVI6
 import CFT.Unification.NonemptyYamabeNeckAssembly
@@ -8969,6 +8971,9 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NeckOptics.ray_laws
 #print axioms CFT.NeckOptics.ray_family
 #print axioms CFT.NeckOptics.x2_full
+#print axioms CFT.NeckQuantumHeadline.neck_stress
+#print axioms CFT.NeckQuantumHeadline.neck_einstein2
+#print axioms CFT.NeckQuantumHeadline.v7n_backreaction
 #print axioms CFT.NeckQuantum.neck_ricci
 #print axioms CFT.NeckQuantum.neck_H3
 #print axioms CFT.NeckQuantum.neck_curvature_invariants
@@ -18429,6 +18434,22 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonemptyV7.nv_long_exp
 #print axioms CFT.NonemptyV7.nv_longitudinal
 #print axioms CFT.NonemptyV7.nv_expansion
+#print axioms CFT.NonemptyV7N.nv_Q_rec
+#print axioms CFT.NonemptyV7N.nv_Q_zero
+#print axioms CFT.NonemptyV7N.nv_Q_one
+#print axioms CFT.NonemptyV7N.nv_Q_ode
+#print axioms CFT.NonemptyV7N.nv_sum1
+#print axioms CFT.NonemptyV7N.nv_sum2
+#print axioms CFT.NonemptyV7N.nv_Q_log
+#print axioms CFT.NonemptyV7N.nv_heat_orders
+#print axioms CFT.NonemptyV7N.nv_dker_deriv
+#print axioms CFT.NonemptyV7N.nv_dirac_modes
+#print axioms CFT.NonemptyV7N.nv_dirac_sum
+#print axioms CFT.NonemptyV7N.nv_three_fields
+#print axioms CFT.NonemptyV7N.nv_neck_stress
+#print axioms CFT.NonemptyV7N.lg
+#print axioms CFT.NonemptyV7N.sol_ex
+#print axioms CFT.NonemptyV7N.nv_v7n_backreaction
 #print axioms CFT.NonemptyV7p.lev2
 #print axioms CFT.NonemptyV7p.nv_scalar_spectrum
 #print axioms CFT.NonemptyV7p.nv_vector_spectrum

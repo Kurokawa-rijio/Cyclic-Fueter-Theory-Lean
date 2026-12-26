@@ -484,6 +484,7 @@ import CFT.Quantum.NeckLinearModes
 import CFT.Quantum.NeckModeEnergy
 import CFT.Quantum.NeckModes
 import CFT.Quantum.NeckOpticsRays
+import CFT.Quantum.NeckQuantumHeadline
 import CFT.Quantum.NeckQuantumStress
 import CFT.Quantum.NeckSpinConnection
 import CFT.Quantum.NeckStress
@@ -1140,6 +1141,7 @@ import CFT.Unification.NonemptyTextHandB
 import CFT.Unification.NonemptyTextHandC
 import CFT.Unification.NonemptyTextHandD
 import CFT.Unification.NonemptyV7
+import CFT.Unification.NonemptyV7N
 import CFT.Unification.NonemptyV7p
 import CFT.Unification.NonemptyVI6
 import CFT.Unification.NonemptyYamabeNeckAssembly
