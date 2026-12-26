@@ -59,7 +59,6 @@ theorem cosh_zeta {η : ℝ} (hc : 0 < cos η) : cosh (arsinh (tan η)) = 1 / co
   have e : 1 + tan η ^ 2 = (1 / cos η) ^ 2 := by
     rw [tan_eq_sin_div_cos]
     field_simp
-    linear_combination h1
   rw [e]
   exact sqrt_sq (by positivity)
 
@@ -87,7 +86,7 @@ theorem xii7_headline {l m : ℝ} (hl : 0 < l) (hm : 0 < m) :
     unfold pOf
     rw [tan_eq_sin_div_cos]
     constructor <;> field_simp
-  have hev : ∀ᶠ η in 𝓝[<] (π / 2), η ∈ Set.Ioo (-(π / 2)) (π / 2) := Ioo_mem_nhdsWithin_Iio' (by linarith)
+  have hev : ∀ᶠ η in 𝓝[<] (π / 2), η ∈ Set.Ioo (-(π / 2)) (π / 2) := Ioo_mem_nhdsLT (by linarith)
   refine ⟨fun η hη => ?_, ?_, ?_, ?_, ?_⟩
   · have hc := cos_pos_of_mem_Ioo hη
     obtain ⟨h1, h2⟩ := cc_cap hl hc

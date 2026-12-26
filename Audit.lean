@@ -538,6 +538,7 @@ import CFT.Quantum.MonopoleZeroModes
 import CFT.Quantum.NeckDensityPhaseDegreeAssembly
 import CFT.Quantum.NeckExactAssembly
 import CFT.Quantum.NeckFieldSelection
+import CFT.Quantum.NeckFrameDirac
 import CFT.Quantum.NeckGeometricOptics
 import CFT.Quantum.NeckInvariantConfiguration
 import CFT.Quantum.NeckKillingFields
@@ -9553,6 +9554,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NeckSelection.field_selection
 #print axioms CFT.NeckSelection.xv7_neck_unique_from_field_equations
 #print axioms CFT.NeckSelection.neck_satisfies_selection
+#print axioms CFT.NeckDirac.bf_bv
+#print axioms CFT.NeckDirac.gN_deriv
+#print axioms CFT.NeckDirac.strc_neck
+#print axioms CFT.NeckDirac.lconn_neck
 #print axioms CFT.NeckOptics.pw_deriv
 #print axioms CFT.NeckOptics.pw_deriv2
 #print axioms CFT.NeckOptics.cos_deriv
