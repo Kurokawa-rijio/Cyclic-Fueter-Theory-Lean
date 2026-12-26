@@ -77,8 +77,9 @@ theorem J_real : Jp μ P0 P = ((Jp μ P0 P).re : ℂ) := by
 
 theorem J_pos : Jp μ P0 P0 ≠ 0 := by
   have e : Jp μ P0 P0 = ((∫ y, bu E y ∂μ : ℝ) : ℂ) := by
+    have h : ∫ y, ((bu E y : ℝ) : ℂ) ∂μ = ((∫ y, bu E y ∂μ : ℝ) : ℂ) := integral_ofReal
+    rw [← h]
     unfold Jp fp
-    rw [← integral_ofReal]
     refine integral_congr_ae (Eventually.of_forall fun y => ?_)
     simp
   rw [e]
@@ -113,7 +114,7 @@ theorem b1_test {O : Set E} {q0 : E} (χ : ContDiffBump q0) (h : closedBall q0 �
     · rw [image_eq_zero_of_nmem_tsupport (fun h2 => hp ⟨h1, h2⟩ : p.2 ∉ tsupport (wc μ P0)), mul_zero]
     · rw [χ.zero_of_le_dist (not_le.1 fun h => h1 h).le, Complex.ofReal_zero, zero_mul]
   sub := by
-    refine (closure_minimal (t := closedBall q0 χ.rOut ×ˢ univ) (fun p hp => ?_) (isClosed_closedBall.prod isClosed_univ)).trans (prod_mono h Subset.rfl)
+    refine (closure_minimal (t := closedBall q0 χ.rOut ×ˢ univ) (fun p hp => ?_) (Metric.isClosed_ball.prod isClosed_univ)).trans (prod_mono h Subset.rfl)
     by_contra hn
     have h1 : p.1 ∉ closedBall q0 χ.rOut := fun h => hn ⟨h, mem_univ _⟩
     refine hp ?_
