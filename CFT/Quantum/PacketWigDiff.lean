@@ -35,7 +35,7 @@ theorem shg_int (hG : StronglyMeasurable G) (iG : Integrable G) (g0 : ∀ q, 0 �
       rw [← v]
       refine integral_congr_ae (Eventually.of_forall fun q => ?_)
       show ‖shg Y c G (q, y)‖ = shg Y c G (q, y)
-      rw [Real.norm_eq_abs, _root_.abs_of_nonneg (mul_nonneg (ind _) (g0 _))]
+      rw [Real.norm_eq_abs, _root_.abs_of_nonneg (show 0 ≤ shg Y c G (q, y) from mul_nonneg (ind _) (g0 _))]
     simp only [e]
     exact iB.mul_const _
   refine ⟨iT, ?_⟩

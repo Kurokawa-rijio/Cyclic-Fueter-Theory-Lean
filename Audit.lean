@@ -563,6 +563,7 @@ import CFT.Quantum.OddDiracIndexMonopoleZeroMode
 import CFT.Quantum.OmegaQuantumGeometry
 import CFT.Quantum.OscillatorHilbert
 import CFT.Quantum.OscillatorSl2
+import CFT.Quantum.PacketChoose
 import CFT.Quantum.PacketCircle
 import CFT.Quantum.PacketEnergy
 import CFT.Quantum.PacketEvolved
@@ -9893,6 +9894,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.TwoN.Osc.toFun_intertwines
 #print axioms CFT.TwoN.Osc.flip_unitary
 #print axioms CFT.TwoN.Osc.quantum_n
+#print axioms CFT.WavePacket.exists_packet
 #print axioms CFT.WavePacket.ps_norm
 #print axioms CFT.WavePacket.zc_eq
 #print axioms CFT.WavePacket.gw_eq
