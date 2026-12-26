@@ -125,12 +125,11 @@ theorem in_bound {k : ℝ} (hk : 0 < k) (δ : ℝ) {s : ℝ} (hs : |s| ≤ Real.
   have t1 : |θ| ≤ k * |s| ^ 3 + |s| / 2 := by
     rw [hθ]
     refine (abs_sub _ _).trans ?_
-    rw [abs_mul, abs_of_pos hk, abs_div, abs_two]
+    rw [abs_mul, abs_of_pos hk, abs_div, _root_.abs_two]
     have := mul_le_mul_of_nonneg_left (sin_up hs) hk.le
     linarith
   have e : F k δ s - G k δ s = (((Real.exp (-A) : ℝ) : ℂ) * (cexp ((θ : ℂ) * I) - 1) + ((Real.exp (-A) - Real.exp (-A0) : ℝ) : ℂ)) * cexp ((δ * s : ℝ) * I) := by
-    rw [F_eq, G_eq]
-    push_cast
+    rw [F_eq, G_eq, ← hA, ← hA0, ← hθ, ofReal_sub]
     ring
   have u1 : Real.exp (-A0) ≤ Real.exp (-A) := Real.exp_le_exp.2 (by linarith)
   have u2 : Real.exp (-A) - Real.exp (-A0) ≤ Real.exp (-A) * (A0 - A) := by

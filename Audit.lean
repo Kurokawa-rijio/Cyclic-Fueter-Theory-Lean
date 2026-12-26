@@ -107,6 +107,7 @@ import CFT.Foundations.GaugeConnectionSU2LeviCivita
 import CFT.Foundations.GaugeCovarianceSmooth
 import CFT.Foundations.GaugeCurvatureCovariance
 import CFT.Foundations.GaussOverlap
+import CFT.Foundations.GaussOverlapInt
 import CFT.Foundations.GeneralCGClosedForm
 import CFT.Foundations.GeneralCGHighestWeight
 import CFT.Foundations.GeneralCGSecondHighestWeight
@@ -2741,6 +2742,14 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Overlap.F_norm
 #print axioms CFT.Overlap.ph_le
 #print axioms CFT.Overlap.in_bound
+#print axioms CFT.Overlap.F_cont
+#print axioms CFT.Overlap.G_cont
+#print axioms CFT.Overlap.lin_exp
+#print axioms CFT.Overlap.pt_bound
+#print axioms CFT.Overlap.G_int
+#print axioms CFT.Overlap.rho_bound
+#print axioms CFT.Overlap.gauss_val
+#print axioms CFT.Overlap.kappa_lower
 #print axioms CFT.GeneralCGClosed.w_zero
 #print axioms CFT.GeneralCGClosed.w_pos
 #print axioms CFT.GeneralCGClosed.w_nonneg
