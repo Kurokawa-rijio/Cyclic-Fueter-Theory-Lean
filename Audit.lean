@@ -161,6 +161,7 @@ import CFT.Foundations.SmoothFunctionRationalAlgebra
 import CFT.Foundations.SmoothOnOpenSet
 import CFT.Foundations.SpecialRelativityLaws
 import CFT.Foundations.SphereCalculus
+import CFT.Foundations.SphereDirac
 import CFT.Foundations.SphereHyperboloidDuality
 import CFT.Foundations.SphereIntegral
 import CFT.Foundations.SphereOperators
@@ -3543,6 +3544,38 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SphereCalc.sum_u_d
 #print axioms CFT.SphereCalc.d_d
 #print axioms CFT.SphereCalc.d_comm
+#print axioms CFT.SphereCalc.SV.cu_apply
+#print axioms CFT.SphereCalc.SV.Pd_apply
+#print axioms CFT.SphereCalc.SV.Gam_apply
+#print axioms CFT.SphereCalc.SV.inner_eb_eb
+#print axioms CFT.SphereCalc.SV.G_G
+#print axioms CFT.SphereCalc.SV.G_sq
+#print axioms CFT.SphereCalc.SV.D_G
+#print axioms CFT.SphereCalc.SV.U_G
+#print axioms CFT.SphereCalc.SV.cu_at
+#print axioms CFT.SphereCalc.SV.cu_cu
+#print axioms CFT.SphereCalc.SV.ip_cu
+#print axioms CFT.SphereCalc.SV.Pd_cu
+#print axioms CFT.SphereCalc.SV.sum_swap
+#print axioms CFT.SphereCalc.SV.sum_straight
+#print axioms CFT.SphereCalc.SV.Pd_Pd
+#print axioms CFT.SphereCalc.SV.Gam_sq
+#print axioms CFT.SphereCalc.SV.two_Gam
+#print axioms CFT.SphereCalc.SV.Gam_co
+#print axioms CFT.SphereCalc.SV.Gam_cu_co
+#print axioms CFT.SphereCalc.SV.Pm_le
+#print axioms CFT.SphereCalc.SV.U_Pm
+#print axioms CFT.SphereCalc.SV.Pm_ind
+#print axioms CFT.SphereCalc.SV.A_Pm
+#print axioms CFT.SphereCalc.SV.ite_mem
+#print axioms CFT.SphereCalc.SV.D_Pm
+#print axioms CFT.SphereCalc.SV.lap_U
+#print axioms CFT.SphereCalc.SV.lap_Pm
+#print axioms CFT.SphereCalc.SV.Rot_Pm
+#print axioms CFT.SphereCalc.SV.Gam_Pm
+#print axioms CFT.SphereCalc.SV.Pm_one
+#print axioms CFT.SphereCalc.SV.eigen_one
+#print axioms CFT.SphereCalc.SV.eigen_gap
 #print axioms CFT.RootDuality.det_M
 #print axioms CFT.RootDuality.real_slice_unitary
 #print axioms CFT.RootDuality.imag_slice_hermitian
