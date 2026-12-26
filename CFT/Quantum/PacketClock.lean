@@ -50,7 +50,7 @@ theorem avg_near (hR : 0 < R) (cc : Continuous c) (hg : BL g) {x0 : ℝ} (hx : x
   have cH : Continuous H := by
     have := Real.continuous_arccos
     exact cg.comp (cc.comp ((continuous_const.mul (this.comp (continuous_id.div_const R))).neg))
-  obtain ⟨w, w0, hw⟩ := Metric.continuousAt_iff.1 cH.continuousAt δ hδ (x := x0)
+  obtain ⟨w, w0, hw⟩ := Metric.continuousAt_iff.1 (cH.continuousAt (x := x0)) δ hδ
   refine ⟨w, w0, fun χ hχ h0 hs => ?_⟩
   have cχ := hχ.c1.continuous
   have pos := win_pos hR hχ h0
@@ -88,8 +88,7 @@ theorem clock_reading (hR : 0 < R) (ho : Orb R B c P) {Ψ : ℝ → ℝ × ℝ �
   have a := hw χ hχ h0 hs
   filter_upwards [Metric.tendsto_nhds.1 (cond_limit hR ho h hχ h0 hg hσ) (δ / 2) (by positivity)] with ε hε
   rw [Real.dist_eq] at hε
-  refine (_root_.abs_sub_le _ _ _).trans_lt ?_
-  · linarith
+  exact (_root_.abs_sub_le _ _ _).trans_lt ((add_lt_add_of_lt_of_le hε a).trans_eq (add_halves δ))
 
 end CFT.WavePacket
 

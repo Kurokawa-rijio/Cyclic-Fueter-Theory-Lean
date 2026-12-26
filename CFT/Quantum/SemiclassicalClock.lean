@@ -48,3 +48,4 @@ theorem orbit_clock {q : ℝ → ℝ × ℝ} {P : ℝ → ℝ × ℝ →L[ℝ] �
     exact k
 
 end CFT.WavePacket
+
