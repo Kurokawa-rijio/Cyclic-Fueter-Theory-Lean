@@ -137,6 +137,7 @@ import CFT.Foundations.LichnerowiczIndexZero
 import CFT.Foundations.LinearCharacteristicStability
 import CFT.Foundations.LinearOdeGlobal
 import CFT.Foundations.LinearizedGravity
+import CFT.Foundations.LipFlow
 import CFT.Foundations.LorentzPolarDecomposition
 import CFT.Foundations.NullFieldNilpotent
 import CFT.Foundations.OctonionAlgebra
@@ -549,6 +550,7 @@ import CFT.Quantum.ModulatedBounds
 import CFT.Quantum.ModulatedEnergy
 import CFT.Quantum.ModulatedFlux
 import CFT.Quantum.ModulatedGrowth
+import CFT.Quantum.MollHat
 import CFT.Quantum.MollKernel
 import CFT.Quantum.MollTest
 import CFT.Quantum.MomentumSpaceMetrics

@@ -140,6 +140,7 @@ import CFT.Foundations.LichnerowiczIndexZero
 import CFT.Foundations.LinearCharacteristicStability
 import CFT.Foundations.LinearOdeGlobal
 import CFT.Foundations.LinearizedGravity
+import CFT.Foundations.LipFlow
 import CFT.Foundations.LorentzPolarDecomposition
 import CFT.Foundations.NullFieldNilpotent
 import CFT.Foundations.OctonionAlgebra
@@ -552,6 +553,7 @@ import CFT.Quantum.ModulatedBounds
 import CFT.Quantum.ModulatedEnergy
 import CFT.Quantum.ModulatedFlux
 import CFT.Quantum.ModulatedGrowth
+import CFT.Quantum.MollHat
 import CFT.Quantum.MollKernel
 import CFT.Quantum.MollTest
 import CFT.Quantum.MomentumSpaceMetrics
@@ -3285,6 +3287,21 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.LinGrav.newton_G00
 #print axioms CFT.LinGrav.newton_poisson
 #print axioms CFT.LinGrav.newton_christoffel
+#print axioms CFT.LipFlow.ct_nn
+#print axioms CFT.LipFlow.ct_le
+#print axioms CFT.LipFlow.ct_one
+#print axioms CFT.LipFlow.ct_zero
+#print axioms CFT.LipFlow.ct_lip
+#print axioms CFT.LipFlow.ct_field
+#print axioms CFT.LipFlow.apri
+#print axioms CFT.LipFlow.loc
+#print axioms CFT.LipFlow.uni
+#print axioms CFT.LipFlow.glob
+#print axioms CFT.LipFlow.fl
+#print axioms CFT.LipFlow.Fl.add
+#print axioms CFT.LipFlow.Fl.inv
+#print axioms CFT.LipFlow.Fl.com
+#print axioms CFT.LipFlow.Fl.lip
 #print axioms CFT.Polar.ch2
 #print axioms CFT.Polar.det_add_one
 #print axioms CFT.Polar.trace_add_one
@@ -9701,6 +9718,12 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ModEnergy.int_of_bound
 #print axioms CFT.ModEnergy.Gm_deriv
 #print axioms CFT.ModEnergy.growth_G
+#print axioms CFT.Semiclassical.ta_sub
+#print axioms CFT.Semiclassical.ex_add
+#print axioms CFT.Semiclassical.sm_shift
+#print axioms CFT.Semiclassical.kap_scale
+#print axioms CFT.Semiclassical.moll_fub
+#print axioms CFT.Semiclassical.sm_hat
 #print axioms CFT.Semiclassical.bT_coord
 #print axioms CFT.Semiclassical.norm_coord
 #print axioms CFT.Semiclassical.bT_poly
@@ -9716,6 +9739,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Semiclassical.Wt.wt
 #print axioms CFT.Semiclassical.bu_far
 #print axioms CFT.Semiclassical.Bm_zero
+#print axioms CFT.Semiclassical.gc_smooth
+#print axioms CFT.Semiclassical.gc_zero
+#print axioms CFT.Semiclassical.gc_conv
+#print axioms CFT.Semiclassical.Bm_conv
 #print axioms CFT.Semiclassical.Bm_smooth
 #print axioms CFT.Semiclassical.bm_test
 #print axioms CFT.FrameDirac.ballMap_speed
