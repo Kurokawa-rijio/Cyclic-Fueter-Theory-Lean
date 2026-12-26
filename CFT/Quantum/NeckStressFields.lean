@@ -6,7 +6,8 @@ import CFT.Quantum.NeckStress
 T^μ_ν = diag(A, A, B, B)、単位 ħ/(16π²ℓ⁴)。σ は AdS₂ の方向の測地距離/ℓ、z = cosh σ。
 * スカラー場（R = 0 なので共形結合の場の方程式は □φ = 0）：A = ½⟨∇_aφ∇^aφ⟩ − (1/6)⟨φ²⟩、⟨∇_aφ∇^aφ⟩ = −Σ(l(l+1))、跡 2A + 2B = −m²⟨φ²⟩。
 * Dirac 場：S² の Dirac 作用素の固有値 ±n（n = 1, 2, …、それぞれ 2n 個）ごとに、AdS₂ の質量 n の Dirac 場。2A = −Σ n⟨ψ̄ψ⟩_n、跡 = m⟨ψ̄ψ⟩。
-* ゲージ場：質量 m のベクトル場から最小結合のスカラー場 1 個を引いて m → 0（定義）。水準 l ≥ 1 では 2A の寄与は
+* ゲージ場：質量 m のベクトル場から最小結合のスカラー場 1 個を引いて m → 0（定義）。モードは場の強さ F ≠ 0 のものだけを取り、AdS₂ の規格化できる
+  調和 1 形式（A = dΛ、F = 0）は除く（定義。入れたままだと、跡に −m²⟨A²⟩ から −2 が残る）。引く項は局所的な熱核の係数なので、そのまま残す。水準 l ≥ 1 では 2A の寄与は
   −[(λ+m²) + λ + (m²+λ) + m²] + (λ+m²)（λ = l(l+1)、順に電場、磁場、S² の縦、S² の横、スカラーの分）= −2(λ+m²)、l = 0 では −m² + m² = 0。
 -/
 
@@ -128,7 +129,7 @@ theorem dirac_sum {σ : ℝ} (h : 0 < σ) :
 noncomputable def subD (ν σ m : ℝ) : ℝ := ∫ s in Ioi (0 : ℝ), s⁻¹ ^ 2 * dker ν σ s * wt σ m s
 noncomputable def subG (ν σ m : ℝ) : ℝ := ∫ s in Ioi (0 : ℝ), s⁻¹ ^ 2 * ker2 ν σ s * wt σ m s
 noncomputable def subK (ν σ m : ℝ) : ℝ := ∫ s in Ioi (0 : ℝ), s⁻¹ ^ 2 * ker ν σ s * wt σ m s
-/-- S² の l = 0 の分（4πs をかけた S² の核では s）（定義） -/
+/-- S² の 1 形式の核の跡 2K₀ − 2κs の、第 2 項の分（m²A_iA^i から、定義） -/
 noncomputable def subL (σ m : ℝ) : ℝ := ∫ s in Ioi (0 : ℝ), s⁻¹ ^ 2 * (s * (1 + q2 (-1) 0 σ s)) * wt σ m s
 /-- ベクトル場の跡の核 − スカラー場 2 個の核（4 次まで、定義）：2 次元の 1 形式の核の跡は 2(1 + κs/3 + …) − 2κs（κ の Euler 数の項） -/
 noncomputable def kerV (σ s : ℝ) : ℝ := 2 * ker 0 σ s + 2 * s * (q2 1 0 0 s - q2 (-1) 0 σ s)
@@ -210,7 +211,7 @@ noncomputable def aS (σ m : ℝ) : ℝ := 1 / 2 * (-2 * S2 σ + subD 0 σ m) - 
 noncomputable def aD (σ m : ℝ) : ℝ := 2 * (2 * (∑' l : ℕ, 2 * ((l : ℝ) + 1) * (((l : ℝ) + 1) ^ 2 * fD l σ)) - subD 1 σ m)
 /-- ゲージ場の A（定義） -/
 noncomputable def aV (σ m : ℝ) : ℝ := -2 * S2 σ + subD 0 σ m - m ^ 2 * subL σ m
-/-- 跡 2A + 2B（定義）。質量 0 のモードの和の跡は 0 で、引く項の m²⟨φ²⟩ などが残る -/
+/-- 跡 2A + 2B（定義）。質量 0 のモードの和の跡は 0 とし（定義。ゲージ場では F = 0 の調和 1 形式を除く）、引く項の m²⟨φ²⟩ などが残る -/
 noncomputable def tS (σ m : ℝ) : ℝ := m ^ 2 * subK 0 σ m
 noncomputable def tD (σ m : ℝ) : ℝ := -4 * (m ^ 2 * subK 1 σ m)
 noncomputable def tV (σ m : ℝ) : ℝ := m ^ 2 * subV σ m

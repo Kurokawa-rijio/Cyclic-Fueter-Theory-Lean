@@ -7,8 +7,9 @@ import CFT.Quantum.NeckQuantumStress
 # V.7-N：首の上の量子応力と反作用（組立て）
 
 共形結合のスカラー場 n_S 個、質量 0 の Dirac 場 n_D 個、背景の SU(2) に結合しない自由なゲージ場 n_V 本。α = n_S + 11n_D + 62n_V。
-首 AdS₂(ℓ) × S²(ℓ) の不変な真空で T^μ_ν = ħα/(2880π²ℓ⁴)δ^μ_ν：負の宇宙定数 Λ = −8πG T と同じ働きをする。
-反作用（ħ の 1 次、T は元の首 ℓ での値）：AdS₂(L) × S²(r)、W = 0 の Einstein 方程式。
+A はモードの和から、B は跡から（B = (跡 − 2A)/2、定義）。首 AdS₂(ℓ) × S²(ℓ) の不変な真空で T^μ_ν = ħα/(2880π²ℓ⁴)δ^μ_ν：負の宇宙定数 Λ = −8πG T と同じ働きをする。
+反作用は ħ の 1 次だけ（T は元の首 ℓ での値。r ≠ L では共形平坦でなくなり T の形も変わるので、√(1+4ε) の ε² 以上に意味はない。
+1 次の形は `first_order`：r = ℓ(1 − ε/2 + …)、L = ℓ(1 − 3ε/2 + …)）：AdS₂(L) × S²(r)、W = 0 の Einstein 方程式。
 -/
 
 open Real Filter Topology
@@ -170,5 +171,39 @@ theorem v7n_backreaction (hb G g l : ℝ) (nS nD nV : ℕ) (hhb : 0 < hb) (hG : 
       have e2 : 2 / L ^ 2 = 2 * (1 / L ^ 2) := by ring
       rw [e1, e2, b]
       linarith
+
+/-- 定理（中・主）：ħ の 1 次の形。`v7n_backreaction` の解 r(ε)、L(ε) は ε = 0 で r = L = ℓ、dr/dε = −ℓ/2、dL/dε = −3ℓ/2 -/
+theorem first_order {l : ℝ} (hl : 0 < l) :
+    (∀ r ε : ℝ, 0 < r → 0 ≤ ε → 1 / r ^ 2 = (1 + √(1 + 4 * ε)) / (2 * l ^ 2) → r = l * √(2 / (1 + √(1 + 4 * ε)))) ∧
+    (∀ r L ε : ℝ, 0 < L → 0 ≤ ε → 1 / r ^ 2 = (1 + √(1 + 4 * ε)) / (2 * l ^ 2) → 1 / L ^ 2 = 1 / r ^ 2 + 2 * ε / l ^ 2 →
+      L = l * √(2 / (1 + √(1 + 4 * ε) + 4 * ε))) ∧
+    HasDerivAt (fun ε : ℝ => l * √(2 / (1 + √(1 + 4 * ε)))) (-(l / 2)) 0 ∧
+    HasDerivAt (fun ε : ℝ => l * √(2 / (1 + √(1 + 4 * ε) + 4 * ε))) (-(3 * l / 2)) 0 := by
+  have aux : ∀ y X : ℝ, 0 < y → 0 < X → 1 / y ^ 2 = X / (2 * l ^ 2) → y = l * √(2 / X) := fun y X hy hX h => by
+    have h1 : y ^ 2 = l ^ 2 * (2 / X) := by
+      have := hy.ne'; have := hX.ne'; have := hl.ne'
+      field_simp at h ⊢
+      linarith
+    rw [← Real.sqrt_sq hy.le, h1, Real.sqrt_mul (sq_nonneg l), Real.sqrt_sq hl.le]
+  have d1 : HasDerivAt (fun ε : ℝ => 1 + √(1 + 4 * ε)) 2 0 := by
+    have := (((hasDerivAt_id (0 : ℝ)).const_mul 4).const_add 1).sqrt (by norm_num)
+    exact (this.const_add 1).congr_deriv (by norm_num)
+  have key : ∀ (f : ℝ → ℝ) (f' : ℝ), HasDerivAt f f' 0 → f 0 = 2 → HasDerivAt (fun ε => l * √(2 / f ε)) (-(l * f' / 4)) 0 := fun f f' hf h0 => by
+    have h2 : f 0 ≠ 0 := by rw [h0]; norm_num
+    have := (((hasDerivAt_const (0 : ℝ) (2 : ℝ)).div hf h2).sqrt (by simp only [Pi.div_apply]; rw [h0]; norm_num)).const_mul l
+    refine this.congr_deriv ?_
+    simp only [Pi.div_apply]
+    rw [h0]
+    norm_num
+    ring
+  refine ⟨fun r ε hr he h => aux r _ hr (by positivity) h, fun r L ε hL he h h' => aux L _ hL (by positivity) ?_, ?_, ?_⟩
+  · rw [h', h]
+    have := hl.ne'
+    field_simp
+    ring
+  · exact (key _ 2 d1 (by norm_num)).congr_deriv (by ring)
+  · have d2 : HasDerivAt (fun ε : ℝ => 1 + √(1 + 4 * ε) + 4 * ε) 6 0 :=
+      (d1.add ((hasDerivAt_id (0 : ℝ)).const_mul 4)).congr_deriv (by norm_num)
+    exact (key _ 6 d2 (by norm_num)).congr_deriv (by ring)
 
 end CFT.NeckQuantumHeadline
