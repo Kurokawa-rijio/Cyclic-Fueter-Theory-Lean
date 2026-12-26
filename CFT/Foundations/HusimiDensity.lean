@@ -57,10 +57,15 @@ theorem D0_meas (hg : Wd μ g) (hF : Cc F) : StronglyMeasurable fun p : E × Vn 
   have c : Continuous fun p : E × Vn E => Real.exp (-ε * ‖p.2‖ ^ 2) := by fun_prop
   exact c.stronglyMeasurable.mul ((ov_meas hg hF).norm.pow 2)
 
-theorem D0_sec (hg : Wd μ g) (hF : Cc F) (q : E) : StronglyMeasurable (D0 μ ε g F q) := by
-  have h := D0_meas (μ := μ) (ε := ε) hg hF
-  have m : Measurable fun P : Vn E => (q, P) := measurable_const.prod_mk measurable_id
-  exact h.comp_measurable m
+section sec
+attribute [local irreducible] D0
+
+theorem sm_sec {α β : Type*} [MeasurableSpace α] [MeasurableSpace β] {f : α → β → ℝ} (h : StronglyMeasurable fun p : α × β => f p.1 p.2) (a : α) : StronglyMeasurable (f a) :=
+  h.comp_measurable (measurable_prod_mk_left (x := a))
+
+theorem D0_sec (hg : Wd μ g) (hF : Cc F) (q : E) : StronglyMeasurable (D0 μ ε g F q) := sm_sec (f := D0 μ ε g F) (D0_meas hg hF) q
+
+end sec
 
 theorem D0_int (hg : Wd μ g) (hF : Cc F) (hε : 0 < ε) (q : E) : Integrable (D0 μ ε g F q) := by
   refine ((gP_int (E := E) hε).mul_const ((∫ z, ‖ph √ε g F q z‖ ∂μ) ^ 2)).mono' ((D0_meas hg hF).comp_measurable measurable_prod_mk_left).aestronglyMeasurable

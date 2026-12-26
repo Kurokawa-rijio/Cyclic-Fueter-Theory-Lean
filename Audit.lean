@@ -3135,6 +3135,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Husimi.ov_bd
 #print axioms CFT.Husimi.D0_nn
 #print axioms CFT.Husimi.D0_meas
+#print axioms CFT.Husimi.sm_sec
 #print axioms CFT.Husimi.D0_sec
 #print axioms CFT.Husimi.D0_int
 #print axioms CFT.Husimi.D0_ex
