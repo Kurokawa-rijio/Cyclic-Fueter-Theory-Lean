@@ -155,7 +155,7 @@ theorem xii7_headline {l m : ℝ} (hl : 0 < l) (hm : 0 < m) :
 theorem xii7_full {l m : ℝ} (hl : 0 < l) (hm : 0 < m) :
     (type_of% (xii7_headline hl hm)) ∧
     (∀ η ∈ Set.Ioo (-(π / 2)) (π / 2), ∀ χ θ φ : ℝ, sin χ ≠ 0 → sin θ ≠ 0 → ∀ ω : Fin 4 → Fin 4 → Fin 4 → ℝ,
-      IsLeviCivita (dE (capO l) η χ θ φ) (fun A μ => uE (capO l) A μ η χ θ φ) ω ↔
+      CFT.NeckSpin.IsLeviCivita (dE (capO l) η χ θ φ) (fun A μ => uE (capO l) A μ η χ θ φ) ω ↔
         ω = fun A B μ => stO (capO l) A B μ η χ θ φ) ∧
     (∀ (η χ θ φ : ℝ) (a : Fin 3) (μ : Fin 4),
       sd (fun A B => stO (capO l) A B μ η χ θ φ) a = cc (capO l) η * ((eX μ a χ θ φ : ℝ) : ℂ)) ∧

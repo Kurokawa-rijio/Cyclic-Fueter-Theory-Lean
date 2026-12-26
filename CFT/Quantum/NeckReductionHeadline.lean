@@ -83,7 +83,6 @@ theorem d2_iff {a : ℝ → ℝ} {y : ℝ × ℝ} (ha : DifferentiableAt ℝ a y
     generalize deriv a y.2 = a1
     generalize a y.2 = A at hA ⊢
     push_cast
-    field_simp
     ring
   have e1 : d2 a (fS a u v) y 1 = -Complex.I * (((a y.2 : ℝ) : ℂ)⁻¹ * (((a y.2) ^ (-(1 / 2) : ℝ) : ℝ) : ℂ))
       * (deriv (fun τ => v τ y.2) y.1 + deriv (u y.1) y.2) := by
@@ -95,7 +94,6 @@ theorem d2_iff {a : ℝ → ℝ} {y : ℝ × ℝ} (ha : DifferentiableAt ℝ a y
     generalize deriv a y.2 = a1
     generalize a y.2 = A at hA ⊢
     push_cast
-    field_simp
     ring
   have hk : Complex.I * (((a y.2 : ℝ) : ℂ)⁻¹ * (((a y.2) ^ (-(1 / 2) : ℝ) : ℝ) : ℂ)) ≠ 0 :=
     mul_ne_zero Complex.I_ne_zero (mul_ne_zero (inv_ne_zero hA) hw)
