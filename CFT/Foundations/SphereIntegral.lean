@@ -39,7 +39,7 @@ theorem Sm.int {F : Eu N → S} (h : Sm F) : Integrable (fun w : sphere (0 : Eu 
 /-- 補題（中）：極座標。∫_E a(|x|)P(x) dx = (∫ a(r) r^{N−1}dr)(∫ P dσ)（P は 0 次同次） -/
 theorem polar [Nontrivial (Eu N)] (a : ℝ → ℝ) {P : Eu N → ℝ} (hP : Sm P) :
     ∫ x : Eu N, a ‖x‖ * P x = (∫ r : Ioi (0 : ℝ), a r ∂Measure.volumeIoiPow (Module.finrank ℝ (Eu N) - 1)) * ∫ w, P w ∂sg N := by
-  have h1 : ∫ x : Eu N, a ‖x‖ * P x = ∫ x : ({(0)}ᶜ : Set (Eu N)), a ‖x.1‖ * P x.1 ∂(volume.comap (↑)) := by
+  have h1 : ∫ x : Eu N, a ‖x‖ * P x = ∫ x : ({(0)}ᶜ : Set (Eu N)), a ‖x.1‖ * P x.1 ∂((volume : Measure (Eu N)).comap Subtype.val) := by
     rw [integral_subtype_comap (measurableSet_singleton _).compl fun x : Eu N ↦ a ‖x‖ * P x, restrict_compl_singleton]
   have h2 := (volume : Measure (Eu N)).measurePreserving_homeomorphUnitSphereProd.integral_comp
     (Homeomorph.measurableEmbedding _) (fun p : sphere (0 : Eu N) 1 × Ioi (0 : ℝ) => P p.1 * a p.2)
@@ -159,7 +159,7 @@ theorem int_d_aux [Nontrivial (Eu N)] : ∃ κ : ℝ, ∀ (F : Eu N → ℝ) (j 
     have q2 := radial_cut c2 z2 (hF.d j)
     have hae : (fun x : Eu N => fderiv ℝ (fun x : Eu N => g (‖x‖ ^ 2) * F x) x (eb j))
         =ᵐ[volume] fun x => a1 ‖x‖ * (u j x * F x) + a2 ‖x‖ * d j F x :=
-      (measure_eq_zero_iff_ae_nmem.mp (measure_singleton (0 : Eu N))).mono fun x hx => p x hx
+      Filter.mem_of_superset (compl_mem_ae_iff.mpr (measure_singleton (0 : Eu N))) fun x hx => p x hx
     rw [integral_congr_ae hae, integral_add (q1.1.integrable_of_hasCompactSupport q1.2)
       (q2.1.integrable_of_hasCompactSupport q2.2), polar a1 ((Sm.u j).mul hF), polar a2 (hF.d j), ← hA, ← hC] at e
     exact e
