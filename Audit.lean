@@ -16,6 +16,7 @@ import CFT.Cartan.FirstStageSolution
 import CFT.Cartan.MovingFrame
 import CFT.Cartan.RankLowerSemicontinuity
 import CFT.Cartan.SecondStageCompatibility
+import CFT.Cartan.SecondStageJet
 import CFT.Cartan.SecondStageRank12
 import CFT.Cartan.SecondStageRank12Near
 import CFT.Cartan.SecondStageRank12NearBridge
@@ -1396,6 +1397,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.RankLowerSemicontinuity.injective_near_of_det_ne_zero
 #print axioms CFT.RankLowerSemicontinuity.eq_zero_near_of_det_ne_zero
 #print axioms CFT.RankLowerSemicontinuity.injective_near_of_minor_ne_zero
+#print axioms CFT.Cartan.Jet.Bj_quad
+#print axioms CFT.Cartan.Jet.hess_symm
 #print axioms CFT.Cartan.Bj_star
 #print axioms CFT.Cartan.rank12_star
 #print axioms CFT.Cartan.SecondStageRank12Near.rank12_near
