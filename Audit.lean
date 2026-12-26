@@ -5,6 +5,7 @@ import CFT.Cartan.AlignedNoGo
 import CFT.Cartan.BjVanishesOnC2
 import CFT.Cartan.BochnerKappaSign
 import CFT.Cartan.C2FirstStage
+import CFT.Cartan.CodazziGeneralSolution
 import CFT.Cartan.CoefSplitBj
 import CFT.Cartan.CoefSplitK0
 import CFT.Cartan.CoefSplitK1
@@ -20733,6 +20734,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.AlphaII.window_cos
 #print axioms CFT.AlphaII.br_lapse_d1
 #print axioms CFT.AlphaII.br_lapse_d2
+#print axioms CFT.Cartan.codazzi_general_solution
+#print axioms CFT.Cartan.frame_general
+#print axioms CFT.Cartan.gen_solves
+#print axioms CFT.Cartan.ii4_headline
 #print axioms CFT.Z38.ell_sq_eq
 #print axioms CFT.Z38.ell_ledger
 #print axioms CFT.Z38.ell_witten
