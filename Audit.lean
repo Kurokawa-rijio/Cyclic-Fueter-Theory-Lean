@@ -178,6 +178,7 @@ import CFT.Foundations.SphereRelative
 import CFT.Foundations.SquareFubini
 import CFT.Foundations.TrigFunctionField
 import CFT.Foundations.UniformExpansion
+import CFT.Foundations.VagueLimit
 import CFT.Foundations.VariationMethod
 import CFT.Foundations.VariationalFundamentalLemma
 import CFT.Foundations.VariationalMulticomponent
@@ -3892,6 +3893,11 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Ex.inv
 #print axioms CFT.Ex.sqrt
 #print axioms CFT.Ex.integral
+#print axioms CFT.Riesz.LocBdd.bound
+#print axioms CFT.Riesz.ulim_t
+#print axioms CFT.Riesz.ulim_eq
+#print axioms CFT.Riesz.ulim_fin
+#print axioms CFT.Riesz.vague
 #print axioms CFT.Variation.hasVariation_iff
 #print axioms CFT.Variation.varDeriv_eq
 #print axioms CFT.Variation.hasVariation_varDeriv

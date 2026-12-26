@@ -62,8 +62,8 @@ theorem ct_reg : (ct Λ).ContentRegular := by
   have sub : (K : Set X) ⊆ interior (lev f (1 + η)⁻¹ : Set X) := by
     have o : IsOpen {x | (1 + η)⁻¹ < f x} := isOpen_lt continuous_const f.continuous
     refine subset_trans (fun x hx => lt_of_lt_of_le lt1 (f1 x hx)) (interior_maximal (fun x hx => ?_) o)
-    exact ⟨subset_tsupport _ (ne_of_gt (lt_of_le_of_lt (zero_le _) hx)), le_of_lt hx⟩
-  refine (iInf₂_le _ sub).trans ?_
+    exact ⟨subset_tsupport _ (ne_of_gt (lt_of_le_of_lt (zero_le _) hx)), le_of_lt (show (1 + η)⁻¹ < f x from hx)⟩
+  refine (iInf₂_le (f := fun (K' : Compacts X) (_ : (K : Set X) ⊆ interior (K' : Set X)) => ct Λ K') (lev f (1 + η)⁻¹) sub).trans ?_
   have k : rieszContentAux Λ (lev f (1 + η)⁻¹) ≤ Λ ((1 + η) • f) := by
     refine rieszContentAux_le Λ fun x hx => ?_
     show 1 ≤ (1 + η) * f x
@@ -84,7 +84,7 @@ theorem rm_eq (K : Compacts X) : rm Λ K = (rieszContentAux Λ K : ℝ≥0∞) :
 instance : (rm Λ).Regular := Content.regular _
 
 /-- f の j 番目の切片（定義）：min(f, (j+1)δ) − min(f, jδ) -/
-def sl (f : C_c(X, ℝ≥0)) (δ : ℝ≥0) (j : ℕ) : C_c(X, ℝ≥0) :=
+noncomputable def sl (f : C_c(X, ℝ≥0)) (δ : ℝ≥0) (j : ℕ) : C_c(X, ℝ≥0) :=
   mk (fun x => min (f x) ((j + 1 : ℕ) * δ) - min (f x) (j * δ)) ((f.continuous.min continuous_const).sub (f.continuous.min continuous_const)) (by
     refine HasCompactSupport.intro f.hasCompactSupport' fun x hx => ?_
     have : f x = 0 := image_eq_zero_of_nmem_tsupport hx
@@ -156,7 +156,7 @@ theorem int_sl (f : C_c(X, ℝ≥0)) (δ : ℝ≥0) (j : ℕ) :
   · rw [← v]
     refine lintegral_mono fun x => ?_
     by_cases hx : x ∈ (lev f (j * δ) : Set X)
-    · rw [indicator_of_mem hx]; exact_mod_cast sl_le f δ j x
+    · rw [indicator_of_mem hx]; exact ENNReal.coe_le_coe.2 (sl_le f δ j x)
     · rw [indicator_of_not_mem hx, sl_zero f δ j hx]; exact le_rfl
 
 /-- 補題（中）：切片の和 -/
@@ -179,7 +179,7 @@ theorem rm_int (f : C_c(X, ℝ≥0)) : ∫⁻ x, f x ∂(rm Λ) = Λ f := by
       by_cases hx : x ∈ tsupport f
       · have h1 := hC x hx
         rw [Real.norm_eq_abs, NNReal.abs_eq] at h1
-        exact (Real.le_toNNReal_of_coe_le h1).trans ((div_le_iff₀ hδ).1 hn)
+        exact (NNReal.coe_le_coe.1 (h1.trans (Real.le_coe_toNNReal C))).trans ((div_le_iff₀ hδ).1 hn)
       · rw [image_eq_zero_of_nmem_tsupport hx]; exact zero_le _
     have e : ∀ x, ∑ j ∈ Finset.range n, sl f δ j x = f x := fun x => by rw [sl_sum, min_eq_left (fb x)]
     have eΛ : Λ f = ∑ j ∈ Finset.range n, Λ (sl f δ j) := by
@@ -188,13 +188,14 @@ theorem rm_int (f : C_c(X, ℝ≥0)) : ∫⁻ x, f x ∂(rm Λ) = Λ f := by
       ext x
       rw [CompactlySupportedContinuousMap.coe_sum, Finset.sum_apply, e]
     have eI : ∫⁻ x, f x ∂(rm Λ) = ∑ j ∈ Finset.range n, ∫⁻ x, sl f δ j x ∂(rm Λ) := by
-      rw [← lintegral_finset_sum _ fun j _ => (measurable_coe_nnreal_ennreal.comp (sl f δ j).continuous.measurable)]
+      have h := lintegral_finset_sum (μ := rm Λ) (Finset.range n) (f := fun j x => ((sl f δ j x : ℝ≥0) : ℝ≥0∞)) fun j _ =>
+        measurable_coe_nnreal_ennreal.comp (sl f δ j).continuous.measurable
+      rw [← h]
       refine lintegral_congr fun x => ?_
-      rw [← e x]
-      push_cast
-      rfl
+      show ((f x : ℝ≥0) : ℝ≥0∞) = ∑ j ∈ Finset.range n, ((sl f δ j x : ℝ≥0) : ℝ≥0∞)
+      rw [← ENNReal.coe_finset_sum, e]
     set a : ℕ → ℝ≥0 := fun j => δ * rieszContentAux Λ (lev f (j * δ)) with ha
-    have a0 : a 0 = δ * L := by simp only [ha, Nat.cast_zero, zero_mul]; rfl
+    have a0 : a 0 = δ * L := by simp only [ha, Nat.cast_zero, zero_mul]
     have up : ∑ j ∈ Finset.range n, a j ≤ ∑ j ∈ Finset.range n, a (j + 1) + δ * L := by
       rw [← a0, ← Finset.sum_range_succ']
       exact Finset.sum_le_sum_of_subset (Finset.range_mono (Nat.le_succ n))

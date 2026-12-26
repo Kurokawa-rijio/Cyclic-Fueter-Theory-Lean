@@ -128,13 +128,13 @@ theorem br_limit (hR : 0 < R) (ho : Orb R B c P) {Ψ : ℝ → ℝ × ℝ → �
     exact ⟨a, b.2, by linarith [c.2]⟩
   have t1 : Tendsto (fun ε => ∫ q : ℝ × ℝ, χ q.1 * g q.2 * ‖Ψ ε q‖ ^ 2) (𝓝[>] 0) (𝓝 (∫ η in (-(Real.pi / 2))..(Real.pi / 2), χ (R * Real.cos η) * g (c η))) := by
     rw [tendsto_iff_norm_sub_tendsto_zero]
-    refine squeeze_zero' (Eventually.of_forall fun _ => norm_nonneg _) ?_ (lim_u _)
+    refine squeeze_zero' (Eventually.of_forall fun _ => norm_nonneg _) ?_ (lim_u (Co R (Dd1 L1 B) (M1 * 1) (4 * M1 ^ 2 / R ^ 4) / k0 R B))
     filter_upwards [near] with ε ⟨a, b, _⟩
     exact dens_est a hR b ho (h ε a b) p1 z1
   have t2 : Tendsto (fun ε => ∫ q : ℝ × ℝ, dv R χ q.1 * g q.2 * ((starRingEnd ℂ) (Ψ ε q) * (ε * deriv (fun x => Ψ ε (x, q.2)) q.1)).im) (𝓝[>] 0)
       (𝓝 (∫ η in (-(Real.pi / 2))..(Real.pi / 2), dv R χ (R * Real.cos η) * g (c η) * -(R * Real.sin η))) := by
     rw [tendsto_iff_norm_sub_tendsto_zero]
-    refine squeeze_zero' (Eventually.of_forall fun _ => norm_nonneg _) ?_ (lim_u _)
+    refine squeeze_zero' (Eventually.of_forall fun _ => norm_nonneg _) ?_ (lim_u (Co R (Dd2 R M2 L2 B) (M2 * R) (128 * M2 ^ 2 / R ^ 2) / k0 R B))
     filter_upwards [near] with ε ⟨a, b, d⟩
     exact cur_est' a hR b d ho (h ε a b) p2 z2
   obtain ⟨v1, v2⟩ := half_vals hR ho.cont.1 hw hg
