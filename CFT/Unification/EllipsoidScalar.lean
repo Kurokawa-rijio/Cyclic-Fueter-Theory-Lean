@@ -14,6 +14,8 @@ namespace CFT.SphereVar
 open Finset
 
 set_option maxHeartbeats 1000000
+set_option synthInstance.maxHeartbeats 200000
+set_option maxSynthPendingDepth 3
 
 variable {n : ℕ}
 

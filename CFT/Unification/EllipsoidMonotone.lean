@@ -375,3 +375,4 @@ theorem F_deriv (hc : ∀ i, c i = 0 ∨ c i = 1) (ht : 0 < t) {κ n : ℝ} (hn 
 end integrals
 
 end CFT.SphereVar
+

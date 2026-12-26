@@ -122,4 +122,3 @@ theorem jScal_const (Is : ∀ i j, I i j = I j i) (Ms : ∀ i j, M i j = M j i) 
 end calc_
 
 end CFT.SphereVar
-
