@@ -14,6 +14,8 @@ open scoped ComplexConjugate
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
 variable {g : E → ℝ} {b : E × E → ℂ} {M L Y Q ε σ Cw : ℝ} {F : E → ℂ}
 
+attribute [local irreducible] ex
+
 /-- P についての Gauss 積分の定数（定義） -/
 noncomputable def cP (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] (ε : ℝ) : ℝ := (Real.pi / ε) ^ ((finrank ℝ E : ℝ) / 2) * ε ^ finrank ℝ E
 
@@ -70,8 +72,8 @@ theorem D0_ex (hg : Wd μ g) (hF : Cc F) (hε : 0 < ε) (q y : E) :
   unfold cP
   rw [← h]
   refine integral_congr_ae (Filter.Eventually.of_forall fun P => ?_)
-  show (D0 μ ε g F q P : ℂ) * ex P y = _
-  unfold D0
+  show ((Real.exp (-ε * ‖P‖ ^ 2) * ‖ov μ ε (ph √ε g F q) P‖ ^ 2 : ℝ) : ℂ) * ex P y
+    = ((Real.exp (-ε * ‖P‖ ^ 2) : ℝ) : ℂ) * ex P y * (ov μ ε (ph √ε g F q) P * conj (ov μ ε (ph √ε g F q) P))
   rw [mul_conj, normSq_eq_abs, ← Complex.norm_eq_abs]
   push_cast
   ring
@@ -132,8 +134,8 @@ theorem qyv_int (hg : Wd μ g) (hb : Sb b M L Y) (hq : ∀ q y, Q < ‖q‖ → 
     refine (norm_integral_le_of_norm_le (iF.const_mul (K * G * G)) (Filter.Eventually.of_forall fun z => ?_)).trans (le_of_eq (integral_mul_left _ _))
     unfold ph
     rw [norm_mul, RCLike.norm_conj, norm_mul, norm_mul, norm_real, norm_real]
-    have t1 := mul_le_mul (B.F (z + ε • w)) (B.g (√ε⁻¹ • (z + ε • w - q))) (norm_nonneg _) K0
-    have t2 := mul_le_mul_of_nonneg_left (B.g (√ε⁻¹ • (z - q))) (norm_nonneg (F z))
+    have t1 := mul_le_mul (B.F (z + ε • w)) (B.g ((√ε)⁻¹ • (z + ε • w - q))) (norm_nonneg _) K0
+    have t2 := mul_le_mul_of_nonneg_left (B.g ((√ε)⁻¹ • (z - q))) (norm_nonneg (F z))
     have t3 := mul_le_mul t1 t2 (by positivity) (by positivity)
     linarith
   set I := ∫ z, ‖F z‖ ∂μ
@@ -163,7 +165,7 @@ theorem qyv_int (hg : Wd μ g) (hb : Sb b M L Y) (hq : ∀ q y, Q < ‖q‖ → 
   have i3 := i1.prod_left_ae
   refine integral_congr_ae ?_
   filter_upwards [i3] with v hv
-  rw [integral_prod _ hv]
+  refine (integral_prod _ hv).trans ?_
   have hv2 := qy_int (Q := Q) hg hb hq hF (Real.sqrt_pos.2 hε) (Real.sq_sqrt hε.le).symm v
   have e2 : ∀ q, ∫ y, b (q, y) * ((Gs ε v : ℂ) * Ac μ ε (ph √ε g F q) (y - v)) ∂μ = (Gs ε v : ℂ) * ∫ y, b (q, y) * Ac μ ε (ph √ε g F q) (y - v) ∂μ := fun q => by
     rw [← integral_mul_left]; exact integral_congr_ae (Filter.Eventually.of_forall fun y => by ring)
@@ -177,12 +179,12 @@ noncomputable def dens (μ : Measure E) (ε : ℝ) (g : E → ℝ) (F : E → �
 
 /-- 定理（重・主） -/
 theorem dens_est (hg : WL μ g Cw) (hb : Sb b M L Y) (hq : ∀ q y, Q < ‖q‖ → b (q, y) = 0) (hF : Cc F) (hε : 0 < ε) (h1 : ε ≤ 1) :
-    ‖(∫ q, ∫ P, bT μ b q P * (dens μ ε g F q P : ℂ) ∂μ) - ∫ y, Wy μ ε b F y ∂μ‖ ≤ Cs μ M L Y Cw * √ε * NF μ F := by
+    ‖(∫ q, (∫ P, bT μ b q P * (dens μ ε g F q P : ℂ)) ∂μ) - ∫ y, Wy μ ε b F y ∂μ‖ ≤ Cs μ M L Y Cw * √ε * NF μ F := by
   have z0 := Zs_pos (μ := μ) hε
   have c0 := cP_pos (E := E) hε
   have s0 : 0 < √ε ^ finrank ℝ E := pow_pos (Real.sqrt_pos.2 hε) _
-  have e : ∫ q, ∫ P, bT μ b q P * (dens μ ε g F q P : ℂ) ∂μ = ((Zs μ ε)⁻¹ : ℝ) * ∫ v, (Gs ε v : ℂ) * Jv μ ε √ε g b F v ∂μ := by
-    have e1 : ∀ q, ∫ P, bT μ b q P * (dens μ ε g F q P : ℂ) = (((cN μ ε)⁻¹ * cP E ε : ℝ) : ℂ) * ∫ y, b (q, y) * ∫ v, (Gs ε v : ℂ) * Ac μ ε (ph √ε g F q) (y - v) ∂μ ∂μ := fun q => by
+  have e : ∫ q, (∫ P, bT μ b q P * (dens μ ε g F q P : ℂ)) ∂μ = ((Zs μ ε)⁻¹ : ℝ) * ∫ v, (Gs ε v : ℂ) * Jv μ ε √ε g b F v ∂μ := by
+    have e1 : ∀ q, (∫ P, bT μ b q P * (dens μ ε g F q P : ℂ)) = (((cN μ ε)⁻¹ * cP E ε : ℝ) : ℂ) * ∫ y, b (q, y) * ∫ v, (Gs ε v : ℂ) * Ac μ ε (ph √ε g F q) (y - v) ∂μ ∂μ := fun q => by
       have e2 : ∀ P, bT μ b q P * (dens μ ε g F q P : ℂ) = (((cN μ ε)⁻¹ : ℝ) : ℂ) * (bT μ b q P * (D0 μ ε g F q P : ℂ)) := fun P => by unfold dens; push_cast; ring
       simp only [e2]
       rw [integral_mul_left, D0_bT hg.toWd hb hF hε, ofReal_mul, mul_assoc]
