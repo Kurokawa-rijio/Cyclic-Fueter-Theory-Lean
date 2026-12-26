@@ -6,6 +6,7 @@
   1. Λ(a, c) = V₀^{1/9}(9/2 + (99/250)(log ρ)²) + O(|log ρ|³)（`vii4_expansion`）
   2. ρ = 1（丸い球）は、この族の中で Λ の狭義の局所最小（`vii4_local_min`）
   μ は Rayleigh 商の下限の平方根（`mu`）。楕円体の上の Dirac 作用素 `dirac` だけで書ける（`mu_eq`）。
+  下限が固有値として達することは Lean の外（標準の楕円型の理論）。スピノルは ℝ¹⁰ からの制限（S⁹ のスピノル束の 2 個分）で、D は反自己共役（固有値は iD のもの）。
   外部の定理（Bourguignon–Gauduchon の第一変分の公式、Kato の摂動論、スペクトルの微分同相不変性）は使わない。
 -/
 import CFT.Quantum.EllipsoidScale

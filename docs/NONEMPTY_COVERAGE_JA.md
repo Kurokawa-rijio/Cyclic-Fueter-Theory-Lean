@@ -2,7 +2,7 @@
 
 `scripts/NonemptyCoverage.py` で作る。範囲は、台帳の「完」の行の**定理名の欄**にある定理。
 
-- 項目 152、定理 1036、例の証明があるもの 1036、ないもの 0
+- 項目 153、定理 1048、例の証明があるもの 1048、ないもの 0
 - 例は、定理の型の表に出た仮定（∧ の枝ごと、宇宙 0。↔・∃・¬・≠・∀ᶠ の内側と定義の中は開かない）をみたす値。定数や 0 のこともある
 
 ## 仮定を一つだけ外した残りについて示したもの
@@ -67,6 +67,7 @@
 | VI.6 (Z35) | `CFT.PhysInner.vi6_headline` → `CFT.NonemptyVI6.exHeadline`<br>`CFT.PhysInner.classification` → `CFT.NonemptyVI6.exClassification`<br>`CFT.PhysInner.phys_model` → `CFT.NonemptyVI6.exPhysModel`<br>`CFT.PhysInner.inner_unique` → `CFT.NonemptyVI6.exInnerUnique`<br>`CFT.PhysInner.S_irred` → `CFT.NonemptyVI6.exIrred`<br>`CFT.PhysInner.khat_sa` → `CFT.NonemptyVI6.exKhat`<br>`CFT.PhysInner.dhat_sa` → `CFT.NonemptyVI6.exDhat`<br>`CFT.PhysInner.half_plane` → `CFT.NonemptyVI6.exHalfPlane` |
 | VII.1 (Z24〜26) | `CFT.Bundle.dirac_quantization` → `CFT.NonemptyB.nv_Bundle_dirac_quantization`<br>`CFT.Bundle.chern_eq_two_q` → `CFT.NonemptyB.nv_Bundle_chern_eq_two_q`<br>`CFT.MagneticChargeAssembly.magnetic_charge_quantization` → `CFT.NonemptyB.nv_MagneticChargeAssembly_magnetic_charge_quantization` |
 | VII.3 (Z28) | `CFT.N1.center_pure_trivial` → `CFT.NonemptyRestB.nv_N1_center_pure_trivial`<br>`CFT.N1.no_mixing` → `CFT.NonemptyB.nv_N1_no_mixing`<br>`CFT.HyperchargeObstructionAssembly.hypercharge_left_obstruction` → `CFT.NonemptyHandB.nv_HyperchargeObstructionAssembly_hypercharge_left_obstruction`<br>`CFT.HyperchargeCommutantAssembly.hypercharge_obstruction_so4` → `CFT.NonemptyHandB.nv_HyperchargeCommutantAssembly_hypercharge_obstruction_so4` |
+| VII.4 (Z28-d) | `CFT.EllipsoidSphere.vii4_expansion` → `CFT.NonemptyVII4.nv_vii4_expansion`<br>`CFT.EllipsoidSphere.vii4_round` → `CFT.NonemptyVII4.nv_vii4_round`<br>`CFT.EllipsoidSphere.vii4_local_min` → `CFT.NonemptyVII4.nv_vii4_local_min`<br>`CFT.EllipsoidSphere.mu_eq` → `CFT.NonemptyVII4.nv_mu_eq`<br>`CFT.EllipsoidSphere.mu_expand` → `CFT.NonemptyVII4.nv_mu_expand`<br>`CFT.EllipsoidSphere.Lam_expand` → `CFT.NonemptyVII4.nv_Lam_expand`<br>`CFT.EllipsoidSphere.Lam_cm` → `CFT.NonemptyVII4.nv_Lam_cm`<br>`CFT.EllipsoidSphere.lower` → `CFT.NonemptyVII4.nv_lower`<br>`CFT.EllipsoidSphere.dirac_link` → `CFT.NonemptyVII4.nv_dirac_link`<br>`CFT.EllipsoidSphere.Gam_Ws` → `CFT.NonemptyVII4.nv_Gam_Ws`<br>`CFT.SphereCalc.SV.gap` → `CFT.NonemptyVII4.nv_gap`<br>`CFT.SphereCalc.int_d` → `CFT.NonemptyVII4.nv_int_d` |
 | VII.6 (Z28-f) | `CFT.OddIndexMonopole.vii6_odd_dirac_index_zero` → `CFT.NonemptyHandB.nv_OddIndexMonopole_vii6_odd_dirac_index_zero`<br>`CFT.Reinforce.index_eq_zero_finrank` → `CFT.NonemptyB.nv_Reinforce_index_eq_zero_finrank` |
 | VII.7 (Z28-f) | `CFT.AlphaCompleteD.zero_mode` → `CFT.NonemptyB.nv_AlphaCompleteD_zero_mode`<br>`CFT.BridgeTwist.zero_mode` → `CFT.NonemptyB.nv_BridgeTwist_zero_mode`<br>`CFT.AlphaVII.monopole_zero_modes` → `CFT.NonemptyB.nv_AlphaVII_monopole_zero_modes`<br>`CFT.ZeroModeL2.zero_mode_L2` → `CFT.NonemptyB.nv_ZeroModeL2_zero_mode_L2`<br>`CFT.AssemblyVIIVIII.zero_modes_integer_charge` → `CFT.NonemptyHandB.nv_AssemblyVIIVIII_zero_modes_integer_charge`<br>`CFT.AssemblyVIIVIII.zero_modes_half_charge` → `CFT.NonemptyB.nv_AssemblyVIIVIII_zero_modes_half_charge`<br>`CFT.AssemblyVIIVIII.zero_mode_other_not_L2` → `CFT.NonemptyB.nv_AssemblyVIIVIII_zero_mode_other_not_L2`<br>`CFT.MonopoleDirac.vii7_headline` → `CFT.NonemptyHandB.nv_MonopoleDirac_vii7_headline`<br>`CFT.MonopoleDirac.zeroModes_eq_span` → `CFT.NonemptyHandB.nv_MonopoleDirac_zeroModes_eq_span`<br>`CFT.MonopoleDirac.vii7_modes_regular` → `CFT.NonemptyHandB.nv_MonopoleDirac_vii7_modes_regular`<br>`CFT.MonopoleDirac.flux_monopole` → `CFT.NonemptyB.nv_MonopoleDirac_flux_monopole` |
 | VII.8 (Z28-f) | `CFT.SO10.ellipsoid_breaks` → `CFT.NonemptyHandB.nv_SO10_ellipsoid_breaks`<br>`CFT.SO10.spinor16_charges` → `CFT.NonemptyB.nv_SO10_spinor16_charges`<br>`CFT.N1.charges_leptons` → `CFT.NonemptyB.nv_N1_charges_leptons`<br>`CFT.AssemblyVIIVIII.ellipsoid_cross_block_zero` → `CFT.NonemptyHandB.nv_AssemblyVIIVIII_ellipsoid_cross_block_zero`<br>`CFT.PatiSalamGeneration.vii8_headline` → `CFT.NonemptyHandB.nv_PatiSalamGeneration_vii8_headline`<br>`CFT.PatiSalamGeneration.charge_generator_unique` → `CFT.NonemptyHandB.nv_PatiSalamGeneration_charge_generator_unique`<br>`CFT.PatiSalamGeneration.charge_table_qn` → `CFT.NonemptyB.nv_PatiSalamGeneration_charge_table_qn`<br>`CFT.PatiSalamGeneration.color_centralizer` → `CFT.NonemptyRestB.nv_PatiSalamGeneration_color_centralizer`<br>`CFT.PatiSalamGeneration.BL_unique` → `CFT.NonemptyHandB.nv_PatiSalamGeneration_BL_unique`<br>`CFT.PatiSalamGeneration.color_action` → `CFT.NonemptyB.nv_PatiSalamGeneration_color_action`<br>`CFT.EllipsoidSymmetry.sphere_isometry_iff` → `CFT.NonemptyHandB.nv_EllipsoidSymmetry_sphere_isometry_iff`<br>`CFT.EllipsoidSymmetry.ellipsoid_symmetry_SO` → `CFT.NonemptyB.nv_EllipsoidSymmetry_ellipsoid_symmetry_SO`<br>`CFT.EllipsoidSymmetry.mem_stab_iff_exp` → `CFT.NonemptyB.nv_EllipsoidSymmetry_mem_stab_iff_exp`<br>`CFT.Spinor16.isClifford_G` → `CFT.NonemptyB.nv_Spinor16_isClifford_G`<br>`CFT.Spinor16.weight_spaces` → `CFT.NonemptyHandB.nv_Spinor16_weight_spaces`<br>`CFT.SpinorPatiSalam.intertwine` → `CFT.NonemptyRestB.nv_SpinorPatiSalam_intertwine` |
@@ -182,18 +183,23 @@
 
 ## 本文か索引（`CFT/Index.lean`）にだけ名前が出る定理
 
-272 本のうち、例の証明があるもの 248。ないものは、差し替えた旧い定理、仮定が両立しないか首にあてはまらない旧い部品、別の定理に置き換わった旧い組立て（XV.26 の周期解の枝は、例があるかを調べていない）：
+279 本のうち、例の証明があるもの 248。ないものは、差し替えた旧い定理、仮定が両立しないか首にあてはまらない旧い部品、別の定理に置き換わった旧い組立て（XV.26 の周期解の枝は、例があるかを調べていない）：
 
 - `CFT.AlphaCompleteA.H_a`（VI.6 (Z35)、VI.6（索引））
 - `CFT.AlphaVI.bracket_TK`（VI.6 (Z35)、VI.6（索引））
 - `CFT.Assembly.headline_cylinder_family`（XIV.2、XIV.2（索引））
 - `CFT.BetaNeckEllipsoidClassification.beta_density_exists_unique`（V.7p（索引））
+- `CFT.BetaNeckEllipsoidClassification.ellipsoid_coeff_strict_local_min`（VII.4（索引））
 - `CFT.BetaNeckEllipsoidClassification.neck_backreaction_sign`（V.7_N（索引））
 - `CFT.ClaimAssemblyX10B13.neck_temperature_acceleration_classification`（X.13）
 - `CFT.ClaimAssemblyXV.xv9_graviton_mode`（XV.9、XV.9（索引））
 - `CFT.DumbbellAssembly.collapse_before_half_period`（IV.5 (Z9-c)）
 - `CFT.FixDyn.backreaction_grows`（V.7p（索引））
 - `CFT.FixGeo.no_killing_spinor_local`（VIII.7（索引））
+- `CFT.FixZ28.ellipsoid_first_order`（VII.4（索引））
+- `CFT.FixZ28.ellipsoid_local_min`（VII.4（索引））
+- `CFT.FixZ28.killing_stress`（VII.4（索引））
+- `CFT.FixZ28.normalized_first_variation`（VII.4（索引））
 - `CFT.IX10Reduction.spherical_reduction_density_phi`（IX.10、IX.10（索引））
 - `CFT.NeckDilatonKilling.neck_temperature_killing_classification`（X.13、X.13（索引））
 - `CFT.NeckQuantum.rho_beta_unique`（V.7p（索引））
@@ -205,8 +211,10 @@
 - `CFT.PhysInnerAssembly.standard_realization`（VI.6 (Z35)）
 - `CFT.PhysInnerUniqueness.physical_inner_product_uniqueness_assembly`（VI.6 (Z35)、VI.6（索引））
 - `CFT.RemainingSteps.xv26_phase_portrait_assembly`（XV.26（索引））
+- `CFT.SphereCalc.SV.D_A`（V.5 (Z29)、X.12）
 - `CFT.SphericalReductionDerivation.spherical_reduction_derivation`（IX.10（索引））
 - `CFT.XV9Graviton.xv9_graviton_general_solution`（XV.9、XV.9（索引））
+- `CFT.Z28d.z28d_values`（VII.4（索引））
 - `CFT.Z44Cap.no_killing_spinor_cap`（VIII.7（索引））
 
 仮定を一つだけ外した残りについて示したもの：

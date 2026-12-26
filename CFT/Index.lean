@@ -1,3 +1,4 @@
+import CFT.Quantum.VII4Headline
 import CFT.Quantum.NeckQuantumHeadline
 import CFT.Quantum.MeronHeadline
 import CFT.Quantum.CapStressHeadline
@@ -664,19 +665,19 @@ alias VII_3_center_pure_trivial := CFT.N1.center_pure_trivial
 /-- VII.3(運動学、部（推論欠落）、旧:完):SU(2) 単独で独立な超電荷 Y を作れない障害。運動学:四元数の左の作用。作用:—。力学:— -/
 alias VII_3_no_mixing := CFT.N1.no_mixing
 
-/-- VII.4(ダンベル、部（推論欠落）、旧:完(外)):S⁹ 楕円体変形、99/250、ρ = 1 の局所最小。運動学:内部空間 S⁹ と楕円体の族(1 次では微分同相 + 共形)。作用:内部の Dirac の作用。力学:規格化した最低固有値の 2 次の係数 99/250 > 0 -/
+/-- VII.4（ダンベル、完（連言））の旧い部品。代表定理は `CFT.EllipsoidSphere.vii4_expansion` -/
 alias VII_4_ellipsoid_first_order := CFT.FixZ28.ellipsoid_first_order
 
-/-- VII.4(ダンベル、部（推論欠落）、旧:完(外)):S⁹ 楕円体変形、99/250、ρ = 1 の局所最小。運動学:内部空間 S⁹ と楕円体の族(1 次では微分同相 + 共形)。作用:内部の Dirac の作用。力学:規格化した最低固有値の 2 次の係数 99/250 > 0 -/
+/-- VII.4（ダンベル、完（連言））の旧い部品。代表定理は `CFT.EllipsoidSphere.vii4_expansion` -/
 alias VII_4_killing_stress := CFT.FixZ28.killing_stress
 
-/-- VII.4(ダンベル、部（推論欠落）、旧:完(外)):S⁹ 楕円体変形、99/250、ρ = 1 の局所最小。運動学:内部空間 S⁹ と楕円体の族(1 次では微分同相 + 共形)。作用:内部の Dirac の作用。力学:規格化した最低固有値の 2 次の係数 99/250 > 0 -/
+/-- VII.4（ダンベル、完（連言））の旧い部品。代表定理は `CFT.EllipsoidSphere.vii4_expansion` -/
 alias VII_4_normalized_first_variation := CFT.FixZ28.normalized_first_variation
 
-/-- VII.4(ダンベル、部（推論欠落）、旧:完(外)):S⁹ 楕円体変形、99/250、ρ = 1 の局所最小。運動学:内部空間 S⁹ と楕円体の族(1 次では微分同相 + 共形)。作用:内部の Dirac の作用。力学:規格化した最低固有値の 2 次の係数 99/250 > 0 -/
+/-- VII.4（ダンベル、完（連言））の旧い部品。代表定理は `CFT.EllipsoidSphere.vii4_expansion` -/
 alias VII_4_z28d_values := CFT.Z28d.z28d_values
 
-/-- VII.4(ダンベル、部（推論欠落）、旧:完(外)):S⁹ 楕円体変形、99/250、ρ = 1 の局所最小。運動学:内部空間 S⁹ と楕円体の族(1 次では微分同相 + 共形)。作用:内部の Dirac の作用。力学:規格化した最低固有値の 2 次の係数 99/250 > 0 -/
+/-- VII.4（ダンベル、完（連言））の旧い部品。代表定理は `CFT.EllipsoidSphere.vii4_expansion` -/
 alias VII_4_ellipsoid_local_min := CFT.FixZ28.ellipsoid_local_min
 
 /-- VII.6(一般、部（推論欠落）、2026-12-16 突き合わせで再判定、旧:完(外)):奇数次元の指数は 0。運動学:奇数次元の内部空間。作用:Dirac。力学:指数 0 -/
@@ -2369,7 +2370,7 @@ alias V_7p_beta_density_exists_unique := CFT.BetaNeckEllipsoidClassification.bet
 /-- V.7-N（ダンベル、完（連言））の旧い部品。代表定理は `CFT.NeckQuantumHeadline.v7n_backreaction` -/
 alias V_7_N_neck_backreaction_sign := CFT.BetaNeckEllipsoidClassification.neck_backreaction_sign
 
-/-- VII.4(部（推論欠落）):代表定理 `CFT.BetaNeckEllipsoidClassification.ellipsoid_coeff_strict_local_min`。留保:第一変分の公式、方向の一致、摂動展開、スペクトルの不変性が仮定 -/
+/-- VII.4（ダンベル、完（連言））の旧い部品。代表定理は `CFT.EllipsoidSphere.vii4_expansion` -/
 alias VII_4_ellipsoid_coeff_strict_local_min := CFT.BetaNeckEllipsoidClassification.ellipsoid_coeff_strict_local_min
 
 /-- VII.8(部（推論欠落）):代表定理 `CFT.PatiSalamEmbeddingNeck.vii8_pati_salam_generation_assembly`。留保:電荷の形と重みと粒子の対応の同定が入力 -/
@@ -2737,5 +2738,11 @@ alias V_7N_neck_stress := CFT.NeckQuantumHeadline.neck_stress
 
 /-- V.7-N（完（連言））：首の反作用 -/
 alias V_7N_backreaction := CFT.NeckQuantumHeadline.v7n_backreaction
+
+/-- VII.4（完（連言））：規格化した最低固有値の展開。係数 99/250 -/
+alias VII_4_expansion := CFT.EllipsoidSphere.vii4_expansion
+
+/-- VII.4（完（連言））：丸い球は狭義の局所最小 -/
+alias VII_4_local_min := CFT.EllipsoidSphere.vii4_local_min
 
 end CFT.Index

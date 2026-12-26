@@ -4,6 +4,7 @@
   楕円体 Σ m_j²y_j² = 1 を y_j = x_j/m_j（x ∈ S^{N−1}）で球面と同一視する。
     a = Σ m_j²u_j²、w = √a（面積の密度。Σ log m_j = 0 のとき面積要素は w dσ）、h = Σm_j² − (Σm_j⁴u_j²)/a = w × 平均曲率
   定理（因数分解、`dirac_link`）：−w·γ(ν)D = ½h − ½Σ_{kj} m_km_jG_kG_jL_kj
+  一般の超曲面の式 D = Σσ_ij n_i∂_j + ½div n（Trautman, hep-th/9810018, §7.1 式 (35)）の、楕円体での具体形。
   楕円体の Dirac 作用素が、回転の生成子 L_kj と定数の係数 m_km_jG_kG_j だけで書ける。対称性はここから直ちに出る。
 -/
 import CFT.Foundations.SphereRelative
