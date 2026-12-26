@@ -8272,6 +8272,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.FiniteCoupling.pos_at_small
 #print axioms CFT.FiniteCoupling.mem_of_decay
 #print axioms CFT.FiniteCoupling.finite_coupling_coincidence
+#print axioms CFT.FiniteCoupling.xii8_headline
 #print axioms CFT.ModEnergy.cA_deriv
 #print axioms CFT.ModEnergy.cB_deriv
 #print axioms CFT.ModEnergy.cb_df

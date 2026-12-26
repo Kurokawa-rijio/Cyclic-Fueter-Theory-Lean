@@ -7,6 +7,9 @@
 -/
 import CFT.Foundations.ShootingLevel
 import CFT.Quantum.ModulatedBounds
+import CFT.Quantum.NumericCertificationAssembly
+import Mathlib.Data.Real.Pi.Bounds
+import Mathlib.MeasureTheory.Function.L2Space
 
 set_option maxHeartbeats 1000000
 
@@ -95,7 +98,7 @@ theorem pos_at_small {m L : ℝ} (hm : 3 ≤ m) (hL : L = 100 * m ^ 2) (v w : �
     have s0 : 0 ≤ s := by positivity
     have s5 : s ≤ 5 := by
       rw [hsd, div_le_iff₀ hL0, ← hb2]
-      exact pow_le_pow_left hx.1 hx.2 2
+      exact pow_le_pow_left₀ hx.1 hx.2 2
     have e1 : r1 x = 1 / (100 * L) * (-2 + 3 / 2 * s) := by
       simp only [r1]
       rw [hx2]
@@ -159,7 +162,7 @@ theorem pos_at_small {m L : ℝ} (hm : 3 ≤ m) (hL : L = 100 * m ^ 2) (v w : �
     refine mul_nonneg (by positivity) ?_
     have a1 : 5 ≤ y ^ 2 / L := by
       rw [le_div_iff₀ hL0, ← hb2]
-      exact pow_le_pow_left hb0 hy 2
+      exact pow_le_pow_left₀ hb0 hy 2
     have a2 : 1 / L ≤ 1 := by rw [div_le_one hL0]; linarith
     nlinarith
 
@@ -201,7 +204,7 @@ theorem mem_of_decay {q v w : ℝ → ℝ} (hs : IsSol q v w) (he : ∀ x, v (-x
   rw [Real.norm_eq_abs, abs_pow]
   have e0 := Real.exp_pos (-|x|)
   have e1 : Real.exp (-|x|) ≤ 1 := Real.exp_le_one_iff.2 (neg_nonpos.2 (abs_nonneg x))
-  calc |v x| ^ 2 ≤ (M * Real.exp (-|x|)) ^ 2 := pow_le_pow_left (abs_nonneg _) (b3 x) 2
+  calc |v x| ^ 2 ≤ (M * Real.exp (-|x|)) ^ 2 := pow_le_pow_left₀ (abs_nonneg _) (b3 x) 2
     _ = M ^ 2 * (Real.exp (-|x|) * Real.exp (-|x|)) := by ring
     _ ≤ M ^ 2 * (Real.exp (-|x|) * 1) := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left e1 e0.le) (sq_nonneg _)
     _ = M ^ 2 * Real.exp (-|x|) := by rw [mul_one]
@@ -231,7 +234,7 @@ theorem finite_coupling_coincidence (n : ℕ) (hn : 1 ≤ n) : ∃ K : ℝ, 0 < 
       have e : pk m k x - pk m k' x = ((k + k') * (1 - x ^ 2) ^ 2 - m) * (k - k') := by unfold pk; ring
       rw [e, abs_mul]
       refine mul_le_mul_of_nonneg_right ?_ (abs_nonneg _)
-      have a1 : x ^ 2 ≤ R ^ 2 := pow_le_pow_left hx.1 hx.2 2
+      have a1 : x ^ 2 ≤ R ^ 2 := pow_le_pow_left₀ hx.1 hx.2 2
       have a2 : (1 - x ^ 2) ^ 2 ≤ (1 + R ^ 2) ^ 2 := by nlinarith [sq_nonneg x]
       have a3 : 0 ≤ k + k' := by linarith [hk.1, hk'.1]
       have a4 : k + k' ≤ 2 := by linarith [hk.2, hk'.2]
@@ -291,5 +294,44 @@ theorem finite_coupling_coincidence (n : ℕ) (hn : 1 ≤ n) : ∃ K : ℝ, 0 < 
     unfold pk
     field_simp
     ring
+
+/-- 見出し XII.8（定理・重）。(1) 弱結合：井戸の振動数は 2 で、調和近似の準位 2m + 1 はどの n + ½ とも ½ 以上離れている。
+    (2) 有限の結合：どの n ≥ 1 についても結合定数 g > 0 があって、K = 3π²/g² のハミルトニアン（ħ = 1）が準位 n + ½ をもつ。
+    固有関数は f ∈ ℝ で正の偶関数で L² に入る。(3) その g では K ≤ ½ なので、候補の式 K = n + ½（α = 3π/(4n + 2)）の値ではない -/
+theorem xii8_headline :
+    (∀ K : ℝ, K ≠ 0 → Real.sqrt (K * (12 * 1 ^ 2 - 4) / (2 * K)) = 2 ∧ ∀ m : ℕ, 2 * ((m : ℝ) + 1 / 2) = 2 * (m : ℝ) + 1) ∧
+    (∀ m n : ℕ, 1 / 2 ≤ |(2 * (m : ℝ) + 1) - ((n : ℝ) + 1 / 2)|) ∧
+    ∀ n : ℕ, 1 ≤ n → ∃ g : ℝ, 0 < g ∧ 3 * Real.pi ^ 2 / g ^ 2 ≤ 1 / 2 ∧ 3 * Real.pi ^ 2 / g ^ 2 ≠ (n : ℝ) + 1 / 2 ∧
+      g ^ 2 / (4 * Real.pi) ≠ 3 * Real.pi / (4 * n + 2) ∧ ∃ ψ ψ1 ψ2 : ℝ → ℝ,
+      (∀ f, HasDerivAt ψ (ψ1 f) f) ∧ (∀ f, HasDerivAt ψ1 (ψ2 f) f) ∧ Continuous ψ2 ∧ (∀ f, 0 < ψ f) ∧ (∀ f, ψ (-f) = ψ f) ∧
+      Memℒp ψ 2 (volume : Measure ℝ) ∧
+      ∀ f, -(ψ2 f) / (4 * (3 * Real.pi ^ 2 / g ^ 2)) + 3 * Real.pi ^ 2 / g ^ 2 * (1 - f ^ 2) ^ 2 * ψ f = ((n : ℝ) + 1 / 2) * ψ f := by
+  refine ⟨fun K hK => ⟨(CFT.NumericCertification.well_frequency K hK).2.1, (CFT.NumericCertification.well_frequency K hK).2.2⟩,
+    fun m n => (CFT.NumericCertification.level_separation m n).1, fun n hn => ?_⟩
+  obtain ⟨K, hK, hK2, h⟩ := finite_coupling_coincidence n hn
+  have hπ := Real.pi_pos
+  have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast hn
+  have hq : 0 < 3 * Real.pi ^ 2 / K := by positivity
+  have hg : Real.sqrt (3 * Real.pi ^ 2 / K) ^ 2 = 3 * Real.pi ^ 2 / K := Real.sq_sqrt hq.le
+  have e : 3 * Real.pi ^ 2 / Real.sqrt (3 * Real.pi ^ 2 / K) ^ 2 = K := by
+    rw [hg]
+    field_simp
+  refine ⟨Real.sqrt (3 * Real.pi ^ 2 / K), Real.sqrt_pos.2 hq, ?_, ?_, ?_, ?_⟩
+  · rw [e]
+    exact hK2
+  · rw [e]
+    intro h1
+    linarith
+  · rw [hg]
+    intro h1
+    have h2 : (n : ℝ) + 1 / 2 = K := by
+      have h3 : 0 < 4 * (n : ℝ) + 2 := by linarith
+      rw [div_div, div_eq_div_iff (by positivity) h3.ne'] at h1
+      have h4 : 3 * Real.pi ^ 2 * (4 * (n : ℝ) + 2) = 3 * Real.pi ^ 2 * (4 * K) := by rw [h1]; ring
+      have h5 := mul_left_cancel₀ (by positivity : 3 * Real.pi ^ 2 ≠ 0) h4
+      linarith
+    linarith
+  · rw [e]
+    exact h
 
 end CFT.FiniteCoupling
