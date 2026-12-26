@@ -47,7 +47,11 @@ theorem bo_meas (hb : Sym M L b) (h : Orb R B c P) : StronglyMeasurable (bo R Y 
   exact hc.stronglyMeasurable.integral_prod_right (ν := volume.restrict (Box Y))
     (f := fun (η : ℝ) (y : ℝ × ℝ) => b ((R * Real.cos η, c η), y) * cexp (I * (-(R * Real.sin η) * y.1 + P η * y.2 : ℝ)))
 
-theorem hset : MeasurableSet {η : ℝ | |η| ≤ Real.pi / 2} := (isClosed_le continuous_abs continuous_const).measurableSet
+theorem hset : MeasurableSet {η : ℝ | |η| ≤ Real.pi / 2} := (isClosed_le _root_.continuous_abs continuous_const).measurableSet
+
+theorem bo'_zero {η : ℝ} (hη : Real.pi / 2 < |η|) : bo' R Y b c P η = 0 := by
+  unfold bo'
+  exact indicator_of_not_mem (show η ∉ {η : ℝ | |η| ≤ Real.pi / 2} from not_le.2 hη) _
 
 theorem bo'_le (hb : Sym M L b) (η : ℝ) : ‖bo' R Y b c P η‖ ≤ M * mB Y := by
   have M0 : 0 ≤ M * mB Y := (norm_nonneg _).trans (bh_le (Y := Y) hb 0 0 0 0)
@@ -103,7 +107,7 @@ theorem main_est (hε : 0 < ε) (h1 : ε ≤ 1) (hR : 0 < R) (h2 : ε ≤ (R / 2
     rw [bo'_eq hs hR hη]
     exact op_bound hb hε h1 lx (lu η hη) (by norm_num) (Ku_nn B)
   have mβ : StronglyMeasurable (bo' R Y b c P) := (bo_meas hb ho).indicator hset
-  have ex := expect hε hR h h' g.le1 mβ (bo'_le hb) (fun η hη => indicator_of_not_mem (fun h => absurd h (not_le.2 hη)) _) hD
+  have ex := expect hε hR h h' g.le1 mβ (bo'_le hb) (fun η hη => bo'_zero hη) hD
   -- W(Ψ₀)
   have sm := sup_meas (ν := nu0) h.fam
   have sb : ∀ q, ‖sup nu0 (psi R S s α β) q‖ ≤ (2 * Real.pi * (A0 + A2)) * ee q := fun q => by
