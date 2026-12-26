@@ -577,6 +577,7 @@ import CFT.Quantum.OddDiracIndexMonopoleZeroMode
 import CFT.Quantum.OmegaQuantumGeometry
 import CFT.Quantum.OscillatorHilbert
 import CFT.Quantum.OscillatorSl2
+import CFT.Quantum.PacketBranch
 import CFT.Quantum.PacketChoose
 import CFT.Quantum.PacketCircle
 import CFT.Quantum.PacketClockLimit
@@ -3602,6 +3603,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SelfDual4.decomp
 #print axioms CFT.SelfDual4.selfDual_of_right_zero
 #print axioms CFT.SelfDual4.antiSelfDual_of_left_zero
+#print axioms CFT.Shooting.param_dep
+#print axioms CFT.Shooting.shooting_interval
 #print axioms CFT.Shooting.mono_Icc
 #print axioms CFT.Shooting.pos_sys
 #print axioms CFT.Shooting.stay_pos
@@ -6869,6 +6872,11 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ConformalEinstein.einConf_xx
 #print axioms CFT.ConformalEinstein.einConf_thth
 #print axioms CFT.ConformalEinstein.eym_iff_trace_and_constraints
+#print axioms CFT.ConformalEinstein.ExtSphere.values
+#print axioms CFT.ConformalEinstein.family_const
+#print axioms CFT.ConformalEinstein.neck_extremal
+#print axioms CFT.ConformalEinstein.cap_extremal
+#print axioms CFT.ConformalEinstein.xiii4_headline
 #print axioms CFT.ConformalEinstein.eh_density_negative_kinetic
 #print axioms CFT.ConformalEinstein.free_field_euler_lagrange
 #print axioms CFT.ConformalEinstein.sq_first
@@ -9610,6 +9618,16 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NeckOptics.rays
 #print axioms CFT.NeckOptics.ray_exists
 #print axioms CFT.NeckOptics.x2_headline
+#print axioms CFT.NeckGrowth.sep_partials
+#print axioms CFT.NeckGrowth.exp_d
+#print axioms CFT.NeckGrowth.modeW_eq
+#print axioms CFT.NeckGrowth.xi1_headline
+#print axioms CFT.NeckGrowth.qN_cont
+#print axioms CFT.NeckGrowth.test_two
+#print axioms CFT.NeckGrowth.must_vanish
+#print axioms CFT.NeckGrowth.sol_zero
+#print axioms CFT.NeckGrowth.sol_even
+#print axioms CFT.NeckGrowth.neck_mode
 #print axioms CFT.NeckInvariant.deltaOmega_xi0
 #print axioms CFT.NeckInvariant.deltaOmega_xi1
 #print axioms CFT.NeckInvariant.deltaOmega_xi2
@@ -9983,6 +10001,14 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.TwoN.Osc.toFun_intertwines
 #print axioms CFT.TwoN.Osc.flip_unitary
 #print axioms CFT.TwoN.Osc.quantum_n
+#print axioms CFT.WavePacket.BL.cont
+#print axioms CFT.WavePacket.BL.one
+#print axioms CFT.WavePacket.pos_prod
+#print axioms CFT.WavePacket.dv_c1
+#print axioms CFT.WavePacket.Win.zero
+#print axioms CFT.WavePacket.lim_u
+#print axioms CFT.WavePacket.half_vals
+#print axioms CFT.WavePacket.br_limit
 #print axioms CFT.WavePacket.exists_packet
 #print axioms CFT.WavePacket.ps_norm
 #print axioms CFT.WavePacket.zc_eq
@@ -10085,6 +10111,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.WavePacket.Nk_nn
 #print axioms CFT.WavePacket.psi_one
 #print axioms CFT.WavePacket.sup_sq
+#print axioms CFT.WavePacket.phi_sq
+#print axioms CFT.WavePacket.co_num
 #print axioms CFT.WavePacket.obs_est
 #print axioms CFT.WavePacket.Box_abs
 #print axioms CFT.WavePacket.ker_cont
@@ -20453,21 +20481,6 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.AlphaII.window_cos
 #print axioms CFT.AlphaII.br_lapse_d1
 #print axioms CFT.AlphaII.br_lapse_d2
-#print axioms CFT.CapGeg.coeff_ode
-#print axioms CFT.CapGeg.partials
-#print axioms CFT.CapGeg.test_poles
-#print axioms CFT.CapGeg.x11w_headline
-#print axioms CFT.CapGeg.phi_complete
-#print axioms CFT.CapGeg.phi_cont
-#print axioms CFT.CapGeg.phi_deriv
-#print axioms CFT.CapGeg.phi_ode
-#print axioms CFT.CapGeg.phi_trig
-#print axioms CFT.CapGeg.span_G
-#print axioms CFT.ConformalEinstein.ExtSphere.values
-#print axioms CFT.ConformalEinstein.cap_extremal
-#print axioms CFT.ConformalEinstein.family_const
-#print axioms CFT.ConformalEinstein.neck_extremal
-#print axioms CFT.ConformalEinstein.xiii4_headline
 #print axioms CFT.Z38.ell_sq_eq
 #print axioms CFT.Z38.ell_ledger
 #print axioms CFT.Z38.ell_witten
@@ -20529,18 +20542,6 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.IXYM.Fau_diag
 #print axioms CFT.IXYM.ym_first_variation
 #print axioms CFT.IXYM.u1_projection
-#print axioms CFT.NeckGrowth.exp_d
-#print axioms CFT.NeckGrowth.modeW_eq
-#print axioms CFT.NeckGrowth.sep_partials
-#print axioms CFT.NeckGrowth.xi1_headline
-#print axioms CFT.NeckGrowth.must_vanish
-#print axioms CFT.NeckGrowth.neck_mode
-#print axioms CFT.NeckGrowth.qN_cont
-#print axioms CFT.NeckGrowth.sol_even
-#print axioms CFT.NeckGrowth.sol_zero
-#print axioms CFT.NeckGrowth.test_two
-#print axioms CFT.Shooting.param_dep
-#print axioms CFT.Shooting.shooting_interval
 #print axioms CFT.VII1Assembly.magnetic_ym_thooft_assembly
 #print axioms CFT.XIII3EtaAssembly.xiii3_eta_component_full
 #print axioms CFT.XV5InvariantAssembly.xv5_invariant_regular_cap_neck
