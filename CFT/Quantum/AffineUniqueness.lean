@@ -19,8 +19,10 @@ variable {H H' H'' : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [No
 theorem Equivalent.symm (h : Equivalent R R') : Equivalent R' R := by
   obtain ⟨U, a, b⟩ := h
   refine ⟨U.symm, fun t ht x => ?_, fun u x => ?_⟩
-  · rw [LinearIsometryEquiv.symm_apply_eq, a t ht, LinearIsometryEquiv.apply_symm_apply]
-  · rw [LinearIsometryEquiv.symm_apply_eq, b, LinearIsometryEquiv.apply_symm_apply]
+  · refine U.injective ?_
+    rw [a t ht, U.apply_symm_apply, U.apply_symm_apply]
+  · refine U.injective ?_
+    rw [b, U.apply_symm_apply, U.apply_symm_apply]
 
 theorem Equivalent.trans (h : Equivalent R R') (k : Equivalent R' R'') : Equivalent R R'' := by
   obtain ⟨U, a, b⟩ := h
