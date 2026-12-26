@@ -103,24 +103,20 @@ theorem quad (a1 a2 a3 : N) :
       = Φ.P a1 (Φ.l1 a1 a2 a3) + Φ.P a2 (Φ.l2 a1 a2 a3) + Φ.P a3 (Φ.l3 a1 a2 a3) := by
   have k : ∀ e u v : N, Φ.P u (Φ.br e v) = -Φ.P e (Φ.br u v) := fun e u v => by rw [← Φ.inv e u v, Φ.br_skewP, neg_neg]
   have k' : ∀ e u v : N, Φ.P u (Φ.br e v) = Φ.P e (Φ.br v u) := fun e u v => by rw [k, Φ.skew u v, map_neg, neg_neg]
+  have f1 : ∀ w, Φ.P (Φ.c1 a1 a2 a3) w = Φ.P (Φ.D2 a3) w - Φ.P (Φ.D3 a2) w - 2 * Φ.P a1 w := fun w => by
+    simp only [c1, map_sub, _root_.map_smul, LinearMap.sub_apply, LinearMap.smul_apply, smul_eq_mul]
+  have f2 : ∀ w, Φ.P (Φ.c2 a1 a2 a3) w = Φ.P (Φ.D3 a1) w - Φ.P (Φ.D1 a3) w - 2 * Φ.P a2 w := fun w => by
+    simp only [c2, map_sub, _root_.map_smul, LinearMap.sub_apply, LinearMap.smul_apply, smul_eq_mul]
+  have f3 : ∀ w, Φ.P (Φ.c3 a1 a2 a3) w = Φ.P (Φ.D1 a2) w - Φ.P (Φ.D2 a1) w - 2 * Φ.P a3 w := fun w => by
+    simp only [c3, map_sub, _root_.map_smul, LinearMap.sub_apply, LinearMap.smul_apply, smul_eq_mul]
+  have f4 : ∀ w, Φ.P (Φ.dv a1 a2 a3) w = Φ.P (Φ.D1 a1) w + Φ.P (Φ.D2 a2) w + Φ.P (Φ.D3 a3) w := fun w => by
+    simp only [dv, map_add, LinearMap.add_apply]
   unfold l1 l2 l3
-  generalize hC1 : Φ.c1 a1 a2 a3 = C1
-  generalize hC2 : Φ.c2 a1 a2 a3 = C2
-  generalize hC3 : Φ.c3 a1 a2 a3 = C3
-  generalize hV : Φ.dv a1 a2 a3 = V
-  have f1 : Φ.P C1 C1 = Φ.P (Φ.D2 a3) C1 - Φ.P (Φ.D3 a2) C1 - 2 * Φ.P a1 C1 := by
-    conv_lhs => rw [← hC1]
-    rw [hC1]; simp only [c1, map_sub, _root_.map_smul, LinearMap.sub_apply, LinearMap.smul_apply, smul_eq_mul]
-  have f2 : Φ.P C2 C2 = Φ.P (Φ.D3 a1) C2 - Φ.P (Φ.D1 a3) C2 - 2 * Φ.P a2 C2 := by
-    conv_lhs => rw [← hC2]
-    rw [hC2]; simp only [c2, map_sub, _root_.map_smul, LinearMap.sub_apply, LinearMap.smul_apply, smul_eq_mul]
-  have f3 : Φ.P C3 C3 = Φ.P (Φ.D1 a2) C3 - Φ.P (Φ.D2 a1) C3 - 2 * Φ.P a3 C3 := by
-    conv_lhs => rw [← hC3]
-    rw [hC3]; simp only [c3, map_sub, _root_.map_smul, LinearMap.sub_apply, LinearMap.smul_apply, smul_eq_mul]
-  have f4 : Φ.P V V = Φ.P (Φ.D1 a1) V + Φ.P (Φ.D2 a2) V + Φ.P (Φ.D3 a3) V := by
-    conv_lhs => rw [← hV]
-    rw [hV]; simp only [dv, map_add, LinearMap.add_apply]
   rw [f1, f2, f3, f4]
+  generalize Φ.c1 a1 a2 a3 = C1
+  generalize Φ.c2 a1 a2 a3 = C2
+  generalize Φ.c3 a1 a2 a3 = C3
+  generalize Φ.dv a1 a2 a3 = V
   simp only [c1, c2, c3, map_add, map_sub, _root_.map_smul, smul_eq_mul, Φ.D1_ibp, Φ.D2_ibp, Φ.D3_ibp]
   linear_combination (-(1 / 2) : ℂ) * k Φ.e3 a1 a2 + 1 / 2 * k' Φ.e2 a1 a3 - 1 / 2 * k Φ.e1 a2 a3 + 1 / 2 * k' Φ.e3 a2 a1
     - 1 / 2 * k Φ.e2 a3 a1 + 1 / 2 * k' Φ.e1 a3 a2
@@ -266,7 +262,7 @@ theorem operators (a1 a2 a3 : N) :
     · show _ = (4 : ℂ) • Φ.l1 a1 a2 a3
       simp [sqE, curlE, gradDiv, curvF, -LinearMap.add_apply, tt1, tt2, tt3, f4]
       simp only [l1, c1, c2, c3, dv, s12, s31, map_add, map_sub, _root_.map_smul]
-      module
+      done
     · show _ = (4 : ℂ) • Φ.l2 a1 a2 a3
       simp [sqE, curlE, gradDiv, curvF, -LinearMap.add_apply, tt1, tt2, tt3, f4]
       simp only [l2, c1, c2, c3, dv, s12, s23, map_add, map_sub, _root_.map_smul]
