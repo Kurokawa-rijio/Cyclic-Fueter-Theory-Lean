@@ -114,7 +114,7 @@ def Lw (P : Pt A) (k : Fin 3) : A := ∑ v, GB P v * X P k v
 def Rw (P : Pt A) (E : Fin 3 → Fin 4 → A) (k m : Fin 3) : A :=
   ∑ v, (dGB P (X P k) v * X P m v + GB P v * DX P (X P k) (E k) m v)
 
-/-- B の Hesse 行列は対称 -/
+/-- B の Hesse 行列は対称。仮定 hr は数学的には不要（点のデータではいつも成り立つので、付けたままにしている） -/
 theorem hess_symm (P : Pt A) (hr : P.p = P.q - P.r) (u w : Fin 7 → A) : ∑ v, dGB P u v * w v = ∑ v, dGB P w v * u v := by
   simp only [Fin.sum_univ_seven, dGB]
   rw [hr]

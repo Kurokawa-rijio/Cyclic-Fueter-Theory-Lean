@@ -1575,6 +1575,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Cartan.Jet.eGB_5
 #print axioms CFT.Cartan.Jet.eGB_6
 #print axioms CFT.Cartan.Jet.e_GB
+#print axioms CFT.Cartan.Jet.e_BB_Lw
+#print axioms CFT.Cartan.Jet.e_Lw
 #print axioms CFT.Cartan.Jet.Lw_frame
 #print axioms CFT.Cartan.Jet.Rw_frame
 #print axioms CFT.Cartan.Jet.upow
