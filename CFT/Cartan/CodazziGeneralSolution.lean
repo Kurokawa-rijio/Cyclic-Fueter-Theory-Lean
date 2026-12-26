@@ -206,4 +206,3 @@ theorem ii4_headline :
     @C2.T001, @C2.T002, @C2.T012, @C2.T101, @C2.T102, @C2.T112, @C2.T201, @C2.T202, @C2.T212, @C2.Bj_frame⟩
 
 end CFT.Cartan
-

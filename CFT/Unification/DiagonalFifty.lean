@@ -179,3 +179,4 @@ theorem g4_inj {A B C D : su 2} (h : g4 A.1 B.1 = g4 C.1 D.1) : A = C ∧ B = D 
   ⟨Subtype.ext (by rw [← fL_g4 A.2 B.2, ← fL_g4 C.2 D.2, h]), Subtype.ext (by rw [← fR_g4 A.2 B.2, ← fR_g4 C.2 D.2, h])⟩
 
 end CFT.OrthLie
+
