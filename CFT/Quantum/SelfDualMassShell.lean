@@ -148,11 +148,15 @@ theorem xii7_headline {l m : ℝ} (hl : 0 < l) (hm : 0 < m) :
     exact (key η hη).1.symm
 
 /-- 見出し XII.7 の全体（組立て定理・重）。`xii7_headline` に次を加えたもの。
-    (1) c は帽子の計量の Levi-Civita のスピン接続 `stO` の自己双対の部分の係数：sd(ω)^a = c e^a
+    (1) 枠の Levi-Civita のスピン接続は `stO` ただ一つで（sin χ ≠ 0、sin θ ≠ 0）、c はその自己双対の部分の係数：sd(ω)^a = c e^a
     (2) 固有時間 τ = ℓ sin η（dτ = Ω dη）で見た半径 a(τ) = √(ℓ² − τ²) について、a(τ(η)) = Ω(η)、da/dτ = −sinh ζ
     (3) 頂点 Q(0) = (1, 0)、赤道への極限：η → π/2 で Q(p n) → (0, n)、η → −π/2 で Q(p n) → (0, −n)。
         だから帽子の一生の後半 0 ≤ η < π/2（a が ℓ から 0 へ）は、頂点から赤道へ向かう -/
 theorem xii7_full {l m : ℝ} (hl : 0 < l) (hm : 0 < m) :
+    (type_of% (xii7_headline hl hm)) ∧
+    (∀ η ∈ Set.Ioo (-(π / 2)) (π / 2), ∀ χ θ φ : ℝ, sin χ ≠ 0 → sin θ ≠ 0 → ∀ ω : Fin 4 → Fin 4 → Fin 4 → ℝ,
+      IsLeviCivita (dE (capO l) η χ θ φ) (fun A μ => uE (capO l) A μ η χ θ φ) ω ↔
+        ω = fun A B μ => stO (capO l) A B μ η χ θ φ) ∧
     (∀ (η χ θ φ : ℝ) (a : Fin 3) (μ : Fin 4),
       sd (fun A B => stO (capO l) A B μ η χ θ φ) a = cc (capO l) η * ((eX μ a χ θ φ : ℝ) : ℂ)) ∧
     (∀ η ∈ Set.Ioo (-(π / 2)) (π / 2), HasDerivAt (fun t => l * sin t) (capO l η) η ∧
@@ -162,7 +166,8 @@ theorem xii7_full {l m : ℝ} (hl : 0 < l) (hm : 0 < m) :
       Tendsto (fun η => CFT.QBij.qmap m (fun i => pOf m η * n i)) (𝓝[<] (π / 2)) (𝓝 (0, n)) ∧
       Tendsto (fun η => CFT.QBij.qmap m (fun i => pOf m η * n i)) (𝓝[>] (-(π / 2))) (𝓝 (0, -n))) := by
   have hpi := pi_pos
-  refine ⟨fun η χ θ φ a μ => sd_connection (capO l) a μ η χ θ φ, fun η hη => ?_, ?_, fun n hn => ?_⟩
+  refine ⟨xii7_headline hl hm, fun η hη χ θ φ hS hs ω => lc_iff (((hasDerivAt_cos η).const_mul l).differentiableAt)
+    (mul_pos hl (cos_pos_of_mem_Ioo hη)).ne' hS hs φ ω, fun η χ θ φ a μ => sd_connection (capO l) a μ η χ θ φ, fun η hη => ?_, ?_, fun n hn => ?_⟩
   · have hc := cos_pos_of_mem_Ioo hη
     have e : l ^ 2 - (l * sin η) ^ 2 = (l * cos η) ^ 2 := by
       have := sin_sq_add_cos_sq η

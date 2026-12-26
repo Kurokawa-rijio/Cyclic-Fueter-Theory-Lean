@@ -12,6 +12,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral
 import Mathlib.Algebra.Polynomial.Derivative
+import Mathlib.Analysis.Calculus.Deriv.Polynomial
 
 set_option maxHeartbeats 1000000
 
@@ -207,11 +208,11 @@ theorem phi_complete {f : ℝ → ℝ} (hf : ContinuousOn f (Icc 0 π)) (h : ∀
       rw [← span_G]
       refine Submodule.span_le.2 ?_
       rintro _ ⟨n, rfl⟩
-      show ∫ χ in (0 : ℝ)..π, f χ * sin χ ^ 2 * (G n).eval (cos χ) = 0
-      rw [← h n]
-      refine integral_congr fun χ _ => ?_
-      show f χ * sin χ ^ 2 * (G n).eval (cos χ) = f χ * (sin χ ^ 2 * (G n).eval (cos χ))
-      ring
+      have e : ∫ χ in (0 : ℝ)..π, f χ * sin χ ^ 2 * (G n).eval (cos χ) = ∫ χ in (0 : ℝ)..π, f χ * phi n χ :=
+        integral_congr fun χ _ => by
+          show f χ * sin χ ^ 2 * (G n).eval (cos χ) = f χ * (sin χ ^ 2 * (G n).eval (cos χ))
+          ring
+      exact e.trans (h n)
     exact fun p => hk Submodule.mem_top
   -- ∫ f² sin² = 0
   obtain ⟨M, hM⟩ := (isCompact_Icc (a := (0 : ℝ)) (b := π)).exists_bound_of_continuousOn hf
@@ -261,7 +262,7 @@ theorem phi_complete {f : ℝ → ℝ} (hf : ContinuousOn f (Icc 0 π)) (h : ∀
   have hcl : closure (Ioo 0 π) = Icc 0 π := closure_Ioo hpi.ne
   have : EqOn f 0 (Icc 0 π) := by
     rw [← hcl]
-    exact (fun x hx => hin x hx : EqOn f 0 (Ioo 0 π)).of_subset_closure (by rw [← hcl] at hf; exact hf) continuousOn_const
+    exact (show EqOn f 0 (Ioo 0 π) from fun x hx => hin x hx).of_subset_closure (by rw [← hcl] at hf; exact hf) continuousOn_const
       subset_closure le_rfl
   exact this hχ
 
