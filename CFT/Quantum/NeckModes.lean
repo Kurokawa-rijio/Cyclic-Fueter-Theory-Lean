@@ -74,7 +74,6 @@ theorem log_tendsto : Tendsto (fun t => log (z - 1 + √(z ^ 2 - 1) * exp t) - l
   have p3 : (z + 1) * (exp t)⁻¹ + √(z ^ 2 - 1) ≠ 0 := by linarith
   rw [div_eq_div_iff p3 p2.ne']
   field_simp
-  ring
 
 theorem ui_integrable : IntegrableOn (fun t => (u z t)⁻¹) (Ioi 0) :=
   integrableOn_Ioi_deriv_of_nonneg' (fun t _ => log_deriv hz t) (fun t _ => (inv_pos.mpr (u_pos hz t)).le) (log_tendsto hz)

@@ -487,6 +487,7 @@ import CFT.Quantum.NeckModes
 import CFT.Quantum.NeckOpticsRays
 import CFT.Quantum.NeckQuantumStress
 import CFT.Quantum.NeckSpinConnection
+import CFT.Quantum.NeckStress
 import CFT.Quantum.NeckTemperatureSigns
 import CFT.Quantum.NeckUniqueOnStrip
 import CFT.Quantum.NeckWDWReducedPhase
@@ -8952,6 +8953,17 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NeckSpin.neckRho_eq
 #print axioms CFT.NeckSpin.constraint_iff
 #print axioms CFT.NeckSpin.xii4_headline
+#print axioms CFT.NeckStress.E_dσ
+#print axioms CFT.NeckStress.E_ds
+#print axioms CFT.NeckStress.heat_orders
+#print axioms CFT.NeckStress.dker_deriv
+#print axioms CFT.NeckStress.J_val
+#print axioms CFT.NeckStress.wt_le
+#print axioms CFT.NeckStress.wt_meas
+#print axioms CFT.NeckStress.J_int
+#print axioms CFT.NeckStress.J_lim
+#print axioms CFT.NeckStress.edge0
+#print axioms CFT.NeckStress.edge1
 #print axioms CFT.NeckTemperatureSigns.accel_sq
 #print axioms CFT.NeckTemperatureSigns.neck_temperature_signs
 #print axioms CFT.NeckTemperatureSigns.signs_nonempty
