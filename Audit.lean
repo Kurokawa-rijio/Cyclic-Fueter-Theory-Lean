@@ -437,6 +437,7 @@ import CFT.Quantum.MagneticCanonicalWeights
 import CFT.Quantum.MagneticChargeThermo
 import CFT.Quantum.MagneticPhaseSelection
 import CFT.Quantum.MeronAction
+import CFT.Quantum.MeronFields
 import CFT.Quantum.MeronModeCount
 import CFT.Quantum.MeronModeSum
 import CFT.Quantum.MeronSpectrum
@@ -8196,6 +8197,35 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.MeronAction.Fields.lag_expand
 #print axioms CFT.MeronAction.Fields.ghost
 #print axioms CFT.MeronAction.Fields.operators
+#print axioms CFT.MeronFields.F.sm
+#print axioms CFT.MeronFields.XF_apply
+#print axioms CFT.MeronFields.XF_comm
+#print axioms CFT.MeronFields.XF_su2
+#print axioms CFT.MeronFields.mulF_apply
+#print axioms CFT.MeronFields.XF_mul
+#print axioms CFT.MeronFields.XF_ibp
+#print axioms CFT.MeronFields.brN_apply
+#print axioms CFT.MeronFields.PN_apply
+#print axioms CFT.MeronFields.mulF_comm
+#print axioms CFT.MeronFields.mulF_assoc
+#print axioms CFT.MeronFields.oneF_mul
+#print axioms CFT.MeronFields.mul_oneF
+#print axioms CFT.MeronFields.XF_one
+#print axioms CFT.MeronFields.cj_apply
+#print axioms CFT.MeronFields.XF_cj
+#print axioms CFT.MeronFields.ip_X
+#print axioms CFT.MeronFields.ip_self
+#print axioms CFT.MeronFields.ip_f
+#print axioms CFT.MeronFields.f_top
+#print axioms CFT.MeronFields.Xd_zz
+#print axioms CFT.MeronFields.ln_neg'
+#print axioms CFT.MeronFields.zz_weight
+#print axioms CFT.MeronFields.h_mul
+#print axioms CFT.MeronFields.e_mul
+#print axioms CFT.MeronFields.pw_apply
+#print axioms CFT.MeronFields.pw_weight
+#print axioms CFT.MeronFields.qq_independent
+#print axioms CFT.MeronFields.qq_prim
 #print axioms CFT.MeronModeCount.idx_sum
 #print axioms CFT.MeronModeCount.lev_range
 #print axioms CFT.MeronModeCount.lam_eq
