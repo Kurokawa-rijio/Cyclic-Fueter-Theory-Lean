@@ -468,6 +468,7 @@ import CFT.Quantum.GaugeCurvature
 import CFT.Quantum.GaugeFieldRealization
 import CFT.Quantum.GaugeInvariantL0
 import CFT.Quantum.GaugePerturbation
+import CFT.Quantum.GaussMoments
 import CFT.Quantum.GaussPacket
 import CFT.Quantum.GeometryRederivation
 import CFT.Quantum.GravitonFock
@@ -8663,6 +8664,13 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.GaugePert.yml_succ
 #print axioms CFT.GaugePert.ym_tensor
 #print axioms CFT.GaugePert.ym_tensor_iff
+#print axioms CFT.ModEnergy.gN_sq
+#print axioms CFT.ModEnergy.gR_eq
+#print axioms CFT.ModEnergy.mom_le
+#print axioms CFT.ModEnergy.gau_int
+#print axioms CFT.ModEnergy.gau_val
+#print axioms CFT.ModEnergy.gR_one
+#print axioms CFT.ModEnergy.mom
 #print axioms CFT.ModEnergy.gE_deriv
 #print axioms CFT.ModEnergy.ph_deriv
 #print axioms CFT.ModEnergy.ga_deriv

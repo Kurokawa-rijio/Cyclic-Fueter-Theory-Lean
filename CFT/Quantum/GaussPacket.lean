@@ -82,7 +82,8 @@ theorem gE_le (hε : 0 < ε) (f : ℝ) : gE ε (f - c) ≤ Real.exp (2 * ε + 2 
   have h1 : |f| ≤ |f - c| + |c| := by simpa using abs_add (f - c) c
   have h2 : 2 * |f - c| ≤ (f - c) ^ 2 / (2 * ε) + 2 * ε := by
     rw [← sub_nonneg, ← _root_.sq_abs (f - c)]
-    have : |f - c| ^ 2 / (2 * ε) + 2 * ε - 2 * |f - c| = (|f - c| - 2 * ε) ^ 2 / (2 * ε) := by field_simp; ring
+    generalize |f - c| = t
+    have : t ^ 2 / (2 * ε) + 2 * ε - 2 * t = (t - 2 * ε) ^ 2 / (2 * ε) := by field_simp; ring
     rw [this]
     positivity
   push_cast
@@ -100,7 +101,7 @@ theorem g_de (hε : 0 < ε) : De 2 (ga ε c P) ∧ De 2 (gb ε c P) := by
 
 theorem De.yc {j : ℕ} {F : ℝ → ℝ} (h : De j F) : De j fun f => (f - c) * F f := (Dm.f.sub (Dm.num c)).cmul h
 theorem De.kc {j : ℕ} {F : ℝ → ℝ} (k : ℝ) (h : De j F) : De j fun f => k * F f := (Dm.num k).cmul h
-theorem De.dv {j : ℕ} {F : ℝ → ℝ} (k : ℝ) (h : De j F) : De j fun f => F f / k := (De.kc k⁻¹ h).congr fun _ f => by rw [div_eq_inv_mul]
+theorem De.dv {j : ℕ} {F : ℝ → ℝ} (k : ℝ) (h : De j F) : De j fun f => F f / k := (De.kc k⁻¹ h).congr fun _ f => div_eq_inv_mul _ _
 
 theorem g1_de (hε : 0 < ε) : De 2 (ga1 ε c P) ∧ De 2 (gb1 ε c P) := by
   obtain ⟨h1, h2⟩ := g_de c P hε

@@ -465,6 +465,7 @@ import CFT.Quantum.GaugeCurvature
 import CFT.Quantum.GaugeFieldRealization
 import CFT.Quantum.GaugeInvariantL0
 import CFT.Quantum.GaugePerturbation
+import CFT.Quantum.GaussMoments
 import CFT.Quantum.GaussPacket
 import CFT.Quantum.GeometryRederivation
 import CFT.Quantum.GravitonFock
