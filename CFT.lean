@@ -123,6 +123,7 @@ import CFT.Foundations.HeadlineAssemblySeamCylinderQuantum
 import CFT.Foundations.HeadlineAssemblyYangMillsMassBackreaction
 import CFT.Foundations.HilbertSchmidtOp
 import CFT.Foundations.HusimiDiff
+import CFT.Foundations.HusimiGauss
 import CFT.Foundations.HusimiKernel
 import CFT.Foundations.HusimiSmear
 import CFT.Foundations.HypothesisType
