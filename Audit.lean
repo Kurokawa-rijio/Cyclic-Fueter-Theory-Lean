@@ -6833,7 +6833,11 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.CapStress.cap_conserved
 #print axioms CFT.CapGeg.partials
 #print axioms CFT.CapGeg.test_poles
+#print axioms CFT.CapGeg.coeff_ode_at
+#print axioms CFT.CapGeg.localize
 #print axioms CFT.CapGeg.coeff_ode
+#print axioms CFT.CapGeg.coeff_sol
+#print axioms CFT.CapGeg.mode_test
 #print axioms CFT.CapGeg.x11w_headline
 #print axioms CFT.CasimirAbel.cube_choose
 #print axioms CFT.CasimirAbel.hasSum_cube

@@ -235,6 +235,7 @@ theorem JJ_deriv {c : Fin N → ℝ} (hc : ∀ i, c i = 0 ∨ c i = 1) (j : ℕ)
       have h1 : HasDerivAt (fun r : ℝ => 1 + (r - 1) * qq c (ω : V N)) (1 * qq c (ω : V N)) r :=
         (((hasDerivAt_id' r).sub_const 1).mul_const _).const_add 1
       refine ((h1.rpow_const (p := s) (Or.inl hw.ne')).const_mul (qq c (ω : V N) ^ j)).congr_deriv ?_
+      beta_reduce
       rw [pow_succ]
       ring)
   refine h.congr_deriv ?_

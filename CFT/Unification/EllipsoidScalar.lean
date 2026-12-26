@@ -134,7 +134,6 @@ theorem ell_algebra (hd : ∀ i, 0 < d i) (hb : IsFr ω b) :
       exact sum_congr rfl fun f _ => by ring
     rw [e2, h]
     field_simp
-    ring
   · have h := trace_split hb (β := eL d ω) (fun v => by
       have : (fun u => eL d ω u v) = eL d ω v := funext fun u => eL_comm u v
       rw [this]
@@ -142,10 +141,11 @@ theorem ell_algebra (hd : ∀ i, 0 < d i) (hb : IsFr ω b) :
     rw [eL_om hU, zero_add] at h
     exact h.symm
   · have s1 : ∀ x, ∑ j, eL d ω x (b j) ^ 2 = ∑ l, eL d ω x (e l) ^ 2 := fun x => by
-      have h := frame_sum hb (eL_lin (d := d) (ω := ω) x) (eL_lin x)
+      have h := frame_sum hb (eL_lin (d := d) (ω := ω) x) (eL_lin (d := d) (ω := ω) x)
       rw [eL_om hU, mul_zero, sub_zero] at h
-      simp only [pow_two]
-      exact h
+      calc _ = ∑ j, eL d ω x (b j) * eL d ω x (b j) := sum_congr rfl fun j _ => pow_two _
+        _ = _ := h
+        _ = _ := sum_congr rfl fun j _ => (pow_two _).symm
     simp only [s1]
     rw [sum_comm]
     conv_rhs => rw [sum_comm]
@@ -246,8 +246,8 @@ theorem ell_curvature {a : Fin (n + 1) → ℝ} (ha : ∀ i, 0 < a i) {ω : V (n
   let B : BF (n + 1) := bil fun i j => dg d (e i) (e j)
   have hB : ∀ u v, B u v = dg d u v := bil_of_lin (dg_lin' d) (dg_lin d)
   have hR : Restr (ellG a) fun _ => B := fun x u v _ _ _ => by rw [ellG_eq, hB]
-  have f1 : fderiv ℝ (fun _ : V (n + 1) => B) = fun _ => 0 := funext fun x => fderiv_const_apply B
-  have f2 : fderiv ℝ (fderiv ℝ fun _ : V (n + 1) => B) ω = 0 := by rw [f1]; exact fderiv_const_apply _
+  have f1 : fderiv ℝ (fun _ : V (n + 1) => B) = fun _ => 0 := funext fun x => (hasFDerivAt_const (𝕜 := ℝ) B x).fderiv
+  have f2 : fderiv ℝ (fderiv ℝ fun _ : V (n + 1) => B) ω = 0 := by rw [f1]; exact (hasFDerivAt_const (𝕜 := ℝ) (0 : V (n + 1) →L[ℝ] BF (n + 1)) ω).fderiv
   have f1' : fderiv ℝ (fun _ : V (n + 1) => B) ω = 0 := by rw [f1]
   have kk : ∀ i j, ip (b i) (b j) = kd i j := fun i j => hb.ortho i j
   have dl : ∀ (c : ℝ) (x v : V (n + 1)), dg d (c • x) v = c * dg d x v := fun c x v => (dg_lin' d v).2 c x

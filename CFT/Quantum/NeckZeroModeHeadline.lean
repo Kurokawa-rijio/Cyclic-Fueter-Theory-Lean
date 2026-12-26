@@ -4,7 +4,7 @@
   首では W = 0 で、ゲージ場は等スピンの一方向の単極子 A³ = cos θ dφ。二重項の成分 k = 0, 1 は T₃ = ±½ なので電荷 q = ±½。
   * 4 次元の Dirac 作用素は二重項の成分ごとに分かれる（`ldirac_doublet`）。
   * 成分ごとに、S² の上のゼロモードの空間は 1 次元（縮退度 2|q| = 1、j = |q| − ½ = 0）、カイラリティは sign q、指数は ±1（`neck_index`）。
-  * ゼロモードの上の 4 次元の Dirac 方程式 ⇔ 質量のない 2 次元の Dirac 方程式（XV.21 の `Dirac2` で m = 0、`neck_reduction`）。
+  * ゼロモードの上の 4 次元の Dirac 方程式 ⇔ 質量のない 2 次元の Dirac 方程式（XV.21 の `Dirac2` で m = 0、`NeckReductionHeadline` の `xv22_headline` の (3)）。
   指数定理（Atiyah–Singer）は使わない。ゼロモードの空間は VII.7 の `zeroModes`（S² の切断で二乗可積分）。
 -/
 import CFT.Quantum.NeckDiracSplit
