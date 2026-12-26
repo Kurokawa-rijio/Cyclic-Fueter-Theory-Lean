@@ -81,15 +81,36 @@ theorem Gs_int {s : ℝ} (hs : 0 < s) : Integrable (Gs s : E → ℝ) μ := by
   congr 1
   ring
 
+/-- 補題（軽）：Gauss 関数は可積分 -/
+theorem gP_int {s : ℝ} (hs : 0 < s) : Integrable fun P : Vn E => Real.exp (-s * ‖P‖ ^ 2) := by
+  have := (GaussianFourier.integrable_cexp_neg_mul_sq_norm_add (V := Vn E) (b := (s : ℂ)) (by rwa [ofReal_re]) 0 0).norm
+  refine this.congr (Filter.Eventually.of_forall fun P => ?_)
+  show ‖cexp (-(s : ℂ) * ‖P‖ ^ 2 + 0 * _)‖ = _
+  rw [zero_mul, add_zero, show -(s : ℂ) * (‖P‖ : ℂ) ^ 2 = ((-s * ‖P‖ ^ 2 : ℝ) : ℂ) by push_cast; ring, ← ofReal_exp, norm_real, Real.norm_eq_abs, _root_.abs_of_pos (Real.exp_pos _)]
+
+section joint
+attribute [local irreducible] ex
+
+/-- 補題（中）：P と p の両方についての可積分性 -/
+theorem joint_int {α : Type*} [TopologicalSpace α] [MeasurableSpace α] [BorelSpace α] [SecondCountableTopology α] {m : Measure α} [SFinite m] {g : Vn E → ℝ}
+    (gP : Integrable fun P => Real.exp (g P)) (cg : Continuous g) {W : α → ℂ} (mW : StronglyMeasurable W) (iW : Integrable (fun p => ‖W p‖) m) {L : α → E} (cL : Continuous L) :
+    Integrable (uncurry fun (P : Vn E) (p : α) => ((Real.exp (g P) : ℝ) : ℂ) * (W p * ex P (L p))) (volume.prod m) := by
+  have c1 : Continuous fun z : Vn E × α => ((Real.exp (g z.1) : ℝ) : ℂ) := continuous_ofReal.comp (Real.continuous_exp.comp (cg.comp continuous_fst))
+  have c0 : Continuous fun z : Vn E × α => (z.1, L z.2) := continuous_fst.prod_mk (cL.comp continuous_snd)
+  have c2 : Continuous fun z : Vn E × α => ex z.1 (L z.2) := ex_cont.comp c0
+  have m2 : StronglyMeasurable fun z : Vn E × α => W z.2 := mW.comp_measurable measurable_snd
+  have mm : StronglyMeasurable fun z : Vn E × α => ((Real.exp (g z.1) : ℝ) : ℂ) * (W z.2 * ex z.1 (L z.2)) := c1.stronglyMeasurable.mul (m2.mul c2.stronglyMeasurable)
+  refine Integrable.mono' (gP.prod_mul iW) mm.aestronglyMeasurable (Filter.Eventually.of_forall fun z => ?_)
+  show ‖((Real.exp (g z.1) : ℝ) : ℂ) * (W z.2 * ex z.1 (L z.2))‖ ≤ Real.exp (g z.1) * ‖W z.2‖
+  rw [norm_mul, norm_mul, ex_norm, mul_one, norm_real, Real.norm_eq_abs, _root_.abs_of_pos (Real.exp_pos _)]
+
+end joint
+
 /-- 定理（重）：P の積分を先に行う -/
 theorem husimi1 {ε s : ℝ} (hs : 0 < s) {φ : E → ℂ} (hφ : Integrable φ μ) (hm : StronglyMeasurable φ) (y : E) :
     ∫ P : Vn E, ((Real.exp (-s * ‖P‖ ^ 2) : ℝ) : ℂ) * ex P y * (ov μ ε φ P * conj (ov μ ε φ P))
       = (((Real.pi / s) ^ ((finrank ℝ E : ℝ) / 2) : ℝ) : ℂ) * ∫ p : E × E, φ p.1 * conj (φ p.2) * (Gs s (y - ε⁻¹ • (p.1 - p.2)) : ℂ) ∂(μ.prod μ) := by
-  have gP : Integrable fun P : Vn E => Real.exp (-s * ‖P‖ ^ 2) := by
-    have := (GaussianFourier.integrable_cexp_neg_mul_sq_norm_add (V := Vn E) (b := (s : ℂ)) (by rwa [ofReal_re]) 0 0).norm
-    refine this.congr (Filter.Eventually.of_forall fun P => ?_)
-    show ‖cexp (-(s : ℂ) * ‖P‖ ^ 2 + 0 * _)‖ = _
-    rw [zero_mul, add_zero, show -(s : ℂ) * (‖P‖ : ℂ) ^ 2 = ((-s * ‖P‖ ^ 2 : ℝ) : ℂ) by push_cast; ring, ← ofReal_exp, norm_real, Real.norm_eq_abs, _root_.abs_of_pos (Real.exp_pos _)]
+  have gP := gP_int (E := E) hs
   -- 二重積分にする
   have e1 : ∀ P : Vn E, ((Real.exp (-s * ‖P‖ ^ 2) : ℝ) : ℂ) * ex P y * (ov μ ε φ P * conj (ov μ ε φ P))
       = ∫ p : E × E, ((Real.exp (-s * ‖P‖ ^ 2) : ℝ) : ℂ) * (φ p.1 * conj (φ p.2) * ex P (y - ε⁻¹ • (p.1 - p.2))) ∂(μ.prod μ) := fun P => by
@@ -109,14 +130,8 @@ theorem husimi1 {ε s : ℝ} (hs : 0 < s) {φ : E → ℂ} (hφ : Integrable φ 
     ring
   have iφ2 : Integrable (fun p : E × E => ‖φ p.1‖ * ‖φ p.2‖) (μ.prod μ) := hφ.norm.prod_mul hφ.norm
   have mφ2 : StronglyMeasurable fun p : E × E => φ p.1 * conj (φ p.2) := (hm.comp_measurable measurable_fst).mul (continuous_conj.comp_stronglyMeasurable (hm.comp_measurable measurable_snd))
-  have hi : Integrable (uncurry fun (P : Vn E) (p : E × E) => ((Real.exp (-s * ‖P‖ ^ 2) : ℝ) : ℂ) * (φ p.1 * conj (φ p.2) * ex P (y - ε⁻¹ • (p.1 - p.2)))) (volume.prod (μ.prod μ)) := by
-    refine Integrable.mono' (gP.prod_mul iφ2) ?_ (Filter.Eventually.of_forall fun z => ?_)
-    · have c1 : Continuous fun z : Vn E × (E × E) => ((Real.exp (-s * ‖z.1‖ ^ 2) : ℝ) : ℂ) := by fun_prop
-      have c2 : Continuous fun z : Vn E × (E × E) => ex z.1 (y - ε⁻¹ • (z.2.1 - z.2.2)) := ex_cont.comp (by fun_prop : Continuous fun z : Vn E × (E × E) => (z.1, y - ε⁻¹ • (z.2.1 - z.2.2)))
-      exact (c1.stronglyMeasurable.mul ((mφ2.comp_measurable measurable_snd).mul c2.stronglyMeasurable)).aestronglyMeasurable
-    · obtain ⟨P, p⟩ := z
-      simp only [uncurry_apply_pair]
-      rw [norm_mul, norm_mul, norm_mul, ex_norm, mul_one, RCLike.norm_conj, norm_real, Real.norm_eq_abs, _root_.abs_of_pos (Real.exp_pos _)]
+  have hi : Integrable (uncurry fun (P : Vn E) (p : E × E) => ((Real.exp (-s * ‖P‖ ^ 2) : ℝ) : ℂ) * (φ p.1 * conj (φ p.2) * ex P (y - ε⁻¹ • (p.1 - p.2)))) (volume.prod (μ.prod μ)) :=
+    joint_int (g := fun P => -s * ‖P‖ ^ 2) gP (by fun_prop) mφ2 (iφ2.congr (Filter.Eventually.of_forall fun p => by rw [norm_mul, RCLike.norm_conj])) (L := fun p => y - ε⁻¹ • (p.1 - p.2)) (by fun_prop)
   rw [integral_congr_ae (Filter.Eventually.of_forall e1), integral_integral_swap hi]
   -- P の積分
   have e2 : ∀ p : E × E, ∫ P : Vn E, ((Real.exp (-s * ‖P‖ ^ 2) : ℝ) : ℂ) * (φ p.1 * conj (φ p.2) * ex P (y - ε⁻¹ • (p.1 - p.2)))
@@ -170,7 +185,7 @@ theorem husimi2 {ε s : ℝ} (hε : 0 < ε) (hs : 0 < s) {φ : E → ℂ} (hφ :
     · obtain ⟨z', v⟩ := p
       simp only [uncurry_apply_pair]
       rw [norm_mul, norm_mul, RCLike.norm_conj, norm_real, Real.norm_eq_abs, _root_.abs_of_nonneg (G0 _)]
-      have := mul_le_mul_of_nonneg_right (bφ (z' + ε • (y - v))) (by positivity : 0 ≤ ‖φ z'‖ * Gs s v)
+      have := mul_le_mul_of_nonneg_right (bφ (z' + ε • (y - v))) (mul_nonneg (norm_nonneg _) (G0 v) : 0 ≤ ‖φ z'‖ * Gs s v)
       linarith
   rw [integral_integral_swap i4]
   refine integral_congr_ae (Filter.Eventually.of_forall fun v => ?_)
