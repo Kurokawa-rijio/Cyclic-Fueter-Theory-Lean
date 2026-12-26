@@ -563,6 +563,7 @@ import CFT.Quantum.OscillatorSl2
 import CFT.Quantum.PacketCircle
 import CFT.Quantum.PacketEnergy
 import CFT.Quantum.PacketEvolved
+import CFT.Quantum.PacketFamily
 import CFT.Quantum.PacketGauss
 import CFT.Quantum.PacketOperator
 import CFT.Quantum.PacketOverlap

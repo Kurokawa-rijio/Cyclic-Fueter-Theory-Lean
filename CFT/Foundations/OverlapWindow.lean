@@ -104,6 +104,7 @@ theorem Lap.tot (H : Lap k h) (hk : 0 < k) {η : ℝ} (hη : |η| ≤ Real.pi) :
     rw [integral_sub_left_eq_self (fun x : ℝ => Real.exp (-(k / 5) * x ^ 2)), integral_gaussian]
     congr 1
     field_simp
+    ring
   have iG : Integrable fun x : ℝ => Real.exp (-(k / 5) * (η - x) ^ 2) + Real.exp (-(k / 5) * (η - 2 * Real.pi - x) ^ 2) + Real.exp (-(k / 5) * (η + 2 * Real.pi - x) ^ 2) :=
     ((g η).add (g (η - 2 * Real.pi))).add (g (η + 2 * Real.pi))
   have g0 : ∀ x : ℝ, 0 ≤ Real.exp (-(k / 5) * (η - x) ^ 2) + Real.exp (-(k / 5) * (η - 2 * Real.pi - x) ^ 2) + Real.exp (-(k / 5) * (η + 2 * Real.pi - x) ^ 2) := fun x => by positivity
