@@ -563,6 +563,7 @@ import CFT.Quantum.OmegaQuantumGeometry
 import CFT.Quantum.OscillatorHilbert
 import CFT.Quantum.OscillatorSl2
 import CFT.Quantum.PacketEnergy
+import CFT.Quantum.PacketEvolved
 import CFT.Quantum.PacketGauss
 import CFT.Quantum.PacketOperator
 import CFT.Quantum.PacketPosition
@@ -9882,6 +9883,12 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ModEnergy.gH_eq
 #print axioms CFT.ModEnergy.gH_cont
 #print axioms CFT.ModEnergy.packet_var
+#print axioms CFT.WavePacket.gm_eq
+#print axioms CFT.WavePacket.uw_eq
+#print axioms CFT.WavePacket.gm_conj
+#print axioms CFT.WavePacket.uw_inner
+#print axioms CFT.WavePacket.uw_norm
+#print axioms CFT.WavePacket.uw_loc
 #print axioms CFT.WavePacket.cx_sq
 #print axioms CFT.WavePacket.cx_le
 #print axioms CFT.WavePacket.cx_deriv
