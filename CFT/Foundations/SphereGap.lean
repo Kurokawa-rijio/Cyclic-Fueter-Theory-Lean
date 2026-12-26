@@ -44,7 +44,7 @@ namespace SV
 noncomputable def core (N : ℕ) (S : Type*) [NormedAddCommGroup S] [InnerProductSpace ℝ S] [Nontrivial (Eu N)] :
     InnerProductSpace.Core ℝ (SV N S) where
   inner := ip
-  conj_symm f g := by rw [conj_trivial, ip_comm]
+  conj_symm f g := by rw [conj_trivial]; exact ip_comm g f
   nonneg_re f := ip_nonneg f
   add_left := ip_add
   smul_left f g r := by rw [conj_trivial]; exact ip_smul r f g
@@ -125,7 +125,7 @@ theorem Kr_Pm (hγ : IsCliff γ) (m : ℕ) (f : SV N S) (hf : f ∈ (Pm m : Subm
 theorem Pm_mono : Monotone (Pm : ℕ → Submodule ℝ (SV N S)) := monotone_nat_of_le_succ Pm_le
 
 /-- 多項式の全体 -/
-def Pinf : Submodule ℝ (SV N S) := ⨆ m, Pm m
+noncomputable def Pinf : Submodule ℝ (SV N S) := ⨆ m, Pm m
 
 theorem mem_Pinf {f : SV N S} : f ∈ (Pinf : Submodule ℝ (SV N S)) ↔ ∃ m, f ∈ (Pm m : Submodule ℝ (SV N S)) :=
   Submodule.mem_iSup_of_directed _ Pm_mono.directed_le
@@ -194,7 +194,9 @@ theorem dense [FiniteDimensional ℝ S] (f : SV N S) {ε : ℝ} (hε : 0 < ε) :
     have e : (f - ∑ i, g i).at' w = ∑ i, (⟪b i, f.at' w⟫ - a i w) • b i := by
       rw [sub_at, sum_at]
       simp only [ha, sub_smul, sum_sub_distrib]
-      rw [b.sum_inner_smul_eq]
+      have h := b.sum_repr (f.at' w)
+      simp only [b.repr_apply_apply] at h
+      rw [h]
     rw [e, b.orthonormal.inner_sum]
     calc ∑ i, (starRingEnd ℝ) (⟪b i, f.at' w⟫ - a i w) * (⟪b i, f.at' w⟫ - a i w) ≤ ∑ _i : Fin (Module.finrank ℝ S), δ ^ 2 := by
           refine sum_le_sum fun i _ => ?_
