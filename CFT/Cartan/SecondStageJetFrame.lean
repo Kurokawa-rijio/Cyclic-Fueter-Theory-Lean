@@ -1,8 +1,10 @@
 /-
-  II.5 の段 2b：任意の C2 枠で、e_k v と e_m(e_k B) が短い式で書けること。
+  II.5 の段 2b：任意の C2 枠で、e_k v と e_k(e_m B) が短い式で書けること。
 
   * `X_frame`：e_k v = X P k v。`e_X`：e_k(X P m v) = DX P (X P k) (E k) m v。
-  * `Lw_frame`：e_k B = Σ_v (∂B/∂v)·e_k v = 0。`Rw_frame`：e_k(e_m B) = Rw P E k m = 0（連鎖律）。
+  * `e_BB_Lw`：e_k B = Lw P k。`e_Lw`：e_k(Lw P m) = Rw P E k m。どちらも連鎖律で、B = 0 は使わない。
+  * `Lw_frame`：Lw P k = 0。`Rw_frame`：Rw P E k m = 0（B = 0 から）。
+  断り：実の点をもつ C2 枠があるかどうかは、ここでは未解決。
 -/
 import CFT.Cartan.SecondStageJet
 import CFT.Cartan.BjVanishesOnC2
@@ -386,23 +388,27 @@ theorem e_GB (k : Fin 3) (v : Fin 7) : F.e k (GB (ptF F lam) v) = dGB (ptF F lam
   · exact eGB_5 H k
   · exact eGB_6 H k
 
-/-- 種類：定理。e_k B = 0 -/
-theorem Lw_frame (k : Fin 3) : Lw (ptF F lam) k = 0 := by
-  have h := e_BB H k
-  rw [BB_frame H, map_zero] at h
-  rw [h]
+/-- 種類：定理。連鎖律 e_k B = Lw P k（B = 0 は使わない） -/
+theorem e_BB_Lw (k : Fin 3) : F.e k (BB (ptF F lam)) = Lw (ptF F lam) k := by
+  rw [e_BB H k]
   unfold Lw
   rw [← X_frame H k]
 
-/-- 種類：定理。e_k(e_m B) = 0 を短い式で -/
-theorem Rw_frame (k m : Fin 3) : Rw (ptF F lam) (fun k j => F.e k (fF F lam j)) k m = 0 := by
-  have h := congrArg (F.e k) (Lw_frame H m)
-  rw [map_zero] at h
-  rw [← h]
+/-- 種類：定理。連鎖律 e_k(Lw P m) = Rw P E k m（B = 0 は使わない）。先に e_m、後から e_k -/
+theorem e_Lw (k m : Fin 3) :
+    F.e k (Lw (ptF F lam) m) = Rw (ptF F lam) (fun k j => F.e k (fF F lam j)) k m := by
   unfold Lw Rw
   rw [map_sum]
   refine Finset.sum_congr rfl fun v _ => ?_
   rw [e_mul H, e_X H, e_GB H]
   ring
+
+/-- 種類：定理。Lw P k = 0（e_k B = 0） -/
+theorem Lw_frame (k : Fin 3) : Lw (ptF F lam) k = 0 := by
+  rw [← e_BB_Lw H k, BB_frame H, map_zero]
+
+/-- 種類：定理。Rw P E k m = 0（e_k(e_m B) = 0 を短い式で） -/
+theorem Rw_frame (k m : Fin 3) : Rw (ptF F lam) (fun k j => F.e k (fF F lam j)) k m = 0 := by
+  rw [← e_Lw H k m, Lw_frame H m, map_zero]
 
 end CFT.Cartan.Jet
