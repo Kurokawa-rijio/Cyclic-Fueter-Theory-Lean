@@ -78,8 +78,8 @@ theorem Gm_deriv (hε : ε ≠ 0) (h : Wave ε a b a1 b1 m n m1 n1) (hs : Small 
     have z2 : Tendsto (fun f => flux ε (c η) (P η) (a η f) (b η f) (a1 η f) (b1 η f) (m η f) (n η f) f) atBot (𝓝 0) :=
       squeeze_zero_norm (b3 η (mem_univ _)) (by simpa using exp_abs_bot.const_mul K3)
     rw [integral_of_hasDerivAt_of_tendsto (fun f => flux_deriv hε h (c η) (P η) η f) iJ z2 z1, sub_self, zero_add]
-  · rw [Real.norm_eq_abs, add_mul]
-    exact (abs_add _ _).trans (add_le_add (b2 η (mem_univ _) f) (br η f))
+  · rw [Real.norm_eq_abs]
+    exact ((abs_add _ _).trans (add_le_add (b2 η (mem_univ _) f) (br η f))).trans (le_of_eq (by ring))
 
 /-- 定理（重・主）：G(η) ≤ G(0)e^{(4B + 3)|η|} -/
 theorem growth_G (hε : ε ≠ 0) (h : Wave ε a b a1 b1 m n m1 n1) (hs : Small C a b a1 b1 m n m1 n1) (hc : ∀ η, HasDerivAt c (-P η) η)
