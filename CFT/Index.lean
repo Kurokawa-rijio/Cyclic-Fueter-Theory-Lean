@@ -243,6 +243,8 @@ import CFT.Quantum.CylinderNoStatic
 import CFT.Quantum.SphericalReductionField
 import CFT.Spherical.NoKillingSpinorRegion
 import CFT.Spherical.NeckCollapseExact
+import CFT.Quantum.FiniteCouplingLevel
+import CFT.Quantum.NullFocusing
 
 namespace CFT.Index
 
@@ -978,7 +980,7 @@ alias IX_30_kms_weights := CFT.FixThermo.kms_weights
 /-- IX.30(一般、完（単一）、旧:完):揺動散逸の関係(有限系、KMS から)。運動学:有限系。作用:—。力学:S(ω) = coth(βω/2)χ″(ω) -/
 alias IX_30_fdt_spectral := CFT.FixThermo.fdt_spectral
 
-/-- IX.31(一般、部（推論欠落）、2026-12-16 突き合わせで再判定、旧:完(外)):焦点を結ぶ定理。運動学:ヌルの測地線。作用:Einstein(NEC)。力学:θ → −∞ -/
+/-- IX.31(一般、完（連言）の部品):焦点を結ぶ定理。運動学:ヌルの測地線。作用:Einstein(NEC)。力学:θ → −∞ -/
 alias IX_31_focusing := CFT.Second.focusing
 
 /-- IX.32(運動学、完（連言）、旧:完):Euclid の首の測地線の偏差:Lyapunov 指数 1/ℓ(コンパクトな H²/Γ ではないのでエルゴード性は主張しない)。運動学:Euclid の首(曲率 −1/ℓ²、IX.22)。作用:—。力学:J = cosh(s/ℓ) ≥ e^{s/ℓ}/2 -/
@@ -1481,13 +1483,13 @@ alias XII_7_gudermann_phase := CFT.SelfDual.gudermann_phase
 /-- XII.7(ダンベル、部（主張が強い）、旧:完):v6 の再現:帽子の自己双対接続の大きさと位相は v6 の質量殻と量子半球の式と同じ形になる(a/ℓ = cos η = 1/cosh ζ などは定理)。Γ = 質量、K = 運動量、|A| = エネルギー、帽子の一生 = 量子半球を頂点(静止)から赤道(光速)へ、という読みは解釈。運動学:量子半球 Q、質量殻、帽子。作用:EH + YM(自己双対の変数)。力学:a/ℓ = cos η = 1/cosh ζ = m/E、ȧ = −sinh ζ -/
 alias XII_7_cap_modulus := CFT.SelfDual.cap_modulus
 
-/-- XII.8(ダンベル、数値、旧:完):テスト C(新しい数を出す)の結論:候補 α = 3π/(4n + 2) は、YM のエネルギーを障壁の頂上の値 K = 3π²/g² とおいた半古典の式。一様な YM のハミルトニアン p²/(4K) + K(1 − f²)² の固有値の条件としては、弱結合で準位が 2m + 1(井戸の振動数 2)になり、Ω の準位 n + ½ と決して一致しない(数値でも K = 5, 20, 80 で確認)。この切り詰めからは信頼できる新しい数は出ない(否定的)。運動学:一様なモード。作用:EH + YM(ミニ超空間)。力学:否定的:切り詰めに依存し、弱結合で解なし -/
+/-- XII.8(ダンベル、完（連言）、旧:数値。「決して一致しない」は 2026-12-26 に訂正、`XII_8_headline` を見よ):テスト C(新しい数を出す)の結論:候補 α = 3π/(4n + 2) は、YM のエネルギーを障壁の頂上の値 K = 3π²/g² とおいた半古典の式。一様な YM のハミルトニアン p²/(4K) + K(1 − f²)² の固有値の条件としては、弱結合で準位が 2m + 1(井戸の振動数 2)になり、Ω の準位 n + ½ と決して一致しない(数値でも K = 5, 20, 80 で確認)。この切り詰めからは信頼できる新しい数は出ない(否定的)。運動学:一様なモード。作用:EH + YM(ミニ超空間)。力学:否定的:切り詰めに依存し、弱結合で解なし -/
 alias XII_8_quantized := CFT.Conformal.quantized
 
-/-- XII.8(ダンベル、数値、旧:完):テスト C(新しい数を出す)の結論:候補 α = 3π/(4n + 2) は、YM のエネルギーを障壁の頂上の値 K = 3π²/g² とおいた半古典の式。一様な YM のハミルトニアン p²/(4K) + K(1 − f²)² の固有値の条件としては、弱結合で準位が 2m + 1(井戸の振動数 2)になり、Ω の準位 n + ½ と決して一致しない(数値でも K = 5, 20, 80 で確認)。この切り詰めからは信頼できる新しい数は出ない(否定的)。運動学:一様なモード。作用:EH + YM(ミニ超空間)。力学:否定的:切り詰めに依存し、弱結合で解なし -/
+/-- XII.8(ダンベル、完（連言）、旧:数値。「決して一致しない」は 2026-12-26 に訂正、`XII_8_headline` を見よ):テスト C(新しい数を出す)の結論:候補 α = 3π/(4n + 2) は、YM のエネルギーを障壁の頂上の値 K = 3π²/g² とおいた半古典の式。一様な YM のハミルトニアン p²/(4K) + K(1 − f²)² の固有値の条件としては、弱結合で準位が 2m + 1(井戸の振動数 2)になり、Ω の準位 n + ½ と決して一致しない(数値でも K = 5, 20, 80 で確認)。この切り詰めからは信頼できる新しい数は出ない(否定的)。運動学:一様なモード。作用:EH + YM(ミニ超空間)。力学:否定的:切り詰めに依存し、弱結合で解なし -/
 alias XII_8_oc_well := CFT.OC.oc_well
 
-/-- XII.8(ダンベル、数値、旧:完):テスト C(新しい数を出す)の結論:候補 α = 3π/(4n + 2) は、YM のエネルギーを障壁の頂上の値 K = 3π²/g² とおいた半古典の式。一様な YM のハミルトニアン p²/(4K) + K(1 − f²)² の固有値の条件としては、弱結合で準位が 2m + 1(井戸の振動数 2)になり、Ω の準位 n + ½ と決して一致しない(数値でも K = 5, 20, 80 で確認)。この切り詰めからは信頼できる新しい数は出ない(否定的)。運動学:一様なモード。作用:EH + YM(ミニ超空間)。力学:否定的:切り詰めに依存し、弱結合で解なし -/
+/-- XII.8(ダンベル、完（連言）、旧:数値。「決して一致しない」は 2026-12-26 に訂正、`XII_8_headline` を見よ):テスト C(新しい数を出す)の結論:候補 α = 3π/(4n + 2) は、YM のエネルギーを障壁の頂上の値 K = 3π²/g² とおいた半古典の式。一様な YM のハミルトニアン p²/(4K) + K(1 − f²)² の固有値の条件としては、弱結合で準位が 2m + 1(井戸の振動数 2)になり、Ω の準位 n + ½ と決して一致しない(数値でも K = 5, 20, 80 で確認)。この切り詰めからは信頼できる新しい数は出ない(否定的)。運動学:一様なモード。作用:EH + YM(ミニ超空間)。力学:否定的:切り詰めに依存し、弱結合で解なし -/
 alias XII_8_oc_parity := CFT.OC.oc_parity
 
 
@@ -2578,7 +2580,7 @@ alias X_11_W_headline_cap_testfield_spectrum := CFT.NumericCertification.headlin
 /-- XI.1(部（推論欠落）):代表定理 `CFT.NumericCertification.headline_neck_instability_timescale`。留保:min–max による Rayleigh 商は型に明示 -/
 alias XI_1_headline_neck_instability_timescale := CFT.NumericCertification.headline_neck_instability_timescale
 
-/-- XII.8(部（主張が強い）):代表定理 `CFT.NumericCertification.headline_weak_coupling_no_coincidence`。留保:有限 K での厳密固有値は含めない -/
+/-- XII.8(完（連言）の部品):代表定理 `CFT.NumericCertification.headline_weak_coupling_no_coincidence`。留保:有限 K での厳密固有値は含めない -/
 alias XII_8_headline_weak_coupling_no_coincidence := CFT.NumericCertification.headline_weak_coupling_no_coincidence
 
 /-- X.10-D(部（推論欠落）):代表定理 `CFT.UnstartedLayers.quad_form_pos_iff`。留保:還元の導出とモードの同定は含めない -/
@@ -2614,7 +2616,7 @@ alias X_11_D_weyl_growth_ratio := CFT.NumericWedgeWeylJump.weyl_growth_ratio
 /-- XIII.4(数値):解析的核 `CFT.NumericWedgeWeylJump.xiii4_no_continuous_jump`。留保:静的な場合は含めない -/
 alias XIII_4_no_continuous_jump := CFT.NumericWedgeWeylJump.xiii4_no_continuous_jump
 
-/-- IX.31(部（推論欠落）):Riccati 型不等式からの焦点 `CFT.RiccatiFocusing.raychaudhuri_focusing`。留保:Raychaudhuri 式の幾何的導出と NEC からの Ricci 項の非負性は含めない -/
+/-- IX.31(完（連言）の部品):Riccati 型不等式からの焦点 `CFT.RiccatiFocusing.raychaudhuri_focusing`。留保:Raychaudhuri 式の幾何的導出と NEC からの Ricci 項の非負性は含めない -/
 alias IX_31_raychaudhuri_focusing := CFT.RiccatiFocusing.raychaudhuri_focusing
 
 /-- XIII.4-E(部（推論欠落）):極を持つ扇形の Gauss–Bonnet `CFT.GaussBonnetSectorDegree.gauss_bonnet_sector_disk`。留保:一般領域の Gauss–Bonnet と体積項の密度表示への同定は含めない -/
@@ -2689,8 +2691,17 @@ alias XI_7_B_solution_extension := CFT.OdeWellPosedness.IsSolutionOn.exists_exte
 /-- XV.26(部（主張が強い）):位相平面の組立て `CFT.RemainingSteps.xv26_phase_portrait_assembly`。留保:半軌道そのものの構成は含めない旧い組立て。周期解の存在は `CFT.ConstantArea.periodic_profile` -/
 alias XV_26_phase_portrait := CFT.RemainingSteps.xv26_phase_portrait_assembly
 
-/-- XII.8(部（主張が強い）):有限次元固有値の組立て `CFT.RemainingSteps.xii8_finite_eigen_assembly`。留保:非調和ハミルトニアンのスペクトルと摂動評価は含めない -/
+/-- XII.8(完（連言）の部品):有限次元固有値の組立て `CFT.RemainingSteps.xii8_finite_eigen_assembly`。留保:非調和ハミルトニアンのスペクトルと摂動評価は含めない -/
 alias XII_8_finite_eigen := CFT.RemainingSteps.xii8_finite_eigen_assembly
+
+/-- XII.8(完（連言）):有限の結合では、どの n ≥ 1 にも厳密な固有値が n + ½ になる結合定数がある -/
+alias XII_8_headline := CFT.FiniteCoupling.xii8_headline
+
+/-- IX.31(完（連言）):4 次元の計量と Einstein 方程式・エネルギー条件から、焦点までのアフィンの長さの上限 -/
+alias IX_31_nec := CFT.NullSplit.ix31_nec
+
+/-- IX.31(完（連言）):エネルギー条件のもとで、断面がつぶれる点に近づくと膨張率は −∞ に向かう -/
+alias IX_31_diverge := CFT.NullSplit.ix31_nec_diverge
 
 /-- II.4(部（主張が強い）):Codazzi 形式ジェットの分類 `CFT.RemainingSteps.ii4_jet_classification_assembly`。留保:ジェットを実際の枠へ積分する段は含めない -/
 alias II_4_jet_classification := CFT.RemainingSteps.ii4_jet_classification_assembly
