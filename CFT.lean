@@ -165,6 +165,7 @@ import CFT.Foundations.SphereIntegral
 import CFT.Foundations.SphereOperators
 import CFT.Foundations.SphereRelative
 import CFT.Foundations.TrigFunctionField
+import CFT.Foundations.UniformExpansion
 import CFT.Foundations.VariationMethod
 import CFT.Foundations.VariationalFundamentalLemma
 import CFT.Foundations.VariationalMulticomponent

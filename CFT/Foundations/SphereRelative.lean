@@ -38,9 +38,9 @@ theorem norm_mulF {a : Eu N → ℝ} (ha : Sm a) {c : ℝ} (hc : 0 ≤ c) (h : �
 
 theorem abs_u (j : Fin N) (w : sphere (0 : Eu N) 1) : |u j w| ≤ 1 := by
   have h := sum_u_sq (sph_ne w)
-  have h1 : u j w * u j w ≤ 1 := by
-    rw [← h]
-    exact single_le_sum (f := fun j => u j (w : Eu N) * u j w) (fun i _ => mul_self_nonneg _) (mem_univ j)
+  have h1 : u j (w : Eu N) * u j (w : Eu N) ≤ 1 := by
+    refine le_trans ?_ h.le
+    exact single_le_sum (f := fun j => u j (w : Eu N) * u j (w : Eu N)) (fun i _ => mul_self_nonneg _) (mem_univ j)
   exact abs_le_one_iff_mul_self_le_one.mpr h1
 
 theorem norm_U (j : Fin N) (f : SV N S) : ‖U j f‖ ≤ ‖f‖ := by

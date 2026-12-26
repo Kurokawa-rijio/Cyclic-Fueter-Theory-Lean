@@ -168,6 +168,7 @@ import CFT.Foundations.SphereIntegral
 import CFT.Foundations.SphereOperators
 import CFT.Foundations.SphereRelative
 import CFT.Foundations.TrigFunctionField
+import CFT.Foundations.UniformExpansion
 import CFT.Foundations.VariationMethod
 import CFT.Foundations.VariationalFundamentalLemma
 import CFT.Foundations.VariationalMulticomponent
@@ -3698,6 +3699,22 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.TrigField.charZeroK
 #print axioms CFT.TrigField.cap_sphD
 #print axioms CFT.TrigField.neck_sphD
+#print axioms CFT.Ex.const
+#print axioms CFT.Ex.num
+#print axioms CFT.Ex.congr
+#print axioms CFT.Ex.congrF
+#print axioms CFT.Ex.bdd_add
+#print axioms CFT.Ex.bdd_mul
+#print axioms CFT.Ex.add
+#print axioms CFT.Ex.bdd
+#print axioms CFT.Ex.mul
+#print axioms CFT.Ex.smul
+#print axioms CFT.Ex.sum
+#print axioms CFT.Ex.exp
+#print axioms CFT.Ex.half
+#print axioms CFT.Ex.inv
+#print axioms CFT.Ex.sqrt
+#print axioms CFT.Ex.integral
 #print axioms CFT.Variation.hasVariation_iff
 #print axioms CFT.Variation.varDeriv_eq
 #print axioms CFT.Variation.hasVariation_varDeriv
