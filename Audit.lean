@@ -580,6 +580,7 @@ import CFT.Quantum.OscillatorSl2
 import CFT.Quantum.PacketBranch
 import CFT.Quantum.PacketChoose
 import CFT.Quantum.PacketCircle
+import CFT.Quantum.PacketClock
 import CFT.Quantum.PacketClockLimit
 import CFT.Quantum.PacketDeriv
 import CFT.Quantum.PacketEnergy
@@ -10017,6 +10018,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.WavePacket.Loc.phase
 #print axioms CFT.WavePacket.Xw_loc
 #print axioms CFT.WavePacket.Xw_le
+#print axioms CFT.WavePacket.win_pos
+#print axioms CFT.WavePacket.cond_limit
+#print axioms CFT.WavePacket.avg_near
+#print axioms CFT.WavePacket.clock_reading
 #print axioms CFT.WavePacket.div_kap
 #print axioms CFT.WavePacket.mo_int
 #print axioms CFT.WavePacket.nst_dx
