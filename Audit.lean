@@ -1193,6 +1193,8 @@ import CFT.Unification.DomainWallZeroModes
 import CFT.Unification.DyonHiggsQuantizationAssembly
 import CFT.Unification.EYMInitialData
 import CFT.Unification.Ellipsoid54Decomposition
+import CFT.Unification.EllipsoidRicci
+import CFT.Unification.EllipsoidScalar
 import CFT.Unification.EllipsoidSymmetryAlgebra
 import CFT.Unification.EllipsoidSymmetryExp
 import CFT.Unification.EntropyFunctionAttractor
@@ -20542,6 +20544,28 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.IXYM.Fau_diag
 #print axioms CFT.IXYM.ym_first_variation
 #print axioms CFT.IXYM.u1_projection
+#print axioms CFT.SphereVar.chr1_Dc
+#print axioms CFT.SphereVar.chr1_Hc
+#print axioms CFT.SphereVar.dg_comm
+#print axioms CFT.SphereVar.dg_e
+#print axioms CFT.SphereVar.dg_inv
+#print axioms CFT.SphereVar.dg_lin
+#print axioms CFT.SphereVar.dg_lin'
+#print axioms CFT.SphereVar.eL_comm
+#print axioms CFT.SphereVar.eL_lin
+#print axioms CFT.SphereVar.eL_om
+#print axioms CFT.SphereVar.eU_pos
+#print axioms CFT.SphereVar.ellG_eq
+#print axioms CFT.SphereVar.ell_algebra
+#print axioms CFT.SphereVar.ell_curvature
+#print axioms CFT.SphereVar.ell_det
+#print axioms CFT.SphereVar.frame_sum
+#print axioms CFT.SphereVar.jG_Dc
+#print axioms CFT.SphereVar.jRic_const
+#print axioms CFT.SphereVar.jScal_const
+#print axioms CFT.SphereVar.jdG_Dc
+#print axioms CFT.SphereVar.jdI_Dc
+#print axioms CFT.SphereVar.kd_pick
 #print axioms CFT.VII1Assembly.magnetic_ym_thooft_assembly
 #print axioms CFT.XIII3EtaAssembly.xiii3_eta_component_full
 #print axioms CFT.XV5InvariantAssembly.xv5_invariant_regular_cap_neck

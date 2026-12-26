@@ -247,3 +247,4 @@ theorem ldirac_split {a : ℝ → ℝ} {l q : ℝ} {x : X4} {f ζ : ℝ × ℝ �
     refine funext (Fin.forall_fin_two.2 ⟨?_, ?_⟩) <;> simp [Complex.real_smul] <;> ring
 
 end CFT.NeckDirac
+

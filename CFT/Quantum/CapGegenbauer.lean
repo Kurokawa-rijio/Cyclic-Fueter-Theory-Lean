@@ -240,7 +240,7 @@ theorem phi_complete {f : ℝ → ℝ} (hf : ContinuousOn f (Icc 0 π)) (h : ∀
       have h5 : sin χ ^ 2 ≤ 1 := sin_sq_le_one χ
       rw [h3]
       nlinarith [sq_nonneg (sin χ), mul_nonneg hM0 hε.le]
-    have hi := integral_mono_on hpi.le ((csq.sub ((cs.mul (p.continuous.comp continuous_cos).continuousOn))).intervalIntegrable_of_Icc hpi.le)
+    have hi := integral_mono_on (μ := volume) hpi.le ((csq.sub ((cs.mul (p.continuous.comp continuous_cos).continuousOn))).intervalIntegrable_of_Icc hpi.le)
       ((continuous_const (y := ε * M)).intervalIntegrable 0 π) b
     refine hi.trans (le_of_eq ?_)
     rw [integral_const, sub_zero, smul_eq_mul]
