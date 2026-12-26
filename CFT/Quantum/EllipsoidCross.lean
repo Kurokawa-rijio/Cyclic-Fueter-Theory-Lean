@@ -5,6 +5,8 @@
   χ が u・ν_tu'（すべての s、s'）に ∫w⟨·,·⟩ で直交するなら、丸い球の E = {s + νs'} に O(t) で直交する（`almost_orth`）。
 -/
 import CFT.Quantum.EllipsoidNear
+import CFT.Quantum.EllipsoidEnergyIntegral
+import Mathlib.Analysis.Normed.Group.BallSphere
 
 namespace CFT.EllipsoidSphere
 
@@ -79,7 +81,7 @@ theorem norm_E0 (hγ : IsCliff γ) (s s' : S) : ‖(co s : SV N S) + cu γ (co s
     have := ip_cu hγ (co s' : SV N S) (cu γ (co s'))
     rw [cu_cu hγ] at this
     exact this
-  rw [← real_inner_self_eq_norm_sq, inner_add_left, inner_add_right, inner_add_right, co_cu, real_inner_comm, co_cu, h, inner_co, inner_co,
+  rw [← real_inner_self_eq_norm_sq, inner_add_left, inner_add_right, inner_add_right, co_cu, real_inner_comm (co s) (cu γ (co s')), co_cu, h, inner_co, inner_co,
     real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq]
   ring
 
