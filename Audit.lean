@@ -769,6 +769,7 @@ import CFT.Quantum.SchwarzschildTemperature
 import CFT.Quantum.SechFourthIntegral
 import CFT.Quantum.SecondLawPhaseTransitions
 import CFT.Quantum.SelfDualCurvature
+import CFT.Quantum.SelfDualMassShell
 import CFT.Quantum.SelfDualUniform
 import CFT.Quantum.SemiclassicalExamples
 import CFT.Quantum.SemiclassicalFlow
@@ -20408,6 +20409,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.IXYM.Fau_diag
 #print axioms CFT.IXYM.ym_first_variation
 #print axioms CFT.IXYM.u1_projection
+#print axioms CFT.SelfDualShell.cc_cap
+#print axioms CFT.SelfDualShell.cosh_zeta
+#print axioms CFT.SelfDualShell.eOf_eq
+#print axioms CFT.SelfDualShell.xii7_headline
 #print axioms CFT.VII1Assembly.magnetic_ym_thooft_assembly
 #print axioms CFT.XIII3EtaAssembly.xiii3_eta_component_full
 #print axioms CFT.XV5InvariantAssembly.xv5_invariant_regular_cap_neck
