@@ -387,6 +387,7 @@ import CFT.Quantum.EllipsoidGaussEquation
 import CFT.Quantum.EllipsoidLower
 import CFT.Quantum.EllipsoidMasslessModes
 import CFT.Quantum.EllipsoidMoments
+import CFT.Quantum.EllipsoidMuExpand
 import CFT.Quantum.EllipsoidNear
 import CFT.Quantum.EllipsoidNormal
 import CFT.Quantum.EllipsoidPlane

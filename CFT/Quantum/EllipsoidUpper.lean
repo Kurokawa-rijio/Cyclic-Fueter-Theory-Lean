@@ -27,10 +27,10 @@ theorem Bt_pos {m : Fin N → ℝ} (hm : ∀ j, 0 < m j) {φ : SV N S} (h : φ �
     refine Eq.trans ?_ h0.symm
     refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall fun w => ?_)
     show _ = ⟪(mulF (wF m) (wF_sm hm) φ).at' w, φ.at' w⟫
-    rw [mulF_at, real_inner_smul_left, ex_apply]
+    simp only [mulF_at, real_inner_smul_left, ex_apply]
   refine ext' fun w => ?_
   have := zero_of_int ((wF_sm hm).mul (ip_sm φ φ)) (fun x => mul_nonneg (Real.sqrt_nonneg _) real_inner_self_nonneg) h1 w
-  rw [ex_apply] at this
+  simp only [ex_apply] at this
   exact inner_self_eq_zero.mp ((mul_eq_zero.mp this).resolve_left (wF_pos hm (sph_ne w)).ne')
 
 /-- 補題（中）：上からの評価。近似の固有スピノルを代入する -/
