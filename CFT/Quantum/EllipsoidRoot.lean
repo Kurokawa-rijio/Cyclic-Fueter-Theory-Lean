@@ -69,7 +69,7 @@ theorem root_expand {f : ℝ → ℝ} {v : ℝ} (hv : 0 ≤ v) (n : ℕ) (hf : �
   have x1 : k * t ^ 2 ≤ 1 := by rw [ts]; nlinarith [mul_nonneg hk t0]
   have a2 := hp _ x0 x1
   have e1 : (f t ^ (((n + 1 : ℕ) : ℝ)⁻¹)) ^ (n + 1) = f t := Real.rpow_inv_natCast_pow (hf t) (Nat.succ_ne_zero n)
-  have e2 : 1 + ((n + 1 : ℕ) : ℝ) * (k * t ^ 2) = 1 + v * t ^ 2 := by simp only [k]; field_simp; ring
+  have e2 : 1 + ((n + 1 : ℕ) : ℝ) * (k * t ^ 2) = 1 + v * t ^ 2 := by simp only [k]; field_simp
   rw [e2] at a2
   refine (root_near n (Real.rpow_nonneg (hf t) _) (by linarith : (1 : ℝ) ≤ 1 + k * t ^ 2)).trans ?_
   rw [e1]
