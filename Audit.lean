@@ -1051,6 +1051,7 @@ import CFT.Spherical.SlicePhaseConstant
 import CFT.Spherical.SphericalCanonicalAction
 import CFT.Spherical.SphericalDiracThermoClose
 import CFT.Spherical.SphericalReducedLagrangianEL
+import CFT.Spherical.SphericalTheoryEntry
 import CFT.Spherical.Stage1FieldsStability
 import CFT.Spherical.StaticDumbbellNonexistence
 import CFT.Spherical.StaticSmoothnessMap
@@ -13204,6 +13205,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Stage4.no_static_without_lambda
 #print axioms CFT.Stage4.cesaro_bound
 #print axioms CFT.Stage4.cesaro_one
+#print axioms CFT.ConformalEinstein.const_Ioo
 #print axioms CFT.ConformalEinstein.elim_false
 #print axioms CFT.ConformalEinstein.static_is_neck
 #print axioms CFT.Semi.Q_pos_iff
@@ -15966,6 +15968,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.CANEL.total_deriv_W
 #print axioms CFT.CANEL.total_deriv_r
 #print axioms CFT.CANEL.total_deriv_omega
+#print axioms CFT.Spherical.spherical_theory_entry
 #print axioms CFT.Stage1Fields.dirac_degeneracy
 #print axioms CFT.Stage1Fields.curl_factor
 #print axioms CFT.Stage1Fields.curl_multiplicities

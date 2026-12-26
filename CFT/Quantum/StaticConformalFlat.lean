@@ -8,6 +8,7 @@
   したがって B = 0 で、Yang–Mills の方程式から W = 0、A² = ℓ²。数値計算は使わない。
 -/
 import CFT.Quantum.ConformalConstraintsOnStrip
+import CFT.Foundations.ShootingLevel
 import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
@@ -20,11 +21,24 @@ open Real Set Filter Topology CFT.DAlembert
 
 /-- 消去の式（定義、複素数の関数） -/
 noncomputable def elimF (l A B : ℂ) (z : ℂ) : ℂ :=
-  let y := A + B * z
-  let P := y ^ 2 - B ^ 2 * Complex.sin z ^ 2
-  let Q := B ^ 2 * Complex.sin z - B * y * Complex.cos z
-  let G := B * y - B ^ 2 * Complex.sin z * Complex.cos z
-  l ^ 2 * (4 * P * Q - G ^ 2 * Complex.sin z) ^ 2 - 16 * P ^ 3 * Q ^ 2
+  l ^ 2 * (4 * ((A + B * z) ^ 2 - B ^ 2 * Complex.sin z ^ 2) * (B ^ 2 * Complex.sin z - B * (A + B * z) * Complex.cos z)
+    - (B * (A + B * z) - B ^ 2 * Complex.sin z * Complex.cos z) ^ 2 * Complex.sin z) ^ 2
+    - 16 * ((A + B * z) ^ 2 - B ^ 2 * Complex.sin z ^ 2) ^ 3 * (B ^ 2 * Complex.sin z - B * (A + B * z) * Complex.cos z) ^ 2
+
+/-- 補題（軽）：開区間の上で微分が 0 の関数は定数 -/
+theorem const_Ioo {f : ℝ → ℝ} {a b : ℝ} (h : ∀ x ∈ Ioo a b, HasDerivAt f 0 x) {x y : ℝ} (hx : x ∈ Ioo a b) (hy : y ∈ Ioo a b) :
+    f x = f y := by
+  have key : ∀ x ∈ Ioo a b, ∀ y ∈ Ioo a b, x ≤ y → f x = f y := fun x hx y hy hxy => by
+    have hs : ∀ z ∈ Icc x y, z ∈ Ioo a b := fun z hz => ⟨hx.1.trans_le hz.1, hz.2.trans_lt hy.2⟩
+    have m1 := CFT.Shooting.mono_Icc (f := f) (f' := fun _ => 0) (fun z hz => h z (hs z hz)) (fun _ _ => le_rfl)
+    have m2 := CFT.Shooting.mono_Icc (f := fun z => -f z) (f' := fun _ => -0) (fun z hz => (h z (hs z hz)).neg)
+      (fun _ _ => by simp)
+    have a1 : f x ≤ f y := m1 (left_mem_Icc.2 hxy) (right_mem_Icc.2 hxy) hxy
+    have a2 : -f x ≤ -f y := m2 (left_mem_Icc.2 hxy) (right_mem_Icc.2 hxy) hxy
+    linarith
+  rcases le_total x y with k | k
+  · exact key x hx y hy k
+  · exact (key y hy x hx k).symm
 
 /-- 補題（重）：B ≠ 0 なら、消去の式は区間の上で恒等的に 0 にはならない -/
 theorem elim_false {l A B a b : ℝ} (hab : a < b) (hB : B ≠ 0) (h : ∀ χ ∈ Ioo a b, elimF l A B χ = 0) : False := by
@@ -181,14 +195,12 @@ theorem static_is_neck {l a b : ℝ} {o w : ℝ → ℝ} (h0 : 0 ≤ a) (hab : a
   obtain ⟨c, hc⟩ : (Ioo a b).Nonempty := nonempty_Ioo.2 hab
   set B := o1 c * sin c + o c * cos c with hBdef
   have hBc : ∀ χ ∈ Ioo a b, o1 χ * sin χ + o χ * cos χ = B := fun χ hχ =>
-    isOpen_Ioo.is_const_of_deriv_eq_zero isPreconnected_Ioo (fun s hs => (ydd s hs).differentiableAt.differentiableWithinAt)
-      (fun s hs => (ydd s hs).deriv) hχ hc
+    const_Ioo ydd hχ hc
   set A := o c * sin c - B * c with hAdef
   have hAc : ∀ χ ∈ Ioo a b, o χ * sin χ = A + B * χ := fun χ hχ => by
     have d : ∀ s ∈ Ioo a b, HasDerivAt (fun s => o s * sin s - B * s) 0 s := fun s hs =>
       ((yd s hs).sub ((hasDerivAt_id' s).const_mul B)).congr_deriv (by rw [hBc s hs]; ring)
-    have := isOpen_Ioo.is_const_of_deriv_eq_zero isPreconnected_Ioo (fun s hs => (d s hs).differentiableAt.differentiableWithinAt)
-      (fun s hs => (d s hs).deriv) hχ hc
+    have := const_Ioo d hχ hc
     beta_reduce at this
     linarith
   have hP : ∀ χ ∈ Ioo a b, l ^ 2 * (1 - w χ ^ 2) ^ 2 = (A + B * χ) ^ 2 - B ^ 2 * sin χ ^ 2 := fun χ hχ => by
