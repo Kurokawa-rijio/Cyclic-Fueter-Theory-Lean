@@ -274,7 +274,8 @@ theorem scalar_functions_gen {ι : V →ₗ[ℂ] F} (hι : Function.Injective ι
   have e3 : ∀ z, jj ι (E2 (Y 2) ad3 z) = (2 * s3.X3 + s3.br s3.e3) (jj ι z) := fun z => by
     have t : (2 * s3.X3 : Module.End ℂ Nf) (jj ι z) = (2 : ℂ) • s3.X3 (jj ι z) := two_end _
     rw [E2_apply, map_add, _root_.map_smul, jj_X ι _ _ (hY _), (jj_ad ι z).2.2, LinearMap.add_apply, t]; rfl
-  simp only [L0, LinearMap.smul_apply, LinearMap.add_apply, LinearMap.mul_apply, _root_.map_smul, map_add, e1, e2, e3] at h
+  simp only [L0, LinearMap.smul_apply, LinearMap.add_apply, LinearMap.mul_apply, _root_.map_smul, map_add] at h
+  rw [e1, e1, e2, e2, e3, e3] at h
   have h0 := (s3.operators (jj ι (B j)) 0 0).1 (jj ι (B j))
   have h7 : s3.l0 (jj ι (B j)) = (1 / 4 : ℂ) • ((4 : ℂ) • s3.l0 (jj ι (B j))) := by rw [smul_smul]; norm_num
   rw [h7, h0, smul_neg, ← neg_smul]
