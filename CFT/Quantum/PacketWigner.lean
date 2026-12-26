@@ -35,14 +35,16 @@ theorem tri_le (hb : Sym M L b) (hs : ∀ q y, y ∉ Box Y → b (q, y) = 0) (bd
   by_cases hy : y ∈ Box Y
   · have M0 : 0 ≤ M := (norm_nonneg _).trans (hb.bd 0)
     rw [indicator_of_mem hy, mul_one, norm_mul, norm_mul, RCLike.norm_conj]
-    set K := A * Real.exp (ε * (2 * Y))
+    set K := A * Real.exp (ε * (2 * Y)) with hK
     have K0 : 0 ≤ K := by positivity
     have e0 := (ee_pos q).le
     have k1 : ‖Ψ (q.1 + c * y.1, q.2 + c * y.2)‖ ≤ K * ee q := by
       have := (bd _).trans (mul_le_mul_of_nonneg_left (ee_box hy hc q) A0)
+      rw [hK]
       linarith
     have k2 : ‖Ψ (q.1 + d * y.1, q.2 + d * y.2)‖ ≤ K * ee q := by
       have := (bd _).trans (mul_le_mul_of_nonneg_left (ee_box hy hd q) A0)
+      rw [hK]
       linarith
     have k3 := mul_le_mul k1 k2 (norm_nonneg _) (by positivity)
     have k4 : K * ee q * (K * ee q) ≤ K ^ 2 * ee q := by

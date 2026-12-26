@@ -579,6 +579,7 @@ import CFT.Quantum.PacketShiftInt
 import CFT.Quantum.PacketSolution
 import CFT.Quantum.PacketSpread
 import CFT.Quantum.PacketState
+import CFT.Quantum.PacketWigDiff
 import CFT.Quantum.PacketWigner
 import CFT.Quantum.ParityPullback
 import CFT.Quantum.PhysicalBranchAffine
@@ -9992,6 +9993,9 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.WavePacket.psiT_split
 #print axioms CFT.WavePacket.coef_sq
 #print axioms CFT.WavePacket.psir_f
+#print axioms CFT.WavePacket.shg_int
+#print axioms CFT.WavePacket.prod_le
+#print axioms CFT.WavePacket.wig_diff
 #print axioms CFT.WavePacket.dom_int
 #print axioms CFT.WavePacket.ee_box
 #print axioms CFT.WavePacket.tri_le
