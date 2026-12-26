@@ -335,6 +335,7 @@ import CFT.Quantum.CanonicalAction
 import CFT.Quantum.CanonicalFormalism
 import CFT.Quantum.CapArealRadiusExpansionAssembly
 import CFT.Quantum.CapDiracPartnerAssembly
+import CFT.Quantum.CapGegenbauer
 import CFT.Quantum.CapLinearClassification
 import CFT.Quantum.CapLinearizedEquations
 import CFT.Quantum.CapOrbitGroup
@@ -344,6 +345,7 @@ import CFT.Quantum.CapPhaseSpace
 import CFT.Quantum.CapQuantumStates
 import CFT.Quantum.CapStressHeadline
 import CFT.Quantum.CapStressLocal
+import CFT.Quantum.CapTestField
 import CFT.Quantum.CasimirAbel
 import CFT.Quantum.ClaimAssemblyXV5To9
 import CFT.Quantum.ClosedUniverseSinglets

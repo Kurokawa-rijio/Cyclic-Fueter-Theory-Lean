@@ -45,9 +45,6 @@ theorem ldirac_doublet (a : ℝ → ℝ) (l : ℝ) {Φ : X4 → Fin 2 → V4} {x
   congr 1
   rw [Pi.add_apply, Pi.sub_apply, hd, Pi.smul_apply, Finset.sum_apply]
   congr 3
-  refine Finset.sum_congr rfl fun b _ => ?_
-  rw [Finset.sum_apply]
-  rfl
 
 /-- カイラリティ σ_z = s の関数の空間（定義） -/
 noncomputable def chir (s : ℝ) : Submodule ℂ (ℝ × ℝ → Fin 2 → ℂ) where

@@ -12,7 +12,7 @@ namespace CFT.ConformalEinstein
 
 set_option maxHeartbeats 1000000
 
-open Real Set Filter Topology CFT.DAlembert
+open Real Set Filter Topology CFT.DAlembert CFT.TraceKey
 
 /-- 極値球面の値（定理・重、XIII.4）。仮定：Ω, W は帯で C² 級、χ₀ で Ω > 0、切り口の全体で Ω_η = 0、χ₀ の近くで W = r′ = r_χ/Ω、
     r′(χ₀) = 0、(0, χ₀) で磁気の Einstein 方程式。結論の W_χ/Ω は dW/ds = r″ -/
