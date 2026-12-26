@@ -10,6 +10,8 @@ set_option maxRecDepth 100000
 
 variable {K : Type*} [Field K]
 
+variable [CharZero K]
+
 theorem TP_6 {P : Pt K} (hP : Ok P) (E : Fin 3 → Fin 4 → K) :
     2 * P.p ^ 0 * P.q ^ 2 * P.r ^ 3 * Tw P E 0 1 5 = NN P E 6 := by
   obtain ⟨h0, h1, h2, h3, hh, p0, q0, r0⟩ := hP
