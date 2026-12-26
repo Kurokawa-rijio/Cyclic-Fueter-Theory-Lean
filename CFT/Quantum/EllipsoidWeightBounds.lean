@@ -27,7 +27,7 @@ theorem Bt_wi (hm : ∀ j, 0 < m j) (f : SV N S) :
   show ⟪f.at' w, (mulF (fun x => (wF m x)⁻¹) (wi_sm hm) f).at' w⟫ = _
   rw [mulF_at, real_inner_smul_right, real_inner_self_eq_norm_sq]
 
-theorem wi_int (hm : ∀ j, 0 < m j) (f : SV N S) : MeasureTheory.Integrable (fun w => (wF m (w : Eu N))⁻¹ * ‖f.at' w‖ ^ 2) (sg N) := by
+theorem wi_int (hm : ∀ j, 0 < m j) (f : SV N S) : MeasureTheory.Integrable (fun w : sphere (0 : Eu N) 1 => (wF m (w : Eu N))⁻¹ * ‖f.at' w‖ ^ 2) (sg N) := by
   have h := ip_int f (mulF (fun x => (wF m x)⁻¹) (wi_sm hm) f)
   refine h.congr (Filter.Eventually.of_forall fun w => ?_)
   show ⟪f.at' w, (mulF (fun x => (wF m x)⁻¹) (wi_sm hm) f).at' w⟫ = _

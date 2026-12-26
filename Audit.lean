@@ -393,6 +393,7 @@ import CFT.Quantum.EllipsoidNear
 import CFT.Quantum.EllipsoidNormal
 import CFT.Quantum.EllipsoidPlane
 import CFT.Quantum.EllipsoidPlaneEst
+import CFT.Quantum.EllipsoidPlaneForm
 import CFT.Quantum.EllipsoidQuasiMode
 import CFT.Quantum.EllipsoidResidual
 import CFT.Quantum.EllipsoidShapeOperator
@@ -7349,6 +7350,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.EllipsoidSphere.res_U
 #print axioms CFT.EllipsoidSphere.J_split
 #print axioms CFT.EllipsoidSphere.J_U
+#print axioms CFT.EllipsoidSphere.res_B
+#print axioms CFT.EllipsoidSphere.low_B
 #print axioms CFT.EllipsoidSphere.Bu_apply
 #print axioms CFT.EllipsoidSphere.G_at
 #print axioms CFT.EllipsoidSphere.Bu_at
