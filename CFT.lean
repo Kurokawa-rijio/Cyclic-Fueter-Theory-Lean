@@ -1178,6 +1178,7 @@ import CFT.Unification.NonemptyV7
 import CFT.Unification.NonemptyV7N
 import CFT.Unification.NonemptyV7p
 import CFT.Unification.NonemptyVI6
+import CFT.Unification.NonemptyVII4
 import CFT.Unification.NonemptyYamabeNeckAssembly
 import CFT.Unification.PatiSalamChargeUnique
 import CFT.Unification.PatiSalamEmbeddingNeckBridges

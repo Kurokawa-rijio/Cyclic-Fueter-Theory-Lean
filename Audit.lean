@@ -1181,6 +1181,7 @@ import CFT.Unification.NonemptyV7
 import CFT.Unification.NonemptyV7N
 import CFT.Unification.NonemptyV7p
 import CFT.Unification.NonemptyVI6
+import CFT.Unification.NonemptyVII4
 import CFT.Unification.NonemptyYamabeNeckAssembly
 import CFT.Unification.PatiSalamChargeUnique
 import CFT.Unification.PatiSalamEmbeddingNeckBridges
@@ -18911,6 +18912,19 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonemptyVI6.exDhat
 #print axioms CFT.NonemptyVI6.exHalfPlane
 #print axioms CFT.NonemptyVI6.exHeadline
+#print axioms CFT.NonemptyVII4.one_pos'
+#print axioms CFT.NonemptyVII4.nv_vii4_expansion
+#print axioms CFT.NonemptyVII4.nv_vii4_local_min
+#print axioms CFT.NonemptyVII4.nv_vii4_round
+#print axioms CFT.NonemptyVII4.nv_mu_expand
+#print axioms CFT.NonemptyVII4.nv_Lam_expand
+#print axioms CFT.NonemptyVII4.nv_lower
+#print axioms CFT.NonemptyVII4.nv_mu_eq
+#print axioms CFT.NonemptyVII4.nv_Lam_cm
+#print axioms CFT.NonemptyVII4.nv_dirac_link
+#print axioms CFT.NonemptyVII4.nv_gap
+#print axioms CFT.NonemptyVII4.nv_int_d
+#print axioms CFT.NonemptyVII4.nv_Gam_Ws
 #print axioms CFT.NonemptyYamabeNeck.nonempty_color_explicit_witness
 #print axioms CFT.NonemptyYamabeNeck.nonempty_slice_explicit_witness
 #print axioms CFT.NonemptyYamabeNeck.yamabe_nat_degree_classification
