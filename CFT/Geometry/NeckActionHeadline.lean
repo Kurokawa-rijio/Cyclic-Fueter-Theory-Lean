@@ -96,11 +96,11 @@ noncomputable def box {Φ : ℝ × ℝ → ℂ} (H : Patch Φ) : Region Unit (Fi
   e := fun x => x.2
   v := fun x => x.2
   two := fun ε => Or.inl (by revert ε; decide)
-  glue := fun x y h k => absurd (Prod.ext rfl k) h
+  glue := fun x y h k => absurd (show x = y from Prod.ext rfl k) h
   vert := fun x y => ⟨fun h => by
       have : x = y := Prod.ext rfl h
       rw [this]
-      exact VRel.refl y, fun h => VRel.eq_of (e := fun x : Unit × Fin 4 => x.2) (v := fun x : Unit × Fin 4 => x.2) (h := fun a c h1 h2 => absurd (Prod.ext rfl h2) h1) h⟩
+      exact VRel.refl y, fun h => VRel.eq_of (e := fun x : Unit × Fin 4 => x.2) (v := fun x : Unit × Fin 4 => x.2) (h := fun a c h1 h2 => absurd (show c = a from Prod.ext rfl h2) h1) h⟩
   vsurj := fun w => ⟨((), w), rfl⟩
   bd_inj := fun x y _ _ h => Prod.ext rfl h
   bd_next := fun x _ => ⟨nxt x, by generalize nxt x = y; revert y; decide, rfl⟩
