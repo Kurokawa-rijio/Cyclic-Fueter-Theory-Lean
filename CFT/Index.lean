@@ -245,6 +245,11 @@ import CFT.Spherical.NoKillingSpinorRegion
 import CFT.Spherical.NeckCollapseExact
 import CFT.Quantum.FiniteCouplingLevel
 import CFT.Quantum.NullFocusing
+import CFT.Quantum.NeckGrowthHeadline
+import CFT.Quantum.SelfDualMassShell
+import CFT.Quantum.ConformalFlatHeadline
+import CFT.Quantum.NeckReductionHeadline
+import CFT.Spherical.SphericalTheoryEntry
 
 namespace CFT.Index
 
@@ -1249,16 +1254,16 @@ alias X_14_no_C2_junction := CFT.RootJunction.no_C2_junction
 
 /-! ## α-XI 弱い重力予想と首の安定性 -/
 
-/-- XI.1(ダンベル、数値、旧:完(外)):首の不安定性の時間スケール(崩壊前の e 倍は首の中心の時計 = 共通のガウス時間で。接合のそばで測ると L によらず約 0.4 回(探索段階の暫定の数値、X.7 で確認予定))。運動学:首(大域 AdS₂)と接合 u_c。作用:W の 2 次の作用。力学:λ² ≥ (3/4 − π²/16)e^{2(L/ℓ−4)}/π²、L/ℓ ≥ 7 で崩壊前に e 倍 -/
+/-- XI.1(ダンベル、完（連言）の部品、旧:数値):首の不安定性の時間スケール(崩壊前の e 倍は首の中心の時計 = 共通のガウス時間で。接合のそばで測ると L によらず約 0.4 回(探索段階の暫定の数値、X.7 で確認予定))。運動学:首(大域 AdS₂)と接合 u_c。作用:W の 2 次の作用。力学:λ² ≥ (3/4 − π²/16)e^{2(L/ℓ−4)}/π²、L/ℓ ≥ 7 で崩壊前に e 倍 -/
 alias XI_1_liouville_actual := CFT.FixNeck.liouville_actual
 
-/-- XI.1(ダンベル、数値、旧:完(外)):首の不安定性の時間スケール(崩壊前の e 倍は首の中心の時計 = 共通のガウス時間で。接合のそばで測ると L によらず約 0.4 回(探索段階の暫定の数値、X.7 で確認予定))。運動学:首(大域 AdS₂)と接合 u_c。作用:W の 2 次の作用。力学:λ² ≥ (3/4 − π²/16)e^{2(L/ℓ−4)}/π²、L/ℓ ≥ 7 で崩壊前に e 倍 -/
+/-- XI.1(ダンベル、完（連言）の部品、旧:数値):首の不安定性の時間スケール(崩壊前の e 倍は首の中心の時計 = 共通のガウス時間で。接合のそばで測ると L によらず約 0.4 回(探索段階の暫定の数値、X.7 で確認予定))。運動学:首(大域 AdS₂)と接合 u_c。作用:W の 2 次の作用。力学:λ² ≥ (3/4 − π²/16)e^{2(L/ℓ−4)}/π²、L/ℓ ≥ 7 で崩壊前に e 倍 -/
 alias XI_1_actual_form_neg := CFT.FixNeck.actual_form_neg
 
-/-- XI.1(ダンベル、数値、旧:完(外)):首の不安定性の時間スケール(崩壊前の e 倍は首の中心の時計 = 共通のガウス時間で。接合のそばで測ると L によらず約 0.4 回(探索段階の暫定の数値、X.7 で確認予定))。運動学:首(大域 AdS₂)と接合 u_c。作用:W の 2 次の作用。力学:λ² ≥ (3/4 − π²/16)e^{2(L/ℓ−4)}/π²、L/ℓ ≥ 7 で崩壊前に e 倍 -/
+/-- XI.1(ダンベル、完（連言）の部品、旧:数値):首の不安定性の時間スケール(崩壊前の e 倍は首の中心の時計 = 共通のガウス時間で。接合のそばで測ると L によらず約 0.4 回(探索段階の暫定の数値、X.7 で確認予定))。運動学:首(大域 AdS₂)と接合 u_c。作用:W の 2 次の作用。力学:λ² ≥ (3/4 − π²/16)e^{2(L/ℓ−4)}/π²、L/ℓ ≥ 7 で崩壊前に e 倍 -/
 alias XI_1_growth_rate_bound := CFT.FixNeck.growth_rate_bound
 
-/-- XI.1(ダンベル、数値、旧:完(外)):首の不安定性の時間スケール(崩壊前の e 倍は首の中心の時計 = 共通のガウス時間で。接合のそばで測ると L によらず約 0.4 回(探索段階の暫定の数値、X.7 で確認予定))。運動学:首(大域 AdS₂)と接合 u_c。作用:W の 2 次の作用。力学:λ² ≥ (3/4 − π²/16)e^{2(L/ℓ−4)}/π²、L/ℓ ≥ 7 で崩壊前に e 倍 -/
+/-- XI.1(ダンベル、完（連言）の部品、旧:数値):首の不安定性の時間スケール(崩壊前の e 倍は首の中心の時計 = 共通のガウス時間で。接合のそばで測ると L によらず約 0.4 回(探索段階の暫定の数値、X.7 で確認予定))。運動学:首(大域 AdS₂)と接合 u_c。作用:W の 2 次の作用。力学:λ² ≥ (3/4 − π²/16)e^{2(L/ℓ−4)}/π²、L/ℓ ≥ 7 で崩壊前に e 倍 -/
 alias XI_1_one_efold_before_collapse := CFT.FixNeck.one_efold_before_collapse
 
 /-- XI.2(ダンベル、部（推論欠落）、旧:完(外)):高階補正(F⁴)の符号と穏やかな WGC(アトラクターの形:極限 = M(r) の臨界点)。運動学:首 = 極限の地平線(磁荷の RN)。作用:L = −F²/4 + α(F²)²。力学:p² = r² + 5k/r⁴、M = r + 2k/r⁵ < p、首は細くなる -/
@@ -1474,13 +1479,13 @@ alias XII_6_spin_is_witten := CFT.Action.spin_is_witten
 /-- XII.6(ダンベル、完（連言）、旧:完):テスト B(範囲を帽子と首の厳密解に限定):そこでは U21′(YM 場 = スピン接続、W = r′)は YM 場 = 自己双対接続の実部(回転の部分)と一致し、すべての時刻で成り立つ。一般の時間発展で YM = Re A が保たれるかは未(新しい原理として仮定)。運動学:帽子(W = cos χ は半径 a によらない)、首(W = 0)。作用:EYM。力学:厳密な領域で力学と矛盾しない -/
 alias XII_6_frw_exact := CFT.EYM.frw_exact
 
-/-- XII.7(ダンベル、部（主張が強い）、旧:完):v6 の再現:帽子の自己双対接続の大きさと位相は v6 の質量殻と量子半球の式と同じ形になる(a/ℓ = cos η = 1/cosh ζ などは定理)。Γ = 質量、K = 運動量、|A| = エネルギー、帽子の一生 = 量子半球を頂点(静止)から赤道(光速)へ、という読みは解釈。運動学:量子半球 Q、質量殻、帽子。作用:EH + YM(自己双対の変数)。力学:a/ℓ = cos η = 1/cosh ζ = m/E、ȧ = −sinh ζ -/
+/-- XII.7(ダンベル、完（連言）の部品、旧:部（主張が強い）):v6 の再現:帽子の自己双対接続の大きさと位相は v6 の質量殻と量子半球の式と同じ形になる(a/ℓ = cos η = 1/cosh ζ などは定理)。Γ = 質量、K = 運動量、|A| = エネルギー、帽子の一生 = 量子半球を頂点(静止)から赤道(光速)へ、という読みは解釈。運動学:量子半球 Q、質量殻、帽子。作用:EH + YM(自己双対の変数)。力学:a/ℓ = cos η = 1/cosh ζ = m/E、ȧ = −sinh ζ -/
 alias XII_7_mass_shell := CFT.SelfDual.mass_shell
 
-/-- XII.7(ダンベル、部（主張が強い）、旧:完):v6 の再現:帽子の自己双対接続の大きさと位相は v6 の質量殻と量子半球の式と同じ形になる(a/ℓ = cos η = 1/cosh ζ などは定理)。Γ = 質量、K = 運動量、|A| = エネルギー、帽子の一生 = 量子半球を頂点(静止)から赤道(光速)へ、という読みは解釈。運動学:量子半球 Q、質量殻、帽子。作用:EH + YM(自己双対の変数)。力学:a/ℓ = cos η = 1/cosh ζ = m/E、ȧ = −sinh ζ -/
+/-- XII.7(ダンベル、完（連言）の部品、旧:部（主張が強い）):v6 の再現:帽子の自己双対接続の大きさと位相は v6 の質量殻と量子半球の式と同じ形になる(a/ℓ = cos η = 1/cosh ζ などは定理)。Γ = 質量、K = 運動量、|A| = エネルギー、帽子の一生 = 量子半球を頂点(静止)から赤道(光速)へ、という読みは解釈。運動学:量子半球 Q、質量殻、帽子。作用:EH + YM(自己双対の変数)。力学:a/ℓ = cos η = 1/cosh ζ = m/E、ȧ = −sinh ζ -/
 alias XII_7_gudermann_phase := CFT.SelfDual.gudermann_phase
 
-/-- XII.7(ダンベル、部（主張が強い）、旧:完):v6 の再現:帽子の自己双対接続の大きさと位相は v6 の質量殻と量子半球の式と同じ形になる(a/ℓ = cos η = 1/cosh ζ などは定理)。Γ = 質量、K = 運動量、|A| = エネルギー、帽子の一生 = 量子半球を頂点(静止)から赤道(光速)へ、という読みは解釈。運動学:量子半球 Q、質量殻、帽子。作用:EH + YM(自己双対の変数)。力学:a/ℓ = cos η = 1/cosh ζ = m/E、ȧ = −sinh ζ -/
+/-- XII.7(ダンベル、完（連言）の部品、旧:部（主張が強い）):v6 の再現:帽子の自己双対接続の大きさと位相は v6 の質量殻と量子半球の式と同じ形になる(a/ℓ = cos η = 1/cosh ζ などは定理)。Γ = 質量、K = 運動量、|A| = エネルギー、帽子の一生 = 量子半球を頂点(静止)から赤道(光速)へ、という読みは解釈。運動学:量子半球 Q、質量殻、帽子。作用:EH + YM(自己双対の変数)。力学:a/ℓ = cos η = 1/cosh ζ = m/E、ȧ = −sinh ζ -/
 alias XII_7_cap_modulus := CFT.SelfDual.cap_modulus
 
 /-- XII.8(ダンベル、完（連言）、旧:数値。「決して一致しない」は 2026-12-26 に訂正、`XII_8_headline` を見よ):テスト C(新しい数を出す)の結論:候補 α = 3π/(4n + 2) は、YM のエネルギーを障壁の頂上の値 K = 3π²/g² とおいた半古典の式。一様な YM のハミルトニアン p²/(4K) + K(1 − f²)² の固有値の条件としては、弱結合で準位が 2m + 1(井戸の振動数 2)になり、Ω の準位 n + ½ と決して一致しない(数値でも K = 5, 20, 80 で確認)。この切り詰めからは信頼できる新しい数は出ない(否定的)。運動学:一様なモード。作用:EH + YM(ミニ超空間)。力学:否定的:切り詰めに依存し、弱結合で解なし -/
@@ -1525,13 +1530,13 @@ alias XIII_3_eta_neck := CFT.Conformal.eta_neck
 /-- XIII.3(ダンベル、部品完、旧:完(外)):Einstein の ηη 成分を共形の枠で再現:首 Ω² + Ω′² = ℓ²/sin⁴u、帽子 3(Ω² + Ω̇²) = 3ℓ²、どちらも ℓ² = 4πG/g²。運動学:帽子と首。作用:EYM(共形変換の公式は外部)。力学:IX.11・IX.17 と一致 -/
 alias XIII_3_eta_cap := CFT.Conformal.eta_cap
 
-/-- XIII.4(ダンベル、数値、旧:完(外)):共形平坦(一つの Ω)のままでは跳びは消えない:静的な場合は数値、時間に依存する場合も W = r′ 型の時間対称な切り口では極値球面で r″ = Ω_ηη/Ω² ∈ {0, −1/ℓ}(二つの根)。運動学:共形の枠の時間対称な切り口。作用:EYM(トレースとハミルトン拘束)。力学:否定的(定理) -/
+/-- XIII.4(ダンベル、完（連言）の部品、旧:数値):共形平坦(一つの Ω)のままでは跳びは消えない:静的な場合は数値、時間に依存する場合も W = r′ 型の時間対称な切り口では極値球面で r″ = Ω_ηη/Ω² ∈ {0, −1/ℓ}(二つの根)。運動学:共形の枠の時間対称な切り口。作用:EYM(トレースとハミルトン拘束)。力学:否定的(定理) -/
 alias XIII_4_rr_hessian_char := CFT.RR.rr_hessian_char
 
-/-- XIII.4(ダンベル、数値、旧:完(外)):共形平坦(一つの Ω)のままでは跳びは消えない:静的な場合は数値、時間に依存する場合も W = r′ 型の時間対称な切り口では極値球面で r″ = Ω_ηη/Ω² ∈ {0, −1/ℓ}(二つの根)。運動学:共形の枠の時間対称な切り口。作用:EYM(トレースとハミルトン拘束)。力学:否定的(定理) -/
+/-- XIII.4(ダンベル、完（連言）の部品、旧:数値):共形平坦(一つの Ω)のままでは跳びは消えない:静的な場合は数値、時間に依存する場合も W = r′ 型の時間対称な切り口では極値球面で r″ = Ω_ηη/Ω² ∈ {0, −1/ℓ}(二つの根)。運動学:共形の枠の時間対称な切り口。作用:EYM(トレースとハミルトン拘束)。力学:否定的(定理) -/
 alias XIII_4_rr_two_roots := CFT.RR.rr_two_roots
 
-/-- XIII.4(ダンベル、数値、旧:完(外)):共形平坦(一つの Ω)のままでは跳びは消えない:静的な場合は数値、時間に依存する場合も W = r′ 型の時間対称な切り口では極値球面で r″ = Ω_ηη/Ω² ∈ {0, −1/ℓ}(二つの根)。運動学:共形の枠の時間対称な切り口。作用:EYM(トレースとハミルトン拘束)。力学:否定的(定理) -/
+/-- XIII.4(ダンベル、完（連言）の部品、旧:数値):共形平坦(一つの Ω)のままでは跳びは消えない:静的な場合は数値、時間に依存する場合も W = r′ 型の時間対称な切り口では極値球面で r″ = Ω_ηη/Ω² ∈ {0, −1/ℓ}(二つの根)。運動学:共形の枠の時間対称な切り口。作用:EYM(トレースとハミルトン拘束)。力学:否定的(定理) -/
 alias XIII_4_rr_conformal_two_values := CFT.RR.rr_conformal_two_values
 
 /-- XIII.4-G(ダンベル、完（単一）、旧:完):一般の W では二つの根は消える:極値球面で r″ = (W² − W⁴/2 − ℓ²W′²)/ℓ、W = 0 なら任意の r″ ≤ 0 が W′ で実現できる。離散的な跳びは W = r′(スピン接続型)に固有。運動学:極値球面の初期データ。作用:EYM(ハミルトン拘束)。力学:跳びの離散性は W = r′ による -/
@@ -1951,7 +1956,7 @@ alias XV_21_fer_zero_mode_cap := CFT.FER.fer_zero_mode_cap
 /-- XV.21(ダンベル、部（推論欠落）、旧:完(外)):Dirac 場(2)作用への追加と 2 次元への縮約:球対称な部分では、W に依存する質量 m = W/r をもつ 2 次元の Dirac 場になる(縮約の形は外部、規格化は要確認)。共形の枠で帽子は m = cot χ、首は m = 0。(−∂ + m)(∂ + m) = −∂² + m² − m′ で、m = cot χ のとき相方は −∂² − 1(自由):E² = k² − 1、k = 1 がゼロモード ψ = sin χ、k = 2 が ±√3(XV.20 の j = 1/2 と一致)。質量 W/r は赤道で符号を変えるので、ゼロモードは接合の球面に山をもつ(Jackiw–Rebbi 型)。首の上では定数。運動学:帽子・首。作用:Dirac + EYM(縮約)。力学:E² = k² − 1、ゼロモードは接合に局在 -/
 alias XV_21_fer_zero_mode_neck := CFT.FER.fer_zero_mode_neck
 
-/-- XV.22(ダンベル、部（推論欠落）、旧:完（単一）/完(外)):Dirac 場(3)首の上のゼロモードと指数:首では W = 0 で、ゲージ場は等スピンの一方向の単極子。等スピン 1/2 の成分は電荷 q = ±1/2 をもち、S² の上の最低の準位は j = q − 1/2 = 0、縮退度 2q = 1(指数 1、Atiyah–Singer、外部)。各成分が AdS₂ の上の質量のない 2 次元のフェルミオンを一つ与え、XV.21 の m = 0 と合う。運動学:首(AdS₂ × S²)。作用:Dirac + YM の背景。力学:指数 1、質量のない 2 次元のフェルミオン -/
+/-- XV.22(ダンベル、完（連言）の部品、旧:部（推論欠落）、旧:完（単一）/完(外)):Dirac 場(3)首の上のゼロモードと指数:首では W = 0 で、ゲージ場は等スピンの一方向の単極子。等スピン 1/2 の成分は電荷 q = ±1/2 をもち、S² の上の最低の準位は j = q − 1/2 = 0、縮退度 2q = 1(指数 1、Atiyah–Singer、外部)。各成分が AdS₂ の上の質量のない 2 次元のフェルミオンを一つ与え、XV.21 の m = 0 と合う。運動学:首(AdS₂ × S²)。作用:Dirac + YM の背景。力学:指数 1、質量のない 2 次元のフェルミオン -/
 alias XV_22_fer_monopole_index := CFT.FER.fer_monopole_index
 
 /-- XV.23(ダンベル、部品完、旧:完（単一）/完):Dirac 場(4)反作用を含む整合性:物質の源を A(r r_uv + r_u r_v + Ω/2 = A)、B(拘束 r_uu − ω_u r_u + B = 0)、D(ω_uv = −2r_uv/r − D)と置くと、保存則 r B_v + B r_v + A_u − ω_u A + r D r_u = 0 が成り立てば拘束は時間発展で保たれる。物質の中身によらない定理で、YM の源はこの保存則をみたす。フェルミオンの源が保存則をみたすことは運動方程式からの一般論(外部)で、成分での確認はしていない。運動学:球対称な EYM + 物質。作用:EH + 物質。力学:保存則があれば拘束は保たれる -/
@@ -2038,7 +2043,7 @@ alias XV_28_sc_temperature := CFT.SC.sc_temperature
 /-- XV.28(ダンベル、部（推論欠落）、旧:完(外)):熱力学(球対称):地平線の近くで r − r₊ = κρ²/2(κ = F′(r₊)/2)と置くと、ユークリッド化した計量 F dτ² + dr²/F は ρ²(κ dτ)² + dρ²。原点で滑らかである条件 κβ = 2π から β = 4π/F′、T = F′/(4π):温度の規則は幾何の条件になる(滑らかさを要請すること自体は外部の原理)。第二法則:見かけの地平線 r_v = 0 の上で、エネルギーの流入 B ≥ 0、r_uv < 0、r_u < 0 なら地平線に沿った半径の変化 (B/r_uv)r_u ≥ 0。第一法則と面積則は XV.17、第三法則(極限で T = 0)は首。運動学:地平線。作用:EH + 物質(球対称)。力学:温度は滑らかさの条件、面積は減らない -/
 alias XV_28_sc_second_law := CFT.SC.sc_second_law
 
-/-- XV.29(ダンベル、部品完、旧:完（単一）/完):球対称な理論の入口のモジュール CFT.SphericalTheory:作用、正準形式、量子の方程式、有名な方程式、Dirac 場、熱力学、ダンベルの形と接合に関するモジュールを一つにまとめて読み込む。三つの運動方程式を一つの定理に束ねた。運動学:球対称な EYM–Dirac の全体。作用:—。力学:一つの入口から読める -/
+/-- XV.29(ダンベル、完（連言）の部品、旧:完（単一）/完):球対称な理論の入口のモジュール CFT.SphericalTheory:作用、正準形式、量子の方程式、有名な方程式、Dirac 場、熱力学、ダンベルの形と接合に関するモジュールを一つにまとめて読み込む。三つの運動方程式を一つの定理に束ねた。運動学:球対称な EYM–Dirac の全体。作用:—。力学:一つの入口から読める -/
 alias XV_29_spherical_field_equations := CFT.Spherical.spherical_field_equations
 
 -- XV.10(ダンベル、未着手):量子重力の本体:YM の背景ではテンソルのモードがゲージ場のテンソルのモードと混ざる(非等方な応力)。その結合と、線形を超えた量子化。運動学:一般の計量。作用:EH + YM。力学:—(Lean の定理なし:外部定理の引用または未着手)
@@ -2550,13 +2555,13 @@ alias XV_9_I_xv9i_inversion_action := CFT.XV9KIXV23XV29Assembly.xv9i_inversion_a
 /-- XV.23(完（連言）):代表定理 `CFT.XV9KIXV23XV29Assembly.xv23_conservation_constraint_propagation`。留保:源の同定と保存則は型に明示 -/
 alias XV_23_xv23_conservation_constraint_propagation := CFT.XV9KIXV23XV29Assembly.xv23_conservation_constraint_propagation
 
-/-- XV.29(部品完):代表定理 `CFT.XV9KIXV23XV29Assembly.xv29_spherical_theory_entry`。留保:各部門の代表式まで -/
+/-- XV.29(完（連言）の部品):代表定理 `CFT.XV9KIXV23XV29Assembly.xv29_spherical_theory_entry`。留保:各部門の代表式まで -/
 alias XV_29_xv29_spherical_theory_entry := CFT.XV9KIXV23XV29Assembly.xv29_spherical_theory_entry
 
 /-- VII.6(完（連言）):代表定理 `CFT.OddIndexMonopole.vii6_odd_dirac_index_zero`。留保:幾何学的 Dirac 作用素の有限次元模型への同定は型に明示 -/
 alias VII_6_vii6_odd_dirac_index_zero := CFT.OddIndexMonopole.vii6_odd_dirac_index_zero
 
-/-- XV.22(部（推論欠落）):代表定理 `CFT.OddIndexMonopole.xv22_neck_monopole_zero_mode_index`。留保:S² Dirac の還元と指数の同定は型に明示 -/
+/-- XV.22(完（連言）の部品):代表定理 `CFT.OddIndexMonopole.xv22_neck_monopole_zero_mode_index`。留保:S² Dirac の還元と指数の同定は型に明示 -/
 alias XV_22_xv22_neck_monopole_zero_mode_index := CFT.OddIndexMonopole.xv22_neck_monopole_zero_mode_index
 
 /-- X.10(部（推論欠落）):代表定理 `CFT.Ellipsoid54.ellipsoid54_decomposition`。留保:群作用のもとでの既約性と部分群の同定は含めない -/
@@ -2577,7 +2582,7 @@ alias II_4_ii4_headline_assembly := CFT.StrongClaimRange.ii4_headline_assembly
 /-- X.11-W(部（推論欠落）):代表定理 `CFT.NumericCertification.headline_cap_testfield_spectrum`。留保:Gegenbauer モードへの分解の完全性は含めない -/
 alias X_11_W_headline_cap_testfield_spectrum := CFT.NumericCertification.headline_cap_testfield_spectrum
 
-/-- XI.1(部（推論欠落）):代表定理 `CFT.NumericCertification.headline_neck_instability_timescale`。留保:min–max による Rayleigh 商は型に明示 -/
+/-- XI.1(完（連言）の部品):代表定理 `CFT.NumericCertification.headline_neck_instability_timescale`。留保:min–max による Rayleigh 商は型に明示 -/
 alias XI_1_headline_neck_instability_timescale := CFT.NumericCertification.headline_neck_instability_timescale
 
 /-- XII.8(完（連言）の部品):代表定理 `CFT.NumericCertification.headline_weak_coupling_no_coincidence`。留保:有限 K での厳密固有値は含めない -/
@@ -2598,7 +2603,7 @@ alias X_4_closed_mass_assembly := CFT.ClosedMassInversionEntry.x4_closed_mass_as
 /-- XV.9-I(完（連言）):代表定理 `CFT.ClosedMassInversionEntry.xv9i_inversion_exact_range`。修正した主張の形であり、字面の「W ≠ 0 では成り立たず」は W = √2、Ẇ = 0 で成り立たない -/
 alias XV_9_I_inversion_exact_range := CFT.ClosedMassInversionEntry.xv9i_inversion_exact_range
 
-/-- XV.29(部品完):代表定理 `CFT.ClosedMassInversionEntry.xv29_spherical_entry_assembly`。留保:入口モジュールの構成そのものは含めない -/
+/-- XV.29(完（連言）の部品):代表定理 `CFT.ClosedMassInversionEntry.xv29_spherical_entry_assembly`。留保:入口モジュールの構成そのものは含めない -/
 alias XV_29_spherical_entry_assembly := CFT.ClosedMassInversionEntry.xv29_spherical_entry_assembly
 
 /-- VII.8(🔒):楕円体変形の可換子 `CFT.BlockOrthogonal.orth_centralizer_eq`。留保:SO(6) ≅ SU(4) 等の同定は含めない -/
@@ -2613,7 +2618,7 @@ alias X_7_wedge_both_directions_trapped := CFT.NumericWedgeWeylJump.wedge_both_d
 /-- X.11-D(数値):解析的核 `CFT.NumericWedgeWeylJump.weyl_growth_ratio`。留保:分子の下界は型に明示 -/
 alias X_11_D_weyl_growth_ratio := CFT.NumericWedgeWeylJump.weyl_growth_ratio
 
-/-- XIII.4(数値):解析的核 `CFT.NumericWedgeWeylJump.xiii4_no_continuous_jump`。留保:静的な場合は含めない -/
+/-- XIII.4(完（連言）の部品):解析的核 `CFT.NumericWedgeWeylJump.xiii4_no_continuous_jump`。留保:静的な場合は含めない -/
 alias XIII_4_no_continuous_jump := CFT.NumericWedgeWeylJump.xiii4_no_continuous_jump
 
 /-- IX.31(完（連言）の部品):Riccati 型不等式からの焦点 `CFT.RiccatiFocusing.raychaudhuri_focusing`。留保:Raychaudhuri 式の幾何的導出と NEC からの Ricci 項の非負性は含めない -/
@@ -2667,7 +2672,7 @@ alias IX_10_spherical_reduction_derivation := CFT.SphericalReductionDerivation.s
 /-- IX.0(🔒):第一変分の対応 `CFT.SphericalReductionDerivation.first_variation_boundary_iff_el_reduced`。留保:変分の豊富さは仮定として明示 -/
 alias IX_0_first_variation_reduced := CFT.SphericalReductionDerivation.first_variation_boundary_iff_el_reduced
 
-/-- XV.22(部（推論欠落）):球面 Dirac 還元の組立て `CFT.DiracSphereReduction.sphere_reduction_headline`。留保:球面上の Dirac 作用素そのものとの同定は型に明示 -/
+/-- XV.22(完（連言）の部品):球面 Dirac 還元の組立て `CFT.DiracSphereReduction.sphere_reduction_headline`。留保:球面上の Dirac 作用素そのものとの同定は型に明示 -/
 alias XV_22_sphere_reduction_headline := CFT.DiracSphereReduction.sphere_reduction_headline
 
 /-- VII.7(🔒):磁気電荷の量子化 `CFT.DiracSphereReduction.dirac_charge_quantization`。留保:S² Dirac 還元の同定は含めない -/
@@ -2759,5 +2764,20 @@ alias VII_4_local_min := CFT.EllipsoidSphere.vii4_local_min
 
 /-- II.5(完（連言）):第二段階の両立条件と係数行列の階数 `CFT.Cartan.Jet.ii5_headline`。一般の点は、B = 0 の実の点での開かつ稠密の意味 -/
 alias II_5_headline := CFT.Cartan.Jet.ii5_headline
+
+/-- XI.1(完（連言）):首の増えるモードの存在と速さ `CFT.NeckGrowth.xi1_headline`。接合で W のゆらぎが 0 という条件はモードの選び方 -/
+alias XI_1_headline := CFT.NeckGrowth.xi1_headline
+
+/-- XII.7(完（連言）):帽子の自己双対接続と質量殻・量子半球 `CFT.SelfDualShell.xii7_full`。物理の同一視は主張しない -/
+alias XII_7_headline := CFT.SelfDualShell.xii7_full
+
+/-- XIII.4(完（連言）):共形平坦のままでは極値球面の r″ は変わらない `CFT.ConformalEinstein.xiii4_headline` -/
+alias XIII_4_headline := CFT.ConformalEinstein.xiii4_headline
+
+/-- XV.22(完（連言）):首の上のゼロモードと指数 `CFT.NeckDirac.xv22_headline`。指数は L² のゼロモードの次元の差 -/
+alias XV_22_headline := CFT.NeckDirac.xv22_headline
+
+/-- XV.29(完（連言）):球対称な理論の各部門の束ね `CFT.Spherical.spherical_theory_entry`。仮定と範囲は各定理のもの -/
+alias XV_29_headline := CFT.Spherical.spherical_theory_entry
 
 end CFT.Index
