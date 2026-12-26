@@ -525,6 +525,7 @@ import CFT.Quantum.MagneticCanonicalWeights
 import CFT.Quantum.MagneticChargeThermo
 import CFT.Quantum.MagneticPhaseSelection
 import CFT.Quantum.MeasureCut
+import CFT.Quantum.MeasureLimit
 import CFT.Quantum.MeasureSymbol
 import CFT.Quantum.MeronAction
 import CFT.Quantum.MeronFields
@@ -9379,6 +9380,13 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Semiclassical.dens_cut
 #print axioms CFT.Semiclassical.Hm_meas
 #print axioms CFT.Semiclassical.Hm_mass
+#print axioms CFT.Semiclassical.io_open
+#print axioms CFT.Semiclassical.io_range
+#print axioms CFT.Semiclassical.SeqL.small
+#print axioms CFT.Semiclassical.SeqL.mass
+#print axioms CFT.Semiclassical.SeqL.locbdd
+#print axioms CFT.Semiclassical.Hm_int
+#print axioms CFT.Semiclassical.SeqL.near
 #print axioms CFT.Semiclassical.qs_cpt
 #print axioms CFT.Semiclassical.qs_sub
 #print axioms CFT.Semiclassical.qs_zero

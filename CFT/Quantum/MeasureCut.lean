@@ -68,6 +68,7 @@ theorem cutF_NF (h : Cut O K θ δ) (hO : IsOpen O) {Ψ : E → ℂ} (hΨ : Cont
 noncomputable def ext0 (O : Set E) (Ψ : E → ℂ) : E → ℂ := O.indicator Ψ
 
 theorem ext0_meas (hO : IsOpen O) {Ψ : E → ℂ} (hΨ : ContinuousOn Ψ O) : StronglyMeasurable (ext0 O Ψ) := by
+  classical
   have e : ext0 O Ψ = O.piecewise Ψ fun _ => 0 := by unfold ext0; rw [piecewise_eq_indicator]
   rw [e]
   exact (hΨ.measurable_piecewise continuousOn_const hO.measurableSet).stronglyMeasurable
