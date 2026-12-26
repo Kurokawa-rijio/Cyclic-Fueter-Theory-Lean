@@ -62,7 +62,8 @@ theorem SeqL.mass (h : SeqL μ O ε Ψ) (hO : IsOpen O) (hg : Wd μ g) (hK : IsC
 theorem SeqL.locbdd (h : SeqL μ O ε Ψ) (hO : IsOpen O) (hg : Wd μ g) : LocBdd (hk μ g O ε Ψ) := fun A hA => by
   have hK : IsCompact ((fun x : ↥O × Vn E => x.1.1) '' A) := hA.image (continuous_subtype_val.comp continuous_fst)
   obtain ⟨B, hB⟩ := h.mass (g := g) hO hg hK (by rintro _ ⟨x, -, rfl⟩; exact x.1.2)
-  exact ⟨B, hB.mono fun k hk => (measure_mono fun x hx => ⟨⟨x, hx, rfl⟩, mem_univ _⟩).trans hk.2⟩
+  have su : A ⊆ Kx O ((fun x : ↥O × Vn E => x.1.1) '' A) := fun x hx => ⟨⟨x, hx, rfl⟩, mem_univ _⟩
+  exact ⟨B, hB.mono fun k hk => (measure_mono su).trans hk.2⟩
 
 /-- 補題（中）：Hm での積分 -/
 theorem Hm_int (hg : Wd μ g) (hO : IsOpen O) {Φ : E → ℂ} (hΦ : ContinuousOn Φ O) {e : ℝ} (he : 0 < e) {f : E × Vn E → ℂ} (i : Integrable f (Hm μ g O e Φ)) :

@@ -161,7 +161,8 @@ theorem semiclassical_measure (h : SeqL μ O ε Ψ) (hO : IsOpen O) {m : (E × E
     ext x
     exact ⟨fun hx => hx.1 x.1.2, fun hx => hx.elim⟩
   · rw [me.map_apply]
-    exact (measure_mono fun x hx => ⟨hx.1, mem_univ _⟩).trans_lt (h1 K hK hKO)
+    have su : js O ⁻¹' (K ×ˢ univ) ⊆ Kx O K := fun x hx => ⟨hx.1, mem_univ _⟩
+    exact (measure_mono su).trans_lt (h1 K hK hKO)
   · obtain ⟨i, e⟩ := h2 b hb
     have c : ∀ x : ↥O × Vn E, bT μ b x.1.1 x.2 = hat μ b (js O x).1 (js O x).2 := fun x => bT_hat b _ _
     simp only [c] at i e
