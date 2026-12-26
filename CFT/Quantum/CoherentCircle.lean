@@ -46,20 +46,40 @@ noncomputable def ci (ε r ν x : ℝ) : ℂ := ∫ η in (-Real.pi)..Real.pi, c
 noncomputable def ci1 (ε r ν x : ℝ) : ℂ := ∫ η in (-Real.pi)..Real.pi, ck1 ε (zc r η) x * ph ν η
 noncomputable def ci2 (ε r ν x : ℝ) : ℂ := ∫ η in (-Real.pi)..Real.pi, ck2 ε (zc r η) x * ph ν η
 
-theorem cont0 (ε r ν : ℝ) : Continuous (Function.uncurry fun x η : ℝ => ck ε (zc r η) x * ph ν η) :=
-  ((ck_cont ε).comp (((zc_cont r).comp continuous_snd).prod_mk continuous_fst)).mul ((ph_cont ν).comp continuous_snd)
+theorem zc_pi (r : ℝ) : zc r Real.pi = -r ∧ zc r (-Real.pi) = -r := by
+  unfold zc
+  constructor
+  · rw [exp_neg, exp_pi_mul_I]; simp
+  · rw [ofReal_neg, neg_mul, neg_neg, exp_pi_mul_I, mul_neg, mul_one]
+
+theorem ph_pi (ν : ℝ) : ph ν Real.pi - ph ν (-Real.pi) = 2 * I * Real.sin (Real.pi * ν) := by
+  have e1 : ph ν Real.pi = cexp ((Real.pi * ν : ℝ) * I) := by unfold ph; congr 1; push_cast; ring
+  have e2 : ph ν (-Real.pi) = cexp (-((Real.pi * ν : ℝ) : ℂ) * I) := by unfold ph; congr 1; push_cast; ring
+  have h := two_sin ((Real.pi * ν : ℝ) : ℂ)
+  rw [e1, e2, ofReal_sin]
+  linear_combination -I * h + (cexp ((Real.pi * ν : ℝ) * I) - cexp (-((Real.pi * ν : ℝ) : ℂ) * I)) * I_mul_I
+
+theorem hz_cont (r : ℝ) : Continuous fun p : ℝ × ℝ => zc r p.2 := (zc_cont r).comp continuous_snd
+theorem hk_cont (ε r : ℝ) : Continuous fun p : ℝ × ℝ => ck ε (zc r p.2) p.1 := (ck_cont ε).comp ((hz_cont r).prod_mk continuous_fst)
+theorem hp_cont (ν : ℝ) : Continuous fun p : ℝ × ℝ => ph ν p.2 := (ph_cont ν).comp continuous_snd
+theorem hx_cont : Continuous fun p : ℝ × ℝ => (p.1 : ℂ) := continuous_ofReal.comp continuous_fst
+
+attribute [local irreducible] ck ph zc
+
+theorem cont0 (ε r ν : ℝ) : Continuous (Function.uncurry fun x η : ℝ => ck ε (zc r η) x * ph ν η) := by
+  show Continuous fun p : ℝ × ℝ => ck ε (zc r p.2) p.1 * ph ν p.2
+  exact (hk_cont ε r).mul (hp_cont ν)
+
+theorem lin_cont (ε r : ℝ) : Continuous fun p : ℝ × ℝ => (2 * zc r p.2 - (p.1 : ℂ)) / (ε : ℂ) :=
+  ((continuous_const.mul (hz_cont r)).sub hx_cont).div_const _
 
 theorem cont1 (ε r ν : ℝ) : Continuous (Function.uncurry fun x η : ℝ => ck1 ε (zc r η) x * ph ν η) := by
-  have hz : Continuous fun p : ℝ × ℝ => zc r p.2 := (zc_cont r).comp continuous_snd
-  have hk : Continuous fun p : ℝ × ℝ => ck ε (zc r p.2) p.1 := (ck_cont ε).comp (hz.prod_mk continuous_fst)
-  have hx : Continuous fun p : ℝ × ℝ => (p.1 : ℂ) := continuous_ofReal.comp continuous_fst
-  exact ((((continuous_const.mul hz).sub hx).div_const _).mul hk).mul ((ph_cont ν).comp continuous_snd)
+  show Continuous fun p : ℝ × ℝ => (2 * zc r p.2 - (p.1 : ℂ)) / (ε : ℂ) * ck ε (zc r p.2) p.1 * ph ν p.2
+  exact ((lin_cont ε r).mul (hk_cont ε r)).mul (hp_cont ν)
 
 theorem cont2 (ε r ν : ℝ) : Continuous (Function.uncurry fun x η : ℝ => ck2 ε (zc r η) x * ph ν η) := by
-  have hz : Continuous fun p : ℝ × ℝ => zc r p.2 := (zc_cont r).comp continuous_snd
-  have hk : Continuous fun p : ℝ × ℝ => ck ε (zc r p.2) p.1 := (ck_cont ε).comp (hz.prod_mk continuous_fst)
-  have hx : Continuous fun p : ℝ × ℝ => (p.1 : ℂ) := continuous_ofReal.comp continuous_fst
-  exact (((((continuous_const.mul hz).sub hx).div_const _).pow 2).sub continuous_const |>.mul hk).mul ((ph_cont ν).comp continuous_snd)
+  show Continuous fun p : ℝ × ℝ => (((2 * zc r p.2 - (p.1 : ℂ)) / (ε : ℂ)) ^ 2 - 1 / (ε : ℂ)) * ck ε (zc r p.2) p.1 * ph ν p.2
+  exact ((((lin_cont ε r).pow 2).sub continuous_const).mul (hk_cont ε r)).mul (hp_cont ν)
 
 theorem ci_deriv (hε : ε ≠ 0) (x : ℝ) : HasDerivAt (ci ε r ν) (ci1 ε r ν x) x :=
   param_deriv (fun x η => (ck_deriv hε (zc r η) x).mul_const _) (cont0 ε r ν) (cont1 ε r ν) x
@@ -67,27 +87,15 @@ theorem ci_deriv (hε : ε ≠ 0) (x : ℝ) : HasDerivAt (ci ε r ν) (ci1 ε r 
 theorem ci1_deriv (hε : ε ≠ 0) (x : ℝ) : HasDerivAt (ci1 ε r ν) (ci2 ε r ν x) x :=
   param_deriv (fun x η => (ck1_deriv hε (zc r η) x).mul_const _) (cont1 ε r ν) (cont2 ε r ν) x
 
-theorem zc_pi (r : ℝ) : zc r Real.pi = -r ∧ zc r (-Real.pi) = -r := by
-  unfold zc
-  constructor
-  · rw [exp_neg, exp_pi_mul_I]; simp
-  · push_cast; rw [neg_mul, neg_neg, exp_pi_mul_I]; simp
-
-theorem ph_pi (ν : ℝ) : ph ν Real.pi - ph ν (-Real.pi) = 2 * I * Real.sin (Real.pi * ν) := by
-  have e1 : ph ν Real.pi = cexp ((Real.pi * ν : ℝ) * I) := by unfold ph; congr 1; push_cast; ring
-  have e2 : ph ν (-Real.pi) = cexp (-((Real.pi * ν : ℝ) : ℂ) * I) := by unfold ph; congr 1; push_cast; ring
-  rw [e1, e2, ofReal_sin, Complex.sin]
-  have hI : I * I = -1 := I_mul_I
-  field_simp
-  linear_combination (cexp (-(((Real.pi * ν : ℝ) : ℂ) * I)) - cexp (((Real.pi * ν : ℝ) : ℂ) * I)) * hI
-
 /-- 定理（中・主）：(h_x − (2ν + 1)ε)c = −4ε sin(πν)a(−r; x) -/
 theorem circle_eq (hε : ε ≠ 0) (x : ℝ) :
     -(ε : ℂ) ^ 2 * ci2 ε r ν x + ((x : ℂ) ^ 2 - (2 * ν + 1) * ε) * ci ε r ν x = -4 * ε * Real.sin (Real.pi * ν) * ck ε (-r) x := by
   have hε' : (ε : ℂ) ≠ 0 := ofReal_ne_zero.mpr hε
   have hd : ∀ η : ℝ, HasDerivAt (fun η => ck ε (zc r η) x * ph ν η)
       ((2 * x - 2 * zc r η) * (-I * zc r η) / ε * ck ε (zc r η) x * ph ν η + ck ε (zc r η) x * (ν * I * ph ν η)) η :=
-    fun η => (ck_curve (zc_deriv r η) x).mul (ph_deriv ν η)
+    fun η => by
+      have h1 := ck_curve (ε := ε) (zc_deriv r η) x
+      exact h1.mul (ph_deriv ν η)
   have hc : Continuous fun η : ℝ => (2 * x - 2 * zc r η) * (-I * zc r η) / ε * ck ε (zc r η) x * ph ν η + ck ε (zc r η) x * (ν * I * ph ν η) := by
     have hz := zc_cont r
     have hk : Continuous fun η : ℝ => ck ε (zc r η) x := (ck_cont ε).comp (hz.prod_mk continuous_const)
