@@ -387,6 +387,7 @@ import CFT.Quantum.DiracZeroModeAmplitude
 import CFT.Quantum.DyonNeckAttractor
 import CFT.Quantum.DyonYangMills
 import CFT.Quantum.EffectiveCouplingMatching
+import CFT.Quantum.EigenSystem
 import CFT.Quantum.EllipsoidArea
 import CFT.Quantum.EllipsoidCliffordAlgebra
 import CFT.Quantum.EllipsoidCliffordExistence
@@ -7297,6 +7298,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.EffectiveCouplingMatching.betaTilde_candidate_drifts
 #print axioms CFT.EffectiveCouplingMatching.betaTilde_shift_iff
 #print axioms CFT.EffectiveCouplingMatching.matching_assembly
+#print axioms CFT.ModEnergy.eig_exists
+#print axioms CFT.ModEnergy.Eig.cont
+#print axioms CFT.ModEnergy.Eig.co_eq
+#print axioms CFT.ModEnergy.Eig.tail
 #print axioms CFT.EllipsoidSphere.prod_mt
 #print axioms CFT.EllipsoidSphere.area_expand
 #print axioms CFT.EllipsoidDirac.eq_of_two
