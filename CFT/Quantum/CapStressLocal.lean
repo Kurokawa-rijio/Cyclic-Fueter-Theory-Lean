@@ -54,7 +54,7 @@ theorem conserved_at (α β : ℝ) (h : HasDerivAt a (a1 t) t) (h1 : HasDerivAt 
       (-(a1 t / a t) * (4 * rhoC α β (a t) (a1 t) (a2 t) (a3 t) + TC α β (a t) (a1 t) (a2 t) (a3 t) a4)) t := by
   have k := (((X2_at h h1 h0).const_mul α).div_const (960 * π ^ 2)).add (((rhoB_at h h1 h2 h3 h0).const_mul β).div_const (2880 * π ^ 2))
   refine k.congr_deriv ?_
-  unfold rhoC TC
+  unfold rhoC ConformalTrace.TC
   ring
 
 /-- 定理（重・主）：V.7 の (2) の、時刻 t だけの仮定の形。a が t の近くで 0 でなければ、密度の和は保存則をみたし、
