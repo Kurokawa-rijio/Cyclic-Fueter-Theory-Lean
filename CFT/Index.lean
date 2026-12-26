@@ -250,6 +250,11 @@ import CFT.Quantum.SelfDualMassShell
 import CFT.Quantum.ConformalFlatHeadline
 import CFT.Quantum.NeckReductionHeadline
 import CFT.Spherical.SphericalTheoryEntry
+import CFT.Cartan.CodazziGeneralSolution
+import CFT.Unification.XTenHeadline
+import CFT.Unification.EllipsoidHeadline
+import CFT.Quantum.CapTestField
+import CFT.Geometry.NeckActionHeadline
 
 namespace CFT.Index
 
@@ -381,7 +386,7 @@ alias II_3_flat_global := CFT.FixGeo.flat_global
 /-- II.3(ダンベル、完（連言）、旧:部（推論欠落）):大域的分類:球対称な断面は S³(ℓ) の一部・平坦・首(半径 ℓ)の三つだけ(一般の場合は CIS Theorem B)。運動学:球対称な空間の断面 ds² + r(s)²dΩ²。作用:ハミルトン拘束(II.2 の三つの相)。力学:S³ 相は r = r(0)cos(s/ℓ) + ℓr′(0)sin(s/ℓ)(振幅 ℓ、極で滑らか)、平坦相は直線、首は r = ℓ -/
 alias II_3_phase_neck := CFT.EYM.phase_neck
 
-/-- II.4(運動学、部（主張が強い）、2026-12-16 突き合わせで再判定、旧:完):Codazzi 一般解、構造式、第一段階の両立条件。運動学:Cartan 幾何。作用:—。力学:— -/
+/-- II.4(運動学、完（連言）の部品、旧:部（主張が強い）、2026-12-16 突き合わせで再判定、旧:完):Codazzi 一般解、構造式、第一段階の両立条件。運動学:Cartan 幾何。作用:—。力学:— -/
 alias II_4_codazzi_to_flow := CFT.Diagonal.codazzi_to_flow
 
 /-- II.5(運動学、完（連言）、旧:🔒):部品。見出しは `II_5_headline` -/
@@ -1102,7 +1107,7 @@ alias X_9_static_clock := CFT.BridgeClock.static_clock
 /-- X.9(ダンベル、部品完、旧:完):共通の時計:初期の断面からのガウス正規時間(帽子 τ_c = ℓ sin η、首 t)。帽子の崩壊 ℓ と首の焦点 πℓ/2 は別の出来事。運動学:首の AdS₂ の埋め込み(同期・静的の座標)、帽子 a = ℓ cos η。作用:EYM(帽子と首の解)。力学:g_tt = −1、sin τ = sin(t/ℓ) sin u、首の中心の静的な時計 = ガウス時間 -/
 alias X_9_neck_centre_clock := CFT.BridgeClock.neck_centre_clock
 
-/-- X.10(ダンベル、部（推論欠落）、旧:完（単一）/完(外)):随伴 Higgs の出どころ(候補の同定):S⁹ の楕円体の変形は SO(10) の対称トレースレス表現 54 にあたり、Pati–Salam の部分群のもとで 54 = (1,1) + (3,3) + (1,20′) + (4,6)。(3,3) = 1 + 3 + 5 は対角の SU(2) の随伴 3 を含む。随伴 Higgs は内部空間の形の揺らぎの中にある(表現の分解は外部、Lean は次元の数え方)。運動学:内部空間 S⁹ の形の揺らぎ。作用:—。力学:随伴 3 は 54 の中にある -/
+/-- X.10(ダンベル、完（連言）の部品、旧:部（推論欠落）、旧:完（単一）/完(外)):随伴 Higgs の出どころ(候補の同定):S⁹ の楕円体の変形は SO(10) の対称トレースレス表現 54 にあたり、Pati–Salam の部分群のもとで 54 = (1,1) + (3,3) + (1,20′) + (4,6)。(3,3) = 1 + 3 + 5 は対角の SU(2) の随伴 3 を含む。随伴 Higgs は内部空間の形の揺らぎの中にある(この定理は次元の数え方だけ。分解と既約性は `CFT.OrthLie.x10_headline`)。運動学:内部空間 S⁹ の形の揺らぎ。作用:—。力学:随伴 3 は 54 の中にある -/
 alias X_10_ol_rep_count := CFT.OL.ol_rep_count
 
 /-- X.10-B(完（連言）):形の揺らぎの二次の項の部品。見出しを述べる定理は `CFT.SphereVar.x10b_curvature_headline`・`x10b_curvature_S9` -/
@@ -1120,7 +1125,7 @@ alias X_10B_os_shape_S9 := CFT.OS.os_shape_S9
 /-- X.10-B(完（連言）):形の揺らぎの二次の項の部品。見出しを述べる定理は `CFT.SphereVar.x10b_curvature_headline`・`x10b_curvature_S9` -/
 alias X_10B_id_yamabe_k0 := CFT.ID.id_yamabe_k0
 
-/-- X.10-C(ダンベル、数値、旧:完):曲率だけでは方向も真空も選ばれない(数値、numerics/EllipsoidCurvature.py):S⁹ の楕円体(k 本と 10 − k 本の軸)の、体積で規格化した全スカラー曲率は E/E₀ = 1 + 0.14259 tr φ² − 0.02037 tr φ³ + …。二次の係数は k = 1,…,9 のすべてで一致(54 の縮退を確認)、三次の係数も一致(三次の不変量は一つ)。調べた範囲(|ε| ≤ 3)で丸い球のほかに停留点はなく、E は両側で増える。三次の項が最も効くのは k = 1、9 で、Pati–Salam(6 + 4)は曲率だけでは選ばれない。運動学:内部空間 S⁹。作用:EH(内部空間の曲率)。力学:丸い球だけが停留点 -/
+/-- X.10-C(ダンベル、完（連言）の部品、旧:数値、旧:完):曲率だけでは方向も真空も選ばれない(数値、numerics/EllipsoidCurvature.py):S⁹ の楕円体(k 本と 10 − k 本の軸)の、体積で規格化した全スカラー曲率は E/E₀ = 1 + 0.14259 tr φ² − 0.02037 tr φ³ + …。二次の係数は k = 1,…,9 のすべてで一致(54 の縮退を確認)、三次の係数も一致(三次の不変量は一つ)。調べた範囲(|ε| ≤ 3)で丸い球のほかに停留点はなく、E は両側で増える。三次の項が最も効くのは k = 1、9 で、Pati–Salam(6 + 4)は曲率だけでは選ばれない。運動学:内部空間 S⁹。作用:EH(内部空間の曲率)。力学:丸い球だけが停留点 -/
 alias X_10C_os_yamabe_factor := CFT.OS.os_yamabe_factor
 
 -- X.10-D(ダンベル、未着手):フラックス(ゲージ場)と 4 次元の重力との混合を含む還元で、形の揺らぎの質量の符号と XI.4 のポテンシャルが出るか。運動学:内部空間 S⁹ と首。作用:—。力学:—(Lean の定理なし:外部定理の引用または未着手)
@@ -1143,13 +1148,13 @@ alias X_11_oq_osc_solution := CFT.OQ.oq_osc_solution
 /-- X.11(ダンベル、部（推論欠落）、旧:完):帽子の線形摂動(共形平坦・球対称・磁気的な部分):三つの共形 Killing の摂動が解、η 方向の可積分性から L[f] = 0、χ 方向は f_χ/sin χ が定数、η 方向は q″ = −q と p″ = −4p の一意性、振幅の変化 cos η は除かれる。摂動はすべてゲージ(GRG 投稿論文の定理 1)。運動学:帽子。作用:EYM(線形化)。力学:共形平坦な摂動はすべてゲージ -/
 alias X_11_oq_fc_over_sin := CFT.OQ.oq_fc_over_sin
 
-/-- X.11-W(ダンベル、数値、旧:完):帽子の上の YM の試験場(磁気的な実の W、背景の計量は固定):δW = sin²χ·C_n^{(2)}(cos χ)·g(η) で g″ = −(n² + 4n + 1)g。すべて振動し、n = 0(振動数 1)は共形 Killing のゲージモード。帽子の上のポテンシャルは真空の上のもの + 3 なので ω² = (n + 2)² − 3。数値でも n = 0, 1, 2 を確認。運動学:帽子(静的宇宙の上の W)。作用:YM(線形化)。力学:ω² = (n + 2)² − 3 > 0:この ansatz の中に不安定なモードはない -/
+/-- X.11-W(ダンベル、完（連言）の部品、旧:数値、旧:完):帽子の上の YM の試験場(磁気的な実の W、背景の計量は固定):δW = sin²χ·C_n^{(2)}(cos χ)·g(η) で g″ = −(n² + 4n + 1)g。すべて振動し、n = 0(振動数 1)は共形 Killing のゲージモード。帽子の上のポテンシャルは真空の上のもの + 3 なので ω² = (n + 2)² − 3。数値でも n = 0, 1, 2 を確認。運動学:帽子(静的宇宙の上の W)。作用:YM(線形化)。力学:ω² = (n + 2)² − 3 > 0:この ansatz の中に不安定なモードはない -/
 alias X_11W_oq_testfield := CFT.OQ.oq_testfield
 
-/-- X.11-W(ダンベル、数値、旧:完):帽子の上の YM の試験場(磁気的な実の W、背景の計量は固定):δW = sin²χ·C_n^{(2)}(cos χ)·g(η) で g″ = −(n² + 4n + 1)g。すべて振動し、n = 0(振動数 1)は共形 Killing のゲージモード。帽子の上のポテンシャルは真空の上のもの + 3 なので ω² = (n + 2)² − 3。数値でも n = 0, 1, 2 を確認。運動学:帽子(静的宇宙の上の W)。作用:YM(線形化)。力学:ω² = (n + 2)² − 3 > 0:この ansatz の中に不安定なモードはない -/
+/-- X.11-W(ダンベル、完（連言）の部品、旧:数値、旧:完):帽子の上の YM の試験場(磁気的な実の W、背景の計量は固定):δW = sin²χ·C_n^{(2)}(cos χ)·g(η) で g″ = −(n² + 4n + 1)g。すべて振動し、n = 0(振動数 1)は共形 Killing のゲージモード。帽子の上のポテンシャルは真空の上のもの + 3 なので ω² = (n + 2)² − 3。数値でも n = 0, 1, 2 を確認。運動学:帽子(静的宇宙の上の W)。作用:YM(線形化)。力学:ω² = (n + 2)² − 3 > 0:この ansatz の中に不安定なモードはない -/
 alias X_11W_oq_spectrum := CFT.OQ.oq_spectrum
 
-/-- X.11-W(ダンベル、数値、旧:完):帽子の上の YM の試験場(磁気的な実の W、背景の計量は固定):δW = sin²χ·C_n^{(2)}(cos χ)·g(η) で g″ = −(n² + 4n + 1)g。すべて振動し、n = 0(振動数 1)は共形 Killing のゲージモード。帽子の上のポテンシャルは真空の上のもの + 3 なので ω² = (n + 2)² − 3。数値でも n = 0, 1, 2 を確認。運動学:帽子(静的宇宙の上の W)。作用:YM(線形化)。力学:ω² = (n + 2)² − 3 > 0:この ansatz の中に不安定なモードはない -/
+/-- X.11-W(ダンベル、完（連言）の部品、旧:数値、旧:完):帽子の上の YM の試験場(磁気的な実の W、背景の計量は固定):δW = sin²χ·C_n^{(2)}(cos χ)·g(η) で g″ = −(n² + 4n + 1)g。すべて振動し、n = 0(振動数 1)は共形 Killing のゲージモード。帽子の上のポテンシャルは真空の上のもの + 3 なので ω² = (n + 2)² − 3。数値でも n = 0, 1, 2 を確認。運動学:帽子(静的宇宙の上の W)。作用:YM(線形化)。力学:ω² = (n + 2)² − 3 > 0:この ansatz の中に不安定なモードはない -/
 alias X_11W_oq_potential_shift := CFT.OQ.oq_potential_shift
 
 /-- X.11-B(ダンベル、部品完、旧:完):一様な YM の方向(スファレロンの方向、磁気的な実の W の ansatz の外):一様等方な部分は Ω(η) と f(η)。f″ = 2f(1 − f²) で f′² + (1 − f²)² は保存、帽子は障壁の頂上 f = 0 にあり δf″ = 2δf(不安定、成長率 √2、帽子の寿命のあいだに e^{√2π} ≈ 85 倍)。一方 Ω″ = −Ω は f によらず、Ω′² + Ω² は保存:場は不安定でも幾何は Tolman 宇宙のまま。運動学:帽子(一様等方な部分)。作用:EYM。力学:場は不安定、幾何は不変 -/
@@ -1608,7 +1613,7 @@ alias XIII_4D_ds2_saturated := CFT.DS.ds2_saturated
 /-- XIII.4-D(ダンベル、部品完、旧:完):W = r′ は仮定ではなく等号の場合:時間対称な切り口で、拘束は質量の形 m′ = r′ℓ²(W′² + (1 − W²)²/(2r²)) に書ける。共形平坦(2mr = ℓ²(1 − W²)²)と合わせると平方の完成ができて、W² ≠ 1 なら r′² ≤ W²。等号 W² = r′²(スピン接続型)は不等式がちょうど成り立つ端で、そのとき 1 階の方程式 r r′W′ = −W(1 − W²) になる。時間の方向の拘束 Ω² + Ω_η² = ℓ² は空間の方向の r² + ℓ²r′² = ℓ² と同じ形。運動学:時間対称な切り口。作用:EYM(拘束)と共形平坦。力学:スピン接続型は不等式の等号 -/
 alias XIII_4D_ds2_friedmann := CFT.DS.ds2_friedmann
 
-/-- XIII.4-E(ダンベル、部（推論欠落）、2026-12-16 突き合わせで再判定、旧:完(外)):首の作用は角で決まる:首(R = 0、磁場だけ)のユークリッド作用の体積の項は A/(2G)(A は 2 次元の部分の面積)。Gauss–Bonnet(外部)で A = ℓ²(∮k ds + Σ(π − θ_i) − 2πχ) なので、測地線で囲んだ領域では辺の長さによらず、角の角度と位相だけで決まる。位相の項 −πℓ²/G は極限ブラックホールのエントロピーと同じ大きさ。首の長さは体積の項では決まらない(境界の GHY の項は未計算)。先行研究:面積と電荷の不等式 A ≥ 4πQ² の等号は積 [0, L] × S²(長さ L は自由)に限る(Dain–Jaramillo–Reiris 2012、Cruz–Mendes 2025、Einstein–Maxwell の場合)。首はその等号の場合にあたる。運動学:首。作用:EH + YM(ユークリッド)。力学:首の長さは体積の作用の平坦な方向 -/
+/-- XIII.4-E(ダンベル、完（連言）の部品、旧:部（推論欠落）、2026-12-16 突き合わせで再判定、旧:完(外)):首の作用は角で決まる:首(R = 0、磁場だけ)のユークリッド作用の体積の項は A/(2G)(A は 2 次元の部分の面積)。Gauss–Bonnet(外部)で A = ℓ²(∮k ds + Σ(π − θ_i) − 2πχ) なので、測地線で囲んだ領域では辺の長さによらず、角の角度と位相だけで決まる。位相の項 −πℓ²/G は極限ブラックホールのエントロピーと同じ大きさ。首の長さは体積の項では決まらない(境界の GHY の項は未計算)。先行研究:面積と電荷の不等式 A ≥ 4πQ² の等号は積 [0, L] × S²(長さ L は自由)に限る(Dain–Jaramillo–Reiris 2012、Cruz–Mendes 2025、Einstein–Maxwell の場合)。首はその等号の場合にあたる。運動学:首。作用:EH + YM(ユークリッド)。力学:首の長さは体積の作用の平坦な方向 -/
 alias XIII_4E_ds2_neck_action := CFT.DS.ds2_neck_action
 
 /-- XIII.5(ダンベル、数値、旧:完(外)):滑らかな解は Weyl 曲率を許すと存在する:Bartnik–McKinnon 解の列(n 個の節)は n → ∞ で、滑らかな芯 + 半径ちょうど ℓ の無限に長い喉(W ≈ 0、N → 0、質量 → 極限の値)に近づく。接合も殻もない(数値で b_n = 0.4537、0.6517、0.6970、0.7048、0.7062 を再現。以前の計算の 0.6973、0.7055 は積分の打ち切りによる誤りで、ここで訂正)。運動学:芯(帽子の代わり)と首。作用:EYM(磁場だけ、Higgs なし)。力学:跳びのないダンベルの半分(極限で) -/
@@ -2564,10 +2569,10 @@ alias VII_6_vii6_odd_dirac_index_zero := CFT.OddIndexMonopole.vii6_odd_dirac_ind
 /-- XV.22(完（連言）の部品):代表定理 `CFT.OddIndexMonopole.xv22_neck_monopole_zero_mode_index`。留保:S² Dirac の還元と指数の同定は型に明示 -/
 alias XV_22_xv22_neck_monopole_zero_mode_index := CFT.OddIndexMonopole.xv22_neck_monopole_zero_mode_index
 
-/-- X.10(部（推論欠落）):代表定理 `CFT.Ellipsoid54.ellipsoid54_decomposition`。留保:群作用のもとでの既約性と部分群の同定は含めない -/
+/-- X.10(完（連言）の部品):代表定理 `CFT.Ellipsoid54.ellipsoid54_decomposition`。留保:群作用のもとでの既約性と部分群の同定は含めない -/
 alias X_10_ellipsoid54_decomposition := CFT.Ellipsoid54.ellipsoid54_decomposition
 
-/-- XIII.4-E(部（推論欠落）):代表定理 `CFT.NeckActionGaussBonnet.neck_action_gauss_bonnet_headline`。留保:一般の多角形領域の Gauss–Bonnet は型に明示 -/
+/-- XIII.4-E(完（連言）の部品):代表定理 `CFT.NeckActionGaussBonnet.neck_action_gauss_bonnet_headline`。留保:一般の多角形領域の Gauss–Bonnet は型に明示 -/
 alias XIII_4_E_neck_action_gauss_bonnet_headline := CFT.NeckActionGaussBonnet.neck_action_gauss_bonnet_headline
 
 /-- IX.5(完（連言）):代表定理 `CFT.StrongClaimRange.ix5_headline_assembly`。留保:球対称 Gauss 方程式と遷移関数の同定は型に明示 -/
@@ -2576,10 +2581,10 @@ alias IX_5_ix5_headline_assembly := CFT.StrongClaimRange.ix5_headline_assembly
 /-- X.14(完（連言）):代表定理 `CFT.StrongClaimRange.x14_headline_assembly`。留保:hamC・ρ・p_r・³R の定義と厳密解の枝の形は型に明示 -/
 alias X_14_x14_headline_assembly := CFT.StrongClaimRange.x14_headline_assembly
 
-/-- II.4(部（主張が強い）):代表定理 `CFT.StrongClaimRange.ii4_headline_assembly`。留保:解の存在・全解の分類は含めない -/
+/-- II.4(完（連言）の部品):代表定理 `CFT.StrongClaimRange.ii4_headline_assembly`。留保:解の存在・全解の分類は含めない -/
 alias II_4_ii4_headline_assembly := CFT.StrongClaimRange.ii4_headline_assembly
 
-/-- X.11-W(部（推論欠落）):代表定理 `CFT.NumericCertification.headline_cap_testfield_spectrum`。留保:Gegenbauer モードへの分解の完全性は含めない -/
+/-- X.11-W(完（連言）の部品):代表定理 `CFT.NumericCertification.headline_cap_testfield_spectrum`。留保:Gegenbauer モードへの分解の完全性は含めない -/
 alias X_11_W_headline_cap_testfield_spectrum := CFT.NumericCertification.headline_cap_testfield_spectrum
 
 /-- XI.1(完（連言）の部品):代表定理 `CFT.NumericCertification.headline_neck_instability_timescale`。留保:min–max による Rayleigh 商は型に明示 -/
@@ -2609,7 +2614,7 @@ alias XV_29_spherical_entry_assembly := CFT.ClosedMassInversionEntry.xv29_spheri
 /-- VII.8(🔒):楕円体変形の可換子 `CFT.BlockOrthogonal.orth_centralizer_eq`。留保:SO(6) ≅ SU(4) 等の同定は含めない -/
 alias VII_8_orth_centralizer_eq := CFT.BlockOrthogonal.orth_centralizer_eq
 
-/-- X.10(部（推論欠落）):54 分解の等変性 `CFT.BlockOrthogonal.ellipsoid54_block_equivariance`。留保:各因子の既約性は含めない -/
+/-- X.10(完（連言）の部品):54 分解の等変性 `CFT.BlockOrthogonal.ellipsoid54_block_equivariance`。留保:各因子の既約性は含めない -/
 alias X_10_ellipsoid54_block_equivariance := CFT.BlockOrthogonal.ellipsoid54_block_equivariance
 
 /-- X.7(数値):解析的核 `CFT.NumericWedgeWeylJump.wedge_both_directions_trapped`。留保:寿命の数値は含めない -/
@@ -2624,7 +2629,7 @@ alias XIII_4_no_continuous_jump := CFT.NumericWedgeWeylJump.xiii4_no_continuous_
 /-- IX.31(完（連言）の部品):Riccati 型不等式からの焦点 `CFT.RiccatiFocusing.raychaudhuri_focusing`。留保:Raychaudhuri 式の幾何的導出と NEC からの Ricci 項の非負性は含めない -/
 alias IX_31_raychaudhuri_focusing := CFT.RiccatiFocusing.raychaudhuri_focusing
 
-/-- XIII.4-E(部（推論欠落）):極を持つ扇形の Gauss–Bonnet `CFT.GaussBonnetSectorDegree.gauss_bonnet_sector_disk`。留保:一般領域の Gauss–Bonnet と体積項の密度表示への同定は含めない -/
+/-- XIII.4-E(完（連言）の部品):極を持つ扇形の Gauss–Bonnet `CFT.GaussBonnetSectorDegree.gauss_bonnet_sector_disk`。留保:一般領域の Gauss–Bonnet と体積項の密度表示への同定は含めない -/
 alias XIII_4_E_gauss_bonnet_sector_disk := CFT.GaussBonnetSectorDegree.gauss_bonnet_sector_disk
 
 /-- IX.34(🔒):はりねずみの軸対称次数 `CFT.GaussBonnetSectorDegree.hedgehog_axisymDegree`。留保:π₂(S²) の分類は含めない -/
@@ -2636,7 +2641,7 @@ alias XV_25_headline_assembly := CFT.XV2526.xv25_headline_assembly
 /-- XV.26(部（主張が強い）):有効範囲の組立て `CFT.XV2526.xv26_headline_assembly`。留保:r₀ ≠ ℓ での非定数周期解の存在は含めない -/
 alias XV_26_headline_assembly := CFT.XV2526.xv26_headline_assembly
 
-/-- X.10-C(数値):三次モデルの停留点の排除 `CFT.NumericEllipsoidBM.x10c_headline`。留保:展開係数と剰余の導出は含めない -/
+/-- X.10-C(旧い部品。見出しを述べる定理は `CFT.SphereVar.x10c_headline`):三次モデルの停留点の排除 `CFT.NumericEllipsoidBM.x10c_headline`。留保:展開係数と剰余の導出は含めない -/
 alias X_10_C_headline := CFT.NumericEllipsoidBM.x10c_headline
 
 /-- XIII.5(数値):質量不足の比の区間評価 `CFT.NumericEllipsoidBM.xiii5_headline`。留保:解の存在と漸近形の導出は含めない -/
@@ -2678,7 +2683,7 @@ alias XV_22_sphere_reduction_headline := CFT.DiracSphereReduction.sphere_reducti
 /-- VII.7(🔒):磁気電荷の量子化 `CFT.DiracSphereReduction.dirac_charge_quantization`。留保:S² Dirac 還元の同定は含めない -/
 alias VII_7_dirac_charge_quantization := CFT.DiracSphereReduction.dirac_charge_quantization
 
-/-- X.10(部（推論欠落）):表現の既約性の組立て `CFT.RepresentationIrreducibility.representation_irreducibility_assembly`。留保:SO(6) ≅ SU(4) 等の同定は含めない -/
+/-- X.10(完（連言）の部品):表現の既約性の組立て `CFT.RepresentationIrreducibility.representation_irreducibility_assembly`。留保:SO(6) ≅ SU(4) 等の同定は含めない -/
 alias X_10_representation_irreducibility := CFT.RepresentationIrreducibility.representation_irreducibility_assembly
 
 /-- XV.10-T:旧い部品、等変写像に対する Schur 型の結論 `CFT.RepresentationIrreducibility.equivariant_eq_zero_or_bijective`。見出しは `XV_10_T_mixing_headline` -/
@@ -2708,7 +2713,7 @@ alias IX_31_nec := CFT.NullSplit.ix31_nec
 /-- IX.31(完（連言）):エネルギー条件のもとで、断面がつぶれる点に近づくと膨張率は −∞ に向かう -/
 alias IX_31_diverge := CFT.NullSplit.ix31_nec_diverge
 
-/-- II.4(部（主張が強い）):Codazzi 形式ジェットの分類 `CFT.RemainingSteps.ii4_jet_classification_assembly`。留保:ジェットを実際の枠へ積分する段は含めない -/
+/-- II.4(完（連言）の部品):Codazzi 形式ジェットの分類 `CFT.RemainingSteps.ii4_jet_classification_assembly`。留保:ジェットを実際の枠へ積分する段は含めない -/
 alias II_4_jet_classification := CFT.RemainingSteps.ii4_jet_classification_assembly
 
 /-- XI.2(完（連言）):F⁴ つきの作用から極限の首まで `CFT.QuarticMaxwell.xi2_headline`。h は外側の極限点 -/
@@ -2779,5 +2784,20 @@ alias XV_22_headline := CFT.NeckDirac.xv22_headline
 
 /-- XV.29(完（連言）):球対称な理論の各部門の束ね `CFT.Spherical.spherical_theory_entry`。仮定と範囲は各定理のもの -/
 alias XV_29_headline := CFT.Spherical.spherical_theory_entry
+
+/-- II.4(完（連言）):1 段目の一次方程式の一般解・構造式・第一段階の両立条件（必要条件） `CFT.Cartan.ii4_headline`。計量の存在は含まない -/
+alias II_4_headline := CFT.Cartan.ii4_headline
+
+/-- X.10(完（連言）):54 の分解・既約性・対角の su(2) の随伴 3 `CFT.OrthLie.x10_headline`。表現の同定まで -/
+alias X_10_headline := CFT.OrthLie.x10_headline
+
+/-- X.10-C(完（連言）):S⁹ の楕円体の全スカラー曲率 `CFT.SphereVar.x10c_headline`。軸の長さが二種類の族 -/
+alias X_10_C_curvature_headline := CFT.SphereVar.x10c_headline
+
+/-- X.11-W(完（連言）):帽子の上の試験場 `CFT.CapGeg.x11w_headline`。背景の計量は固定 -/
+alias X_11_W_headline := CFT.CapGeg.x11w_headline
+
+/-- XIII.4-E(完（連言）):首のユークリッド作用は角と χ だけで決まる `CFT.NeckPatch.xiii4e_headline`。GHY と角の項は定義 -/
+alias XIII_4_E_headline := CFT.NeckPatch.xiii4e_headline
 
 end CFT.Index
