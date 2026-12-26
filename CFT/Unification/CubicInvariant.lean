@@ -179,3 +179,4 @@ theorem so_invariant_cubic (hN : 3 ≤ N)
   rw [sum_add_distrib, ← mul_sum, ← mul_sum, d0, mul_zero, add_zero]
 
 end CFT.SphereVar
+
