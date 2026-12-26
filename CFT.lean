@@ -14,6 +14,7 @@ import CFT.Cartan.FirstStageSolution
 import CFT.Cartan.MovingFrame
 import CFT.Cartan.RankLowerSemicontinuity
 import CFT.Cartan.SecondStageCompatibility
+import CFT.Cartan.SecondStageJet
 import CFT.Cartan.SecondStageRank12
 import CFT.Cartan.SecondStageRank12Near
 import CFT.Cartan.SecondStageRank12NearBridge
