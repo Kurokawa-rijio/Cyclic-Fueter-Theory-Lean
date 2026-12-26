@@ -345,6 +345,7 @@ import CFT.Quantum.ClaimAssemblyXV5To9
 import CFT.Quantum.ClosedUniverseSinglets
 import CFT.Quantum.CoherentCircle
 import CFT.Quantum.CoherentKernel
+import CFT.Quantum.CoherentRay
 import CFT.Quantum.CoherentRayBound
 import CFT.Quantum.ConformalConstraintsOnStrip
 import CFT.Quantum.ConformalDiracBall
@@ -6668,6 +6669,14 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Coherent.zc_im
 #print axioms CFT.Coherent.ck_abs
 #print axioms CFT.Coherent.kernel_circle
+#print axioms CFT.Coherent.rz_deriv
+#print axioms CFT.Coherent.rw_deriv
+#print axioms CFT.Coherent.rz_cont
+#print axioms CFT.Coherent.rw_cont
+#print axioms CFT.Coherent.rz_norm
+#print axioms CFT.Coherent.ray_dom
+#print axioms CFT.Coherent.lin_norm
+#print axioms CFT.Coherent.coef_norm
 #print axioms CFT.Coherent.lin_le_exp
 #print axioms CFT.Coherent.ray_abs
 #print axioms CFT.Coherent.rw_abs

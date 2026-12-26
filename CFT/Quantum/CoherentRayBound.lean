@@ -53,7 +53,7 @@ theorem ray_bound {ε r : ℝ} (hε : 0 < ε) (hr : 0 < r) (ν X : ℝ) : ∃ K 
   have hs : 0 < s := by positivity
   have h1 : (-x ^ 2 / 2 - 2 * x * s - s ^ 2) / ε ≤ 2 * X ^ 2 / ε - s ^ 2 / (2 * ε) := by
     have k : -x ^ 2 / 2 - 2 * x * s - s ^ 2 ≤ 2 * X ^ 2 - s ^ 2 / 2 := by
-      have hx2 : x ^ 2 ≤ X ^ 2 := by rw [← sq_abs x]; exact pow_le_pow_left (abs_nonneg _) hx 2
+      have hx2 : x ^ 2 ≤ X ^ 2 := by rw [← _root_.sq_abs x]; exact pow_le_pow_left (abs_nonneg _) hx 2
       nlinarith [sq_nonneg (s + 2 * x), sq_nonneg x]
     have e : 2 * X ^ 2 / ε - s ^ 2 / (2 * ε) = (2 * X ^ 2 - s ^ 2 / 2) / ε := by field_simp; ring
     rw [e]
