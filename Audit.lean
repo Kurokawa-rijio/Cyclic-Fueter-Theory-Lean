@@ -285,6 +285,7 @@ import CFT.Quantum.AffineEquivalence
 import CFT.Quantum.AffineGenerators
 import CFT.Quantum.AffineHeadline
 import CFT.Quantum.AffineNonvanishing
+import CFT.Quantum.AffinePhysicalSpace
 import CFT.Quantum.AffineProjection
 import CFT.Quantum.AffineQuantizationInnerProduct
 import CFT.Quantum.AffineReproducing
@@ -5610,6 +5611,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PhysInner.cs_Vn
 #print axioms CFT.PhysInner.gen_rev
 #print axioms CFT.PhysInner.gen_V_neg
+#print axioms CFT.PhysInner.khat_eq
+#print axioms CFT.PhysInner.khat_spec
+#print axioms CFT.PhysInner.dhat_eq
+#print axioms CFT.PhysInner.dhat_spec
 #print axioms CFT.PhysInner.khat_sa
 #print axioms CFT.PhysInner.dhat_sa
 #print axioms CFT.PhysInner.khat_nonneg
@@ -5617,11 +5622,9 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PhysInner.khat_inj
 #print axioms CFT.PhysInner.gen_T_V
 #print axioms CFT.PhysInner.khat_comm
-#print axioms CFT.PhysInner.lc_norm
-#print axioms CFT.PhysInner.lc_dilation
-#print axioms CFT.PhysInner.lc_semigroup
-#print axioms CFT.PhysInner.lc_surj
-#print axioms CFT.PhysInner.S_generator
+#print axioms CFT.PhysInner.half_plane
+#print axioms CFT.PhysInner.U_dilation
+#print axioms CFT.PhysInner.S_dhat
 #print axioms CFT.PhysInner.vi6_headline
 #print axioms CFT.PhysInner.ph_norm
 #print axioms CFT.PhysInner.ph_add
@@ -5630,6 +5633,29 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PhysInner.T_one_two
 #print axioms CFT.PhysInner.zero_of_modes
 #print axioms CFT.PhysInner.exists_P_ne_zero
+#print axioms CFT.PhysInner.ee_mem
+#print axioms CFT.PhysInner.ee_log
+#print axioms CFT.PhysInner.log_ee
+#print axioms CFT.PhysInner.ee_deriv
+#print axioms CFT.PhysInner.ee_inj
+#print axioms CFT.PhysInner.ee_cont
+#print axioms CFT.PhysInner.ee_image
+#print axioms CFT.PhysInner.ae_down
+#print axioms CFT.PhysInner.ae_up
+#print axioms CFT.PhysInner.norm_sq_gen
+#print axioms CFT.PhysInner.exp_half
+#print axioms CFT.PhysInner.lK_sq
+#print axioms CFT.PhysInner.lK_int
+#print axioms CFT.PhysInner.lK_integral
+#print axioms CFT.PhysInner.lK_mem
+#print axioms CFT.PhysInner.physL_coe
+#print axioms CFT.PhysInner.physL_surj
+#print axioms CFT.PhysInner.physU_coe
+#print axioms CFT.PhysInner.S_generator
+#print axioms CFT.PhysInner.S_gen_iff
+#print axioms CFT.PhysInner.lc_deriv
+#print axioms CFT.PhysInner.S_gen_V
+#print axioms CFT.PhysInner.phys_model
 #print axioms CFT.PhysInner.T_mul_apply
 #print axioms CFT.PhysInner.decay_nat
 #print axioms CFT.PhysInner.decay
@@ -18087,7 +18113,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonemptyV7.nv_longitudinal
 #print axioms CFT.NonemptyV7.nv_expansion
 #print axioms CFT.NonemptyVI6.id_ne
-#print axioms CFT.NonemptyVI6.gen0
+#print axioms CFT.NonemptyVI6.zero_ae
+#print axioms CFT.NonemptyVI6.exPhysModel
 #print axioms CFT.NonemptyVI6.exClassification
 #print axioms CFT.NonemptyVI6.exInnerUnique
 #print axioms CFT.NonemptyVI6.exHeadline

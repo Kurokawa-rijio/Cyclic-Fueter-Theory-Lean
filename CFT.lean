@@ -282,6 +282,7 @@ import CFT.Quantum.AffineEquivalence
 import CFT.Quantum.AffineGenerators
 import CFT.Quantum.AffineHeadline
 import CFT.Quantum.AffineNonvanishing
+import CFT.Quantum.AffinePhysicalSpace
 import CFT.Quantum.AffineProjection
 import CFT.Quantum.AffineQuantizationInnerProduct
 import CFT.Quantum.AffineReproducing
