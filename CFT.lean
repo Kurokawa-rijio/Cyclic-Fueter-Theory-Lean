@@ -163,6 +163,7 @@ import CFT.Foundations.SphereGap
 import CFT.Foundations.SphereHyperboloidDuality
 import CFT.Foundations.SphereIntegral
 import CFT.Foundations.SphereOperators
+import CFT.Foundations.SphereRelative
 import CFT.Foundations.TrigFunctionField
 import CFT.Foundations.VariationMethod
 import CFT.Foundations.VariationalFundamentalLemma

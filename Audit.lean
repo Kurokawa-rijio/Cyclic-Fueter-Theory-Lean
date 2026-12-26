@@ -166,6 +166,7 @@ import CFT.Foundations.SphereGap
 import CFT.Foundations.SphereHyperboloidDuality
 import CFT.Foundations.SphereIntegral
 import CFT.Foundations.SphereOperators
+import CFT.Foundations.SphereRelative
 import CFT.Foundations.TrigFunctionField
 import CFT.Foundations.VariationMethod
 import CFT.Foundations.VariationalFundamentalLemma
@@ -3657,6 +3658,23 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SphereCalc.SV.ip_sub
 #print axioms CFT.SphereCalc.SV.ip_sub_right
 #print axioms CFT.SphereCalc.SV.ip_Rot
+#print axioms CFT.SphereCalc.SV.inner_mulF
+#print axioms CFT.SphereCalc.SV.inner_U
+#print axioms CFT.SphereCalc.SV.norm_mulF
+#print axioms CFT.SphereCalc.SV.abs_u
+#print axioms CFT.SphereCalc.SV.norm_U
+#print axioms CFT.SphereCalc.SV.norm_G
+#print axioms CFT.SphereCalc.SV.sum_D_sq
+#print axioms CFT.SphereCalc.SV.norm_Rot
+#print axioms CFT.SphereCalc.SV.rs_sub
+#print axioms CFT.SphereCalc.SV.norm_rs
+#print axioms CFT.SphereCalc.SV.mem_E0
+#print axioms CFT.SphereCalc.SV.Kr_E0
+#print axioms CFT.SphereCalc.SV.gap_almost
+#print axioms CFT.SphereCalc.SV.KW_apply
+#print axioms CFT.SphereCalc.SV.KW_symm
+#print axioms CFT.SphereCalc.SV.KW_sub
+#print axioms CFT.SphereCalc.SV.gap_near
 #print axioms CFT.TrigField.phi_fst
 #print axioms CFT.TrigField.phi_snd
 #print axioms CFT.TrigField.phi_unit
