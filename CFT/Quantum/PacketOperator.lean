@@ -104,6 +104,66 @@ theorem ker_int (hb : Sym M L b) (h : Loc C ε K x0 P w w1) (h' : Loc C' ε K' f
   refine k.trans (mul_le_mul_of_nonneg_left ?_ (sq_nonneg _))
   nlinarith
 
+/-- 補題（軽）：三つの関数の和で押さえられる関数の積分 -/
+theorem int3 {α : Type*} [MeasurableSpace α] {μ : Measure α} {F A1 A2 A3 : α → ℝ} (i1 : Integrable A1 μ) (i2 : Integrable A2 μ) (i3 : Integrable A3 μ) (a b c : ℝ)
+    (h0 : ∀ q, 0 ≤ F q) (le : ∀ q, F q ≤ a * A1 q + b * A2 q + c * A3 q) :
+    ∫ q, F q ∂μ ≤ a * (∫ q, A1 q ∂μ) + b * (∫ q, A2 q ∂μ) + c * ∫ q, A3 q ∂μ := by
+  have j1 := i1.const_mul a
+  have j2 := i2.const_mul b
+  have j3 := i3.const_mul c
+  have j12 : Integrable (fun q => a * A1 q + b * A2 q) μ := j1.add j2
+  have j : Integrable (fun q => a * A1 q + b * A2 q + c * A3 q) μ := j12.add j3
+  refine (integral_mono_of_nonneg (Eventually.of_forall h0) j (Eventually.of_forall le)).trans (le_of_eq ?_)
+  rw [integral_add j12 j3, integral_add j1 j2, integral_mul_left, integral_mul_left, integral_mul_left]
+
+/-- 補題（中）：位置のずれの評価 -/
+theorem mid_le {X Z y1 y2 : ℝ} (s1 : y1 ^ 2 ≤ Y ^ 2) (s2 : y2 ^ 2 ≤ Y ^ 2) :
+    (|X - ε / 2 * y1| + |Z - ε / 2 * y2|) ^ 2 ≤ 4 * (X ^ 2 + Z ^ 2) + 2 * (ε ^ 2 * Y ^ 2) := by
+  have g1 : (|X - ε / 2 * y1| + |Z - ε / 2 * y2|) ^ 2 ≤ 2 * ((X - ε / 2 * y1) ^ 2 + (Z - ε / 2 * y2) ^ 2) := by
+    rw [← _root_.sq_abs (X - ε / 2 * y1), ← _root_.sq_abs (Z - ε / 2 * y2)]
+    nlinarith [sq_nonneg (|X - ε / 2 * y1| - |Z - ε / 2 * y2|)]
+  have g2 : (X - ε / 2 * y1) ^ 2 ≤ 2 * X ^ 2 + ε ^ 2 * y1 ^ 2 / 2 := by nlinarith [sq_nonneg (X + ε / 2 * y1)]
+  have g3 : (Z - ε / 2 * y2) ^ 2 ≤ 2 * Z ^ 2 + ε ^ 2 * y2 ^ 2 / 2 := by nlinarith [sq_nonneg (Z + ε / 2 * y2)]
+  have g4 := mul_le_mul_of_nonneg_left s1 (sq_nonneg ε)
+  have g5 := mul_le_mul_of_nonneg_left s2 (sq_nonneg ε)
+  linarith
+
+/-- 補題（中）：二つの項の和の 2 乗 -/
+theorem two_le {β0 β1 W S : ℂ} {l T : ℝ} (h1 : ‖β0‖ ≤ L * l) (h2 : ‖β1‖ ≤ M) (h3 : l ^ 2 ≤ T) :
+    ‖β0 * W + β1 * S‖ ^ 2 ≤ 2 * (L ^ 2 * T * ‖W‖ ^ 2) + 2 * (M ^ 2 * ‖S‖ ^ 2) := by
+  have t := norm_add_le (β0 * W) (β1 * S)
+  rw [norm_mul, norm_mul] at t
+  have t2 := pow_le_pow_left₀ (norm_nonneg _) t 2
+  have t3 : (‖β0‖ * ‖W‖ + ‖β1‖ * ‖S‖) ^ 2 ≤ 2 * (‖β0‖ ^ 2 * ‖W‖ ^ 2) + 2 * (‖β1‖ ^ 2 * ‖S‖ ^ 2) := by
+    nlinarith [sq_nonneg (‖β0‖ * ‖W‖ - ‖β1‖ * ‖S‖)]
+  have l2 := pow_le_pow_left₀ (norm_nonneg _) h1 2
+  rw [mul_pow] at l2
+  have t5 := mul_le_mul_of_nonneg_right (l2.trans (mul_le_mul_of_nonneg_left h3 (sq_nonneg L))) (sq_nonneg ‖W‖)
+  have t6 := mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (norm_nonneg _) h2 2) (sq_nonneg ‖S‖)
+  linarith
+
+/-- 補題（中）：核の各点の評価 -/
+theorem ker_pt (hb : Sym M L b) {y : ℝ × ℝ} (s1 : y.1 ^ 2 ≤ Y ^ 2) (s2 : y.2 ^ 2 ≤ Y ^ 2) (q : ℝ × ℝ) :
+    ‖ker ε x0 f0 P P' b w u y q‖ ^ 2
+      ≤ 8 * L ^ 2 * (((q.1 + ε * y.1 - x0) ^ 2 + (q.2 + ε * y.2 - f0) ^ 2) * ‖w (q.1 + ε * y.1) * u (q.2 + ε * y.2)‖ ^ 2)
+        + 4 * L ^ 2 * (ε ^ 2 * Y ^ 2) * (‖w (q.1 + ε * y.1)‖ ^ 2 * ‖u (q.2 + ε * y.2)‖ ^ 2)
+        + 2 * M ^ 2 * ‖w (q.1 + ε * y.1) * u (q.2 + ε * y.2) - cexp (I * (P * y.1 + P' * y.2 : ℝ)) * (w q.1 * u q.2)‖ ^ 2 := by
+  have l := hb.lip (q.1 + ε / 2 * y.1, q.2 + ε / 2 * y.2) (x0, f0) y
+  have m := hb.bd ((x0, f0), y)
+  have g := mid_le (ε := ε) (X := q.1 + ε * y.1 - x0) (Z := q.2 + ε * y.2 - f0) s1 s2
+  have e1 : q.1 + ε * y.1 - x0 - ε / 2 * y.1 = q.1 + ε / 2 * y.1 - x0 := by ring
+  have e2 : q.2 + ε * y.2 - f0 - ε / 2 * y.2 = q.2 + ε / 2 * y.2 - f0 := by ring
+  rw [e1, e2] at g
+  have t := two_le (W := w (q.1 + ε * y.1) * u (q.2 + ε * y.2))
+    (S := w (q.1 + ε * y.1) * u (q.2 + ε * y.2) - cexp (I * (P * y.1 + P' * y.2 : ℝ)) * (w q.1 * u q.2)) l m g
+  have e : ker ε x0 f0 P P' b w u y q = (b ((q.1 + ε / 2 * y.1, q.2 + ε / 2 * y.2), y) - b ((x0, f0), y)) * (w (q.1 + ε * y.1) * u (q.2 + ε * y.2))
+      + b ((x0, f0), y) * (w (q.1 + ε * y.1) * u (q.2 + ε * y.2) - cexp (I * (P * y.1 + P' * y.2 : ℝ)) * (w q.1 * u q.2)) := by
+    unfold ker; ring
+  have eW : ‖w (q.1 + ε * y.1)‖ ^ 2 * ‖u (q.2 + ε * y.2)‖ ^ 2 = ‖w (q.1 + ε * y.1) * u (q.2 + ε * y.2)‖ ^ 2 := by rw [norm_mul, mul_pow]
+  rw [e, eW]
+  refine t.trans (le_of_eq ?_)
+  ring
+
 /-- 定理（重）：核の、y ごとの 2 乗の積分 -/
 theorem ker_sq (hb : Sym M L b) (hε : 0 < ε) (h1 : ε ≤ 1) (h : Loc C ε K x0 P w w1) (h' : Loc C' ε K' f0 P' u u1) (hK : 0 ≤ K) (hK' : 0 ≤ K')
     {y : ℝ × ℝ} (hy : y ∈ Box Y) : ∫ q, ‖ker ε x0 f0 P P' b w u y q‖ ^ 2 ≤ Qc M L Y K K' * ε := by
@@ -119,62 +179,14 @@ theorem ker_sq (hb : Sym M L b) (hε : 0 < ε) (h1 : ε ≤ 1) (h : Loc C ε K x
       integral_prod_mul (fun x => ‖w (x + ε * y.1)‖ ^ 2) fun f => ‖u (f + ε * y.2)‖ ^ 2
     rw [v, integral_add_right_eq_self (fun x => ‖w x‖ ^ 2), integral_add_right_eq_self (fun x => ‖u x‖ ^ 2)]
     exact mul_le_one₀ h.m0 (integral_nonneg fun x => sq_nonneg _) h'.m0
-  have le : ∀ q : ℝ × ℝ, ‖ker ε x0 f0 P P' b w u y q‖ ^ 2
-      ≤ 8 * L ^ 2 * (((q.1 + ε * y.1 - x0) ^ 2 + (q.2 + ε * y.2 - f0) ^ 2) * ‖w (q.1 + ε * y.1) * u (q.2 + ε * y.2)‖ ^ 2)
-        + 4 * L ^ 2 * (ε ^ 2 * Y ^ 2) * (‖w (q.1 + ε * y.1)‖ ^ 2 * ‖u (q.2 + ε * y.2)‖ ^ 2)
-        + 2 * M ^ 2 * ‖w (q.1 + ε * y.1) * u (q.2 + ε * y.2) - cexp (I * (P * y.1 + P' * y.2 : ℝ)) * (w q.1 * u q.2)‖ ^ 2 := fun q => by
-    set W := w (q.1 + ε * y.1) * u (q.2 + ε * y.2) with hW
-    have eW : ‖w (q.1 + ε * y.1)‖ ^ 2 * ‖u (q.2 + ε * y.2)‖ ^ 2 = ‖W‖ ^ 2 := by rw [hW, norm_mul, mul_pow]
-    set S := W - cexp (I * (P * y.1 + P' * y.2 : ℝ)) * (w q.1 * u q.2) with hS
-    have e : ker ε x0 f0 P P' b w u y q = (b ((q.1 + ε / 2 * y.1, q.2 + ε / 2 * y.2), y) - b ((x0, f0), y)) * W + b ((x0, f0), y) * S := by
-      unfold ker; rw [hS, ← hW]; ring
-    have l := hb.lip (q.1 + ε / 2 * y.1, q.2 + ε / 2 * y.2) (x0, f0) y
-    have m := hb.bd ((x0, f0), y)
-    simp only at l
-    have l2 := pow_le_pow_left₀ (norm_nonneg _) l 2
-    have m2 := pow_le_pow_left₀ (norm_nonneg _) m 2
-    have g : (|q.1 + ε / 2 * y.1 - x0| + |q.2 + ε / 2 * y.2 - f0|) ^ 2 ≤ 4 * ((q.1 + ε * y.1 - x0) ^ 2 + (q.2 + ε * y.2 - f0) ^ 2) + 2 * (ε ^ 2 * Y ^ 2) := by
-      have g1 : (|q.1 + ε / 2 * y.1 - x0| + |q.2 + ε / 2 * y.2 - f0|) ^ 2 ≤ 2 * ((q.1 + ε / 2 * y.1 - x0) ^ 2 + (q.2 + ε / 2 * y.2 - f0) ^ 2) := by
-        rw [← _root_.sq_abs (q.1 + ε / 2 * y.1 - x0), ← _root_.sq_abs (q.2 + ε / 2 * y.2 - f0)]
-        nlinarith [sq_nonneg (|q.1 + ε / 2 * y.1 - x0| - |q.2 + ε / 2 * y.2 - f0|)]
-      have g2 : (q.1 + ε / 2 * y.1 - x0) ^ 2 ≤ 2 * (q.1 + ε * y.1 - x0) ^ 2 + ε ^ 2 * y.1 ^ 2 / 2 := by nlinarith [sq_nonneg (q.1 + ε * y.1 - x0 + ε / 2 * y.1)]
-      have g3 : (q.2 + ε / 2 * y.2 - f0) ^ 2 ≤ 2 * (q.2 + ε * y.2 - f0) ^ 2 + ε ^ 2 * y.2 ^ 2 / 2 := by nlinarith [sq_nonneg (q.2 + ε * y.2 - f0 + ε / 2 * y.2)]
-      have g4 := mul_le_mul_of_nonneg_left s1 (sq_nonneg ε)
-      have g5 := mul_le_mul_of_nonneg_left s2 (sq_nonneg ε)
-      linarith
-    rw [e, eW]
-    have t := norm_add_le ((b ((q.1 + ε / 2 * y.1, q.2 + ε / 2 * y.2), y) - b ((x0, f0), y)) * W) (b ((x0, f0), y) * S)
-    rw [norm_mul, norm_mul] at t
-    set β := ‖b ((q.1 + ε / 2 * y.1, q.2 + ε / 2 * y.2), y) - b ((x0, f0), y)‖
-    have t2 := pow_le_pow_left₀ (norm_nonneg _) t 2
-    refine t2.trans ?_
-    have t3 : (β * ‖W‖ + ‖b ((x0, f0), y)‖ * ‖S‖) ^ 2 ≤ 2 * (β ^ 2 * ‖W‖ ^ 2) + 2 * (‖b ((x0, f0), y)‖ ^ 2 * ‖S‖ ^ 2) := by
-      nlinarith [sq_nonneg (β * ‖W‖ - ‖b ((x0, f0), y)‖ * ‖S‖)]
-    have t4 : β ^ 2 ≤ L ^ 2 * (4 * ((q.1 + ε * y.1 - x0) ^ 2 + (q.2 + ε * y.2 - f0) ^ 2) + 2 * (ε ^ 2 * Y ^ 2)) := by
-      refine l2.trans ?_
-      rw [mul_pow]
-      exact mul_le_mul_of_nonneg_left g (sq_nonneg _)
-    have t5 := mul_le_mul_of_nonneg_right t4 (sq_nonneg ‖W‖)
-    have t6 := mul_le_mul_of_nonneg_right m2 (sq_nonneg ‖S‖)
-    linarith
-  have j1 := iP.const_mul (8 * L ^ 2)
-  have j2 := iN.const_mul (4 * L ^ 2 * (ε ^ 2 * Y ^ 2))
-  have j3 := iS.const_mul (2 * M ^ 2)
-  refine (integral_mono_of_nonneg (Eventually.of_forall fun q => sq_nonneg _) ((j1.add j2).add j3) (Eventually.of_forall le)).trans ?_
-  have v : ∫ q : ℝ × ℝ, (((fun q : ℝ × ℝ => 8 * L ^ 2 * (((q.1 + ε * y.1 - x0) ^ 2 + (q.2 + ε * y.2 - f0) ^ 2) * ‖w (q.1 + ε * y.1) * u (q.2 + ε * y.2)‖ ^ 2))
-      + fun q : ℝ × ℝ => 4 * L ^ 2 * (ε ^ 2 * Y ^ 2) * (‖w (q.1 + ε * y.1)‖ ^ 2 * ‖u (q.2 + ε * y.2)‖ ^ 2))
-      + fun q : ℝ × ℝ => 2 * M ^ 2 * ‖w (q.1 + ε * y.1) * u (q.2 + ε * y.2) - cexp (I * (P * y.1 + P' * y.2 : ℝ)) * (w q.1 * u q.2)‖ ^ 2) q
-      = 8 * L ^ 2 * (∫ q : ℝ × ℝ, ((q.1 + ε * y.1 - x0) ^ 2 + (q.2 + ε * y.2 - f0) ^ 2) * ‖w (q.1 + ε * y.1) * u (q.2 + ε * y.2)‖ ^ 2)
-        + 4 * L ^ 2 * (ε ^ 2 * Y ^ 2) * (∫ q : ℝ × ℝ, ‖w (q.1 + ε * y.1)‖ ^ 2 * ‖u (q.2 + ε * y.2)‖ ^ 2)
-        + 2 * M ^ 2 * ∫ q : ℝ × ℝ, ‖w (q.1 + ε * y.1) * u (q.2 + ε * y.2) - cexp (I * (P * y.1 + P' * y.2 : ℝ)) * (w q.1 * u q.2)‖ ^ 2 := by
-    rw [integral_add' (j1.add j2) j3, integral_add' j1 j2, integral_mul_left, integral_mul_left, integral_mul_left]
-  refine (le_of_eq v).trans ?_
+  refine (int3 iP iN iS _ _ _ (fun q => sq_nonneg _) (ker_pt hb s1 s2)).trans ?_
   have r1 := mul_le_mul_of_nonneg_left bP (by positivity : 0 ≤ 8 * L ^ 2)
   have r2 := mul_le_mul_of_nonneg_left bN (by positivity : 0 ≤ 4 * L ^ 2 * (ε ^ 2 * Y ^ 2))
   have r3 := mul_le_mul_of_nonneg_left bS (by positivity : 0 ≤ 2 * M ^ 2)
   have r4 := mul_le_mul_of_nonneg_right s1 (by positivity : 0 ≤ 4 * M ^ 2 * (K * ε))
   have r5 := mul_le_mul_of_nonneg_right s2 (by positivity : 0 ≤ 4 * M ^ 2 * (K' * ε))
   have r6 := mul_le_mul_of_nonneg_left (by nlinarith : ε ^ 2 ≤ ε) (by positivity : 0 ≤ 4 * L ^ 2 * Y ^ 2)
+  refine (add_le_add (add_le_add r1 r2) r3).trans ?_
   unfold Qc
   linarith
 

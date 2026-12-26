@@ -9886,6 +9886,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.WavePacket.Loc.sh_le
 #print axioms CFT.WavePacket.ker_le
 #print axioms CFT.WavePacket.ker_int
+#print axioms CFT.WavePacket.int3
+#print axioms CFT.WavePacket.mid_le
+#print axioms CFT.WavePacket.two_le
+#print axioms CFT.WavePacket.ker_pt
 #print axioms CFT.WavePacket.ker_sq
 #print axioms CFT.WavePacket.op_bound
 #print axioms CFT.WavePacket.Loc.int1
