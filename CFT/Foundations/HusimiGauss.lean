@@ -20,7 +20,7 @@ theorem Gs_pos (s : ℝ) (v : E) : 0 < Gs s v := Real.exp_pos _
 /-- 補題（中）：伸縮 -/
 theorem Gs_scale {s : ℝ} (hs : 0 < s) (w : E) : Gs s (√s • w) = Gs 1 w := by
   unfold Gs
-  rw [map_smul, norm_smul, mul_pow, Real.norm_of_nonneg (Real.sqrt_nonneg _), Real.sq_sqrt hs.le]
+  rw [_root_.map_smul, norm_smul, mul_pow, Real.norm_of_nonneg (Real.sqrt_nonneg _), Real.sq_sqrt hs.le]
   congr 1
   field_simp
   ring
@@ -39,13 +39,14 @@ theorem GsN_int {s : ℝ} (hs : 0 < s) : Integrable (fun v : E => Gs s v * ‖v�
     have e1 := Real.add_one_le_exp (x ^ 2 / (4 * (2 * s)))
     have e2 : 0 ≤ x ^ 2 / (4 * (2 * s)) := by positivity
     have e3 : x ≤ 2 * √s * (x ^ 2 / (4 * (2 * s)) + 1) := by
-      have : 2 * √s * (x ^ 2 / (4 * (2 * s)) + 1) - x = ((x - 2 * √s) ^ 2 + 4 * s) / (4 * √s) := by
-        rw [show 4 * s = 4 * √s ^ 2 by rw [r2]]
-        nth_rewrite 2 [← r2]
-        field_simp
-        ring
-      have h4 : 0 ≤ ((x - 2 * √s) ^ 2 + 4 * s) / (4 * √s) := by positivity
-      linarith
+      have key : ∀ r : ℝ, 0 < r → x ≤ 2 * r * (x ^ 2 / (4 * (2 * r ^ 2)) + 1) := fun r hr => by
+        have : 2 * r * (x ^ 2 / (4 * (2 * r ^ 2)) + 1) - x = ((x - 2 * r) ^ 2 + 4 * r ^ 2) / (4 * r) := by
+          field_simp
+          ring
+        have h4 : 0 ≤ ((x - 2 * r) ^ 2 + 4 * r ^ 2) / (4 * r) := by positivity
+        linarith
+      have := key √s r0
+      rwa [r2] at this
     have e4 := mul_le_mul_of_nonneg_left e1 (by positivity : 0 ≤ 2 * √s)
     nlinarith
   have h3 : Gs s v * Real.exp (x ^ 2 / (4 * (2 * s))) = Gs (2 * s) v := by
@@ -89,7 +90,7 @@ theorem gs_ratio {s : ℝ} (hs : 0 < s) : ∫ v, Gs s v * ‖v‖ ∂μ = √s *
   ring
 
 /-- 窓の Lipschitz 定数つきの形（定義） -/
-structure WL (μ : Measure E) (g : E → ℝ) (Cw : ℝ) : Prop extends Wd μ g where
+structure WL (μ : Measure E) (g : E → ℝ) (Cw : ℝ) extends Wd μ g : Prop where
   Cw0 : 0 ≤ Cw
   om : ∀ a : E, |(∫ u, g (u + a) * g u ∂μ) - 1| ≤ Cw * ‖a‖
 
@@ -181,7 +182,7 @@ theorem smear_est (hg : WL μ g Cw) (hb : Sb b M L Y) (hF : Cc F) (hε : 0 < ε)
     refine this.trans (le_of_eq ?_)
     ring
   · rw [integral_add ((GsN_int hε).const_mul c1) (iG.const_mul c2), integral_mul_left, integral_mul_left, gs_ratio hε]
-    show c1 * (√ε * R1 μ * Zs μ ε) + c2 * Zs μ ε ≤ _
+    show 2 * mb μ Y * L * NF μ F * (√ε * R1 μ * Zs μ ε) + c2 * Zs μ ε ≤ _
     have z0 := (Zs_pos (μ := μ) hε).le
     have k : c2 ≤ mb μ Y * (L * (1 + Y) + M * (Cw * Y)) * √ε * NF μ F := by
       have q1 : ε * Y ≤ √ε * Y := mul_le_mul_of_nonneg_right eε hb.Y0
