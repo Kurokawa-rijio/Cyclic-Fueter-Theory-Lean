@@ -348,6 +348,7 @@ import CFT.Quantum.CoherentKernel
 import CFT.Quantum.CoherentRay
 import CFT.Quantum.CoherentRayBound
 import CFT.Quantum.CoherentRayEq
+import CFT.Quantum.CoherentSolution
 import CFT.Quantum.ConformalConstraintsOnStrip
 import CFT.Quantum.ConformalDiracBall
 import CFT.Quantum.ConformalDiracFrame
@@ -6692,6 +6693,12 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Coherent.ra_deriv
 #print axioms CFT.Coherent.ra1_deriv
 #print axioms CFT.Coherent.ray_int
+#print axioms CFT.Coherent.rz_zero
+#print axioms CFT.Coherent.rw_zero
+#print axioms CFT.Coherent.ray_eq
+#print axioms CFT.Coherent.ph0_deriv
+#print axioms CFT.Coherent.ph1_deriv
+#print axioms CFT.Coherent.phi_eq
 #print axioms CFT.ConformalEinstein.areaR_first_mixed
 #print axioms CFT.ConformalEinstein.einStrip_eq_einConf
 #print axioms CFT.ConformalEinstein.eym_strip_iff

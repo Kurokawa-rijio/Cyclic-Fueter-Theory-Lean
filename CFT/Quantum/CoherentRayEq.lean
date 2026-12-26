@@ -1,7 +1,7 @@
 /-
   厳密な解の、半直線の部分の方程式（VI.8-B の道具）。
 
-  ρ(x) = ∫_0^∞ a(−re^τ; x)e^{−ντ}dτ。2 回微分でき、(h_x − (2ν + 1)ε)ρ = −2ε a(−r; x)（`ray_eq`）。
+  ρ(x) = ∫_0^∞ a(−re^τ; x)e^{−ντ}dτ。2 回微分できる（`ra_deriv`・`ra1_deriv`）。
 -/
 import CFT.Quantum.CoherentRay
 
@@ -16,11 +16,11 @@ noncomputable def ra (ε r ν x : ℝ) : ℂ := ∫ τ in Ioi (0 : ℝ), 1 * ck 
 noncomputable def ra1 (ε r ν x : ℝ) : ℂ := ∫ τ in Ioi (0 : ℝ), (2 * rz r τ - x) / (ε : ℂ) * ck ε (rz r τ) x * rw' ν τ
 noncomputable def ra2 (ε r ν x : ℝ) : ℂ := ∫ τ in Ioi (0 : ℝ), (((2 * rz r τ - x) / (ε : ℂ)) ^ 2 - 1 / ε) * ck ε (rz r τ) x * rw' ν τ
 
+attribute [local irreducible] ck rw' rz
+
 theorem ck_ray_cont (ε r x : ℝ) : Continuous fun τ : ℝ => ck ε (rz r τ) x := by
   have h : Continuous fun τ : ℝ => (rz r τ, x) := (rz_cont r).prod_mk continuous_const
   exact (ck_cont ε).comp h
-
-attribute [local irreducible] ck rw' rz
 
 theorem lin_ray_cont (ε r x : ℝ) : Continuous fun τ : ℝ => (2 * rz r τ - x) / (ε : ℂ) :=
   ((continuous_const.mul (rz_cont r)).sub continuous_const).div_const _
@@ -32,7 +32,10 @@ theorem c_ray1 (ε r ν x : ℝ) : Continuous fun τ : ℝ => (2 * rz r τ - x) 
 theorem c_ray2 (ε r ν x : ℝ) : Continuous fun τ : ℝ => (((2 * rz r τ - x) / (ε : ℂ)) ^ 2 - 1 / ε) * ck ε (rz r τ) x * rw' ν τ :=
   ((((lin_ray_cont ε r x).pow 2).sub continuous_const).mul (ck_ray_cont ε r x)).mul (rw_cont ν)
 
-theorem exp_int (K : ℝ) : IntegrableOn (fun τ : ℝ => K * Real.exp (-τ)) (Ioi 0) := (integrableOn_exp_neg_Ioi 0).const_mul K
+theorem exp_int (K : ℝ) : IntegrableOn (fun τ : ℝ => K * Real.exp (-τ)) (Ioi 0) := by
+  have h := exp_neg_integrableOn_Ioi (0 : ℝ) one_pos
+  simp only [neg_mul, one_mul] at h
+  exact h.const_mul K
 
 /-- 補題（中）：半直線の上の積分と x の微分の交換 -/
 theorem ray_param {F F' : ℝ → ℝ → ℂ} (hd : ∀ x τ, HasDerivAt (fun x => F x τ) (F' x τ) x) (c0 : ∀ x, Continuous (F x)) (c1 : ∀ x, Continuous (F' x))
