@@ -50,7 +50,7 @@ theorem CF.fam (h : CF A ψ) : Fam volume (fun q => A * ee q) ψ := ⟨h.c.stron
 theorem CF.nn (h : CF A ψ) (q : ℝ × ℝ) : 0 ≤ A * ee q := mul_nonneg h.A0 (ee_pos q).le
 
 section cont
-attribute [local irreducible] ck zc cexp
+attribute [local irreducible] ck zc
 
 theorem Xw_cont2 (ε R : ℝ) : Continuous fun p : ℝ × ℝ => Xw ε R p.2 p.1 := by
   show Continuous fun p : ℝ × ℝ => (Nx ε R : ℂ) * ck ε (zc (R / 2) p.2) p.1
