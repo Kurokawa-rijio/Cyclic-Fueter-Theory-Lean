@@ -178,3 +178,4 @@ theorem KE_nuE (hγ : IsCliff γ) (hm : ∀ j, 0 < m j) (f : SV N S) : KE γ m h
   simp only [map_neg, smul_neg, neg_neg, _root_.map_smul]
 
 end CFT.EllipsoidSphere
+

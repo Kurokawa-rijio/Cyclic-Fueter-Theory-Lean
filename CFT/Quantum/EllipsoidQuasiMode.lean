@@ -101,7 +101,7 @@ theorem Pd_Bu (hγ : IsCliff γ) (hb : ∑ j, b j = 0) (s : S) : Pd γ (Bu γ b 
     rw [Pd_cu hγ, h, map_zero, sub_zero]
   have e : ∀ j, G γ j (D j (Bu γ b g)) = (2 : ℝ) • (b j • U j (G γ j (co s))) - (2 : ℝ) • (b j • U j (U j g)) - Bu γ b (G γ j (D j g)) + b j • g - U j (G γ j (Bu γ b g)) :=
     fun j => by
-      rw [D_Bu, map_sub, map_add, map_smul, G_sq hγ, G_Bu hγ, U_G, D_cu_co]
+      rw [D_Bu, map_sub, map_add, map_smul, G_sq hγ, G_Bu hγ, ← U_G j j (Bu γ b g), D_cu_co]
       simp only [map_sub, smul_sub]
       module
   have q : ∑ j, b j • U j (U j g) = mulF (qF b) (qF_sm b) g := ext' fun w => by
@@ -147,6 +147,7 @@ theorem Gam_Ws (hγ : IsCliff γ) (hN : N ≠ 0) (hb : ∑ j, b j = 0) (s : S) :
     rw [this]
     unfold be
     field_simp
+    ring
   rw [← e2]
   have e3 : ∀ X Y : SV N S, al N • ((2 : ℝ) • X - (2 : ℝ) • Y) + be N • ((4 - (N : ℝ)) • X + (2 * (N : ℝ) - 4) • Y)
       = (al N * 2 + be N * (4 - N)) • X + (al N * -2 + be N * (2 * N - 4)) • Y := fun X Y => by module
