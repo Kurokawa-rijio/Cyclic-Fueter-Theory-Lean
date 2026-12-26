@@ -89,7 +89,7 @@ theorem WK_0 {x : Fin 7 → K} (hx : Dist x) (f : Fin 4 → K) (E : Fin 3 → Fi
   have h := K0 (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) (x 6) (f 0) (f 1) (f 2) (f 3) (E 0 0) (E 0 1) (E 0 2) (E 0 3) (E 1 0) (E 1 1) (E 1 2) (E 1 3) (E 2 0) (E 2 1) (E 2 2) (E 2 3)
   unfold dt BjX
   rw [Fintype.sum_sum_type, Fintype.sum_prod_type]
-  simp [Fin.sum_univ_succ, Wv, Sys, nrow]
+  simp only [sum12, Fin.sum_univ_three, Wv, Sys, nrow]
   linear_combination h
 
 theorem WK_1 {x : Fin 7 → K} (hx : Dist x) (f : Fin 4 → K) (E : Fin 3 → Fin 4 → K) :
@@ -97,7 +97,7 @@ theorem WK_1 {x : Fin 7 → K} (hx : Dist x) (f : Fin 4 → K) (E : Fin 3 → Fi
   have h := K1 (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) (x 6) (f 0) (f 1) (f 2) (f 3) (E 0 0) (E 0 1) (E 0 2) (E 0 3) (E 1 0) (E 1 1) (E 1 2) (E 1 3) (E 2 0) (E 2 1) (E 2 2) (E 2 3)
   unfold dt BjX
   rw [Fintype.sum_sum_type, Fintype.sum_prod_type]
-  simp [Fin.sum_univ_succ, Wv, Sys, nrow]
+  simp only [sum12, Fin.sum_univ_three, Wv, Sys, nrow]
   linear_combination h
 
 theorem WK_2 {x : Fin 7 → K} (hx : Dist x) (f : Fin 4 → K) (E : Fin 3 → Fin 4 → K) :
@@ -105,7 +105,7 @@ theorem WK_2 {x : Fin 7 → K} (hx : Dist x) (f : Fin 4 → K) (E : Fin 3 → Fi
   have h := K2 (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) (x 6) (f 0) (f 1) (f 2) (f 3) (E 0 0) (E 0 1) (E 0 2) (E 0 3) (E 1 0) (E 1 1) (E 1 2) (E 1 3) (E 2 0) (E 2 1) (E 2 2) (E 2 3)
   unfold dt BjX
   rw [Fintype.sum_sum_type, Fintype.sum_prod_type]
-  simp [Fin.sum_univ_succ, Wv, Sys, nrow]
+  simp only [sum12, Fin.sum_univ_three, Wv, Sys, nrow]
   linear_combination h
 
 theorem WK_3 {x : Fin 7 → K} (hx : Dist x) (f : Fin 4 → K) (E : Fin 3 → Fin 4 → K) :
@@ -114,7 +114,7 @@ theorem WK_3 {x : Fin 7 → K} (hx : Dist x) (f : Fin 4 → K) (E : Fin 3 → Fi
   rw [L0_eq hx] at h
   unfold dt BjX
   rw [Fintype.sum_sum_type, Fintype.sum_prod_type]
-  simp [Fin.sum_univ_succ, Wv, Sys, nrow]
+  simp only [sum12, Fin.sum_univ_three, Wv, Sys, nrow]
   linear_combination h
 
 theorem WH_0 {x : Fin 7 → K} (hx : Dist x) (f : Fin 4 → K) (E : Fin 3 → Fin 4 → K) :
@@ -135,7 +135,7 @@ theorem WH_0 {x : Fin 7 → K} (hx : Dist x) (f : Fin 4 → K) (E : Fin 3 → Fi
       - (gA x / ((x 0 - x 1) ^ 5 * (x 0 - x 2)) * nrow x f E 0 + gB x / ((x 0 - x 1) ^ 5 * (x 1 - x 2) ^ 3) * nrow x f E 3 + gC x / (2 * (x 0 - x 2) ^ 2 * (x 1 - x 2) ^ 3) * nrow x f E 6 + gD x / ((x 0 - x 1) ^ 2 * (x 0 - x 2) ^ 2 * (x 1 - x 2) ^ 2) * nrow x f E 9) := by
     unfold dt
     rw [Fintype.sum_sum_type, Fintype.sum_prod_type]
-    simp [Fin.sum_univ_succ, Wv, Sys]
+    simp only [sum12, Fin.sum_univ_three, Wv, Sys]
     ring
   rw [c]
   simp only [nrow, pt]
@@ -169,7 +169,7 @@ theorem WH_1 {x : Fin 7 → K} (hx : Dist x) (f : Fin 4 → K) (E : Fin 3 → Fi
       - (gA x / (2 * (x 0 - x 1) ^ 5) * nrow x f E 1 + gB x / (2 * (x 0 - x 1) ^ 4 * (x 1 - x 2) ^ 2) * nrow x f E 4 + gC x / ((x 1 - x 2)) * nrow x f E 7 + gD x / ((x 0 - x 2) ^ 2 * (x 1 - x 2)) * nrow x f E 10) := by
     unfold dt
     rw [Fintype.sum_sum_type, Fintype.sum_prod_type]
-    simp [Fin.sum_univ_succ, Wv, Sys]
+    simp only [sum12, Fin.sum_univ_three, Wv, Sys]
     ring
   rw [c]
   simp only [nrow, pt]
@@ -203,7 +203,7 @@ theorem WH_2 {x : Fin 7 → K} (hx : Dist x) (f : Fin 4 → K) (E : Fin 3 → Fi
       - (gA x / (2 * (x 0 - x 1) ^ 4) * nrow x f E 2 + gB x / (2 * (x 0 - x 1) ^ 5 * (x 1 - x 2) ^ 2) * nrow x f E 5 + gC x / ((x 0 - x 2)) * nrow x f E 8 + gD x / ((x 0 - x 2) * (x 1 - x 2) ^ 2) * nrow x f E 11) := by
     unfold dt
     rw [Fintype.sum_sum_type, Fintype.sum_prod_type]
-    simp [Fin.sum_univ_succ, Wv, Sys]
+    simp only [sum12, Fin.sum_univ_three, Wv, Sys]
     ring
   rw [c]
   simp only [nrow, pt]
@@ -261,13 +261,13 @@ theorem Wv_li {x : Fin 7 → K} (hx : Dist x) : LinearIndependent K (Wv x) := by
   have ev : ∀ ρ, ∑ s, g s * Wv x s ρ = 0 := fun ρ => by
     have := congrFun h ρ
     rwa [Finset.sum_apply] at this
-  have r0 : g (.inr 0) = 0 := by simpa [Fintype.sum_sum_type, Fin.sum_univ_succ, Wv] using ev (.inr (0, 1))
-  have r1 : g (.inr 1) = 0 := by simpa [Fintype.sum_sum_type, Fin.sum_univ_succ, Wv] using ev (.inr (0, 2))
-  have r2 : g (.inr 2) = 0 := by simpa [Fintype.sum_sum_type, Fin.sum_univ_succ, Wv] using ev (.inr (1, 2))
-  have k0 : g (.inl 0) = 0 := by simpa [Fintype.sum_sum_type, Fin.sum_univ_succ, Wv, r0, r1, r2, hp, hq, hr] using ev (.inl 2)
-  have k1 : g (.inl 1) = 0 := by simpa [Fintype.sum_sum_type, Fin.sum_univ_succ, Wv, r0, r1, r2, hp, hq, hr] using ev (.inl 1)
-  have k2 : g (.inl 2) = 0 := by simpa [Fintype.sum_sum_type, Fin.sum_univ_succ, Wv, r0, r1, r2, hp, hq, hr] using ev (.inl 0)
-  have k3 : g (.inl 3) = 0 := by simpa [Fintype.sum_sum_type, Fin.sum_univ_succ, Wv, r0, r1, r2, hp, hq, hr] using ev (.inl 3)
+  have r0 : g (.inr 0) = 0 := by simpa [Fintype.sum_sum_type, Fin.sum_univ_three, Fin.sum_univ_four, Wv] using ev (.inr (0, 1))
+  have r1 : g (.inr 1) = 0 := by simpa [Fintype.sum_sum_type, Fin.sum_univ_three, Fin.sum_univ_four, Wv] using ev (.inr (0, 2))
+  have r2 : g (.inr 2) = 0 := by simpa [Fintype.sum_sum_type, Fin.sum_univ_three, Fin.sum_univ_four, Wv] using ev (.inr (1, 2))
+  have k0 : g (.inl 0) = 0 := by simpa [Fintype.sum_sum_type, Fin.sum_univ_three, Fin.sum_univ_four, Wv, r0, r1, r2, hp, hq, hr] using ev (.inl 2)
+  have k1 : g (.inl 1) = 0 := by simpa [Fintype.sum_sum_type, Fin.sum_univ_three, Fin.sum_univ_four, Wv, r0, r1, r2, hp, hq, hr] using ev (.inl 1)
+  have k2 : g (.inl 2) = 0 := by simpa [Fintype.sum_sum_type, Fin.sum_univ_three, Fin.sum_univ_four, Wv, r0, r1, r2, hp, hq, hr] using ev (.inl 0)
+  have k3 : g (.inl 3) = 0 := by simpa [Fintype.sum_sum_type, Fin.sum_univ_three, Fin.sum_univ_four, Wv, r0, r1, r2, hp, hq, hr] using ev (.inl 3)
   intro s
   rcases s with i | i <;> fin_cases i
   exacts [k0, k1, k2, k3, r0, r1, r2]
