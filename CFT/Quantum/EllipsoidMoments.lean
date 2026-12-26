@@ -58,15 +58,17 @@ theorem int_div (c : Fin N → ℝ) {F : Eu N → ℝ} (hF : Sm F) :
 
 /-- 補題（中）：Σc_ju_j² の平均は (Σc_j)/N -/
 theorem int_quad (c : Fin N → ℝ) : (N : ℝ) * ∫ w, qF c w ∂sg N = (∑ j, c j) * vol0 N := by
-  have h := int_div c (Sm.const (1 : ℝ))
+  have h : ∫ w, (∑ j, d j (fun x => c j * (u j x * 1)) (w : Eu N)) ∂sg N = ((N : ℝ) - 1) * ∫ w, qF c w * 1 ∂sg N :=
+    int_div c (Sm.const (1 : ℝ))
   have e : ∀ w : sphere (0 : Eu N) 1, ∑ j, d j (fun x => c j * (u j x * 1)) (w : Eu N) = (∑ j, c j) * 1 - qF c w := fun w => by
     have e1 : ∀ j, d j (fun x => c j * (u j x * 1)) (w : Eu N) = c j - c j * (u j w * u j w) := fun j => by
       simp only [mul_one]
       rw [d_mul j (Sm.const (c j)) (Sm.u j) (sph_ne w), d_const, d_u j j (sph_ne w), if_pos rfl]
       ring
-    simp only [e1, sum_sub_distrib, mul_one]
+    rw [sum_congr rfl fun j _ => e1 j, sum_sub_distrib, mul_one]
     rfl
-  simp only [e, mul_one] at h
+  rw [MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall e)] at h
+  simp only [mul_one] at h
   rw [MeasureTheory.integral_sub (MeasureTheory.integrable_const _) (qF_sm c).int] at h
   have h1 : ∫ _w, (∑ j, c j) ∂sg N = (∑ j, c j) * vol0 N := by
     unfold vol0
@@ -116,7 +118,8 @@ theorem mt_pos (b : Fin N → ℝ) (t : ℝ) (j : Fin N) : 0 < mt b t j := Real.
 
 theorem uu_bdd (j : Fin N) : ∃ C, ∀ w : sphere (0 : Eu N) 1, |u j (w : Eu N) * u j (w : Eu N)| ≤ C :=
   ⟨1, fun w => by
-    rw [abs_of_nonneg (mul_self_nonneg _), ← sum_u_sq (sph_ne w)]
+    rw [abs_of_nonneg (mul_self_nonneg _)]
+    refine le_trans ?_ (sum_u_sq (sph_ne w)).le
     exact single_le_sum (f := fun j => u j (w : Eu N) * u j (w : Eu N)) (fun i _ => mul_self_nonneg _) (mem_univ j)⟩
 
 /-- 球面の上の滑らかな関数は有界 -/
