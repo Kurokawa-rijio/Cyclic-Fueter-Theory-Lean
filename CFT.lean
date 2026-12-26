@@ -181,6 +181,7 @@ import CFT.Foundations.SphereRelative
 import CFT.Foundations.SquareFubini
 import CFT.Foundations.TrigFunctionField
 import CFT.Foundations.UniformExpansion
+import CFT.Foundations.VagueComplex
 import CFT.Foundations.VagueLimit
 import CFT.Foundations.VariationMethod
 import CFT.Foundations.VariationalFundamentalLemma

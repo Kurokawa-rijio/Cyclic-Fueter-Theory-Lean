@@ -78,6 +78,17 @@ theorem D0_ex (hg : Wd μ g) (hF : Cc F) (hε : 0 < ε) (q y : E) :
   push_cast
   ring
 
+/-- 補題（中）：P と y の両方についての可積分性 -/
+theorem swap_ex {D : Vn E → ℝ} (iD : Integrable D) (mD : StronglyMeasurable D) (D0 : ∀ P, 0 ≤ D P) {β : E → ℂ} (cβ : Continuous β) (iβ : Integrable (fun y => ‖β y‖) μ) :
+    Integrable (uncurry fun (P : Vn E) (y : E) => β y * ((D P : ℂ) * ex P y)) (volume.prod μ) := by
+  have c2 : Continuous fun p : Vn E × E => ex p.1 p.2 := ex_cont
+  have m1 : StronglyMeasurable fun p : Vn E × E => (D p.1 : ℂ) := (continuous_ofReal.comp_stronglyMeasurable mD).comp_measurable measurable_fst
+  have m2 : StronglyMeasurable fun p : Vn E × E => β p.2 := (cβ.comp continuous_snd).stronglyMeasurable
+  have mm : StronglyMeasurable fun p : Vn E × E => β p.2 * ((D p.1 : ℂ) * ex p.1 p.2) := m2.mul (m1.mul c2.stronglyMeasurable)
+  refine (iD.prod_mul iβ).mono' mm.aestronglyMeasurable (Filter.Eventually.of_forall fun p => ?_)
+  show ‖β p.2 * ((D p.1 : ℂ) * ex p.1 p.2)‖ ≤ D p.1 * ‖β p.2‖
+  rw [norm_mul, norm_mul, ex_norm, mul_one, norm_real, Real.norm_of_nonneg (D0 _), mul_comm]
+
 /-- 補題（中）：b̂ を掛けた P の積分 -/
 theorem D0_bT (hg : Wd μ g) (hb : Sb b M L Y) (hF : Cc F) (hε : 0 < ε) (q : E) :
     ∫ P, bT μ b q P * (D0 μ ε g F q P : ℂ) = (cP E ε : ℂ) * ∫ y, b (q, y) * ∫ v, (Gs ε v : ℂ) * Ac μ ε (ph √ε g F q) (y - v) ∂μ ∂μ := by
@@ -92,13 +103,8 @@ theorem D0_bT (hg : Wd μ g) (hb : Sb b M L Y) (hF : Cc F) (hε : 0 < ε) (q : E
     · rw [ib_mem h, mul_one]; exact hb.bd _
     · rw [hb.s _ _ h, norm_zero, ib_nmem h, mul_zero]
   have iD := D0_int (μ := μ) (ε := ε) hg hF hε q
-  have c2 : Continuous fun p : Vn E × E => ex p.1 p.2 := ex_cont
   have mD : StronglyMeasurable (D0 μ ε g F q) := (D0_meas hg hF).comp_measurable measurable_prod_mk_left
-  have i1 : Integrable (uncurry fun (P : Vn E) (y : E) => b (q, y) * ((D0 μ ε g F q P : ℂ) * ex P y)) (volume.prod μ) := by
-    refine (iD.prod_mul ib1).mono' ?_ (Filter.Eventually.of_forall fun p => ?_)
-    · exact ((cb.comp continuous_snd).stronglyMeasurable.mul ((continuous_ofReal.comp_stronglyMeasurable (mD.comp_measurable measurable_fst)).mul c2.stronglyMeasurable)).aestronglyMeasurable
-    · show ‖b (q, p.2) * ((D0 μ ε g F q p.1 : ℂ) * ex p.1 p.2)‖ ≤ D0 μ ε g F q p.1 * ‖b (q, p.2)‖
-      rw [norm_mul, norm_mul, ex_norm, mul_one, norm_real, Real.norm_of_nonneg (D0_nn q _), mul_comm]
+  have i1 := swap_ex (μ := μ) iD mD (D0_nn q) cb ib1
   have e1 : ∀ P, bT μ b q P * (D0 μ ε g F q P : ℂ) = ∫ y, b (q, y) * ((D0 μ ε g F q P : ℂ) * ex P y) ∂μ := fun P => by
     unfold bT
     rw [← integral_mul_right]
