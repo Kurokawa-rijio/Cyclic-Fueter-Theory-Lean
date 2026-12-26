@@ -4,7 +4,7 @@
   各 μ_k がコンパクト集合の上で（最後のほうの k で）有界なら、C_c の複素数値関数でも ∫f dμ_k → ∫f dν（`vague_c`）。
 -/
 import CFT.Foundations.VagueLimit
-import Mathlib.MeasureTheory.Integral.Bochner
+import Mathlib.MeasureTheory.Integral.SetIntegral
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
 
 namespace CFT.Riesz
@@ -30,7 +30,7 @@ theorem Vag.pos (h : Vag μ 𝒰 ν) {f : X → ℝ} (cf : Continuous f) (sf : H
     Tendsto (fun k => ∫ x, f x ∂(μ k)) 𝒰 (𝓝 (∫ x, f x ∂ν)) := by
   haveI := h.reg
   have cs : HasCompactSupport fun x => (f x).toNNReal := sf.comp_left (g := Real.toNNReal) Real.toNNReal_zero
-  set F : C_c(X, ℝ≥0) := mk (fun x => (f x).toNNReal) (continuous_real_toNNReal.comp cf) cs
+  set F : C_c(X, ℝ≥0) := CFT.Riesz.mk (fun x => (f x).toNNReal) (continuous_real_toNNReal.comp cf) cs
   have e : ∀ m : Measure X, ∫ x, f x ∂m = (∫⁻ x, F x ∂m).toReal := fun m => by
     rw [integral_eq_lintegral_of_nonneg_ae (Eventually.of_forall f0) (cf.measurable.aestronglyMeasurable)]
     rfl
@@ -95,7 +95,7 @@ theorem Vag.mass (h : Vag μ 𝒰 ν) {U : Set X} (hU : IsOpen U) {C : ℝ≥0�
   refine iSup₂_le fun K hKU => iSup_le fun hK => ?_
   obtain ⟨f, f1, f0, fs, fi⟩ := exists_continuous_one_zero_of_isCompact hK hU.isClosed_compl (disjoint_compl_right_iff_subset.2 hKU)
   have cs : HasCompactSupport fun x => (f x).toNNReal := fs.comp_left (g := Real.toNNReal) Real.toNNReal_zero
-  set F : C_c(X, ℝ≥0) := mk (fun x => (f x).toNNReal) (continuous_real_toNNReal.comp f.continuous) cs
+  set F : C_c(X, ℝ≥0) := CFT.Riesz.mk (fun x => (f x).toNNReal) (continuous_real_toNNReal.comp f.continuous) cs
   have a : ν K ≤ ∫⁻ x, F x ∂ν := by
     rw [← setLIntegral_one]
     refine (setLIntegral_mono' hK.measurableSet fun x hx => ?_).trans (setLIntegral_le_lintegral _ _)

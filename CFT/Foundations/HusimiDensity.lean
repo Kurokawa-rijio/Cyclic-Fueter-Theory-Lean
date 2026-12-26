@@ -57,6 +57,16 @@ theorem D0_meas (hg : Wd μ g) (hF : Cc F) : StronglyMeasurable fun p : E × Vn 
   have c : Continuous fun p : E × Vn E => Real.exp (-ε * ‖p.2‖ ^ 2) := by fun_prop
   exact c.stronglyMeasurable.mul ((ov_meas hg hF).norm.pow 2)
 
+section sec
+attribute [local irreducible] D0
+
+theorem sm_sec {α β : Type*} [MeasurableSpace α] [MeasurableSpace β] {f : α → β → ℝ} (h : StronglyMeasurable fun p : α × β => f p.1 p.2) (a : α) : StronglyMeasurable (f a) :=
+  h.comp_measurable (measurable_prod_mk_left (x := a))
+
+theorem D0_sec (hg : Wd μ g) (hF : Cc F) (q : E) : StronglyMeasurable (D0 μ ε g F q) := sm_sec (f := D0 μ ε g F) (D0_meas hg hF) q
+
+end sec
+
 theorem D0_int (hg : Wd μ g) (hF : Cc F) (hε : 0 < ε) (q : E) : Integrable (D0 μ ε g F q) := by
   refine ((gP_int (E := E) hε).mul_const ((∫ z, ‖ph √ε g F q z‖ ∂μ) ^ 2)).mono' ((D0_meas hg hF).comp_measurable measurable_prod_mk_left).aestronglyMeasurable
     (Filter.Eventually.of_forall fun P => ?_)
@@ -89,31 +99,43 @@ theorem swap_ex {D : Vn E → ℝ} (iD : Integrable D) (mD : StronglyMeasurable 
   show ‖β p.2 * ((D p.1 : ℂ) * ex p.1 p.2)‖ ≤ D p.1 * ‖β p.2‖
   rw [norm_mul, norm_mul, ex_norm, mul_one, norm_real, Real.norm_of_nonneg (D0 _), mul_comm]
 
+/-- 補題（中）：b の y についての可積分性 -/
+theorem Sb.iy (hb : Sb b M L Y) (q : E) : Integrable (fun y => ‖b (q, y)‖) μ := by
+  have cb : Continuous fun y => b (q, y) := hb.c.comp (by fun_prop)
+  have i := (ib_int (μ := μ) Y 0).1.const_mul M
+  refine i.mono' cb.norm.aestronglyMeasurable (Filter.Eventually.of_forall fun y => ?_)
+  rw [norm_norm]
+  show _ ≤ M * ib Y (y + 0)
+  rw [add_zero]
+  rcases le_or_lt ‖y‖ Y with h | h
+  · rw [ib_mem h, mul_one]; exact hb.bd _
+  · rw [hb.s _ _ h, norm_zero, ib_nmem h, mul_zero]
+
+/-- 補題（中）：β(y) と密度の積の積分の交換 -/
+theorem ex_swap {D : Vn E → ℝ} (iD : Integrable D) (mD : StronglyMeasurable D) (D0 : ∀ P, 0 ≤ D P) {β : E → ℂ} (cβ : Continuous β) (iβ : Integrable (fun y => ‖β y‖) μ) :
+    ∫ P : Vn E, (∫ y, β y * ex P y ∂μ) * (D P : ℂ) = ∫ y, β y * (∫ P : Vn E, (D P : ℂ) * ex P y) ∂μ := by
+  have i1 := swap_ex (μ := μ) iD mD D0 cβ iβ
+  have sw : ∫ P : Vn E, (∫ y, β y * ((D P : ℂ) * ex P y) ∂μ) = ∫ y, (∫ P : Vn E, β y * ((D P : ℂ) * ex P y)) ∂μ := integral_integral_swap i1
+  have e1 : ∀ P : Vn E, (∫ y, β y * ex P y ∂μ) * (D P : ℂ) = ∫ y, β y * ((D P : ℂ) * ex P y) ∂μ := fun P => by
+    rw [← integral_mul_right]
+    exact integral_congr_ae (Filter.Eventually.of_forall fun y => by ring)
+  have e2 : ∀ y, ∫ P : Vn E, β y * ((D P : ℂ) * ex P y) = β y * ∫ P : Vn E, (D P : ℂ) * ex P y := fun y => integral_mul_left _ _
+  rw [integral_congr_ae (Filter.Eventually.of_forall e1), sw, integral_congr_ae (Filter.Eventually.of_forall e2)]
+
+/-- 補題（中）：b̂ と密度の積の積分の交換 -/
+theorem bT_swap {D : Vn E → ℝ} (iD : Integrable D) (mD : StronglyMeasurable D) (D0 : ∀ P, 0 ≤ D P) (hb : Sb b M L Y) (q : E) :
+    ∫ P, bT μ b q P * (D P : ℂ) = ∫ y, b (q, y) * (∫ P, (D P : ℂ) * ex P y) ∂μ :=
+  ex_swap (β := fun y => b (q, y)) iD mD D0 (hb.c.comp (by fun_prop)) (hb.iy q)
+
 /-- 補題（中）：b̂ を掛けた P の積分 -/
 theorem D0_bT (hg : Wd μ g) (hb : Sb b M L Y) (hF : Cc F) (hε : 0 < ε) (q : E) :
     ∫ P, bT μ b q P * (D0 μ ε g F q P : ℂ) = (cP E ε : ℂ) * ∫ y, b (q, y) * ∫ v, (Gs ε v : ℂ) * Ac μ ε (ph √ε g F q) (y - v) ∂μ ∂μ := by
-  have cb : Continuous fun y => b (q, y) := hb.c.comp (by fun_prop)
-  have ib1 : Integrable (fun y => ‖b (q, y)‖) μ := by
-    have i := (ib_int (μ := μ) Y 0).1.const_mul M
-    refine i.mono' cb.norm.aestronglyMeasurable (Filter.Eventually.of_forall fun y => ?_)
-    rw [norm_norm]
-    show _ ≤ M * ib Y (y + 0)
-    rw [add_zero]
-    rcases le_or_lt ‖y‖ Y with h | h
-    · rw [ib_mem h, mul_one]; exact hb.bd _
-    · rw [hb.s _ _ h, norm_zero, ib_nmem h, mul_zero]
-  have iD := D0_int (μ := μ) (ε := ε) hg hF hε q
-  have mD : StronglyMeasurable (D0 μ ε g F q) := (D0_meas hg hF).comp_measurable measurable_prod_mk_left
-  have i1 := swap_ex (μ := μ) iD mD (D0_nn q) cb ib1
-  have e1 : ∀ P, bT μ b q P * (D0 μ ε g F q P : ℂ) = ∫ y, b (q, y) * ((D0 μ ε g F q P : ℂ) * ex P y) ∂μ := fun P => by
-    unfold bT
-    rw [← integral_mul_right]
-    exact integral_congr_ae (Filter.Eventually.of_forall fun y => by ring)
-  simp only [e1]
-  rw [integral_integral_swap i1, ← integral_mul_left]
+  have iD : Integrable (D0 μ ε g F q) := D0_int hg hF hε q
+  have mD : StronglyMeasurable (D0 μ ε g F q) := D0_sec hg hF q
+  rw [bT_swap iD mD (D0_nn q) hb q, ← integral_mul_left]
   refine integral_congr_ae (Filter.Eventually.of_forall fun y => ?_)
-  show ∫ P, b (q, y) * ((D0 μ ε g F q P : ℂ) * ex P y) = _
-  rw [integral_mul_left, D0_ex hg hF hε]
+  show b (q, y) * ∫ P, (D0 μ ε g F q P : ℂ) * ex P y = _
+  rw [D0_ex hg hF hε]
   ring
 
 /-- 補題（重）：q、y、v の積分の交換 -/
