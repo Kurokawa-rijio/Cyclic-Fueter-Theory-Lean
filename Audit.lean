@@ -5593,7 +5593,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PhysInner.lc_semigroup
 #print axioms CFT.PhysInner.lc_surj
 #print axioms CFT.PhysInner.S_generator
-#print axioms CFT.PhysInner.vi6_headline.
+#print axioms CFT.PhysInner.vi6_headline
 #print axioms CFT.PhysInner.ph_norm
 #print axioms CFT.PhysInner.ph_add
 #print axioms CFT.PhysInner.ph_zero
