@@ -106,7 +106,8 @@ theorem cur_est' (hε : 0 < ε) (hR : 0 < R) (he : ε ≤ e1 R B) (he2 : 2 * ε 
       = ∫ q : ℝ × ℝ, m q * ((starRingEnd ℂ) (nst R S s α β q) * (ε * deriv (fun x => nst R S s α β (x, q.2)) q.1)).im := by
     have h3 := integral_re (𝕜 := ℂ) hi
     refine h3.symm.trans (integral_congr_ae (Eventually.of_forall fun q => ?_))
-    show ((starRingEnd ℂ) (nst R S s α β q) * ((m q : ℂ) * (-I * ε * deriv (fun x => nst R S s α β (x, q.2)) q.1))).re = _
+    show ((starRingEnd ℂ) (nst R S s α β q) * ((m q : ℂ) * (-I * ε * deriv (fun x => nst R S s α β (x, q.2)) q.1))).re
+      = m q * ((starRingEnd ℂ) (nst R S s α β q) * (ε * deriv (fun x => nst R S s α β (x, q.2)) q.1)).im
     generalize (starRingEnd ℂ) (nst R S s α β q) = a
     generalize deriv (fun x => nst R S s α β (x, q.2)) q.1 = b
     have : a * ((m q : ℂ) * (-I * ε * b)) = (m q : ℂ) * (-I * (a * (ε * b))) := by ring
@@ -118,4 +119,3 @@ theorem cur_est' (hε : 0 < ε) (hR : 0 < R) (he : ε ≤ e1 R B) (he2 : 2 * ε 
   exact k2
 
 end CFT.WavePacket
-

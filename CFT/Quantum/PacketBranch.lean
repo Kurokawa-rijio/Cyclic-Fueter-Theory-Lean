@@ -145,3 +145,4 @@ theorem br_limit (hR : 0 < R) (ho : Orb R B c P) {Ψ : ℝ → ℝ × ℝ → �
     · simp only [neg_mul, one_mul, neg_neg]; ring
 
 end CFT.WavePacket
+

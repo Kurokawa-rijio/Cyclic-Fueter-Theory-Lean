@@ -92,3 +92,4 @@ theorem clock_reading (hR : 0 < R) (ho : Orb R B c P) {Ψ : ℝ → ℝ × ℝ �
   · linarith
 
 end CFT.WavePacket
+
