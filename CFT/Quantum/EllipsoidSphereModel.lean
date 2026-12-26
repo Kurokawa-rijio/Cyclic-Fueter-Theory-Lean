@@ -25,6 +25,10 @@ theorem Sm.inv {F : Eu N → ℝ} (h : Sm F) (h0 : ∀ x, x ≠ 0 → F x ≠ 0)
 theorem Sm.sqrt {F : Eu N → ℝ} (h : Sm F) (h0 : ∀ x, x ≠ 0 → F x ≠ 0) : Sm (fun x => √(F x)) :=
   ⟨fun x hx n => (h.smooth x hx n).sqrt (h0 x hx), fun r hr x => by rw [h.homog r hr]⟩
 
+theorem u_sp (j : Fin N) (w : sphere (0 : Eu N) 1) : u j w = (w : Eu N) j := by
+  unfold u
+  rw [sph_norm, inv_one, one_mul]
+
 /-! ### 係数 -/
 
 /-- a = Σ m_j²u_j²（定義） -/
@@ -129,9 +133,10 @@ theorem A_yp (hm : ∀ j, 0 < m j) (w : Eu N) (j : Fin N) : diagA (fun j => m j 
 
 theorem yp_mem (hm : ∀ j, 0 < m j) (w : sphere (0 : Eu N) 1) : yp m w ∈ ell (diagA fun j => m j ^ 2) := by
   show ⟪diagA (fun j => m j ^ 2) (yp m w), yp m w⟫ = 1
-  rw [diag_quad, ← sum_u_sq (sph_ne w)]
+  rw [diag_quad]
+  refine Eq.trans ?_ (sum_u_sq (sph_ne w))
   refine sum_congr rfl fun j _ => ?_
-  rw [yp_apply, u_sph]
+  rw [yp_apply, u_sp]
   have := (hm j).ne'
   field_simp
 
@@ -139,7 +144,7 @@ theorem norm_A_yp (hm : ∀ j, 0 < m j) (w : sphere (0 : Eu N) 1) : ‖diagA (fu
   have h : ‖diagA (fun j => m j ^ 2) (yp m w)‖ ^ 2 = wF m w ^ 2 := by
     rw [← real_inner_self_eq_norm_sq, inner_coord, wF_sq]
     refine sum_congr rfl fun j _ => ?_
-    rw [A_yp hm, u_sph]
+    rw [A_yp hm, u_sp]
     ring
   exact (sq_eq_sq (norm_nonneg _) (Real.sqrt_nonneg _)).mp h
 
@@ -180,7 +185,7 @@ theorem mc_eq (hm : ∀ j, 0 < m j) (w : sphere (0 : Eu N) 1) : mc (diagA fun j 
   have q : ⟪A n, n⟫ = cF m w * (aF m w)⁻¹ := by
     have e : ∀ j, n j = (wF m w)⁻¹ * (m j * u j w) := fun j => by
       show (‖A (yp m w)‖⁻¹ • A (yp m w)) j = _
-      rw [PiLp.smul_apply, norm_A_yp hm, smul_eq_mul, A_yp hm, u_sph]
+      rw [PiLp.smul_apply, norm_A_yp hm, smul_eq_mul, A_yp hm, u_sp]
     rw [diag_quad, ← wF_sq]
     unfold cF
     rw [sum_mul]
@@ -231,7 +236,7 @@ theorem dirac_link [Nontrivial (Eu N)] (hγ : IsCliff γ) (hm : ∀ j, 0 < m j) 
   set L := fderiv ℝ (lift m f) (yp m w)
   have hn : ∀ j, n j = (wF m w)⁻¹ * (m j * u j w) := fun j => by
     show (‖A (yp m w)‖⁻¹ • A (yp m w)) j = _
-    rw [PiLp.smul_apply, norm_A_yp hm, smul_eq_mul, A_yp hm, u_sph]
+    rw [PiLp.smul_apply, norm_A_yp hm, smul_eq_mul, A_yp hm, u_sp]
   have hns : n = ∑ j, n j • (eb j : Eu N) := eq_sum_eb n
   have tr : ∑ i, γ (stdOrthonormalBasis ℝ (Eu N) i) (L (stdOrthonormalBasis ℝ (Eu N) i)) = ∑ j, γ (eb j) (L (eb j)) := by
     have k := frame_trace (F := S) frame_zero_std frame_zero_eb (fun v => (γ v).comp L) (fun v' => γ.flip (L v')) (fun v v' => rfl)
@@ -268,6 +273,7 @@ theorem dirac_link [Nontrivial (Eu N)] (hγ : IsCliff γ) (hm : ∀ j, 0 < m j) 
     rw [smul_smul, smul_smul]
     congr 1
     field_simp
+    ring
   simp only [k3, k4, k5]
   abel
 

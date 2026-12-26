@@ -384,6 +384,7 @@ import CFT.Quantum.EllipsoidCliffordExistence
 import CFT.Quantum.EllipsoidDiracOperator
 import CFT.Quantum.EllipsoidGaussEquation
 import CFT.Quantum.EllipsoidMasslessModes
+import CFT.Quantum.EllipsoidMoments
 import CFT.Quantum.EllipsoidShapeOperator
 import CFT.Quantum.EllipsoidSphereModel
 import CFT.Quantum.EntropyAreaAssembly
@@ -7246,6 +7247,25 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.EllipsoidDirac.vii8c_headline_intrinsic
 #print axioms CFT.EllipsoidDirac.vii8c_scal_pos
 #print axioms CFT.EllipsoidDirac.vii8c_S9
+#print axioms CFT.EllipsoidSphere.qF_sm
+#print axioms CFT.EllipsoidSphere.pF_sm
+#print axioms CFT.EllipsoidSphere.d_quad
+#print axioms CFT.EllipsoidSphere.d_qF
+#print axioms CFT.EllipsoidSphere.int_div
+#print axioms CFT.EllipsoidSphere.int_quad
+#print axioms CFT.EllipsoidSphere.int_q
+#print axioms CFT.EllipsoidSphere.int_p
+#print axioms CFT.EllipsoidSphere.int_qq
+#print axioms CFT.EllipsoidSphere.mt_pos
+#print axioms CFT.EllipsoidSphere.uu_bdd
+#print axioms CFT.EllipsoidSphere.sm_bdd
+#print axioms CFT.EllipsoidSphere.ex_mt
+#print axioms CFT.EllipsoidSphere.ex_mt2
+#print axioms CFT.EllipsoidSphere.ex_mt4
+#print axioms CFT.EllipsoidSphere.ex_a
+#print axioms CFT.EllipsoidSphere.ex_c
+#print axioms CFT.EllipsoidSphere.ex_w
+#print axioms CFT.EllipsoidSphere.ex_h
 #print axioms CFT.EllipsoidDirac.pr_apply
 #print axioms CFT.EllipsoidDirac.sh_apply
 #print axioms CFT.EllipsoidDirac.two_le
@@ -7289,6 +7309,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.EllipsoidDirac.max_second
 #print axioms CFT.EllipsoidSphere.Sm.inv
 #print axioms CFT.EllipsoidSphere.Sm.sqrt
+#print axioms CFT.EllipsoidSphere.u_sp
 #print axioms CFT.EllipsoidSphere.aF_sm
 #print axioms CFT.EllipsoidSphere.cF_sm
 #print axioms CFT.EllipsoidSphere.aF_nonneg
