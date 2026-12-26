@@ -99,7 +99,9 @@ theorem limit_measure (h : SeqL μ O ε Ψ) (hO : IsOpen O) {m : (E × E → ℂ
     obtain ⟨B, hB⟩ := h.mass (g := g) hO hg.toWd hL h2
     have oU : IsOpen (Kx O (interior L)) := (isOpen_interior.preimage continuous_subtype_val).prod isOpen_univ
     have s1 : Kx O K ⊆ Kx O (interior L) := fun x hx => ⟨h1 hx.1, hx.2⟩
-    have s2 : Kx O (interior L) ⊆ Kx O L := fun x hx => ⟨interior_subset (show x.1.1 ∈ interior L from hx.1), hx.2⟩
+    have s2 : Kx O (interior L) ⊆ Kx O L := fun x hx => by
+      have hx1 : x.1.1 ∈ interior L := hx.1
+      exact ⟨show x.1.1 ∈ L from interior_subset hx1, hx.2⟩
     exact ⟨B, hB.mono fun k hk => (measure_mono (s1.trans s2)).trans hk.2,
       (measure_mono s1).trans (hν.mass oU (h𝒰 (hB.mono fun k hk => (measure_mono s2).trans hk.2)))⟩
   refine ⟨ν, fun K hK hKO => ?_, fun b hb => ?_⟩

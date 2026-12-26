@@ -811,6 +811,7 @@ import CFT.Quantum.SecondLawPhaseTransitions
 import CFT.Quantum.SelfDualCurvature
 import CFT.Quantum.SelfDualMassShell
 import CFT.Quantum.SelfDualUniform
+import CFT.Quantum.SemiclassicalClock
 import CFT.Quantum.SemiclassicalExamples
 import CFT.Quantum.SemiclassicalFlow
 import CFT.Quantum.SemiclassicalLimit
@@ -13184,6 +13185,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SelfDual4.cap_eym
 #print axioms CFT.SelfDual4.cap_phase
 #print axioms CFT.SelfDual4.xii3_headline
+#print axioms CFT.WavePacket.clock_time
+#print axioms CFT.WavePacket.orbit_clock
 #print axioms CFT.Semiclassical.hat_deriv
 #print axioms CFT.Semiclassical.hat_flow_point
 #print axioms CFT.Semiclassical.global_bdd
