@@ -563,6 +563,7 @@ import CFT.Quantum.OscillatorHilbert
 import CFT.Quantum.OscillatorSl2
 import CFT.Quantum.PacketEnergy
 import CFT.Quantum.PacketShift
+import CFT.Quantum.PacketShiftInt
 import CFT.Quantum.PacketSpread
 import CFT.Quantum.ParityPullback
 import CFT.Quantum.PhysicalBranchAffine
@@ -9881,6 +9882,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.WavePacket.Loc.Db
 #print axioms CFT.WavePacket.unit_cs
 #print axioms CFT.WavePacket.Loc.ftc
+#print axioms CFT.WavePacket.Loc.int0
+#print axioms CFT.WavePacket.Loc.Shc
+#print axioms CFT.WavePacket.Loc.shift
+#print axioms CFT.WavePacket.shift2
 #print axioms CFT.ModEnergy.Eig.co_hh
 #print axioms CFT.ModEnergy.Eig.bessel
 #print axioms CFT.ModEnergy.Eig.spread1
