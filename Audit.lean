@@ -8311,6 +8311,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.MeronLevels.h_Vk
 #print axioms CFT.MeronLevels.e_Vk
 #print axioms CFT.MeronLevels.X_Vk
+#print axioms CFT.MeronLevels.iota_apply
+#print axioms CFT.MeronLevels.iota_mem
+#print axioms CFT.MeronLevels.iota_inj
+#print axioms CFT.MeronLevels.X_ex
 #print axioms CFT.MeronLevels.XV_coe
 #print axioms CFT.MeronLevels.level
 #print axioms CFT.MeronLevels.jj_tmul

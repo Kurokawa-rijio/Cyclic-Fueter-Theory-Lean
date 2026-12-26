@@ -68,47 +68,83 @@ theorem X_Vk (hm : m ≤ k) (a : Fin 3) : ∀ v ∈ Vk k m, XF a v ∈ Vk k m :=
     show XF 2 v ∈ _
     rw [this]; exact Submodule.smul_mem _ _ hh'
 
-/-- V_{k,m} の上の X_a（定義） -/
-noncomputable def XV (hm : m ≤ k) (a : Fin 3) : Module.End ℂ (Vk k m) := (XF a).restrict (X_Vk hm a)
+/-- 座標 ι（定義）：c ↦ Σ c_i f^i q_m -/
+noncomputable def iota (k m : ℕ) : (Fin (k + 1) → ℂ) →ₗ[ℂ] F := Fintype.linearCombination ℂ ℂ fun i : Fin (k + 1) => (fF ^ (i : ℕ)) (qq k m)
 
-theorem XV_coe (hm : m ≤ k) (a : Fin 3) (v : Vk k m) : ((XV hm a v : Vk k m) : F) = XF a (v : F) := rfl
+theorem iota_apply (c : Fin (k + 1) → ℂ) : iota k m c = ∑ i, c i • (fF ^ (i : ℕ)) (qq k m) := Fintype.linearCombination_apply _ _ _ _
+
+theorem iota_mem {x : F} : x ∈ Vk k m ↔ ∃ c, iota k m c = x := by
+  simp only [iota_apply]; exact mem_span_range_iff_exists_fun ℂ
+
+theorem iota_inj (hm : m ≤ k) : Function.Injective (iota k m) := by
+  have li : LinearIndependent ℂ fun i : Fin (k + 1) => (fF ^ (i : ℕ)) (qq k m) :=
+    Module.End.eigenvectors_linearIndependent' hF (fun i : Fin (k + 1) => (k : ℂ) - 2 * ((i : ℕ) : ℂ))
+      (fun i j hij => by
+        have : ((i : ℕ) : ℂ) = ((j : ℕ) : ℂ) := mul_left_cancel₀ (two_ne_zero (α := ℂ)) (sub_right_injective hij)
+        exact Fin.ext (by exact_mod_cast this)) _
+      (fun i => ⟨Module.End.mem_eigenspace_iff.mpr (string_h (su2_rep XF_su2) (qq_prim hm) i), string_ne (su2_rep XF_su2) (qq_prim hm) (by omega)⟩)
+  rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
+  intro c hc
+  rw [iota_apply] at hc
+  exact funext (Fintype.linearIndependent_iff.mp li c hc)
+
+theorem X_ex (hm : m ≤ k) (a : Fin 3) (v : Fin (k + 1) → ℂ) : ∃ w, iota k m w = XF a (iota k m v) :=
+  iota_mem.mp (X_Vk hm a _ (iota_mem.mpr ⟨v, rfl⟩))
+
+/-- V_{k,m} の座標での X_a（定義） -/
+noncomputable def XV (hm : m ≤ k) (a : Fin 3) : Module.End ℂ (Fin (k + 1) → ℂ) where
+  toFun v := (X_ex hm a v).choose
+  map_add' v w := iota_inj hm (by
+    rw [(X_ex hm a (v + w)).choose_spec, map_add, map_add, map_add, (X_ex hm a v).choose_spec, (X_ex hm a w).choose_spec])
+  map_smul' c v := iota_inj hm (by
+    rw [(X_ex hm a (c • v)).choose_spec, RingHom.id_apply, _root_.map_smul, _root_.map_smul, _root_.map_smul, (X_ex hm a v).choose_spec])
+
+theorem XV_coe (hm : m ≤ k) (a : Fin 3) (v : Fin (k + 1) → ℂ) : iota k m (XV hm a v) = XF a (iota k m v) := (X_ex hm a v).choose_spec
 
 /-- 定理（重・主）：V_{k,m} は水準 k の空間（次元 k + 1、最高の重さ k） -/
-theorem level (hm : m ≤ k) : Level (V := Vk k m) (XV hm 0) (XV hm 1) (XV hm 2) k where
+theorem level (hm : m ≤ k) : Level (XV hm 0) (XV hm 1) (XV hm 2) k where
   su2 := by
     have h : ∀ a b c : Fin 3, XF a * XF b - XF b * XF a = 2 * XF c → XV hm a * XV hm b - XV hm b * XV hm a = 2 * XV hm c := fun a b c e =>
-      LinearMap.ext fun v => Subtype.ext (by
-        have := LinearMap.congr_fun e (v : F)
-        simp only [LinearMap.sub_apply, LinearMap.mul_apply, two_end] at this ⊢
+      LinearMap.ext fun v => iota_inj hm (by
+        have := LinearMap.congr_fun e (iota k m v)
+        simp only [LinearMap.sub_apply, LinearMap.mul_apply, two_end] at this
+        have t : (2 * XV hm c : Module.End ℂ (Fin (k + 1) → ℂ)) v = (2 : ℂ) • XV hm c v := two_end _
+        rw [t, LinearMap.sub_apply, LinearMap.mul_apply, LinearMap.mul_apply, map_sub, _root_.map_smul, XV_coe, XV_coe, XV_coe, XV_coe, XV_coe]
         exact this)
     exact ⟨h _ _ _ XF_su2.r12, h _ _ _ XF_su2.r23, h _ _ _ XF_su2.r31⟩
-  dim := by
-    have li : LinearIndependent ℂ fun i : Fin (k + 1) => (fF ^ (i : ℕ)) (qq k m) :=
-      Module.End.eigenvectors_linearIndependent' hF (fun i : Fin (k + 1) => (k : ℂ) - 2 * ((i : ℕ) : ℂ))
-        (fun i j hij => by
-          have : ((i : ℕ) : ℂ) = ((j : ℕ) : ℂ) := mul_left_cancel₀ two_ne_zero (sub_right_injective hij)
-          exact Fin.ext (by exact_mod_cast this)) _
-        (fun i => ⟨Module.End.mem_eigenspace_iff.mpr (string_h (su2_rep XF_su2) (qq_prim hm) i), string_ne (su2_rep XF_su2) (qq_prim hm) (by omega)⟩)
-    rw [Vk, finrank_span_eq_card li, Fintype.card_fin]
+  dim := by simp
   prim := by
     have P := qq_prim hm
-    refine ⟨⟨qq k m, by simpa using mem_Vk (m := m) (Nat.zero_le k)⟩, fun h => P.ne (congrArg Subtype.val h), Subtype.ext P.hv, Subtype.ext P.ev⟩
+    have hq : qq k m ∈ Vk k m := by simpa using mem_Vk (k := k) (m := m) (Nat.zero_le k)
+    obtain ⟨x, hx⟩ := iota_mem.mp hq
+    refine ⟨x, fun h => P.ne (by rw [← hx, h, map_zero]), iota_inj hm ?_, iota_inj hm ?_⟩
+    · have := P.hv
+      rw [← hx] at this
+      rw [_root_.map_smul, ← this]
+      simp only [hh, LinearMap.smul_apply, _root_.map_smul, XV_coe]
+    · have := P.ev
+      rw [← hx] at this
+      rw [map_zero, ← this]
+      simp only [ee, LinearMap.smul_apply, LinearMap.sub_apply, map_sub, _root_.map_smul, XV_coe]
 
 /-! ### 埋め込み -/
 
-/-- 埋め込み j（定義）：v ⊗ t ↦ (t_i v)_i -/
-noncomputable def jj (V : Submodule ℂ F) : V ⊗[ℂ] T3 →ₗ[ℂ] Nf :=
-  (V.subtype.compLeft (Fin 3)) ∘ₗ (TensorProduct.piScalarRight ℂ ℂ V (Fin 3)).toLinearMap
+section embed
+variable {V : Type*} [AddCommGroup V] [Module ℂ V]
 
-theorem jj_tmul (V : Submodule ℂ F) (v : V) (t : T3) (i : Fin 3) : jj V (v ⊗ₜ t) i = t i • (v : F) := by
+/-- 埋め込み j（定義）：v ⊗ t ↦ (t_i v)_i -/
+noncomputable def jj (ι : V →ₗ[ℂ] F) : V ⊗[ℂ] T3 →ₗ[ℂ] Nf :=
+  (ι.compLeft (Fin 3)) ∘ₗ (TensorProduct.piScalarRight ℂ ℂ V (Fin 3)).toLinearMap
+
+theorem jj_tmul (ι : V →ₗ[ℂ] F) (v : V) (t : T3) (i : Fin 3) : jj ι (v ⊗ₜ t) i = t i • (ι v) := by
   simp [jj, TensorProduct.piScalarRight, LinearMap.compLeft_apply]
 
-theorem jj_inj (V : Submodule ℂ F) : Function.Injective (jj V) := by
-  have h : Function.Injective (V.subtype.compLeft (Fin 3)) := fun f g e => funext fun i => Subtype.ext (congrFun e i)
+theorem jj_inj (ι : V →ₗ[ℂ] F) (hι : Function.Injective ι) : Function.Injective (jj ι) := by
+  have h : Function.Injective (ι.compLeft (Fin 3)) := fun f g e => funext fun i => hι (congrFun e i)
   exact h.comp (TensorProduct.piScalarRight ℂ ℂ V (Fin 3)).injective
 
-theorem jj_X (V : Submodule ℂ F) (Y : Module.End ℂ V) (a : Fin 3) (hY : ∀ v : V, ((Y v : V) : F) = XF a (v : F)) (z : V ⊗[ℂ] T3) :
-    jj V (Y.rTensor T3 z) = (XF a).compLeft (Fin 3) (jj V z) := by
+theorem jj_X (ι : V →ₗ[ℂ] F) (Y : Module.End ℂ V) (a : Fin 3) (hY : ∀ v : V, ι (Y v) = XF a (ι v)) (z : V ⊗[ℂ] T3) :
+    jj ι (Y.rTensor T3 z) = (XF a).compLeft (Fin 3) (jj ι z) := by
   induction z with
   | zero => simp
   | add p q hp hq => simp only [map_add, hp, hq]
@@ -116,8 +152,8 @@ theorem jj_X (V : Submodule ℂ F) (Y : Module.End ℂ V) (a : Fin 3) (hY : ∀ 
     funext i
     rw [LinearMap.rTensor_tmul, jj_tmul, LinearMap.compLeft_apply, Function.comp_apply, jj_tmul, _root_.map_smul, hY]
 
-theorem jj_ad (V : Submodule ℂ F) (z : V ⊗[ℂ] T3) : jj V (ad1.lTensor V z) = s3.br s3.e1 (jj V z) ∧ jj V (ad2.lTensor V z) = s3.br s3.e2 (jj V z)
-    ∧ jj V (ad3.lTensor V z) = s3.br s3.e3 (jj V z) := by
+theorem jj_ad (ι : V →ₗ[ℂ] F) (z : V ⊗[ℂ] T3) : jj ι (ad1.lTensor V z) = s3.br s3.e1 (jj ι z) ∧ jj ι (ad2.lTensor V z) = s3.br s3.e2 (jj ι z)
+    ∧ jj ι (ad3.lTensor V z) = s3.br s3.e3 (jj ι z) := by
   induction z with
   | zero => simp
   | add p q hp hq => simp only [map_add, hp.1, hq.1, hp.2.1, hq.2.1, hp.2.2, hq.2.2, and_self]
@@ -172,14 +208,14 @@ theorem s3_rel : Su2 s3.X1 s3.X2 s3.X3 ∧ Su2 (s3.br s3.e1 : Module.End ℂ Nf)
 noncomputable def ev (k n : ℕ) : ℂ := (k : ℂ) * (k + 2) / 2 + (n : ℂ) * (n + 2) / 2 - 2
 
 /-- 補題（重）：V が X_a で不変な水準 k の空間のとき、L₁ の固有関数 -/
-theorem vector_functions_gen {V : Submodule ℂ F} {Y : Fin 3 → Module.End ℂ V} (hY : ∀ a (v : V), ((Y a v : V) : F) = XF a (v : F)) (H : Level (Y 0) (Y 1) (Y 2) k) : ∃ b : Idx k bv → Fin 3 → Nf, LinearIndependent ℂ b ∧ ∀ j,
+theorem vector_functions_gen {ι : V →ₗ[ℂ] F} (hι : Function.Injective ι) {Y : Fin 3 → Module.End ℂ V} (hY : ∀ a (v : V), ι (Y a v) = XF a (ι v)) (H : Level (Y 0) (Y 1) (Y 2) k) : ∃ b : Idx k bv → Fin 3 → Nf, LinearIndependent ℂ b ∧ ∀ j,
     s3.l1 (b j 0) (b j 1) (b j 2) = ev k (wt k bv j) • b j 0 ∧ s3.l2 (b j 0) (b j 1) (b j 2) = ev k (wt k bv j) • b j 1 ∧
     s3.l3 (b j 0) (b j 1) (b j 2) = ev k (wt k bv j) • b j 2 := by
   obtain ⟨B, hB⟩ := vector_spectrum H
   obtain ⟨hX, hA, hd⟩ := s3_rel
   obtain ⟨c11, c12, c13, c21, c22, c23, c31, c32, c33⟩ := s3.const
-  let J : (Fin 3 → V ⊗[ℂ] T3) →ₗ[ℂ] (Fin 3 → Nf) := (jj (V)).compLeft (Fin 3)
-  have hJ : Function.Injective J := fun f g e => funext fun i => jj_inj _ (congrFun e i)
+  let J : (Fin 3 → V ⊗[ℂ] T3) →ₗ[ℂ] (Fin 3 → Nf) := (jj ι).compLeft (Fin 3)
+  have hJ : Function.Injective J := fun f g e => funext fun i => jj_inj _ hι (congrFun e i)
   refine ⟨fun j => J (B j), B.linearIndependent.map' J (LinearMap.ker_eq_bot.mpr hJ), fun j => ?_⟩
   have key := (s3.operators (J (B j) 0) (J (B j) 1) (J (B j) 2)).2 hX hA
     (fun u => by have := hd 0 s3.e2 u; rw [show (XF 0).compLeft (Fin 3) s3.e2 = 0 from c12, map_zero, LinearMap.zero_apply, zero_add] at this; exact this)
@@ -198,7 +234,7 @@ theorem vector_functions_gen {V : Submodule ℂ F} {Y : Fin 3 → Module.End ℂ
   have fin : ∀ d, ((4 : ℂ) • ![s3.l1 (J (B j) 0) (J (B j) 1) (J (B j) 2), s3.l2 (J (B j) 0) (J (B j) 1) (J (B j) 2),
       s3.l3 (J (B j) 0) (J (B j) 1) (J (B j) 2)]) d = (4 * ev k (wt k bv j)) • J (B j) d := fun d => by
     rw [← key, act_apply]
-    have h6 := congrArg (jj (V)) (congrFun h5 d)
+    have h6 := congrArg (jj ι) (congrFun h5 d)
     rw [act_apply, map_add, map_add, cm, cm, cm, Pi.smul_apply, _root_.map_smul] at h6
     exact h6
   have can : ∀ (x y : Nf) (r : ℂ), (4 : ℂ) • x = (4 * r) • y → x = r • y := fun x y r h => by
@@ -210,21 +246,21 @@ theorem vector_functions_gen {V : Submodule ℂ F} {Y : Fin 3 → Module.End ℂ
 theorem vector_functions (hm : m ≤ k) : ∃ b : Idx k bv → Fin 3 → Nf, LinearIndependent ℂ b ∧ ∀ j,
     s3.l1 (b j 0) (b j 1) (b j 2) = ev k (wt k bv j) • b j 0 ∧ s3.l2 (b j 0) (b j 1) (b j 2) = ev k (wt k bv j) • b j 1 ∧
     s3.l3 (b j 0) (b j 1) (b j 2) = ev k (wt k bv j) • b j 2 :=
-  vector_functions_gen (XV_coe hm) (level hm)
+  vector_functions_gen (iota_inj hm) (XV_coe hm) (level hm)
 
 /-- 補題（重）：V が X_a で不変な水準 k の空間のとき、L₀ の固有関数 -/
-theorem scalar_functions_gen {V : Submodule ℂ F} {Y : Fin 3 → Module.End ℂ V} (hY : ∀ a (v : V), ((Y a v : V) : F) = XF a (v : F)) (H : Level (Y 0) (Y 1) (Y 2) k) : ∃ b : Idx k (fun _ : Unit => 2) → Nf, LinearIndependent ℂ b ∧ ∀ j,
+theorem scalar_functions_gen {ι : V →ₗ[ℂ] F} (hι : Function.Injective ι) {Y : Fin 3 → Module.End ℂ V} (hY : ∀ a (v : V), ι (Y a v) = XF a (ι v)) (H : Level (Y 0) (Y 1) (Y 2) k) : ∃ b : Idx k (fun _ : Unit => 2) → Nf, LinearIndependent ℂ b ∧ ∀ j,
     s3.l0 (b j) = ev k (wt k (fun _ : Unit => 2) j) • b j := by
   obtain ⟨B, hB⟩ := scalar_spectrum H
-  refine ⟨fun j => jj _ (B j), B.linearIndependent.map' _ (LinearMap.ker_eq_bot.mpr (jj_inj _)), fun j => ?_⟩
-  have h := congrArg (jj (V)) (hB j)
-  have e1 : ∀ z, jj (V) (E2 (Y 0) ad1 z) = (2 * s3.X1 + s3.br s3.e1) (jj _ z) := fun z => by
+  refine ⟨fun j => jj _ (B j), B.linearIndependent.map' _ (LinearMap.ker_eq_bot.mpr (jj_inj _ hι)), fun j => ?_⟩
+  have h := congrArg (jj ι) (hB j)
+  have e1 : ∀ z, jj ι (E2 (Y 0) ad1 z) = (2 * s3.X1 + s3.br s3.e1) (jj _ z) := fun z => by
     have t : (2 * s3.X1 : Module.End ℂ Nf) (jj _ z) = (2 : ℂ) • s3.X1 (jj _ z) := two_end _
     rw [E2_apply, map_add, _root_.map_smul, jj_X _ _ _ (hY _), (jj_ad _ z).1, LinearMap.add_apply, t]; rfl
-  have e2 : ∀ z, jj (V) (E2 (Y 1) ad2 z) = (2 * s3.X2 + s3.br s3.e2) (jj _ z) := fun z => by
+  have e2 : ∀ z, jj ι (E2 (Y 1) ad2 z) = (2 * s3.X2 + s3.br s3.e2) (jj _ z) := fun z => by
     have t : (2 * s3.X2 : Module.End ℂ Nf) (jj _ z) = (2 : ℂ) • s3.X2 (jj _ z) := two_end _
     rw [E2_apply, map_add, _root_.map_smul, jj_X _ _ _ (hY _), (jj_ad _ z).2.1, LinearMap.add_apply, t]; rfl
-  have e3 : ∀ z, jj (V) (E2 (Y 2) ad3 z) = (2 * s3.X3 + s3.br s3.e3) (jj _ z) := fun z => by
+  have e3 : ∀ z, jj ι (E2 (Y 2) ad3 z) = (2 * s3.X3 + s3.br s3.e3) (jj _ z) := fun z => by
     have t : (2 * s3.X3 : Module.End ℂ Nf) (jj _ z) = (2 : ℂ) • s3.X3 (jj _ z) := two_end _
     rw [E2_apply, map_add, _root_.map_smul, jj_X _ _ _ (hY _), (jj_ad _ z).2.2, LinearMap.add_apply, t]; rfl
   simp only [L0, LinearMap.smul_apply, LinearMap.add_apply, LinearMap.mul_apply, _root_.map_smul, map_add, e1, e2, e3] at h
@@ -236,6 +272,8 @@ theorem scalar_functions_gen {V : Submodule ℂ F} {Y : Fin 3 → Module.End ℂ
 /-- 定理（重・主）：スカラー（a₀ とゴースト）の実際の固有関数 -/
 theorem scalar_functions (hm : m ≤ k) : ∃ b : Idx k (fun _ : Unit => 2) → Nf, LinearIndependent ℂ b ∧ ∀ j,
     s3.l0 (b j) = ev k (wt k (fun _ : Unit => 2) j) • b j :=
-  scalar_functions_gen (XV_coe hm) (level hm)
+  scalar_functions_gen (iota_inj hm) (XV_coe hm) (level hm)
+
+end embed
 
 end CFT.MeronLevels

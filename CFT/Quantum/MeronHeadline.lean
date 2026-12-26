@@ -33,6 +33,7 @@ noncomputable def dens (hb g μ C a a1 a2 a3 : ℝ) : ℝ :=
 /-- 帽子の ⁽³⁾H の係数 β_g = −3·62ħ/(2880π²)（定義、SU(2) の 3 本） -/
 noncomputable def bg (hb : ℝ) : ℝ := -(186 * hb / (2880 * π ^ 2))
 
+set_option maxHeartbeats 4000000 in
 /-- V.7′（定理・重）：
     (1) 裸の結合定数の古典のエネルギーと、揺らぎの零点エネルギー（曲率の引き算をしたもの）の和は、δ → +0 で 2π²a⁴ρ に収束する。
         ρ は、走る結合定数での古典の密度 (3/2a⁴)(1/g²(1/a))、定数、自由場 3 本の曲率の項の和。C は a、g、μ、ħ によらない。
@@ -113,6 +114,7 @@ theorem v7p_headline : ∃ C : ℝ,
       rw [e]
       refine h2.congr_deriv ?_
       field_simp
+      ring
     · unfold dens run b0
       rw [one_div (μ * a), one_div (μ * exp (-(4 / 11 * C)) * a), log_inv, log_inv, log_mul hμ.ne' ha.ne',
         log_mul (by positivity) ha.ne', log_mul hμ.ne' (exp_pos _).ne', log_exp]
@@ -131,6 +133,7 @@ theorem v7p_headline : ∃ C : ℝ,
       refine k2.congr_deriv ?_
       have := hμ.ne'
       field_simp
+      ring
     have hi : HasDerivAt (fun s => (a s ^ 4)⁻¹) (-(4 * a t ^ 3 * a1 t) / (a t ^ 4) ^ 2) t := by
       have := ((h t).pow 4).inv (pow_ne_zero 4 hat)
       refine this.congr_deriv ?_
@@ -148,6 +151,7 @@ theorem v7p_headline : ∃ C : ℝ,
       simp only at e'
       rw [e, e', hT]
       refine hs.congr_deriv ?_
+      clear hs hv hi hrun e e' hT h h1 h2 h3 hC
       generalize run hb g μ (a t) = r
       generalize rhoC 62 (-18) (a t) (a1 t) (a2 t) (a3 t) = q
       generalize TC 62 (-18) (a t) (a1 t) (a2 t) (a3 t) a4 = w
