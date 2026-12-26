@@ -61,3 +61,4 @@ theorem shell_support (hO : IsOpen O) (hU : ∀ n : ℕ, ContDiffOn ℝ n U O) (
   exact ⟨h1, not_not.1 fun h => h2 ⟨h1, h⟩⟩
 
 end CFT.Semiclassical
+

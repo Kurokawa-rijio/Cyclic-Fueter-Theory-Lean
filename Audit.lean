@@ -529,6 +529,7 @@ import CFT.Quantum.MagneticChargeThermo
 import CFT.Quantum.MagneticPhaseSelection
 import CFT.Quantum.MeasureCut
 import CFT.Quantum.MeasureLimit
+import CFT.Quantum.MeasureMain
 import CFT.Quantum.MeasurePositive
 import CFT.Quantum.MeasureSupport
 import CFT.Quantum.MeasureSymbol
@@ -9427,6 +9428,9 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Semiclassical.SeqL.locbdd
 #print axioms CFT.Semiclassical.Hm_int
 #print axioms CFT.Semiclassical.SeqL.near
+#print axioms CFT.Semiclassical.Family.seq
+#print axioms CFT.Semiclassical.Dh_flow
+#print axioms CFT.Semiclassical.measure_emergence
 #print axioms CFT.Semiclassical.fp_smooth
 #print axioms CFT.Semiclassical.fp_cpt
 #print axioms CFT.Semiclassical.fp_int
