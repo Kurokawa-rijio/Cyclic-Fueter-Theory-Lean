@@ -11,6 +11,7 @@ import CFT.Quantum.CapStressHeadline
 import CFT.Quantum.GravitonHeadline
 import CFT.Spherical.DumbbellShapeHeadline
 import CFT.Quantum.AffineHeadline
+import CFT.Cartan.SecondStageHeadline
 import CFT.Quantum.SchwarzianDensityHeadline
 import CFT.Quantum.TensorMixingHeadline
 import CFT.Quantum.ResidualGauge
@@ -376,13 +377,13 @@ alias II_3_phase_neck := CFT.EYM.phase_neck
 /-- II.4(運動学、部（主張が強い）、2026-12-16 突き合わせで再判定、旧:完):Codazzi 一般解、構造式、第一段階の両立条件。運動学:Cartan 幾何。作用:—。力学:— -/
 alias II_4_codazzi_to_flow := CFT.Diagonal.codazzi_to_flow
 
-/-- II.5(運動学、部（推論欠落）、旧:完(外)):第二段階の両立条件、階数 12。運動学:Cartan 幾何(C2 枠)。作用:—。力学:— -/
+/-- II.5(運動学、完（連言）、旧:🔒):部品。見出しは `II_5_headline` -/
 alias II_5_Bj_frame := CFT.Cartan.C2.Bj_frame
 
-/-- II.5(運動学、部（推論欠落）、旧:完(外)):第二段階の両立条件、階数 12。運動学:Cartan 幾何(C2 枠)。作用:—。力学:— -/
+/-- II.5(運動学、完（連言）、旧:🔒):部品。見出しは `II_5_headline` -/
 alias II_5_Bj_star := CFT.Cartan.Bj_star
 
-/-- II.5(運動学、部（推論欠落）、旧:完(外)):第二段階の両立条件、階数 12。運動学:Cartan 幾何(C2 枠)。作用:—。力学:— -/
+/-- II.5(運動学、完（連言）、旧:🔒):部品。見出しは `II_5_headline` -/
 alias II_5_rank12_star := CFT.Cartan.rank12_star
 
 /-- II.6(運動学、完（単一）、2026-12-16 突き合わせで再判定、旧:完):対角型・整列型の非存在。運動学:Cartan 幾何。作用:—。力学:— -/
@@ -2268,7 +2269,7 @@ alias X_12_zero_mode_unique_both_signs := CFT.TwistZeroModeAssembly.zero_mode_un
 /-- XV.21(部（推論欠落）):代表定理 `CFT.CapDiracPartner.cap_zero_mode_and_tower`。留保:球対称 Dirac 場からの縮約と規格化の同定が型外 -/
 alias XV_21_cap_zero_mode_and_tower := CFT.CapDiracPartner.cap_zero_mode_and_tower
 
-/-- II.5(部（推論欠落）):代表定理 `CFT.Cartan.SecondStageRank12Near.rank12_near`。留保:L0j/L1j の導出、既約成分の一般点への持ち上げ、両立条件の数え上げが型外 -/
+/-- II.5:旧い部品 `CFT.Cartan.SecondStageRank12Near.rank12_near`（一点の近傍での単射性）。見出しは `II_5_headline` -/
 alias II_5_rank12_near := CFT.Cartan.SecondStageRank12Near.rank12_near
 
 /-- V.1(部（推論欠落）):代表定理 `CFT.ConformalWignerGauge.conformal_correspondence_assembly`。留保:共形共変性の同定と接続の大域的同定が型外 -/
@@ -2744,5 +2745,8 @@ alias VII_4_expansion := CFT.EllipsoidSphere.vii4_expansion
 
 /-- VII.4（完（連言））：丸い球は狭義の局所最小 -/
 alias VII_4_local_min := CFT.EllipsoidSphere.vii4_local_min
+
+/-- II.5(完（連言）):第二段階の両立条件と係数行列の階数 `CFT.Cartan.Jet.ii5_headline`。一般の点は、B = 0 の実の点での開かつ稠密の意味 -/
+alias II_5_headline := CFT.Cartan.Jet.ii5_headline
 
 end CFT.Index

@@ -12,7 +12,9 @@
   したがって左核は 21 − 12 = 9 次元で、SSK の K0〜K3 と Hessian の捩れ 3 本(合わせて 7 本、自動的に消える)
   を除くと独立な両立条件は高々 2 本:rank C ≤ 2(SecondStage の結論の前提を Lean で閉じた)。
   注意:L1j、L2j は sympy の e_k B(検証スクリプト)の多項式をそのまま写したもの。L0j と同じく、
-  枠の導分から e_k B を展開した式であることは生成器の段で、Lean の枠の公理からは導いていない。
+  枠の導分から e_k B を展開した式であることは生成器の段で、このファイルでは枠の公理から導いていない。
+  （2026-12-26：枠の導分から出した式は `CFT.Cartan.Jet.Lw`・`Rw`。L0j との一致は `L0_jet`。
+  一般の点での階数は `CFT.Cartan.Jet.rank_iff`・`gen_dense`。）
 -/
 import CFT.Cartan.SecondStageCompatibility
 

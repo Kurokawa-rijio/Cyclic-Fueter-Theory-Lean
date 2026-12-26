@@ -2,7 +2,7 @@
 
 `scripts/NonemptyCoverage.py` で作る。範囲は、台帳の「完」の行の**定理名の欄**にある定理。
 
-- 項目 153、定理 1048、例の証明があるもの 1048、ないもの 0
+- 項目 154、定理 1052、例の証明があるもの 1052、ないもの 0
 - 例は、定理の型の表に出た仮定（∧ の枝ごと、宇宙 0。↔・∃・¬・≠・∀ᶠ の内側と定義の中は開かない）をみたす値。定数や 0 のこともある
 
 ## 仮定を一つだけ外した残りについて示したもの
@@ -37,6 +37,7 @@
 | I.8 | `CFT.TwoFaces.two_faces` → `CFT.NonemptyHandA.nv_TwoFaces_two_faces`<br>`CFT.G1.g1_tau1_fixed_det` → `CFT.NonemptyHandA.nv_G1_g1_tau1_fixed_det`<br>`CFT.G1.g1_tau2_fixed_lorentz` → `CFT.NonemptyHandA.nv_G1_g1_tau2_fixed_lorentz`<br>`CFT.G1.g1_kappa_eq_tau1_tau2` → `CFT.NonemptyA.nv_G1_g1_kappa_eq_tau1_tau2`<br>`CFT.RootDuality.det_M` → `CFT.NonemptyA.nv_RootDuality_det_M`<br>`CFT.RootDuality.real_slice_unitary` → `CFT.NonemptyA.nv_RootDuality_real_slice_unitary`<br>`CFT.RootDuality.imag_slice_hermitian` → `CFT.NonemptyA.nv_RootDuality_imag_slice_hermitian`<br>`CFT.RootDuality.wick_path` → `CFT.NonemptyA.nv_RootDuality_wick_path`<br>`CFT.RootDuality.curvature_flip` → `CFT.NonemptyA.nv_RootDuality_curvature_flip`<br>`CFT.RootDuality.hemisphere_on_sphere` → `CFT.NonemptyA.nv_RootDuality_hemisphere_on_sphere`<br>`CFT.RootDuality.hemisphere_deriv` → `CFT.NonemptyA.nv_RootDuality_hemisphere_deriv`<br>`CFT.RootDuality.hemisphere_conformal` → `CFT.NonemptyA.nv_RootDuality_hemisphere_conformal`<br>`CFT.RootDuality.equator_at_infinity` → `CFT.NonemptyA.nv_RootDuality_equator_at_infinity` |
 | II.1 (Z2) | `CFT.Action.spin_torsion_free` → `CFT.NonemptyA.nv_Action_spin_torsion_free`<br>`CFT.Action.spin_is_witten` → `CFT.NonemptyA.nv_Action_spin_is_witten`<br>`CFT.ActionUniq.spin_unique` → `CFT.NonemptyHandA.nv_ActionUniq_spin_unique`<br>`CFT.Action.lambda_zero` → `CFT.NonemptyHandA.nv_Action_lambda_zero`<br>`CFT.Action.junction_ghy` → `CFT.NonemptyA.nv_Action_junction_ghy`<br>`CFT.EYM.ym_stress` → `CFT.NonemptyA.nv_EYM_ym_stress`<br>`CFT.EYM.sector_geodesic` → `CFT.NonemptyA.nv_EYM_sector_geodesic`<br>`CFT.EYM.phase_form` → `CFT.NonemptyHandA.nv_EYM_phase_form` |
 | II.3 (Z3) | `CFT.FixGeo.s3_global` → `CFT.NonemptyA.nv_FixGeo_s3_global`<br>`CFT.FixGeo.s3_amplitude` → `CFT.NonemptyA.nv_FixGeo_s3_amplitude`<br>`CFT.FixGeo.s3_pole_regular` → `CFT.NonemptyA.nv_FixGeo_s3_pole_regular`<br>`CFT.FixGeo.flat_global` → `CFT.NonemptyA.nv_FixGeo_flat_global`<br>`CFT.EYM.phase_neck` → `CFT.NonemptyRestA.nv_EYM_phase_neck` |
+| II.5 (Z4-3) | `CFT.Cartan.Jet.ii5_headline` → `CFT.NonemptyII5.exHeadline`<br>`CFT.Cartan.Jet.e_BB_Lw` → `CFT.NonemptyII5.exBB`<br>`CFT.Cartan.Jet.e_Lw` → `CFT.NonemptyII5.exLw`<br>`CFT.Cartan.C2.Bj_frame` → `CFT.NonemptyII5.exBj` |
 | II.6 (Z4-D, E) | `CFT.Diagonal.diagonal_class_degenerate` → `CFT.NonemptyHandA.nv_Diagonal_diagonal_class_degenerate`<br>`CFT.Diagonal.flow_s1` → `CFT.NonemptyHandA.nv_Diagonal_flow_s1` |
 | II.9 (Z5) | `CFT.Z5.static_classification` → `CFT.NonemptyHandA.nv_Z5_static_classification`<br>`CFT.Z5.static_W_trichotomy` → `CFT.NonemptyHandA.nv_Z5_static_W_trichotomy`<br>`CFT.Z5.const_of_discrete` → `CFT.NonemptyHandA.nv_Z5_const_of_discrete`<br>`CFT.AlphaII.br_lapse_d1` → `CFT.NonemptyA.nv_AlphaII_br_lapse_d1`<br>`CFT.Z5.flow_E0` → `CFT.NonemptyHandA.nv_Z5_flow_E0`<br>`CFT.Z5.E0_eq` → `CFT.NonemptyA.nv_Z5_E0_eq` |
 | III.1 (Z6) | `CFT.AlphaIII.israel_jump` → `CFT.NonemptyA.nv_AlphaIII_israel_jump`<br>`CFT.S4J.gauss_tube` → `CFT.NonemptyHandE.nv_S4J_gauss_tube`<br>`CFT.RJ.rj_tube_mismatch` → `CFT.NonemptyA.nv_RJ_rj_tube_mismatch`<br>`CFT.RJ.rj_color_dumbbell` → `CFT.NonemptyHandA.nv_RJ_rj_color_dumbbell`<br>`CFT.IsraelAssembly.timelike_shellfree_impossible` → `CFT.NonemptyHandA.nv_IsraelAssembly_timelike_shellfree_impossible` |
@@ -183,7 +184,7 @@
 
 ## 本文か索引（`CFT/Index.lean`）にだけ名前が出る定理
 
-279 本のうち、例の証明があるもの 248。ないものは、差し替えた旧い定理、仮定が両立しないか首にあてはまらない旧い部品、別の定理に置き換わった旧い組立て（XV.26 の周期解の枝は、例があるかを調べていない）：
+288 本のうち、例の証明があるもの 251。ないものは、差し替えた旧い定理、仮定が両立しないか首にあてはまらない旧い部品、別の定理に置き換わった旧い組立て（XV.26 の周期解の枝は、例があるかを調べていない。II.5 の `c2_not_nonneg` は、実の点をもつ C2 枠があるか不明）：
 
 - `CFT.AlphaCompleteA.H_a`（VI.6 (Z35)、VI.6（索引））
 - `CFT.AlphaVI.bracket_TK`（VI.6 (Z35)、VI.6（索引））
@@ -191,6 +192,12 @@
 - `CFT.BetaNeckEllipsoidClassification.beta_density_exists_unique`（V.7p（索引））
 - `CFT.BetaNeckEllipsoidClassification.ellipsoid_coeff_strict_local_min`（VII.4（索引））
 - `CFT.BetaNeckEllipsoidClassification.neck_backreaction_sign`（V.7_N（索引））
+- `CFT.Cartan.Bj_star`（II.5 (Z4-3)、II.5（索引））
+- `CFT.Cartan.Jet.T_0`（II.5 (Z4-3)）
+- `CFT.Cartan.Jet.T_11`（II.5 (Z4-3)）
+- `CFT.Cartan.Jet.c2_not_nonneg`（II.5 (Z4-3)）
+- `CFT.Cartan.SecondStageRank12Near.rank12_near`（II.5 (Z4-3)、II.5（索引））
+- `CFT.Cartan.rank12_star`（II.5 (Z4-3)、II.5（索引））
 - `CFT.ClaimAssemblyX10B13.neck_temperature_acceleration_classification`（X.13）
 - `CFT.ClaimAssemblyXV.xv9_graviton_mode`（XV.9、XV.9（索引））
 - `CFT.DumbbellAssembly.collapse_before_half_period`（IV.5 (Z9-c)）
@@ -278,6 +285,9 @@
 | `CFT.CapNeckBridge.xiii3_scale_sign` | XIII.3 | `CFT.NonemptyText.nv_CapNeckBridge_xiii3_scale_sign` |
 | `CFT.CapNeckFullAssembly.neck_coordinate_tendsto_ends` | XIII.1 | `CFT.NonemptyText.nv_CapNeckFullAssembly_neck_coordinate_tendsto_ends` |
 | `CFT.CapNeckFullAssembly.xiii1_full` | XIII.1、XIII.1（索引） | `CFT.NonemptyTextHandA.nv_CapNeckFullAssembly_xiii1_full` |
+| `CFT.Cartan.Jet.Bj_quad` | II.5 (Z4-3) | `CFT.NonemptyII5.exQuad` |
+| `CFT.Cartan.Jet.cond_rank` | II.5 (Z4-3) | `CFT.NonemptyII5.exCond` |
+| `CFT.Cartan.Jet.rank_iff` | II.5 (Z4-3) | `CFT.NonemptyII5.exRank` |
 | `CFT.ClosedMassInversionEntry.ks_constant_sector_sign_flip_iff` | XV.9-I | `CFT.NonemptyText.nv_ClosedMassInversionEntry_ks_constant_sector_sign_flip_iff` |
 | `CFT.ClosedMassInversionEntry.ks_inversion_defect` | XV.9-I | `CFT.NonemptyText.nv_ClosedMassInversionEntry_ks_inversion_defect` |
 | `CFT.ClosedMassInversionEntry.ks_inversion_sqrt_two_counterexample` | XV.9-I | `CFT.NonemptyText.nv_ClosedMassInversionEntry_ks_inversion_sqrt_two_counterexample` |
