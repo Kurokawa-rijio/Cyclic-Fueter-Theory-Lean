@@ -89,7 +89,7 @@ theorem psirx_half (hε : 0 < ε) (hR : 0 < R) (h1 : 2 * ε ≤ (R / 2) ^ 2) (S 
   have hb : 0 < 1 / (2 * ε) := by positivity
   have w := half_gen S s (F := fun q => (ε : ℂ) * psirx R S s α β q)
     (g := fun i x => (ε : ℂ) * (Nx ε R * ci' α β i * -(2 * Real.sin (Real.pi * nu ε S.E i)) * ra1 ε (R / 2) (nu ε S.E i) x))
-    (fun x f => by unfold psirx; rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun i _ => by ring)
+    (fun x f => by unfold psirx; simp only [Finset.mul_sum]; exact Finset.sum_congr rfl fun i _ => by ring)
     (stronglyMeasurable_const.mul (psirx_meas hε hR S s α β h)) (H := fun x => Q * Real.exp (-(1 / (2 * ε)) * x ^ 2)) ((integrable_exp_neg_mul_sq hb).const_mul Q)
     (fun x => by positivity) (fun x hx => by
       have b : ∀ i ∈ s, ‖(ε : ℂ) * (Nx ε R * ci' α β i * -(2 * Real.sin (Real.pi * nu ε S.E i)) * ra1 ε (R / 2) (nu ε S.E i) x)‖ ^ 2

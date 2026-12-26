@@ -600,6 +600,7 @@ import CFT.Quantum.PacketState
 import CFT.Quantum.PacketTest
 import CFT.Quantum.PacketWigDiff
 import CFT.Quantum.PacketWigner
+import CFT.Quantum.PacketWindow
 import CFT.Quantum.ParityPullback
 import CFT.Quantum.PhysicalBranchAffine
 import CFT.Quantum.PhysicalInnerProductAssembly

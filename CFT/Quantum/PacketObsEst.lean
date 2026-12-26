@@ -167,3 +167,4 @@ theorem obs_est (hε : 0 < ε) (h1 : ε ≤ 1) (hR : 0 < R) (h2 : ε ≤ (R / 2)
   ring
 
 end CFT.WavePacket
+

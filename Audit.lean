@@ -603,6 +603,7 @@ import CFT.Quantum.PacketState
 import CFT.Quantum.PacketTest
 import CFT.Quantum.PacketWigDiff
 import CFT.Quantum.PacketWigner
+import CFT.Quantum.PacketWindow
 import CFT.Quantum.ParityPullback
 import CFT.Quantum.PhysicalBranchAffine
 import CFT.Quantum.PhysicalInnerProductAssembly
@@ -10138,6 +10139,15 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.WavePacket.ee_box
 #print axioms CFT.WavePacket.tri_le
 #print axioms CFT.WavePacket.wig_eq
+#print axioms CFT.WavePacket.mo_meas
+#print axioms CFT.WavePacket.mo_le
+#print axioms CFT.WavePacket.mo_zero
+#print axioms CFT.WavePacket.mo_eq
+#print axioms CFT.WavePacket.m_fam
+#print axioms CFT.WavePacket.m_sup
+#print axioms CFT.WavePacket.Fam.mono
+#print axioms CFT.WavePacket.dens_win
+#print axioms CFT.WavePacket.cur_win
 #print axioms CFT.Parity.e0v
 #print axioms CFT.Parity.e1v
 #print axioms CFT.Parity.e2v
