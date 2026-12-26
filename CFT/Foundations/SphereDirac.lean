@@ -13,7 +13,7 @@ import CFT.Quantum.EllipsoidCliffordAlgebra
 
 namespace CFT.SphereCalc
 
-open Finset MeasureTheory Metric CFT.EllipsoidDirac
+open Finset Metric CFT.EllipsoidDirac
 
 namespace SV
 
@@ -123,13 +123,9 @@ theorem Pd_Pd (hγ : IsCliff γ) (f : SV N S) : Pd γ (Pd γ f) = cu γ (Pd γ f
     rw [Pd_apply, map_sum, map_sum]
     exact sum_congr rfl fun k _ => by rw [D_G]
   have h1 : Pd γ (Pd γ f) = ∑ j, ∑ k, G γ k (G γ j (D k (D j f))) := by rw [h0, sum_comm]
-  have h2 : Pd γ (Pd γ f) + Pd γ (Pd γ f) = (cu γ (Pd γ f) - -cu γ (Pd γ f)) + ∑ j, (2 : ℝ) • D j (D j f) := by
-    conv_lhs => rw [h1]
-    rw [← h1, h0]
-    conv_lhs => rw [← h0, h1]
-    rw [← h1]
-    nth_rewrite 1 [h0]
-    rw [h1, ← sum_straight, ← sum_swap hγ, ← sum_sub_distrib, ← sum_add_distrib, ← sum_add_distrib]
+  have h2 : (∑ j, ∑ k, G γ j (G γ k (D j (D k f)))) + ∑ j, ∑ k, G γ k (G γ j (D k (D j f)))
+      = ((∑ j, ∑ k, G γ j (G γ k (U j (D k f)))) - ∑ j, ∑ k, G γ j (G γ k (U k (D j f)))) + ∑ j, (2 : ℝ) • D j (D j f) := by
+    rw [← sum_sub_distrib, ← sum_add_distrib, ← sum_add_distrib]
     refine sum_congr rfl fun j _ => ?_
     rw [← sum_sub_distrib, ← sum_add_distrib]
     have e : ∀ k : Fin N, G γ j (G γ k (D j (D k f))) + G γ k (G γ j (D k (D j f)))
@@ -145,7 +141,7 @@ theorem Pd_Pd (hγ : IsCliff γ) (f : SV N S) : Pd γ (Pd γ f) = cu γ (Pd γ f
       · exact absurd h2.symm h1
       · abel
     simp only [e, sum_add_distrib, sum_ite_eq, mem_univ, if_true]
-  rw [← two_smul ℝ (Pd γ (Pd γ f)), ← smul_sum] at h2
+  rw [← h0, ← h1, sum_straight, sum_swap hγ, ← two_smul ℝ (Pd γ (Pd γ f)), ← smul_sum] at h2
   refine smul_right_injective _ (two_ne_zero' ℝ) (h2.trans ?_)
   show _ = (2 : ℝ) • _
   module
@@ -190,7 +186,7 @@ theorem A_Pm (L : S →L[ℝ] S) (m : ℕ) : ∀ f ∈ (Pm m : Submodule ℝ (SV
   | zero => rintro _ ⟨s, rfl⟩; exact ⟨L s, (A_co L s).symm⟩
   | succ m ih =>
     refine Pm_ind (X := (Pm (m + 1)).comap (A L)) (fun f hf => Pm_le m (ih f hf)) fun j f hf => ?_
-    show A L (U j f) ∈ _
+    show A L (U j f) ∈ (Pm (m + 1) : Submodule ℝ (SV N S))
     rw [← U_A]
     exact U_Pm (ih f hf) j
 
@@ -204,11 +200,11 @@ theorem D_Pm (j : Fin N) (m : ℕ) : ∀ f ∈ (Pm m : Submodule ℝ (SV N S)), 
   | zero => rintro _ ⟨s, rfl⟩; rw [D_co, Nat.cast_zero, zero_smul, add_zero]; exact Submodule.zero_mem _
   | succ m ih =>
     refine Pm_ind (X := (Pm (m + 1)).comap (D j + ((m + 1 : ℕ) : ℝ) • U j)) (fun f hf => ?_) fun k f hf => ?_
-    · show D j f + ((m + 1 : ℕ) : ℝ) • U j f ∈ _
+    · show D j f + ((m + 1 : ℕ) : ℝ) • U j f ∈ (Pm (m + 1) : Submodule ℝ (SV N S))
       have : D j f + ((m + 1 : ℕ) : ℝ) • U j f = (D j f + (m : ℝ) • U j f) + U j f := by push_cast; module
       rw [this]
       exact Submodule.add_mem _ (Pm_le m (ih f hf)) (U_Pm hf j)
-    · show D j (U k f) + ((m + 1 : ℕ) : ℝ) • U j (U k f) ∈ _
+    · show D j (U k f) + ((m + 1 : ℕ) : ℝ) • U j (U k f) ∈ (Pm (m + 1) : Submodule ℝ (SV N S))
       have : D j (U k f) + ((m + 1 : ℕ) : ℝ) • U j (U k f) = U k (D j f + (m : ℝ) • U j f) + if k = j then f else 0 := by
         rw [D_U, map_add, map_smul, U_U k j]
         push_cast
@@ -282,8 +278,8 @@ theorem Rot_Pm (k j : Fin N) (m : ℕ) : ∀ f ∈ (Pm m : Submodule ℝ (SV N S
       rw [Rot_apply, Rot_apply, D_U, D_U]
       simp only [map_sub, map_add]
       rw [U_U k i (D j f), U_U j i (D k f), U_U k j (U i f)]
-      split_ifs <;> simp only [map_zero] <;> abel
-    show Rot k j (U i f) ∈ _
+      split_ifs <;> (try simp only [map_zero]) <;> abel
+    show Rot k j (U i f) ∈ (Pm (m + 1) : Submodule ℝ (SV N S))
     rw [this]
     exact Submodule.sub_mem _ (Submodule.add_mem _ (U_Pm (ih f hf) i) (ite_mem (U_Pm hf k) _)) (ite_mem (U_Pm hf j) _)
 
