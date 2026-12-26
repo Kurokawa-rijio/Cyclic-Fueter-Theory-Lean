@@ -71,17 +71,18 @@ theorem psir_f (hε : 0 < ε) (hR : 0 < R) (h1 : ε ≤ (R / 2) ^ 2) (S : Eig ε
     {x : ℝ} (hx : 0 ≤ x) :
     ∫ f, ‖psir R S s α β (x, f)‖ ^ 2 ≤ 4 * Nx ε R ^ 2 * (Real.exp (-(x ^ 2 / (2 * ε))) * Real.exp (-((R / 2) ^ 2 / ε))) ^ 2 := by
   refine (le_of_eq (coef_sq S s fun i => (Nx ε R : ℂ) * ci' α β i * -(2 * Real.sin (Real.pi * nu ε S.E i)) * ra ε (R / 2) (nu ε S.E i) x)).trans ?_
-  set T := Real.exp (-(x ^ 2 / (2 * ε))) * Real.exp (-((R / 2) ^ 2 / ε))
+  set T := Real.exp (-(x ^ 2 / (2 * ε))) * Real.exp (-((R / 2) ^ 2 / ε)) with hT
   have b : ∀ i ∈ s, ‖(Nx ε R : ℂ) * ci' α β i * -(2 * Real.sin (Real.pi * nu ε S.E i)) * ra ε (R / 2) (nu ε S.E i) x‖ ^ 2
       ≤ (α i ^ 2 + β i ^ 2) * (4 * Nx ε R ^ 2 * T ^ 2) := fun i _ => by
     have r := ra_small hε (by positivity : 0 < R / 2) h1 (nu_ge S hε i) hx
+    rw [← hT] at r
     have r2 := pow_le_pow_left₀ (norm_nonneg _) r 2
     have c : ‖ci' α β i‖ ^ 2 = α i ^ 2 + β i ^ 2 := by
       unfold ci'; rw [Complex.norm_eq_abs, Complex.sq_abs, normSq_add_mul_I]
     have sn : ‖-(2 * (Real.sin (Real.pi * nu ε S.E i) : ℂ))‖ ^ 2 ≤ 4 := by
       rw [norm_neg, norm_mul, norm_real, mul_pow, Real.norm_eq_abs, _root_.sq_abs]
       norm_num
-      nlinarith [Real.sin_sq_add_cos_sq (Real.pi * nu ε S.E i), sq_nonneg (Real.cos (Real.pi * nu ε S.E i))]
+      exact Real.abs_sin_le_one _
     rw [norm_mul, norm_mul, norm_mul, mul_pow, mul_pow, mul_pow, c, norm_real, Real.norm_eq_abs, _root_.sq_abs]
     have k := mul_le_mul sn r2 (sq_nonneg _) (by norm_num)
     have k2 := mul_le_mul_of_nonneg_left k (by positivity : 0 ≤ Nx ε R ^ 2 * (α i ^ 2 + β i ^ 2))

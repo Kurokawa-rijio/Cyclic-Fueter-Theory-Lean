@@ -84,3 +84,4 @@ theorem psiT_sol (hε : 0 < ε) (hR : 0 < R) (S : Eig ε ι) (s : Finset ι) (α
   linear_combination -(ci' α β i * xc S i q.2) * p - ci' α β i * ph0 ε (R / 2) (nu ε S.E i) q.1 * hx
 
 end CFT.WavePacket
+
