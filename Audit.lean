@@ -507,6 +507,7 @@ import CFT.Quantum.MinisuperspaceNeckAction
 import CFT.Quantum.MinisuperspaceVariation
 import CFT.Quantum.MixingSelection
 import CFT.Quantum.ModeTimeEvolution
+import CFT.Quantum.ModulatedEnergy
 import CFT.Quantum.MomentumSpaceMetrics
 import CFT.Quantum.MonopoleDiracBase
 import CFT.Quantum.MonopoleDiracGauge
@@ -9202,6 +9203,13 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ModeEvolution.unstableMode_deriv_hasDerivAt
 #print axioms CFT.ModeEvolution.unstableMode_secondDeriv
 #print axioms CFT.ModeEvolution.coshMode_ge_one
+#print axioms CFT.ModEnergy.V_deriv
+#print axioms CFT.ModEnergy.W_eq
+#print axioms CFT.ModEnergy.W_ge
+#print axioms CFT.ModEnergy.rem_le
+#print axioms CFT.ModEnergy.dens_sq
+#print axioms CFT.ModEnergy.rest_le
+#print axioms CFT.ModEnergy.dens_deriv
 #print axioms CFT.FrameDirac.ballMap_speed
 #print axioms CFT.FrameDirac.ballMap_metric
 #print axioms CFT.MonopoleDirac.em_add_left

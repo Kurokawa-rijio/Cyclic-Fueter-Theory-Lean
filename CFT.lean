@@ -504,6 +504,7 @@ import CFT.Quantum.MinisuperspaceNeckAction
 import CFT.Quantum.MinisuperspaceVariation
 import CFT.Quantum.MixingSelection
 import CFT.Quantum.ModeTimeEvolution
+import CFT.Quantum.ModulatedEnergy
 import CFT.Quantum.MomentumSpaceMetrics
 import CFT.Quantum.MonopoleDiracBase
 import CFT.Quantum.MonopoleDiracGauge
