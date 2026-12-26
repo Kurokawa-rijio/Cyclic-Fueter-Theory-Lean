@@ -62,3 +62,4 @@ theorem measure_emergence (hO : IsOpen O) (hG : ∀ A B, G A B = G B A) (hU : �
     rw [← mul_assoc, neg_mul, Complex.I_mul_I, neg_neg, one_mul]
 
 end CFT.Semiclassical
+

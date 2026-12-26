@@ -10,6 +10,7 @@ import CFT.Quantum.PacketBranch
 namespace CFT.WavePacket
 
 open MeasureTheory Set Filter Complex Topology CFT.ModEnergy
+open scoped Interval
 
 variable {R B : ℝ} {c P : ℝ → ℝ} {χ g : ℝ → ℝ}
 
@@ -75,8 +76,12 @@ theorem avg_near (hR : 0 < R) (cc : Continuous c) (hg : BL g) {x0 : ℝ} (hx : x
     · have := hw (x := R * Real.cos η) (by rw [Real.dist_eq]; exact hs _ hz)
       rw [Real.dist_eq] at this
       exact mul_le_mul_of_nonneg_left this.le (hχ.nn _)
-  rw [← intervalIntegral.integral_const_mul]
-  exact intervalIntegral.norm_integral_le_of_norm_le (by positivity) (ae_of_all _ fun η hη => b η hη) ((continuous_const.mul c2).intervalIntegrable _ _)
+  have b' : ∀ᵐ η ∂volume.restrict (Ι (0 : ℝ) (Real.pi / 2)), ‖χ (R * Real.cos η) * g (c (-(σ * η))) - H x0 * (χ (R * Real.cos η) * 1)‖ ≤ δ * (χ (R * Real.cos η) * 1) := by
+    refine (ae_restrict_iff' measurableSet_uIoc).2 (ae_of_all _ fun η hη => b η ?_)
+    rwa [uIoc_of_le (by linarith : (0 : ℝ) ≤ Real.pi / 2)] at hη
+  have f := intervalIntegral.norm_integral_le_of_norm_le b' ((continuous_const.mul c2).intervalIntegrable _ _)
+  rw [intervalIntegral.integral_const_mul, _root_.abs_of_nonneg (mul_nonneg hδ.le pos.le), Real.norm_eq_abs] at f
+  exact f
 
 /-- 定理（重・主）：時計の読み -/
 theorem clock_reading (hR : 0 < R) (ho : Orb R B c P) {Ψ : ℝ → ℝ × ℝ → ℂ} (h : ∀ ε, 0 < ε → ε ≤ e1 R B → IsPkt ε R B c P (Ψ ε)) (hg : BL g)
