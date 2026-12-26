@@ -95,7 +95,11 @@ theorem step (hO : IsOpen O) (hU : ∀ n : ℕ, ContDiffOn ℝ n U O) (hV : Lips
   have i1 := bi (fun z => w (S t z)) (cw.comp cS) fun z => hA _
   have i2 := bi w cw hA
   have k := norm_integral_le_of_norm_le_const (μ := ν') (Eventually.of_forall pw)
-  rw [integral_sub (i1.sub i2) (iD.const_mul _), integral_sub i1 i2, integral_mul_left (t : ℂ), zD, mul_zero, sub_zero] at k
+  have c3 : ∫ z, (t : ℂ) * (-Complex.I * hat μ (flowOp e G U b) z.1 z.2) ∂ν' = 0 := by rw [integral_mul_left, zD, mul_zero]
+  have k0 : ∫ z, (((sm μ δ (fun z => w (S t z)) z : ℝ) : ℂ) - ((sm μ δ w z : ℝ) : ℂ) - (t : ℂ) * (-Complex.I * hat μ (flowOp e G U b) z.1 z.2)) ∂ν'
+      = (∫ z, ((sm μ δ (fun z => w (S t z)) z : ℝ) : ℂ) ∂ν') - ∫ z, ((sm μ δ w z : ℝ) : ℂ) ∂ν' :=
+    ((integral_sub (i1.sub i2) (iD.const_mul (t : ℂ))).trans (congrArg₂ (fun x y => x - y) (integral_sub i1 i2) c3)).trans (sub_zero _)
+  rw [k0] at k
   have o : ∀ f : E × (E →L[ℝ] ℝ) → ℝ, ∫ z, ((f z : ℝ) : ℂ) ∂ν' = ((∫ z, f z ∂ν' : ℝ) : ℂ) := fun f => integral_ofReal
   rw [o, o, ← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs] at k
   refine k.trans (le_of_eq ?_)
@@ -126,7 +130,7 @@ theorem moll_inv (hO : IsOpen O) (hU : ∀ n : ℕ, ContDiffOn ℝ n U O) (hV : 
   let Φ : ℝ → ℝ → ℝ := fun δ t => ∫ z, sm μ δ (fun z => a (S (max t 0) z)) z ∂(ν.restrict (K1 ×ˢ univ))
   have jc : Continuous fun p : ℝ × (E × (E →L[ℝ] ℝ)) => a (S (max p.1 0) p.2) := ca.comp (Fl_cont h hV hKl)
   have cΦ : ∀ δ, Continuous (Φ δ) := fun δ => by
-    have c1 := sm_param (μ := μ) (δ := δ) jc fun _ _ => hA _
+    have c1 := sm_param (μ := μ) (δ := δ) (T := ℝ) (W := fun t z => a (S (max t 0) z)) jc fun _ _ => hA _
     refine continuous_of_dominated (bound := fun _ => c0 μ * A) (fun t => ?_) (fun t => Eventually.of_forall fun z => ?_) (integrable_const _) (Eventually.of_forall fun z => ?_)
     · exact (c1.comp (continuous_const.prod_mk continuous_id : Continuous fun z : E × (E →L[ℝ] ℝ) => (t, z))).aestronglyMeasurable
     · exact sm_bd (jc.comp (continuous_const.prod_mk continuous_id : Continuous fun z : E × (E →L[ℝ] ℝ) => (t, z))) (fun z => hA _) z
