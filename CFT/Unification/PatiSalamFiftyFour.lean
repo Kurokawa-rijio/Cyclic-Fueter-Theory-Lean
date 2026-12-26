@@ -85,6 +85,7 @@ noncomputable def suCoord : su 2 ≃ₗ[ℝ] (Fin 3 → ℝ) where
     ext i
     fin_cases i <;> rfl
   map_smul' r A := by
+    show ![((r • A.1) 0 0).im, ((r • A.1) 0 1).re, ((r • A.1) 0 1).im] = r • ![(A.1 0 0).im, (A.1 0 1).re, (A.1 0 1).im]
     ext i
     fin_cases i <;> simp
   invFun u := ⟨cmat !![0, u 1; -u 1, 0] !![u 0, u 2; u 2, -u 0], su_mk
@@ -134,7 +135,7 @@ theorem rect46_irreducible (W : Submodule ℝ (Matrix (Fin 4) (Fin 6) ℝ))
     (h : ∀ (X Y : su 2) (C : su 4), ∀ R ∈ W, g4 X.1 Y.1 * R - R * g6 C.1 ∈ W) : W = ⊥ ∨ W = ⊤ := by
   have z6 : g6 (0 : Matrix (Fin 4) (Fin 4) ℂ) = 0 := by
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [g6]
+    fin_cases i <;> fin_cases j <;> simp [g6] <;> rfl
   have z4 : g4 (0 : Matrix (Fin 2) (Fin 2) ℂ) 0 = 0 := by
     ext i j
     fin_cases i <;> fin_cases j <;> simp [g4]
