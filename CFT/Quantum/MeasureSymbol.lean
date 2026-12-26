@@ -12,7 +12,7 @@ namespace CFT.Semiclassical
 
 open MeasureTheory Set Filter Topology Metric CFT.Husimi
 
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
 variable {O : Set E} {b : E × E → ℂ}
 
 /-- q の台（定義） -/
@@ -57,7 +57,11 @@ theorem bT_zero {q : E} (hq : q ∉ qs b) (P : Vn E) : bT μ b q P = 0 := by
 theorem bT_cont {M L Y : ℝ} (hb : Sb b M L Y) : Continuous fun p : E × Vn E => bT μ b p.1 p.2 := by
   have cb := hb.c
   have c0 : Continuous fun z : (E × Vn E) × E => (z.1.2, z.2) := by fun_prop
-  have c1 : Continuous fun z : (E × Vn E) × E => b (z.1.1, z.2) * ex z.1.2 z.2 := (cb.comp (by fun_prop)).mul (ex_cont.comp c0)
+  have c1 : Continuous fun z : (E × Vn E) × E => b (z.1.1, z.2) * ex z.1.2 z.2 := by
+    have c2 : Continuous fun z : (E × Vn E) × E => ex z.1.2 z.2 := ex_cont.comp c0
+    have c3 : Continuous fun z : (E × Vn E) × E => (z.1.1, z.2) := by fun_prop
+    have c4 : Continuous fun z : (E × Vn E) × E => b (z.1.1, z.2) := cb.comp c3
+    exact c4.mul c2
   have e : ∀ p : E × Vn E, bT μ b p.1 p.2 = ∫ y in closedBall 0 Y, b (p.1, y) * ex p.2 y ∂μ := fun p =>
     (setIntegral_eq_integral_of_forall_compl_eq_zero fun y hy => by rw [hb.s _ _ (not_le.1 fun h => hy (mem_closedBall_zero_iff.2 h)), zero_mul]).symm
   simp only [e]
