@@ -567,6 +567,7 @@ import CFT.Quantum.PacketEvolved
 import CFT.Quantum.PacketExpect
 import CFT.Quantum.PacketFamily
 import CFT.Quantum.PacketGauss
+import CFT.Quantum.PacketKappa
 import CFT.Quantum.PacketOperator
 import CFT.Quantum.PacketOverlap
 import CFT.Quantum.PacketPosition
