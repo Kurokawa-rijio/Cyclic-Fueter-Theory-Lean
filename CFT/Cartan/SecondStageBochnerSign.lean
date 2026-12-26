@@ -1,9 +1,12 @@
 /-
-  II.5 の段 1 の系：Bochner の恒等式 B = 0 から S(λ) < 0。
+  II.5 の段 1 の系：Bochner の恒等式 B = 0 から S(λ) ≤ 0（(α, β, γ, η) ≠ 0 なら < 0）。
 
   * `schur_nonpos`・`schur_neg`：λ が相異なり B = 0 なら S(λ) ≤ 0、(α, β, γ, η) ≠ 0 なら S(λ) < 0。
   * `schur_pos`：λ が相異なり 0 以上なら S(λ) > 0（Schur の不等式）。
   * `c2_not_nonneg`：C2 枠では、どの点でも Ricci の固有値の少なくとも一つは負。
+    ここで「点」は環準同型 φ : R →+* ℝ のこと。
+  断り：実の点 φ をもつ C2 枠が存在することは示していない（あるかどうかは、ここでは未解決）。
+  実の例がなければ `c2_not_nonneg` は空虚に成り立つ。Ricci の符号は、丸い S³ で正になる約束。
 -/
 import CFT.Cartan.SecondStageJet
 import CFT.Cartan.BjVanishesOnC2
@@ -109,7 +112,8 @@ theorem Bj_point {K : Type*} [CommRing K] [Algebra ℚ K] (H : C2 F lam) (φ : R
   rw [Bj_quad] at h ⊢
   simpa only [schur, map_add, map_sub, map_mul, map_pow, map_zero, map_ofNat] using h
 
-/-- 種類：定理。C2 枠では、どの点でも Ricci の固有値の少なくとも一つは負 -/
+/-- 種類：定理。C2 枠では、どの点（環準同型 φ : R →+* ℝ）でも Ricci の固有値の少なくとも一つは負。
+実の点をもつ C2 枠の存在は、仮定にも結論にも含まない -/
 theorem c2_not_nonneg (H : C2 F lam) (φ : R →+* ℝ) : ∃ j, φ (lam j) < 0 := by
   by_contra k
   push_neg at k
