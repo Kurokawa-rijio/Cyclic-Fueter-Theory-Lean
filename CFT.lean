@@ -156,6 +156,7 @@ import CFT.Foundations.QuaternionMechanics
 import CFT.Foundations.RayleighSchrodingerPerturbation
 import CFT.Foundations.RealFormsQuantumMetric
 import CFT.Foundations.RiccatiFocusing
+import CFT.Foundations.RieszMeasure
 import CFT.Foundations.SelfDualTwoForms
 import CFT.Foundations.ShootingInterval
 import CFT.Foundations.ShootingLevel
