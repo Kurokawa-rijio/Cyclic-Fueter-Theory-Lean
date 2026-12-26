@@ -89,7 +89,7 @@ theorem inner_sup [SFinite μ] [IsFiniteMeasure ν] (h : Fam μ g ψ) (g0 : ∀ 
 
 /-- 定理（重・主）：⟨Ψ, ∫Φ_η⟩ と ∫β(η)⟨Ψ, ψ_η⟩dη の差は |ν|·δ·‖Ψ‖ 以下 -/
 theorem superpose [SFinite μ] [IsFiniteMeasure ν] (h : Fam μ g ψ) (h' : Fam μ g Φ) (g0 : ∀ q, 0 ≤ g q) {β : T → ℂ} (hβ : StronglyMeasurable β)
-    {M : ℝ} (bβ : ∀ η, ‖β η‖ ≤ M) {δ : ℝ} (hδ : ∀ η, √(∫ q, ‖Φ η q - β η * ψ η q‖ ^ 2 ∂μ) ≤ δ) :
+    {M : ℝ} (bβ : ∀ η, ‖β η‖ ≤ M) {δ : ℝ} (hδ : ∀ᵐ η ∂ν, √(∫ q, ‖Φ η q - β η * ψ η q‖ ^ 2 ∂μ) ≤ δ) :
     ‖(∫ q, conj (sup ν ψ q) * sup ν Φ q ∂μ) - ∫ η, β η * ∫ q, conj (sup ν ψ q) * ψ η q ∂μ ∂ν‖
       ≤ δ * √(∫ q, ‖sup ν ψ q‖ ^ 2 ∂μ) * (ν Set.univ).toReal := by
   set m := (ν Set.univ).toReal
@@ -102,7 +102,7 @@ theorem superpose [SFinite μ] [IsFiniteMeasure ν] (h : Fam μ g ψ) (h' : Fam 
   have j2 : Integrable (fun η => ∫ q, conj (sup ν ψ q) * ψ η q ∂μ) ν := i2.integral_prod_left
   have j3 : Integrable (fun η => β η * ∫ q, conj (sup ν ψ q) * ψ η q ∂μ) ν := j2.bdd_mul hβ.aestronglyMeasurable ⟨M, bβ⟩
   rw [e1, ← integral_sub j1 j3]
-  refine norm_integral_le_of_norm_le_const (Filter.Eventually.of_forall fun η => ?_)
+  refine norm_integral_le_of_norm_le_const (hδ.mono fun η hη => ?_)
   have s1 := h.sec η
   have s2 := h'.sec η
   have M0 : 0 ≤ M := (norm_nonneg _).trans (bβ η)
@@ -129,6 +129,6 @@ theorem superpose [SFinite μ] [IsFiniteMeasure ν] (h : Fam μ g ψ) (h' : Fam 
   simp only [← sq] at q1 q3
   refine (cs q1 (prod_int sF sD m0 g0 g0 h.gi h.gi bF bD (by linarith)) q3).trans ?_
   rw [mul_comm]
-  exact mul_le_mul_of_nonneg_right (hδ η) (Real.sqrt_nonneg _)
+  exact mul_le_mul_of_nonneg_right hη (Real.sqrt_nonneg _)
 
 end CFT.Superpose

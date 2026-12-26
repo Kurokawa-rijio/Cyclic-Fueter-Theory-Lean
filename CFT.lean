@@ -134,6 +134,7 @@ import CFT.Foundations.NullFieldNilpotent
 import CFT.Foundations.OctonionAlgebra
 import CFT.Foundations.OdeWellPosedness
 import CFT.Foundations.OneThingTwoFaces
+import CFT.Foundations.OverlapWindow
 import CFT.Foundations.PacketSuperposition
 import CFT.Foundations.PeriodicIntegrationByParts
 import CFT.Foundations.PerturbationGeneralLevels

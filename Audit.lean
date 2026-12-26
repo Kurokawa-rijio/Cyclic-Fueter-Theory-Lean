@@ -137,6 +137,7 @@ import CFT.Foundations.NullFieldNilpotent
 import CFT.Foundations.OctonionAlgebra
 import CFT.Foundations.OdeWellPosedness
 import CFT.Foundations.OneThingTwoFaces
+import CFT.Foundations.OverlapWindow
 import CFT.Foundations.PacketSuperposition
 import CFT.Foundations.PeriodicIntegrationByParts
 import CFT.Foundations.PerturbationGeneralLevels
@@ -3179,6 +3180,12 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.OdeWellPosedness.exists_local_solution_secondOrder
 #print axioms CFT.OdeWellPosedness.wave_uniqueness_and_continuous_dependence
 #print axioms CFT.TwoFaces.two_faces
+#print axioms CFT.Overlap.Lap.tail
+#print axioms CFT.Overlap.Lap.win
+#print axioms CFT.Overlap.cos_quad
+#print axioms CFT.Overlap.Lap.three
+#print axioms CFT.Overlap.Lap.tot
+#print axioms CFT.Overlap.F_real
 #print axioms CFT.Superpose.cs_real
 #print axioms CFT.Superpose.cs
 #print axioms CFT.Superpose.Fam.sec
