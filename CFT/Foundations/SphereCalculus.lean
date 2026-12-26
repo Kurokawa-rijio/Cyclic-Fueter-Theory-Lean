@@ -135,7 +135,7 @@ theorem coord_eb (j k : Fin N) : (eb j : Eu N) k = if k = j then 1 else 0 := Euc
 theorem eq_sum_eb (x : Eu N) : x = ∑ j, x j • (eb j : Eu N) := by
   ext k
   have h : (∑ j, x j • (eb j : Eu N)) k = ∑ j, (x j • (eb j : Eu N)) k :=
-    map_sum (EuclideanSpace.proj k : Eu N →L[ℝ] ℝ) _ _
+    map_sum (EuclideanSpace.proj k : Eu N →L[ℝ] ℝ) (fun j => x j • (eb j : Eu N)) univ
   rw [h]
   simp [coord_eb]
 
@@ -145,14 +145,17 @@ theorem inner_eb (x : Eu N) (j : Fin N) : @inner ℝ _ _ x (eb j) = x j := by
   simp
 
 theorem norm_fderiv (hx : x ≠ 0) (v : Eu N) : fderiv ℝ (fun y : Eu N => ‖y‖) x v = ‖x‖⁻¹ * @inner ℝ _ _ x v := by
-  have h1 : HasFDerivAt (fun y : Eu N => ‖y‖ ^ 2) (2 • (innerSL ℝ x)) x := (hasStrictFDerivAt_norm_sq x).hasFDerivAt
+  have h1 : HasFDerivAt (fun y : Eu N => ‖y‖ ^ 2) (innerSL ℝ x + innerSL ℝ x) x := by
+    rw [← two_nsmul]
+    exact (hasStrictFDerivAt_norm_sq x).hasFDerivAt
   have h0 := ((norm_smooth hx 1).differentiableAt le_rfl).hasFDerivAt
   have h2 : HasFDerivAt (fun y : Eu N => ‖y‖ ^ 2) (‖x‖ • fderiv ℝ (fun y : Eu N => ‖y‖) x + ‖x‖ • fderiv ℝ (fun y : Eu N => ‖y‖) x) x :=
     (h0.mul h0).congr_of_eventuallyEq (Filter.Eventually.of_forall fun y => sq ‖y‖)
   have h3 := congrArg (fun L => L v) (h2.unique h1)
   have hn := norm_ne_zero_iff.mpr hx
-  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, innerSL_apply, nsmul_eq_mul, smul_eq_mul, Nat.cast_ofNat] at h3
-  field_simp
+  have h4 : ‖x‖ * fderiv ℝ (fun y : Eu N => ‖y‖) x v + ‖x‖ * fderiv ℝ (fun y : Eu N => ‖y‖) x v
+      = @inner ℝ _ _ x v + @inner ℝ _ _ x v := h3
+  rw [eq_inv_mul_iff_mul_eq₀ hn]
   linarith
 
 /-- 定理（軽）：d_j u_k = δ_jk − u_j u_k -/
