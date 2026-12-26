@@ -1,8 +1,7 @@
 /-
-  固有関数の展開の部分和は、エネルギーでも収束する（VI.8-B の道具）。
+  固有関数の展開の部分和と、残りの直交性（VI.8-B の道具）。
 
-  g は C² 級で、g・g′・g″ が Ce^{−|f|} 以下。v = g − Σ_{i∈s}c_iχ_i として
-  Q(v) = ∫(ε²v′² + Vv²) = ∫v·h_fg ≤ ‖v‖‖h_fg‖ → 0（`energy_tail`）。
+  g は C² 級で、g・g′・g″ が Ce^{−|f|} 以下（`Nice`）。v = g − Σ_{i∈s}c_iχ_i は、s の中の χ_j と直交する（`Eig.res_orth`）。
 -/
 import CFT.Quantum.EigenSystem
 
