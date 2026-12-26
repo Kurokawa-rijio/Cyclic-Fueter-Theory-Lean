@@ -166,7 +166,7 @@ theorem xii7_full {l m : ℝ} (hl : 0 < l) (hm : 0 < m) :
   · have hc := cos_pos_of_mem_Ioo hη
     have e : l ^ 2 - (l * sin η) ^ 2 = (l * cos η) ^ 2 := by
       have := sin_sq_add_cos_sq η
-      linear_combination l ^ 2 * this
+      linear_combination -(l ^ 2) * this
     have hs : sqrt (l ^ 2 - (l * sin η) ^ 2) = l * cos η := by
       rw [e]
       exact sqrt_sq (by positivity)

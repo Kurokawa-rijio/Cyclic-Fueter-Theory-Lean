@@ -60,9 +60,10 @@ theorem gN_deriv {a : ℝ → ℝ} {a1 l : ℝ} {x : X4} (ha : HasDerivAt a a1 x
   have i1 : HasDerivAt (fun t => (a t)⁻¹) (-a1 / a x.1.2 ^ 2) x.1.2 := ha.inv h0
   have i2 : HasDerivAt (fun t => (l * sin t)⁻¹) (-(l * cos x.2.1) / (l * sin x.2.1) ^ 2) x.2.1 :=
     ((hasDerivAt_sin x.2.1).const_mul l).inv (mul_ne_zero hl hs)
-  have h1 : HasFDerivAt (fun y : X4 => (a y.1.2)⁻¹) ((-a1 / a x.1.2 ^ 2) • bf 1) x := i1.comp_hasFDerivAt x b1
-  have h2 : HasFDerivAt (fun y : X4 => (l * sin y.2.1)⁻¹) ((-(l * cos x.2.1) / (l * sin x.2.1) ^ 2) • bf 2) x :=
-    i2.comp_hasFDerivAt x b2
+  have h1' := h1'
+  have h2' := i2.comp_hasFDerivAt x b2
+  have h1 : HasFDerivAt (fun y : X4 => (a y.1.2)⁻¹) ((-a1 / a x.1.2 ^ 2) • bf 1) x := h1'
+  have h2 : HasFDerivAt (fun y : X4 => (l * sin y.2.1)⁻¹) ((-(l * cos x.2.1) / (l * sin x.2.1) ^ 2) • bf 2) x := h2'
   have hb : ∀ (c : ℝ) (i j : Fin 4), (c • bf i) (bv j) = c * dl i j := fun c i j => by
     rw [ContinuousLinearMap.smul_apply, bf_bv, smul_eq_mul]
   fin_cases i
