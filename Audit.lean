@@ -8197,7 +8197,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.MeronAction.Fields.lag_expand
 #print axioms CFT.MeronAction.Fields.ghost
 #print axioms CFT.MeronAction.Fields.operators
-#print axioms CFT.MeronFields.F.sm
+#print axioms CFT.MeronFields.sm
 #print axioms CFT.MeronFields.XF_apply
 #print axioms CFT.MeronFields.XF_comm
 #print axioms CFT.MeronFields.XF_su2

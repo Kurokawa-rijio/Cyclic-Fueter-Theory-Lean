@@ -12,28 +12,30 @@ import CFT.Quantum.S3LaplaceCompleteness
 
 open Quaternion
 
+attribute [local instance] CFT.S3Op.instMeasS3 CFT.S3Op.instBorelS3
+
 namespace CFT.MeronFields
 
 open CFT.S3Op CFT.S3Dirac CFT.MeronSpectrum CFT.Sl2Strings
 
 /-- なめらかな関数の空間（定義） -/
-def F : Submodule ℂ (S3 → ℂ) where
+noncomputable def F : Submodule ℂ (S3 → ℂ) where
   carrier := {f | Sm f}
   add_mem' h k := Sm.add h k
   zero_mem' := Sm.const 0
   smul_mem' c _ h := Sm.cmul c h
 
-theorem F.sm (f : F) : Sm (f : S3 → ℂ) := f.2
+theorem sm (f : F) : Sm (f : S3 → ℂ) := f.2
 
 /-- X_a = −Xd_a（定義） -/
 noncomputable def XF (a : Fin 3) : Module.End ℂ F where
-  toFun f := ⟨fun p => (-1 : ℂ) * Xd a f p, Sm.cmul _ (f.sm.xd a)⟩
+  toFun f := ⟨fun p => (-1 : ℂ) * Xd a f p, Sm.cmul _ ((sm f).xd a)⟩
   map_add' f g := Subtype.ext (funext fun p => by
     show (-1 : ℂ) * Xd a (fun p => (f : S3 → ℂ) p + (g : S3 → ℂ) p) p = -1 * Xd a f p + -1 * Xd a g p
-    rw [Xd_add f.sm g.sm]; ring)
+    rw [Xd_add (sm f) (sm g)]; ring)
   map_smul' c f := Subtype.ext (funext fun p => by
     show (-1 : ℂ) * Xd a (fun p => c * (f : S3 → ℂ) p) p = c * (-1 * Xd a f p)
-    rw [Xd_cmul c f.sm]; ring)
+    rw [Xd_cmul c (sm f)]; ring)
 
 theorem XF_apply (a : Fin 3) (f : F) (p : S3) : (XF a f : S3 → ℂ) p = -Xd a f p := by
   show (-1 : ℂ) * Xd a f p = _
@@ -45,8 +47,8 @@ theorem XF_comm (a b : Fin 3) (f : F) (p : S3) : (XF a (XF b f) : S3 → ℂ) p 
   have h : ∀ a b, (XF a (XF b f) : S3 → ℂ) p = Xd a (Xd b f) p := fun a b => by
     rw [XF_apply]
     have : ((XF b f : F) : S3 → ℂ) = fun p => (-1 : ℂ) * Xd b f p := rfl
-    rw [this, Xd_cmul _ (f.sm.xd b)]; ring
-  rw [h, h, Xd_commutator f.sm]
+    rw [this, Xd_cmul _ ((sm f).xd b)]; ring
+  rw [h, h, Xd_commutator (sm f)]
   refine Finset.sum_congr rfl fun c _ => ?_
   rw [XF_apply, Complex.real_smul]
   push_cast; ring
@@ -63,7 +65,7 @@ theorem XF_su2 : Su2 (XF 0) (XF 1) (XF 2) := by
 
 /-- 積（定義） -/
 noncomputable def mulF : F →ₗ[ℂ] F →ₗ[ℂ] F :=
-  LinearMap.mk₂ ℂ (fun f g => (⟨fun p => (f : S3 → ℂ) p * (g : S3 → ℂ) p, f.sm.mul g.sm⟩ : F))
+  LinearMap.mk₂ ℂ (fun f g => (⟨fun p => (f : S3 → ℂ) p * (g : S3 → ℂ) p, (sm f).mul (sm g)⟩ : F))
     (fun f f' g => Subtype.ext (funext fun p => add_mul _ _ _)) (fun c f g => Subtype.ext (funext fun p => mul_assoc _ _ _))
     (fun f g g' => Subtype.ext (funext fun p => mul_add _ _ _)) (fun c f g => Subtype.ext (funext fun p => mul_left_comm _ _ _))
 
@@ -72,21 +74,21 @@ theorem mulF_apply (f g : F) (p : S3) : (mulF f g : S3 → ℂ) p = (f : S3 → 
 /-- 平均（定義） -/
 noncomputable def meanF : F →ₗ[ℂ] ℂ where
   toFun f := mean f
-  map_add' f g := mean_add f.sm.continuous g.sm.continuous
+  map_add' f g := mean_add (sm f).continuous (sm g).continuous
   map_smul' c f := mean_cmul c f
 
 /-- 補題（中）：X_a は積の微分 -/
 theorem XF_mul (a : Fin 3) (f g : F) : XF a (mulF f g) = mulF (XF a f) g + mulF f (XF a g) := Subtype.ext (funext fun p => by
   show (XF a (mulF f g) : S3 → ℂ) p = (XF a f : S3 → ℂ) p * (g : S3 → ℂ) p + (f : S3 → ℂ) p * (XF a g : S3 → ℂ) p
   rw [XF_apply, XF_apply, XF_apply]
-  have := Xd_mul f.sm g.sm a p
+  have := Xd_mul (sm f) (sm g) a p
   show -Xd a (fun p => (f : S3 → ℂ) p * (g : S3 → ℂ) p) p = _
   rw [this]; ring)
 
 theorem XF_ibp (a : Fin 3) (f g : F) : meanF (mulF (XF a f) g) = -meanF (mulF f (XF a g)) := by
   have h : meanF (XF a (mulF f g)) = 0 := by
     show mean (fun p => (-1 : ℂ) * Xd a (mulF f g : S3 → ℂ) p) = 0
-    rw [mean_cmul, mean_Xd (mulF f g).sm, mul_zero]
+    rw [mean_cmul, mean_Xd (sm (mulF f g)), mul_zero]
   rw [XF_mul, map_add] at h
   exact eq_neg_of_add_eq_zero_left h
 
@@ -155,13 +157,13 @@ noncomputable def s3 : MeronAction.Fields Nf where
 /-! ### 水準 k の関数 -/
 
 /-- 複素共役（定義） -/
-noncomputable def cj (f : F) : F := ⟨fun p => Complex.conjCLE ((f : S3 → ℂ) p), f.sm.clm (Complex.conjCLE : ℂ →L[ℝ] ℂ)⟩
+noncomputable def cj (f : F) : F := ⟨fun p => Complex.conjCLE ((f : S3 → ℂ) p), (sm f).clm (Complex.conjCLE : ℂ →L[ℝ] ℂ)⟩
 
 theorem cj_apply (f : F) (p : S3) : (cj f : S3 → ℂ) p = (starRingEnd ℂ) ((f : S3 → ℂ) p) := rfl
 
 theorem XF_cj (a : Fin 3) (f : F) : XF a (cj f) = cj (XF a f) := Subtype.ext (funext fun p => by
   rw [XF_apply, cj_apply, XF_apply, map_neg]
-  exact congrArg Neg.neg (Xd_clm f.sm (Complex.conjCLE : ℂ →L[ℝ] ℂ) a p))
+  exact congrArg Neg.neg (Xd_clm (sm f) (Complex.conjCLE : ℂ →L[ℝ] ℂ) a p))
 
 /-- エルミート内積 ⟨f, g⟩ = mean(f̄ g)（定義） -/
 noncomputable def ip (f g : F) : ℂ := meanF (mulF (cj f) g)
@@ -171,7 +173,7 @@ theorem ip_X (a : Fin 3) (f g : F) : ip (XF a f) g = -ip f (XF a g) := by
 
 /-- 補題（中）：⟨f, f⟩ は 0 以上の実数で、0 なら f = 0 -/
 theorem ip_self (f : F) : ∃ r : ℝ, 0 ≤ r ∧ ip f f = r ∧ (r = 0 → f = 0) := by
-  have hc : Continuous fun p => Complex.normSq ((f : S3 → ℂ) p) := Complex.continuous_normSq.comp f.sm.continuous
+  have hc : Continuous fun p => Complex.normSq ((f : S3 → ℂ) p) := Complex.continuous_normSq.comp (sm f).continuous
   have e : ip f f = mean (fun p => ((Complex.normSq ((f : S3 → ℂ) p) : ℝ) : ℂ)) := by
     show mean _ = mean _
     congr 1; funext p
@@ -237,11 +239,12 @@ theorem zz_weight (u : ℍ[ℝ]) : hF (zz u) = (1 : ℂ) • zz u ∧ eF (zz u) 
   constructor
   · refine Subtype.ext (funext fun p => ?_)
     show Complex.I * (XF 2 (zz u) : S3 → ℂ) p = 1 * (ln u p + (-Complex.I) * ln (u * e 2) p)
-    rw [XF_apply, Xd_zz, mul_assoc u, e_sq, mul_neg, mul_one, ln_neg']
+    rw [XF_apply, Xd_zz, show u * e 2 * e 2 = -u by rw [mul_assoc, e_sq, mul_neg, mul_one], ln_neg']
     linear_combination (-ln u p) * Complex.I_sq
   · refine Subtype.ext (funext fun p => ?_)
     show Complex.I / 2 * (XF 0 (zz u) : S3 → ℂ) p - 1 / 2 * (XF 1 (zz u) : S3 → ℂ) p = 0
-    rw [XF_apply, XF_apply, Xd_zz, Xd_zz, mul_assoc u, mul_assoc u, e20, e21, mul_neg, ln_neg']
+    rw [XF_apply, XF_apply, Xd_zz, Xd_zz, show u * e 2 * e 0 = u * e 1 by rw [mul_assoc, e20],
+      show u * e 2 * e 1 = -(u * e 0) by rw [mul_assoc, e21, mul_neg], ln_neg']
     linear_combination (1 / 2 * ln (u * e 1) p) * Complex.I_sq
 
 theorem h_mul (f g : F) : hF (mulF f g) = mulF (hF f) g + mulF f (hF g) := by
@@ -293,12 +296,11 @@ theorem qq_independent (k : ℕ) : LinearIndependent ℂ fun m : Fin (k + 1) => 
       rw [ln_eq, ln_eq, inner_comp, inner_comp]; simp [e, p]
     have h := congrFun (congrArg Subtype.val hc) p
     have h' : ∑ m : Fin (k + 1), c m * (qq k m : S3 → ℂ) p = 0 := by
-      rw [← h]
-      simp [Submodule.coe_sum, Finset.sum_apply]
+      simpa [Submodule.coe_sum, Finset.sum_apply] using h
     have h2 : ∀ m : Fin (k + 1), c m * (qq k m : S3 → ℂ) p = (s : ℂ) ^ k * (c m * (t : ℂ) ^ (m : ℕ)) := fun m => by
       have hm : (m : ℕ) + (k - m) = k := by omega
-      rw [qq, pw_apply, pw_apply, z1, z2, show (oneF : S3 → ℂ) p = 1 from rfl, mul_one]
-      conv_rhs => rw [← hm, pow_add]
+      have hk : (s : ℂ) ^ k = (s : ℂ) ^ (m : ℕ) * (s : ℂ) ^ (k - m) := by rw [← pow_add, hm]
+      rw [qq, pw_apply, pw_apply, z1, z2, show (oneF : S3 → ℂ) p = 1 from rfl, mul_one, hk]
       push_cast; ring
     rw [Finset.sum_congr rfl fun m _ => h2 m, ← Finset.mul_sum] at h'
     exact (mul_eq_zero.mp h').resolve_left (pow_ne_zero _ (by exact_mod_cast hs0))
