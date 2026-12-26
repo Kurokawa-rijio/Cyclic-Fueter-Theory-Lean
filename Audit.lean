@@ -70,6 +70,7 @@ import CFT.Foundations.ClassicalMechanicsLaws
 import CFT.Foundations.CliffordDiracInputs
 import CFT.Foundations.ClosedMassInversionEntry
 import CFT.Foundations.CompactSpectral
+import CFT.Foundations.ConfiningDecay
 import CFT.Foundations.ConfiningDomain
 import CFT.Foundations.ConfiningGreen
 import CFT.Foundations.ConfiningOperator
@@ -2063,6 +2064,9 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ClosedMassInversionEntry.xv29_spherical_entry_assembly
 #print axioms CFT.CompactSpec.exists_eigen
 #print axioms CFT.CompactSpec.eigen_complete
+#print axioms CFT.LinearOde.inv_cosh_le
+#print axioms CFT.LinearOde.right_multiple
+#print axioms CFT.LinearOde.recessive_deriv
 #print axioms CFT.LinearOde.gT_regular
 #print axioms CFT.LinearOde.l2_zero
 #print axioms CFT.LinearOde.domain_inverse
