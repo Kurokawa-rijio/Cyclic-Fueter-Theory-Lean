@@ -1,12 +1,12 @@
 /-
-  VI.6 の段 7b：物理的な状態の空間 L²((K₀, ∞), dK) と、その上の k̂、D̂。
+  VI.6 の段 7b：K の値で書いた物理的な状態の空間 L²((K₀, ∞), dK) と k̂、および L²(ℝ, du) の上の D̂。
 
   * `physU`：f(u) = e^{u/2}ψ(K₀ + e^u) は L²((K₀, ∞), dK) から L²(ℝ, du) へのユニタリ。
   * `phys_model`：(P1)〜(P3) をみたす 0 でない表現は、L²((K₀, ∞), dK) の上の
     T(t)ψ(K) = e^{−t(K − K₀)}ψ(K)、V(w)ψ(K) = e^{w/2}ψ(K₀ + e^w(K − K₀)) とユニタリ同値。
     k̂ は（定義域も込めて）K − K₀ の掛け算になる。内積は ∫ conj f·g dK。
   * `S_gen_iff`：S の k̂ は、定義域も込めて k = e^u の掛け算。
-  * `S_dhat`：コンパクト台の C¹ 級の f について S の D̂f = iħf′。`lc_deriv`：f′ は kψ′ + ½ψ に当たる。
+  * `S_gen_V`：コンパクト台の C¹ 級の f について S の V の生成子は −f′（D̂f = iħf′ は `AffineHeadline` の `S_dhat`）。`lc_deriv`：f′ は kψ′ + ½ψ に当たる。
 -/
 import CFT.Quantum.AffineGenerators
 import Mathlib.MeasureTheory.Function.Jacobian

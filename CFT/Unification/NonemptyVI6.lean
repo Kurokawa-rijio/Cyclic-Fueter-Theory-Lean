@@ -29,6 +29,17 @@ theorem exInnerUnique : hyp% CFT.PhysInner.inner_unique :=
   ⟨L2R, L2R, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, S, S, S_irred,
     ContinuousLinearMap.id ℂ L2R, id_ne, fun _ _ _ => rfl, fun _ _ => rfl, trivial⟩
 
+theorem exIrred : hyp% CFT.PhysInner.S_irred := trivial
+
+theorem exKhat : hyp% CFT.PhysInner.khat_sa :=
+  ⟨L2R, inferInstance, inferInstance, S, inferInstance, trivial⟩
+
+theorem exDhat : hyp% CFT.PhysInner.dhat_sa :=
+  ⟨L2R, inferInstance, inferInstance, S, inferInstance, 1, one_ne_zero, trivial⟩
+
+theorem exHalfPlane : hyp% CFT.PhysInner.half_plane :=
+  ⟨1, 1, 9, 0, one_pos, one_pos, by norm_num, trivial⟩
+
 theorem exHeadline : hyp% CFT.PhysInner.vi6_headline := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · exact ⟨1, 1, 1, 1, 1, one_pos, one_ne_zero, trivial⟩

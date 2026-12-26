@@ -4703,6 +4703,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Index.XIII_4B_shape_headline
 #print axioms CFT.Index.V_7_headline
 #print axioms CFT.Index.V_7_curvature
+#print axioms CFT.Index.VI_6_headline
 #print axioms CFT.BridgeQ.bridgeQ_conserved
 #print axioms CFT.BridgeQ.cap_Q_zero
 #print axioms CFT.BridgeQ.neck_Q
@@ -18121,6 +18122,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonemptyVI6.exPhysModel
 #print axioms CFT.NonemptyVI6.exClassification
 #print axioms CFT.NonemptyVI6.exInnerUnique
+#print axioms CFT.NonemptyVI6.exIrred
+#print axioms CFT.NonemptyVI6.exKhat
+#print axioms CFT.NonemptyVI6.exDhat
+#print axioms CFT.NonemptyVI6.exHalfPlane
 #print axioms CFT.NonemptyVI6.exHeadline
 #print axioms CFT.NonemptyYamabeNeck.nonempty_color_explicit_witness
 #print axioms CFT.NonemptyYamabeNeck.nonempty_slice_explicit_witness
