@@ -159,6 +159,7 @@ import CFT.Foundations.QuaternionMechanics
 import CFT.Foundations.RayleighSchrodingerPerturbation
 import CFT.Foundations.RealFormsQuantumMetric
 import CFT.Foundations.RiccatiFocusing
+import CFT.Foundations.RieszMeasure
 import CFT.Foundations.SelfDualTwoForms
 import CFT.Foundations.ShootingInterval
 import CFT.Foundations.ShootingLevel
@@ -3598,6 +3599,19 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.RiccatiFocusing.profile_hasDerivAt
 #print axioms CFT.RiccatiFocusing.raychaudhuri_focusing
 #print axioms CFT.RiccatiFocusing.focusing_recovered
+#print axioms CFT.Riesz.mono
+#print axioms CFT.Riesz.ct_reg
+#print axioms CFT.Riesz.rm_eq
+#print axioms CFT.Riesz.sl_apply
+#print axioms CFT.Riesz.step
+#print axioms CFT.Riesz.sl_le
+#print axioms CFT.Riesz.sl_one
+#print axioms CFT.Riesz.sl_zero
+#print axioms CFT.Riesz.lam_sl
+#print axioms CFT.Riesz.int_sl
+#print axioms CFT.Riesz.sl_sum
+#print axioms CFT.Riesz.rm_int
+#print axioms CFT.Riesz.riesz
 #print axioms CFT.SelfDual4.star_star
 #print axioms CFT.SelfDual4.star_leftForm
 #print axioms CFT.SelfDual4.star_rightForm
@@ -17523,6 +17537,28 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Ellipsoid54.mat3_parts_unique
 #print axioms CFT.Ellipsoid54.patiSalamSummand_dims
 #print axioms CFT.Ellipsoid54.ellipsoid54_decomposition
+#print axioms CFT.SphereVar.kd_pick
+#print axioms CFT.SphereVar.chr1_Dc
+#print axioms CFT.SphereVar.chr1_Hc
+#print axioms CFT.SphereVar.jG_Dc
+#print axioms CFT.SphereVar.jdI_Dc
+#print axioms CFT.SphereVar.jdG_Dc
+#print axioms CFT.SphereVar.jRic_const
+#print axioms CFT.SphereVar.jScal_const
+#print axioms CFT.SphereVar.dg_comm
+#print axioms CFT.SphereVar.dg_lin
+#print axioms CFT.SphereVar.dg_lin'
+#print axioms CFT.SphereVar.dg_e
+#print axioms CFT.SphereVar.frame_sum
+#print axioms CFT.SphereVar.eU_pos
+#print axioms CFT.SphereVar.eL_comm
+#print axioms CFT.SphereVar.eL_lin
+#print axioms CFT.SphereVar.eL_om
+#print axioms CFT.SphereVar.dg_inv
+#print axioms CFT.SphereVar.ell_algebra
+#print axioms CFT.SphereVar.ell_det
+#print axioms CFT.SphereVar.ellG_eq
+#print axioms CFT.SphereVar.ell_curvature
 #print axioms CFT.EllipsoidSymmetry.mulVec_e
 #print axioms CFT.EllipsoidSymmetry.e_unit
 #print axioms CFT.EllipsoidSymmetry.orth_dot
@@ -20549,28 +20585,6 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.IXYM.Fau_diag
 #print axioms CFT.IXYM.ym_first_variation
 #print axioms CFT.IXYM.u1_projection
-#print axioms CFT.SphereVar.chr1_Dc
-#print axioms CFT.SphereVar.chr1_Hc
-#print axioms CFT.SphereVar.dg_comm
-#print axioms CFT.SphereVar.dg_e
-#print axioms CFT.SphereVar.dg_inv
-#print axioms CFT.SphereVar.dg_lin
-#print axioms CFT.SphereVar.dg_lin'
-#print axioms CFT.SphereVar.eL_comm
-#print axioms CFT.SphereVar.eL_lin
-#print axioms CFT.SphereVar.eL_om
-#print axioms CFT.SphereVar.eU_pos
-#print axioms CFT.SphereVar.ellG_eq
-#print axioms CFT.SphereVar.ell_algebra
-#print axioms CFT.SphereVar.ell_curvature
-#print axioms CFT.SphereVar.ell_det
-#print axioms CFT.SphereVar.frame_sum
-#print axioms CFT.SphereVar.jG_Dc
-#print axioms CFT.SphereVar.jRic_const
-#print axioms CFT.SphereVar.jScal_const
-#print axioms CFT.SphereVar.jdG_Dc
-#print axioms CFT.SphereVar.jdI_Dc
-#print axioms CFT.SphereVar.kd_pick
 #print axioms CFT.VII1Assembly.magnetic_ym_thooft_assembly
 #print axioms CFT.XIII3EtaAssembly.xiii3_eta_component_full
 #print axioms CFT.XV5InvariantAssembly.xv5_invariant_regular_cap_neck

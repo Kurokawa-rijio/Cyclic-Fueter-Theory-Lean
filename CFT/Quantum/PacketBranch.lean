@@ -49,7 +49,7 @@ theorem pos_prod (c1 : ContDiff ℝ 1 χ) (cpt : HasCompactSupport χ) (hg : BL 
     refine (_root_.abs_add _ _).trans ?_
     rw [abs_mul, abs_mul]
     have t1 := mul_le_mul (bg q.2) l1 (abs_nonneg _) Mg0
-    have t2 := mul_le_mul (bx q'.1) (lg q.2 q'.2) (abs_nonneg _) Mx0
+    have t2 : |χ q'.1| * |g q.2 - g q'.2| ≤ Mx * (Lg * |q.2 - q'.2|) := mul_le_mul (bx q'.1) (lg q.2 q'.2) (abs_nonneg _) Mx0
     have t3 : 0 ≤ Mg * Lx * |q.2 - q'.2| := by positivity
     have t4 : 0 ≤ Mx * Lg * |q.1 - q'.1| := by positivity
     linarith
@@ -60,7 +60,10 @@ noncomputable def dv (R : ℝ) (χ : ℝ → ℝ) (x : ℝ) : ℝ := χ x / √(
 theorem dv_c1 (h : Win R χ) : ContDiff ℝ 1 (dv R χ) ∧ HasCompactSupport (dv R χ) := by
   have s : Function.support (dv R χ) ⊆ Function.support χ := fun x hx h0 => hx (by unfold dv; rw [h0, zero_div])
   have ts : tsupport (dv R χ) ⊆ tsupport χ := closure_mono s
-  refine ⟨contDiff_of_tsupport fun x hx => ?_, h.cpt.mono s⟩
+  refine ⟨contDiff_iff_contDiffAt.2 fun x => ?_, h.cpt.mono s⟩
+  by_cases hx : x ∈ tsupport (dv R χ)
+  swap
+  · exact contDiffAt_const.congr_of_eventuallyEq (not_mem_tsupport_iff_eventuallyEq.1 hx)
   obtain ⟨h0, h1⟩ := h.sub (ts hx)
   have p : 0 < R ^ 2 - x ^ 2 := by nlinarith
   exact h.c1.contDiffAt.div ((contDiffAt_const.sub (contDiffAt_id.pow 2)).sqrt p.ne') (Real.sqrt_pos.2 p).ne'
@@ -126,7 +129,7 @@ theorem br_limit (hR : 0 < R) (ho : Orb R B c P) {Ψ : ℝ → ℝ × ℝ → �
   have t1 : Tendsto (fun ε => ∫ q : ℝ × ℝ, χ q.1 * g q.2 * ‖Ψ ε q‖ ^ 2) (𝓝[>] 0) (𝓝 (∫ η in (-(Real.pi / 2))..(Real.pi / 2), χ (R * Real.cos η) * g (c η))) := by
     rw [tendsto_iff_norm_sub_tendsto_zero]
     refine squeeze_zero' (Eventually.of_forall fun _ => norm_nonneg _) ?_ (lim_u _)
-    filter_upwards [near] with ε ⟨a, b, -⟩
+    filter_upwards [near] with ε ⟨a, b, _⟩
     exact dens_est a hR b ho (h ε a b) p1 z1
   have t2 : Tendsto (fun ε => ∫ q : ℝ × ℝ, dv R χ q.1 * g q.2 * ((starRingEnd ℂ) (Ψ ε q) * (ε * deriv (fun x => Ψ ε (x, q.2)) q.1)).im) (𝓝[>] 0)
       (𝓝 (∫ η in (-(Real.pi / 2))..(Real.pi / 2), dv R χ (R * Real.cos η) * g (c η) * -(R * Real.sin η))) := by
@@ -145,4 +148,3 @@ theorem br_limit (hR : 0 < R) (ho : Orb R B c P) {Ψ : ℝ → ℝ × ℝ → �
     · simp only [neg_mul, one_mul, neg_neg]; ring
 
 end CFT.WavePacket
-
