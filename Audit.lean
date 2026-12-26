@@ -770,6 +770,7 @@ import CFT.Quantum.SchwarzschildTemperature
 import CFT.Quantum.SechFourthIntegral
 import CFT.Quantum.SecondLawPhaseTransitions
 import CFT.Quantum.SelfDualCurvature
+import CFT.Quantum.SelfDualMassShell
 import CFT.Quantum.SelfDualUniform
 import CFT.Quantum.SemiclassicalExamples
 import CFT.Quantum.SemiclassicalFlow
@@ -12796,6 +12797,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SelfDual4.scalar_constraint
 #print axioms CFT.SelfDual4.vector_constraint
 #print axioms CFT.SelfDual4.constraints_iff
+#print axioms CFT.SelfDualShell.eOf_eq
+#print axioms CFT.SelfDualShell.cc_cap
+#print axioms CFT.SelfDualShell.cosh_zeta
+#print axioms CFT.SelfDualShell.xii7_headline
 #print axioms CFT.SelfDual4.eX_chi
 #print axioms CFT.SelfDual4.eX_theta
 #print axioms CFT.SelfDual4.eX_phi
