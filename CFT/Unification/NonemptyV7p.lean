@@ -93,3 +93,4 @@ theorem nv_cap_ratio_grows : hyp% CFT.FwBetaNeckAssembly.cap_ratio_grows := by
   all_goals exact ⟨1, 1, 1, 0, 1 / 2, one_pos, one_ne_zero, one_pos, by simp, by norm_num, by norm_num, trivial⟩
 
 end CFT.NonemptyV7p
+

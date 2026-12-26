@@ -83,7 +83,7 @@ theorem v7p_headline :
           (𝓝 (2 * π ^ 2 * a ^ 4 * dens hb g μ C0 a a1 a2 a3))) ∧
     (∀ hb g μ a : ℝ, 0 < hb → 0 < μ → 0 < a →
       (∀ a', a < a' → run hb g μ a' < run hb g μ a) ∧ HasDerivAt (run hb g μ) (-(hb * b0 / (8 * π ^ 2)) / a) a ∧
-      ∀ a1 a2 a3, dens hb g μ C0 a a1 a2 a3 = dens hb g (μ * exp (-(4 / 11 * C))) 0 a a1 a2 a3) ∧
+      ∀ a1 a2 a3, dens hb g μ C0 a a1 a2 a3 = dens hb g (μ * exp (-(4 / 11 * C0))) 0 a a1 a2 a3) ∧
     (∀ (hb g μ : ℝ) (a a1 a2 a3 : ℝ → ℝ) (a4 t : ℝ), 0 < μ → HasDerivAt a (a1 t) t → HasDerivAt a1 (a2 t) t →
       HasDerivAt a2 (a3 t) t → HasDerivAt a3 a4 t → 0 < a t → ∀ T : ℝ,
       T = 6 * (hb * b0 / (32 * π ^ 2)) / a t ^ 4 + 3 * hb * TC 62 (-18) (a t) (a1 t) (a2 t) (a3 t) a4 →
@@ -96,7 +96,7 @@ theorem v7p_headline :
       0 < -2 * g ^ 2 * bg hb * l ^ 4 / (l * cos η) ^ 4 ∧
       ∀ a', 0 < a' → a' < l * cos η → -2 * g ^ 2 * bg hb * l ^ 4 / (l * cos η) ^ 4 < -2 * g ^ 2 * bg hb * l ^ 4 / a' ^ 4) := by
   have hC := C0_spec
-  generalize C0 = C at hC
+  generalize C0 = C at hC ⊢
   have hp := pi_ne_zero
   refine ⟨?_, ?_, ?_, ?_⟩
   · intro hb g μ a a1 a2 a3 hμ ha
