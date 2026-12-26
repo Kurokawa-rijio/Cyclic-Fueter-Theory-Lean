@@ -396,6 +396,7 @@ import CFT.Quantum.EllipsoidQuasiMode
 import CFT.Quantum.EllipsoidResidual
 import CFT.Quantum.EllipsoidShapeOperator
 import CFT.Quantum.EllipsoidSphereModel
+import CFT.Quantum.EllipsoidUpper
 import CFT.Quantum.EllipsoidValues
 import CFT.Quantum.EllipsoidWeightBounds
 import CFT.Quantum.EllipsoidWeights
