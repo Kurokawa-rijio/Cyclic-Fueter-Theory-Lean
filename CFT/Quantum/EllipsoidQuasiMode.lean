@@ -6,7 +6,7 @@
 -/
 import CFT.Quantum.EllipsoidMoments
 
-namespace CFT.EllipsoidSphere
+namespace CFT.EllipsoidSphere -- 再
 
 open Finset Metric CFT.EllipsoidDirac CFT.SphereCalc CFT.SphereCalc.SV
 
