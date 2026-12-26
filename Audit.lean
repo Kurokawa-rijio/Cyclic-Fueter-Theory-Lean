@@ -389,6 +389,7 @@ import CFT.Quantum.EllipsoidNormal
 import CFT.Quantum.EllipsoidQuasiMode
 import CFT.Quantum.EllipsoidShapeOperator
 import CFT.Quantum.EllipsoidSphereModel
+import CFT.Quantum.EllipsoidValues
 import CFT.Quantum.EllipsoidWeights
 import CFT.Quantum.EntropyAreaAssembly
 import CFT.Quantum.EntropyTemperatureMagneticAction
@@ -7377,6 +7378,14 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.EllipsoidSphere.lift_yp
 #print axioms CFT.EllipsoidSphere.dirac_link
 #print axioms CFT.EllipsoidSphere.KE_symm
+#print axioms CFT.EllipsoidSphere.KE_co
+#print axioms CFT.EllipsoidSphere.Kr_Ws
+#print axioms CFT.EllipsoidSphere.KE_Ws
+#print axioms CFT.EllipsoidSphere.ip_pt
+#print axioms CFT.EllipsoidSphere.ip_co_KE
+#print axioms CFT.EllipsoidSphere.ip_Ws_KE
+#print axioms CFT.EllipsoidSphere.ip_Ws_Kr
+#print axioms CFT.EllipsoidSphere.ip_wTt
 #print axioms CFT.EllipsoidSphere.Ex.lin
 #print axioms CFT.EllipsoidSphere.Ex.quad
 #print axioms CFT.EllipsoidSphere.Ex.id
