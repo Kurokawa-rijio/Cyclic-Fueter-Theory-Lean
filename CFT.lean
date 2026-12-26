@@ -379,6 +379,7 @@ import CFT.Quantum.EffectiveCouplingMatching
 import CFT.Quantum.EllipsoidCliffordAlgebra
 import CFT.Quantum.EllipsoidCliffordExistence
 import CFT.Quantum.EllipsoidDiracOperator
+import CFT.Quantum.EllipsoidEnergy
 import CFT.Quantum.EllipsoidEnergyIntegral
 import CFT.Quantum.EllipsoidGaussEquation
 import CFT.Quantum.EllipsoidMasslessModes

@@ -382,6 +382,7 @@ import CFT.Quantum.EffectiveCouplingMatching
 import CFT.Quantum.EllipsoidCliffordAlgebra
 import CFT.Quantum.EllipsoidCliffordExistence
 import CFT.Quantum.EllipsoidDiracOperator
+import CFT.Quantum.EllipsoidEnergy
 import CFT.Quantum.EllipsoidEnergyIntegral
 import CFT.Quantum.EllipsoidGaussEquation
 import CFT.Quantum.EllipsoidMasslessModes
@@ -7229,6 +7230,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.EllipsoidDirac.lap_nonpos_of_max
 #print axioms CFT.EllipsoidDirac.dirac_dirac_zero
 #print axioms CFT.EllipsoidDirac.kernel_zero
+#print axioms CFT.EllipsoidSphere.J_eq
+#print axioms CFT.EllipsoidSphere.J_est
 #print axioms CFT.EllipsoidSphere.g2_sm
 #print axioms CFT.EllipsoidSphere.c2_sm
 #print axioms CFT.EllipsoidSphere.ex_Phi
