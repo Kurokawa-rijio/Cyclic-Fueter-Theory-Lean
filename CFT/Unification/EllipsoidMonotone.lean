@@ -79,7 +79,7 @@ theorem sint_mono {F G : V N → ℝ} (hF : CS F) (hG : CS G) (h : ∀ x : V N, 
 
 theorem sint_pos (hN : 1 ≤ N) {F : V N → ℝ} (hF : CS F) (h : ∀ x : V N, ‖x‖ = 1 → 0 < F x) : 0 < sint F := by
   unfold sint
-  rw [integral_pos_iff_support_of_nonneg (fun ω => (h ω (norm_sph ω)).le) hF.int]
+  rw [integral_pos_iff_support_of_nonneg (f := fun ω : Sph N => F ω) (fun ω => (h ω (norm_sph ω)).le) hF.int]
   have e : Function.support (fun ω : Sph N => F ω) = Set.univ := Set.eq_univ_of_forall fun ω => (h ω (norm_sph ω)).ne'
   rw [e]
   have hv := vol_pos hN
@@ -157,9 +157,9 @@ theorem four_rel (hc : ∀ i, c i = 0 ∨ c i = 1) (ht : 0 < t) {κ n : ℝ} (h�
   unfold W1 W3 SS SS' eE1 eE2 eE3
   refine ⟨?_, ?_, ?_, ?_⟩
   · linear_combination n * rA + t * rB + (1 - t) * i1
-  · linear_combination (n - 2) * eE2 κ n t * rB + 3 * eE2 κ n t * t * rC + (1 - t) * eE2 κ n t * i3
+  · linear_combination (n - 2) * ((κ - 1) * (κ - 2) / 2 * t ^ 2 + (κ - 1) * (n - κ) * t + (n - κ) * (n - κ - 1) / 2) * rB + 3 * ((κ - 1) * (κ - 2) / 2 * t ^ 2 + (κ - 1) * (n - κ) * t + (n - κ) * (n - κ - 1) / 2) * t * rC + (1 - t) * ((κ - 1) * (κ - 2) / 2 * t ^ 2 + (κ - 1) * (n - κ) * t + (n - κ) * (n - κ - 1) / 2) * i3
   · linear_combination κ * rA + i1
-  · linear_combination (κ * eE2 κ n t - 2 * t * ((κ - 1) * (κ - 2) * t + (κ - 1) * (n - κ))) * rB + (eE2 κ n t - t * eE1 κ n t) * i3
+  · linear_combination (κ * ((κ - 1) * (κ - 2) / 2 * t ^ 2 + (κ - 1) * (n - κ) * t + (n - κ) * (n - κ - 1) / 2) - 2 * t * ((κ - 1) * (κ - 2) * t + (κ - 1) * (n - κ))) * rB + (((κ - 1) * (κ - 2) / 2 * t ^ 2 + (κ - 1) * (n - κ) * t + (n - κ) * (n - κ - 1) / 2) - t * ((κ - 1) * t + (n - κ))) * i3
 
 /-- 定理（重）：重みの比の単調性（Chebyshev の不等式）。仮定：1 ≤ k ≤ n、n ≥ 3、t ≠ 1 -/
 theorem cheb (hc : ∀ i, c i = 0 ∨ c i = 1) (ht : 0 < t) (ht1 : t ≠ 1) {k n : ℕ} (hk : 1 ≤ k) (hkn : k ≤ n) (hn : 3 ≤ n)

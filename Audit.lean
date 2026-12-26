@@ -5,6 +5,7 @@ import CFT.Cartan.AlignedNoGo
 import CFT.Cartan.BjVanishesOnC2
 import CFT.Cartan.BochnerKappaSign
 import CFT.Cartan.C2FirstStage
+import CFT.Cartan.CodazziGeneralSolution
 import CFT.Cartan.CoefSplitBj
 import CFT.Cartan.CoefSplitK0
 import CFT.Cartan.CoefSplitK1
@@ -1418,6 +1419,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Cartan.C2.T202
 #print axioms CFT.Cartan.C2.T212
 #print axioms CFT.Cartan.C2.bochner
+#print axioms CFT.Cartan.gen_solves
+#print axioms CFT.Cartan.codazzi_general_solution
+#print axioms CFT.Cartan.frame_general
+#print axioms CFT.Cartan.ii4_headline
 #print axioms CFT.Cartan.cfbj_k0
 #print axioms CFT.Cartan.cfbj_k1
 #print axioms CFT.Cartan.cfbj_k2
@@ -5415,6 +5420,11 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Index.VII_4_expansion
 #print axioms CFT.Index.VII_4_local_min
 #print axioms CFT.Index.II_5_headline
+#print axioms CFT.Index.XI_1_headline
+#print axioms CFT.Index.XII_7_headline
+#print axioms CFT.Index.XIII_4_headline
+#print axioms CFT.Index.XV_22_headline
+#print axioms CFT.Index.XV_29_headline
 #print axioms CFT.BridgeQ.bridgeQ_conserved
 #print axioms CFT.BridgeQ.cap_Q_zero
 #print axioms CFT.BridgeQ.neck_Q
@@ -19757,6 +19767,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.OrthLie.ad_move
 #print axioms CFT.OrthLie.ad_isolate
 #print axioms CFT.OrthLie.symmTraceless_lie_irreducible
+#print axioms CFT.OrthLie.pick3
 #print axioms CFT.OrthLie.rect_lie_irreducible
 #print axioms CFT.PatiSalamGeneration.t3Mat_00
 #print axioms CFT.PatiSalamGeneration.t3Mat_01

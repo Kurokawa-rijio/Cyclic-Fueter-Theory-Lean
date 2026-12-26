@@ -299,4 +299,3 @@ theorem ell_curvature {a : Fin (n + 1) → ℝ} (ha : ∀ i, 0 < a i) {ω : V (n
     rw [hdet]
 
 end CFT.SphereVar
-
