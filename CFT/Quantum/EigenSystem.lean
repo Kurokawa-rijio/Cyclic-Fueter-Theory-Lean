@@ -23,7 +23,7 @@ structure Eig (ε : ℝ) (ι : Type) where
   d0 : ∀ i f, HasDerivAt (χ i) (χ1 i f) f
   d1 : ∀ i f, HasDerivAt (χ1 i) ((V f - E i) / ε ^ 2 * χ i f) f
   ae : ∀ i, (e i : ℝ → ℝ) =ᵐ[volume] χ i
-  on : Orthonormal ℝ e
+  orth : Orthonormal ℝ e
   total : ∀ g : L2R, (∀ i, (inner (e i) g : ℝ) = 0) → g = 0
   D0 : ∀ i, 0 ≤ D i
   b0 : ∀ i f, |χ i f| ≤ D i * Real.exp (-|f|)
@@ -60,7 +60,7 @@ theorem eig_exists {ε : ℝ} (hε : 0 < ε) : ∃ ι : Type, Nonempty (Eig ε �
     filter_upwards [(hφ i).2, (hφ j).2] with f h1 h2
     rw [rin, h1, h2]
   refine ⟨S, ⟨{ E := E, χ := φ, χ1 := φ', e := e, D := D, d0 := fun i f => ((hφ i).1 f).1, d1 := fun i f => ((hφ i).1 f).2, ae := fun i => (hφ i).2,
-    on := ?_, total := tot, D0 := D0, b0 := fun i f => (hD i f).1, b1 := fun i f => (hD i f).2 }⟩⟩
+    orth := ?_, total := tot, D0 := D0, b0 := fun i f => (hD i f).1, b1 := fun i f => (hD i f).2 }⟩⟩
   rw [orthonormal_iff_ite]
   intro i j
   rw [ip, ho]
@@ -85,8 +85,8 @@ theorem Eig.tail (B : Eig ε ι) {g : ℝ → ℝ} (hg : Memℒp g 2 (volume : M
     rw [Submodule.eq_bot_iff]
     intro v hv
     exact B.total v fun i => (Submodule.mem_orthogonal _ _).1 hv _ (Submodule.subset_span ⟨i, rfl⟩)
-  let H := HilbertBasis.mkOfOrthogonalEqBot B.on hb
-  have hH : ∀ i, H i = B.e i := fun i => congrFun (HilbertBasis.coe_mkOfOrthogonalEqBot B.on hb) i
+  let H := HilbertBasis.mkOfOrthogonalEqBot B.orth hb
+  have hH : ∀ i, H i = B.e i := fun i => congrFun (HilbertBasis.coe_mkOfOrthogonalEqBot B.orth hb) i
   have h1 := H.hasSum_repr (hg.toLp g)
   have h2 : Tendsto (fun s : Finset ι => ‖hg.toLp g - ∑ i ∈ s, H.repr (hg.toLp g) i • H i‖ ^ 2) atTop (𝓝 0) := by
     have := (tendsto_const_nhds (x := hg.toLp g)).sub h1
