@@ -40,15 +40,15 @@ theorem psir_half (hε : 0 < ε) (hR : 0 < R) (h1 : ε ≤ (R / 2) ^ 2) (S : Eig
     unfold halfr
     by_cases hx : 0 < x
     · simp only [indicator_of_mem (show x ∈ Ioi (0 : ℝ) from hx)]
-      have hc : Continuous fun f => psir R S s α β (x, f) := by
-        unfold psir
-        exact continuous_finset_sum _ fun i _ => continuous_const.mul (continuous_ofReal.comp (S.cont i))
-      set g : ι → ℂ := fun i => (Nx ε R : ℂ) * ci' α β i * -(2 * Real.sin (Real.pi * nu ε S.E i)) * ra ε (R / 2) (nu ε S.E i) x
-      refine sq_int hc (A := ∑ i ∈ s, ‖g i‖ * S.D i) (Finset.sum_nonneg fun i _ => mul_nonneg (norm_nonneg _) (S.D0 i)) fun f => ?_
-      rw [Finset.sum_mul]
-      refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun i _ => ?_)
-      rw [norm_mul, norm_real, mul_assoc]
-      exact mul_le_mul_of_nonneg_left (S.b0 i f) (norm_nonneg _)
+      have key : ∀ g : ι → ℂ, Integrable fun f => ‖∑ i ∈ s, g i * S.χ i f‖ ^ 2 := fun g => by
+        have hc : Continuous fun f => ∑ i ∈ s, g i * (S.χ i f : ℂ) :=
+          continuous_finset_sum _ fun i _ => continuous_const.mul (continuous_ofReal.comp (S.cont i))
+        refine sq_int hc (A := ∑ i ∈ s, ‖g i‖ * S.D i) (Finset.sum_nonneg fun i _ => mul_nonneg (norm_nonneg _) (S.D0 i)) fun f => ?_
+        rw [Finset.sum_mul]
+        refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun i _ => ?_)
+        rw [norm_mul, norm_real, mul_assoc]
+        exact mul_le_mul_of_nonneg_left (S.b0 i f) (norm_nonneg _)
+      exact key fun i => (Nx ε R : ℂ) * ci' α β i * -(2 * Real.sin (Real.pi * nu ε S.E i)) * ra ε (R / 2) (nu ε S.E i) x
     · simp only [indicator_of_not_mem (show x ∉ Ioi (0 : ℝ) from hx)]
       exact integrable_zero _ _ _
   have K0 : 0 ≤ 4 * Nx ε R ^ 2 * Real.exp (-(R ^ 2 / (2 * ε))) := by positivity
@@ -90,6 +90,8 @@ theorem psir_half (hε : 0 < ε) (hR : 0 < R) (h1 : ε ≤ (R / 2) ^ 2) (S : Eig
   have e3 : Real.exp (-(R ^ 2 / ε)) = Real.exp (-(R ^ 2 / (2 * ε))) * Real.exp (-(R ^ 2 / (2 * ε))) := by
     rw [← Real.exp_add]; congr 1; field_simp; ring
   rw [e1, e2, e3]
+  generalize Real.exp (-(R ^ 2 / (2 * ε))) = T
   field_simp
+  ring
 
 end CFT.WavePacket
