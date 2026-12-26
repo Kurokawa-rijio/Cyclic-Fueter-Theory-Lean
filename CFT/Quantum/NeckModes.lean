@@ -53,7 +53,7 @@ theorem log_deriv (t : ℝ) : HasDerivAt (fun t => log (z - 1 + √(z ^ 2 - 1) *
   have e : u z t * (2 * exp t) = 2 * z * exp t + √(z ^ 2 - 1) * (exp t ^ 2 + 1) := by
     unfold u; rw [cosh_eq, exp_neg]; field_simp; ring
   rw [div_sub_div _ _ p1.ne' p2.ne', eq_comm, inv_eq_one_div, div_eq_div_iff hu (mul_pos p1 p2).ne']
-  linear_combination h2 - √(z ^ 2 - 1) * e
+  linear_combination -h2 - √(z ^ 2 - 1) * e
 
 theorem log_tendsto : Tendsto (fun t => log (z - 1 + √(z ^ 2 - 1) * exp t) - log (z + 1 + √(z ^ 2 - 1) * exp t)) atTop (𝓝 0) := by
   have hs := s_pos hz
@@ -70,8 +70,8 @@ theorem log_tendsto : Tendsto (fun t => log (z - 1 + √(z ^ 2 - 1) * exp t) - l
   rw [Function.comp_apply, ← log_div p1.ne' p2.ne']
   congr 1
   rw [exp_neg]
-  have p3 : (z + 1) * (exp t)⁻¹ + √(z ^ 2 - 1) ≠ 0 := by have : 0 < (z + 1) * (exp t)⁻¹ := by positivity
-                                                       linarith
+  have p4 : 0 < (z + 1) * (exp t)⁻¹ := by positivity
+  have p3 : (z + 1) * (exp t)⁻¹ + √(z ^ 2 - 1) ≠ 0 := by linarith
   rw [div_eq_div_iff p3 p2.ne']
   field_simp
   ring
@@ -170,8 +170,10 @@ theorem Q_rec (l : ℕ) : ((l : ℝ) + 2) * Q (l + 2) z = (2 * l + 3) * z * Q (l
   have i0 := (pow_integrable hz l).const_mul (-((l + 1 : ℕ) : ℝ))
   have i1 := (pow_integrable hz (l + 1)).const_mul ((2 * ((l + 1 : ℕ) : ℝ) + 1) * z)
   have i2 := (pow_integrable hz (l + 2)).const_mul (((l + 1 : ℕ) : ℝ) + 1)
-  have h := integral_Ioi_of_hasDerivAt_of_tendsto' (fun t (_ : t ∈ Ici (0 : ℝ)) => parts_deriv hz (l + 1) t) ((i0.add i1).sub i2) (parts_tendsto hz l)
-  rw [integral_sub (i0.add i1) i2, integral_add i0 i1, integral_mul_left, integral_mul_left, integral_mul_left, sinh_zero] at h
+  have i01 : Integrable (fun t => -((l + 1 : ℕ) : ℝ) * (u z t)⁻¹ ^ (l + 1) + (2 * ((l + 1 : ℕ) : ℝ) + 1) * z * (u z t)⁻¹ ^ (l + 1 + 1))
+    (volume.restrict (Ioi 0)) := i0.add i1
+  have h := integral_Ioi_of_hasDerivAt_of_tendsto' (fun t (_ : t ∈ Ici (0 : ℝ)) => parts_deriv hz (l + 1) t) (i01.sub i2) (parts_tendsto hz l)
+  rw [integral_sub i01 i2, integral_add i0 i1, integral_mul_left, integral_mul_left, integral_mul_left, sinh_zero] at h
   unfold Q
   push_cast at h
   linarith
