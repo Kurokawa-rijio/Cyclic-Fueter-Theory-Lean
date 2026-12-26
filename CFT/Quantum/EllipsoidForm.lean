@@ -37,7 +37,7 @@ theorem w_wi (hm : ∀ j, 0 < m j) (f : SV N S) : mulF (wF m) (wF_sm hm) (mulF (
 theorem wi_w (hm : ∀ j, 0 < m j) (f : SV N S) : mulF (fun x => (wF m x)⁻¹) (wi_sm hm) (mulF (wF m) (wF_sm hm) f) = f := ext' fun w => by
   rw [mulF_at, mulF_at, smul_smul, inv_mul_cancel₀ (wF_pos hm (sph_ne w)).ne', one_smul]
 
-theorem Bt_K (hm : ∀ j, 0 < m j) (f g : SV N S) : Bt m hm (Kt γ m hm f) g = ⟪KE γ m hm f, g⟫ := by rw [Bt_apply, Kt_apply, w_wi]
+theorem Bt_K (hm : ∀ j, 0 < m j) (f g : SV N S) : Bt m hm (Kt γ m hm f) g = ⟪KE γ m hm f, g⟫ := by rw [Bt_apply, Kt_apply, w_wi hm]
 
 theorem Bt_comm (hm : ∀ j, 0 < m j) (f g : SV N S) : Bt m hm f g = Bt m hm g f := by
   rw [Bt_apply, Bt_apply, inner_mulF, real_inner_comm]

@@ -8,7 +8,7 @@ import CFT.Quantum.EllipsoidForm
 import CFT.Quantum.EllipsoidEnergy
 import CFT.Quantum.EllipsoidResidual
 
-namespace CFT.EllipsoidSphere
+namespace CFT.EllipsoidSphere -- 再
 
 open Finset Metric CFT.EllipsoidDirac CFT.SphereCalc CFT.SphereCalc.SV
 
