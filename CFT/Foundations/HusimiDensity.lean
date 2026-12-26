@@ -101,17 +101,21 @@ theorem Sb.iy (hb : Sb b M L Y) (q : E) : Integrable (fun y => ‖b (q, y)‖) �
   · rw [ib_mem h, mul_one]; exact hb.bd _
   · rw [hb.s _ _ h, norm_zero, ib_nmem h, mul_zero]
 
-/-- 補題（中）：b̂ と密度の積の積分の交換 -/
-theorem bT_swap {D : Vn E → ℝ} (iD : Integrable D) (mD : StronglyMeasurable D) (D0 : ∀ P, 0 ≤ D P) (hb : Sb b M L Y) (q : E) :
-    ∫ P, bT μ b q P * (D P : ℂ) = ∫ y, b (q, y) * (∫ P, (D P : ℂ) * ex P y) ∂μ := by
-  have cb : Continuous fun y => b (q, y) := hb.c.comp (by fun_prop)
-  have i1 := swap_ex (μ := μ) iD mD D0 cb (hb.iy q)
-  have e1 : ∀ P, bT μ b q P * (D P : ℂ) = ∫ y, b (q, y) * ((D P : ℂ) * ex P y) ∂μ := fun P => by
-    unfold bT
+/-- 補題（中）：β(y) と密度の積の積分の交換 -/
+theorem ex_swap {D : Vn E → ℝ} (iD : Integrable D) (mD : StronglyMeasurable D) (D0 : ∀ P, 0 ≤ D P) {β : E → ℂ} (cβ : Continuous β) (iβ : Integrable (fun y => ‖β y‖) μ) :
+    ∫ P : Vn E, (∫ y, β y * ex P y ∂μ) * (D P : ℂ) = ∫ y, β y * (∫ P : Vn E, (D P : ℂ) * ex P y) ∂μ := by
+  have i1 := swap_ex (μ := μ) iD mD D0 cβ iβ
+  have sw : ∫ P : Vn E, (∫ y, β y * ((D P : ℂ) * ex P y) ∂μ) = ∫ y, (∫ P : Vn E, β y * ((D P : ℂ) * ex P y)) ∂μ := integral_integral_swap i1
+  have e1 : ∀ P : Vn E, (∫ y, β y * ex P y ∂μ) * (D P : ℂ) = ∫ y, β y * ((D P : ℂ) * ex P y) ∂μ := fun P => by
     rw [← integral_mul_right]
     exact integral_congr_ae (Filter.Eventually.of_forall fun y => by ring)
-  rw [integral_congr_ae (Filter.Eventually.of_forall e1), integral_integral_swap i1]
-  exact integral_congr_ae (Filter.Eventually.of_forall fun y => integral_mul_left _ _)
+  have e2 : ∀ y, ∫ P : Vn E, β y * ((D P : ℂ) * ex P y) = β y * ∫ P : Vn E, (D P : ℂ) * ex P y := fun y => integral_mul_left _ _
+  rw [integral_congr_ae (Filter.Eventually.of_forall e1), sw, integral_congr_ae (Filter.Eventually.of_forall e2)]
+
+/-- 補題（中）：b̂ と密度の積の積分の交換 -/
+theorem bT_swap {D : Vn E → ℝ} (iD : Integrable D) (mD : StronglyMeasurable D) (D0 : ∀ P, 0 ≤ D P) (hb : Sb b M L Y) (q : E) :
+    ∫ P, bT μ b q P * (D P : ℂ) = ∫ y, b (q, y) * (∫ P, (D P : ℂ) * ex P y) ∂μ :=
+  ex_swap (β := fun y => b (q, y)) iD mD D0 (hb.c.comp (by fun_prop)) (hb.iy q)
 
 /-- 補題（中）：b̂ を掛けた P の積分 -/
 theorem D0_bT (hg : Wd μ g) (hb : Sb b M L Y) (hF : Cc F) (hε : 0 < ε) (q : E) :

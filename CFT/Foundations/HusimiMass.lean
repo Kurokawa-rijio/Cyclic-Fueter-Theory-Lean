@@ -119,3 +119,4 @@ theorem mass_le (hg : Wd μ g) (hF : Cc F) (hε : 0 < ε) : ∫⁻ q, (∫⁻ P 
   exact le_rfl
 
 end CFT.Husimi
+

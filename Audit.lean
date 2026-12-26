@@ -3139,6 +3139,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Husimi.D0_ex
 #print axioms CFT.Husimi.swap_ex
 #print axioms CFT.Husimi.Sb.iy
+#print axioms CFT.Husimi.ex_swap
 #print axioms CFT.Husimi.bT_swap
 #print axioms CFT.Husimi.D0_bT
 #print axioms CFT.Husimi.qyv_int
