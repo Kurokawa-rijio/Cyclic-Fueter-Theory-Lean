@@ -36,7 +36,7 @@ theorem LocBdd.bound (h : LocBdd μ) (f : C_c(X, ℝ≥0)) : ∃ C : ℝ≥0, �
   calc ∫⁻ x, f x ∂(μ k) ≤ ∫⁻ x, (tsupport f).indicator (fun _ => (M.toNNReal : ℝ≥0∞)) x ∂(μ k) := lintegral_mono le
     _ = M.toNNReal * μ k (tsupport f) := by rw [lintegral_indicator hK.isClosed.measurableSet, setLIntegral_const]
     _ ≤ M.toNNReal * C := mul_le_mul_left' hk _
-    _ = ((M.toNNReal * C : ℝ≥0) : ℝ≥0∞) := (ENNReal.coe_mul).symm
+    _ = ((M.toNNReal * C : ℝ≥0) : ℝ≥0∞) := (ENNReal.coe_mul _ _).symm
 
 variable (𝒰 : Ultrafilter ℕ)
 
@@ -56,14 +56,17 @@ theorem ulim_fin (h𝒰 : (𝒰 : Filter ℕ) ≤ atTop) (h : LocBdd μ) (f : C_
 noncomputable def limF (h𝒰 : (𝒰 : Filter ℕ) ≤ atTop) (h : LocBdd μ) : C_c(X, ℝ≥0) →ₗ[ℝ≥0] ℝ≥0 where
   toFun f := (ulim 𝒰 fun k => ∫⁻ x, f x ∂(μ k)).toNNReal
   map_add' f g := by
+    show (ulim 𝒰 fun k => ∫⁻ x, (f + g) x ∂(μ k)).toNNReal = (ulim 𝒰 fun k => ∫⁻ x, f x ∂(μ k)).toNNReal + (ulim 𝒰 fun k => ∫⁻ x, g x ∂(μ k)).toNNReal
     rw [← ENNReal.toNNReal_add (ulim_fin 𝒰 h𝒰 h f) (ulim_fin 𝒰 h𝒰 h g)]
     congr 1
     refine ulim_eq 𝒰 (((ulim_t 𝒰 _).add (ulim_t 𝒰 _)).congr fun k => ?_)
     rw [← lintegral_add_left (measurable_coe_nnreal_ennreal.comp f.continuous.measurable)]
     exact lintegral_congr fun x => (ENNReal.coe_add _ _).symm
   map_smul' c f := by
-    rw [RingHom.id_apply, smul_eq_mul, ← ENNReal.toNNReal_coe (r := c), ← ENNReal.toNNReal_mul]
-    rw [ENNReal.toNNReal_coe]
+    show (ulim 𝒰 fun k => ∫⁻ x, (c • f) x ∂(μ k)).toNNReal = c * (ulim 𝒰 fun k => ∫⁻ x, f x ∂(μ k)).toNNReal
+    have t : c * (ulim 𝒰 fun k => ∫⁻ x, f x ∂(μ k)).toNNReal = ((c : ℝ≥0∞) * ulim 𝒰 fun k => ∫⁻ x, f x ∂(μ k)).toNNReal := by
+      rw [ENNReal.toNNReal_mul, ENNReal.toNNReal_coe]
+    rw [t]
     congr 1
     refine ulim_eq 𝒰 ((ENNReal.Tendsto.const_mul (ulim_t 𝒰 _) (Or.inr ENNReal.coe_ne_top)).congr fun k => ?_)
     rw [← lintegral_const_mul _ (measurable_coe_nnreal_ennreal.comp f.continuous.measurable)]
