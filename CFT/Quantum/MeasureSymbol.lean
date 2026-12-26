@@ -53,19 +53,27 @@ theorem bT_zero {q : E} (hq : q ∉ qs b) (P : Vn E) : bT μ b q P = 0 := by
   unfold bT
   simp only [qs_zero hq, zero_mul, integral_zero]
 
+omit [FiniteDimensional ℝ E] [BorelSpace E] [μ.IsAddHaarMeasure] in
+/-- 補題（中）：積の連続 -/
+theorem ker_cont {V : Type} [TopologicalSpace V] {k : V → E → ℂ} (ck : Continuous fun p : V × E => k p.1 p.2) (cb : Continuous b) :
+    Continuous fun z : (E × V) × E => b (z.1.1, z.2) * k z.1.2 z.2 := by
+  have c0 : Continuous fun z : (E × V) × E => (z.1.2, z.2) := by fun_prop
+  have c3 : Continuous fun z : (E × V) × E => (z.1.1, z.2) := by fun_prop
+  exact (cb.comp c3).mul (ck.comp c0)
+
+/-- 補題（中）：一般の核での連続 -/
+theorem par_cont {V : Type} [TopologicalSpace V] [FirstCountableTopology V] [LocallyCompactSpace V] {k : V → E → ℂ} (ck : Continuous fun p : V × E => k p.1 p.2) (cb : Continuous b) (Y : ℝ) :
+    Continuous fun p : E × V => ∫ y in closedBall 0 Y, b (p.1, y) * k p.2 y ∂μ :=
+  continuous_parametric_integral_of_continuous (f := fun (p : E × V) (y : E) => b (p.1, y) * k p.2 y) (ker_cont ck cb) (isCompact_closedBall _ _)
+
 /-- 定理（中）：連続 -/
 theorem bT_cont {M L Y : ℝ} (hb : Sb b M L Y) : Continuous fun p : E × Vn E => bT μ b p.1 p.2 := by
-  have cb := hb.c
-  have c0 : Continuous fun z : (E × Vn E) × E => (z.1.2, z.2) := by fun_prop
-  have c1 : Continuous fun z : (E × Vn E) × E => b (z.1.1, z.2) * ex z.1.2 z.2 := by
-    have c2 : Continuous fun z : (E × Vn E) × E => ex z.1.2 z.2 := ex_cont.comp c0
-    have c3 : Continuous fun z : (E × Vn E) × E => (z.1.1, z.2) := by fun_prop
-    have c4 : Continuous fun z : (E × Vn E) × E => b (z.1.1, z.2) := cb.comp c3
-    exact c4.mul c2
-  have e : ∀ p : E × Vn E, bT μ b p.1 p.2 = ∫ y in closedBall 0 Y, b (p.1, y) * ex p.2 y ∂μ := fun p =>
-    (setIntegral_eq_integral_of_forall_compl_eq_zero fun y hy => by rw [hb.s _ _ (not_le.1 fun h => hy (mem_closedBall_zero_iff.2 h)), zero_mul]).symm
-  simp only [e]
-  exact continuous_parametric_integral_of_continuous (f := fun (p : E × Vn E) (y : E) => b (p.1, y) * ex p.2 y) c1 (isCompact_closedBall _ _)
+  have e : (fun p : E × Vn E => bT μ b p.1 p.2) = fun p => ∫ y in closedBall 0 Y, b (p.1, y) * ex p.2 y ∂μ := by
+    funext p
+    refine (setIntegral_eq_integral_of_forall_compl_eq_zero fun y hy => ?_).symm
+    rw [hb.s _ _ (not_le.1 fun h => hy (mem_closedBall_zero_iff.2 h)), zero_mul]
+  rw [e]
+  exact par_cont ex_cont hb.c Y
 
 /-- 補題（中）：有界 -/
 theorem bT_bd {M L Y : ℝ} (hb : Sb b M L Y) (q : E) (P : Vn E) : ‖bT μ b q P‖ ≤ M * mb μ Y := by
@@ -93,7 +101,7 @@ theorem bT_decay (h : Test O b) : ∃ C : ℝ, 0 ≤ C ∧ ∀ q (P : Vn E), ‖
     congr 2
     show P i = inner P (Te E ((Te E).symm (bs i)))
     rw [ContinuousLinearEquiv.apply_symm_apply, real_inner_comm]
-    exact (EuclideanSpace.basisFun_repr_apply P i).symm.trans (bs.repr_apply_apply P i)
+    exact bs.repr_apply_apply P i
   have n : ‖P‖ ≤ ∑ i, |P i| := by
     have : P = ∑ i, P i • bs i := by
       conv_lhs => rw [← bs.sum_repr P]
@@ -125,8 +133,10 @@ theorem wig_Wy (h : Test O b) {M L Y : ℝ} (hb : Sb b M L Y) {θ : E → ℝ} {
           rw [add_sub_cancel_left, norm_smul, Real.norm_eq_abs, hc]
           exact (mul_le_mul_of_nonneg_left hy (by positivity)).trans hδ
         rw [← (cut_eq (Ψ := Ψ) hθ hq (k (e / 2) (abs_of_pos (by positivity)))).1, ← (cut_eq (Ψ := Ψ) hθ hq (k (-(e / 2)) (by rw [abs_neg, abs_of_pos (by positivity)]))).1]
-      · rw [show b p = 0 from hb.s p.1 p.2 hy, zero_mul, zero_mul]
-    · rw [show b p = 0 from qs_zero hq p.2, zero_mul, zero_mul]
+      · have z : b p = 0 := hb.s p.1 p.2 hy
+        simp only [z, zero_mul]
+    · have z : b p = 0 := qs_zero hq p.2
+      simp only [z, zero_mul]
   rw [e1, integral_prod_symm _ i1]
   refine integral_congr_ae (Eventually.of_forall fun y => ?_)
   show ∫ q, b (q, y) * (F (q + (e / 2) • y) * (starRingEnd ℂ) (F (q + (-(e / 2)) • y))) ∂μ = _
