@@ -588,6 +588,7 @@ import CFT.Quantum.PacketOverlap
 import CFT.Quantum.PacketPosition
 import CFT.Quantum.PacketRay
 import CFT.Quantum.PacketRayDeriv
+import CFT.Quantum.PacketRayGen
 import CFT.Quantum.PacketRayInt
 import CFT.Quantum.PacketRealize
 import CFT.Quantum.PacketShift

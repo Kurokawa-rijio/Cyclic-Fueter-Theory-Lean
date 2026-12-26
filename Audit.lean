@@ -591,6 +591,7 @@ import CFT.Quantum.PacketOverlap
 import CFT.Quantum.PacketPosition
 import CFT.Quantum.PacketRay
 import CFT.Quantum.PacketRayDeriv
+import CFT.Quantum.PacketRayGen
 import CFT.Quantum.PacketRayInt
 import CFT.Quantum.PacketRealize
 import CFT.Quantum.PacketShift
@@ -7881,6 +7882,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Extremal.rn_temperature_strictAntiOn
 #print axioms CFT.Extremal.rn_period_tendsto_top
 #print axioms CFT.Extremal.extremal_limit
+#print axioms CFT.ConformalEinstein.extremal_values
+#print axioms CFT.ConformalEinstein.no_transition
 #print axioms CFT.ExtremalThroat.extremal_sqrt_rnF
 #print axioms CFT.ExtremalThroat.properLength_integrand
 #print axioms CFT.ExtremalThroat.throatLength_integral
@@ -10078,6 +10081,12 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.WavePacket.nu_ge
 #print axioms CFT.WavePacket.ra_small
 #print axioms CFT.WavePacket.ra1_small
+#print axioms CFT.WavePacket.halfg_nn
+#print axioms CFT.WavePacket.halfg_eq
+#print axioms CFT.WavePacket.halfg_meas
+#print axioms CFT.WavePacket.half_gen
+#print axioms CFT.WavePacket.psirx_meas
+#print axioms CFT.WavePacket.psirx_half
 #print axioms CFT.WavePacket.psir_meas
 #print axioms CFT.WavePacket.halfr_meas
 #print axioms CFT.WavePacket.halfr_nn
@@ -13190,6 +13199,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Stage4.no_static_without_lambda
 #print axioms CFT.Stage4.cesaro_bound
 #print axioms CFT.Stage4.cesaro_one
+#print axioms CFT.ConformalEinstein.elim_false
+#print axioms CFT.ConformalEinstein.static_is_neck
 #print axioms CFT.Semi.Q_pos_iff
 #print axioms CFT.Semi.Cmin_ge
 #print axioms CFT.Semi.support_condition
@@ -20401,10 +20412,6 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.AlphaII.window_cos
 #print axioms CFT.AlphaII.br_lapse_d1
 #print axioms CFT.AlphaII.br_lapse_d2
-#print axioms CFT.ConformalEinstein.elim_false
-#print axioms CFT.ConformalEinstein.extremal_values
-#print axioms CFT.ConformalEinstein.no_transition
-#print axioms CFT.ConformalEinstein.static_is_neck
 #print axioms CFT.Z38.ell_sq_eq
 #print axioms CFT.Z38.ell_ledger
 #print axioms CFT.Z38.ell_witten
