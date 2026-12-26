@@ -14,7 +14,7 @@ open scoped Matrix
 
 namespace CFT.Cartan.Jet
 
-set_option maxHeartbeats 0
+set_option maxHeartbeats 4000000
 set_option maxRecDepth 100000
 
 variable {K : Type*} [Field K]
