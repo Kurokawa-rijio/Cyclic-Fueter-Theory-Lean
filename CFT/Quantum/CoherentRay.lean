@@ -1,7 +1,7 @@
 /-
   厳密な解の、半直線の部分（VI.8-B の道具）。
 
-  ρ(x) = ∫_0^∞ a(−re^τ; x)e^{−ντ}dτ。2 回微分でき、(h_x − (2ν + 1)ε)ρ = −2ε a(−r; x)（`ray_eq`）。
+  s = re^τ の多項式を掛けても、|x| ≤ X で一様に Ke^{−τ} 以下（`ray_dom`・`coef_norm`）。微分と積分の交換に使う。
 -/
 import CFT.Quantum.CoherentRayBound
 import Mathlib.Analysis.Calculus.ParametricIntegral
@@ -84,7 +84,8 @@ theorem coef_norm (hε : 0 < ε) (hr : 0 < r) (X : ℝ) : ∃ M : ℝ, 0 ≤ M �
     linarith
   · linarith
   · refine (norm_sub_le _ _).trans ?_
-    rw [norm_pow, norm_div, norm_one, norm_real, Real.norm_of_nonneg hε.le]
+    have hn : ‖(1 : ℂ) / (ε : ℂ)‖ = 1 / ε := by rw [norm_div, norm_one, norm_real, Real.norm_of_nonneg hε.le]
+    rw [norm_pow, hn]
     have h2 := pow_le_pow_left (norm_nonneg _) h' 2
     rw [mul_pow] at h2
     linarith
