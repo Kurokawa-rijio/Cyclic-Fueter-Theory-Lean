@@ -22,9 +22,9 @@ open CFT.NeckModes
 /-- 平らな熱核（4π をのぞく、定義） -/
 noncomputable def E (σ s : ℝ) : ℝ := s⁻¹ * exp (-(σ ^ 2 / (4 * s)))
 /-- 2 次の係数（定義）。κ は 2 次元の曲率、ν = 0 はスカラー、ν = 1 はスピノル -/
-def q2 (κ ν σ s : ℝ) : ℝ := κ * (σ ^ 2 + (4 - 6 * ν) * s) / 12
+noncomputable def q2 (κ ν σ s : ℝ) : ℝ := κ * (σ ^ 2 + (4 - 6 * ν) * s) / 12
 /-- 4 次の係数（定義） -/
-def q4 (κ ν σ s : ℝ) : ℝ := κ ^ 2 * (σ ^ 4 / 160 + (8 - 15 * ν) / 240 * σ ^ 2 * s + (15 * ν ^ 2 - 25 * ν + 8) / 120 * s ^ 2)
+noncomputable def q4 (κ ν σ s : ℝ) : ℝ := κ ^ 2 * (σ ^ 4 / 160 + (8 - 15 * ν) / 240 * σ ^ 2 * s + (15 * ν ^ 2 - 25 * ν + 8) / 120 * s ^ 2)
 
 /-- 補題（中）：E·p の σ についての微分 -/
 theorem E_dσ {p : ℝ → ℝ} {p' σ s : ℝ} (hs : s ≠ 0) (hp : HasDerivAt p p' σ) :
@@ -54,6 +54,7 @@ theorem E_ds {p : ℝ → ℝ} {p' σ s : ℝ} (hs : s ≠ 0) (hp : HasDerivAt p
     ring
   exact (h1.mul hp).congr_deriv (by ring)
 
+set_option maxHeartbeats 2000000 in
 /-- 定理（重・主）：熱方程式 ∂_sK = K″ + (√κ cot √κσ)K′ − V K を、次数ごとにみたす。√κ cot √κσ = 1/σ − κσ/3 − κ²σ³/45 − …、
     V = ν(κ/2 + (κ/4)tan²(√κσ/2)) = ν(κ/2 + κ²σ²/16 + …)（κ = −1 では coth σ、V = −½ + ¼tanh²(σ/2)）。
     K = E(1 + q₂ + q₄)、E は平らな核 -/
@@ -114,9 +115,9 @@ theorem heat_orders (κ ν : ℝ) {σ s : ℝ} (hσ : σ ≠ 0) (hs : s ≠ 0) :
 noncomputable def wt (σ m s : ℝ) : ℝ := exp (-(σ ^ 2 / (4 * s)) - m ^ 2 * s)
 
 /-- 4 次までの熱核の積 K_AdS₂(σ, s)·K_S²(0, s)（(4πs)² と平らな指数をのぞく、定義） -/
-def ker (ν σ s : ℝ) : ℝ := 1 + (q2 (-1) ν σ s + q2 1 ν 0 s) + (q4 (-1) ν σ s + q2 (-1) ν σ s * q2 1 ν 0 s + q4 1 ν 0 s)
+noncomputable def ker (ν σ s : ℝ) : ℝ := 1 + (q2 (-1) ν σ s + q2 1 ν 0 s) + (q4 (-1) ν σ s + q2 (-1) ν σ s * q2 1 ν 0 s + q4 1 ν 0 s)
 /-- 2 次まで（定義） -/
-def ker2 (ν σ s : ℝ) : ℝ := 1 + (q2 (-1) ν σ s + q2 1 ν 0 s)
+noncomputable def ker2 (ν σ s : ℝ) : ℝ := 1 + (q2 (-1) ν σ s + q2 1 ν 0 s)
 
 /-- ∂_s(E p) = E·dE p の形（定義） -/
 noncomputable def dE (σ s p' p : ℝ) : ℝ := p' + (-1 / s + σ ^ 2 / (4 * s ^ 2)) * p
@@ -177,6 +178,8 @@ theorem J_val (k : ℕ) {b : ℝ} (hb : 0 < b) : IntegrableOn (fun s : ℝ => s�
 /-- 引く項の基本の積分（定義） -/
 noncomputable def J (k : ℕ) (σ m : ℝ) : ℝ := ∫ s in Ioi (0 : ℝ), s⁻¹ ^ (k + 2) * wt σ m s
 
+theorem wt_pos (σ m s : ℝ) : 0 < wt σ m s := exp_pos _
+
 theorem wt_le {σ m s : ℝ} (hs : 0 < s) : wt σ m s ≤ exp (-(σ ^ 2 / 4 / s)) := by
   unfold wt
   refine exp_le_exp.mpr ?_
@@ -190,7 +193,7 @@ theorem J_int (k : ℕ) {σ : ℝ} (hσ : 0 < σ) (m : ℝ) : IntegrableOn (fun 
   refine (ae_restrict_iff' measurableSet_Ioi).mpr (Eventually.of_forall fun s hs => ?_)
   have hs0 : (0 : ℝ) < s := hs
   have h0 : 0 < s⁻¹ ^ (k + 2) := by positivity
-  rw [Real.norm_eq_abs, abs_of_pos (mul_pos h0 (exp_pos _))]
+  rw [Real.norm_eq_abs, abs_of_pos (mul_pos h0 (wt_pos σ m s))]
   exact mul_le_mul_of_nonneg_left (wt_le hs0) h0.le
 
 /-- 補題（中）：m → 0 で J_k → k!(4/σ²)^{k+1} -/
@@ -202,7 +205,7 @@ theorem J_lim (k : ℕ) {σ : ℝ} (hσ : 0 < σ) : Tendsto (J k σ) (𝓝[>] 0)
   · refine (ae_restrict_iff' measurableSet_Ioi).mpr (Eventually.of_forall fun s hs => ?_)
     have hs0 : (0 : ℝ) < s := hs
     have h0 : 0 < s⁻¹ ^ (k + 2) := by positivity
-    rw [Real.norm_eq_abs, abs_of_pos (mul_pos h0 (exp_pos _))]
+    rw [Real.norm_eq_abs, abs_of_pos (mul_pos h0 (wt_pos σ m s))]
     exact mul_le_mul_of_nonneg_left (wt_le hs0) h0.le
   · have hc : Continuous fun m : ℝ => s⁻¹ ^ (k + 2) * wt σ m s := by unfold wt; fun_prop
     have h := (hc.tendsto 0).mono_left (nhdsWithin_le_nhds (s := Ioi 0))
@@ -214,7 +217,7 @@ theorem J_lim (k : ℕ) {σ : ℝ} (hσ : 0 < σ) : Tendsto (J k σ) (𝓝[>] 0)
 theorem edge0 {σ : ℝ} (hσ : 0 < σ) : (∀ m, 0 < m → IntegrableOn (wt σ m) (Ioi 0)) ∧
     Tendsto (fun m => m ^ 2 * ∫ s in Ioi (0 : ℝ), wt σ m s) (𝓝[>] 0) (𝓝 1) := by
   have hexp : ∀ m : ℝ, 0 < m → IntegrableOn (fun s : ℝ => exp (-(m ^ 2 * s))) (Ioi 0) := fun m hm => by
-    simpa only [neg_mul] using integrableOn_exp_mul_Ioi (a := -(m ^ 2)) (by nlinarith) 0
+    simpa only [neg_mul] using exp_neg_integrableOn_Ioi 0 (b := m ^ 2) (by positivity)
   have hle : ∀ m s : ℝ, 0 < s → wt σ m s ≤ exp (-(m ^ 2 * s)) := fun m s hs => by
     unfold wt; refine exp_le_exp.mpr ?_
     have : 0 ≤ σ ^ 2 / (4 * s) := by positivity
@@ -222,7 +225,7 @@ theorem edge0 {σ : ℝ} (hσ : 0 < σ) : (∀ m, 0 < m → IntegrableOn (wt σ 
   have hint : ∀ m, 0 < m → IntegrableOn (wt σ m) (Ioi 0) := fun m hm => by
     refine Integrable.mono' (hexp m hm) (wt_meas σ m).aestronglyMeasurable ?_
     refine (ae_restrict_iff' measurableSet_Ioi).mpr (Eventually.of_forall fun s hs => ?_)
-    rw [Real.norm_eq_abs, abs_of_pos (exp_pos _)]
+    rw [Real.norm_eq_abs, abs_of_pos (wt_pos σ m s)]
     exact hle m s hs
   refine ⟨hint, ?_⟩
   -- s = y/m²
@@ -269,7 +272,7 @@ theorem edge1 {σ : ℝ} (hσ : 0 < σ) : (∀ m, 0 < m → IntegrableOn (fun s 
       have := Real.add_one_le_exp (y ^ 2)
       nlinarith [sq_nonneg (y - 1 / 2)]
     have h3 : y = σ / 2 * s ^ (-(1 / 2) : ℝ) := by
-      rw [hy, Real.sqrt_div' _ hs.le, rpow_neg hs.le, ← Real.sqrt_eq_rpow, show σ ^ 2 / 4 = (σ / 2) ^ 2 by ring, Real.sqrt_sq (by positivity)]; rfl
+      rw [hy, Real.sqrt_div' _ hs.le, rpow_neg hs.le, ← Real.sqrt_eq_rpow, show σ ^ 2 / 4 = (σ / 2) ^ 2 by ring, Real.sqrt_sq (by positivity)]
     have h4 : s⁻¹ = s ^ (-(1 / 2) : ℝ) * s ^ (-(1 / 2) : ℝ) := by rw [← rpow_add hs, ← rpow_neg_one]; norm_num
     have h5 : 0 < s ^ (-(1 / 2) : ℝ) := rpow_pos_of_pos hs _
     rw [h1, h4]
@@ -294,7 +297,7 @@ theorem edge1 {σ : ℝ} (hσ : 0 < σ) : (∀ m, 0 < m → IntegrableOn (fun s 
     refine Integrable.mono' ((gi m hm).const_mul (2 / σ)) (measurable_inv.mul (wt_meas σ m)).aestronglyMeasurable ?_
     refine (ae_restrict_iff' measurableSet_Ioi).mpr (Eventually.of_forall fun s hs => ?_)
     have hs0 : (0 : ℝ) < s := hs
-    rw [Real.norm_eq_abs, abs_of_pos (mul_pos (inv_pos.mpr hs0) (exp_pos _))]
+    rw [Real.norm_eq_abs, abs_of_pos (mul_pos (inv_pos.mpr hs0) (wt_pos σ m s))]
     exact key m s hs0
   refine ⟨hint, ?_⟩
   have hz : Tendsto (fun m : ℝ => m * (2 / σ * √π)) (𝓝[>] 0) (𝓝 0) := by
