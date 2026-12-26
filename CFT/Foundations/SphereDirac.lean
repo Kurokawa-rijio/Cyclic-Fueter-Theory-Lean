@@ -199,7 +199,7 @@ theorem D_Pm (j : Fin N) (m : ℕ) : ∀ f ∈ (Pm m : Submodule ℝ (SV N S)), 
   induction m with
   | zero => rintro _ ⟨s, rfl⟩; rw [D_co, Nat.cast_zero, zero_smul, add_zero]; exact Submodule.zero_mem _
   | succ m ih =>
-    refine Pm_ind (X := (Pm (m + 1)).comap (D j + ((m + 1 : ℕ) : ℝ) • U j)) (fun f hf => ?_) fun k f hf => ?_
+    refine Pm_ind (X := (Pm (m + 1)).comap (D j + ((m + 1 : ℕ) : ℝ) • U j : SV N S →ₗ[ℝ] SV N S)) (fun f hf => ?_) fun k f hf => ?_
     · show D j f + ((m + 1 : ℕ) : ℝ) • U j f ∈ (Pm (m + 1) : Submodule ℝ (SV N S))
       have : D j f + ((m + 1 : ℕ) : ℝ) • U j f = (D j f + (m : ℝ) • U j f) + U j f := by push_cast; module
       rw [this]
