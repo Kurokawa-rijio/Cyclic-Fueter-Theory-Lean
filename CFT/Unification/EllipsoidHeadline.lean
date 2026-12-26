@@ -337,3 +337,4 @@ theorem x10c_headline (s : Finset (Fin 10)) (h1 : 1 ≤ s.card) (h9 : s.card ≤
     exact abs_le.2 ⟨by linarith, by linarith⟩
 
 end CFT.SphereVar
+

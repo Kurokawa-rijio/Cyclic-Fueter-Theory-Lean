@@ -28,7 +28,7 @@ theorem psE_action (X Y : su 2) (C : su 4) (S₁ : Matrix (Fin 4) (Fin 4) ℝ) (
   have h2 : (g6 C.1)ᵀ = -g6 C.1 := g6_skew _
   unfold psE mk54
   rw [fromBlocks_multiply, fromBlocks_multiply, sub_eq_add_neg, fromBlocks_neg, fromBlocks_add]
-  congr 1
+  refine Matrix.fromBlocks_inj.2 ⟨?_, ?_, ?_, ?_⟩
   · simp only [Matrix.zero_mul, Matrix.mul_zero, add_zero, zero_div, zero_smul, Matrix.mul_add, Matrix.add_mul, Matrix.mul_smul,
       Matrix.smul_mul, Matrix.mul_one, Matrix.one_mul]
     abel
@@ -89,4 +89,3 @@ theorem x10_headline :
     simp only [Matrix.mul_zero, Matrix.zero_mul, sub_zero]
 
 end CFT.OrthLie
-
