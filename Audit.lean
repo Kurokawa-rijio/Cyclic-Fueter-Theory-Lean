@@ -436,6 +436,7 @@ import CFT.Quantum.LorentzFrameDirac
 import CFT.Quantum.MagneticCanonicalWeights
 import CFT.Quantum.MagneticChargeThermo
 import CFT.Quantum.MagneticPhaseSelection
+import CFT.Quantum.MeronAction
 import CFT.Quantum.MeronModeCount
 import CFT.Quantum.MeronModeSum
 import CFT.Quantum.MeronSpectrum
@@ -8184,6 +8185,17 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PhaseSelection.flow_exists
 #print axioms CFT.PhaseSelection.flow_energy
 #print axioms CFT.PhaseSelection.ix33_headline
+#print axioms CFT.MeronAction.Fields.br_skewP
+#print axioms CFT.MeronAction.Fields.D1_ibp
+#print axioms CFT.MeronAction.Fields.D2_ibp
+#print axioms CFT.MeronAction.Fields.D3_ibp
+#print axioms CFT.MeronAction.Fields.B_expand
+#print axioms CFT.MeronAction.Fields.quad
+#print axioms CFT.MeronAction.Fields.linear_zero
+#print axioms CFT.MeronAction.Fields.mag_expand
+#print axioms CFT.MeronAction.Fields.lag_expand
+#print axioms CFT.MeronAction.Fields.ghost
+#print axioms CFT.MeronAction.Fields.operators
 #print axioms CFT.MeronModeCount.idx_sum
 #print axioms CFT.MeronModeCount.lev_range
 #print axioms CFT.MeronModeCount.lam_eq
