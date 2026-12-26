@@ -432,6 +432,7 @@ import CFT.Quantum.EulerPontryaginReading
 import CFT.Quantum.EulerPontryaginReality
 import CFT.Quantum.EulerPontryaginSaddles
 import CFT.Quantum.ExtremalLimit
+import CFT.Quantum.ExtremalSphereValues
 import CFT.Quantum.ExtremalThroatLength
 import CFT.Quantum.F1MultiModeFock
 import CFT.Quantum.F1ScalarQuantization
@@ -796,6 +797,7 @@ import CFT.Quantum.SpinOrbitDegeneracy
 import CFT.Quantum.SpinStatisticsLocality
 import CFT.Quantum.Stage1QuantizationRules
 import CFT.Quantum.Stage4GeometryProofs
+import CFT.Quantum.StaticConformalFlat
 import CFT.Quantum.StationaryPhaseConditions
 import CFT.Quantum.SuperpositionNoGo
 import CFT.Quantum.TTTensorMultiplicity

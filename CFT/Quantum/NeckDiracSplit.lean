@@ -196,11 +196,6 @@ theorem ldirac_split {a : ℝ → ℝ} {l q : ℝ} {x : X4} {f ζ : ℝ × ℝ �
   simp only [z1, z2, map_smul]
   have hb : CFT.MonopoleDirac.monoB q x.2.1 = q * cos x.2.1 := rfl
   rw [hb]
-  unfold d2
-  generalize fderiv ℝ f x.1 (1, 0) = f0
-  generalize fderiv ℝ f x.1 (0, 1) = f1
-  generalize fderiv ℝ ζ x.2 (1, 0) = z0
-  generalize fderiv ℝ ζ x.2 (0, 1) = z3
   have a0 : ∀ (r : ℝ) (v : ℝ × ℝ) (ψ : V4), aQ q x ((r • v, (0, 0)) : X4) ψ = 0 := fun r v ψ => by
     show (Complex.I * ((q * cos x.2.1 * 0 : ℝ) : ℂ)) • ψ = 0
     simp
@@ -212,15 +207,43 @@ theorem ldirac_split {a : ℝ → ℝ} {l q : ℝ} {x : X4} {f ζ : ℝ × ℝ �
   rw [a0, a0, a2, a3]
   have T : tens f ζ x = fun i => f x.1 i • ζ x.2 := rfl
   rw [T]
-  generalize f x.1 = F
-  generalize ζ x.2 = Z
-  generalize deriv a x.1.2 = A1
-  generalize a x.1.2 = A
-  generalize cos x.2.1 = C
-  generalize sin x.2.1 = S
-  funext j
-  fin_cases i <;> fin_cases j <;>
-    simp [gN4, g0, g1, gS, p2, q0, q1, Complex.real_smul] <;> ring
+  have L : ∀ (A0 A1 A2 A3 : V4) (i : Fin 2), (gN4 0 A0 + gN4 1 A1 + gN4 2 A2 + gN4 3 A3) i
+      = gN4 0 A0 i + gN4 1 A1 i + CFT.MonopoleDirac.gam 0 (A2 i) + CFT.MonopoleDirac.gam 1 (A3 i) := fun _ _ _ _ _ => rfl
+  have c00 : ∀ ψ : V4, gN4 0 ψ 0 = Complex.I • pauliL 2 (ψ 0) := fun _ => rfl
+  have c01 : ∀ ψ : V4, gN4 0 ψ 1 = (-Complex.I) • pauliL 2 (ψ 1) := fun _ => rfl
+  have c10 : ∀ ψ : V4, gN4 1 ψ 0 = Complex.I • pauliL 2 (ψ 1) := fun _ => rfl
+  have c11 : ∀ ψ : V4, gN4 1 ψ 1 = (-Complex.I) • pauliL 2 (ψ 0) := fun _ => rfl
+  have d0 : d2 a f x.1 0 = Complex.I * ((a x.1.2)⁻¹ • fderiv ℝ f x.1 (1, 0) 0
+      + ((a x.1.2)⁻¹ • fderiv ℝ f x.1 (0, 1) 1 + (deriv a x.1.2 / a x.1.2 ^ 2 / 2) • f x.1 1)) := rfl
+  have d1 : d2 a f x.1 1 = -Complex.I * ((a x.1.2)⁻¹ • fderiv ℝ f x.1 (1, 0) 1
+      + ((a x.1.2)⁻¹ • fderiv ℝ f x.1 (0, 1) 0 + (deriv a x.1.2 / a x.1.2 ^ 2 / 2) • f x.1 0)) := rfl
+  revert i
+  refine Fin.forall_fin_two.2 ⟨?_, ?_⟩
+  · rw [L, c00, c10, d0]
+    generalize fderiv ℝ f x.1 (1, 0) = f0
+    generalize fderiv ℝ f x.1 (0, 1) = f1
+    generalize fderiv ℝ ζ x.2 (1, 0) = z0
+    generalize fderiv ℝ ζ x.2 (0, 1) = z3
+    generalize f x.1 = F
+    generalize ζ x.2 = Z
+    generalize deriv a x.1.2 = A1
+    generalize a x.1.2 = A
+    generalize cos x.2.1 = C
+    generalize sin x.2.1 = S
+    simp only [p2, q0, q1]
+    refine funext (Fin.forall_fin_two.2 ⟨?_, ?_⟩) <;> simp [Complex.real_smul] <;> ring
+  · rw [L, c01, c11, d1]
+    generalize fderiv ℝ f x.1 (1, 0) = f0
+    generalize fderiv ℝ f x.1 (0, 1) = f1
+    generalize fderiv ℝ ζ x.2 (1, 0) = z0
+    generalize fderiv ℝ ζ x.2 (0, 1) = z3
+    generalize f x.1 = F
+    generalize ζ x.2 = Z
+    generalize deriv a x.1.2 = A1
+    generalize a x.1.2 = A
+    generalize cos x.2.1 = C
+    generalize sin x.2.1 = S
+    simp only [p2, q0, q1]
+    refine funext (Fin.forall_fin_two.2 ⟨?_, ?_⟩) <;> simp [Complex.real_smul] <;> ring
 
 end CFT.NeckDirac
-
