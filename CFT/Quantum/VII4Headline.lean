@@ -58,7 +58,7 @@ theorem ax_eq {a c : ℝ} (ha : 0 < a) (hc : 0 < c) : ax a c = cm (a⁻¹ * Real
 /-- 定理（重・主）【VII.4 の見出し 1】：Λ(a, c) = V₀^{1/9}(9/2 + (99/250)(log(a/c))²) + O(|log(a/c)|³) -/
 theorem vii4_expansion [FiniteDimensional ℝ S] [Nontrivial S] (hγ : IsCliff γ) : ∃ C τ : ℝ, 0 ≤ C ∧ 0 < τ ∧
     ∀ (a c : ℝ) (ha : 0 < a) (hc : 0 < c), |Real.log (a / c)| ≤ τ →
-      |Lam (S := S) γ (ax a c) (ax_pos ha hc) - vol0 10 ^ (9 : ℝ)⁻¹ * (9 / 2 + 99 / 250 * Real.log (a / c) ^ 2)| ≤ C * |Real.log (a / c)| ^ 3 := by
+      |Lam (S := S) γ (ax a c) (ax_pos ha hc) - vol0 10 ^ (1 / 9 : ℝ) * (9 / 2 + 99 / 250 * Real.log (a / c) ^ 2)| ≤ C * |Real.log (a / c)| ^ 3 := by
   obtain ⟨C, τ, hC, hτ, h⟩ := Lam_expand (S := S) hγ (by norm_num) bb_sum
   refine ⟨C, τ, hC, hτ, fun a c ha hc ht => ?_⟩
   have k : 0 < a⁻¹ * Real.exp (3 / 5 * Real.log (a / c)) := by positivity
@@ -72,7 +72,7 @@ theorem vii4_expansion [FiniteDimensional ℝ S] [Nontrivial S] (hγ : IsCliff �
 
 /-- 定理（中）：丸い球（a = c）の値は V₀^{1/9}·9/2 -/
 theorem vii4_round [FiniteDimensional ℝ S] [Nontrivial S] (hγ : IsCliff γ) {r : ℝ} (hr : 0 < r) :
-    Lam (S := S) γ (ax r r) (ax_pos hr hr) = vol0 10 ^ (9 : ℝ)⁻¹ * (9 / 2) := by
+    Lam (S := S) γ (ax r r) (ax_pos hr hr) = vol0 10 ^ (1 / 9 : ℝ) * (9 / 2) := by
   obtain ⟨C, τ, -, hτ, h⟩ := vii4_expansion (S := S) hγ
   have h1 := h r r hr hr (by rw [div_self hr.ne', Real.log_one, abs_zero]; exact hτ.le)
   rw [div_self hr.ne', Real.log_one, abs_zero, zero_pow three_ne_zero, mul_zero, zero_pow two_ne_zero, mul_zero, add_zero] at h1
@@ -83,8 +83,8 @@ theorem vii4_local_min [FiniteDimensional ℝ S] [Nontrivial S] (hγ : IsCliff �
     ∀ (r a c : ℝ) (hr : 0 < r) (ha : 0 < a) (hc : 0 < c), a ≠ c → |Real.log (a / c)| ≤ τ →
       Lam (S := S) γ (ax r r) (ax_pos hr hr) < Lam (S := S) γ (ax a c) (ax_pos ha hc) := by
   obtain ⟨C, τ, hC, hτ, h⟩ := vii4_expansion (S := S) hγ
-  have hV : 0 < vol0 10 ^ (9 : ℝ)⁻¹ := Real.rpow_pos_of_pos vol0_pos _
-  set V := vol0 10 ^ (9 : ℝ)⁻¹
+  have hV : 0 < vol0 10 ^ (1 / 9 : ℝ) := Real.rpow_pos_of_pos vol0_pos _
+  set V := vol0 10 ^ (1 / 9 : ℝ)
   refine ⟨min τ (V * (99 / 250) / (2 * (C + 1))), by positivity, fun r a c hr ha hc hac ht => ?_⟩
   have h1 := h a c ha hc (ht.trans (min_le_left _ _))
   have h2 := ht.trans (min_le_right _ _)
@@ -93,6 +93,7 @@ theorem vii4_local_min [FiniteDimensional ℝ S] [Nontrivial S] (hγ : IsCliff �
     refine abs_pos.mpr (Real.log_ne_zero_of_pos_of_ne_one (div_pos ha hc) fun h => hac ?_)
     rwa [div_eq_one_iff_eq hc.ne'] at h
   rw [vii4_round hγ hr]
+  show V * (9 / 2) < _
   have h3 := (abs_le.mp h1).1
   rw [← sq_abs (Real.log (a / c))] at h3
   generalize |Real.log (a / c)| = x at *
