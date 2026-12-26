@@ -34,7 +34,15 @@ noncomputable def invG (f p s t : (Fin 4 → ℝ) → ℝ) : (Fin 4 → ℝ) →
 /-- `invG` は逆行列（補題・軽） -/
 theorem invG_inv (f p s t : (Fin 4 → ℝ) → ℝ) (y : Fin 4 → ℝ) (hD : secD p s t y ≠ 0) (i j : Fin 4) :
     ∑ k, nullG f p s t y i k * invG f p s t y k j = if i = j then 1 else 0 := by
-  refine nullGi_inv f p s t _ _ _ y ?_ ?_ ?_ ?_ i j <;> unfold iP iM iT <;> field_simp <;> unfold secD <;> ring
+  refine nullGi_inv f p s t _ _ _ y ?_ ?_ ?_ ?_ i j <;> simp only [iP, iM, iT]
+  · rw [mul_div_assoc', mul_div_assoc', ← add_div, div_eq_one_iff_eq hD]
+    unfold secD
+    ring
+  · ring
+  · ring
+  · rw [mul_div_assoc', mul_div_assoc', ← add_div, div_eq_one_iff_eq hD]
+    unfold secD
+    ring
 
 /-- 光の束 ∂_u の膨張率 θ = ½ e^{−f} tr(h⁻¹h_u)（定義） -/
 noncomputable def expan (f p s t : (Fin 4 → ℝ) → ℝ) (y : Fin 4 → ℝ) : ℝ :=
