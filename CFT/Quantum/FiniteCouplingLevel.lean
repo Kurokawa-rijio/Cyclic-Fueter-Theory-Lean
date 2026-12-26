@@ -49,6 +49,7 @@ theorem neg_at_one {m : ℝ} (hm : 3 ≤ m) (v w : ℝ → ℝ) (hs : IsSol (pk 
       have e : w x * (-Real.sin (5 / 4 * x) * (5 / 4 * 1)) + v x * (-(Real.cos (5 / 4 * x) * (5 / 4 * 1)) * (5 / 4 * 1))
           - (pk m 1 x * v x * Real.cos (5 / 4 * x) + w x * (-Real.sin (5 / 4 * x) * (5 / 4 * 1)))
           = (-(25 / 16) - pk m 1 x) * (v x * Real.cos (5 / 4 * x)) := by ring
+      beta_reduce
       rw [e]
       exact mul_nonneg (by linarith) (mul_nonneg (hn x hx.1) hc)
   have h := hmo (left_mem_Icc.2 hb0) (right_mem_Icc.2 hb0) hb0
@@ -169,7 +170,8 @@ theorem mem_of_decay {q v w : ℝ → ℝ} (hs : IsSol q v w) (he : ∀ x, v (-x
   have hm := mono_Ici (f := fun x => -(v x * Real.exp x)) (f' := fun x => -(w x * Real.exp x + v x * Real.exp x)) (b := X)
     (fun x _ => ((hs x).1.mul (Real.hasDerivAt_exp x)).neg) fun x hx => by
       have := mul_nonneg (sub_nonneg.2 (hd x hx)) (Real.exp_pos x).le
-      nlinarith
+      beta_reduce
+      linarith [show (-v x - w x) * Real.exp x = -(w x * Real.exp x + v x * Real.exp x) by ring]
   obtain ⟨M, hM⟩ := (isCompact_Icc (a := (0 : ℝ)) (b := X)).exists_bound_of_continuousOn (f := fun x => v x * Real.exp x)
     (cv.mul Real.continuous_exp).continuousOn
   have b1 : ∀ x, 0 ≤ x → v x * Real.exp x ≤ M := by

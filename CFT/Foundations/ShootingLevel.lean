@@ -31,6 +31,7 @@ theorem pos_sys {A B α β : ℝ → ℝ} {a b : ℝ} (hA : ∀ x ∈ Icc a b, H
     have hm := mono_Icc (f := fun x => A x * B x) (f' := fun x => α x * B x * B x + A x * (β x * A x))
       (fun x hx => (hA x hx).mul (hB x hx)) fun x hx => by
         have e : α x * B x * B x + A x * (β x * A x) = α x * B x ^ 2 + β x * A x ^ 2 := by ring
+        beta_reduce
         rw [e]
         exact add_nonneg (mul_nonneg (hα x hx) (sq_nonneg _)) (mul_nonneg (hβ x hx) (sq_nonneg _))
     intro x hx
@@ -40,6 +41,7 @@ theorem pos_sys {A B α β : ℝ → ℝ} {a b : ℝ} (hA : ∀ x ∈ Icc a b, H
     have hm := mono_Icc (f := fun x => B x * B x) (f' := fun x => β x * A x * B x + B x * (β x * A x))
       (fun x hx => (hB x hx).mul (hB x hx)) fun x hx => by
         have e : β x * A x * B x + B x * (β x * A x) = 2 * (β x * (A x * B x)) := by ring
+        beta_reduce
         rw [e]
         exact mul_nonneg two_pos.le (mul_nonneg (hβ x hx) (h1 x hx))
     intro x hx
@@ -98,6 +100,7 @@ theorem sol_close {q1 q2 v1 w1 v2 w2 : ℝ → ℝ} (h1 : IsSol q1 v1 w1) (h2 : 
         nlinarith [mul_nonneg (sub_nonneg.2 l2) (sq_nonneg (a + b)), mul_nonneg (by linarith : 0 ≤ q1 y + P) (sq_nonneg (a - b))]
       have k4 : 2 * a * b + 2 * b * (q1 y * a + r) - (P + 2) * (a ^ 2 + b ^ 2) ≤ (δ * M) ^ 2 := by
         nlinarith [sq_nonneg (a - b), sq_nonneg (b - r), sq_nonneg a, sq_nonneg b]
+      beta_reduce
       rw [k0]
       have e2 : (δ * M) ^ 2 * 1 - ((2 * a * b + 2 * b * (q1 y * a + r)) * Real.exp (-((P + 2) * y))
           + (a ^ 2 + b ^ 2) * (Real.exp (-((P + 2) * y)) * (-((P + 2) * 1))))
@@ -214,6 +217,7 @@ theorem shooting {p : ℝ → ℝ → ℝ} {k0 k1 X : ℝ} (hk : k0 ≤ k1) (hX 
       (fun x _ => ((hs s x).2.add (hs s x).1).mul ((hasDerivAt_neg' x).exp)) fun x hx => by
         have e : (p s x * V s x + W s x) * Real.exp (-x) + (W s x + V s x) * (Real.exp (-x) * -1)
             = (p s x - 1) * V s x * Real.exp (-x) := by ring
+        beta_reduce
         rw [e]
         exact mul_nonneg (mul_nonneg (sub_nonneg.2 (hp s hsI x (hx2.trans hx))) (hsS x (hx20.trans hx))) (Real.exp_pos _).le
     intro x hx
