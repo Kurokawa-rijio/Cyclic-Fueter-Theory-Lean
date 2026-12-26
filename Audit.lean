@@ -1195,6 +1195,9 @@ import CFT.Unification.DomainWallZeroModes
 import CFT.Unification.DyonHiggsQuantizationAssembly
 import CFT.Unification.EYMInitialData
 import CFT.Unification.Ellipsoid54Decomposition
+import CFT.Unification.EllipsoidCubic
+import CFT.Unification.EllipsoidMoments
+import CFT.Unification.EllipsoidMonotone
 import CFT.Unification.EllipsoidRicci
 import CFT.Unification.EllipsoidScalar
 import CFT.Unification.EllipsoidSymmetryAlgebra
@@ -20585,6 +20588,41 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.IXYM.Fau_diag
 #print axioms CFT.IXYM.ym_first_variation
 #print axioms CFT.IXYM.u1_projection
+#print axioms CFT.SphereVar.DD_jet
+#print axioms CFT.SphereVar.F_deriv
+#print axioms CFT.SphereVar.J0_pos
+#print axioms CFT.SphereVar.J_rec
+#print axioms CFT.SphereVar.SS_deriv
+#print axioms CFT.SphereVar.cheb
+#print axioms CFT.SphereVar.comb4
+#print axioms CFT.SphereVar.eE_pos
+#print axioms CFT.SphereVar.four_rel
+#print axioms CFT.SphereVar.ibp_J
+#print axioms CFT.SphereVar.nat_desc
+#print axioms CFT.SphereVar.sint_mono
+#print axioms CFT.SphereVar.sint_pos
+#print axioms CFT.SphereVar.J2.add
+#print axioms CFT.SphereVar.J2.comp
+#print axioms CFT.SphereVar.J2.congr
+#print axioms CFT.SphereVar.J2.const
+#print axioms CFT.SphereVar.J2.id
+#print axioms CFT.SphereVar.J2.inv
+#print axioms CFT.SphereVar.J2.mul
+#print axioms CFT.SphereVar.J2_JJ
+#print axioms CFT.SphereVar.JJ_cs
+#print axioms CFT.SphereVar.ibp_w
+#print axioms CFT.SphereVar.moment_step
+#print axioms CFT.SphereVar.qq_deriv
+#print axioms CFT.SphereVar.qq_le
+#print axioms CFT.SphereVar.qq_nonneg
+#print axioms CFT.SphereVar.qq_one
+#print axioms CFT.SphereVar.qq_smooth
+#print axioms CFT.SphereVar.sint_field
+#print axioms CFT.SphereVar.uu_fderiv
+#print axioms CFT.SphereVar.uu_pos
+#print axioms CFT.SphereVar.uu_sph
+#print axioms CFT.SphereVar.w_pos
+#print axioms CFT.SphereVar.cubic_coeff
 #print axioms CFT.VII1Assembly.magnetic_ym_thooft_assembly
 #print axioms CFT.XIII3EtaAssembly.xiii3_eta_component_full
 #print axioms CFT.XV5InvariantAssembly.xv5_invariant_regular_cap_neck

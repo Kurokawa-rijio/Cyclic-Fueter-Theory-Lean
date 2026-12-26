@@ -267,3 +267,4 @@ theorem phi_complete {f : ℝ → ℝ} (hf : ContinuousOn f (Icc 0 π)) (h : ∀
   exact this hχ
 
 end CFT.CapGeg
+
