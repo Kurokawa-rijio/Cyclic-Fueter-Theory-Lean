@@ -19,7 +19,7 @@ theorem J_eq (hγ : IsCliff γ) (hN : N ≠ 0) (hb : ∑ j, b j = 0) {t : ℝ} (
   have k1 : ⟪Tt γ b t s, KE γ (mt b t) hm (Tt γ b t s)⟫ = ⟪co s, KE γ (mt b t) hm (co s)⟫ + 2 * t * ⟪Ws γ b s, KE γ (mt b t) hm (co s)⟫
       + t ^ 2 * ⟪Ws γ b s, KE γ (mt b t) hm (Ws γ b s)⟫ := by
     have e' : ⟪(co s : SV N S), KE γ (mt b t) hm (Ws γ b s)⟫ = ⟪Ws γ b s, KE γ (mt b t) hm (co s)⟫ := by
-      rw [← KE_symm hγ, real_inner_comm]
+      rw [← KE_symm hγ hm, real_inner_comm]
     rw [Tt_apply, map_add, map_smul, inner_add_left, inner_add_right, inner_add_right, real_inner_smul_left, real_inner_smul_left,
       real_inner_smul_right, real_inner_smul_right, e']
     ring
