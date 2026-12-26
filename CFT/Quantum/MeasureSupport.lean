@@ -30,8 +30,7 @@ theorem shell_near (hO : IsOpen O) (hU : ∀ n : ℕ, ContDiffOn ℝ n U O) (hi 
   have z := hs _ t2
   simp only [e1] at i z
   have i' : Integrable (fun p : E × (E →L[ℝ] ℝ) => sym e G U p.1 p.2 ^ 2 * (χ p.1 * (Jp μ p0.2 p.2).re ^ 2)) ν := by
-    have := i.re
-    simpa using this
+    exact i.re.congr (Eventually.of_forall fun p => Complex.ofReal_re _)
   have z' : ∫ p : E × (E →L[ℝ] ℝ), sym e G U p.1 p.2 ^ 2 * (χ p.1 * (Jp μ p0.2 p.2).re ^ 2) ∂ν = 0 := by
     have h1 := integral_ofReal (𝕜 := ℂ) (μ := ν) (f := fun p : E × (E →L[ℝ] ℝ) => sym e G U p.1 p.2 ^ 2 * (χ p.1 * (Jp μ p0.2 p.2).re ^ 2))
     exact Complex.ofReal_eq_zero.1 (h1.symm.trans z)
@@ -61,4 +60,3 @@ theorem shell_support (hO : IsOpen O) (hU : ∀ n : ℕ, ContDiffOn ℝ n U O) (
   exact ⟨h1, not_not.1 fun h => h2 ⟨h1, h⟩⟩
 
 end CFT.Semiclassical
-
