@@ -52,7 +52,10 @@ def Wv (x : Fin 7 → K) : Fin 4 ⊕ Fin 3 → Row → K
   | .inr 2, .inr (2, 1) => -1
   | _, _ => 0
 
-variable [CharZero K]
+/-- 左核の元と式の積（定義） -/
+def dt (w s : Row → K) : K := ∑ ρ, w ρ * s ρ
+
+variable [CharZero K] [Algebra ℚ K]
 
 /-- x での Bochner の多項式の値（定義） -/
 def BjX (x : Fin 7 → K) : K := Bj (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) (x 6)
@@ -80,9 +83,6 @@ theorem hess_row (P : Pt K) (hr : P.p = P.q - P.r) (E : Fin 3 → Fin 4 → K) (
   refine Finset.sum_congr rfl fun v _ => ?_
   unfold Tw
   ring
-
-/-- 左核の元と式の積（定義） -/
-def dt (w s : Row → K) : K := ∑ ρ, w ρ * s ρ
 
 theorem WK_0 {x : Fin 7 → K} (hx : Dist x) (f : Fin 4 → K) (E : Fin 3 → Fin 4 → K) :
     dt (Wv x (.inl 0)) (Sys x f E) = 0 := by
@@ -252,7 +252,7 @@ theorem Wv_AE {x : Fin 7 → K} (hx : Dist x) (E : Fin 3 → Fin 4 → K) (s : F
   rw [b] at a
   exact self_eq_add_left.mp a
 
-omit [CharZero K] in
+omit [CharZero K] [Algebra ℚ K] in
 /-- 種類：定理。7 本は一次独立 -/
 theorem Wv_li {x : Fin 7 → K} (hx : Dist x) : LinearIndependent K (Wv x) := by
   obtain ⟨hp, hq, hr⟩ := hx
@@ -274,7 +274,7 @@ theorem Wv_li {x : Fin 7 → K} (hx : Dist x) : LinearIndependent K (Wv x) := by
 
 /-! ### 左核と両立条件 -/
 
-omit [CharZero K] in
+omit [CharZero K] [Algebra ℚ K] in
 theorem dt_smul_add (a : K) (w w' s : Row → K) : dt (a • w + w') s = a * dt w s + dt w' s := by
   unfold dt
   rw [Finset.mul_sum, ← Finset.sum_add_distrib]
@@ -282,11 +282,11 @@ theorem dt_smul_add (a : K) (w w' s : Row → K) : dt (a • w + w') s = a * dt 
     show (a * w ρ + w' ρ) * s ρ = _
     ring
 
-omit [CharZero K] in
+omit [CharZero K] [Algebra ℚ K] in
 /-- 係数行列の左核（定義） -/
 def LK (x : Fin 7 → K) : Submodule K (Row → K) := LinearMap.ker (Amat x)ᵀ.mulVecLin
 
-omit [CharZero K] in
+omit [CharZero K] [Algebra ℚ K] in
 theorem mem_LK {x : Fin 7 → K} {w : Row → K} : w ∈ LK x ↔ ∀ c, dt w (fun ρ => Amat x ρ c) = 0 := by
   have e : ∀ c, ((Amat x)ᵀ *ᵥ w) c = dt w (fun ρ => Amat x ρ c) := fun c =>
     Finset.sum_congr rfl fun ρ _ => mul_comm _ _

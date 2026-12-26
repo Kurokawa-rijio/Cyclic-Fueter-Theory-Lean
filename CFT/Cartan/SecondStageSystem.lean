@@ -93,8 +93,6 @@ theorem Amat_mulVec (x : Fin 7 → K) (E : Fin 3 → Fin 4 → K) (ρ : Row) : (
   · rw [Fintype.sum_prod_type]
     fin_cases k <;> simp [Fin.sum_univ_succ, AE, Prod.ext_iff]
 
-variable [CharZero K]
-
 theorem GB3 (x : Fin 7 → K) (f : Fin 4 → K) : GB (pt x f) 3 = gA x := by
   simp only [GB, pt, ptK, gA]
   ring
@@ -113,6 +111,8 @@ theorem GB6 (x : Fin 7 → K) (f : Fin 4 → K) : GB (pt x f) 6 = gD x := by
 
 /-- 相異なる固有値（定義） -/
 def Dist (x : Fin 7 → K) : Prop := x 0 - x 1 ≠ 0 ∧ x 0 - x 2 ≠ 0 ∧ x 1 - x 2 ≠ 0
+
+variable [CharZero K] [Algebra ℚ K]
 
 theorem aff_0 (x : Fin 7 → K) (f : Fin 4 → K) (E : Fin 3 → Fin 4 → K) :
     nrow x f E 0 = AE x E (.inl 0) + nrow x f 0 0 := by
