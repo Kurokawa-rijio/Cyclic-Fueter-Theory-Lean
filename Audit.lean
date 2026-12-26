@@ -575,6 +575,7 @@ import CFT.Quantum.PacketExpect
 import CFT.Quantum.PacketFamily
 import CFT.Quantum.PacketGauss
 import CFT.Quantum.PacketKappa
+import CFT.Quantum.PacketLimit
 import CFT.Quantum.PacketMain
 import CFT.Quantum.PacketOperator
 import CFT.Quantum.PacketOverlap
@@ -8272,6 +8273,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.FiniteCoupling.pos_at_small
 #print axioms CFT.FiniteCoupling.mem_of_decay
 #print axioms CFT.FiniteCoupling.finite_coupling_coincidence
+#print axioms CFT.FiniteCoupling.xii8_headline
 #print axioms CFT.ModEnergy.cA_deriv
 #print axioms CFT.ModEnergy.cB_deriv
 #print axioms CFT.ModEnergy.cb_df
@@ -9970,6 +9972,13 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.WavePacket.kap_real
 #print axioms CFT.WavePacket.KH_pos
 #print axioms CFT.WavePacket.kap_lower
+#print axioms CFT.WavePacket.e1_pos
+#print axioms CFT.WavePacket.e1_use
+#print axioms CFT.WavePacket.pkt_exists
+#print axioms CFT.WavePacket.wig_mul
+#print axioms CFT.WavePacket.pkt_est
+#print axioms CFT.WavePacket.pkt_limit
+#print axioms CFT.WavePacket.pkt_sol
 #print axioms CFT.WavePacket.bh_le
 #print axioms CFT.WavePacket.Orb.cont
 #print axioms CFT.WavePacket.bo_meas
