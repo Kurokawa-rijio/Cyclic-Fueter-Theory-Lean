@@ -1,15 +1,16 @@
 /-
   波束の重なりの積分（VI.8-B の道具）。
 
-  F(s) = exp(k(e^{−is} − 1) + i(δ + k − 1/2)s) の |s| ≤ π/2 での積分は、Gauss 関数 G(s) = exp(−ks²/2 + iδs) の全体の積分と、
-  δ によらず 400/k の誤差で等しい（`rho_bound`）。ここでは各点の比較 ‖1_JF − G‖ ≤ 13|s|e^{−ks²/10} を示す（`pt_bound`）。
+  F(s) = exp(k(e^{−is} − 1) + i(δ + k − 1/2)s) の |s| ≤ π/2 での積分は、Gauss 関数 G(s) = exp(−ks²/2 + iδs) の全体の積分に近い
+  （GaussOverlapInt.lean）。ここでは |s| ≤ π/2 での各点の比較 ‖F − G‖ ≤ e^{−ks²/5}(|s|/2 + 9k|s|³/8) を示す（`in_bound`、δ によらない）。
 -/
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import Mathlib.Data.Real.Pi.Bounds
 
 namespace CFT.Overlap
 
-open Complex
+open Complex hiding abs_of_nonneg
 
 /-- 重なりの関数（定義） -/
 noncomputable def F (k δ s : ℝ) : ℂ := cexp (k * (cexp (-(s * I)) - 1) + (δ + k - 1 / 2) * s * I)
