@@ -288,7 +288,10 @@ theorem ii5_headline :
       isOpen_ne.preimage ((continuous_apply i).sub (continuous_apply j))
     exact ((o 0 1).inter ((o 0 2).inter (o 1 2))).inter gen_open
   · intro x hx hB
-    exact closure_mono (fun y hy => ⟨hy.1, hy.2.1, (rank_iff hy.1).mpr hy.2.2⟩) (gen_dense hx hB)
+    have sub : Gen12 ⊆ {y : Fin 7 → ℝ | Dist y ∧ BjX y = 0 ∧ (Amat y).rank = 12} := by
+      rintro y ⟨h1, h2, h3⟩
+      exact ⟨h1, h2, (rank_iff h1).mpr h3⟩
+    exact closure_mono sub (gen_dense hx hB)
   · exact ⟨xdrop, xdrop_spec⟩
   · intro K _ _ _ x hx f
     exact ⟨solvable_iff hx f, fun h E E' a b => E_unique hx h f a b⟩
