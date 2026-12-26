@@ -62,7 +62,7 @@ theorem Gw_anti (w : ℂ) : ∀ i j k, Gw w i j k = -Gw w j i k
   | 2, 2, 2 => show (0 : ℂ) = -(0) by ring
 
 /-- 枠（定義）：導分は 0 -/
-def fw (w : ℂ) : Frame ℂ where
+noncomputable def fw (w : ℂ) : Frame ℂ where
   e := fun _ => 0
   Γ := Gw w
   metric := Gw_anti w
