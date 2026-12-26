@@ -279,6 +279,7 @@ import CFT.Junction.RootJunctionJump
 import CFT.Junction.SphericalJunction
 import CFT.Quantum.AdiabaticMode
 import CFT.Quantum.AffineEquivalence
+import CFT.Quantum.AffineGenerators
 import CFT.Quantum.AffineHeadline
 import CFT.Quantum.AffineNonvanishing
 import CFT.Quantum.AffineProjection

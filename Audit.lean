@@ -282,6 +282,7 @@ import CFT.Junction.RootJunctionJump
 import CFT.Junction.SphericalJunction
 import CFT.Quantum.AdiabaticMode
 import CFT.Quantum.AffineEquivalence
+import CFT.Quantum.AffineGenerators
 import CFT.Quantum.AffineHeadline
 import CFT.Quantum.AffineNonvanishing
 import CFT.Quantum.AffineProjection
@@ -5589,6 +5590,33 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PhysInner.span_inv
 #print axioms CFT.PhysInner.irred_cyclic
 #print axioms CFT.PhysInner.equiv_of_vacuum
+#print axioms CFT.PhysInner.Gen.unique
+#print axioms CFT.PhysInner.Gen.add
+#print axioms CFT.PhysInner.Gen.smul
+#print axioms CFT.PhysInner.gen_zero
+#print axioms CFT.PhysInner.genP_eq
+#print axioms CFT.PhysInner.genP_mem
+#print axioms CFT.PhysInner.genP_spec
+#print axioms CFT.PhysInner.res_int
+#print axioms CFT.PhysInner.gen_res
+#print axioms CFT.PhysInner.gen_inv
+#print axioms CFT.PhysInner.gen_dense
+#print axioms CFT.PhysInner.gen_range
+#print axioms CFT.PhysInner.gen_adj
+#print axioms CFT.PhysInner.sa_of_range
+#print axioms CFT.PhysInner.cs_T
+#print axioms CFT.PhysInner.V_zero_apply
+#print axioms CFT.PhysInner.cs_V
+#print axioms CFT.PhysInner.cs_Vn
+#print axioms CFT.PhysInner.gen_rev
+#print axioms CFT.PhysInner.gen_V_neg
+#print axioms CFT.PhysInner.khat_sa
+#print axioms CFT.PhysInner.dhat_sa
+#print axioms CFT.PhysInner.khat_nonneg
+#print axioms CFT.PhysInner.gen_T_zero
+#print axioms CFT.PhysInner.khat_inj
+#print axioms CFT.PhysInner.gen_T_V
+#print axioms CFT.PhysInner.khat_comm
 #print axioms CFT.PhysInner.lc_norm
 #print axioms CFT.PhysInner.lc_dilation
 #print axioms CFT.PhysInner.lc_semigroup
