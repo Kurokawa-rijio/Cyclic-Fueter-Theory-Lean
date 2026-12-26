@@ -435,6 +435,7 @@ import CFT.Quantum.EulerPontryaginReading
 import CFT.Quantum.EulerPontryaginReality
 import CFT.Quantum.EulerPontryaginSaddles
 import CFT.Quantum.ExtremalLimit
+import CFT.Quantum.ExtremalSphereValues
 import CFT.Quantum.ExtremalThroatLength
 import CFT.Quantum.F1MultiModeFock
 import CFT.Quantum.F1ScalarQuantization
@@ -800,6 +801,7 @@ import CFT.Quantum.SpinOrbitDegeneracy
 import CFT.Quantum.SpinStatisticsLocality
 import CFT.Quantum.Stage1QuantizationRules
 import CFT.Quantum.Stage4GeometryProofs
+import CFT.Quantum.StaticConformalFlat
 import CFT.Quantum.StationaryPhaseConditions
 import CFT.Quantum.SuperpositionNoGo
 import CFT.Quantum.TTTensorMultiplicity
@@ -7879,6 +7881,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Extremal.rn_temperature_strictAntiOn
 #print axioms CFT.Extremal.rn_period_tendsto_top
 #print axioms CFT.Extremal.extremal_limit
+#print axioms CFT.ConformalEinstein.extremal_values
+#print axioms CFT.ConformalEinstein.no_transition
 #print axioms CFT.ExtremalThroat.extremal_sqrt_rnF
 #print axioms CFT.ExtremalThroat.properLength_integrand
 #print axioms CFT.ExtremalThroat.throatLength_integral
@@ -13194,6 +13198,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Stage4.no_static_without_lambda
 #print axioms CFT.Stage4.cesaro_bound
 #print axioms CFT.Stage4.cesaro_one
+#print axioms CFT.ConformalEinstein.elim_false
+#print axioms CFT.ConformalEinstein.static_is_neck
 #print axioms CFT.Semi.Q_pos_iff
 #print axioms CFT.Semi.Cmin_ge
 #print axioms CFT.Semi.support_condition
