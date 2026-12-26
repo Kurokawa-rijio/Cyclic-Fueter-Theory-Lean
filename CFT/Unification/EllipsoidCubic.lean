@@ -28,14 +28,14 @@ theorem J2.add {f g : ℝ → ℝ} {x a b c a' b' c' : ℝ} (h : J2 f x a b c) (
     J2 (fun t => f t + g t) x (a + a') (b + b') (c + c') := by
   obtain ⟨f1, h1, h2, h3, h4⟩ := h
   obtain ⟨g1, k1, k2, k3, k4⟩ := k
-  refine ⟨fun t => f1 t + g1 t, ?_, by rw [h2, k2], by rw [h3, k3], h4.add k4⟩
+  refine ⟨fun t => f1 t + g1 t, ?_, by beta_reduce; rw [h2, k2], by beta_reduce; rw [h3, k3], h4.add k4⟩
   filter_upwards [h1, k1] with y a b using a.add b
 
 theorem J2.mul {f g : ℝ → ℝ} {x a b c a' b' c' : ℝ} (h : J2 f x a b c) (k : J2 g x a' b' c') :
     J2 (fun t => f t * g t) x (a * a') (b * a' + a * b') (c * a' + 2 * (b * b') + a * c') := by
   obtain ⟨f1, h1, h2, h3, h4⟩ := h
   obtain ⟨g1, k1, k2, k3, k4⟩ := k
-  refine ⟨fun t => f1 t * g t + f t * g1 t, ?_, by rw [h2, k2], by beta_reduce; rw [h2, h3, k2, k3], ?_⟩
+  refine ⟨fun t => f1 t * g t + f t * g1 t, ?_, by beta_reduce; rw [h2, k2], by beta_reduce; rw [h2, h3, k2, k3], ?_⟩
   · filter_upwards [h1, k1] with y a b using a.mul b
   · refine ((h4.mul k1.self_of_nhds).add (h1.self_of_nhds.mul k4)).congr_deriv ?_
     rw [h2, h3, k2, k3]
@@ -46,7 +46,7 @@ theorem J2.inv {f : ℝ → ℝ} {x a b c : ℝ} (h : J2 f x a b c) (ha : a ≠ 
   obtain ⟨f1, h1, h2, h3, h4⟩ := h
   have h0 : f x ≠ 0 := by rw [h2]; exact ha
   have hd := h1.self_of_nhds
-  refine ⟨fun t => -f1 t / f t ^ 2, ?_, by rw [h2], by beta_reduce; rw [h2, h3], ?_⟩
+  refine ⟨fun t => -f1 t / f t ^ 2, ?_, by beta_reduce; rw [h2], by beta_reduce; rw [h2, h3], ?_⟩
   · filter_upwards [h1, hd.continuousAt.eventually_ne h0] with y a b using a.inv b
   · refine ((h4.neg).div (hd.pow 2) (pow_ne_zero 2 h0)).congr_deriv ?_
     rw [h2, h3]
@@ -64,6 +64,7 @@ theorem J2.comp {f h : ℝ → ℝ} {x c p q a2 b2 c2 : ℝ} (k : J2 h x p q c)
   refine ⟨fun t => f1 (h t) * h1 t, ?_, l2, by beta_reduce; rw [l3, k3], ?_⟩
   · filter_upwards [k1, ct.eventually l1] with y a b using b.comp y a
   · refine ((l4.comp x hd).mul k4).congr_deriv ?_
+    show c2 * h1 x * h1 x + f1 (h x) * c = _
     rw [l3, k3]
     ring
 
@@ -88,7 +89,7 @@ noncomputable def DD (c : Fin N → ℝ) (κ n t : ℝ) : ℝ := W3 c κ n t 1 *
 
 /-- 計算（重）：N = 10、n = 9、k = 1, …, 9 での Δ の値と微分 -/
 theorem DD_jet {c : Fin 10 → ℝ} (hc : ∀ i, c i = 0 ∨ c i = 1) {k : ℕ} (hk : 1 ≤ k) (hk9 : k ≤ 9) (hκ : ∑ i, c i = k) :
-    ∃ b d : ℝ, J2 (DD c k 9) 1 0 b d ∧ 7 * b * -2 = 2 * (77 / 540) ∧
+    ∃ b d : ℝ, J2 (DD c k 9) 1 0 b d ∧ 7 * b * (-2 * (1 / (k : ℝ) + 1 / (10 - k))) = 2 * (77 / 540) ∧
       7 * (1 / (k : ℝ) + 1 / (10 - k)) * ((d + b) * (4 * (1 / (k : ℝ) + 1 / (10 - k)) ^ 2))
         = 6 * -(11 / 540) * (1 / (k : ℝ) ^ 2 - 1 / (10 - k) ^ 2) := by
   have hm : 0 < sint fun x : V 10 => qq c x ^ 0 := by
@@ -135,19 +136,19 @@ theorem DD_jet {c : Fin 10 → ℝ} (hc : ∀ i, c i = 0 ∨ c i = 1) {k : ℕ} 
   have hm0 := hm.ne'
   have a10 : J2 (fun t => W1 c k 9 t 0) 1 (9 * m) _ _ := g10.congr (by ring) rfl rfl
   have a30 : J2 (fun t => W3 c k 9 t 0) 1 (84 * m) _ _ := g30.congr (by ring) rfl rfl
+  have k0 : (k : ℝ) ≠ 0 := by
+    have : (1 : ℝ) ≤ k := by exact_mod_cast hk
+    linarith
+  have k1 : (10 : ℝ) - k ≠ 0 := by
+    have : (k : ℝ) ≤ 9 := by exact_mod_cast hk9
+    linarith
   have hD := (g31.mul (a30.inv (by positivity))).add ((K (-1)).mul (g11.mul (a10.inv (by positivity))))
   refine ⟨_, _, hD.congr ?_ rfl rfl, ?_, ?_⟩
   · field_simp
     ring
   · field_simp
     ring
-  · have k0 : (k : ℝ) ≠ 0 := by
-      have : (1 : ℝ) ≤ k := by exact_mod_cast hk
-      linarith
-    have k1 : (10 : ℝ) - k ≠ 0 := by
-      have : (k : ℝ) ≤ 9 := by exact_mod_cast hk9
-      linarith
-    field_simp
+  · field_simp
     ring
 
 /-- 定理（重）：二次と三次の係数。e(ε) = F(e^{−2λε})/F(1) の、実際の 1〜3 階の微分 -/
@@ -191,7 +192,8 @@ theorem cubic_coeff {c : Fin 10 → ℝ} (hc : ∀ i, c i = 0 ∨ c i = 1) {k : 
       ((dt 0).const_mul (-2 * lam)).congr_deriv (by rw [mul_zero, Real.exp_zero]; ring)⟩
   have hG := (J2.const (7 * lam) 0).mul (hE.comp hD)
   have hG1 := hG
-  obtain ⟨g1, k1, k2, k3, k4⟩ := hG1
+  obtain ⟨g1, k1, k2', k3, k4⟩ := hG1
+  have k2 : 7 * lam * DD c k 9 (Real.exp (-2 * lam * 0)) = 7 * lam * 0 := k2'
   have e0 : FF c k 9 (Real.exp (-2 * lam * 0)) / FF c k 9 1 = 1 := by
     rw [mul_zero, Real.exp_zero, div_self F1]
   have hF : J2 (fun ε : ℝ => FF c k 9 (Real.exp (-2 * lam * ε)) / FF c k 9 1) 0 1 0 (g1 0) := by
