@@ -5630,6 +5630,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PhysInner.diag_frullani
 #print axioms CFT.PhysInner.pol_frullani
 #print axioms CFT.PhysInner.op_frullani
+#print axioms CFT.PhysInner.inner_mulR
+#print axioms CFT.PhysInner.inner_mulL
 #print axioms CFT.PhysInner.norm_sq_eq
 #print axioms CFT.PhysInner.mul_mem
 #print axioms CFT.PhysInner.mulL_coe

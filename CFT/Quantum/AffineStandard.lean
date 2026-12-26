@@ -20,11 +20,15 @@ namespace CFT.PhysInner
 /-- L²(ℝ, du)、u = log(K − K₀)（定義） -/
 abbrev L2R : Type := Lp ℂ 2 (volume : Measure ℝ)
 
+theorem inner_mulR (a b c : ℂ) : (inner b (a * c) : ℂ) = a * inner b c := inner_smul_right b c a
+
+theorem inner_mulL (a b c : ℂ) : (inner (a * b) c : ℂ) = (starRingEnd ℂ) a * inner b c := inner_smul_left b c a
+
 theorem norm_sq_eq (f : L2R) : ‖f‖ ^ 2 = ∫ u, ‖f u‖ ^ 2 := by
   have h : (inner f f : ℂ) = (‖f‖ : ℂ) ^ 2 := inner_self_eq_norm_sq_to_K f
   rw [L2.inner_def] at h
   have e : ∫ u, (inner (f u) (f u) : ℂ) = ((∫ u, ‖f u‖ ^ 2 : ℝ) : ℂ) := by
-    rw [← integral_ofReal]
+    refine Eq.trans ?_ (integral_ofReal (𝕜 := ℂ) (f := fun u => ‖f u‖ ^ 2) (μ := (volume : Measure ℝ)))
     refine integral_congr_ae (Eventually.of_forall fun u => ?_)
     show (inner (f u) (f u) : ℂ) = ((‖f u‖ ^ 2 : ℝ) : ℂ)
     rw [inner_self_eq_norm_sq_to_K]
@@ -92,7 +96,7 @@ theorem mulL_lim {l : Filter ℝ} [l.IsCountablyGenerated] {m : ℝ → Sym} {n 
     filter_upwards [Lp.coeFn_sub (mulL (m t) f) g, mulL_coe (m t) f, hg] with u h1 h2 h3
     show ‖(mulL (m t) f - g : L2R) u‖ ^ 2 = _
     rw [h1, Pi.sub_apply, h2, h3, ← sub_mul, norm_mul]
-  have fi : Integrable (fun u => ‖f u‖ ^ 2) := (Lp.memℒp f).integrable_norm_pow two_ne_zero
+  have fi : Integrable (fun u => ‖f u‖ ^ 2) := (memℒp_two_iff_integrable_sq_norm (Lp.aestronglyMeasurable f)).mp (Lp.memℒp f)
   have lim : Tendsto (fun t => ∫ u, (‖(m t).1 u - n u‖ * ‖f u‖) ^ 2) l (𝓝 (∫ _ : ℝ, (0 : ℝ))) := by
     refine tendsto_integral_filter_of_dominated_convergence (fun u => 4 * ‖f u‖ ^ 2) ?_ ?_ (fi.const_mul 4) ?_
     · refine Eventually.of_forall fun t => ?_
@@ -160,7 +164,7 @@ noncomputable def S : Rep L2R where
     filter_upwards [mulL_coe (em t) f, mulL_coe (em t) g] with u h1 h2
     rw [h1, h2]
     show (inner (((rexp (-(|t| * rexp u)) : ℝ) : ℂ) * f u) (g u) : ℂ) = inner (f u) (((rexp (-(|t| * rexp u)) : ℝ) : ℂ) * g u)
-    rw [← smul_eq_mul, ← smul_eq_mul, inner_smul_left, inner_smul_right, Complex.conj_ofReal]
+    rw [inner_mulL, inner_mulR, Complex.conj_ofReal]
   T_le := fun t _ f => mulL_le _ f
   T_cont := fun f => Continuous.continuousOn (continuous_iff_continuousAt.mpr fun t => by
     refine mulL_lim (n := (em t).1) (em t).2.2 (mulL_coe _ f) fun u => ?_

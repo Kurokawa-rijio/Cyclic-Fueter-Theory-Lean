@@ -125,7 +125,7 @@ theorem orth_zero {f g : L2R} (h : ∀ w t, 0 ≤ t → (inner g (S.T t (S.V w f
   rw [← h w n (Nat.cast_nonneg n), L2.inner_def]
   refine integral_congr_ae ?_
   filter_upwards [S_T (n : ℝ) (Nat.cast_nonneg n) (S.V w f), S_V w f] with u h1 h2
-  rw [h1, h2, ← smul_eq_mul, ← smul_eq_mul, inner_smul_right, smul_eq_mul]
+  rw [h1, h2, inner_mulR]
 
 /-- 種類：定理。標準の表現は既約 -/
 theorem S_irred : Irred S := by
