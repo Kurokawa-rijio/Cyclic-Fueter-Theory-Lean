@@ -18,6 +18,8 @@ import CFT.Cartan.RankLowerSemicontinuity
 import CFT.Cartan.SecondStageBochnerSign
 import CFT.Cartan.SecondStageCompatibility
 import CFT.Cartan.SecondStageConditions
+import CFT.Cartan.SecondStageDensity
+import CFT.Cartan.SecondStageHeadline
 import CFT.Cartan.SecondStageJet
 import CFT.Cartan.SecondStageJetFrame
 import CFT.Cartan.SecondStageJetTorsionA
@@ -1435,6 +1437,42 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Cartan.Jet.leftker_finrank
 #print axioms CFT.Cartan.Jet.cond_rank
 #print axioms CFT.Cartan.Jet.solvable_iff
+#print axioms CFT.Cartan.Jet.Dl_finite
+#print axioms CFT.Cartan.Jet.qa_pos
+#print axioms CFT.Cartan.Jet.mv_self
+#print axioms CFT.Cartan.Jet.mv_cont
+#print axioms CFT.Cartan.Jet.mv_dist
+#print axioms CFT.Cartan.Jet.mv_B
+#print axioms CFT.Cartan.Jet.mv_D
+#print axioms CFT.Cartan.Jet.gen_dense
+#print axioms CFT.Cartan.Jet.gen_open
+#print axioms CFT.Cartan.Jet.X_map
+#print axioms CFT.Cartan.Jet.DX_map
+#print axioms CFT.Cartan.Jet.GB_map
+#print axioms CFT.Cartan.Jet.dGB_map
+#print axioms CFT.Cartan.Jet.Lw_map
+#print axioms CFT.Cartan.Jet.Rw_map
+#print axioms CFT.Cartan.Jet.nm_0
+#print axioms CFT.Cartan.Jet.nm_1
+#print axioms CFT.Cartan.Jet.nm_2
+#print axioms CFT.Cartan.Jet.nm_3
+#print axioms CFT.Cartan.Jet.nm_4
+#print axioms CFT.Cartan.Jet.nm_5
+#print axioms CFT.Cartan.Jet.nm_6
+#print axioms CFT.Cartan.Jet.nm_7
+#print axioms CFT.Cartan.Jet.nm_8
+#print axioms CFT.Cartan.Jet.nm_9
+#print axioms CFT.Cartan.Jet.nm_10
+#print axioms CFT.Cartan.Jet.nm_11
+#print axioms CFT.Cartan.Jet.dist_frame
+#print axioms CFT.Cartan.Jet.pt_frame
+#print axioms CFT.Cartan.Jet.B_frame
+#print axioms CFT.Cartan.Jet.L_frame
+#print axioms CFT.Cartan.Jet.Sys_frame
+#print axioms CFT.Cartan.Jet.xstar_spec
+#print axioms CFT.Cartan.Jet.xdrop_spec
+#print axioms CFT.Cartan.Jet.E_unique
+#print axioms CFT.Cartan.Jet.ii5_headline
 #print axioms CFT.Cartan.Jet.Bj_quad
 #print axioms CFT.Cartan.Jet.hess_symm
 #print axioms CFT.Cartan.Jet.unit3
