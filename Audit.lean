@@ -8190,6 +8190,9 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.MeronModeCount.lev_zero
 #print axioms CFT.MeronModeCount.lev_four
 #print axioms CFT.MeronModeCount.reindex
+#print axioms CFT.MeronModeCount.edge
+#print axioms CFT.MeronModeCount.Emer_lim
+#print axioms CFT.MeronModeCount.meron_energy
 #print axioms CFT.MeronModeSum.t_facts
 #print axioms CFT.MeronModeSum.h_bound
 #print axioms CFT.MeronModeSum.B_bound
