@@ -34,7 +34,9 @@ theorem Bt_nu (hγ : IsCliff γ) (t : ℝ) (f g : SV N S) :
 /-- 補題（中）：B(z, z) = B(u, u) + B(u', u') -/
 theorem Bt_TU (hγ : IsCliff γ) (t : ℝ) (s s' : S) : Bt (mt b t) (mt_pos b t) (TU γ b t (s, s')) (TU γ b t (s, s'))
     = Bt (mt b t) (mt_pos b t) (Tt γ b t s) (Tt γ b t s) + Bt (mt b t) (mt_pos b t) (Tt γ b t s') (Tt γ b t s') := by
-  rw [TU_apply, map_add, LinearMap.add_apply, map_add, map_add, Bt_cross, Bt_comm _ (nuE γ (mt b t) (mt_pos b t) (Tt γ b t s')) (Tt γ b t s),
+  rw [TU_apply]
+  simp only [map_add, LinearMap.add_apply]
+  rw [Bt_cross, Bt_comm _ (nuE γ (mt b t) (mt_pos b t) (Tt γ b t s')) (Tt γ b t s),
     Bt_cross, Bt_nu hγ]
   ring
 
