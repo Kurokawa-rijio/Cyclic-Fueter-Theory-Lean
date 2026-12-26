@@ -7301,6 +7301,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ModEnergy.eig_exists
 #print axioms CFT.ModEnergy.Eig.cont
 #print axioms CFT.ModEnergy.Eig.co_eq
+#print axioms CFT.ModEnergy.Eig.sum_ae
 #print axioms CFT.ModEnergy.Eig.tail
 #print axioms CFT.EllipsoidSphere.prod_mt
 #print axioms CFT.EllipsoidSphere.area_expand

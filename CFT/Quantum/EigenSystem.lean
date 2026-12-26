@@ -59,11 +59,24 @@ theorem eig_exists {ε : ℝ} (hε : 0 < ε) : ∃ ι : Type, Nonempty (Eig ε �
     refine integral_congr_ae ?_
     filter_upwards [(hφ i).2, (hφ j).2] with f h1 h2
     rw [rin, h1, h2]
-  refine ⟨S, ⟨{ E := E, χ := φ, χ1 := φ', e := e, D := D, d0 := fun i f => ((hφ i).1 f).1, d1 := fun i f => ((hφ i).1 f).2, ae := fun i => (hφ i).2,
-    orth := ?_, total := tot, D0 := D0, b0 := fun i f => (hD i f).1, b1 := fun i f => (hD i f).2 }⟩⟩
-  rw [orthonormal_iff_ite]
-  intro i j
-  rw [ip, ho]
+  have orth : Orthonormal ℝ e := by
+    rw [orthonormal_iff_ite]
+    intro i j
+    rw [ip, ho]
+  exact ⟨S, ⟨{
+    E := E
+    χ := φ
+    χ1 := φ'
+    e := e
+    D := D
+    d0 := fun i f => ((hφ i).1 f).1
+    d1 := fun i f => ((hφ i).1 f).2
+    ae := fun i => (hφ i).2
+    orth := orth
+    total := tot
+    D0 := D0
+    b0 := fun i f => (hD i f).1
+    b1 := fun i f => (hD i f).2 }⟩⟩
 
 variable {ε : ℝ} {ι : Type}
 
@@ -77,6 +90,20 @@ theorem Eig.co_eq (B : Eig ε ι) {g : ℝ → ℝ} (hg : Memℒp g 2 (volume : 
   refine integral_congr_ae ?_
   filter_upwards [B.ae i, hg.coeFn_toLp] with f h1 h2
   rw [rin, h1, h2]
+
+/-- 補題（軽）：有限和の代表 -/
+theorem Eig.sum_ae (B : Eig ε ι) (r : ι → ℝ) (s : Finset ι) :
+    ((∑ i ∈ s, r i • B.e i : L2R) : ℝ → ℝ) =ᵐ[volume] fun f => ∑ i ∈ s, r i * B.χ i f := by
+  classical
+  induction s using Finset.induction_on with
+  | empty =>
+    simp only [Finset.sum_empty]
+    exact Lp.coeFn_zero _ _ _
+  | insert hi ih =>
+    rename_i i s
+    simp only [Finset.sum_insert hi]
+    filter_upwards [Lp.coeFn_add (r i • B.e i) (∑ j ∈ s, r j • B.e j), Lp.coeFn_smul (r i) (B.e i), B.ae i, ih] with f h1 h2 h3 h4
+    rw [h1, Pi.add_apply, h2, Pi.smul_apply, smul_eq_mul, h3, h4]
 
 /-- 定理（中・主）：部分和は L² で収束する。∫(g − Σ_{i∈s}c_iχ_i)² → 0 -/
 theorem Eig.tail (B : Eig ε ι) {g : ℝ → ℝ} (hg : Memℒp g 2 (volume : Measure ℝ)) :
@@ -96,15 +123,10 @@ theorem Eig.tail (B : Eig ε ι) {g : ℝ → ℝ} (hg : Memℒp g 2 (volume : M
   rw [← real_inner_self_eq_norm_sq, L2.inner_def]
   refine integral_congr_ae ?_
   have hs : (fun f => (∑ i ∈ s, H.repr (hg.toLp g) i • H i : L2R) f) =ᵐ[volume] fun f => ∑ i ∈ s, B.co g i * B.χ i f := by
-    have k1 := Lp.coeFn_sum s fun i => H.repr (hg.toLp g) i • H i
-    have k2 : ∀ᵐ f, ∀ i ∈ s, (H.repr (hg.toLp g) i • H i : L2R) f = B.co g i * B.χ i f := by
-      rw [ae_ball_iff s.countable_toSet]
-      intro i _
-      filter_upwards [Lp.coeFn_smul (H.repr (hg.toLp g) i) (H i), B.ae i] with f h3 h4
-      rw [h3, Pi.smul_apply, smul_eq_mul, hH, h4, H.repr_apply_apply, hH, ← B.co_eq hg]
-    filter_upwards [k1, k2] with f h3 h4
-    rw [h3, Finset.sum_apply]
-    exact Finset.sum_congr rfl h4
+    have e : (∑ i ∈ s, H.repr (hg.toLp g) i • H i : L2R) = ∑ i ∈ s, B.co g i • B.e i :=
+      Finset.sum_congr rfl fun i _ => by rw [hH, H.repr_apply_apply, hH, ← B.co_eq hg]
+    rw [e]
+    exact B.sum_ae _ s
   filter_upwards [Lp.coeFn_sub (hg.toLp g) (∑ i ∈ s, H.repr (hg.toLp g) i • H i), hg.coeFn_toLp, hs] with f h3 h4 h5
   rw [rin, h3, Pi.sub_apply, h4, h5, sq]
 
