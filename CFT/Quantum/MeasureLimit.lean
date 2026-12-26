@@ -129,3 +129,4 @@ theorem SeqL.near (h : SeqL μ O ε Ψ) (hO : IsOpen O) (hg : WL μ g Cw) (hb : 
   exact mul_le_mul_of_nonneg_left ((cutF_NF hθ hO (h.c k)).trans (hB k)) (mul_nonneg C0 (Real.sqrt_nonneg _))
 
 end CFT.Semiclassical
+

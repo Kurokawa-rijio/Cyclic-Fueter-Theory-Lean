@@ -809,6 +809,7 @@ import CFT.Quantum.SelfDualUniform
 import CFT.Quantum.SemiclassicalExamples
 import CFT.Quantum.SemiclassicalFlow
 import CFT.Quantum.SemiclassicalLimit
+import CFT.Quantum.SemiclassicalMeasure
 import CFT.Quantum.SemiclassicalWigner
 import CFT.Quantum.Sl2Multiplicity
 import CFT.Quantum.SphericalJetRealization
