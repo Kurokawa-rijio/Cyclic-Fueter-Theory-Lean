@@ -89,3 +89,4 @@ theorem Bt_low (hγ : IsCliff γ) (hb : ∑ j, b j = 0) : ∃ c τ : ℝ, 0 < c 
   linarith
 
 end CFT.EllipsoidSphere
+

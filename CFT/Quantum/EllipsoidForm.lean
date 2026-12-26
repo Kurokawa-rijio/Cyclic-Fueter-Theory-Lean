@@ -43,7 +43,7 @@ theorem Bt_comm (hm : ∀ j, 0 < m j) (f g : SV N S) : Bt m hm f g = Bt m hm g f
   rw [Bt_apply, Bt_apply, inner_mulF, real_inner_comm]
 
 theorem Kt_symm (hγ : IsCliff γ) (hm : ∀ j, 0 < m j) (f g : SV N S) : Bt m hm (Kt γ m hm f) g = Bt m hm f (Kt γ m hm g) := by
-  rw [Bt_comm hm f, Bt_K, Bt_K, KE_symm hγ hm, real_inner_comm]
+  rw [Bt_comm hm f, Bt_K hm, Bt_K hm, KE_symm hγ hm, real_inner_comm]
 
 theorem Bt_nonneg (hm : ∀ j, 0 < m j) (f : SV N S) : 0 ≤ Bt m hm f f := by
   refine MeasureTheory.integral_nonneg fun w => ?_
