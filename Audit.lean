@@ -1198,6 +1198,7 @@ import CFT.Unification.NonemptyHandE
 import CFT.Unification.NonemptyHandF
 import CFT.Unification.NonemptyHandG
 import CFT.Unification.NonemptyHeadlines
+import CFT.Unification.NonemptyII5
 import CFT.Unification.NonemptyIndex
 import CFT.Unification.NonemptyIndexHand
 import CFT.Unification.NonemptyNew
@@ -18591,6 +18592,27 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonemptyHandG.nv_Mixing_lower_index_none
 #print axioms CFT.NonemptyHandG.nv_GaugePert_ymT_deriv
 #print axioms CFT.NonemptyHandG.nv_Coupled_tmT_deriv
+#print axioms CFT.NonemptyII5.Gw_anti
+#print axioms CFT.NonemptyII5.ric_w
+#print axioms CFT.NonemptyII5.nab_w
+#print axioms CFT.NonemptyII5.cod_w
+#print axioms CFT.NonemptyII5.c2_w
+#print axioms CFT.NonemptyII5.w0_eq
+#print axioms CFT.NonemptyII5.H0
+#print axioms CFT.NonemptyII5.x0_dist
+#print axioms CFT.NonemptyII5.x0_B
+#print axioms CFT.NonemptyII5.x0_L
+#print axioms CFT.NonemptyII5.x0_Sys
+#print axioms CFT.NonemptyII5.x0_3
+#print axioms CFT.NonemptyII5.x0_4
+#print axioms CFT.NonemptyII5.x0_5
+#print axioms CFT.NonemptyII5.x0_6
+#print axioms CFT.NonemptyII5.x0_rank
+#print axioms CFT.NonemptyII5.exBj
+#print axioms CFT.NonemptyII5.exBB
+#print axioms CFT.NonemptyII5.exLw
+#print axioms CFT.NonemptyII5.star_B
+#print axioms CFT.NonemptyII5.exHeadline
 #print axioms CFT.NonemptyIndex.nv_NullSplit_raychaudhuri
 #print axioms CFT.NonemptyIndex.nv_NullSplit_constraint_uu
 #print axioms CFT.NonemptyIndex.nv_AlphaI_det_lorentz

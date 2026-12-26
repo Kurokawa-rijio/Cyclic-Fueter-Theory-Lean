@@ -8,15 +8,16 @@
   3. 階数 12 の点は、λ が相異なる B = 0 の実の点の中で開かつ稠密（一般の点で階数 12）。
   4. 式が E について解ける ⇔ すべての左核の元 w で w·b(x, f) = 0（両立条件）。階数 12 なら E は高々一つ（解があることは含まない）。
   5. B = 0 で階数 12 の点では、左核は 9 次元で、e_k B = 0 の上で独立な両立条件は高々 2 本。
-  6. B = 0 から S(λ) < 0（(α, β, γ, η) ≠ 0 のとき）。C2 枠では、どの点でも Ricci の固有値の少なくとも一つは負。
+  6. 実数の λ が相異なるとき、B = 0 から S(λ) < 0（(α, β, γ, η) ≠ 0 のとき）。
 
-  1 の「e_k B」「e_k(e_m B)」は、式 `Lw`・`Rw` のこと。これが枠の導分による微分に等しいことは、別の定理 `e_BB_Lw`・`e_Lw`。
+  1 の「e_k B」「e_k(e_m B)」は、式 `Lw`・`Rw` のこと。これが枠の導分による微分に等しいことも 1 に含む（連鎖律）。
   5 の「独立」は、e_k B = 0 をみたす f の上の関数としての、K の上の一次独立の意味。
 
   断り：階数はどの点でも 12 というわけではない（Δ = 0 の点では落ちる。例は `xdrop`）。「一般の点」は実の点についての開かつ稠密の意味。
   5 の「高々 2 本」が実際に 2 本であること、両立条件をすべてみたす f があること、C2 枠が存在することは含まない。
   1・4・5 の「式」「両立条件」は、この 21 本についてのもの。2 段目の E を縛る条件がこの 21 本で尽くされることは、定理に含まない。
-  とくに、実の点をもつ C2 枠があるかどうかは未解決で、なければ 1 と 6 の後半は空虚に成り立つ。
+  複素数の C2 枠の例はある（`CFT.NonemptyII5`）。実の点をもつ C2 枠があるかどうかは未解決。
+  そのため、系「実の点では Ricci の固有値の少なくとも一つは負」（`c2_not_nonneg`）は見出しに入れない。
 -/
 import CFT.Cartan.SecondStageConditions
 import CFT.Cartan.SecondStageDensity
@@ -247,13 +248,15 @@ theorem E_unique {K : Type*} [Field K] [CharZero K] {x : Fin 7 → K} (hx : Dist
   linear_combination b - a
 
 open scoped Matrix
-universe u v w
+universe u v
 
 /-- 種類：定理（II.5 の見出し） -/
 theorem ii5_headline :
-    -- 1. C2 枠の点での値は、B = 0、e_k B = 0 と 21 本の式をみたす
+    -- 1. e_k B = Lw、e_k(Lw m) = Rw（連鎖律）。C2 枠の点での値は、B = 0、e_k B = 0 と 21 本の式をみたす
     (∀ (R : Type u) [CommRing R] [Algebra ℚ R] (F : Frame R) (lam : Fin 3 → R), C2 F lam →
-      ∀ (K : Type v) [Field K] [CharZero K] [Algebra ℚ K] (φ : R →+* K),
+      (∀ k, F.e k (BB (ptF F lam)) = Lw (ptF F lam) k)
+      ∧ (∀ k m, F.e k (Lw (ptF F lam) m) = Rw (ptF F lam) (fun k j => F.e k (fF F lam j)) k m)
+      ∧ ∀ (K : Type v) [Field K] [CharZero K] [Algebra ℚ K] (φ : R →+* K),
         Dist (xv F lam φ) ∧ BjX (xv F lam φ) = 0 ∧ (∀ k, Lw (pt (xv F lam φ) (fv F lam φ)) k = 0)
         ∧ ∀ ρ, Sys (xv F lam φ) (fv F lam φ) (Ev F lam φ) ρ = 0)
     -- 2. λ が相異なるとき、係数行列は x だけで決まり、階数 12 ⇔ Δ ≠ 0
@@ -273,12 +276,11 @@ theorem ii5_headline :
         ∧ (∀ s f, (∀ k, Lw (pt x f) k = 0) → dt (Wv x s) (Sys x f 0) = 0)
         ∧ Module.finrank K (LinearMap.range (cond x)) ≤ 2)
     -- 6. S(λ) の符号
-    ∧ ((∀ l0 l1 l2 al be ga et : ℝ, l0 ≠ l1 → l0 ≠ l2 → l1 ≠ l2 → Bj l0 l1 l2 al be ga et = 0 →
-          (al ≠ 0 ∨ be ≠ 0 ∨ ga ≠ 0 ∨ et ≠ 0) → schur l0 l1 l2 < 0)
-      ∧ ∀ (R : Type u) [CommRing R] [Algebra ℚ R] (F : Frame R) (lam : Fin 3 → R), C2 F lam → ∀ φ : R →+* ℝ, ∃ j, φ (lam j) < 0) := by
-  refine ⟨?_, ?_, ⟨?_, ?_, ?_⟩, ?_, ?_, ?_, ?_⟩
-  · intro R _ _ F lam H K _ _ _ φ
-    exact ⟨dist_frame H φ, B_frame H φ, L_frame H φ, Sys_frame H φ⟩
+    ∧ (∀ l0 l1 l2 al be ga et : ℝ, l0 ≠ l1 → l0 ≠ l2 → l1 ≠ l2 → Bj l0 l1 l2 al be ga et = 0 →
+          (al ≠ 0 ∨ be ≠ 0 ∨ ga ≠ 0 ∨ et ≠ 0) → schur l0 l1 l2 < 0) := by
+  refine ⟨?_, ?_, ⟨?_, ?_, ?_⟩, ?_, ?_, ?_⟩
+  · intro R _ _ F lam H
+    exact ⟨e_BB_Lw H, e_Lw H, fun K _ _ _ φ => ⟨dist_frame H φ, B_frame H φ, L_frame H φ, Sys_frame H φ⟩⟩
   · intro K _ _ _ x hx
     exact ⟨fun f E ρ => by rw [Amat_mulVec]; exact Sys_affine hx f E ρ, rank_iff hx⟩
   · have e : {y : Fin 7 → ℝ | Dist y ∧ (Amat y).rank = 12} = {y | y 0 - y 1 ≠ 0} ∩ ({y | y 0 - y 2 ≠ 0} ∩ {y | y 1 - y 2 ≠ 0}) ∩ {y | Dlt y ≠ 0} := by
@@ -305,7 +307,5 @@ theorem ii5_headline :
     exact ⟨leftker_finrank hx hD, Wv_li hx, Wv_mem hx, fun s f hL => Wv_auto hx hB hL 0 s, cond_rank hx hB hD⟩
   · intro l0 l1 l2 al be ga et h1 h2 h3 hB nz
     exact schur_neg h1 h2 h3 hB nz
-  · intro R _ _ F lam H φ
-    exact c2_not_nonneg H φ
 
 end CFT.Cartan.Jet
