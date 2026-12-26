@@ -164,7 +164,7 @@ theorem Fl.add (h : Fl V S) (hV : LipschitzWith K V) (t s : ℝ) (x : Z) : S (t 
     have := (h.der x (t + s)).scomp t ((hasDerivAt_id t).add_const s)
     rwa [one_smul] at this
   exact uni hV (T := |t| + 1) (by positivity) (y := fun t => S (t + s) x) (z := fun t => S t (S s x)) (fun t _ => h1 t) (fun t _ => h.der _ t)
-    (by rw [zero_add, h.zero]) ⟨by linarith [neg_abs_le t], by linarith [le_abs_self t]⟩
+    (by show S (0 + s) x = S 0 (S s x); rw [zero_add, h.zero]) ⟨by linarith [neg_abs_le t], by linarith [le_abs_self t]⟩
 
 theorem Fl.inv (h : Fl V S) (hV : LipschitzWith K V) (t : ℝ) (x : Z) : S (-t) (S t x) = x := by rw [← h.add hV, neg_add_cancel, h.zero]
 
@@ -174,7 +174,7 @@ theorem Fl.com (h : Fl V S) (hV : LipschitzWith K V) (hK : 0 < K) {t : ℝ} (ht 
   have K0 : (0 : ℝ) < K := hK
   have d : ∀ t, HasDerivAt (fun t => S t (x - y) - (S t x - y)) (V (S t (x - y)) - V (S t x)) t := fun t => (h.der _ t).sub ((h.der x t).sub_const y)
   have b := norm_le_gronwallBound_of_norm_deriv_right_le (f := fun t => S t (x - y) - (S t x - y)) (f' := fun t => V (S t (x - y)) - V (S t x)) (δ := 0) (K := K) (ε := K * ‖y‖) (a := 0) (b := t)
-    (fun t _ => (d t).continuousAt.continuousWithinAt) (fun t _ => (d t).hasDerivWithinAt) (by rw [h.zero, h.zero, sub_self, norm_zero]) (fun s _ => by
+    (fun t _ => (d t).continuousAt.continuousWithinAt) (fun t _ => (d t).hasDerivWithinAt) (by show ‖S 0 (x - y) - (S 0 x - y)‖ ≤ 0; rw [h.zero, h.zero, sub_self, norm_zero]) (fun s _ => by
       have h1 : ‖V (S s (x - y)) - V (S s x)‖ ≤ K * ‖S s (x - y) - S s x‖ := by simpa only [dist_eq_norm] using hV.dist_le_mul _ _
       have h2 : ‖S s (x - y) - S s x‖ ≤ ‖S s (x - y) - (S s x - y)‖ + ‖y‖ := by
         have e : S s (x - y) - S s x = (S s (x - y) - (S s x - y)) - y := by abel
@@ -182,7 +182,8 @@ theorem Fl.com (h : Fl V S) (hV : LipschitzWith K V) (hK : 0 < K) {t : ℝ} (ht 
       calc _ ≤ K * ‖S s (x - y) - S s x‖ := h1
         _ ≤ K * (‖S s (x - y) - (S s x - y)‖ + ‖y‖) := mul_le_mul_of_nonneg_left h2 K.2
         _ = _ := by ring) t (right_mem_Icc.2 ht)
-  rw [gronwallBound_of_K_ne_0 K0.ne', sub_zero, zero_mul, zero_add, mul_div_cancel_left₀ _ K0.ne', mul_comm] at b
+  simp only [gronwallBound_of_K_ne_0 K0.ne', sub_zero, zero_mul, zero_add] at b
+  rw [mul_div_cancel_left₀ _ K0.ne', mul_comm ‖y‖] at b
   exact b
 
 /-- 定理（中）：S_t は Lipschitz -/

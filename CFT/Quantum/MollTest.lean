@@ -95,21 +95,26 @@ theorem gc_zero (χ : ContDiffBump (0 : Vn E)) (hδ : 0 < δ) (y : E) (x : E × 
     rw [h2, Complex.ofReal_zero, mul_zero, zero_mul]
   · rw [bu_far hδ (not_le.1 h1), Complex.ofReal_zero, zero_mul, zero_mul]
 
+/-- 畳み込み（定義） -/
+noncomputable def Cv (μ : Measure E) (χ : ContDiffBump (0 : Vn E)) (δ : ℝ) (f : E × Vn E → ℂ) (p : E × (E × Vn E)) : ℂ :=
+  MeasureTheory.convolution f (gc χ δ p.1) (ContinuousLinearMap.mul ℝ ℂ) (μ.prod volume) p.2
+
 /-- 補題（重）：畳み込みは滑らか -/
 theorem gc_conv (χ : ContDiffBump (0 : Vn E)) (hδ : 0 < δ) {f : E × Vn E → ℂ} (hf : LocallyIntegrable f (μ.prod volume)) (n : ℕ) :
-    ContDiff ℝ n fun p : E × (E × Vn E) => MeasureTheory.convolution f (gc χ δ p.1) (ContinuousLinearMap.mul ℝ ℂ) (μ.prod volume) p.2 := by
+    ContDiff ℝ n (Cv μ χ δ f) := by
   have hk : IsCompact (closedBall (0 : E) (2 * δ) ×ˢ closedBall (0 : Vn E) χ.rOut) := (isCompact_closedBall _ _).prod (isCompact_closedBall _ _)
   have co := contDiffOn_convolution_right_with_param (𝕜 := ℝ) (n := n) (ContinuousLinearMap.mul ℝ ℂ) isOpen_univ hk (fun y x _ hx => gc_zero χ hδ y x hx) hf (gc_smooth χ δ n).contDiffOn
   rwa [univ_prod_univ, contDiffOn_univ] at co
 
 /-- 補題（中）：B は畳み込みの値 -/
 theorem Bm_conv (h : Wt K δ w) : ∃ χ : ContDiffBump (0 : Vn E), ∀ q y, Bm μ w δ q y
-    = MeasureTheory.convolution (fun x : E × Vn E => (w (ta x) : ℂ)) (gc χ δ y) (ContinuousLinearMap.mul ℝ ℂ) (μ.prod volume) (q, 0) := by
+    = Cv μ χ δ (fun x : E × Vn E => (w (ta x) : ℂ)) (y, (q, 0)) := by
   obtain ⟨cw, sw⟩ := h.wt
   obtain ⟨R, hR⟩ := sw.isCompact.exists_bound_of_continuousOn (f := fun x : E × Vn E => x) continuousOn_id
   have R0 : (0 : ℝ) < max R 1 := lt_max_of_lt_right one_pos
   let χ : ContDiffBump (0 : Vn E) := ⟨max R 1, max R 1 + 1, R0, lt_add_one _⟩
   refine ⟨χ, fun q y => ?_⟩
+  unfold Cv
   rw [convolution_def]
   unfold Bm
   refine integral_congr_ae (Eventually.of_forall fun x => ?_)
@@ -126,8 +131,10 @@ theorem Bm_smooth (h : Wt K δ w) (hδ : 0 < δ) (n : ℕ) : ContDiff ℝ n fun 
   obtain ⟨χ, hχ⟩ := Bm_conv (μ := μ) h
   have li : LocallyIntegrable (fun x : E × Vn E => (w (ta x) : ℂ)) (μ.prod volume) := (cw.integrable_of_hasCompactSupport sw).locallyIntegrable
   have l : ContDiff ℝ n fun p : E × E => ((p.2, (p.1, 0)) : E × (E × Vn E)) := contDiff_snd.prod (contDiff_fst.prod contDiff_const)
-  simp only [hχ]
-  exact (gc_conv χ hδ li n).comp l
+  have g := gc_conv χ hδ li n
+  have e : (fun p : E × E => Bm μ w δ p.1 p.2) = Cv μ χ δ (fun x : E × Vn E => (w (ta x) : ℂ)) ∘ fun p : E × E => ((p.2, (p.1, 0)) : E × (E × Vn E)) := funext fun p => hχ _ _
+  rw [e]
+  exact g.comp l
 
 /-- 定理（重・主）：試験関数 -/
 theorem bm_test (h : Wt K δ w) (hδ : 0 < δ) (hK : IsCompact K) (hKO : K ⊆ O) : Test O (bm μ c w δ) where

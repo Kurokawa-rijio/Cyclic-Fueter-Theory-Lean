@@ -123,3 +123,4 @@ theorem sm_hat (h : Wt K δ w) (hδ : 0 < δ) (z : E × (E →L[ℝ] ℝ)) : hat
   ring
 
 end CFT.Semiclassical
+
