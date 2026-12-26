@@ -15,6 +15,7 @@ import CFT.Cartan.MovingFrame
 import CFT.Cartan.RankLowerSemicontinuity
 import CFT.Cartan.SecondStageBochnerSign
 import CFT.Cartan.SecondStageCompatibility
+import CFT.Cartan.SecondStageConditions
 import CFT.Cartan.SecondStageJet
 import CFT.Cartan.SecondStageJetFrame
 import CFT.Cartan.SecondStageJetTorsionA

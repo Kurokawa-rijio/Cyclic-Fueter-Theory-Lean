@@ -17,6 +17,7 @@ import CFT.Cartan.MovingFrame
 import CFT.Cartan.RankLowerSemicontinuity
 import CFT.Cartan.SecondStageBochnerSign
 import CFT.Cartan.SecondStageCompatibility
+import CFT.Cartan.SecondStageConditions
 import CFT.Cartan.SecondStageJet
 import CFT.Cartan.SecondStageJetFrame
 import CFT.Cartan.SecondStageJetTorsionA
@@ -1413,6 +1414,25 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Cartan.Jet.schur_pos
 #print axioms CFT.Cartan.Jet.Bj_point
 #print axioms CFT.Cartan.Jet.c2_not_nonneg
+#print axioms CFT.Cartan.Jet.L0_eq
+#print axioms CFT.Cartan.Jet.hess_row
+#print axioms CFT.Cartan.Jet.WK_0
+#print axioms CFT.Cartan.Jet.WK_1
+#print axioms CFT.Cartan.Jet.WK_2
+#print axioms CFT.Cartan.Jet.WK_3
+#print axioms CFT.Cartan.Jet.WH_0
+#print axioms CFT.Cartan.Jet.WH_1
+#print axioms CFT.Cartan.Jet.WH_2
+#print axioms CFT.Cartan.Jet.Wv_auto
+#print axioms CFT.Cartan.Jet.dt_add
+#print axioms CFT.Cartan.Jet.Wv_AE
+#print axioms CFT.Cartan.Jet.Wv_li
+#print axioms CFT.Cartan.Jet.dt_smul_add
+#print axioms CFT.Cartan.Jet.mem_LK
+#print axioms CFT.Cartan.Jet.Wv_mem
+#print axioms CFT.Cartan.Jet.leftker_finrank
+#print axioms CFT.Cartan.Jet.cond_rank
+#print axioms CFT.Cartan.Jet.solvable_iff
 #print axioms CFT.Cartan.Jet.Bj_quad
 #print axioms CFT.Cartan.Jet.hess_symm
 #print axioms CFT.Cartan.Jet.unit3
@@ -1482,15 +1502,42 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Cartan.Jet.e_GB
 #print axioms CFT.Cartan.Jet.Lw_frame
 #print axioms CFT.Cartan.Jet.Rw_frame
-#print axioms CFT.Cartan.Jet.Tl_010
-#print axioms CFT.Cartan.Jet.Tl_011
-#print axioms CFT.Cartan.Jet.Tl_012
-#print axioms CFT.Cartan.Jet.Tl_020
-#print axioms CFT.Cartan.Jet.Tl_021
-#print axioms CFT.Cartan.Jet.Tl_022
-#print axioms CFT.Cartan.Jet.Tl_120
-#print axioms CFT.Cartan.Jet.Tl_121
-#print axioms CFT.Cartan.Jet.Tl_122
+#print axioms CFT.Cartan.Jet.upow
+#print axioms CFT.Cartan.Jet.TP_0
+#print axioms CFT.Cartan.Jet.TP_1
+#print axioms CFT.Cartan.Jet.TP_2
+#print axioms CFT.Cartan.Jet.TP_3
+#print axioms CFT.Cartan.Jet.TP_4
+#print axioms CFT.Cartan.Jet.TP_5
+#print axioms CFT.Cartan.Jet.TP_6
+#print axioms CFT.Cartan.Jet.TP_7
+#print axioms CFT.Cartan.Jet.TP_8
+#print axioms CFT.Cartan.Jet.TP_9
+#print axioms CFT.Cartan.Jet.TP_10
+#print axioms CFT.Cartan.Jet.TP_11
+#print axioms CFT.Cartan.Jet.TlP_010
+#print axioms CFT.Cartan.Jet.TlP_011
+#print axioms CFT.Cartan.Jet.TlP_012
+#print axioms CFT.Cartan.Jet.TlP_020
+#print axioms CFT.Cartan.Jet.TlP_021
+#print axioms CFT.Cartan.Jet.TlP_022
+#print axioms CFT.Cartan.Jet.TlP_120
+#print axioms CFT.Cartan.Jet.TlP_121
+#print axioms CFT.Cartan.Jet.TlP_122
+#print axioms CFT.Cartan.Jet.LP_0
+#print axioms CFT.Cartan.Jet.nN_0
+#print axioms CFT.Cartan.Jet.nN_1
+#print axioms CFT.Cartan.Jet.nN_2
+#print axioms CFT.Cartan.Jet.nN_3
+#print axioms CFT.Cartan.Jet.nN_4
+#print axioms CFT.Cartan.Jet.nN_5
+#print axioms CFT.Cartan.Jet.nN_6
+#print axioms CFT.Cartan.Jet.nN_7
+#print axioms CFT.Cartan.Jet.nN_8
+#print axioms CFT.Cartan.Jet.nN_9
+#print axioms CFT.Cartan.Jet.nN_10
+#print axioms CFT.Cartan.Jet.nN_11
+#print axioms CFT.Cartan.Jet.ok_ptK
 #print axioms CFT.Cartan.Jet.T_0
 #print axioms CFT.Cartan.Jet.T_1
 #print axioms CFT.Cartan.Jet.T_2
@@ -1503,6 +1550,16 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Cartan.Jet.T_9
 #print axioms CFT.Cartan.Jet.T_10
 #print axioms CFT.Cartan.Jet.T_11
+#print axioms CFT.Cartan.Jet.Tl_010
+#print axioms CFT.Cartan.Jet.Tl_011
+#print axioms CFT.Cartan.Jet.Tl_012
+#print axioms CFT.Cartan.Jet.Tl_020
+#print axioms CFT.Cartan.Jet.Tl_021
+#print axioms CFT.Cartan.Jet.Tl_022
+#print axioms CFT.Cartan.Jet.Tl_120
+#print axioms CFT.Cartan.Jet.Tl_121
+#print axioms CFT.Cartan.Jet.Tl_122
+#print axioms CFT.Cartan.Jet.L0_jet
 #print axioms CFT.Cartan.Bj_star
 #print axioms CFT.Cartan.rank12_star
 #print axioms CFT.Cartan.SecondStageRank12Near.rank12_near
@@ -1624,6 +1681,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Cartan.Jet.inj_iff
 #print axioms CFT.Cartan.Jet.rank_iff
 #print axioms CFT.Cartan.Jet.Amat_mulVec
+#print axioms CFT.Cartan.Jet.GB3
+#print axioms CFT.Cartan.Jet.GB4
+#print axioms CFT.Cartan.Jet.GB5
+#print axioms CFT.Cartan.Jet.GB6
 #print axioms CFT.Cartan.Jet.aff_0
 #print axioms CFT.Cartan.Jet.aff_1
 #print axioms CFT.Cartan.Jet.aff_2

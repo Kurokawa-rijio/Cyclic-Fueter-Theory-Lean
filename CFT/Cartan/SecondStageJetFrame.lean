@@ -41,8 +41,8 @@ include H
 
 theorem unit3 (a b c : ℕ) : (lam 0 - lam 1) ^ a * (lam 0 - lam 2) ^ b * (lam 1 - lam 2) ^ c * (inv01 lam ^ a * inv02 lam ^ b * inv12 lam ^ c) = 1 := by
   calc _ = ((lam 0 - lam 1) * inv01 lam) ^ a * ((lam 0 - lam 2) * inv02 lam) ^ b * ((lam 1 - lam 2) * inv12 lam) ^ c := by
-      simp only [mul_pow]
-      ring
+        simp only [mul_pow]
+        ring
     _ = 1 := by rw [H.h01, H.h02, H.h12, one_pow, one_pow, one_pow, one_mul, one_mul]
 
 theorem X_00 : F.e 0 (co F lam 0) = X (ptF F lam) 0 0 := by
