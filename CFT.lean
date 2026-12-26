@@ -378,6 +378,7 @@ import CFT.Quantum.DyonYangMills
 import CFT.Quantum.EffectiveCouplingMatching
 import CFT.Quantum.EllipsoidCliffordAlgebra
 import CFT.Quantum.EllipsoidCliffordExistence
+import CFT.Quantum.EllipsoidCross
 import CFT.Quantum.EllipsoidDiracOperator
 import CFT.Quantum.EllipsoidEnergy
 import CFT.Quantum.EllipsoidEnergyIntegral

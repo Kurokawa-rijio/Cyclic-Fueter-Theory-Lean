@@ -381,6 +381,7 @@ import CFT.Quantum.DyonYangMills
 import CFT.Quantum.EffectiveCouplingMatching
 import CFT.Quantum.EllipsoidCliffordAlgebra
 import CFT.Quantum.EllipsoidCliffordExistence
+import CFT.Quantum.EllipsoidCross
 import CFT.Quantum.EllipsoidDiracOperator
 import CFT.Quantum.EllipsoidEnergy
 import CFT.Quantum.EllipsoidEnergyIntegral
@@ -7209,6 +7210,17 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.EllipsoidDirac.clm_symm
 #print axioms CFT.EllipsoidDirac.mkGamma_isCliff
 #print axioms CFT.EllipsoidDirac.exists_cliff
+#print axioms CFT.EllipsoidSphere.ex_neg
+#print axioms CFT.EllipsoidSphere.ex_zero
+#print axioms CFT.EllipsoidSphere.odd_zero
+#print axioms CFT.EllipsoidSphere.qF_neg
+#print axioms CFT.EllipsoidSphere.bv_neg
+#print axioms CFT.EllipsoidSphere.Tt_even
+#print axioms CFT.EllipsoidSphere.cross_zero
+#print axioms CFT.EllipsoidSphere.inner_co
+#print axioms CFT.EllipsoidSphere.co_cu
+#print axioms CFT.EllipsoidSphere.norm_E0
+#print axioms CFT.EllipsoidSphere.almost_orth
 #print axioms CFT.EllipsoidDirac.fderiv_gamma
 #print axioms CFT.EllipsoidDirac.snabla_nu
 #print axioms CFT.EllipsoidDirac.snabla_clifford
