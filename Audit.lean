@@ -3367,6 +3367,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Q6General.cg_dim_sum_self
 #print axioms CFT.QuasiMode.cs
 #print axioms CFT.QuasiMode.cs_le
+#print axioms CFT.QuasiMode.arith
 #print axioms CFT.QuasiMode.lower_bound
 #print axioms CFT.AlphaI.i_sq
 #print axioms CFT.AlphaI.j_sq
