@@ -346,3 +346,4 @@ theorem x10c_headline (s : Finset (Fin 10)) (h1 : 1 ≤ s.card) (h9 : s.card ≤
     rcases hk with h | h | h | h | h | h | h | h | h <;> rw [h] <;> norm_num [abs_of_pos, abs_of_neg]
 
 end CFT.SphereVar
+

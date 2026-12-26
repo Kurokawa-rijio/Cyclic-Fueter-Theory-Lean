@@ -225,6 +225,8 @@ import CFT.Geometry.HyperbolicBPSMonopoleClosed
 import CFT.Geometry.HyperbolicCurvature
 import CFT.Geometry.MonopoleLangevin
 import CFT.Geometry.NeckActionGaussBonnet
+import CFT.Geometry.NeckActionHeadline
+import CFT.Geometry.NeckGluing
 import CFT.Geometry.NeckPatchGaussBonnet
 import CFT.Geometry.NeckPolygonAction
 import CFT.Geometry.OpenHemisphereBijection
@@ -20884,6 +20886,28 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.IXYM.Fau_diag
 #print axioms CFT.IXYM.ym_first_variation
 #print axioms CFT.IXYM.u1_projection
+#print axioms CFT.NeckPatch.VRel.eq_of
+#print axioms CFT.NeckPatch.action_formula
+#print axioms CFT.NeckPatch.band_ang
+#print axioms CFT.NeckPatch.band_chi
+#print axioms CFT.NeckPatch.band_corner
+#print axioms CFT.NeckPatch.band_inj
+#print axioms CFT.NeckPatch.band_next
+#print axioms CFT.NeckPatch.band_pairs
+#print axioms CFT.NeckPatch.band_rep
+#print axioms CFT.NeckPatch.band_step
+#print axioms CFT.NeckPatch.band_two
+#print axioms CFT.NeckPatch.box_ang
+#print axioms CFT.NeckPatch.box_chi
+#print axioms CFT.NeckPatch.rect_corner
+#print axioms CFT.NeckPatch.rect_ds
+#print axioms CFT.NeckPatch.rect_patch
+#print axioms CFT.NeckPatch.rect_smooth
+#print axioms CFT.NeckPatch.glue_cancel
+#print axioms CFT.NeckPatch.int_rev
+#print axioms CFT.NeckPatch.rev_deriv
+#print axioms CFT.NeckPatch.sideK_eq
+#print axioms CFT.NeckPatch.side_deriv
 #print axioms CFT.SphereVar.exists_perm3
 #print axioms CFT.SphereVar.so_invariant_cubic
 #print axioms CFT.SphereVar.sum_two_deltas

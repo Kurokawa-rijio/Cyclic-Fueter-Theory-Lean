@@ -72,19 +72,22 @@ theorem psE_linear (r : ℝ) (X Y X' Y' : su 2) (C C' : su 4) :
     unfold psE
     rw [g4_smul, g6_smul r C.2, fromBlocks_smul, smul_zero, smul_zero]
 
+/-- 添字の対応 4 + 6 = 10（定義） -/
+def idx : Fin 4 ⊕ Fin 6 ≃ Fin 10 := finSumFinEquiv
+
 /-- 定理（中）：S⁹ の楕円体の変形（一次では 2 次の球面調和関数 f(ω) = ⟨ω, Sω⟩、X.10-B）は、対称トレースレス行列 S の全体と対応する -/
 theorem ellipsoid_harm (f : CFT.SphereVar.V 10 → ℝ) : CFT.SphereVar.Harm 2 f ↔
-    ∃ S ∈ symmTracelessSubmodule (Fin 4 ⊕ Fin 6), f = CFT.SphereVar.quad (S.submatrix (finSumFinEquiv (m := 4) (n := 6)).symm finSumFinEquiv.symm) := by
+    ∃ S ∈ symmTracelessSubmodule (Fin 4 ⊕ Fin 6), f = CFT.SphereVar.quad (S.submatrix idx.symm idx.symm) := by
   have tr : ∀ S : Matrix (Fin 4 ⊕ Fin 6) (Fin 4 ⊕ Fin 6) ℝ,
-      (S.submatrix (finSumFinEquiv (m := 4) (n := 6)).symm finSumFinEquiv.symm).trace = S.trace := fun S =>
-    Equiv.sum_comp (finSumFinEquiv (m := 4) (n := 6)).symm fun i => S i i
+      (S.submatrix idx.symm idx.symm).trace = S.trace := fun S =>
+    Equiv.sum_comp idx.symm fun i => S i i
   rw [CFT.SphereVar.harm2_iff (N := 10)]
   constructor
   · rintro ⟨A, h1, h2, rfl⟩
-    have e : (A.submatrix (finSumFinEquiv (m := 4) (n := 6)) finSumFinEquiv).submatrix finSumFinEquiv.symm finSumFinEquiv.symm = A := by
+    have e : (A.submatrix idx idx).submatrix idx.symm idx.symm = A := by
       ext i j
       simp only [Matrix.submatrix_apply, Equiv.apply_symm_apply]
-    refine ⟨A.submatrix (finSumFinEquiv (m := 4) (n := 6)) finSumFinEquiv, ⟨?_, ?_⟩, by rw [e]⟩
+    refine ⟨A.submatrix idx idx, ⟨?_, ?_⟩, by rw [e]⟩
     · rw [Matrix.transpose_submatrix, h1]
     · rw [← tr, e, h2]
   · rintro ⟨S, ⟨h1, h2⟩, rfl⟩

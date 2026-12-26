@@ -114,7 +114,7 @@ theorem so_invariant_cubic (hN : 3 ≤ N)
           ring
   refine ⟨x - y1 - y2 - y3 + 2 * z, fun A hA hAt => ?_⟩
   obtain ⟨U, d, hU, hAd⟩ := exists_diag hA
-  have hU' : U.transpose * U = 1 := mul_eq_one_comm.1 hU
+  have hU' : U.transpose * U = 1 := Matrix.mul_eq_one_comm.1 hU
   have d0 : ∑ i, d i = 0 := by
     rw [hAd, Matrix.trace_mul_comm, ← Matrix.mul_assoc, hU', Matrix.one_mul, Matrix.trace_diagonal] at hAt
     exact hAt
