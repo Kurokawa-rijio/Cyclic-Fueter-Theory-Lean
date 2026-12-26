@@ -578,6 +578,7 @@ import CFT.Quantum.PacketKappa
 import CFT.Quantum.PacketLimit
 import CFT.Quantum.PacketMain
 import CFT.Quantum.PacketOperator
+import CFT.Quantum.PacketOrbit
 import CFT.Quantum.PacketOverlap
 import CFT.Quantum.PacketPosition
 import CFT.Quantum.PacketRay
@@ -9771,6 +9772,16 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonextremalThroat.nonextremal_throatLength_nonneg
 #print axioms CFT.NonextremalThroat.nonextremal_throat_finite
 #print axioms CFT.NonextremalThroat.nonextremal_throat_not_tendsto_atTop
+#print axioms CFT.NullSplit.invG_inv
+#print axioms CFT.NullSplit.geodesic_uu
+#print axioms CFT.NullSplit.trace_sq_le
+#print axioms CFT.NullSplit.inv_pos_def
+#print axioms CFT.NullSplit.expan_deriv
+#print axioms CFT.NullSplit.focus_affine
+#print axioms CFT.NullSplit.ix31_focusing
+#print axioms CFT.NullSplit.ymT_uu_pos
+#print axioms CFT.NullSplit.ix31_eym
+#print axioms CFT.NullSplit.flat_cone_sharp
 #print axioms CFT.NullSplit.pos2_iff
 #print axioms CFT.NullSplit.eq_split_iff
 #print axioms CFT.NullSplit.solve2
@@ -10000,6 +10011,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.WavePacket.ker_pt
 #print axioms CFT.WavePacket.ker_sq
 #print axioms CFT.WavePacket.op_bound
+#print axioms CFT.WavePacket.const_of
+#print axioms CFT.WavePacket.harm
+#print axioms CFT.WavePacket.orb_of
+#print axioms CFT.WavePacket.flow_orbit
 #print axioms CFT.WavePacket.conj_ck
 #print axioms CFT.WavePacket.zc_mul
 #print axioms CFT.WavePacket.Xw_inner
@@ -20383,14 +20398,3 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.VII1Assembly.magnetic_ym_thooft_assembly
 #print axioms CFT.XIII3EtaAssembly.xiii3_eta_component_full
 #print axioms CFT.XV5InvariantAssembly.xv5_invariant_regular_cap_neck
-#print axioms CFT.FiniteCoupling.xii8_headline
-#print axioms CFT.NullSplit.expan_deriv
-#print axioms CFT.NullSplit.flat_cone_sharp
-#print axioms CFT.NullSplit.focus_affine
-#print axioms CFT.NullSplit.geodesic_uu
-#print axioms CFT.NullSplit.invG_inv
-#print axioms CFT.NullSplit.inv_pos_def
-#print axioms CFT.NullSplit.ix31_eym
-#print axioms CFT.NullSplit.ix31_focusing
-#print axioms CFT.NullSplit.trace_sq_le
-#print axioms CFT.NullSplit.ymT_uu_pos
