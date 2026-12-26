@@ -57,6 +57,11 @@ theorem D0_meas (hg : Wd μ g) (hF : Cc F) : StronglyMeasurable fun p : E × Vn 
   have c : Continuous fun p : E × Vn E => Real.exp (-ε * ‖p.2‖ ^ 2) := by fun_prop
   exact c.stronglyMeasurable.mul ((ov_meas hg hF).norm.pow 2)
 
+theorem D0_sec (hg : Wd μ g) (hF : Cc F) (q : E) : StronglyMeasurable (D0 μ ε g F q) := by
+  have h := D0_meas (μ := μ) (ε := ε) hg hF
+  have m : Measurable fun P : Vn E => (q, P) := measurable_const.prod_mk measurable_id
+  exact h.comp_measurable m
+
 theorem D0_int (hg : Wd μ g) (hF : Cc F) (hε : 0 < ε) (q : E) : Integrable (D0 μ ε g F q) := by
   refine ((gP_int (E := E) hε).mul_const ((∫ z, ‖ph √ε g F q z‖ ∂μ) ^ 2)).mono' ((D0_meas hg hF).comp_measurable measurable_prod_mk_left).aestronglyMeasurable
     (Filter.Eventually.of_forall fun P => ?_)
@@ -120,7 +125,9 @@ theorem bT_swap {D : Vn E → ℝ} (iD : Integrable D) (mD : StronglyMeasurable 
 /-- 補題（中）：b̂ を掛けた P の積分 -/
 theorem D0_bT (hg : Wd μ g) (hb : Sb b M L Y) (hF : Cc F) (hε : 0 < ε) (q : E) :
     ∫ P, bT μ b q P * (D0 μ ε g F q P : ℂ) = (cP E ε : ℂ) * ∫ y, b (q, y) * ∫ v, (Gs ε v : ℂ) * Ac μ ε (ph √ε g F q) (y - v) ∂μ ∂μ := by
-  rw [bT_swap (D0_int hg hF hε q) ((D0_meas hg hF).comp_measurable measurable_prod_mk_left) (D0_nn q) hb q, ← integral_mul_left]
+  have iD : Integrable (D0 μ ε g F q) := D0_int hg hF hε q
+  have mD : StronglyMeasurable (D0 μ ε g F q) := D0_sec hg hF q
+  rw [bT_swap iD mD (D0_nn q) hb q, ← integral_mul_left]
   refine integral_congr_ae (Filter.Eventually.of_forall fun y => ?_)
   show b (q, y) * ∫ P, (D0 μ ε g F q P : ℂ) * ex P y = _
   rw [D0_ex hg hF hε]
