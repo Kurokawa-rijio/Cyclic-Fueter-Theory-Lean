@@ -125,7 +125,9 @@ import CFT.Foundations.HeadlineAssemblyI234
 import CFT.Foundations.HeadlineAssemblySeamCylinderQuantum
 import CFT.Foundations.HeadlineAssemblyYangMillsMassBackreaction
 import CFT.Foundations.HilbertSchmidtOp
+import CFT.Foundations.HusimiDensity
 import CFT.Foundations.HusimiDiff
+import CFT.Foundations.HusimiFubini
 import CFT.Foundations.HusimiGauss
 import CFT.Foundations.HusimiKernel
 import CFT.Foundations.HusimiSmear
@@ -182,6 +184,7 @@ import CFT.Foundations.SphereRelative
 import CFT.Foundations.SquareFubini
 import CFT.Foundations.TrigFunctionField
 import CFT.Foundations.UniformExpansion
+import CFT.Foundations.VagueComplex
 import CFT.Foundations.VagueLimit
 import CFT.Foundations.VariationMethod
 import CFT.Foundations.VariationalFundamentalLemma
@@ -3121,6 +3124,19 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.HSOp.hsOp_continuous
 #print axioms CFT.HSOp.functional_compact
 #print axioms CFT.HSOp.hsOp_compact
+#print axioms CFT.Husimi.cP_pos
+#print axioms CFT.Husimi.cN_pos
+#print axioms CFT.Husimi.ph_cc
+#print axioms CFT.Husimi.ov_meas
+#print axioms CFT.Husimi.ov_bd
+#print axioms CFT.Husimi.D0_nn
+#print axioms CFT.Husimi.D0_meas
+#print axioms CFT.Husimi.D0_int
+#print axioms CFT.Husimi.D0_ex
+#print axioms CFT.Husimi.swap_ex
+#print axioms CFT.Husimi.D0_bT
+#print axioms CFT.Husimi.qyv_int
+#print axioms CFT.Husimi.dens_est
 #print axioms CFT.Husimi.NF_nn
 #print axioms CFT.Husimi.ib_int
 #print axioms CFT.Husimi.ib_mem
@@ -3139,6 +3155,12 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Husimi.Wy_zero
 #print axioms CFT.Husimi.Wy_iy
 #print axioms CFT.Husimi.J_zero
+#print axioms CFT.Husimi.bd_exists
+#print axioms CFT.Husimi.Cc.i1
+#print axioms CFT.Husimi.T3_cont
+#print axioms CFT.Husimi.T3_bd
+#print axioms CFT.Husimi.qz_int
+#print axioms CFT.Husimi.qy_int
 #print axioms CFT.Husimi.Gs_cont
 #print axioms CFT.Husimi.Gs_pos
 #print axioms CFT.Husimi.Gs_scale
@@ -3946,6 +3968,12 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Ex.inv
 #print axioms CFT.Ex.sqrt
 #print axioms CFT.Ex.integral
+#print axioms CFT.Riesz.Vag.exists
+#print axioms CFT.Riesz.Vag.pos
+#print axioms CFT.Riesz.Vag.int
+#print axioms CFT.Riesz.Vag.real
+#print axioms CFT.Riesz.Vag.cpx
+#print axioms CFT.Riesz.Vag.mass
 #print axioms CFT.Riesz.LocBdd.bound
 #print axioms CFT.Riesz.ulim_t
 #print axioms CFT.Riesz.ulim_eq
@@ -6832,6 +6860,12 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.CapStress.total_conserved_at
 #print axioms CFT.CapStress.cap_conserved
 #print axioms CFT.CapGeg.partials
+#print axioms CFT.CapGeg.test_poles
+#print axioms CFT.CapGeg.coeff_ode_at
+#print axioms CFT.CapGeg.localize
+#print axioms CFT.CapGeg.coeff_ode
+#print axioms CFT.CapGeg.coeff_sol
+#print axioms CFT.CapGeg.mode_test
 #print axioms CFT.CapGeg.x11w_headline
 #print axioms CFT.CasimirAbel.cube_choose
 #print axioms CFT.CasimirAbel.hasSum_cube
@@ -20633,12 +20667,6 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.AlphaII.window_cos
 #print axioms CFT.AlphaII.br_lapse_d1
 #print axioms CFT.AlphaII.br_lapse_d2
-#print axioms CFT.CapGeg.coeff_ode
-#print axioms CFT.CapGeg.coeff_ode_at
-#print axioms CFT.CapGeg.coeff_sol
-#print axioms CFT.CapGeg.localize
-#print axioms CFT.CapGeg.mode_test
-#print axioms CFT.CapGeg.test_poles
 #print axioms CFT.Z38.ell_sq_eq
 #print axioms CFT.Z38.ell_ledger
 #print axioms CFT.Z38.ell_witten

@@ -20,7 +20,7 @@ theorem Gs_pos (s : ℝ) (v : E) : 0 < Gs s v := Real.exp_pos _
 /-- 補題（中）：伸縮 -/
 theorem Gs_scale {s : ℝ} (hs : 0 < s) (w : E) : Gs s (√s • w) = Gs 1 w := by
   unfold Gs
-  rw [map_smul, norm_smul, mul_pow, Real.norm_of_nonneg (Real.sqrt_nonneg _), Real.sq_sqrt hs.le]
+  rw [_root_.map_smul, norm_smul, mul_pow, Real.norm_of_nonneg (Real.sqrt_nonneg _), Real.sq_sqrt hs.le]
   congr 1
   field_simp
   ring
@@ -39,13 +39,14 @@ theorem GsN_int {s : ℝ} (hs : 0 < s) : Integrable (fun v : E => Gs s v * ‖v�
     have e1 := Real.add_one_le_exp (x ^ 2 / (4 * (2 * s)))
     have e2 : 0 ≤ x ^ 2 / (4 * (2 * s)) := by positivity
     have e3 : x ≤ 2 * √s * (x ^ 2 / (4 * (2 * s)) + 1) := by
-      have : 2 * √s * (x ^ 2 / (4 * (2 * s)) + 1) - x = ((x - 2 * √s) ^ 2 + 4 * s) / (4 * √s) := by
-        rw [show 4 * s = 4 * √s ^ 2 by rw [r2]]
-        nth_rewrite 2 [← r2]
-        field_simp
-        ring
-      have h4 : 0 ≤ ((x - 2 * √s) ^ 2 + 4 * s) / (4 * √s) := by positivity
-      linarith
+      have key : ∀ r : ℝ, 0 < r → x ≤ 2 * r * (x ^ 2 / (4 * (2 * r ^ 2)) + 1) := fun r hr => by
+        have : 2 * r * (x ^ 2 / (4 * (2 * r ^ 2)) + 1) - x = ((x - 2 * r) ^ 2 + 4 * r ^ 2) / (4 * r) := by
+          field_simp
+          ring
+        have h4 : 0 ≤ ((x - 2 * r) ^ 2 + 4 * r ^ 2) / (4 * r) := by positivity
+        linarith
+      have := key √s r0
+      rwa [r2] at this
     have e4 := mul_le_mul_of_nonneg_left e1 (by positivity : 0 ≤ 2 * √s)
     nlinarith
   have h3 : Gs s v * Real.exp (x ^ 2 / (4 * (2 * s))) = Gs (2 * s) v := by
@@ -89,22 +90,22 @@ theorem gs_ratio {s : ℝ} (hs : 0 < s) : ∫ v, Gs s v * ‖v‖ ∂μ = √s *
   ring
 
 /-- 窓の Lipschitz 定数つきの形（定義） -/
-structure WL (μ : Measure E) (g : E → ℝ) (Cw : ℝ) : Prop extends Wd μ g where
+structure WL (μ : Measure E) (g : E → ℝ) (Cw : ℝ) extends Wd μ g : Prop where
   Cw0 : 0 ≤ Cw
   om : ∀ a : E, |(∫ u, g (u + a) * g u ∂μ) - 1| ≤ Cw * ‖a‖
 
 /-- 定理（中・主）：窓の存在 -/
 theorem wd_exists (μ : Measure E) [μ.IsAddHaarMeasure] : ∃ (g : E → ℝ) (Cw : ℝ), WL μ g Cw := by
-  set g0 : E → ℝ := fun u => max 0 (1 - ‖u‖) with hg0
-  have c0 : Continuous g0 := continuous_const.max (continuous_const.sub continuous_norm)
-  have s0 : ∀ u, 1 < ‖u‖ → g0 u = 0 := fun u hu => max_eq_left (by linarith)
+  set g0 : E → ℝ := fun u => max (1 - ‖u‖) 0 with hg0
+  have c0 : Continuous g0 := (continuous_const.sub continuous_norm).max continuous_const
+  have s0 : ∀ u, 1 < ‖u‖ → g0 u = 0 := fun u hu => max_eq_right (by linarith)
   have cs : HasCompactSupport g0 := HasCompactSupport.intro (isCompact_closedBall (0 : E) 1) fun u hu => s0 u (by rw [mem_closedBall_zero_iff] at hu; exact not_le.1 hu)
-  have n0 : ∀ u, 0 ≤ g0 u := fun u => le_max_left _ _
+  have n0 : ∀ u, 0 ≤ g0 u := fun u => le_max_right _ _
   have i2 : Integrable (fun u => g0 u ^ 2) μ := (c0.pow 2).integrable_of_hasCompactSupport (cs.comp_left (g := fun x : ℝ => x ^ 2) (by norm_num))
   have p : 0 < ∫ u, g0 u ^ 2 ∂μ := by
     refine (integral_pos_iff_support_of_nonneg (fun u => sq_nonneg _) i2).2 ?_
     refine lt_of_lt_of_le (measure_ball_pos μ (0 : E) one_pos) (measure_mono fun u hu => ?_)
-    have : 0 < g0 u := lt_max_of_lt_right (by have := mem_ball_zero_iff.1 hu; linarith)
+    have : 0 < g0 u := lt_max_of_lt_left (by have := mem_ball_zero_iff.1 hu; linarith)
     exact (pow_pos this 2).ne'
   set I := ∫ u, g0 u ^ 2 ∂μ
   set k := 1 / √I
@@ -125,7 +126,7 @@ theorem wd_exists (μ : Measure E) [μ.IsAddHaarMeasure] : ∃ (g : E → ℝ) (
     rw [show 1 - ‖u + a‖ - (1 - ‖u‖) = ‖u‖ - ‖u + a‖ by ring, abs_sub_comm]
     refine (abs_norm_sub_norm_le _ _).trans (le_of_eq ?_)
     rw [add_sub_cancel_left]
-  rw [← wd.one, ← integral_sub (wd.corr a).1 wd.i2]
+  rw [← wd.one, ← integral_sub (wd.corr a).1 wd.i2, ← Real.norm_eq_abs]
   refine (norm_integral_le_of_norm_le (i1.const_mul (k * ‖a‖)) (Filter.Eventually.of_forall fun u => ?_)).trans (le_of_eq ?_)
   · rw [show k * g0 (u + a) * (k * g0 u) - (k * g0 u) ^ 2 = (k * g0 (u + a) - k * g0 u) * (k * g0 u) by ring, norm_mul, Real.norm_eq_abs, Real.norm_of_nonneg (wd.nn u)]
     exact mul_le_mul_of_nonneg_right (lip u) (wd.nn u)
@@ -181,7 +182,7 @@ theorem smear_est (hg : WL μ g Cw) (hb : Sb b M L Y) (hF : Cc F) (hε : 0 < ε)
     refine this.trans (le_of_eq ?_)
     ring
   · rw [integral_add ((GsN_int hε).const_mul c1) (iG.const_mul c2), integral_mul_left, integral_mul_left, gs_ratio hε]
-    show c1 * (√ε * R1 μ * Zs μ ε) + c2 * Zs μ ε ≤ _
+    show 2 * mb μ Y * L * NF μ F * (√ε * R1 μ * Zs μ ε) + c2 * Zs μ ε ≤ _
     have z0 := (Zs_pos (μ := μ) hε).le
     have k : c2 ≤ mb μ Y * (L * (1 + Y) + M * (Cw * Y)) * √ε * NF μ F := by
       have q1 : ε * Y ≤ √ε * Y := mul_le_mul_of_nonneg_right eε hb.Y0

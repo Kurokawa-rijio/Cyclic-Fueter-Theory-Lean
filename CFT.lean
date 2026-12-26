@@ -122,7 +122,9 @@ import CFT.Foundations.HeadlineAssemblyI234
 import CFT.Foundations.HeadlineAssemblySeamCylinderQuantum
 import CFT.Foundations.HeadlineAssemblyYangMillsMassBackreaction
 import CFT.Foundations.HilbertSchmidtOp
+import CFT.Foundations.HusimiDensity
 import CFT.Foundations.HusimiDiff
+import CFT.Foundations.HusimiFubini
 import CFT.Foundations.HusimiGauss
 import CFT.Foundations.HusimiKernel
 import CFT.Foundations.HusimiSmear
@@ -179,6 +181,7 @@ import CFT.Foundations.SphereRelative
 import CFT.Foundations.SquareFubini
 import CFT.Foundations.TrigFunctionField
 import CFT.Foundations.UniformExpansion
+import CFT.Foundations.VagueComplex
 import CFT.Foundations.VagueLimit
 import CFT.Foundations.VariationMethod
 import CFT.Foundations.VariationalFundamentalLemma
