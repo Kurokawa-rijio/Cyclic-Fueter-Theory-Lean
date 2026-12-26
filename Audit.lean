@@ -385,6 +385,7 @@ import CFT.Quantum.EllipsoidCross
 import CFT.Quantum.EllipsoidDiracOperator
 import CFT.Quantum.EllipsoidEnergy
 import CFT.Quantum.EllipsoidEnergyIntegral
+import CFT.Quantum.EllipsoidForm
 import CFT.Quantum.EllipsoidGaussEquation
 import CFT.Quantum.EllipsoidMasslessModes
 import CFT.Quantum.EllipsoidMoments
@@ -7253,6 +7254,18 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.EllipsoidSphere.int_c2
 #print axioms CFT.EllipsoidSphere.Phi_sm
 #print axioms CFT.EllipsoidSphere.int_Phi
+#print axioms CFT.EllipsoidSphere.wi_sm
+#print axioms CFT.EllipsoidSphere.Bt_apply
+#print axioms CFT.EllipsoidSphere.Kt_apply
+#print axioms CFT.EllipsoidSphere.w_wi
+#print axioms CFT.EllipsoidSphere.wi_w
+#print axioms CFT.EllipsoidSphere.Bt_K
+#print axioms CFT.EllipsoidSphere.Bt_comm
+#print axioms CFT.EllipsoidSphere.Kt_symm
+#print axioms CFT.EllipsoidSphere.Bt_nonneg
+#print axioms CFT.EllipsoidSphere.Kt_dirac
+#print axioms CFT.EllipsoidSphere.Kt_norm
+#print axioms CFT.EllipsoidSphere.decomp
 #print axioms CFT.EllipsoidDirac.nu_fderiv
 #print axioms CFT.EllipsoidDirac.covT_torsion
 #print axioms CFT.EllipsoidDirac.covT_metric

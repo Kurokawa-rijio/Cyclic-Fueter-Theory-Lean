@@ -382,6 +382,7 @@ import CFT.Quantum.EllipsoidCross
 import CFT.Quantum.EllipsoidDiracOperator
 import CFT.Quantum.EllipsoidEnergy
 import CFT.Quantum.EllipsoidEnergyIntegral
+import CFT.Quantum.EllipsoidForm
 import CFT.Quantum.EllipsoidGaussEquation
 import CFT.Quantum.EllipsoidMasslessModes
 import CFT.Quantum.EllipsoidMoments

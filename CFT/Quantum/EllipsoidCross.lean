@@ -23,8 +23,8 @@ theorem ex_neg {f : SV N S} (h : ∀ w, f.at' (-w) = f.at' w) (x : Eu N) : ex f.
     rw [dif_neg hx, dif_neg (neg_ne_zero.mpr hx), ← h]
     congr 1
     ext1
-    show ‖-x‖⁻¹ • -x = -(‖x‖⁻¹ • x)
-    rw [norm_neg, smul_neg]
+    show -(‖-x‖⁻¹ • -x) = ‖x‖⁻¹ • x
+    rw [norm_neg, smul_neg, neg_neg]
 
 theorem ex_zero (f : SV N S) : ex f.at' 0 = 0 := dif_pos rfl
 
