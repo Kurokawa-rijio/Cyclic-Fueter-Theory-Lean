@@ -125,18 +125,19 @@ theorem codazzi_general_solution (l : Fin 3 → ℝ) (h01 : l 0 ≠ l 1) (h02 : 
       have f0 := congrFun (congrFun (congrFun hG 0) 2) 2
       have f1 := congrFun (congrFun (congrFun hG 1) 2) 2
       have f2 := congrFun (congrFun (congrFun hG 1) 2) 1
-      have f3 := congrFun (congrFun (congrFun hG 0) 1) 2
+      have f3 : G 0 1 2 = f 3 * (l 0 - l 2) * (l 1 - l 2) := congrFun (congrFun (congrFun hG 0) 1) 2
       rw [ha] at f0
       rw [hb] at f1
       rw [hg] at f2
       rw [he] at f3
-      simp [genG, gen01, gen02, gen12] at f0 f1 f2 f3
+      simp [genG, gen01, gen02, gen12] at f0 f1 f2
       funext i
       fin_cases i
       · exact (f0.resolve_right n01).symm
       · exact (f1.resolve_right n01).symm
       · exact (f2.resolve_right n02).symm
-      · exact (mul_right_cancel₀ (mul_ne_zero n02 n12) (by linear_combination f3)).symm
+      · exact (mul_right_cancel₀ (mul_ne_zero n02 n12)
+          (show e * ((l 0 - l 2) * (l 1 - l 2)) = f 3 * ((l 0 - l 2) * (l 1 - l 2)) by linear_combination f3)).symm
   · rintro ⟨f, ⟨rfl, rfl⟩, -⟩
     exact gen_solves l f
 
