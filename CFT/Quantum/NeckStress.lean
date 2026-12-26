@@ -263,7 +263,7 @@ theorem edge1 {σ : ℝ} (hσ : 0 < σ) : (∀ m, 0 < m → IntegrableOn (fun s 
   have hb : 0 < σ ^ 2 / 4 := by positivity
   -- s⁻¹ e^{−b/s} ≤ b^{−1/2} s^{−1/2}
   have key : ∀ m s : ℝ, 0 < s → s⁻¹ * wt σ m s ≤ 2 / σ * (s ^ (-(1 / 2) : ℝ) * exp (-(m ^ 2 * s))) := fun m s hs => by
-    have h1 : wt σ m s = exp (-(σ ^ 2 / 4 / s)) * exp (-(m ^ 2 * s)) := by unfold wt; rw [← exp_add, div_div]; congr 1; ring
+    have h1 : wt σ m s = exp (-(σ ^ 2 / 4 / s)) * exp (-(m ^ 2 * s)) := by unfold wt; rw [← exp_add, div_div]; congr 1
     set y := √(σ ^ 2 / 4 / s) with hy
     have hy0 : 0 ≤ y := Real.sqrt_nonneg _
     have hy2 : y ^ 2 = σ ^ 2 / 4 / s := Real.sq_sqrt (by positivity)
@@ -272,7 +272,7 @@ theorem edge1 {σ : ℝ} (hσ : 0 < σ) : (∀ m, 0 < m → IntegrableOn (fun s 
       have := Real.add_one_le_exp (y ^ 2)
       nlinarith [sq_nonneg (y - 1 / 2)]
     have h3 : y = σ / 2 * s ^ (-(1 / 2) : ℝ) := by
-      rw [hy, Real.sqrt_div' _ hs.le, rpow_neg hs.le, ← Real.sqrt_eq_rpow, show σ ^ 2 / 4 = (σ / 2) ^ 2 by ring, Real.sqrt_sq (by positivity)]
+      rw [hy, Real.sqrt_div' _ hs.le, rpow_neg hs.le, ← Real.sqrt_eq_rpow, show σ ^ 2 / 4 = (σ / 2) ^ 2 by ring, Real.sqrt_sq (by positivity), div_eq_mul_inv]
     have h4 : s⁻¹ = s ^ (-(1 / 2) : ℝ) * s ^ (-(1 / 2) : ℝ) := by rw [← rpow_add hs, ← rpow_neg_one]; norm_num
     have h5 : 0 < s ^ (-(1 / 2) : ℝ) := rpow_pos_of_pos hs _
     rw [h1, h4]

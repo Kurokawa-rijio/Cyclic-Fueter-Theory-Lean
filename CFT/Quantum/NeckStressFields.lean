@@ -12,7 +12,7 @@ T^μ_ν = diag(A, A, B, B)、単位 ħ/(16π²ℓ⁴)。σ は AdS₂ の方向�
 
 open Real Filter Topology MeasureTheory Set
 
-namespace CFT.NeckStress
+namespace CFT.NeckStress -- 再
 
 open CFT.NeckModes CFT.CasimirAbel CFT.DiracStressCap
 
