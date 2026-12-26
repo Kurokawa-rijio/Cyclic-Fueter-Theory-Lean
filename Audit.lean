@@ -526,6 +526,7 @@ import CFT.Quantum.MagneticCanonicalWeights
 import CFT.Quantum.MagneticChargeThermo
 import CFT.Quantum.MagneticPhaseSelection
 import CFT.Quantum.MeasureCut
+import CFT.Quantum.MeasureLimit
 import CFT.Quantum.MeasureSymbol
 import CFT.Quantum.MeronAction
 import CFT.Quantum.MeronFields
@@ -1418,6 +1419,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Cartan.C2.T202
 #print axioms CFT.Cartan.C2.T212
 #print axioms CFT.Cartan.C2.bochner
+#print axioms CFT.Cartan.gen_solves
+#print axioms CFT.Cartan.codazzi_general_solution
+#print axioms CFT.Cartan.frame_general
+#print axioms CFT.Cartan.ii4_headline
 #print axioms CFT.Cartan.cfbj_k0
 #print axioms CFT.Cartan.cfbj_k1
 #print axioms CFT.Cartan.cfbj_k2
@@ -5415,6 +5420,11 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Index.VII_4_expansion
 #print axioms CFT.Index.VII_4_local_min
 #print axioms CFT.Index.II_5_headline
+#print axioms CFT.Index.XI_1_headline
+#print axioms CFT.Index.XII_7_headline
+#print axioms CFT.Index.XIII_4_headline
+#print axioms CFT.Index.XV_22_headline
+#print axioms CFT.Index.XV_29_headline
 #print axioms CFT.BridgeQ.bridgeQ_conserved
 #print axioms CFT.BridgeQ.cap_Q_zero
 #print axioms CFT.BridgeQ.neck_Q
@@ -9380,6 +9390,13 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Semiclassical.dens_cut
 #print axioms CFT.Semiclassical.Hm_meas
 #print axioms CFT.Semiclassical.Hm_mass
+#print axioms CFT.Semiclassical.io_open
+#print axioms CFT.Semiclassical.io_range
+#print axioms CFT.Semiclassical.SeqL.small
+#print axioms CFT.Semiclassical.SeqL.mass
+#print axioms CFT.Semiclassical.SeqL.locbdd
+#print axioms CFT.Semiclassical.Hm_int
+#print axioms CFT.Semiclassical.SeqL.near
 #print axioms CFT.Semiclassical.qs_cpt
 #print axioms CFT.Semiclassical.qs_sub
 #print axioms CFT.Semiclassical.qs_zero
@@ -19750,6 +19767,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.OrthLie.ad_move
 #print axioms CFT.OrthLie.ad_isolate
 #print axioms CFT.OrthLie.symmTraceless_lie_irreducible
+#print axioms CFT.OrthLie.pick3
 #print axioms CFT.OrthLie.rect_lie_irreducible
 #print axioms CFT.PatiSalamGeneration.t3Mat_00
 #print axioms CFT.PatiSalamGeneration.t3Mat_01
@@ -20734,10 +20752,6 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.AlphaII.window_cos
 #print axioms CFT.AlphaII.br_lapse_d1
 #print axioms CFT.AlphaII.br_lapse_d2
-#print axioms CFT.Cartan.codazzi_general_solution
-#print axioms CFT.Cartan.frame_general
-#print axioms CFT.Cartan.gen_solves
-#print axioms CFT.Cartan.ii4_headline
 #print axioms CFT.Z38.ell_sq_eq
 #print axioms CFT.Z38.ell_ledger
 #print axioms CFT.Z38.ell_witten
@@ -20801,7 +20815,6 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.IXYM.Fau_diag
 #print axioms CFT.IXYM.ym_first_variation
 #print axioms CFT.IXYM.u1_projection
-#print axioms CFT.OrthLie.pick3
 #print axioms CFT.VII1Assembly.magnetic_ym_thooft_assembly
 #print axioms CFT.XIII3EtaAssembly.xiii3_eta_component_full
 #print axioms CFT.XV5InvariantAssembly.xv5_invariant_regular_cap_neck
