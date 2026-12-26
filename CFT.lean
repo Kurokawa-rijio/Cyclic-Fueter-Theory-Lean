@@ -486,6 +486,7 @@ import CFT.Quantum.HiggsNeckStability
 import CFT.Quantum.HiggsReduction
 import CFT.Quantum.HjWkbSigmaExistence
 import CFT.Quantum.IdempotentRankTrace
+import CFT.Quantum.InitialPacket
 import CFT.Quantum.JTFromReduction
 import CFT.Quantum.JuttnerMaxwell
 import CFT.Quantum.KMSFluctuationDissipation

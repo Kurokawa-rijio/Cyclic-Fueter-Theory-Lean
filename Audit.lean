@@ -489,6 +489,7 @@ import CFT.Quantum.HiggsNeckStability
 import CFT.Quantum.HiggsReduction
 import CFT.Quantum.HjWkbSigmaExistence
 import CFT.Quantum.IdempotentRankTrace
+import CFT.Quantum.InitialPacket
 import CFT.Quantum.JTFromReduction
 import CFT.Quantum.JuttnerMaxwell
 import CFT.Quantum.KMSFluctuationDissipation
@@ -8972,6 +8973,12 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.HjWkbSigma.hj_wkb_wdw_with_sigma_exists
 #print axioms CFT.Quantum.IdempotentRankTrace.finrank_range_eq_trace_of_idempotent
 #print axioms CFT.Quantum.IdempotentRankTrace.rank_eq_trace_of_idempotent
+#print axioms CFT.ModEnergy.W_le
+#print axioms CFT.ModEnergy.dens_le
+#print axioms CFT.ModEnergy.dens_sub
+#print axioms CFT.ModEnergy.Nice.mem
+#print axioms CFT.ModEnergy.Eig.v_int
+#print axioms CFT.ModEnergy.initial_dens
 #print axioms CFT.JT.reduction_identity
 #print axioms CFT.JT.div_total
 #print axioms CFT.JT.magnetic_F2
