@@ -276,3 +276,4 @@ theorem xiii4e_headline (D : Region F E V) {G l : ℝ} (hG : G ≠ 0) (hl : l �
     ring
 
 end CFT.NeckPatch
+

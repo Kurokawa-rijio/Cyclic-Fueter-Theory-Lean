@@ -303,4 +303,3 @@ theorem patch_gauss_bonnet {l : ℝ} (hl : l ≠ 0) :
 end patch
 
 end CFT.NeckPatch
-
