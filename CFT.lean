@@ -159,6 +159,7 @@ import CFT.Foundations.SmoothOnOpenSet
 import CFT.Foundations.SpecialRelativityLaws
 import CFT.Foundations.SphereCalculus
 import CFT.Foundations.SphereDirac
+import CFT.Foundations.SphereGap
 import CFT.Foundations.SphereHyperboloidDuality
 import CFT.Foundations.SphereIntegral
 import CFT.Foundations.SphereOperators
