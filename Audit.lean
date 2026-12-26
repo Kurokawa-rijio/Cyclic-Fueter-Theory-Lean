@@ -8220,6 +8220,14 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.MeronSpectrum.Φ_tmul
 #print axioms CFT.MeronSpectrum.Φ_spin
 #print axioms CFT.MeronSpectrum.Φ_X
+#print axioms CFT.MeronSpectrum.act_add
+#print axioms CFT.MeronSpectrum.Φ_shift
+#print axioms CFT.MeronSpectrum.act_cas
+#print axioms CFT.MeronSpectrum.lift_comm
+#print axioms CFT.MeronSpectrum.Su2.r
+#print axioms CFT.MeronSpectrum.Su2.l
+#print axioms CFT.MeronSpectrum.ad_lT_sq
+#print axioms CFT.MeronSpectrum.vector_spectrum
 #print axioms CFT.Reduction.kext_divergence
 #print axioms CFT.Reduction.ghy_boundary
 #print axioms CFT.Reduction.action_with_ghy

@@ -338,7 +338,7 @@ theorem ad_lTensor_sq (z : V ⊗[ℂ] T3) : ad1.lTensor V (ad1.lTensor V z) + ad
 /-- 補題（易）：(2X + A)² = 2X² + 2(X + A)² − A² を元に作用させたもの -/
 theorem E2_sq (X : Module.End ℂ V) (A : Module.End ℂ W) (z : V ⊗[ℂ] W) : E2 X A (E2 X A z)
     = (2 : ℂ) • X.rTensor W (X.rTensor W z) + (2 : ℂ) • tot X A (tot X A z) - A.lTensor V (A.lTensor V z) := by
-  have h := LinearMap.congr_fun (CFT.F7MeronOneLoop.scalar_casimir_form (X.rTensor W) (A.lTensor V)) z
+  have h := LinearMap.congr_fun (CFT.F7Meron.scalar_casimir_form (X.rTensor W) (A.lTensor V)) z
   simpa only [E2, tot, LinearMap.mul_apply, LinearMap.add_apply, LinearMap.sub_apply, two_end] using h
 
 /-- 定理（重・主）：スカラーのスペクトル。水準 k の空間 ⊗ 随伴表現の上で、L₀ は固有ベクトルの基底をもち、
@@ -417,7 +417,112 @@ theorem Φ_X (X : Module.End ℂ V) (z : V ⊗[ℂ] (T3 ⊗[ℂ] T3)) (d : Fin 3
     induction y with
     | zero => simp
     | add p q hp hq => simp only [tmul_add, map_add, Pi.add_apply, hp, hq]
-    | tmul t s => simp only [LinearMap.rTensor_tmul, Φ_tmul, map_smul]
+    | tmul t s => simp only [LinearMap.rTensor_tmul, Φ_tmul, _root_.map_smul]
+
+/-- 2X の対角行列（定義） -/
+def diag2 {R : Type*} [Ring R] (X : R) : Matrix (Fin 3) (Fin 3) R := !![2 * X, 0, 0; 0, 2 * X, 0; 0, 0, 2 * X]
+
+theorem act_add {N : Type*} [AddCommGroup N] [Module ℂ N] (M P : Matrix (Fin 3) (Fin 3) (Module.End ℂ N)) (f : Fin 3 → N) :
+    act (M + P) f = act M f + act P f := by
+  funext d
+  simp only [act_apply, Matrix.add_apply, LinearMap.add_apply, Pi.add_apply]
+  abel
+
+/-- 補題（中）：2X_a + K_a の Φ での姿 -/
+theorem Φ_shift (X : Module.End ℂ V) (a : Fin 3) (z : V ⊗[ℂ] (T3 ⊗[ℂ] T3)) :
+    act (diag2 (X.rTensor T3) + spinK (ad1.lTensor V) (ad2.lTensor V) (ad3.lTensor V) a) (Φ V z)
+      = Φ V ((2 * X.rTensor (T3 ⊗[ℂ] T3)
+        + (tot ((![ad1, ad2, ad3] : Fin 3 → Module.End ℂ T3) a) ((![ad1, ad2, ad3] : Fin 3 → Module.End ℂ T3) a)).lTensor V) z) := by
+  rw [act_add, Φ_spin, LinearMap.add_apply, map_add, LinearMap.mul_apply, two_end, _root_.map_smul]
+  congr 1
+  funext d
+  rw [Pi.smul_apply, Φ_X, act_apply]
+  fin_cases d <;> simp [diag2, two_end]
+
+/-- 補題（中）：カシミールの形の作用 -/
+theorem act_cas {N : Type*} [AddCommGroup N] [Module ℂ N] (x1 x2 x3 a1 a2 a3 : Module.End ℂ N) (f : Fin 3 → N) :
+    act (casForm x1 x2 x3 a1 a2 a3) f
+      = -(act (diag2 x1 + spinK a1 a2 a3 0) (act (diag2 x1 + spinK a1 a2 a3 0) f)) - act (diag2 x2 + spinK a1 a2 a3 1) (act (diag2 x2 + spinK a1 a2 a3 1) f)
+        - act (diag2 x3 + spinK a1 a2 a3 2) (act (diag2 x3 + spinK a1 a2 a3 2) f) - act (spinK a1 a2 a3 0) (act (spinK a1 a2 a3 0) f)
+        - act (spinK a1 a2 a3 1) (act (spinK a1 a2 a3 1) f) - act (spinK a1 a2 a3 2) (act (spinK a1 a2 a3 2) f) - (8 : ℂ) • f := by
+  have h8 : ∀ w : N, (-8 : Module.End ℂ N) w = -((8 : ℂ) • w) := fun w => by
+    rw [show (-8 : Module.End ℂ N) = algebraMap ℂ (Module.End ℂ N) (-8) by simp [map_ofNat], Module.algebraMap_end_apply, neg_smul]
+  have hd : ∀ d, ((!![-8, 0, 0; 0, -8, 0; 0, 0, -8] : Matrix (Fin 3) (Fin 3) (Module.End ℂ N)) d 0) (f 0)
+      + ((!![-8, 0, 0; 0, -8, 0; 0, 0, -8] : Matrix (Fin 3) (Fin 3) (Module.End ℂ N)) d 1) (f 1)
+      + ((!![-8, 0, 0; 0, -8, 0; 0, 0, -8] : Matrix (Fin 3) (Fin 3) (Module.End ℂ N)) d 2) (f 2) = -((8 : ℂ) • f d) := fun d => by
+    fin_cases d <;> simp [h8]
+  simp only [act_sq]
+  funext d
+  have k := hd d
+  simp only [act_apply, casForm, LinearMap.add_apply, LinearMap.sub_apply, LinearMap.neg_apply, Pi.sub_apply, Pi.neg_apply, Pi.smul_apply]
+  rw [sub_eq_add_neg _ ((8 : ℂ) • f d), ← k]
+  simp only [diag2]
+  abel
+
+theorem lift_comm (A : Module.End ℂ V) (B : Module.End ℂ W) : A.rTensor W * B.lTensor V = B.lTensor V * A.rTensor W :=
+  TensorProduct.ext' fun v w => by simp
+
+theorem Su2.r (H : Su2 X1 X2 X3) : Su2 (X1.rTensor W) (X2.rTensor W) (X3.rTensor W) := by
+  have h : ∀ A B C : Module.End ℂ V, A * B - B * A = 2 * C → A.rTensor W * B.rTensor W - B.rTensor W * A.rTensor W = 2 * C.rTensor W := fun A B C e =>
+    TensorProduct.ext' fun v w => by
+      have := LinearMap.congr_fun e v
+      simp only [LinearMap.sub_apply, LinearMap.mul_apply, two_end, LinearMap.rTensor_tmul] at this ⊢
+      rw [← sub_tmul, this, smul_tmul']
+  exact ⟨h _ _ _ H.r12, h _ _ _ H.r23, h _ _ _ H.r31⟩
+
+theorem Su2.l {K1 K2 K3 : Module.End ℂ W} (H : Su2 K1 K2 K3) : Su2 (K1.lTensor V) (K2.lTensor V) (K3.lTensor V) := by
+  have h : ∀ A B C : Module.End ℂ W, A * B - B * A = 2 * C → A.lTensor V * B.lTensor V - B.lTensor V * A.lTensor V = 2 * C.lTensor V := fun A B C e =>
+    TensorProduct.ext' fun v w => by
+      have := LinearMap.congr_fun e w
+      simp only [LinearMap.sub_apply, LinearMap.mul_apply, two_end, LinearMap.lTensor_tmul] at this ⊢
+      rw [← tmul_sub, this, tmul_smul]
+  exact ⟨h _ _ _ H.r12, h _ _ _ H.r23, h _ _ _ H.r31⟩
+
+theorem ad_lT_sq : ad1.lTensor V * ad1.lTensor V + ad2.lTensor V * ad2.lTensor V + ad3.lTensor V * ad3.lTensor V = (-8 : Module.End ℂ (V ⊗[ℂ] T3)) :=
+  LinearMap.ext fun z => by
+    have := ad_lTensor_sq z
+    rw [show (-8 : Module.End ℂ (V ⊗[ℂ] T3)) = algebraMap ℂ (Module.End ℂ (V ⊗[ℂ] T3)) (-8) by simp [map_ofNat], Module.algebraMap_end_apply, ← this]
+    rfl
+
+/-- 二つの随伴表現の合成の重さ（定義）：4, 2, 0 -/
+def bv (q : Fin 3) : ℕ := 2 + 2 - 2 * q
+
+/-- 定理（重・主）：ベクトルのスペクトル。水準 k の空間 ⊗ 随伴表現の 3 成分の上で、L₁ は固有ベクトルの基底をもち、
+    固有値は ½k(k+2) + ½n(n+2) − 2、n = k + b − 2s（b = 4, 2, 0、s ≤ min(k, b)）が n + 1 本ずつ -/
+theorem vector_spectrum (H : Level X1 X2 X3 k) : ∃ B : Basis (Idx k bv) ℂ (Fin 3 → V ⊗[ℂ] T3), ∀ j,
+    L1 X1 X2 X3 (B j) = ((k : ℂ) * (k + 2) / 2 + (wt k bv j : ℂ) * (wt k bv j + 2) / 2 - 2) • B j := by
+  have pr : ∀ q : Fin 3, Prim (hh (tot ad3 ad3)) (ee (tot ad1 ad1) (tot ad2 ad2))
+      (top (ff ad1 ad2) (ff ad1 ad2) (![1, Complex.I, 0] : T3) (![1, Complex.I, 0] : T3) 2 2 q) (bv q) := fun q => by
+    rw [← tot_hh, ← tot_ee]
+    exact top_prim (su2_rep ad_su2) (su2_rep ad_su2) ad_prim ad_prim (by omega) (by omega)
+  have hbv : Function.Injective bv := by decide
+  obtain ⟨B, hB⟩ := total_basis H (tot_su2 ad_su2 ad_su2) hbv pr (by rw [Module.finrank_tensorProduct]; simp [Fin.sum_univ_three, bv])
+  refine ⟨B.map (Φ V), fun j => ?_⟩
+  rw [Basis.map_apply]
+  have hc : (L1mat X1 X2 X3) = casForm (X1.rTensor T3) (X2.rTensor T3) (X3.rTensor T3) (ad1.lTensor V) (ad2.lTensor V) (ad3.lTensor V) := by
+    funext d c
+    exact vector_operator H.su2.r ad_su2.l (lift_comm _ _) (lift_comm _ _) (lift_comm _ _) (lift_comm _ _) (lift_comm _ _) (lift_comm _ _)
+      (lift_comm _ _) (lift_comm _ _) (lift_comm _ _) ad_lT_sq d c
+  have v : ∀ (X : Module.End ℂ V) (K : Module.End ℂ (T3 ⊗[ℂ] T3)) (z : V ⊗[ℂ] (T3 ⊗[ℂ] T3)),
+      (2 * X.rTensor (T3 ⊗[ℂ] T3) + K.lTensor V) ((2 * X.rTensor (T3 ⊗[ℂ] T3) + K.lTensor V) z)
+        = (2 : ℂ) • X.rTensor (T3 ⊗[ℂ] T3) (X.rTensor (T3 ⊗[ℂ] T3) z) + (2 : ℂ) • tot X K (tot X K z) - K.lTensor V (K.lTensor V z) := fun X K z => by
+    have h := LinearMap.congr_fun (CFT.F7Meron.vector_casimir_form (X.rTensor (T3 ⊗[ℂ] T3)) (K.lTensor V)) z
+    rw [LinearMap.add_apply, LinearMap.mul_apply, LinearMap.mul_apply, ← eq_sub_iff_add_eq] at h
+    rw [h]
+    simp only [tot, LinearMap.mul_apply, LinearMap.add_apply, two_end]
+  rw [L1, LinearMap.smul_apply, hc, act_cas]
+  simp only [Φ_shift, Φ_spin, v]
+  have a := rTensor_sq (W := T3 ⊗[ℂ] T3) H (B j)
+  have c := hB j
+  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_two, Matrix.tail_cons]
+  have e : ∀ p1 p2 p3 q1 q2 q3 r1 r2 r3 z : V ⊗[ℂ] (T3 ⊗[ℂ] T3),
+      -(Φ V ((2 : ℂ) • p1 + (2 : ℂ) • q1 - r1)) - Φ V ((2 : ℂ) • p2 + (2 : ℂ) • q2 - r2) - Φ V ((2 : ℂ) • p3 + (2 : ℂ) • q3 - r3)
+        - Φ V r1 - Φ V r2 - Φ V r3 - (8 : ℂ) • Φ V z = Φ V ((-2 : ℂ) • (p1 + p2 + p3) + (-2 : ℂ) • (q1 + q2 + q3) - (8 : ℂ) • z) := fun _ _ _ _ _ _ _ _ _ _ => by
+    simp only [map_add, map_sub, _root_.map_smul]
+    module
+  rw [e, a, c]
+  simp only [map_add, map_sub, _root_.map_smul]
+  module
 
 end total
 
