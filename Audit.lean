@@ -9974,6 +9974,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.WavePacket.Xw1_cont2
 #print axioms CFT.WavePacket.psi1_cont
 #print axioms CFT.WavePacket.psi1_cf
+#print axioms CFT.WavePacket.ck1ph_cont
 #print axioms CFT.WavePacket.psiT_dx
 #print axioms CFT.WavePacket.psiTx_split
 #print axioms CFT.ModEnergy.gR_nonneg

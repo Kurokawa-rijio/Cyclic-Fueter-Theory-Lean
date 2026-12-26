@@ -106,6 +106,14 @@ theorem psi1_cf (hε : 0 < ε) (hR : 0 ≤ R) (S : Eig ε ι) (s : Finset ι) (�
   have := mul_le_mul b1 b2 (norm_nonneg _) (by positivity)
   linarith
 
+section cont'
+attribute [local irreducible] ck1 zc ph
+
+theorem ck1ph_cont (ε r ν x : ℝ) : Continuous fun η : ℝ => ck1 ε (zc r η) x * ph ν η :=
+  (cont1 ε r ν).comp (continuous_const.prod_mk continuous_id : Continuous fun η : ℝ => (x, η))
+
+end cont'
+
 /-- ∂_xΨ（定義） -/
 noncomputable def psiTx (R : ℝ) (S : Eig ε ι) (s : Finset ι) (α β : ι → ℝ) (q : ℝ × ℝ) : ℂ :=
   Nx ε R * ∑ i ∈ s, ci' α β i * ph1 ε (R / 2) (nu ε S.E i) q.1 * S.χ i q.2
@@ -130,9 +138,7 @@ theorem psiTx_split (S : Eig ε ι) (s : Finset ι) (α β : ι → ℝ) (q : �
       push_cast
       ring
     have ii : ∀ i ∈ s, Integrable (fun η => (Nx ε R * ci' α β i * S.χ i q.2) * (ck1 ε (zc (R / 2) η) q.1 * ph (nu ε S.E i) η)) nu0 := fun i _ => by
-      have hc : Continuous fun η => ck1 ε (zc (R / 2) η) q.1 * ph (nu ε S.E i) η :=
-        (cont1 ε (R / 2) (nu ε S.E i)).comp (continuous_const.prod_mk continuous_id : Continuous fun η : ℝ => (q.1, η))
-      exact (continuous_const.mul hc).integrableOn_Ioc
+      exact (continuous_const.mul (ck1ph_cont ε (R / 2) (nu ε S.E i) q.1)).integrableOn_Ioc
     unfold sup
     rw [integral_congr_ae (Eventually.of_forall e1), integral_finset_sum _ ii]
     refine Finset.sum_congr rfl fun i _ => ?_

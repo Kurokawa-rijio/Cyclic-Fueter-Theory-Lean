@@ -60,3 +60,4 @@ theorem obs_diff (hε : 0 < ε) (h1 : ε ≤ 1) (e : ∀ q, Ψ q = Ψ0 q + Ψr q
   rw [integral_add k1 k2, integral_mul_left, integral_mul_left, integral_add iG' iG, integral_add t0.i s0.i]
 
 end CFT.WavePacket
+
