@@ -1277,8 +1277,10 @@ import CFT.Unification.NonemptyV7p
 import CFT.Unification.NonemptyVI6
 import CFT.Unification.NonemptyVII4
 import CFT.Unification.NonemptyYamabeNeckAssembly
+import CFT.Unification.OrthogonalLieIrreducible
 import CFT.Unification.PatiSalamChargeUnique
 import CFT.Unification.PatiSalamEmbeddingNeckBridges
+import CFT.Unification.PatiSalamFiftyFour
 import CFT.Unification.PatiSalamGeneration
 import CFT.Unification.PatiSalamLieEquiv
 import CFT.Unification.PerfectFluidAssembly
@@ -1326,6 +1328,7 @@ import CFT.Unification.WeakGravityWindow
 import CFT.Unification.WgcCasimirDiracBridges
 import CFT.Unification.XI8WgcHeadlineAssembly
 import CFT.Unification.XII4NeckRotationBoostAssembly
+import CFT.Unification.XTenHeadline
 import CFT.Unification.XV12CanonicalMassAssembly
 import CFT.Unification.XV12XV13XV15FunctionBridges
 import CFT.Unification.XV15BirkhoffRNAssembly
@@ -19713,6 +19716,16 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonemptyYamabeNeck.yamabe_nat_degree_classification
 #print axioms CFT.NonemptyYamabeNeck.yamabe_common_coefficient_degeneracy
 #print axioms CFT.NonemptyYamabeNeck.neck_temperature_of_dilaton
+#print axioms CFT.OrthLie.skew_mul
+#print axioms CFT.OrthLie.mul_skew
+#print axioms CFT.OrthLie.skew_trans
+#print axioms CFT.OrthLie.ad_apply
+#print axioms CFT.OrthLie.ad_pairSym
+#print axioms CFT.OrthLie.ad_diagDiff
+#print axioms CFT.OrthLie.ad_move
+#print axioms CFT.OrthLie.ad_isolate
+#print axioms CFT.OrthLie.symmTraceless_lie_irreducible
+#print axioms CFT.OrthLie.rect_lie_irreducible
 #print axioms CFT.PatiSalamGeneration.t3Mat_00
 #print axioms CFT.PatiSalamGeneration.t3Mat_01
 #print axioms CFT.PatiSalamGeneration.t3Mat_10
@@ -19729,6 +19742,27 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PatiSalamEmbeddingNeck.ix15_real_dimension_iff
 #print axioms CFT.PatiSalamEmbeddingNeck.ix15_complex_dimension_classification
 #print axioms CFT.PatiSalamEmbeddingNeck.ix15_neck_dimension_assembly
+#print axioms CFT.OrthLie.g4_add
+#print axioms CFT.OrthLie.g4_smul
+#print axioms CFT.OrthLie.g4_lie
+#print axioms CFT.OrthLie.prod_mem
+#print axioms CFT.OrthLie.z_mem
+#print axioms CFT.OrthLie.g4_l_add
+#print axioms CFT.OrthLie.g4_r_add
+#print axioms CFT.OrthLie.g4_l_smul
+#print axioms CFT.OrthLie.g4_r_smul
+#print axioms CFT.OrthLie.theta_tmul
+#print axioms CFT.OrthLie.theta_equiv
+#print axioms CFT.OrthLie.finrank_su2
+#print axioms CFT.OrthLie.skew4
+#print axioms CFT.OrthLie.sym4_irreducible
+#print axioms CFT.OrthLie.sym6_irreducible
+#print axioms CFT.OrthLie.rect46_irreducible
+#print axioms CFT.OrthLie.theta_bijective
+#print axioms CFT.OrthLie.iotaM_mem
+#print axioms CFT.OrthLie.iota_injective
+#print axioms CFT.OrthLie.su2_bracket
+#print axioms CFT.OrthLie.iota_equiv
 #print axioms CFT.PatiSalamGeneration.J_inl_mem
 #print axioms CFT.PatiSalamGeneration.J_inr_mem
 #print axioms CFT.PatiSalamGeneration.BLgen_mem
@@ -20702,6 +20736,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.XI8WgcHeadline.xi8_wgc_headline_assembly
 #print axioms CFT.XII4NeckAssembly.xii4_spin_only_monopole
 #print axioms CFT.XII4NeckAssembly.xii4_neck_rotation_boost_complete
+#print axioms CFT.OrthLie.psE_action
+#print axioms CFT.OrthLie.x10_headline
 #print axioms CFT.XV12CanonicalMass.xv12_explicit_matter_mass_eq_iff_combination
 #print axioms CFT.XV12CanonicalMass.xv12_constraints_iff_mass_eq_and_momentum
 #print axioms CFT.XV12CanonicalMass.xv12_constraints_iff_mass_eq_and_hamiltonian
