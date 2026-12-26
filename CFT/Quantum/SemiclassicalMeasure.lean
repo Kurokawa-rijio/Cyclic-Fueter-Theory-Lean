@@ -66,7 +66,7 @@ theorem tail (hO : IsOpen O) (hb : Test O b) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (l :
   refine ⟨i1, fun R hR => ?_⟩
   have c1 : ∀ x : ↥O × Vn E, ‖fR μ O b R x‖ ≤ M * mb μ Y := fun x => by
     unfold fR
-    rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (le_max_left _ _)]
+    rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (show 0 ≤ cR (E := E) R x.2 from le_max_left _ _)]
     refine (mul_le_of_le_one_left (norm_nonneg _) (max_le zero_le_one ?_)).trans (bT_bd sb _ _)
     have : 0 ≤ ‖x.2‖ / R := by positivity
     linarith
@@ -99,7 +99,7 @@ theorem limit_measure (h : SeqL μ O ε Ψ) (hO : IsOpen O) {m : (E × E → ℂ
     obtain ⟨B, hB⟩ := h.mass (g := g) hO hg.toWd hL h2
     have oU : IsOpen (Kx O (interior L)) := (isOpen_interior.preimage continuous_subtype_val).prod isOpen_univ
     have s1 : Kx O K ⊆ Kx O (interior L) := fun x hx => ⟨h1 hx.1, hx.2⟩
-    have s2 : Kx O (interior L) ⊆ Kx O L := fun x hx => ⟨interior_subset hx.1, hx.2⟩
+    have s2 : Kx O (interior L) ⊆ Kx O L := fun x hx => ⟨interior_subset (show x.1.1 ∈ interior L from hx.1), hx.2⟩
     exact ⟨B, hB.mono fun k hk => (measure_mono (s1.trans s2)).trans hk.2,
       (measure_mono s1).trans (hν.mass oU (h𝒰 (hB.mono fun k hk => (measure_mono s2).trans hk.2)))⟩
   refine ⟨ν, fun K hK hKO => ?_, fun b hb => ?_⟩
@@ -127,13 +127,12 @@ theorem limit_measure (h : SeqL μ O ε Ψ) (hO : IsOpen O) {m : (E × E → ℂ
 theorem dl_emb : IsClosedEmbedding (dl : Vn E → E →L[ℝ] ℝ) := by
   let l : Vn E →ₗ[ℝ] (E →L[ℝ] ℝ) :=
     { toFun := dl
-      map_add' := fun P P' => by ext v; show inner (P + P') (Te E v) = inner P (Te E v) + inner P' (Te E v); exact inner_add_left _ _ _
-      map_smul' := fun c P => by ext v; show inner (c • P) (Te E v) = c * inner P (Te E v); exact real_inner_smul_left _ _ _ }
+      map_add' := fun P P' => by ext v; simp [dl, inner_add_left]
+      map_smul' := fun c P => by ext v; simp [dl, inner_smul_left] }
   have h : LinearMap.ker l = ⊥ := LinearMap.ker_eq_bot'.2 fun P hP => by
     have h1 : dl P ((Te E).symm P) = 0 := by rw [show dl P = 0 from hP]; rfl
-    have h2 : inner P (Te E ((Te E).symm P)) = (0 : ℝ) := h1
-    rw [ContinuousLinearEquiv.apply_symm_apply] at h2
-    exact inner_self_eq_zero.1 h2
+    simp only [dl, ContinuousLinearMap.comp_apply, innerSL_apply, ContinuousLinearEquiv.coe_coe, ContinuousLinearEquiv.apply_symm_apply] at h1
+    exact inner_self_eq_zero.1 h1
   exact LinearMap.isClosedEmbedding_of_injective h
 
 /-- 位相空間 E × E* への写像（定義） -/
@@ -166,6 +165,6 @@ theorem semiclassical_measure (h : SeqL μ O ε Ψ) (hO : IsOpen O) {m : (E × E
   · obtain ⟨i, e⟩ := h2 b hb
     have c : ∀ x : ↥O × Vn E, bT μ b x.1.1 x.2 = hat μ b (js O x).1 (js O x).2 := fun x => bT_hat b _ _
     simp only [c] at i e
-    exact ⟨(me.integrable_map_iff (f := fun p : E × (E →L[ℝ] ℝ) => hat μ b p.1 p.2)).2 i, e.trans (me.integral_map (fun p : E × (E →L[ℝ] ℝ) => hat μ b p.1 p.2)).symm⟩
+    exact ⟨me.integrable_map_iff.2 i, e.trans (me.integral_map (fun p : E × (E →L[ℝ] ℝ) => hat μ b p.1 p.2)).symm⟩
 
 end CFT.Semiclassical
