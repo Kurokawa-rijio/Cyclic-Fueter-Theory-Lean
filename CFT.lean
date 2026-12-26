@@ -160,6 +160,7 @@ import CFT.Foundations.SpecialRelativityLaws
 import CFT.Foundations.SphereCalculus
 import CFT.Foundations.SphereHyperboloidDuality
 import CFT.Foundations.SphereIntegral
+import CFT.Foundations.SphereOperators
 import CFT.Foundations.TrigFunctionField
 import CFT.Foundations.VariationMethod
 import CFT.Foundations.VariationalFundamentalLemma

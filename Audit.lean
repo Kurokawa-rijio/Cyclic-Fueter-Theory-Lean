@@ -163,6 +163,7 @@ import CFT.Foundations.SpecialRelativityLaws
 import CFT.Foundations.SphereCalculus
 import CFT.Foundations.SphereHyperboloidDuality
 import CFT.Foundations.SphereIntegral
+import CFT.Foundations.SphereOperators
 import CFT.Foundations.TrigFunctionField
 import CFT.Foundations.VariationMethod
 import CFT.Foundations.VariationalFundamentalLemma
@@ -3563,6 +3564,43 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SphereCalc.int_d_aux
 #print axioms CFT.SphereCalc.vol0_pos
 #print axioms CFT.SphereCalc.int_d
+#print axioms CFT.SphereCalc.Sm.congr
+#print axioms CFT.SphereCalc.d_congr
+#print axioms CFT.SphereCalc.ex_apply
+#print axioms CFT.SphereCalc.ex_of
+#print axioms CFT.SphereCalc.SV.sm
+#print axioms CFT.SphereCalc.SV.ext'
+#print axioms CFT.SphereCalc.SV.ex_mk
+#print axioms CFT.SphereCalc.SV.mulF_at
+#print axioms CFT.SphereCalc.SV.U_at
+#print axioms CFT.SphereCalc.SV.A_at
+#print axioms CFT.SphereCalc.SV.D_at
+#print axioms CFT.SphereCalc.SV.D_mk
+#print axioms CFT.SphereCalc.SV.D_co
+#print axioms CFT.SphereCalc.SV.D_mulF
+#print axioms CFT.SphereCalc.SV.D_U
+#print axioms CFT.SphereCalc.SV.D_A
+#print axioms CFT.SphereCalc.SV.U_A
+#print axioms CFT.SphereCalc.SV.U_U
+#print axioms CFT.SphereCalc.SV.A_A
+#print axioms CFT.SphereCalc.SV.A_co
+#print axioms CFT.SphereCalc.SV.sum_U_U
+#print axioms CFT.SphereCalc.SV.sum_U_D
+#print axioms CFT.SphereCalc.SV.D_D
+#print axioms CFT.SphereCalc.SV.ip_sm
+#print axioms CFT.SphereCalc.SV.ip_int
+#print axioms CFT.SphereCalc.SV.ip_comm
+#print axioms CFT.SphereCalc.SV.ip_add
+#print axioms CFT.SphereCalc.SV.ip_smul
+#print axioms CFT.SphereCalc.SV.ip_nonneg
+#print axioms CFT.SphereCalc.SV.ip_mulF
+#print axioms CFT.SphereCalc.SV.ip_U
+#print axioms CFT.SphereCalc.SV.ip_A
+#print axioms CFT.SphereCalc.SV.ip_D
+#print axioms CFT.SphereCalc.SV.Rot_apply
+#print axioms CFT.SphereCalc.SV.ip_sub
+#print axioms CFT.SphereCalc.SV.ip_sub_right
+#print axioms CFT.SphereCalc.SV.ip_Rot
 #print axioms CFT.TrigField.phi_fst
 #print axioms CFT.TrigField.phi_snd
 #print axioms CFT.TrigField.phi_unit
