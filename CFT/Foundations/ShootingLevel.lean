@@ -2,7 +2,8 @@
   狙い撃ち法：パラメータ κ をもつ 2 階の方程式 v″ = p(κ, x)v、v(0) = 1、v′(0) = 0 の、減衰する解の存在。
 
   κ = k0 で解が x ≥ 0 の全体で 0 以上、κ = k1 で解がどこかで負になるなら、途中の κ で、解は x ≥ 0 で正、
-  遠方で v′ ≤ −v をみたす（`shooting`）。固有値が κ に連続であることは使わない。
+  遠方で v′ ≤ −v をみたす（`shooting`）。仮定：p は x に連続で、x の有界な区間の上で κ について一様に Lipschitz、x ≥ X で p ≥ 1。
+  固有値が κ に連続であることは使わない。
 -/
 import CFT.Foundations.LinearOdeGlobal
 
@@ -140,7 +141,8 @@ theorem pos_of_nonneg {q v w : ℝ → ℝ} (hq : Continuous q) (hs : IsSol q v 
   rw [v0, w0, a2, b2, ← hz, wz] at k
   norm_num at k
 
-/-- 狙い撃ち法（定理・重） -/
+/-- 狙い撃ち法（定理・重）。仮定：p は x に連続、[0, R] の上で κ について一様に Lipschitz、x ≥ X で p ≥ 1、κ = k0 の解は 0 以上、
+    κ = k1 の解は負になる -/
 theorem shooting {p : ℝ → ℝ → ℝ} {k0 k1 X : ℝ} (hk : k0 ≤ k1) (hX : 0 ≤ X) (hc : ∀ k, Continuous (p k))
     (hL : ∀ R : ℝ, ∃ C : ℝ, 0 ≤ C ∧ ∀ k ∈ Icc k0 k1, ∀ k' ∈ Icc k0 k1, ∀ x ∈ Icc 0 R, |p k x - p k' x| ≤ C * |k - k'|)
     (hp : ∀ k ∈ Icc k0 k1, ∀ x, X ≤ x → 1 ≤ p k x)

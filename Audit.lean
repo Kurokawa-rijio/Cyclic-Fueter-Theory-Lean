@@ -9780,6 +9780,9 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NullSplit.expan_deriv
 #print axioms CFT.NullSplit.focus_affine
 #print axioms CFT.NullSplit.ix31_focusing
+#print axioms CFT.NullSplit.ix31_diverge
+#print axioms CFT.NullSplit.ric_uu_nonneg
+#print axioms CFT.NullSplit.ix31_nec
 #print axioms CFT.NullSplit.ymT_uu_pos
 #print axioms CFT.NullSplit.ix31_eym
 #print axioms CFT.NullSplit.flat_cone_sharp
