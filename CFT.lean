@@ -13,8 +13,13 @@ import CFT.Cartan.CoefSplitRow6
 import CFT.Cartan.FirstStageSolution
 import CFT.Cartan.MovingFrame
 import CFT.Cartan.RankLowerSemicontinuity
+import CFT.Cartan.SecondStageBochnerSign
 import CFT.Cartan.SecondStageCompatibility
 import CFT.Cartan.SecondStageJet
+import CFT.Cartan.SecondStageJetFrame
+import CFT.Cartan.SecondStageJetTorsionA
+import CFT.Cartan.SecondStageJetTorsionB
+import CFT.Cartan.SecondStageJetTorsionC
 import CFT.Cartan.SecondStageRank12
 import CFT.Cartan.SecondStageRank12Near
 import CFT.Cartan.SecondStageRank12NearBridge
