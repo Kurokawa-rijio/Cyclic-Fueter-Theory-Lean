@@ -6,6 +6,7 @@
   * `c2_not_nonneg`：C2 枠では、どの点でも Ricci の固有値の少なくとも一つは負。
 -/
 import CFT.Cartan.SecondStageJet
+import CFT.Cartan.BjVanishesOnC2
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 namespace CFT.Cartan.Jet

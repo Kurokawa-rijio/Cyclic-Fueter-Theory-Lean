@@ -9,7 +9,9 @@
   * `DX P d e k v`：X P k v の、方向 (d, e) の微分。`GB`・`dGB`：B の勾配と、その方向微分。
   * `Rw P E k m`：e_k(e_m B) を (λ, α, β, γ, η, f, E) で書いた式。E k j = e_k f_j。
 -/
-import CFT.Cartan.BjVanishesOnC2
+import CFT.Cartan.SecondStageCompatibility
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.BigOperators.Fin
 
 namespace CFT.Cartan.Jet
 
