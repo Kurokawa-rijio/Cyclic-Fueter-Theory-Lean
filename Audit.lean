@@ -135,6 +135,7 @@ import CFT.Foundations.NullFieldNilpotent
 import CFT.Foundations.OctonionAlgebra
 import CFT.Foundations.OdeWellPosedness
 import CFT.Foundations.OneThingTwoFaces
+import CFT.Foundations.PacketSuperposition
 import CFT.Foundations.PeriodicIntegrationByParts
 import CFT.Foundations.PerturbationGeneralLevels
 import CFT.Foundations.Q4BlochSphere
@@ -3151,6 +3152,15 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.OdeWellPosedness.exists_local_solution_secondOrder
 #print axioms CFT.OdeWellPosedness.wave_uniqueness_and_continuous_dependence
 #print axioms CFT.TwoFaces.two_faces
+#print axioms CFT.Superpose.cs_real
+#print axioms CFT.Superpose.cs
+#print axioms CFT.Superpose.Fam.sec
+#print axioms CFT.Superpose.Fam.secT
+#print axioms CFT.Superpose.sup_meas
+#print axioms CFT.Superpose.sup_le
+#print axioms CFT.Superpose.prod_int
+#print axioms CFT.Superpose.inner_sup
+#print axioms CFT.Superpose.superpose
 #print axioms CFT.PeriodicIBP.integral_deriv_mul_periodic
 #print axioms CFT.PeriodicIBP.integral_secondDeriv_symm_dirichlet
 #print axioms CFT.RS.rs_first
