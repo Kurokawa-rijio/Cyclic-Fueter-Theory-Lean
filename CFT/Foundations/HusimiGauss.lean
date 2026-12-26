@@ -96,16 +96,16 @@ structure WL (μ : Measure E) (g : E → ℝ) (Cw : ℝ) extends Wd μ g : Prop 
 
 /-- 定理（中・主）：窓の存在 -/
 theorem wd_exists (μ : Measure E) [μ.IsAddHaarMeasure] : ∃ (g : E → ℝ) (Cw : ℝ), WL μ g Cw := by
-  set g0 : E → ℝ := fun u => max 0 (1 - ‖u‖) with hg0
-  have c0 : Continuous g0 := continuous_const.max (continuous_const.sub continuous_norm)
-  have s0 : ∀ u, 1 < ‖u‖ → g0 u = 0 := fun u hu => max_eq_left (by linarith)
+  set g0 : E → ℝ := fun u => max (1 - ‖u‖) 0 with hg0
+  have c0 : Continuous g0 := (continuous_const.sub continuous_norm).max continuous_const
+  have s0 : ∀ u, 1 < ‖u‖ → g0 u = 0 := fun u hu => max_eq_right (by linarith)
   have cs : HasCompactSupport g0 := HasCompactSupport.intro (isCompact_closedBall (0 : E) 1) fun u hu => s0 u (by rw [mem_closedBall_zero_iff] at hu; exact not_le.1 hu)
-  have n0 : ∀ u, 0 ≤ g0 u := fun u => le_max_left _ _
+  have n0 : ∀ u, 0 ≤ g0 u := fun u => le_max_right _ _
   have i2 : Integrable (fun u => g0 u ^ 2) μ := (c0.pow 2).integrable_of_hasCompactSupport (cs.comp_left (g := fun x : ℝ => x ^ 2) (by norm_num))
   have p : 0 < ∫ u, g0 u ^ 2 ∂μ := by
     refine (integral_pos_iff_support_of_nonneg (fun u => sq_nonneg _) i2).2 ?_
     refine lt_of_lt_of_le (measure_ball_pos μ (0 : E) one_pos) (measure_mono fun u hu => ?_)
-    have : 0 < g0 u := lt_max_of_lt_right (by have := mem_ball_zero_iff.1 hu; linarith)
+    have : 0 < g0 u := lt_max_of_lt_left (by have := mem_ball_zero_iff.1 hu; linarith)
     exact (pow_pos this 2).ne'
   set I := ∫ u, g0 u ^ 2 ∂μ
   set k := 1 / √I
@@ -126,7 +126,7 @@ theorem wd_exists (μ : Measure E) [μ.IsAddHaarMeasure] : ∃ (g : E → ℝ) (
     rw [show 1 - ‖u + a‖ - (1 - ‖u‖) = ‖u‖ - ‖u + a‖ by ring, abs_sub_comm]
     refine (abs_norm_sub_norm_le _ _).trans (le_of_eq ?_)
     rw [add_sub_cancel_left]
-  rw [← wd.one, ← integral_sub (wd.corr a).1 wd.i2]
+  rw [← wd.one, ← integral_sub (wd.corr a).1 wd.i2, ← Real.norm_eq_abs]
   refine (norm_integral_le_of_norm_le (i1.const_mul (k * ‖a‖)) (Filter.Eventually.of_forall fun u => ?_)).trans (le_of_eq ?_)
   · rw [show k * g0 (u + a) * (k * g0 u) - (k * g0 u) ^ 2 = (k * g0 (u + a) - k * g0 u) * (k * g0 u) by ring, norm_mul, Real.norm_eq_abs, Real.norm_of_nonneg (wd.nn u)]
     exact mul_le_mul_of_nonneg_right (lip u) (wd.nn u)

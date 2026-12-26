@@ -126,6 +126,7 @@ import CFT.Foundations.HeadlineAssemblySeamCylinderQuantum
 import CFT.Foundations.HeadlineAssemblyYangMillsMassBackreaction
 import CFT.Foundations.HilbertSchmidtOp
 import CFT.Foundations.HusimiDiff
+import CFT.Foundations.HusimiFubini
 import CFT.Foundations.HusimiGauss
 import CFT.Foundations.HusimiKernel
 import CFT.Foundations.HusimiSmear
@@ -3139,6 +3140,12 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Husimi.Wy_zero
 #print axioms CFT.Husimi.Wy_iy
 #print axioms CFT.Husimi.J_zero
+#print axioms CFT.Husimi.bd_exists
+#print axioms CFT.Husimi.Cc.i1
+#print axioms CFT.Husimi.T3_cont
+#print axioms CFT.Husimi.T3_bd
+#print axioms CFT.Husimi.qz_int
+#print axioms CFT.Husimi.qy_int
 #print axioms CFT.Husimi.Gs_cont
 #print axioms CFT.Husimi.Gs_pos
 #print axioms CFT.Husimi.Gs_scale
