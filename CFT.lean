@@ -340,6 +340,7 @@ import CFT.Quantum.CapStressLocal
 import CFT.Quantum.CasimirAbel
 import CFT.Quantum.ClaimAssemblyXV5To9
 import CFT.Quantum.ClosedUniverseSinglets
+import CFT.Quantum.CoherentKernel
 import CFT.Quantum.ConformalConstraintsOnStrip
 import CFT.Quantum.ConformalDiracBall
 import CFT.Quantum.ConformalDiracFrame
