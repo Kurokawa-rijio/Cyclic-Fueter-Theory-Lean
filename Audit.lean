@@ -566,6 +566,7 @@ import CFT.Quantum.OscillatorSl2
 import CFT.Quantum.PacketCircle
 import CFT.Quantum.PacketEnergy
 import CFT.Quantum.PacketEvolved
+import CFT.Quantum.PacketExpect
 import CFT.Quantum.PacketFamily
 import CFT.Quantum.PacketGauss
 import CFT.Quantum.PacketOperator
@@ -9906,6 +9907,11 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.WavePacket.uw_inner
 #print axioms CFT.WavePacket.uw_norm
 #print axioms CFT.WavePacket.uw_loc
+#print axioms CFT.WavePacket.nu0_univ
+#print axioms CFT.WavePacket.Kf_lap
+#print axioms CFT.WavePacket.inner_kf
+#print axioms CFT.WavePacket.sup_norm
+#print axioms CFT.WavePacket.expect
 #print axioms CFT.WavePacket.ee_pos
 #print axioms CFT.WavePacket.ee_cont
 #print axioms CFT.WavePacket.ee_le
