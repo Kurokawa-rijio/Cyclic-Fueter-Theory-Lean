@@ -524,6 +524,8 @@ import CFT.Quantum.LorentzFrameDirac
 import CFT.Quantum.MagneticCanonicalWeights
 import CFT.Quantum.MagneticChargeThermo
 import CFT.Quantum.MagneticPhaseSelection
+import CFT.Quantum.MeasureCut
+import CFT.Quantum.MeasureSymbol
 import CFT.Quantum.MeronAction
 import CFT.Quantum.MeronFields
 import CFT.Quantum.MeronHeadline
@@ -9369,6 +9371,25 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PhaseSelection.flow_exists
 #print axioms CFT.PhaseSelection.flow_energy
 #print axioms CFT.PhaseSelection.ix33_headline
+#print axioms CFT.Semiclassical.cut
+#print axioms CFT.Semiclassical.cutF_cc
+#print axioms CFT.Semiclassical.cutF_NF
+#print axioms CFT.Semiclassical.ext0_meas
+#print axioms CFT.Semiclassical.cut_eq
+#print axioms CFT.Semiclassical.dens_cut
+#print axioms CFT.Semiclassical.Hm_meas
+#print axioms CFT.Semiclassical.Hm_mass
+#print axioms CFT.Semiclassical.qs_cpt
+#print axioms CFT.Semiclassical.qs_sub
+#print axioms CFT.Semiclassical.qs_zero
+#print axioms CFT.Semiclassical.test_sb
+#print axioms CFT.Semiclassical.dl_cont
+#print axioms CFT.Semiclassical.bT_hat
+#print axioms CFT.Semiclassical.bT_zero
+#print axioms CFT.Semiclassical.bT_cont
+#print axioms CFT.Semiclassical.bT_bd
+#print axioms CFT.Semiclassical.bT_decay
+#print axioms CFT.Semiclassical.wig_Wy
 #print axioms CFT.MeronAction.Fields.br_skewP
 #print axioms CFT.MeronAction.Fields.D1_ibp
 #print axioms CFT.MeronAction.Fields.D2_ibp

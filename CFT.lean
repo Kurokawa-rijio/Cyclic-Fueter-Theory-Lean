@@ -521,6 +521,8 @@ import CFT.Quantum.LorentzFrameDirac
 import CFT.Quantum.MagneticCanonicalWeights
 import CFT.Quantum.MagneticChargeThermo
 import CFT.Quantum.MagneticPhaseSelection
+import CFT.Quantum.MeasureCut
+import CFT.Quantum.MeasureSymbol
 import CFT.Quantum.MeronAction
 import CFT.Quantum.MeronFields
 import CFT.Quantum.MeronHeadline
