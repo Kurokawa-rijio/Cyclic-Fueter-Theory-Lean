@@ -9,6 +9,7 @@
   外部の Gauss–Bonnet の定理や回転数の定理は使わない。
 -/
 import Mathlib.MeasureTheory.Integral.DivergenceTheorem
+import Mathlib.MeasureTheory.Integral.FundThmCalculus
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import Mathlib.Analysis.Complex.Angle
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
