@@ -61,7 +61,7 @@ theorem Fam.mono {g g' : ℝ × ℝ → ℝ} {ψ : ℝ → ℝ × ℝ → ℂ} (
   ⟨h.meas, fun η q => (h.bd η q).trans (hg q), i⟩
 
 /-- 密度の定数（定義） -/
-def Dd1 (L B : ℝ) : ℝ := 2 * L ^ 2 * (4 + Ku B)
+noncomputable def Dd1 (L B : ℝ) : ℝ := 2 * L ^ 2 * (4 + Ku B)
 
 /-- 定理（重・主）：密度 -/
 theorem dens_win (hε : 0 < ε) (h1 : ε ≤ 1) (hR : 0 < R) (h2 : ε ≤ (R / 2) ^ 2) (ho : Orb R B c P) {S : Eig ε ι} {s : Finset ι} {α β : ι → ℝ}
@@ -89,8 +89,11 @@ theorem dens_win (hε : 0 < ε) (h1 : ε ≤ 1) (hR : 0 < R) (h2 : ε ≤ (R / 2
     rw [mo_eq z hR hη]
     simp only [mul_one, one_mul]
     exact k
-  · unfold halfr
-    rw [indicator_of_mem (show q.1 ∈ Ioi (0 : ℝ) from hq), norm_mul, mul_pow, norm_real, Real.norm_eq_abs]
+  · have e : halfr R S s α β q = ‖psir R S s α β q‖ ^ 2 := by
+      unfold halfr
+      rw [indicator_of_mem (show q.1 ∈ Ioi (0 : ℝ) from hq)]
+    show ‖(m q : ℂ) * psir R S s α β q‖ ^ 2 ≤ M ^ 2 * halfr R S s α β q
+    rw [e, norm_mul, mul_pow, norm_real, Real.norm_eq_abs]
     exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (abs_nonneg _) (hm.bd q) 2) (sq_nonneg _)
   · rw [integral_mul_left]
     have k := (exp_inv (by positivity : 0 < R ^ 2 / ε)).2
@@ -100,7 +103,7 @@ theorem dens_win (hε : 0 < ε) (h1 : ε ≤ 1) (hR : 0 < R) (h2 : ε ≤ (R / 2
       _ = _ := by field_simp; ring
 
 /-- 流れの定数（定義） -/
-def Dd2 (R M L B : ℝ) : ℝ := 2 * M ^ 2 * 4 + 4 * R ^ 2 * L ^ 2 * (4 + Ku B)
+noncomputable def Dd2 (R M L B : ℝ) : ℝ := 2 * M ^ 2 * 4 + 4 * R ^ 2 * L ^ 2 * (4 + Ku B)
 
 /-- 定理（重・主）：Klein–Gordon の流れ -/
 theorem cur_win (hε : 0 < ε) (h1 : ε ≤ 1) (hR : 0 < R) (h2 : 2 * ε ≤ (R / 2) ^ 2) (ho : Orb R B c P) {S : Eig ε ι} {s : Finset ι} {α β : ι → ℝ}
@@ -153,4 +156,3 @@ theorem cur_win (hε : 0 < ε) (h1 : ε ≤ 1) (hR : 0 < R) (h2 : 2 * ε ≤ (R 
       _ = _ := by field_simp; ring
 
 end CFT.WavePacket
-
