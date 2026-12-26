@@ -13,7 +13,7 @@ namespace CFT.Coherent
 open Complex
 
 /-- 核 a(ζ; x) = exp((−x²/2 + 2xζ − ζ²)/ε)（定義） -/
-noncomputable def ck (ε : ℝ) (z : ℂ) (x : ℝ) : ℂ := cexp ((-(x : ℂ) ^ 2 / 2 + 2 * x * z - z ^ 2) / ε)
+noncomputable def ck (ε : ℝ) (z : ℂ) (x : ℝ) : ℂ := cexp ((-((x : ℂ) * x) / 2 + 2 * x * z - z * z) / ε)
 
 /-- ∂_xa = ((2ζ − x)/ε)a（定義） -/
 noncomputable def ck1 (ε : ℝ) (z : ℂ) (x : ℝ) : ℂ := (2 * z - x) / ε * ck ε z x
@@ -25,7 +25,7 @@ variable {ε : ℝ}
 
 theorem ck_deriv (hε : ε ≠ 0) (z : ℂ) (x : ℝ) : HasDerivAt (ck ε z) (ck1 ε z x) x := by
   have h0 : HasDerivAt (fun x : ℝ => (x : ℂ)) 1 x := ofRealCLM.hasDerivAt
-  have h := ((((h0.pow 2).neg.div_const 2).add ((h0.const_mul 2).mul_const z)).sub_const (z ^ 2)).div_const (ε : ℂ) |>.cexp
+  have h := ((((h0.mul h0).neg.div_const 2).add ((h0.const_mul 2).mul_const z)).sub_const (z * z)).div_const (ε : ℂ) |>.cexp
   have hε' : (ε : ℂ) ≠ 0 := ofReal_ne_zero.mpr hε
   refine h.congr_deriv ?_
   unfold ck1 ck
@@ -46,7 +46,7 @@ theorem ck1_deriv (hε : ε ≠ 0) (z : ℂ) (x : ℝ) : HasDerivAt (ck1 ε z) (
 /-- ζ についての微分：曲線 ζ(s) に沿って ∂_sa = ((2x − 2ζ)ζ′/ε)a -/
 theorem ck_curve {ζ : ℝ → ℂ} {ζ' : ℂ} {s : ℝ} (h : HasDerivAt ζ ζ' s) (x : ℝ) :
     HasDerivAt (fun s => ck ε (ζ s) x) ((2 * x - 2 * ζ s) * ζ' / ε * ck ε (ζ s) x) s := by
-  have h1 := (((h.const_mul (2 * (x : ℂ))).const_add (-(x : ℂ) ^ 2 / 2)).sub (h.pow 2)).div_const (ε : ℂ) |>.cexp
+  have h1 := (((h.const_mul (2 * (x : ℂ))).const_add (-((x : ℂ) * x) / 2)).sub (h.mul h)).div_const (ε : ℂ) |>.cexp
   refine h1.congr_deriv ?_
   unfold ck
   rw [mul_comm]
