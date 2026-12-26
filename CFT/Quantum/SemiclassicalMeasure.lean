@@ -168,4 +168,3 @@ theorem semiclassical_measure (h : SeqL μ O ε Ψ) (hO : IsOpen O) {m : (E × E
     exact ⟨(me.integrable_map_iff (f := fun p : E × (E →L[ℝ] ℝ) => hat μ b p.1 p.2)).2 i, e.trans (me.integral_map (fun p : E × (E →L[ℝ] ℝ) => hat μ b p.1 p.2)).symm⟩
 
 end CFT.Semiclassical
-

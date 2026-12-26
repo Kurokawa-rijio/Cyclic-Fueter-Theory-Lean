@@ -9430,6 +9430,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Semiclassical.dl_cont
 #print axioms CFT.Semiclassical.bT_hat
 #print axioms CFT.Semiclassical.bT_zero
+#print axioms CFT.Semiclassical.ker_cont
+#print axioms CFT.Semiclassical.par_cont
 #print axioms CFT.Semiclassical.bT_cont
 #print axioms CFT.Semiclassical.bT_bd
 #print axioms CFT.Semiclassical.bT_decay
