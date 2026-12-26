@@ -121,8 +121,10 @@ theorem ell_density (hα : 0 < α) (hβ : 0 < β) {ω : V (n + 1)} {b : Fin n �
         by_cases h : k = l
         · subst h
           rw [if_pos rfl, if_pos rfl]
+          generalize B * (1 + (t - 1) * q) = M
           ring
         · rw [if_neg h, if_neg h]
+          generalize B * (1 + (t - 1) * q) = M
           ring
       simp only [e2]
       rw [sum_add_distrib, sum_ite_eq, if_pos (mem_univ k), ← mul_sum]

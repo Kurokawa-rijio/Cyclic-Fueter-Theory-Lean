@@ -271,9 +271,9 @@ theorem kT_eq {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) : kT Φ s = (∫ t in (0 : 
   have cR : ContinuousOn (fun t => fR Φ (s, t)) (uIcc 0 1) := by
     rw [hu]
     exact (form_cont H).1.comp hl.continuousOn m
-  have h := integral_eq_sub_of_hasDerivAt (fun t ht => bet_deriv H (s := s) (t := t) (m t (by rwa [hu] at ht))) cd.intervalIntegrable
-  rw [← h, ← integral_add cR.intervalIntegrable cd.intervalIntegrable]
-  refine integral_congr fun t _ => ?_
+  have h := intervalIntegral.integral_eq_sub_of_hasDerivAt (fun t ht => bet_deriv H (s := s) (t := t) (m t (by rwa [hu] at ht))) cd.intervalIntegrable
+  rw [← h, ← intervalIntegral.integral_add cR.intervalIntegrable cd.intervalIntegrable]
+  refine intervalIntegral.integral_congr fun t _ => ?_
   show kgd (Φ (s, t)) (dt Φ (s, t)) (dt (dt Φ) (s, t)) = _
   unfold kgd fR
   ring

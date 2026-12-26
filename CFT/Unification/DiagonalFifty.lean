@@ -71,10 +71,14 @@ theorem comb_action (X Y : su 2) (s : ℝ) (T : Matrix (Fin 3) (Fin 3) ℝ) :
     g4 X.1 X.1 * comb s Y.1 T - comb s Y.1 T * g4 X.1 X.1 = comb 0 (⁅X, Y⁆ : su 2).1 (r3 X.1 * T - T * r3 X.1) := by
   obtain ⟨h1, h2, h3⟩ := su2_bracket X.2 Y.2
   show _ = comb 0 (X.1 * Y.1 - Y.1 * X.1) _
+  have r : ∀ i j, (r3 X.1 * T - T * r3 X.1) i j
+      = (r3 X.1 i 0 * T 0 j + r3 X.1 i 1 * T 1 j + r3 X.1 i 2 * T 2 j) - (T i 0 * r3 X.1 0 j + T i 1 * r3 X.1 1 j + T i 2 * r3 X.1 2 j) :=
+    fun i j => by rw [Matrix.sub_apply, Matrix.mul_apply, Matrix.mul_apply, Fin.sum_univ_three, Fin.sum_univ_three]
   unfold comb
+  simp only [r]
   rw [h1, h2, h3]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [g4, r3, Matrix.mul_apply, Fin.sum_univ_four, Fin.sum_univ_three] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [g4, r3, Matrix.mul_apply, Fin.sum_univ_four] <;> ring
 
 /-- 定理（重）：4×4 の対称トレースレス行列は、1 + 3 + 5 の成分でただ一通りに書ける -/
 theorem comb_unique {S : Matrix (Fin 4) (Fin 4) ℝ} (hS : S ∈ symmTracelessSubmodule (Fin 4)) :
