@@ -70,8 +70,7 @@ theorem coef_sq (S : Eig ε ι) (s : Finset ι) (g : ι → ℂ) : ∫ f, ‖∑
 theorem psir_f (hε : 0 < ε) (hR : 0 < R) (h1 : ε ≤ (R / 2) ^ 2) (S : Eig ε ι) (s : Finset ι) (α β : ι → ℝ) (hs : ∑ i ∈ s, (α i ^ 2 + β i ^ 2) ≤ 1)
     {x : ℝ} (hx : 0 ≤ x) :
     ∫ f, ‖psir R S s α β (x, f)‖ ^ 2 ≤ 4 * Nx ε R ^ 2 * (Real.exp (-(x ^ 2 / (2 * ε))) * Real.exp (-((R / 2) ^ 2 / ε))) ^ 2 := by
-  unfold psir
-  rw [coef_sq]
+  refine (le_of_eq (coef_sq S s fun i => (Nx ε R : ℂ) * ci' α β i * -(2 * Real.sin (Real.pi * nu ε S.E i)) * ra ε (R / 2) (nu ε S.E i) x)).trans ?_
   set T := Real.exp (-(x ^ 2 / (2 * ε))) * Real.exp (-((R / 2) ^ 2 / ε))
   have b : ∀ i ∈ s, ‖(Nx ε R : ℂ) * ci' α β i * -(2 * Real.sin (Real.pi * nu ε S.E i)) * ra ε (R / 2) (nu ε S.E i) x‖ ^ 2
       ≤ (α i ^ 2 + β i ^ 2) * (4 * Nx ε R ^ 2 * T ^ 2) := fun i _ => by

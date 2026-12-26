@@ -572,6 +572,7 @@ import CFT.Quantum.PacketPosition
 import CFT.Quantum.PacketRay
 import CFT.Quantum.PacketShift
 import CFT.Quantum.PacketShiftInt
+import CFT.Quantum.PacketSolution
 import CFT.Quantum.PacketSpread
 import CFT.Quantum.PacketState
 import CFT.Quantum.ParityPullback
