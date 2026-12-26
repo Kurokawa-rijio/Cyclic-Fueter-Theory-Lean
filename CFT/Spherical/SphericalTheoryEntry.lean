@@ -55,3 +55,4 @@ theorem spherical_theory_entry :
     @CFT.JunctionClassificationAssembly.junction_classification_assembly⟩
 
 end CFT.Spherical
+

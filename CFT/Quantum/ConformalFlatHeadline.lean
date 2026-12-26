@@ -61,6 +61,7 @@ theorem neck_extremal {l : ℝ} (hl : 0 < l) :
     rw [(areaR_first_mixed _ hC 0 χ a b).2.1, (CFT.NeckIsometry.neckO_partials l 0 χ a b).2.1]
     show -(l * cos χ) / (sin χ * sin χ) * sin χ + l / sin χ * cos χ = 0
     field_simp
+    ring
   have ev : ∀ᶠ χ in 𝓝 (π / 2), (0 : ℝ) = pC (areaR (CFT.NeckIsometry.neckO l)) (0, χ) / CFT.NeckIsometry.neckO l (0, χ) := by
     filter_upwards [Ioo_mem_nhds (show 0 < π / 2 by linarith) (show π / 2 < π by linarith)] with χ hχ
     rw [k χ hχ.1 hχ.2, zero_div]
@@ -106,18 +107,20 @@ theorem cap_extremal {l : ℝ} (hl : 0 < l) :
   have ev : ∀ᶠ χ in 𝓝 (π / 2), (fun q : ℝ × ℝ => cos q.2) (0, χ)
       = pC (areaR fun q : ℝ × ℝ => l * cos q.1) (0, χ) / (fun q : ℝ × ℝ => l * cos q.1) (0, χ) := by
     filter_upwards [Ioo_mem_nhds p1 p2] with χ hχ
-    rw [k χ hχ.1 hχ.2, e0]
-    show cos χ = l * cos χ / l
-    rw [mul_div_cancel_left₀ _ hl.ne']
+    rw [k χ hχ.1 hχ.2]
+    show cos χ = l * cos χ / (l * cos 0)
+    rw [cos_zero, mul_one, mul_div_cancel_left₀ _ hl.ne']
   have st : sin (π / 2) ≠ 0 := by rw [sin_pi_div_two]; exact one_ne_zero
   have hd : ((0, π / 2) : ℝ × ℝ) ∈ CFT.CapLinear.capDom := ⟨⟨by show -(π / 2) < 0; linarith, p1⟩, p1, p2⟩
-  refine ⟨⟨hC, (Real.contDiff_cos.comp contDiff_snd).contDiffOn, p1, p2, st, by rw [e0]; exact hl, fun χ a b => (hP χ a b).1, ev, ?_, ?_⟩, ?_⟩
+  refine ⟨⟨hC, (Real.contDiff_cos.comp contDiff_snd).contDiffOn, p1, p2, st, lt_of_lt_of_eq hl (e0 _).symm, fun χ a b => (hP χ a b).1, ev, ?_, ?_⟩, ?_⟩
   · rw [k _ p1 p2, cos_pi_div_two, mul_zero]
-  · exact (eymFull_iff_eymAt l _ _ hC 0 (π / 2) (π / 2) p1 p2 st (by rw [e0]; exact hl.ne')).1
+  · exact (eymFull_iff_eymAt l _ _ hC 0 (π / 2) (π / 2) p1 p2 st ((e0 _).trans_ne hl.ne')).1
       ((CFT.Residual.cap_solves hl.ne').1.1 (0, π / 2) hd (π / 2) st)
   · unfold rss
     have h := (hasDerivAt_cos (π / 2)).congr_of_eventuallyEq (ev.mono fun _ h => h.symm)
-    rw [h.deriv, e0, sin_pi_div_two]
+    refine (congrArg (· / (l * cos 0)) h.deriv).trans ?_
+    beta_reduce
+    rw [cos_zero, mul_one, sin_pi_div_two]
 
 /-- 見出し XIII.4（組立て定理・重）。(1) 静的な解は首だけ、(2) 極値球面では r = ℓ で r″ ∈ {0, −1/ℓ}、(3) 族で r″ が連続なら変わらない、
     (4) 帽子と首は仮定をみたし値が違うので、一つの Ω のまま、r″ が連続な族で帽子の球面を首の球面へ移すことはできない -/

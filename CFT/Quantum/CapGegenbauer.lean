@@ -241,7 +241,7 @@ theorem phi_complete {f : ℝ → ℝ} (hf : ContinuousOn f (Icc 0 π)) (h : ∀
       rw [h3]
       nlinarith [sq_nonneg (sin χ), mul_nonneg hM0 hε.le]
     have hi := integral_mono_on hpi.le ((csq.sub ((cs.mul (p.continuous.comp continuous_cos).continuousOn))).intervalIntegrable_of_Icc hpi.le)
-      (intervalIntegrable_const (c := ε * M)) b
+      ((continuous_const (y := ε * M)).intervalIntegrable 0 π) b
     refine hi.trans (le_of_eq ?_)
     rw [integral_const, sub_zero, smul_eq_mul]
     ring
