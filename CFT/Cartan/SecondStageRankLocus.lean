@@ -30,8 +30,29 @@ def M4 (P Q R a b c d : K) : Matrix (Fin 4) (Fin 4) K :=
   !![-(R ^ 2 * a), -(R * d), Q * b, P * c; Q ^ 2 * b, P * c, R * a, Q * d; P ^ 2 * c, -(Q * b), P * d, -(R * a); P * Q * R * d, -(R ^ 2 * a), -(P ^ 2 * c), Q ^ 2 * b]
 
 theorem M4_det (P Q R a b c d : K) (h : P = Q - R) : (M4 P Q R a b c d).det = -Dl P Q R a b c d := by
-  rw [Matrix.det_succ_row_zero]
-  simp [Fin.sum_univ_succ, Matrix.det_fin_three, M4, Matrix.submatrix_apply, Fin.succAbove, Dl]
+  rw [Matrix.det_succ_row_zero, Fin.sum_univ_four]
+  simp only [Matrix.det_fin_three, Matrix.submatrix_apply,
+    show Fin.succAbove (0 : Fin 4) (0 : Fin 3) = 1 from rfl, show Fin.succAbove (0 : Fin 4) (1 : Fin 3) = 2 from rfl, show Fin.succAbove (0 : Fin 4) (2 : Fin 3) = 3 from rfl, show Fin.succAbove (1 : Fin 4) (0 : Fin 3) = 0 from rfl, show Fin.succAbove (1 : Fin 4) (1 : Fin 3) = 2 from rfl, show Fin.succAbove (1 : Fin 4) (2 : Fin 3) = 3 from rfl, show Fin.succAbove (2 : Fin 4) (0 : Fin 3) = 0 from rfl, show Fin.succAbove (2 : Fin 4) (1 : Fin 3) = 1 from rfl, show Fin.succAbove (2 : Fin 4) (2 : Fin 3) = 3 from rfl, show Fin.succAbove (3 : Fin 4) (0 : Fin 3) = 0 from rfl, show Fin.succAbove (3 : Fin 4) (1 : Fin 3) = 1 from rfl, show Fin.succAbove (3 : Fin 4) (2 : Fin 3) = 2 from rfl,
+    show Fin.succ (0 : Fin 3) = 1 from rfl, show Fin.succ (1 : Fin 3) = 2 from rfl, show Fin.succ (2 : Fin 3) = 3 from rfl,
+    show ((0 : Fin 4) : ℕ) = 0 from rfl, show ((1 : Fin 4) : ℕ) = 1 from rfl, show ((2 : Fin 4) : ℕ) = 2 from rfl, show ((3 : Fin 4) : ℕ) = 3 from rfl,
+    show M4 P Q R a b c d 0 0 = -(R ^ 2 * a) from rfl,
+    show M4 P Q R a b c d 0 1 = -(R * d) from rfl,
+    show M4 P Q R a b c d 0 2 = Q * b from rfl,
+    show M4 P Q R a b c d 0 3 = P * c from rfl,
+    show M4 P Q R a b c d 1 0 = Q ^ 2 * b from rfl,
+    show M4 P Q R a b c d 1 1 = P * c from rfl,
+    show M4 P Q R a b c d 1 2 = R * a from rfl,
+    show M4 P Q R a b c d 1 3 = Q * d from rfl,
+    show M4 P Q R a b c d 2 0 = P ^ 2 * c from rfl,
+    show M4 P Q R a b c d 2 1 = -(Q * b) from rfl,
+    show M4 P Q R a b c d 2 2 = P * d from rfl,
+    show M4 P Q R a b c d 2 3 = -(R * a) from rfl,
+    show M4 P Q R a b c d 3 0 = P * Q * R * d from rfl,
+    show M4 P Q R a b c d 3 1 = -(R ^ 2 * a) from rfl,
+    show M4 P Q R a b c d 3 2 = -(P ^ 2 * c) from rfl,
+    show M4 P Q R a b c d 3 3 = Q ^ 2 * b from rfl]
+  rw [h]
+  unfold Dl
   ring
 
 /-- 核の元の一般形（定義） -/
@@ -97,12 +118,10 @@ theorem ker_form {x : Fin 7 → K} (hp : x 0 - x 1 ≠ 0) (hq : x 0 - x 2 ≠ 0)
     linear_combination -P * e3
   · show E 2 0 = -(R * (E 0 2 / P))
     refine mul_left_cancel₀ hp ?_
-    field_simp
-    linear_combination e7
+    linear_combination e7 + R * mul_div_cancel₀ (E 0 2) hp
   · show E 2 1 = -(Q * (E 1 2 / P))
     refine mul_left_cancel₀ hp ?_
-    field_simp
-    linear_combination e8
+    linear_combination e8 + Q * mul_div_cancel₀ (E 1 2) hp
   · show E 2 2 = P ^ 2 * (E 2 2 / P ^ 2)
     field_simp
   · show E 2 3 = P * (E 2 3 / P)

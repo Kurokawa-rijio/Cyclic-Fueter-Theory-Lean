@@ -120,11 +120,7 @@ theorem affR_00 {x : Fin 7 → K} (hx : Dist x) (f : Fin 4 → K) (E : Fin 3 →
   generalize x 0 - x 1 = P at *
   generalize x 0 - x 2 = Q at *
   generalize x 1 - x 2 = R at *
-  simp only [inv_eq_one_div]
-  first
-    | (field_simp; ring)
-    | field_simp
-    | (ring_nf; field_simp; ring)
+  ring
 
 theorem affR_01 {x : Fin 7 → K} (hx : Dist x) (f : Fin 4 → K) (E : Fin 3 → Fin 4 → K) :
     Rw (pt x f) E 0 1 = (∑ j, cL x 1 j * E 0 j) + Rw (pt x f) 0 0 1 := by
@@ -149,11 +145,7 @@ theorem affR_01 {x : Fin 7 → K} (hx : Dist x) (f : Fin 4 → K) (E : Fin 3 →
   generalize x 0 - x 1 = P at *
   generalize x 0 - x 2 = Q at *
   generalize x 1 - x 2 = R at *
-  simp only [inv_eq_one_div]
-  first
-    | (field_simp; ring)
-    | field_simp
-    | (ring_nf; field_simp; ring)
+  ring
 
 theorem affR_02 {x : Fin 7 → K} (hx : Dist x) (f : Fin 4 → K) (E : Fin 3 → Fin 4 → K) :
     Rw (pt x f) E 0 2 = (∑ j, cL x 2 j * E 0 j) + Rw (pt x f) 0 0 2 := by
@@ -178,11 +170,7 @@ theorem affR_02 {x : Fin 7 → K} (hx : Dist x) (f : Fin 4 → K) (E : Fin 3 →
   generalize x 0 - x 1 = P at *
   generalize x 0 - x 2 = Q at *
   generalize x 1 - x 2 = R at *
-  simp only [inv_eq_one_div]
-  first
-    | (field_simp; ring)
-    | field_simp
-    | (ring_nf; field_simp; ring)
+  ring
 
 theorem affR_10 {x : Fin 7 → K} (hx : Dist x) (f : Fin 4 → K) (E : Fin 3 → Fin 4 → K) :
     Rw (pt x f) E 1 0 = (∑ j, cL x 0 j * E 1 j) + Rw (pt x f) 0 1 0 := by
@@ -207,11 +195,7 @@ theorem affR_10 {x : Fin 7 → K} (hx : Dist x) (f : Fin 4 → K) (E : Fin 3 →
   generalize x 0 - x 1 = P at *
   generalize x 0 - x 2 = Q at *
   generalize x 1 - x 2 = R at *
-  simp only [inv_eq_one_div]
-  first
-    | (field_simp; ring)
-    | field_simp
-    | (ring_nf; field_simp; ring)
+  ring
 
 theorem affR_11 {x : Fin 7 → K} (hx : Dist x) (f : Fin 4 → K) (E : Fin 3 → Fin 4 → K) :
     Rw (pt x f) E 1 1 = (∑ j, cL x 1 j * E 1 j) + Rw (pt x f) 0 1 1 := by
@@ -236,11 +220,7 @@ theorem affR_11 {x : Fin 7 → K} (hx : Dist x) (f : Fin 4 → K) (E : Fin 3 →
   generalize x 0 - x 1 = P at *
   generalize x 0 - x 2 = Q at *
   generalize x 1 - x 2 = R at *
-  simp only [inv_eq_one_div]
-  first
-    | (field_simp; ring)
-    | field_simp
-    | (ring_nf; field_simp; ring)
+  ring
 
 theorem affR_12 {x : Fin 7 → K} (hx : Dist x) (f : Fin 4 → K) (E : Fin 3 → Fin 4 → K) :
     Rw (pt x f) E 1 2 = (∑ j, cL x 2 j * E 1 j) + Rw (pt x f) 0 1 2 := by
@@ -265,11 +245,7 @@ theorem affR_12 {x : Fin 7 → K} (hx : Dist x) (f : Fin 4 → K) (E : Fin 3 →
   generalize x 0 - x 1 = P at *
   generalize x 0 - x 2 = Q at *
   generalize x 1 - x 2 = R at *
-  simp only [inv_eq_one_div]
-  first
-    | (field_simp; ring)
-    | field_simp
-    | (ring_nf; field_simp; ring)
+  ring
 
 theorem affR_20 {x : Fin 7 → K} (hx : Dist x) (f : Fin 4 → K) (E : Fin 3 → Fin 4 → K) :
     Rw (pt x f) E 2 0 = (∑ j, cL x 0 j * E 2 j) + Rw (pt x f) 0 2 0 := by
@@ -294,11 +270,7 @@ theorem affR_20 {x : Fin 7 → K} (hx : Dist x) (f : Fin 4 → K) (E : Fin 3 →
   generalize x 0 - x 1 = P at *
   generalize x 0 - x 2 = Q at *
   generalize x 1 - x 2 = R at *
-  simp only [inv_eq_one_div]
-  first
-    | (field_simp; ring)
-    | field_simp
-    | (ring_nf; field_simp; ring)
+  ring
 
 theorem affR_21 {x : Fin 7 → K} (hx : Dist x) (f : Fin 4 → K) (E : Fin 3 → Fin 4 → K) :
     Rw (pt x f) E 2 1 = (∑ j, cL x 1 j * E 2 j) + Rw (pt x f) 0 2 1 := by
@@ -323,11 +295,7 @@ theorem affR_21 {x : Fin 7 → K} (hx : Dist x) (f : Fin 4 → K) (E : Fin 3 →
   generalize x 0 - x 1 = P at *
   generalize x 0 - x 2 = Q at *
   generalize x 1 - x 2 = R at *
-  simp only [inv_eq_one_div]
-  first
-    | (field_simp; ring)
-    | field_simp
-    | (ring_nf; field_simp; ring)
+  ring
 
 theorem affR_22 {x : Fin 7 → K} (hx : Dist x) (f : Fin 4 → K) (E : Fin 3 → Fin 4 → K) :
     Rw (pt x f) E 2 2 = (∑ j, cL x 2 j * E 2 j) + Rw (pt x f) 0 2 2 := by
@@ -352,11 +320,7 @@ theorem affR_22 {x : Fin 7 → K} (hx : Dist x) (f : Fin 4 → K) (E : Fin 3 →
   generalize x 0 - x 1 = P at *
   generalize x 0 - x 2 = Q at *
   generalize x 1 - x 2 = R at *
-  simp only [inv_eq_one_div]
-  first
-    | (field_simp; ring)
-    | field_simp
-    | (ring_nf; field_simp; ring)
+  ring
 
 /-- 種類：定理。21 本の式は E について一次で、係数は x だけで決まる -/
 theorem Sys_affine {x : Fin 7 → K} (hx : Dist x) (f : Fin 4 → K) (E : Fin 3 → Fin 4 → K) (ρ : Row) :
