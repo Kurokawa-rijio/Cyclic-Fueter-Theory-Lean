@@ -242,3 +242,4 @@ theorem JJ_deriv {c : Fin N → ℝ} (hc : ∀ i, c i = 0 ∨ c i = 1) (j : ℕ)
   exact sint_cmul s fun x => qq c x ^ (j + 1) * (1 + (t - 1) * qq c x) ^ (s - 1)
 
 end CFT.SphereVar
+
