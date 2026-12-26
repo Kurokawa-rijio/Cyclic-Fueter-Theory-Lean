@@ -64,8 +64,9 @@ theorem psiT_sol (hε : 0 < ε) (hR : 0 < R) (S : Eig ε ι) (s : Finset ι) (α
   have ef : deriv (fun f => psiT R S s α β (q.1, f)) = _ := funext fun f => (f1 f).deriv
   rw [ex, ef, (x2 q.1).deriv, (f2 q.2).deriv]
   unfold psiT
-  rw [← mul_sub, ← Finset.sum_sub_distrib, mul_left_comm, mul_left_comm ((_ : ℝ) : ℂ), Finset.mul_sum, Finset.mul_sum]
+  rw [← mul_sub, ← Finset.sum_sub_distrib, mul_left_comm, mul_left_comm _ (Nx ε R : ℂ)]
   congr 1
+  rw [Finset.mul_sum, Finset.mul_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
   have p := phi_eq (ν := nu ε S.E i) hε hr q.1
   have hn : (2 * (nu ε S.E i : ℂ) + 1) * ε = S.E i := by
@@ -84,4 +85,3 @@ theorem psiT_sol (hε : 0 < ε) (hR : 0 < R) (S : Eig ε ι) (s : Finset ι) (α
   linear_combination -(ci' α β i * xc S i q.2) * p - ci' α β i * ph0 ε (R / 2) (nu ε S.E i) q.1 * hx
 
 end CFT.WavePacket
-
