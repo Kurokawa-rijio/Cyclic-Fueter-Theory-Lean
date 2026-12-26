@@ -574,6 +574,7 @@ import CFT.Quantum.PacketKappa
 import CFT.Quantum.PacketLimit
 import CFT.Quantum.PacketMain
 import CFT.Quantum.PacketOperator
+import CFT.Quantum.PacketOrbit
 import CFT.Quantum.PacketOverlap
 import CFT.Quantum.PacketPosition
 import CFT.Quantum.PacketRay
