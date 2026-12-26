@@ -553,6 +553,7 @@ import CFT.Quantum.ModulatedEnergy
 import CFT.Quantum.ModulatedFlux
 import CFT.Quantum.ModulatedGrowth
 import CFT.Quantum.MollKernel
+import CFT.Quantum.MollTest
 import CFT.Quantum.MomentumSpaceMetrics
 import CFT.Quantum.MonopoleDiracBase
 import CFT.Quantum.MonopoleDiracGauge
@@ -9704,6 +9705,14 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Semiclassical.kap_poly
 #print axioms CFT.Semiclassical.kap_int
 #print axioms CFT.Semiclassical.kap_pos
+#print axioms CFT.Semiclassical.ta_emb
+#print axioms CFT.Semiclassical.dl_surj
+#print axioms CFT.Semiclassical.ex_smooth
+#print axioms CFT.Semiclassical.Wt.wt
+#print axioms CFT.Semiclassical.bu_far
+#print axioms CFT.Semiclassical.Bm_zero
+#print axioms CFT.Semiclassical.Bm_smooth
+#print axioms CFT.Semiclassical.bm_test
 #print axioms CFT.FrameDirac.ballMap_speed
 #print axioms CFT.FrameDirac.ballMap_metric
 #print axioms CFT.MonopoleDirac.em_add_left
