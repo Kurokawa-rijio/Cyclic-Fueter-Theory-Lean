@@ -287,6 +287,9 @@ import CFT.Quantum.AffineProjection
 import CFT.Quantum.AffineQuantizationInnerProduct
 import CFT.Quantum.AffineReproducing
 import CFT.Quantum.AffineSemigroupFrullani
+import CFT.Quantum.AffineStandard
+import CFT.Quantum.AffineStandardIrreducible
+import CFT.Quantum.AffineUniqueness
 import CFT.Quantum.AlphaSectorL2Identification
 import CFT.Quantum.AmbientThroatDerivation
 import CFT.Quantum.AreaRadiusDAlembert
@@ -5627,6 +5630,43 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PhysInner.diag_frullani
 #print axioms CFT.PhysInner.pol_frullani
 #print axioms CFT.PhysInner.op_frullani
+#print axioms CFT.PhysInner.inner_mulR
+#print axioms CFT.PhysInner.inner_mulL
+#print axioms CFT.PhysInner.norm_sq_eq
+#print axioms CFT.PhysInner.mul_mem
+#print axioms CFT.PhysInner.mulL_coe
+#print axioms CFT.PhysInner.mulL_le
+#print axioms CFT.PhysInner.mulL_mul
+#print axioms CFT.PhysInner.mulL_one
+#print axioms CFT.PhysInner.mulL_lim
+#print axioms CFT.PhysInner.em_apply
+#print axioms CFT.PhysInner.tr_coe
+#print axioms CFT.PhysInner.ae_shift
+#print axioms CFT.PhysInner.tr_mul
+#print axioms CFT.PhysInner.S_T
+#print axioms CFT.PhysInner.S_V
+#print axioms CFT.PhysInner.ph_neg_mul
+#print axioms CFT.PhysInner.twist_equiv
+#print axioms CFT.PhysInner.xx_mem
+#print axioms CFT.PhysInner.xx_log
+#print axioms CFT.PhysInner.log_xx
+#print axioms CFT.PhysInner.xx_cont
+#print axioms CFT.PhysInner.push_xx
+#print axioms CFT.PhysInner.push_cont
+#print axioms CFT.PhysInner.laplace_unique
+#print axioms CFT.PhysInner.orth_zero
+#print axioms CFT.PhysInner.S_irred
+#print axioms CFT.PhysInner.Equivalent.symm
+#print axioms CFT.PhysInner.Equivalent.trans
+#print axioms CFT.PhysInner.twist_V
+#print axioms CFT.PhysInner.Equivalent.twist
+#print axioms CFT.PhysInner.twist_twist
+#print axioms CFT.PhysInner.irred_twist
+#print axioms CFT.PhysInner.equiv_up_to_phase
+#print axioms CFT.PhysInner.classification
+#print axioms CFT.PhysInner.eig
+#print axioms CFT.PhysInner.J_P
+#print axioms CFT.PhysInner.inner_unique
 #print axioms CFT.AlphaSectorL2.topologyPartial_succ
 #print axioms CFT.AlphaSectorL2.topologyPartial_eq
 #print axioms CFT.AlphaSectorL2.summable_topology_iff
