@@ -1432,6 +1432,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Cartan.Jet.schur_pos
 #print axioms CFT.Cartan.Jet.Bj_point
 #print axioms CFT.Cartan.Jet.c2_not_nonneg
+#print axioms CFT.Cartan.Jet.dcan
 #print axioms CFT.Cartan.Jet.L0_eq
 #print axioms CFT.Cartan.Jet.hess_row
 #print axioms CFT.Cartan.Jet.WK_0
@@ -1449,6 +1450,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Cartan.Jet.mem_LK
 #print axioms CFT.Cartan.Jet.Wv_mem
 #print axioms CFT.Cartan.Jet.leftker_finrank
+#print axioms CFT.Cartan.Jet.cond_apply
+#print axioms CFT.Cartan.Jet.cond_Wv
 #print axioms CFT.Cartan.Jet.cond_rank
 #print axioms CFT.Cartan.Jet.solvable_iff
 #print axioms CFT.Cartan.Jet.Dl_finite

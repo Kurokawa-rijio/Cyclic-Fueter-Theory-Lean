@@ -58,11 +58,15 @@ def dt (w s : Row → K) : K := ∑ ρ, w ρ * s ρ
 
 variable [CharZero K] [Algebra ℚ K]
 
+omit [CharZero K] [Algebra ℚ K] in
+theorem dcan {g D T : K} (hD : D ≠ 0) : g / D * (D * T) = g * T := by
+  rw [← mul_assoc, div_mul_cancel₀ _ hD]
+
 /-- L0j は e_0 B の短い式と等しい -/
 theorem L0_eq {x : Fin 7 → K} (hx : Dist x) (f : Fin 4 → K) (E : Fin 3 → Fin 4 → K) :
     L0j (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) (x 6) (f 0) (f 1) (f 2) (f 3) (E 0 0) (E 0 1) (E 0 2) (E 0 3) (E 1 0) (E 1 1) (E 1 2) (E 1 3) (E 2 0) (E 2 1) (E 2 2) (E 2 3) = Lw (pt x f) 0 := by
   obtain ⟨hp, hq, hr⟩ := hx
-  exact L0_jet _ _ _ _ _ _ _ E hp hq hr
+  exact L0_jet _ _ _ _ _ _ _ _ E hp hq hr
 
 /-- Hessian の捩れ：e_k(e_m B) − e_m(e_k B) = Σ_v (∂B/∂v)·[交換子の行] + Σ_x br_x e_x B -/
 theorem hess_row (P : Pt K) (hr : P.p = P.q - P.r) (E : Fin 3 → Fin 4 → K) (k m : Fin 3) :
@@ -85,7 +89,7 @@ theorem hess_row (P : Pt K) (hr : P.p = P.q - P.r) (E : Fin 3 → Fin 4 → K) (
 theorem WK_0 {x : Fin 7 → K} (hx : Dist x) (f : Fin 4 → K) (E : Fin 3 → Fin 4 → K) :
     dt (Wv x (.inl 0)) (Sys x f E) = 0 := by
   have h := K0 (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) (x 6) (f 0) (f 1) (f 2) (f 3) (E 0 0) (E 0 1) (E 0 2) (E 0 3) (E 1 0) (E 1 1) (E 1 2) (E 1 3) (E 2 0) (E 2 1) (E 2 2) (E 2 3)
-  unfold dt BjX
+  unfold dt
   rw [Fintype.sum_sum_type, Fintype.sum_prod_type]
   simp only [sum12, Fin.sum_univ_three, Wv, Sys, nrow]
   linear_combination h
@@ -146,7 +150,7 @@ theorem WH_0 {x : Fin 7 → K} (hx : Dist x) (f : Fin 4 → K) (E : Fin 3 → Fi
     simp [hp, hq, hr]
   have d3 : ((x 0 - x 1) ^ 2 * (x 0 - x 2) ^ 2 * (x 1 - x 2) ^ 2 : K) ≠ 0 := by
     simp [hp, hq, hr]
-  rw [← mul_assoc, ← mul_assoc, ← mul_assoc, ← mul_assoc, div_mul_cancel₀ _ d0, div_mul_cancel₀ _ d1, div_mul_cancel₀ _ d2, div_mul_cancel₀ _ d3]
+  rw [dcan d0, dcan d1, dcan d2, dcan d3]
   ring
 
 theorem WH_1 {x : Fin 7 → K} (hx : Dist x) (f : Fin 4 → K) (E : Fin 3 → Fin 4 → K) :
@@ -180,7 +184,7 @@ theorem WH_1 {x : Fin 7 → K} (hx : Dist x) (f : Fin 4 → K) (E : Fin 3 → Fi
     simp [hp, hq, hr]
   have d3 : ((x 0 - x 2) ^ 2 * (x 1 - x 2) : K) ≠ 0 := by
     simp [hp, hq, hr]
-  rw [← mul_assoc, ← mul_assoc, ← mul_assoc, ← mul_assoc, div_mul_cancel₀ _ d0, div_mul_cancel₀ _ d1, div_mul_cancel₀ _ d2, div_mul_cancel₀ _ d3]
+  rw [dcan d0, dcan d1, dcan d2, dcan d3]
   ring
 
 theorem WH_2 {x : Fin 7 → K} (hx : Dist x) (f : Fin 4 → K) (E : Fin 3 → Fin 4 → K) :
@@ -214,7 +218,7 @@ theorem WH_2 {x : Fin 7 → K} (hx : Dist x) (f : Fin 4 → K) (E : Fin 3 → Fi
     simp [hp, hq, hr]
   have d3 : ((x 0 - x 2) * (x 1 - x 2) ^ 2 : K) ≠ 0 := by
     simp [hp, hq, hr]
-  rw [← mul_assoc, ← mul_assoc, ← mul_assoc, ← mul_assoc, div_mul_cancel₀ _ d0, div_mul_cancel₀ _ d1, div_mul_cancel₀ _ d2, div_mul_cancel₀ _ d3]
+  rw [dcan d0, dcan d1, dcan d2, dcan d3]
   ring
 
 /-- 種類：定理。B = 0、e_k B = 0 のとき、7 本の条件は E によらず自動的に成り立つ -/
@@ -286,8 +290,9 @@ def LK (x : Fin 7 → K) : Submodule K (Row → K) := LinearMap.ker (Amat x)ᵀ.
 
 omit [CharZero K] [Algebra ℚ K] in
 theorem mem_LK {x : Fin 7 → K} {w : Row → K} : w ∈ LK x ↔ ∀ c, dt w (fun ρ => Amat x ρ c) = 0 := by
-  have e : ∀ c, ((Amat x)ᵀ *ᵥ w) c = dt w (fun ρ => Amat x ρ c) := fun c =>
-    Finset.sum_congr rfl fun ρ _ => mul_comm _ _
+  have e : ∀ c, ((Amat x)ᵀ *ᵥ w) c = dt w (fun ρ => Amat x ρ c) := fun c => by
+    show ∑ ρ, Amat x ρ c * w ρ = ∑ ρ, w ρ * Amat x ρ c
+    exact Finset.sum_congr rfl fun ρ _ => mul_comm _ _
   constructor
   · intro h c
     rw [← e]
@@ -321,15 +326,26 @@ def cond (x : Fin 7 → K) : LK x →ₗ[K] ({f : Fin 4 → K // ∀ k, Lw (pt x
     unfold dt
     simp
 
+theorem cond_apply (x : Fin 7 → K) (w : LK x) (f : {f : Fin 4 → K // ∀ k, Lw (pt x f) k = 0}) :
+    cond x w f = dt (w : Row → K) (Sys x f 0) := rfl
+
+/-- 7 本に対応する条件は 0 -/
+theorem cond_Wv {x : Fin 7 → K} (hx : Dist x) (hB : BjX x = 0) (s : Fin 4 ⊕ Fin 3) : cond x ⟨Wv x s, Wv_mem hx s⟩ = 0 := by
+  funext f
+  rw [cond_apply, Pi.zero_apply]
+  exact Wv_auto hx hB f.2 0 s
+
 /-- 種類：定理。両立条件のうち独立なものは高々 2 本 -/
 theorem cond_rank {x : Fin 7 → K} (hx : Dist x) (hB : BjX x = 0) (hD : Dlt x ≠ 0) : Module.finrank K (LinearMap.range (cond x)) ≤ 2 := by
   have rn := LinearMap.finrank_range_add_finrank_ker (cond x)
   rw [leftker_finrank hx hD] at rn
-  let W' : Fin 4 ⊕ Fin 3 → LinearMap.ker (cond x) := fun s =>
-    ⟨⟨Wv x s, Wv_mem hx s⟩, LinearMap.mem_ker.mpr (funext fun f => Wv_auto hx hB f.2 0 s)⟩
-  have li : LinearIndependent K W' := by
-    refine LinearIndependent.of_comp ((LK x).subtype.comp (LinearMap.ker (cond x)).subtype) ?_
-    exact Wv_li hx
+  have li : LinearIndependent K (fun s => (⟨⟨Wv x s, Wv_mem hx s⟩, LinearMap.mem_ker.mpr (cond_Wv hx hB s)⟩ : LinearMap.ker (cond x))) := by
+    have l1 := Wv_li hx
+    rw [Fintype.linearIndependent_iff] at l1 ⊢
+    intro g hg
+    refine l1 g ?_
+    have h2 := congrArg (fun z : LinearMap.ker (cond x) => ((z : LK x) : Row → K)) hg
+    simpa only [Submodule.coe_sum, Submodule.coe_smul, Submodule.coe_zero, AddSubmonoidClass.coe_finset_sum] using h2
   have c := li.fintype_card_le_finrank
   have cd : Fintype.card (Fin 4 ⊕ Fin 3) = 7 := by simp
   omega
@@ -363,18 +379,15 @@ theorem solvable_iff {x : Fin 7 → K} (hx : Dist x) (f : Fin 4 → K) :
     have hU : (fun ρ => -Sys x f 0 ρ) ∈ U := by
       by_contra n
       obtain ⟨φ, φ0, φU⟩ := Submodule.exists_dual_map_eq_bot_of_nmem n inferInstance
-      set w : Row → K := fun ρ => φ (Pi.single ρ 1)
+      set w : Row → K := fun ρ => φ (fun j => if ρ = j then 1 else 0)
       have rep : ∀ s : Row → K, φ s = dt w s := fun s => by
-        conv_lhs => rw [pi_eq_sum_univ' s]
-        rw [map_sum]
-        refine Finset.sum_congr rfl fun ρ _ => ?_
-        rw [LinearMap.map_smul, smul_eq_mul, mul_comm]
-        rfl
+        rw [LinearMap.pi_apply_eq_sum_univ φ s]
+        exact Finset.sum_congr rfl fun ρ _ => mul_comm (s ρ) (w ρ)
       have hw : w ∈ LK x := mem_LK.mpr fun c => by
         rw [← rep]
         have m : (fun ρ => Amat x ρ c) ∈ U := ⟨Pi.single c 1, by
           funext ρ
-          simp [Matrix.mulVec_single]⟩
+          simp [Matrix.mulVecLin_apply, Matrix.mulVec, Matrix.dotProduct, Pi.single_apply]⟩
         have := Submodule.mem_map_of_mem (f := φ) m
         rw [φU] at this
         exact (Submodule.mem_bot K).mp this
