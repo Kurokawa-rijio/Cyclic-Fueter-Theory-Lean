@@ -55,10 +55,15 @@ noncomputable def dg (a1 A l θ : ℝ) : Fin 4 → Fin 4 → ℝ :=
 /-- 計算（中）：倍率の微分は実際の微分 -/
 theorem gN_deriv {a : ℝ → ℝ} {a1 l : ℝ} {x : X4} (ha : HasDerivAt a a1 x.1.2) (h0 : a x.1.2 ≠ 0) (hl : l ≠ 0) (hs : sin x.2.1 ≠ 0)
     (i : Fin 4) : ∃ L : X4 →L[ℝ] ℝ, HasFDerivAt (gN a l i) L x ∧ ∀ j, L (bv j) = dg a1 (a x.1.2) l x.2.1 i j := by
-  have h1 : HasFDerivAt (fun y : X4 => (a y.1.2)⁻¹) ((-a1 / a x.1.2 ^ 2) • bf 1) x :=
-    (ha.inv h0).comp_hasFDerivAt x (bf 1).hasFDerivAt
-  have h2 : HasFDerivAt (fun y : X4 => (l * sin y.2.1)⁻¹) ((-(l * cos x.2.1) / (l * sin x.2.1) ^ 2) • bf 2) x :=
-    (((hasDerivAt_sin x.2.1).const_mul l).inv (mul_ne_zero hl hs)).comp_hasFDerivAt x (bf 2).hasFDerivAt
+  have b1 : HasFDerivAt (fun y : X4 => y.1.2) (bf 1) x := (bf 1).hasFDerivAt
+  have b2 : HasFDerivAt (fun y : X4 => y.2.1) (bf 2) x := (bf 2).hasFDerivAt
+  have i1 : HasDerivAt (fun t => (a t)⁻¹) (-a1 / a x.1.2 ^ 2) x.1.2 := ha.inv h0
+  have i2 : HasDerivAt (fun t => (l * sin t)⁻¹) (-(l * cos x.2.1) / (l * sin x.2.1) ^ 2) x.2.1 :=
+    ((hasDerivAt_sin x.2.1).const_mul l).inv (mul_ne_zero hl hs)
+  have h1' := h1'
+  have h2' := i2.comp_hasFDerivAt x b2
+  have h1 : HasFDerivAt (fun y : X4 => (a y.1.2)⁻¹) ((-a1 / a x.1.2 ^ 2) • bf 1) x := h1'
+  have h2 : HasFDerivAt (fun y : X4 => (l * sin y.2.1)⁻¹) ((-(l * cos x.2.1) / (l * sin x.2.1) ^ 2) • bf 2) x := h2'
   have hb : ∀ (c : ℝ) (i j : Fin 4), (c • bf i) (bv j) = c * dl i j := fun c i j => by
     rw [ContinuousLinearMap.smul_apply, bf_bv, smul_eq_mul]
   fin_cases i
@@ -106,9 +111,7 @@ theorem lconn_neck {a : ℝ → ℝ} {a1 l : ℝ} {x : X4} (ha : HasDerivAt a a1
   have s3 : sgn 3 = 1 := rfl
   unfold lconn
   rw [strc_neck ha h0 hl hs, strc_neck ha h0 hl hs, strc_neck ha h0 hl hs]
-  generalize a x.1.2 = A at h0
-  generalize sin x.2.1 = S at hs
   fin_cases i <;> fin_cases j <;> fin_cases k <;>
-    simp [cT, wN, gN, dg, dl, s0, s1, s2, s3] <;> (try field_simp) <;> (try ring)
+    simp [cT, wN, gN, dg, dl, s0, s1, s2, s3] <;> (try field_simp) <;> (try ring_nf)
 
 end CFT.NeckDirac

@@ -5,8 +5,9 @@
     m c = m − ip、 |m c| = E、 arg c = −η、
     Ω/ℓ = cos η = 1/cosh ζ = m/E、 Ω′/Ω = −sinh ζ = −p/m、
     Q(p n) = (m/E, pn/E) = (cos η, sin η n)（n は単位ベクトル、Q は I.5 の開いた上半球への全単射 `qmap`）。
-  η ↦ p は (−π/2, π/2) から ℝ への全単射で、η = 0 は頂点（静止）、η → π/2 で Q は赤道（p/E → 1、m/E → 0）に近づく。
-  「Γ = 質量、K = 運動量、|A| = エネルギー」という読みは、m c の実部・虚部・大きさの対応として述べる（物理の同一視は主張しない）。
+  η ↦ p は (−π/2, π/2) から ℝ への全単射で、η = 0 は頂点（静止）、η → ±π/2 で Q(p n) は赤道の点 (0, ±n) に近づく。
+  「質量・運動量・エネルギー」という読みは、m c = m − ip の実部・虚部（符号は逆）・大きさの対応として述べる（物理の同一視は主張しない）。
+  m は帽子からは決まらない正の定数、p は m tan η で定義した量。固有時間 τ での ȧ、赤道への極限、自己双対接続との同定は `xii7_full`。
 -/
 import CFT.Quantum.SelfDualUniform
 import CFT.Geometry.OpenHemisphereBijection
@@ -145,5 +146,65 @@ theorem xii7_headline {l m : ℝ} (hl : 0 < l) (hm : 0 < m) :
     refine h.congr' ?_
     filter_upwards [hev] with η hη
     exact (key η hη).1.symm
+
+/-- 見出し XII.7 の全体（組立て定理・重）。`xii7_headline` に次を加えたもの。
+    (1) c は帽子の計量の Levi-Civita のスピン接続 `stO` の自己双対の部分の係数：sd(ω)^a = c e^a
+    (2) 固有時間 τ = ℓ sin η（dτ = Ω dη）で見た半径 a(τ) = √(ℓ² − τ²) について、a(τ(η)) = Ω(η)、da/dτ = −sinh ζ
+    (3) 頂点 Q(0) = (1, 0)、赤道への極限：η → π/2 で Q(p n) → (0, n)、η → −π/2 で Q(p n) → (0, −n)。
+        だから帽子の一生の後半 0 ≤ η < π/2（a が ℓ から 0 へ）は、頂点から赤道へ向かう -/
+theorem xii7_full {l m : ℝ} (hl : 0 < l) (hm : 0 < m) :
+    (∀ (η χ θ φ : ℝ) (a : Fin 3) (μ : Fin 4),
+      sd (fun A B => stO (capO l) A B μ η χ θ φ) a = cc (capO l) η * ((eX μ a χ θ φ : ℝ) : ℂ)) ∧
+    (∀ η ∈ Set.Ioo (-(π / 2)) (π / 2), HasDerivAt (fun t => l * sin t) (capO l η) η ∧
+      sqrt (l ^ 2 - (l * sin η) ^ 2) = capO l η ∧
+      HasDerivAt (fun s => sqrt (l ^ 2 - s ^ 2)) (-sinh (arsinh (tan η))) (l * sin η)) ∧
+    (CFT.QBij.qmap m 0 = (1, 0) ∧ ∀ n : Fin 3 → ℝ, ∑ i, n i ^ 2 = 1 →
+      Tendsto (fun η => CFT.QBij.qmap m (fun i => pOf m η * n i)) (𝓝[<] (π / 2)) (𝓝 (0, n)) ∧
+      Tendsto (fun η => CFT.QBij.qmap m (fun i => pOf m η * n i)) (𝓝[>] (-(π / 2))) (𝓝 (0, -n))) := by
+  have hpi := pi_pos
+  refine ⟨fun η χ θ φ a μ => sd_connection (capO l) a μ η χ θ φ, fun η hη => ?_, ?_, fun n hn => ?_⟩
+  · have hc := cos_pos_of_mem_Ioo hη
+    have e : l ^ 2 - (l * sin η) ^ 2 = (l * cos η) ^ 2 := by
+      have := sin_sq_add_cos_sq η
+      linear_combination -(l ^ 2) * this
+    have hs : sqrt (l ^ 2 - (l * sin η) ^ 2) = l * cos η := by
+      rw [e]
+      exact sqrt_sq (by positivity)
+    refine ⟨(hasDerivAt_sin η).const_mul l, hs, ?_⟩
+    have h0 : l ^ 2 - (l * sin η) ^ 2 ≠ 0 := by
+      rw [e]
+      positivity
+    refine ((((hasDerivAt_pow 2 (l * sin η)).const_sub (l ^ 2))).sqrt h0).congr_deriv ?_
+    rw [hs, sinh_arsinh, tan_eq_sin_div_cos]
+    push_cast
+    field_simp
+    ring
+  · have e : CFT.QBij.En m 0 = m := by
+      unfold CFT.QBij.En
+      simp [sqrt_sq hm.le]
+    unfold CFT.QBij.qmap
+    rw [e]
+    refine Prod.ext (div_self hm.ne') (funext fun i => ?_)
+    show (0 : ℝ) / m = 0
+    exact zero_div m
+  · have key : ∀ η ∈ Set.Ioo (-(π / 2)) (π / 2), (cos η, fun i => sin η * n i) = CFT.QBij.qmap m (fun i => pOf m η * n i) :=
+      fun η hη => (((xii7_headline hl hm).1 η hη).2.2 n hn).symm
+    have cont : Continuous fun η : ℝ => ((cos η, fun i => sin η * n i) : ℝ × (Fin 3 → ℝ)) :=
+      continuous_cos.prod_mk (continuous_pi fun i => continuous_sin.mul continuous_const)
+    constructor
+    · have h := (cont.tendsto (π / 2)).mono_left (nhdsWithin_le_nhds (s := Set.Iio (π / 2)))
+      have e : ((cos (π / 2), fun i => sin (π / 2) * n i) : ℝ × (Fin 3 → ℝ)) = (0, n) := by simp
+      rw [e] at h
+      refine h.congr' ?_
+      filter_upwards [Ioo_mem_nhdsLT (show -(π / 2) < π / 2 by linarith)] with η hη
+      exact key η hη
+    · have h := (cont.tendsto (-(π / 2))).mono_left (nhdsWithin_le_nhds (s := Set.Ioi (-(π / 2))))
+      have e : ((cos (-(π / 2)), fun i => sin (-(π / 2)) * n i) : ℝ × (Fin 3 → ℝ)) = (0, -n) := by
+        refine Prod.ext (by simp) (funext fun i => ?_)
+        simp
+      rw [e] at h
+      refine h.congr' ?_
+      filter_upwards [Ioo_mem_nhdsGT (show -(π / 2) < π / 2 by linarith)] with η hη
+      exact key η hη
 
 end CFT.SelfDualShell
