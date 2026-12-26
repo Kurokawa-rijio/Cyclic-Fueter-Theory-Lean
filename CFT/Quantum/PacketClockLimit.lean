@@ -118,3 +118,4 @@ theorem cur_est' (hε : 0 < ε) (hR : 0 < R) (he : ε ≤ e1 R B) (he2 : 2 * ε 
   exact k2
 
 end CFT.WavePacket
+

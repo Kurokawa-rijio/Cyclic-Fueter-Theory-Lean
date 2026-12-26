@@ -570,6 +570,7 @@ import CFT.Quantum.OddDiracIndexMonopoleZeroMode
 import CFT.Quantum.OmegaQuantumGeometry
 import CFT.Quantum.OscillatorHilbert
 import CFT.Quantum.OscillatorSl2
+import CFT.Quantum.PacketBranch
 import CFT.Quantum.PacketChoose
 import CFT.Quantum.PacketCircle
 import CFT.Quantum.PacketClockLimit

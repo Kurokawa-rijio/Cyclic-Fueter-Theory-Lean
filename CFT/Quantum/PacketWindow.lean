@@ -153,3 +153,4 @@ theorem cur_win (hε : 0 < ε) (h1 : ε ≤ 1) (hR : 0 < R) (h2 : 2 * ε ≤ (R 
       _ = _ := by field_simp; ring
 
 end CFT.WavePacket
+

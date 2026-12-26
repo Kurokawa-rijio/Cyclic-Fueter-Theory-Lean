@@ -573,6 +573,7 @@ import CFT.Quantum.OddDiracIndexMonopoleZeroMode
 import CFT.Quantum.OmegaQuantumGeometry
 import CFT.Quantum.OscillatorHilbert
 import CFT.Quantum.OscillatorSl2
+import CFT.Quantum.PacketBranch
 import CFT.Quantum.PacketChoose
 import CFT.Quantum.PacketCircle
 import CFT.Quantum.PacketClockLimit
@@ -9979,6 +9980,14 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.TwoN.Osc.toFun_intertwines
 #print axioms CFT.TwoN.Osc.flip_unitary
 #print axioms CFT.TwoN.Osc.quantum_n
+#print axioms CFT.WavePacket.BL.cont
+#print axioms CFT.WavePacket.BL.one
+#print axioms CFT.WavePacket.pos_prod
+#print axioms CFT.WavePacket.dv_c1
+#print axioms CFT.WavePacket.Win.zero
+#print axioms CFT.WavePacket.lim_u
+#print axioms CFT.WavePacket.half_vals
+#print axioms CFT.WavePacket.br_limit
 #print axioms CFT.WavePacket.exists_packet
 #print axioms CFT.WavePacket.ps_norm
 #print axioms CFT.WavePacket.zc_eq
@@ -10081,6 +10090,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.WavePacket.Nk_nn
 #print axioms CFT.WavePacket.psi_one
 #print axioms CFT.WavePacket.sup_sq
+#print axioms CFT.WavePacket.phi_sq
+#print axioms CFT.WavePacket.co_num
 #print axioms CFT.WavePacket.obs_est
 #print axioms CFT.WavePacket.Box_abs
 #print axioms CFT.WavePacket.ker_cont
