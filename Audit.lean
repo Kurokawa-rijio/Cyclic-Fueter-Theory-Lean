@@ -583,6 +583,7 @@ import CFT.Quantum.PacketOverlap
 import CFT.Quantum.PacketPosition
 import CFT.Quantum.PacketRay
 import CFT.Quantum.PacketRayInt
+import CFT.Quantum.PacketRealize
 import CFT.Quantum.PacketShift
 import CFT.Quantum.PacketShiftInt
 import CFT.Quantum.PacketSolution
@@ -10037,6 +10038,9 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.WavePacket.halfr_meas
 #print axioms CFT.WavePacket.halfr_nn
 #print axioms CFT.WavePacket.psir_half
+#print axioms CFT.WavePacket.wdw_zero
+#print axioms CFT.WavePacket.pkt_family
+#print axioms CFT.WavePacket.orbit_realized
 #print axioms CFT.WavePacket.Loc.cont
 #print axioms CFT.WavePacket.sq_int
 #print axioms CFT.WavePacket.Loc.Dc
@@ -12793,6 +12797,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SelfDual4.scalar_constraint
 #print axioms CFT.SelfDual4.vector_constraint
 #print axioms CFT.SelfDual4.constraints_iff
+#print axioms CFT.SelfDualShell.eOf_eq
+#print axioms CFT.SelfDualShell.cc_cap
+#print axioms CFT.SelfDualShell.cosh_zeta
+#print axioms CFT.SelfDualShell.xii7_headline
 #print axioms CFT.SelfDual4.eX_chi
 #print axioms CFT.SelfDual4.eX_theta
 #print axioms CFT.SelfDual4.eX_phi
@@ -20409,10 +20417,6 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.IXYM.Fau_diag
 #print axioms CFT.IXYM.ym_first_variation
 #print axioms CFT.IXYM.u1_projection
-#print axioms CFT.SelfDualShell.cc_cap
-#print axioms CFT.SelfDualShell.cosh_zeta
-#print axioms CFT.SelfDualShell.eOf_eq
-#print axioms CFT.SelfDualShell.xii7_headline
 #print axioms CFT.VII1Assembly.magnetic_ym_thooft_assembly
 #print axioms CFT.XIII3EtaAssembly.xiii3_eta_component_full
 #print axioms CFT.XV5InvariantAssembly.xv5_invariant_regular_cap_neck

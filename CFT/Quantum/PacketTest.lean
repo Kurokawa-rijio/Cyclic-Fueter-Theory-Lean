@@ -57,7 +57,7 @@ theorem hat_bh {Y x0 : ℝ} (hs : Supp Y x0 b) (q : ℝ × ℝ) (P : ℝ × ℝ 
   have e : P y = P (1, 0) * y.1 + P (0, 1) * y.2 := by
     have : y = y.1 • ((1, 0) : ℝ × ℝ) + y.2 • ((0, 1) : ℝ × ℝ) := by ext <;> simp
     conv_lhs => rw [this]
-    rw [map_add, map_smul, map_smul, smul_eq_mul, smul_eq_mul]
+    rw [map_add, _root_.map_smul, _root_.map_smul, smul_eq_mul, smul_eq_mul]
     ring
   simp only [e, Prod.mk.eta]
 
