@@ -222,6 +222,8 @@ import CFT.Geometry.HyperbolicBPSMonopoleClosed
 import CFT.Geometry.HyperbolicCurvature
 import CFT.Geometry.MonopoleLangevin
 import CFT.Geometry.NeckActionGaussBonnet
+import CFT.Geometry.NeckPatchGaussBonnet
+import CFT.Geometry.NeckPolygonAction
 import CFT.Geometry.OpenHemisphereBijection
 import CFT.Geometry.PeriodicEigenCodazziAssembly
 import CFT.Geometry.QG11LinearWaveEnergy

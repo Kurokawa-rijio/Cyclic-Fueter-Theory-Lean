@@ -294,4 +294,3 @@ theorem rect_lie_irreducible (h3 : 3 ≤ Fintype.card ι) (h3' : 3 ≤ Fintype.c
   exact W.sum_mem fun i _ => W.sum_mem fun j _ => W.smul_mem _ (hE3 i j)
 
 end CFT.OrthLie
-

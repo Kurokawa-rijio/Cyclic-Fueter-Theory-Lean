@@ -225,6 +225,8 @@ import CFT.Geometry.HyperbolicBPSMonopoleClosed
 import CFT.Geometry.HyperbolicCurvature
 import CFT.Geometry.MonopoleLangevin
 import CFT.Geometry.NeckActionGaussBonnet
+import CFT.Geometry.NeckPatchGaussBonnet
+import CFT.Geometry.NeckPolygonAction
 import CFT.Geometry.OpenHemisphereBijection
 import CFT.Geometry.PeriodicEigenCodazziAssembly
 import CFT.Geometry.QG11LinearWaveEnergy
@@ -4440,6 +4442,29 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NeckActionGaussBonnet.volumeAction_const_in_length
 #print axioms CFT.NeckActionGaussBonnet.volumeAction_eq_prefactor
 #print axioms CFT.NeckActionGaussBonnet.neck_action_gauss_bonnet_headline
+#print axioms CFT.NeckPatch.kgd_eq
+#print axioms CFT.NeckPatch.smooth_ds
+#print axioms CFT.NeckPatch.ds_dt
+#print axioms CFT.NeckPatch.line_ds
+#print axioms CFT.NeckPatch.im_div
+#print axioms CFT.NeckPatch.ds_ne
+#print axioms CFT.NeckPatch.quot_im
+#print axioms CFT.NeckPatch.bet_eq
+#print axioms CFT.NeckPatch.bet_deriv
+#print axioms CFT.NeckPatch.form_deriv
+#print axioms CFT.NeckPatch.form_cont
+#print axioms CFT.NeckPatch.green
+#print axioms CFT.NeckPatch.kT_eq
+#print axioms CFT.NeckPatch.patch_gauss_bonnet
+#print axioms CFT.NeckPatch.kgd_reverse
+#print axioms CFT.NeckPatch.region_gauss_bonnet
+#print axioms CFT.NeckPatch.nR_eq
+#print axioms CFT.NeckPatch.fN_deriv
+#print axioms CFT.NeckPatch.curv_zero
+#print axioms CFT.NeckPatch.dens_sphere
+#print axioms CFT.NeckPatch.volume_action
+#print axioms CFT.NeckPatch.xiii4e_headline
+#print axioms CFT.NeckPatch.patch_example
 #print axioms CFT.QBij.sum_nonneg'
 #print axioms CFT.QBij.En_pos
 #print axioms CFT.QBij.En_sq
