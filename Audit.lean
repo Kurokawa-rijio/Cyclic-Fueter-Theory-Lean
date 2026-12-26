@@ -1125,6 +1125,7 @@ import CFT.Unification.NonemptyTextHandB
 import CFT.Unification.NonemptyTextHandC
 import CFT.Unification.NonemptyTextHandD
 import CFT.Unification.NonemptyV7
+import CFT.Unification.NonemptyVI6
 import CFT.Unification.NonemptyYamabeNeckAssembly
 import CFT.Unification.PatiSalamChargeUnique
 import CFT.Unification.PatiSalamEmbeddingNeckBridges
@@ -18049,6 +18050,11 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonemptyV7.nv_long_exp
 #print axioms CFT.NonemptyV7.nv_longitudinal
 #print axioms CFT.NonemptyV7.nv_expansion
+#print axioms CFT.NonemptyVI6.id_ne
+#print axioms CFT.NonemptyVI6.gen0
+#print axioms CFT.NonemptyVI6.exClassification
+#print axioms CFT.NonemptyVI6.exInnerUnique
+#print axioms CFT.NonemptyVI6.exHeadline
 #print axioms CFT.NonemptyYamabeNeck.nonempty_color_explicit_witness
 #print axioms CFT.NonemptyYamabeNeck.nonempty_slice_explicit_witness
 #print axioms CFT.NonemptyYamabeNeck.yamabe_nat_degree_classification
