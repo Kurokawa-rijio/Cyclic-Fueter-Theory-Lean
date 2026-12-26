@@ -352,7 +352,8 @@ theorem cond_Wv {x : Fin 7 → K} (hx : Dist x) (hB : BjX x = 0) (s : Fin 4 ⊕ 
   rw [cond_apply, Pi.zero_apply]
   exact Wv_auto hx hB f.2 0 s
 
-/-- 種類：定理。両立条件のうち独立なものは高々 2 本 -/
+/-- 種類：定理。λ が相異なり、B = 0、Δ ≠ 0 の点では、e_k B = 0 をみたす f の上の関数として
+一次独立な両立条件は高々 2 本 -/
 theorem cond_rank {x : Fin 7 → K} (hx : Dist x) (hB : BjX x = 0) (hD : Dlt x ≠ 0) : Module.finrank K (LinearMap.range (cond x)) ≤ 2 :=
   rank_le_two (cond x) (li_sub (Wv_li hx) (Wv_mem hx)) (cond_Wv hx hB) (leftker_finrank hx hD)
 
