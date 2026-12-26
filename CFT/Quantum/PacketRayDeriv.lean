@@ -25,13 +25,13 @@ theorem ra1_small (hε : 0 < ε) (hr : 0 < r) (h1 : 2 * ε ≤ r ^ 2) (hν : -(1
     set T := (x ^ 2 / 2 + 2 * x * s + s ^ 2) / ε with hT
     have T0 : 0 ≤ T := by positivity
     have n1 : ‖(2 * rz r τ - x) / (ε : ℂ)‖ = (2 * s + x) / ε := by
-      have : 2 * rz r τ - (x : ℂ) = ((-(2 * s + x) : ℝ) : ℂ) := by unfold rz; push_cast; ring
+      have : 2 * rz r τ - (x : ℂ) = ((-(2 * s + x) : ℝ) : ℂ) := by rw [hs]; unfold rz; push_cast; ring
       rw [this, norm_div, norm_real, norm_real, Real.norm_of_nonneg hε.le, Real.norm_eq_abs, abs_neg, _root_.abs_of_nonneg (by positivity)]
     have n2 : (2 * s + x) / ε ≤ 2 / √ε * Real.exp (T / 2) := by
       have h2 : (2 * s + x) ^ 2 ≤ (2 * √ε * Real.exp (T / 2)) ^ 2 := by
         rw [mul_pow, mul_pow, Real.sq_sqrt hε.le, ← Real.exp_nat_mul]
         have e1 : ((2 : ℕ) : ℝ) * (T / 2) = T := by push_cast; ring
-        have e2 : x ^ 2 / 2 + 2 * x * s + s ^ 2 = ε * T := by rw [hT]; field_simp
+        have e2 : x ^ 2 / 2 + 2 * x * s + s ^ 2 = ε * T := by rw [hT]; field_simp; ring
         have e3 := mul_le_mul_of_nonneg_left (Real.add_one_le_exp T) hε.le
         have e4 := mul_nonneg hx s0.le
         rw [e1]
@@ -71,4 +71,3 @@ theorem ra1_small (hε : 0 < ε) (hr : 0 < r) (h1 : 2 * ε ≤ r ^ 2) (hν : -(1
   rw [integral_mul_left, integral_exp_neg_Ioi_zero, mul_one]
 
 end CFT.WavePacket
-

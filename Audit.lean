@@ -590,6 +590,7 @@ import CFT.Quantum.PacketOverlap
 import CFT.Quantum.PacketPosition
 import CFT.Quantum.PacketRay
 import CFT.Quantum.PacketRayDeriv
+import CFT.Quantum.PacketRayGen
 import CFT.Quantum.PacketRayInt
 import CFT.Quantum.PacketRealize
 import CFT.Quantum.PacketShift
@@ -10075,6 +10076,12 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.WavePacket.nu_ge
 #print axioms CFT.WavePacket.ra_small
 #print axioms CFT.WavePacket.ra1_small
+#print axioms CFT.WavePacket.halfg_nn
+#print axioms CFT.WavePacket.halfg_eq
+#print axioms CFT.WavePacket.halfg_meas
+#print axioms CFT.WavePacket.half_gen
+#print axioms CFT.WavePacket.psirx_meas
+#print axioms CFT.WavePacket.psirx_half
 #print axioms CFT.WavePacket.psir_meas
 #print axioms CFT.WavePacket.halfr_meas
 #print axioms CFT.WavePacket.halfr_nn
