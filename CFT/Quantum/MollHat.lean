@@ -45,7 +45,8 @@ theorem sm_shift (δ : ℝ) (hδ : 0 < δ) (w : E × (E →L[ℝ] ℝ) → ℝ) 
     refine integral_congr_ae (Eventually.of_forall fun x => ?_)
     show kk μ x * w (ta z - δ • ta x) = kk μ (δ⁻¹ • δ • x) * w (ta (z - δ • x))
     rw [ta_sub, inv_smul_smul₀ hδ.ne']
-  rw [h1, Measure.integral_comp_smul, smul_eq_mul]
+  rw [h1, Measure.integral_comp_smul (μ.prod volume) (fun u : E × Vn E => kk μ (δ⁻¹ • u) * w (ta (z - u))) δ, smul_eq_mul]
+  unfold cX
   congr 1
   rw [← integral_sub_left_eq_self (fun u : E × Vn E => kk μ (δ⁻¹ • u) * w (ta (z - u))) (μ.prod volume) z]
   refine integral_congr_ae (Eventually.of_forall fun x => ?_)
@@ -60,39 +61,50 @@ theorem kap_scale (hδ : 0 < δ) (P : Vn E) : ((kap μ (δ⁻¹ • P) : ℝ) : 
     show wc μ 0 y * ex (δ⁻¹ • P) y = wc μ 0 (δ • δ⁻¹ • y) * ex P (δ⁻¹ • y)
     rw [smul_inv_smul₀ hδ.ne']
     unfold ex
-    rw [map_smul, inner_smul_left, inner_smul_right]
+    rw [_root_.map_smul, inner_smul_left, inner_smul_right]
     rfl
-  rw [h1, Measure.integral_comp_smul]
+  rw [h1, Measure.integral_comp_smul μ (fun y : E => wc μ 0 (δ • y) * ex P y) δ⁻¹]
   exact Complex.real_smul
+
+theorem ex_co {α : Type} [TopologicalSpace α] {f : α → Vn E} {g : α → E} (hf : Continuous f) (hg : Continuous g) : Continuous fun a => ex (f a) (g a) :=
+  ex_cont.comp (hf.prod_mk hg)
+
+/-- 補題（中）：被積分関数（定義） -/
+noncomputable def Ff (μ : Measure E) (w : E × (E →L[ℝ] ℝ) → ℝ) (δ : ℝ) (q : E) (P : Vn E) (z : (E × Vn E) × E) : ℂ :=
+  (w (ta z.1) : ℂ) * (((bu E (δ⁻¹ • (q - z.1.1)) : ℝ) : ℂ) * (wc μ 0 (δ • z.2) * ex (P - z.1.2) z.2))
+
+theorem Ff_cont (h : Wt K δ w) (q : E) (P : Vn E) : Continuous (Ff μ w δ q P) := by
+  have cW : Continuous fun y : E => wc μ 0 (δ • y) := (wc_smooth (μ := μ) (P0 := 0) 0).continuous.comp (continuous_const_smul δ)
+  have p1 : Continuous fun z : (E × Vn E) × E => z.1.1 := continuous_fst.comp continuous_fst
+  have p2 : Continuous fun z : (E × Vn E) × E => z.1.2 := continuous_snd.comp continuous_fst
+  have p3 : Continuous fun z : (E × Vn E) × E => z.2 := continuous_snd
+  have a1 : Continuous fun z : (E × Vn E) × E => (w (ta z.1) : ℂ) := h.wt.1.comp continuous_fst
+  have a2 : Continuous fun z : (E × Vn E) × E => ((bu E (δ⁻¹ • (q - z.1.1)) : ℝ) : ℂ) :=
+    Complex.continuous_ofReal.comp ((bu E).continuous.comp ((continuous_const.sub p1).const_smul δ⁻¹))
+  have a3 : Continuous fun z : (E × Vn E) × E => wc μ 0 (δ • z.2) := cW.comp p3
+  have a4 : Continuous fun z : (E × Vn E) × E => ex (P - z.1.2) z.2 := ex_co (continuous_const.sub p2) p3
+  exact a1.mul (a2.mul (a3.mul a4))
+
+theorem Ff_cpt (h : Wt K δ w) (hδ : 0 < δ) (q : E) (P : Vn E) : HasCompactSupport (Ff μ w δ q P) := by
+  have sW : HasCompactSupport fun y : E => wc μ 0 (δ • y) := (wc_cpt (μ := μ) (P0 := 0)).comp_smul hδ.ne'
+  refine HasCompactSupport.intro (h.wt.2.isCompact.prod sW.isCompact) fun z hz => ?_
+  unfold Ff
+  by_cases h1 : z.1 ∈ tsupport fun x : E × Vn E => (w (ta x) : ℂ)
+  · have h2 : wc μ 0 (δ • z.2) = 0 := image_eq_zero_of_nmem_tsupport (f := fun y : E => wc μ 0 (δ • y)) fun h2 => hz ⟨h1, h2⟩
+    rw [h2, zero_mul, mul_zero, mul_zero]
+  · have h2 : (w (ta z.1) : ℂ) = 0 := image_eq_zero_of_nmem_tsupport (f := fun x : E × Vn E => (w (ta x) : ℂ)) h1
+    rw [h2, zero_mul]
 
 /-- 定理（重）：Fubini -/
 theorem moll_fub (h : Wt K δ w) (hδ : 0 < δ) (q : E) (P : Vn E) :
     ∫ x : E × Vn E, (w (ta x) : ℂ) * (((bu E (δ⁻¹ • (q - x.1)) : ℝ) : ℂ) * ∫ y, wc μ 0 (δ • y) * ex (P - x.2) y ∂μ) ∂(μ.prod volume)
       = ∫ y, wc μ 0 (δ • y) * Bm μ w δ q y * ex P y ∂μ := by
-  obtain ⟨cw, sw⟩ := h.wt
-  have sW : HasCompactSupport fun y : E => wc μ 0 (δ • y) := (wc_cpt (μ := μ) (P0 := 0)).comp_smul hδ.ne'
-  have cW : Continuous fun y : E => wc μ 0 (δ • y) := (wc_smooth (μ := μ) (P0 := 0) 0).continuous.comp (continuous_const_smul δ)
-  let F : E × Vn E → E → ℂ := fun x y => (w (ta x) : ℂ) * (((bu E (δ⁻¹ • (q - x.1)) : ℝ) : ℂ) * (wc μ 0 (δ • y) * ex (P - x.2) y))
-  have cF : Continuous (Function.uncurry F) := by
-    have a1 : Continuous fun z : (E × Vn E) × E => (w (ta z.1) : ℂ) := cw.comp continuous_fst
-    have a0 : Continuous fun z : (E × Vn E) × E => δ⁻¹ • (q - z.1.1) := by fun_prop
-    have a2 : Continuous fun z : (E × Vn E) × E => ((bu E (δ⁻¹ • (q - z.1.1)) : ℝ) : ℂ) := Complex.continuous_ofReal.comp ((bu E).continuous.comp a0)
-    have a3 : Continuous fun z : (E × Vn E) × E => wc μ 0 (δ • z.2) := cW.comp continuous_snd
-    have a5 : Continuous fun z : (E × Vn E) × E => (P - z.1.2, z.2) := by fun_prop
-    have a4 : Continuous fun z : (E × Vn E) × E => ex (P - z.1.2) z.2 := ex_cont.comp a5
-    exact a1.mul (a2.mul (a3.mul a4))
-  have sF : HasCompactSupport (Function.uncurry F) := by
-    refine HasCompactSupport.intro (sw.isCompact.prod sW.isCompact) fun z hz => ?_
-    show (w (ta z.1) : ℂ) * (((bu E (δ⁻¹ • (q - z.1.1)) : ℝ) : ℂ) * (wc μ 0 (δ • z.2) * ex (P - z.1.2) z.2)) = 0
-    by_cases h1 : z.1 ∈ tsupport fun x : E × Vn E => (w (ta x) : ℂ)
-    · have h2 : wc μ 0 (δ • z.2) = 0 := image_eq_zero_of_nmem_tsupport (f := fun y : E => wc μ 0 (δ • y)) fun h2 => hz ⟨h1, h2⟩
-      rw [h2, zero_mul, mul_zero, mul_zero]
-    · have h2 : (w (ta z.1) : ℂ) = 0 := image_eq_zero_of_nmem_tsupport (f := fun x : E × Vn E => (w (ta x) : ℂ)) h1
-      rw [h2, zero_mul]
-  have sw1 := integral_integral_swap (μ := μ.prod volume) (ν := μ) (f := F) (cF.integrable_of_hasCompactSupport sF)
-  have e1 : ∀ x : E × Vn E, (w (ta x) : ℂ) * (((bu E (δ⁻¹ • (q - x.1)) : ℝ) : ℂ) * ∫ y, wc μ 0 (δ • y) * ex (P - x.2) y ∂μ) = ∫ y, F x y ∂μ := fun x => by
+  have i : Integrable (Ff μ w δ q P) ((μ.prod volume).prod μ) := (Ff_cont h q P).integrable_of_hasCompactSupport (Ff_cpt h hδ q P)
+  have sw1 := integral_integral_swap (μ := μ.prod volume) (ν := μ) (f := fun x y => Ff μ w δ q P (x, y)) i
+  have e1 : ∀ x : E × Vn E, (w (ta x) : ℂ) * (((bu E (δ⁻¹ • (q - x.1)) : ℝ) : ℂ) * ∫ y, wc μ 0 (δ • y) * ex (P - x.2) y ∂μ) = ∫ y, Ff μ w δ q P (x, y) ∂μ := fun x => by
     rw [← integral_mul_left, ← integral_mul_left]
-  have e2 : ∀ y : E, wc μ 0 (δ • y) * Bm μ w δ q y * ex P y = ∫ x, F x y ∂(μ.prod volume) := fun y => by
+    rfl
+  have e2 : ∀ y : E, wc μ 0 (δ • y) * Bm μ w δ q y * ex P y = ∫ x, Ff μ w δ q P (x, y) ∂(μ.prod volume) := fun y => by
     unfold Bm
     rw [← integral_mul_left, ← integral_mul_right]
     refine integral_congr_ae (Eventually.of_forall fun x => ?_)

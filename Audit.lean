@@ -173,6 +173,7 @@ import CFT.Foundations.SelfDualTwoForms
 import CFT.Foundations.ShootingInterval
 import CFT.Foundations.ShootingLevel
 import CFT.Foundations.Sl2Strings
+import CFT.Foundations.SlopeBound
 import CFT.Foundations.SmoothFunctionDerivations
 import CFT.Foundations.SmoothFunctionRationalAlgebra
 import CFT.Foundations.SmoothOnOpenSet
@@ -553,8 +554,10 @@ import CFT.Quantum.ModulatedBounds
 import CFT.Quantum.ModulatedEnergy
 import CFT.Quantum.ModulatedFlux
 import CFT.Quantum.ModulatedGrowth
+import CFT.Quantum.MollEst
 import CFT.Quantum.MollHat
 import CFT.Quantum.MollKernel
+import CFT.Quantum.MollStep
 import CFT.Quantum.MollTest
 import CFT.Quantum.MomentumSpaceMetrics
 import CFT.Quantum.MonopoleDiracBase
@@ -3786,6 +3789,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Sl2Strings.vec_independent
 #print axioms CFT.Sl2Strings.card_idx
 #print axioms CFT.Sl2Strings.decomposition
+#print axioms CFT.SlopeBound.slope_bound
 #print axioms CFT.SmoothBridge.mem_smooth
 #print axioms CFT.SmoothBridge.contDiff_of
 #print axioms CFT.SmoothBridge.diffAt
@@ -9718,10 +9722,30 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ModEnergy.int_of_bound
 #print axioms CFT.ModEnergy.Gm_deriv
 #print axioms CFT.ModEnergy.growth_G
+#print axioms CFT.Semiclassical.kk_nn
+#print axioms CFT.Semiclassical.kk_cont
+#print axioms CFT.Semiclassical.bu_int
+#print axioms CFT.Semiclassical.kk_int
+#print axioms CFT.Semiclassical.c0_pos
+#print axioms CFT.Semiclassical.dl_norm
+#print axioms CFT.Semiclassical.ta_cont
+#print axioms CFT.Semiclassical.mom_int
+#print axioms CFT.Semiclassical.M1_nn
+#print axioms CFT.Semiclassical.sm_int
+#print axioms CFT.Semiclassical.sh_cont
+#print axioms CFT.Semiclassical.kk_dif
+#print axioms CFT.Semiclassical.sm_near
+#print axioms CFT.Semiclassical.sm_com
+#print axioms CFT.Semiclassical.sm_bd
+#print axioms CFT.Semiclassical.sm_param
+#print axioms CFT.Semiclassical.sm_zero
 #print axioms CFT.Semiclassical.ta_sub
 #print axioms CFT.Semiclassical.ex_add
 #print axioms CFT.Semiclassical.sm_shift
 #print axioms CFT.Semiclassical.kap_scale
+#print axioms CFT.Semiclassical.ex_co
+#print axioms CFT.Semiclassical.Ff_cont
+#print axioms CFT.Semiclassical.Ff_cpt
 #print axioms CFT.Semiclassical.moll_fub
 #print axioms CFT.Semiclassical.sm_hat
 #print axioms CFT.Semiclassical.bT_coord
@@ -9733,6 +9757,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Semiclassical.kap_poly
 #print axioms CFT.Semiclassical.kap_int
 #print axioms CFT.Semiclassical.kap_pos
+#print axioms CFT.Semiclassical.Fl.flow
+#print axioms CFT.Semiclassical.hat_bd
+#print axioms CFT.Semiclassical.hat_der
+#print axioms CFT.Semiclassical.hat_second
 #print axioms CFT.Semiclassical.ta_emb
 #print axioms CFT.Semiclassical.dl_surj
 #print axioms CFT.Semiclassical.ex_smooth

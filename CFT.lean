@@ -170,6 +170,7 @@ import CFT.Foundations.SelfDualTwoForms
 import CFT.Foundations.ShootingInterval
 import CFT.Foundations.ShootingLevel
 import CFT.Foundations.Sl2Strings
+import CFT.Foundations.SlopeBound
 import CFT.Foundations.SmoothFunctionDerivations
 import CFT.Foundations.SmoothFunctionRationalAlgebra
 import CFT.Foundations.SmoothOnOpenSet
@@ -550,8 +551,10 @@ import CFT.Quantum.ModulatedBounds
 import CFT.Quantum.ModulatedEnergy
 import CFT.Quantum.ModulatedFlux
 import CFT.Quantum.ModulatedGrowth
+import CFT.Quantum.MollEst
 import CFT.Quantum.MollHat
 import CFT.Quantum.MollKernel
+import CFT.Quantum.MollStep
 import CFT.Quantum.MollTest
 import CFT.Quantum.MomentumSpaceMetrics
 import CFT.Quantum.MonopoleDiracBase
