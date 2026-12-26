@@ -508,6 +508,7 @@ import CFT.Quantum.MinisuperspaceNeckAction
 import CFT.Quantum.MinisuperspaceVariation
 import CFT.Quantum.MixingSelection
 import CFT.Quantum.ModeTimeEvolution
+import CFT.Quantum.ModulatedBounds
 import CFT.Quantum.ModulatedEnergy
 import CFT.Quantum.ModulatedFlux
 import CFT.Quantum.MomentumSpaceMetrics
@@ -9221,6 +9222,14 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ModeEvolution.unstableMode_deriv_hasDerivAt
 #print axioms CFT.ModeEvolution.unstableMode_secondDeriv
 #print axioms CFT.ModeEvolution.coshMode_ge_one
+#print axioms CFT.ModEnergy.exp_abs_int
+#print axioms CFT.ModEnergy.exp_abs_top
+#print axioms CFT.ModEnergy.exp_abs_bot
+#print axioms CFT.ModEnergy.dm_y
+#print axioms CFT.ModEnergy.dm_c0
+#print axioms CFT.ModEnergy.dm_flux
+#print axioms CFT.ModEnergy.dm_dens
+#print axioms CFT.ModEnergy.dm_Jf
 #print axioms CFT.ModEnergy.V_deriv
 #print axioms CFT.ModEnergy.W_eq
 #print axioms CFT.ModEnergy.W_ge

@@ -505,6 +505,7 @@ import CFT.Quantum.MinisuperspaceNeckAction
 import CFT.Quantum.MinisuperspaceVariation
 import CFT.Quantum.MixingSelection
 import CFT.Quantum.ModeTimeEvolution
+import CFT.Quantum.ModulatedBounds
 import CFT.Quantum.ModulatedEnergy
 import CFT.Quantum.ModulatedFlux
 import CFT.Quantum.MomentumSpaceMetrics
