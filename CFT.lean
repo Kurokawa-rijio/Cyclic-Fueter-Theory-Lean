@@ -395,6 +395,7 @@ import CFT.Quantum.EllipsoidResidual
 import CFT.Quantum.EllipsoidShapeOperator
 import CFT.Quantum.EllipsoidSphereModel
 import CFT.Quantum.EllipsoidValues
+import CFT.Quantum.EllipsoidWeightBounds
 import CFT.Quantum.EllipsoidWeights
 import CFT.Quantum.EntropyAreaAssembly
 import CFT.Quantum.EntropyTemperatureMagneticAction

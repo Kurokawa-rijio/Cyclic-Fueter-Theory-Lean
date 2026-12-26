@@ -41,15 +41,16 @@ theorem res_U (hγ : IsCliff γ) (hN : 2 ≤ N) (hb : ∑ j, b j = 0) : ∃ C τ
 theorem J_split (hγ : IsCliff γ) (t : ℝ) (s s' : S) :
     ⟪TU γ b t (s, -s'), KE γ (mt b t) (mt_pos b t) (TU γ b t (s, s'))⟫
       = ⟪Tt γ b t s, KE γ (mt b t) (mt_pos b t) (Tt γ b t s)⟫ + ⟪Tt γ b t s', KE γ (mt b t) (mt_pos b t) (Tt γ b t s')⟫ := by
-  set u := Tt γ b t s
-  set u' := Tt γ b t s'
   have hm := mt_pos b t
+  rw [TU_neg, TU_apply]
+  generalize Tt γ b t s = u
+  generalize Tt γ b t s' = u'
   have c1 : ⟪u, nuE γ (mt b t) hm (KE γ (mt b t) hm u')⟫ = -⟪nuE γ (mt b t) hm u', KE γ (mt b t) hm u⟫ := by
     have e : nuE γ (mt b t) hm (KE γ (mt b t) hm u') = -KE γ (mt b t) hm (nuE γ (mt b t) hm u') := by rw [KE_nuE hγ, neg_neg]
     rw [e, inner_neg_right, ← KE_symm hγ hm, real_inner_comm]
   have c2 : ⟪nuE γ (mt b t) hm u', nuE γ (mt b t) hm (KE γ (mt b t) hm u')⟫ = ⟪u', KE γ (mt b t) hm u'⟫ := by
     rw [inner_nuE hγ, nuE_nuE hγ]
-  rw [TU_apply, TU_neg, map_add, KE_nuE hγ, inner_add_right, inner_sub_left, inner_sub_left, inner_neg_right, inner_neg_right, c1, c2]
+  rw [map_add, KE_nuE hγ, inner_add_right, inner_sub_left, inner_sub_left, inner_neg_right, inner_neg_right, c1, c2]
   ring
 
 /-- 定理（中）：|⟨Jz, KE z⟩ − λB(z, z)| ≤ C|t|³(|s|² + |s'|²) -/
