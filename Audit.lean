@@ -282,6 +282,7 @@ import CFT.Junction.RootJunctionJump
 import CFT.Junction.SphericalJunction
 import CFT.Quantum.AdiabaticMode
 import CFT.Quantum.AffineEquivalence
+import CFT.Quantum.AffineHeadline
 import CFT.Quantum.AffineNonvanishing
 import CFT.Quantum.AffineProjection
 import CFT.Quantum.AffineQuantizationInnerProduct
@@ -5585,6 +5586,12 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PhysInner.span_inv
 #print axioms CFT.PhysInner.irred_cyclic
 #print axioms CFT.PhysInner.equiv_of_vacuum
+#print axioms CFT.PhysInner.lc_norm
+#print axioms CFT.PhysInner.lc_dilation
+#print axioms CFT.PhysInner.lc_semigroup
+#print axioms CFT.PhysInner.lc_surj
+#print axioms CFT.PhysInner.S_generator
+#print axioms CFT.PhysInner.vi6_headline.
 #print axioms CFT.PhysInner.ph_norm
 #print axioms CFT.PhysInner.ph_add
 #print axioms CFT.PhysInner.ph_zero
