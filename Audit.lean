@@ -225,6 +225,8 @@ import CFT.Geometry.HyperbolicBPSMonopoleClosed
 import CFT.Geometry.HyperbolicCurvature
 import CFT.Geometry.MonopoleLangevin
 import CFT.Geometry.NeckActionGaussBonnet
+import CFT.Geometry.NeckActionHeadline
+import CFT.Geometry.NeckGluing
 import CFT.Geometry.NeckPatchGaussBonnet
 import CFT.Geometry.NeckPolygonAction
 import CFT.Geometry.OpenHemisphereBijection
@@ -1211,6 +1213,7 @@ import CFT.Unification.ClaimAssemblyX10B13
 import CFT.Unification.ClaimAssemblyXIXII
 import CFT.Unification.ColorChargeAssembly
 import CFT.Unification.ConvexWzwDensityBridges
+import CFT.Unification.CubicInvariant
 import CFT.Unification.DiagonalFifty
 import CFT.Unification.DomainWallZeroModes
 import CFT.Unification.DyonHiggsQuantizationAssembly
@@ -4447,6 +4450,30 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NeckActionGaussBonnet.volumeAction_const_in_length
 #print axioms CFT.NeckActionGaussBonnet.volumeAction_eq_prefactor
 #print axioms CFT.NeckActionGaussBonnet.neck_action_gauss_bonnet_headline
+#print axioms CFT.NeckPatch.action_formula
+#print axioms CFT.NeckPatch.rect_smooth
+#print axioms CFT.NeckPatch.rect_ds
+#print axioms CFT.NeckPatch.rect_patch
+#print axioms CFT.NeckPatch.rect_corner
+#print axioms CFT.NeckPatch.box_chi
+#print axioms CFT.NeckPatch.box_ang
+#print axioms CFT.NeckPatch.band_two
+#print axioms CFT.NeckPatch.band_pairs
+#print axioms CFT.NeckPatch.band_step
+#print axioms CFT.NeckPatch.band_rep
+#print axioms CFT.NeckPatch.band_inj
+#print axioms CFT.NeckPatch.band_next
+#print axioms CFT.NeckPatch.band_corner
+#print axioms CFT.NeckPatch.band_chi
+#print axioms CFT.NeckPatch.band_ang
+#print axioms CFT.NeckPatch.xiii4e_headline
+#print axioms CFT.NeckPatch.kgd_reverse
+#print axioms CFT.NeckPatch.rev_deriv
+#print axioms CFT.NeckPatch.side_deriv
+#print axioms CFT.NeckPatch.int_rev
+#print axioms CFT.NeckPatch.sideK_eq
+#print axioms CFT.NeckPatch.glue_cancel
+#print axioms CFT.NeckPatch.VRel.eq_of
 #print axioms CFT.NeckPatch.kgd_eq
 #print axioms CFT.NeckPatch.smooth_ds
 #print axioms CFT.NeckPatch.ds_dt
@@ -4461,15 +4488,16 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NeckPatch.green
 #print axioms CFT.NeckPatch.kT_eq
 #print axioms CFT.NeckPatch.patch_gauss_bonnet
-#print axioms CFT.NeckPatch.kgd_reverse
+#print axioms CFT.NeckPatch.Region.count
+#print axioms CFT.NeckPatch.Region.closed
+#print axioms CFT.NeckPatch.Region.cancel
+#print axioms CFT.NeckPatch.Region.full'
 #print axioms CFT.NeckPatch.region_gauss_bonnet
 #print axioms CFT.NeckPatch.nR_eq
 #print axioms CFT.NeckPatch.fN_deriv
 #print axioms CFT.NeckPatch.curv_zero
 #print axioms CFT.NeckPatch.dens_sphere
 #print axioms CFT.NeckPatch.volume_action
-#print axioms CFT.NeckPatch.xiii4e_headline
-#print axioms CFT.NeckPatch.patch_example
 #print axioms CFT.QBij.sum_nonneg'
 #print axioms CFT.QBij.En_pos
 #print axioms CFT.QBij.En_sq
@@ -17675,6 +17703,9 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ConvexWzwDensity.ix29_general_energy_temperature
 #print axioms CFT.ConvexWzwDensity.laplace_integrand_saddle_bound
 #print axioms CFT.ConvexWzwDensity.ix29_laplace_saddle_bound_at_temperature
+#print axioms CFT.SphereVar.exists_perm3
+#print axioms CFT.SphereVar.sum_two_deltas
+#print axioms CFT.SphereVar.so_invariant_cubic
 #print axioms CFT.OrthLie.forall_fin3
 #print axioms CFT.OrthLie.comb_iota
 #print axioms CFT.OrthLie.r3_surj
@@ -20852,6 +20883,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.XII4NeckAssembly.xii4_neck_rotation_boost_complete
 #print axioms CFT.OrthLie.psE_action
 #print axioms CFT.OrthLie.psE_lie
+#print axioms CFT.OrthLie.g6_add
+#print axioms CFT.OrthLie.g6_smul
+#print axioms CFT.OrthLie.psE_linear
+#print axioms CFT.OrthLie.ellipsoid_harm
 #print axioms CFT.OrthLie.x10_headline
 #print axioms CFT.XV12CanonicalMass.xv12_explicit_matter_mass_eq_iff_combination
 #print axioms CFT.XV12CanonicalMass.xv12_constraints_iff_mass_eq_and_momentum

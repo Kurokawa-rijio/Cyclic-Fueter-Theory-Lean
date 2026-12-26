@@ -1,15 +1,17 @@
 /-
-  XIII.4-E（2）：首の中の一般の多角形の Gauss–Bonnet と、首のユークリッド作用。
+  XIII.4-E（3）：首の中の、四辺形に分けた領域の Gauss–Bonnet と、首のユークリッド作用の項。
 
-  領域は、曲がった四辺形（`NeckPatch.Patch`）を面とする有限の胞体分割で与える（どんな多角形も、中心と辺の中点を結べば四辺形に分かれる）。
-  * 内側の辺では二つの面の測地的曲率が打ち消し、内側の頂点では角の和が 2π なので
-      −A/ℓ² + ∮k ds + Σ_{境界の頂点}(π − θ_v) = 2πχ、 χ = V − E + F（`region_gauss_bonnet`）
+  領域は、曲がった四辺形（`NeckPatch.Patch`、C³ 級）を面とする有限の胞体分割で与える（`Region`）。辺の貼り合わせは同じ曲線であることを求め、
+  頂点は貼り合わせで同一視される角の組とするので、χ = V − E + F は貼り合わせた面の Euler 標数。面どうしの重なりは禁じない（面積は重複度つき）。
+  多角形が四辺形に分けられることは、ここでは述べない。
+  * 内側の辺では曲率が打ち消し（`Region.cancel`）、内側の頂点では角の和が 2π なので
+      −A/ℓ² + ∮k ds + Σ_{境界の頂点}(π − θ_v) = 2πχ（`region_gauss_bonnet`）
   * 首のユークリッド計量 ℓ²(dx² + dy²)/sin²y + ℓ²dΩ² のスカラー曲率は 0、磁場の F² = 2/ℓ⁴ を、計量と場の成分から計算し、
     作用の密度 −R/(16πG) + F²/(4g²)、1/g² = ℓ²/(4πG) を S² で積分して、体積の項 I_vol = A/(2G)（`volume_action`）
-  * 境界の Gibbons–Hawking–York の項は、断面の S² の半径が一定なので K = k で、−(1/8πG)·4πℓ²∮k ds（定義 `ghy`）。
-    体積の項と合わせると、どんな曲がった境界でも ∮k ds が消えて、角と χ だけが残る（`x_headline`）。
+  * 境界の Gibbons–Hawking–York の項は −(1/8πG)·4πℓ²∮k ds（定義 `ghy`。断面の S² の半径が一定なので外的曲率の跡は k、を定義に入れてある）
+  見出しは `NeckActionHeadline` の `xiii4e_headline`。
 -/
-import CFT.Geometry.NeckPatchGaussBonnet
+import CFT.Geometry.NeckGluing
 import CFT.Geometry.DiagonalMetricCurvature
 import CFT.Quantum.YangMillsAnsatzStress
 import Mathlib.Analysis.SpecialFunctions.Integrals
@@ -21,40 +23,84 @@ open Real Set MeasureTheory intervalIntegral InnerProductGeometry
 
 set_option maxHeartbeats 1000000
 
-/-- 補題（軽）：同じ曲線を逆向きにたどると、測地的曲率の密度は符号が変わる -/
-theorem kgd_reverse (z v a : ℂ) : kgd z (-v) a = -kgd z v a := by
-  unfold kgd
-  rw [div_neg, Complex.neg_im, Complex.neg_re]
-  ring
-
-/-- 面の四つの辺の曲率（反時計回り、定義） -/
-noncomputable def sideK (Φ : ℝ × ℝ → ℂ) : Fin 4 → ℝ := ![kS Φ 0, kT Φ 1, -kS Φ 1, -kT Φ 0]
-
 /-- 面の四つの内角（定義） -/
 noncomputable def cornerA (Φ : ℝ × ℝ → ℂ) : Fin 4 → ℝ :=
   ![angle (ds Φ (0, 0)) (dt Φ (0, 0)), angle (-ds Φ (1, 0)) (dt Φ (1, 0)), angle (-ds Φ (1, 1)) (-dt Φ (1, 1)),
     angle (ds Φ (0, 1)) (-dt Φ (0, 1))]
 
-/-- 首の中の、四辺形に分けた領域（定義）。F：面、E：辺、V：頂点、EB・VB：境界の辺と頂点 -/
+/-- 首の中の、四辺形に分けた領域（定義）。F：面、E：辺、V：頂点。`e x`、`v x` は、面 x.1 の x.2 番の辺と、その始点 -/
 structure Region (F E V : Type) [Fintype F] [Fintype E] [Fintype V] [DecidableEq E] [DecidableEq V] where
   Φ : F → ℝ × ℝ → ℂ
   patch : ∀ f, Patch (Φ f)
   e : F × Fin 4 → E
   v : F × Fin 4 → V
-  EB : Finset E
-  VB : Finset V
-  /-- 内側の辺には面の辺がちょうど二つ、境界の辺には一つ付く -/
-  two : ∀ ε, (Finset.univ.filter fun x => e x = ε).card = if ε ∈ EB then 1 else 2
-  /-- 内側の辺では、二つの面が同じ曲線を逆向きにたどるので曲率が打ち消す（`kgd_reverse`） -/
-  cancel : ∀ ε ∉ EB, ∑ x ∈ Finset.univ.filter (fun x => e x = ε), sideK (Φ x.1) x.2 = 0
-  /-- 内側の頂点のまわりの角の和は 2π -/
-  full : ∀ w ∉ VB, ∑ x ∈ Finset.univ.filter (fun x => v x = w), cornerA (Φ x.1) x.2 = 2 * π
-  /-- 境界は閉じた折れ線なので、境界の辺と頂点は同じ数 -/
-  closed : EB.card = VB.card
+  /-- 辺には面の辺が一つ（境界）か二つ（内側）付く -/
+  two : ∀ ε, (Finset.univ.filter fun x => e x = ε).card = 1 ∨ (Finset.univ.filter fun x => e x = ε).card = 2
+  /-- 内側の辺では、二つの面の辺が同じ曲線を逆向きにたどる（x 方向の平行移動は許す） -/
+  glue : ∀ x y, x ≠ y → e x = e y → ∃ a : ℝ, ∀ t ∈ Icc (0 : ℝ) 1, side (Φ x.1) x.2 t = side (Φ y.1) y.2 (1 - t) + a
+  /-- 頂点は、辺の貼り合わせで同一視される角の組と、ちょうど一対一 -/
+  vert : ∀ x y, v x = v y ↔ VRel e x y
+  vsurj : Function.Surjective v
+  /-- 境界は自分に触れない閉じた折れ線：境界の辺の始点はみな違い、境界の辺の終点は、境界の辺の始点 -/
+  bd_inj : ∀ x y, (Finset.univ.filter fun z => e z = e x).card = 1 → (Finset.univ.filter fun z => e z = e y).card = 1 → v x = v y → x = y
+  bd_next : ∀ x, (Finset.univ.filter fun z => e z = e x).card = 1 →
+    ∃ y, (Finset.univ.filter fun z => e z = e y).card = 1 ∧ v y = v (nxt x)
+  /-- 内側の頂点のまわりの角の和は 2π（錐の特異点がない） -/
+  full : ∀ w, (∀ x, v x = w → (Finset.univ.filter fun z => e z = e x).card ≠ 1) →
+    ∑ x ∈ Finset.univ.filter (fun x => v x = w), cornerA (Φ x.1) x.2 = 2 * π
 
 section region
 
 variable {F E V : Type} [Fintype F] [Fintype E] [Fintype V] [DecidableEq E] [DecidableEq V] (D : Region F E V)
+
+/-- 境界の辺、境界の頂点（定義） -/
+def Region.EB : Finset E := Finset.univ.filter fun ε => (Finset.univ.filter fun x => D.e x = ε).card = 1
+def Region.VB : Finset V := (Finset.univ.filter fun x => (Finset.univ.filter fun z => D.e z = D.e x).card = 1).image D.v
+
+theorem Region.count (ε : E) : (Finset.univ.filter fun x => D.e x = ε).card = if ε ∈ D.EB then 1 else 2 := by
+  unfold Region.EB
+  rw [Finset.mem_filter]
+  split_ifs with h
+  · exact h.2
+  · exact (D.two ε).resolve_left fun k => h ⟨Finset.mem_univ _, k⟩
+
+/-- 定理（中）：境界の辺と頂点は同じ数 -/
+theorem Region.closed : D.EB.card = D.VB.card := by
+  unfold Region.VB
+  rw [Finset.card_image_of_injOn fun x hx y hy h => D.bd_inj x y (Finset.mem_filter.1 hx).2 (Finset.mem_filter.1 hy).2 h]
+  have h : D.EB = (Finset.univ.filter fun x => (Finset.univ.filter fun z => D.e z = D.e x).card = 1).image D.e := by
+    ext ε
+    unfold Region.EB
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_image]
+    constructor
+    · intro h
+      obtain ⟨x, hx⟩ := Finset.card_eq_one.1 h
+      have : x ∈ Finset.univ.filter fun x => D.e x = ε := by rw [hx]; exact Finset.mem_singleton_self x
+      have k := (Finset.mem_filter.1 this).2
+      exact ⟨x, by rw [k]; exact h, k⟩
+    · rintro ⟨x, h, rfl⟩
+      exact h
+  rw [h, Finset.card_image_of_injOn]
+  intro x hx y _ hxy
+  obtain ⟨z, hz⟩ := Finset.card_eq_one.1 (Finset.mem_filter.1 hx).2
+  have h1 : x ∈ Finset.univ.filter fun z => D.e z = D.e x := Finset.mem_filter.2 ⟨Finset.mem_univ _, rfl⟩
+  have h2 : y ∈ Finset.univ.filter fun z => D.e z = D.e x := Finset.mem_filter.2 ⟨Finset.mem_univ _, hxy.symm⟩
+  rw [hz, Finset.mem_singleton] at h1 h2
+  exact h1.trans h2.symm
+
+/-- 定理（重）：内側の辺では、曲率が打ち消す -/
+theorem Region.cancel (ε : E) (h : ε ∉ D.EB) : ∑ x ∈ Finset.univ.filter (fun x => D.e x = ε), sideK (D.Φ x.1) x.2 = 0 := by
+  have h2 := D.count ε
+  rw [if_neg h] at h2
+  obtain ⟨x, y, hxy, hs⟩ := Finset.card_eq_two.1 h2
+  have hx : D.e x = ε := (Finset.mem_filter.1 (by rw [hs]; simp : x ∈ Finset.univ.filter fun x => D.e x = ε)).2
+  have hy : D.e y = ε := (Finset.mem_filter.1 (by rw [hs]; simp : y ∈ Finset.univ.filter fun x => D.e x = ε)).2
+  obtain ⟨a, ha⟩ := D.glue x y hxy (hx.trans hy.symm)
+  rw [hs, Finset.sum_pair hxy]
+  exact glue_cancel (D.patch x.1).smooth (D.patch y.1).smooth ha
+
+theorem Region.full' (w : V) (h : w ∉ D.VB) : ∑ x ∈ Finset.univ.filter (fun x => D.v x = w), cornerA (D.Φ x.1) x.2 = 2 * π :=
+  D.full w fun x hx k => h (Finset.mem_image.2 ⟨x, Finset.mem_filter.2 ⟨Finset.mem_univ _, k⟩, hx⟩)
 
 /-- 領域の面積（定義） -/
 noncomputable def Region.A (l : ℝ) : ℝ := ∑ f, area l (D.Φ f)
@@ -86,13 +132,13 @@ theorem region_gauss_bonnet {l : ℝ} (hl : l ≠ 0) :
     rw [← Fintype.sum_prod_type' (f := fun f i => cornerA (D.Φ f) i), ← Finset.sum_fiberwise Finset.univ D.v,
       ← Finset.sum_add_sum_compl D.VB]
     congr 1
-    rw [Finset.sum_congr rfl fun w hw => D.full w (Finset.mem_compl.1 hw), Finset.sum_const, Finset.card_compl, nsmul_eq_mul,
+    rw [Finset.sum_congr rfl fun w hw => D.full' w (Finset.mem_compl.1 hw), Finset.sum_const, Finset.card_compl, nsmul_eq_mul,
       Nat.cast_sub (Finset.card_le_univ _)]
   -- 辺の数
   have eN : (4 : ℝ) * Fintype.card F = 2 * Fintype.card E - D.EB.card := by
     have h1 : ∑ ε, (Finset.univ.filter fun x => D.e x = ε).card = Fintype.card (F × Fin 4) :=
       (Finset.card_eq_sum_card_fiberwise (f := D.e) (s := Finset.univ) (t := Finset.univ) fun _ _ => Finset.mem_univ _).symm
-    simp only [D.two] at h1
+    simp only [D.count] at h1
     rw [Fintype.card_prod, Fintype.card_fin, ← Finset.sum_add_sum_compl D.EB, Finset.sum_congr rfl fun ε hε => if_pos hε,
       Finset.sum_congr (rfl : D.EBᶜ = D.EBᶜ) fun ε hε => if_neg (Finset.mem_compl.1 hε), Finset.sum_const, Finset.sum_const,
       Finset.card_compl, smul_eq_mul, smul_eq_mul, mul_one] at h1
@@ -244,82 +290,12 @@ section headline
 
 variable {F E V : Type} [Fintype F] [Fintype E] [Fintype V] [DecidableEq E] [DecidableEq V]
 
-/-- 境界の GHY の項（定義）：−(1/8πG)∮∮K、K = k（S² の半径は一定）、S² の面積 4πℓ² -/
+/-- 境界の GHY の項（定義）：−(1/8πG)∮∮K、K = k（S² の半径が一定であることを定義に入れた）、S² の面積 4πℓ² -/
 noncomputable def ghy (G l : ℝ) (D : Region F E V) : ℝ := -(1 / (8 * π * G)) * (4 * π * l ^ 2) * D.K
 
 /-- 角の項（定義）：−(1/8πG)Σ(π − θ_v)·4πℓ² -/
 noncomputable def cornerTerm (G l : ℝ) (D : Region F E V) : ℝ := -(1 / (8 * π * G)) * (4 * π * l ^ 2) * ∑ w ∈ D.VB, (π - D.ang w)
 
-/-- 見出し XIII.4-E（定理・重）。首の中の、四辺形に分けた任意の領域 D（辺は任意の曲線）について
-    (1) 4 次元の作用の密度から、体積の項 = A/(2G)
-    (2) Gauss–Bonnet：A = ℓ²(∮k ds + Σ(π − θ_v) − 2πχ)
-    (3) 辺がすべて測地線（∮k ds = 0）なら、体積の項は角の角度と χ だけで決まり、辺の長さによらない
-    (4) GHY の項を足すと、曲がった辺でも ∮k ds が消えて、角と χ だけが残る：(ℓ²/2G)(Σ(π − θ_v) − 2πχ)
-    (5) 角の項も足すと −πℓ²χ/G：長さにも角にもよらず、χ だけで決まる。大きさは S₀ = πℓ²/G と同じ -/
-theorem xiii4e_headline (D : Region F E V) {G l : ℝ} (hG : G ≠ 0) (hl : l ≠ 0) :
-    (∑ f, volAct G l (D.Φ f) = D.A l / (2 * G)) ∧
-    (D.A l = l ^ 2 * (D.K + ∑ w ∈ D.VB, (π - D.ang w) - 2 * π * D.chi)) ∧
-    (D.K = 0 → ∑ f, volAct G l (D.Φ f) = l ^ 2 / (2 * G) * (∑ w ∈ D.VB, (π - D.ang w) - 2 * π * D.chi)) ∧
-    (∑ f, volAct G l (D.Φ f) + ghy G l D = l ^ 2 / (2 * G) * (∑ w ∈ D.VB, (π - D.ang w) - 2 * π * D.chi)) ∧
-    (∑ f, volAct G l (D.Φ f) + ghy G l D + cornerTerm G l D = -(π * l ^ 2 / G) * D.chi) := by
-  have h1 : ∑ f, volAct G l (D.Φ f) = D.A l / (2 * G) := by
-    unfold Region.A
-    rw [Finset.sum_div]
-    exact Finset.sum_congr rfl fun f _ => volume_action (D.patch f) hG hl
-  have h2 : D.A l = l ^ 2 * (D.K + ∑ w ∈ D.VB, (π - D.ang w) - 2 * π * D.chi) := by
-    have h := region_gauss_bonnet D hl
-    have hl2 : l ^ 2 ≠ 0 := pow_ne_zero 2 hl
-    have e : D.A l = -(l ^ 2) * (-(D.A l) / l ^ 2) := by field_simp
-    rw [e]
-    linear_combination -(l ^ 2) * h
-  have hp := pi_pos.ne'
-  refine ⟨h1, h2, fun hk => ?_, ?_, ?_⟩
-  · rw [h1, h2, hk]
-    field_simp
-  · rw [h1, h2]
-    unfold ghy
-    field_simp
-    ring
-  · rw [h1, h2]
-    unfold ghy cornerTerm
-    field_simp
-    ring
-
-/-- 例（中）：一つの四辺形は、χ = 1 の領域 -/
-noncomputable def single {Φ : ℝ × ℝ → ℂ} (H : Patch Φ) : Region Unit (Fin 4) (Fin 4) where
-  Φ := fun _ => Φ
-  patch := fun _ => H
-  e := fun x => x.2
-  v := fun x => x.2
-  EB := Finset.univ
-  VB := Finset.univ
-  two := by decide
-  cancel := fun ε h => absurd (Finset.mem_univ ε) h
-  full := fun w h => absurd (Finset.mem_univ w) h
-  closed := rfl
-
-/-- 例（中）：四辺形は実際にある。Φ(s, t) = s + i(1 + t) -/
-theorem patch_example : Patch fun p : ℝ × ℝ => ((p.1 : ℂ) + (1 + (p.2 : ℂ)) * Complex.I) := by
-  have hd : ∀ p : ℝ × ℝ, HasFDerivAt (fun p : ℝ × ℝ => ((p.1 : ℂ) + (1 + (p.2 : ℂ)) * Complex.I))
-      (Complex.ofRealCLM.comp (ContinuousLinearMap.fst ℝ ℝ ℝ) + (Complex.ofRealCLM.comp (ContinuousLinearMap.snd ℝ ℝ ℝ)).smulRight Complex.I) p :=
-    fun p => by
-      have a : HasFDerivAt (fun p : ℝ × ℝ => (p.1 : ℂ)) (Complex.ofRealCLM.comp (ContinuousLinearMap.fst ℝ ℝ ℝ)) p :=
-        (Complex.ofRealCLM.comp (ContinuousLinearMap.fst ℝ ℝ ℝ)).hasFDerivAt
-      have b : HasFDerivAt (fun p : ℝ × ℝ => (p.2 : ℂ)) (Complex.ofRealCLM.comp (ContinuousLinearMap.snd ℝ ℝ ℝ)) p :=
-        (Complex.ofRealCLM.comp (ContinuousLinearMap.snd ℝ ℝ ℝ)).hasFDerivAt
-      refine (a.add ((b.const_add 1).mul_const' Complex.I)).congr_fderiv ?_
-      ext <;> simp
-  refine ⟨?_, fun p hp => ?_, fun p _ => ?_⟩
-  · exact (Complex.ofRealCLM.contDiff.comp contDiff_fst).add ((contDiff_const.add (Complex.ofRealCLM.contDiff.comp contDiff_snd)).mul contDiff_const)
-  · have h2 := hp.2
-    have e : ((p.1 : ℂ) + (1 + (p.2 : ℂ)) * Complex.I).im = 1 + p.2 := by simp
-    rw [e]
-    exact ⟨by linarith [h2.1], by linarith [h2.2, pi_gt_three]⟩
-  · unfold ds dt
-    rw [(hd p).fderiv]
-    simp
-
 end headline
 
 end CFT.NeckPatch
-

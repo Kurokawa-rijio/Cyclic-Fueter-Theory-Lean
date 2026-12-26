@@ -222,6 +222,8 @@ import CFT.Geometry.HyperbolicBPSMonopoleClosed
 import CFT.Geometry.HyperbolicCurvature
 import CFT.Geometry.MonopoleLangevin
 import CFT.Geometry.NeckActionGaussBonnet
+import CFT.Geometry.NeckActionHeadline
+import CFT.Geometry.NeckGluing
 import CFT.Geometry.NeckPatchGaussBonnet
 import CFT.Geometry.NeckPolygonAction
 import CFT.Geometry.OpenHemisphereBijection
@@ -1208,6 +1210,7 @@ import CFT.Unification.ClaimAssemblyX10B13
 import CFT.Unification.ClaimAssemblyXIXII
 import CFT.Unification.ColorChargeAssembly
 import CFT.Unification.ConvexWzwDensityBridges
+import CFT.Unification.CubicInvariant
 import CFT.Unification.DiagonalFifty
 import CFT.Unification.DomainWallZeroModes
 import CFT.Unification.DyonHiggsQuantizationAssembly
