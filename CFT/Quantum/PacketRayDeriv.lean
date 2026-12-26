@@ -71,3 +71,4 @@ theorem ra1_small (hε : 0 < ε) (hr : 0 < r) (h1 : 2 * ε ≤ r ^ 2) (hν : -(1
   rw [integral_mul_left, integral_exp_neg_Ioi_zero, mul_one]
 
 end CFT.WavePacket
+
