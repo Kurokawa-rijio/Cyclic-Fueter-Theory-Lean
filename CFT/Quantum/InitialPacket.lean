@@ -74,7 +74,7 @@ theorem initial_dens (S : Eig ε ι) (hε : 0 < ε) (h1 : ε ≤ 1) {c P : ℝ} 
   obtain ⟨iD, bD⟩ := packet_dens c P hε h1 hc
   have t := ((((S.energy_tail hε.ne' na).add (S.energy_tail hε.ne' nb)).const_mul 5).add
     (((S.tail na.mem).add (S.tail nb.mem)).const_mul (KW B))).const_mul 2
-  norm_num at t
+  simp only [add_zero, mul_zero] at t
   filter_upwards [t.eventually_lt_const hδ] with s hs
   obtain ⟨a0, a1⟩ := S.v_int na s
   obtain ⟨b0, b1⟩ := S.v_int nb s
@@ -98,13 +98,16 @@ theorem initial_dens (S : Eig ε ι) (hε : 0 < ε) (h1 : ε ≤ 1) {c P : ℝ} 
     rw [e1, e2, e3, e4] at k1
     unfold gD
     linarith
-  have m := integral_mono_of_nonneg (Eventually.of_forall fun f => dens_nonneg _ _ _ _ _ _ _ _) ((iD.const_mul 2).add (iR.const_mul 2)) (Eventually.of_forall key)
+  have iT : Integrable fun f => 2 * gD ε c P f + 2 * (5 * ((ε ^ 2 * S.v1 (ga ε c P) (ga1 ε c P) s f ^ 2 + V f * S.v (ga ε c P) s f ^ 2)
+      + (ε ^ 2 * S.v1 (gb ε c P) (gb1 ε c P) s f ^ 2 + V f * S.v (gb ε c P) s f ^ 2)) + KW B * (S.v (ga ε c P) s f ^ 2 + S.v (gb ε c P) s f ^ 2)) :=
+    (iD.const_mul 2).add (iR.const_mul 2)
+  have m := integral_mono_of_nonneg (Eventually.of_forall fun f => dens_nonneg _ _ _ _ _ _ _ _) iT (Eventually.of_forall key)
   refine m.trans ?_
-  have q : ∫ f, ((fun f => 2 * gD ε c P f) + fun f => 2 * (5 * ((ε ^ 2 * S.v1 (ga ε c P) (ga1 ε c P) s f ^ 2 + V f * S.v (ga ε c P) s f ^ 2)
-      + (ε ^ 2 * S.v1 (gb ε c P) (gb1 ε c P) s f ^ 2 + V f * S.v (gb ε c P) s f ^ 2)) + KW B * (S.v (ga ε c P) s f ^ 2 + S.v (gb ε c P) s f ^ 2))) f
+  have q : ∫ f, (2 * gD ε c P f + 2 * (5 * ((ε ^ 2 * S.v1 (ga ε c P) (ga1 ε c P) s f ^ 2 + V f * S.v (ga ε c P) s f ^ 2)
+      + (ε ^ 2 * S.v1 (gb ε c P) (gb1 ε c P) s f ^ 2 + V f * S.v (gb ε c P) s f ^ 2)) + KW B * (S.v (ga ε c P) s f ^ 2 + S.v (gb ε c P) s f ^ 2)))
       = 2 * (∫ f, gD ε c P f) + 2 * (5 * ((∫ f, (ε ^ 2 * S.v1 (ga ε c P) (ga1 ε c P) s f ^ 2 + V f * S.v (ga ε c P) s f ^ 2))
         + ∫ f, (ε ^ 2 * S.v1 (gb ε c P) (gb1 ε c P) s f ^ 2 + V f * S.v (gb ε c P) s f ^ 2)) + KW B * ((∫ f, S.v (ga ε c P) s f ^ 2) + ∫ f, S.v (gb ε c P) s f ^ 2)) := by
-    rw [integral_add' (iD.const_mul 2) (iR.const_mul 2), integral_mul_left, integral_mul_left, integral_add (iE.const_mul 5) (iN.const_mul (KW B)),
+    rw [integral_add (iD.const_mul 2) (iR.const_mul 2), integral_mul_left, integral_mul_left, integral_add (iE.const_mul 5) (iN.const_mul (KW B)),
       integral_mul_left, integral_mul_left, integral_add a1 b1, integral_add a0 b0]
   refine (le_of_eq q).trans ?_
   have hs' : 2 * (5 * ((∫ f, (ε ^ 2 * S.v1 (ga ε c P) (ga1 ε c P) s f ^ 2 + V f * S.v (ga ε c P) s f ^ 2))
