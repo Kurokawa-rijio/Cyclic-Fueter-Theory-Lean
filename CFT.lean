@@ -382,6 +382,7 @@ import CFT.Quantum.EllipsoidDiracOperator
 import CFT.Quantum.EllipsoidGaussEquation
 import CFT.Quantum.EllipsoidMasslessModes
 import CFT.Quantum.EllipsoidShapeOperator
+import CFT.Quantum.EllipsoidSphereModel
 import CFT.Quantum.EntropyAreaAssembly
 import CFT.Quantum.EntropyTemperatureMagneticAction
 import CFT.Quantum.EuclideanActionBoundary
