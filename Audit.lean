@@ -568,6 +568,7 @@ import CFT.Quantum.OscillatorSl2
 import CFT.Quantum.PacketChoose
 import CFT.Quantum.PacketCircle
 import CFT.Quantum.PacketEnergy
+import CFT.Quantum.PacketError
 import CFT.Quantum.PacketEvolved
 import CFT.Quantum.PacketExpect
 import CFT.Quantum.PacketFamily
@@ -3574,6 +3575,12 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SelfDual4.decomp
 #print axioms CFT.SelfDual4.selfDual_of_right_zero
 #print axioms CFT.SelfDual4.antiSelfDual_of_left_zero
+#print axioms CFT.Shooting.mono_Icc
+#print axioms CFT.Shooting.pos_sys
+#print axioms CFT.Shooting.stay_pos
+#print axioms CFT.Shooting.sol_close
+#print axioms CFT.Shooting.pos_of_nonneg
+#print axioms CFT.Shooting.shooting
 #print axioms CFT.Sl2Strings.two_app
 #print axioms CFT.Sl2Strings.four_app
 #print axioms CFT.Sl2Strings.Rep.h_f
@@ -8259,6 +8266,11 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.FermionTA.center_path
 #print axioms CFT.FermionTA.parity_shift
 #print axioms CFT.FermionTA.no_physical_state
+#print axioms CFT.FiniteCoupling.pk_cont
+#print axioms CFT.FiniteCoupling.neg_at_one
+#print axioms CFT.FiniteCoupling.pos_at_small
+#print axioms CFT.FiniteCoupling.mem_of_decay
+#print axioms CFT.FiniteCoupling.finite_coupling_coincidence
 #print axioms CFT.ModEnergy.cA_deriv
 #print axioms CFT.ModEnergy.cB_deriv
 #print axioms CFT.ModEnergy.cb_df
@@ -9915,6 +9927,9 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ModEnergy.gH_eq
 #print axioms CFT.ModEnergy.gH_cont
 #print axioms CFT.ModEnergy.packet_var
+#print axioms CFT.WavePacket.exp_inv
+#print axioms CFT.WavePacket.Qc_nn
+#print axioms CFT.WavePacket.Er_le
 #print axioms CFT.WavePacket.gm_eq
 #print axioms CFT.WavePacket.uw_eq
 #print axioms CFT.WavePacket.gm_conj
@@ -9958,6 +9973,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.WavePacket.Orb.cont
 #print axioms CFT.WavePacket.bo_meas
 #print axioms CFT.WavePacket.hset
+#print axioms CFT.WavePacket.bo'_zero
 #print axioms CFT.WavePacket.bo'_le
 #print axioms CFT.WavePacket.bo'_eq
 #print axioms CFT.WavePacket.CF.mono
