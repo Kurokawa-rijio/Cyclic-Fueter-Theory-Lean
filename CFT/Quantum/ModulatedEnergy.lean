@@ -18,10 +18,10 @@ def V (f : ℝ) : ℝ := (1 - f ^ 2) ^ 2
 def V1 (f : ℝ) : ℝ := 4 * f ^ 3 - 4 * f
 
 theorem V_deriv (f : ℝ) : HasDerivAt V (V1 f) f := by
-  have h := ((hasDerivAt_id f).pow 2).const_sub 1 |>.pow 2
+  have h0 : HasDerivAt (fun f : ℝ => 1 - f ^ 2) (-(2 * f)) f := by simpa using (hasDerivAt_pow 2 f).const_sub 1
+  have h : HasDerivAt (fun f : ℝ => (1 - f ^ 2) ^ 2) _ f := h0.pow 2
   refine h.congr_deriv ?_
   unfold V1
-  simp only [id]
   push_cast
   ring
 
@@ -116,19 +116,37 @@ theorem dens_deriv (hε : ε ≠ 0) (h : Wave ε a b a1 b1 m n m1 n1) {c P : ℝ
   have q4 := h.fb1 η f
   have q5 := h.fm η f
   have q6 := h.fn η f
-  have p0 := (q1.mul q4).sub (q2.mul q3)
-  have F := (((q3.mul q6).sub (q4.mul q5)).const_mul (-ε)).sub ((((((q1.mul q5).add (q2.mul q6)).const_mul (1 / 2)).sub
-    (((V_deriv f).const_mul (1 / 2)).mul ((q1.pow 2).add (q2.pow 2)))).add (((q3.pow 2).add (q4.pow 2)).const_mul (1 / 2 * ε ^ 2))).const_mul (2 * P η))
-    |>.add ((((hy.const_mul (V1 (c η))).const_sub (P η ^ 2 - V (c η))).add ((hy.pow 2).const_mul 3)).mul (p0.const_mul ε))
+  have p0 : HasDerivAt (fun f => a η f * b1 η f - b η f * a1 η f) _ f := (q1.mul q4).sub (q2.mul q3)
+  have p1 : HasDerivAt (fun f => a1 η f * n η f - b1 η f * m η f) _ f := (q3.mul q6).sub (q4.mul q5)
+  have p2 : HasDerivAt (fun f => a η f * m η f + b η f * n η f) _ f := (q1.mul q5).add (q2.mul q6)
+  have p3 : HasDerivAt (fun f => a η f ^ 2 + b η f ^ 2) _ f := (q1.pow 2).add (q2.pow 2)
+  have p4 : HasDerivAt (fun f => a1 η f ^ 2 + b1 η f ^ 2) _ f := (q3.pow 2).add (q4.pow 2)
+  have p5 : HasDerivAt (fun f => 1 / 2 * V f * (a η f ^ 2 + b η f ^ 2)) _ f := ((V_deriv f).const_mul (1 / 2)).mul p3
+  have p6 : HasDerivAt (fun f => 1 / 2 * (a η f * m η f + b η f * n η f) - 1 / 2 * V f * (a η f ^ 2 + b η f ^ 2) + 1 / 2 * ε ^ 2 * (a1 η f ^ 2 + b1 η f ^ 2)) _ f :=
+    ((p2.const_mul (1 / 2)).sub p5).add (p4.const_mul (1 / 2 * ε ^ 2))
+  have p7 : HasDerivAt (fun f => (f - c η) ^ 2) _ f := hy.pow 2
+  have p8 : HasDerivAt (fun f => P η ^ 2 - V (c η) - V1 (c η) * (f - c η) + 3 * (f - c η) ^ 2) _ f :=
+    ((hy.const_mul (V1 (c η))).const_sub (P η ^ 2 - V (c η))).add (p7.const_mul 3)
+  have F : HasDerivAt (fun f => flux ε (c η) (P η) (a η f) (b η f) (a1 η f) (b1 η f) (m η f) (n η f) f) _ f :=
+    ((p1.const_mul (-ε)).sub (p6.const_mul (2 * P η))).add (p8.mul (p0.const_mul ε))
   refine ⟨_, F, ?_⟩
   have r1 := h.ta η f
   have r2 := h.tb η f
   have r3 := h.ta1 η f
   have r4 := h.tb1 η f
-  have hcy := (hc η).const_sub f
-  have hWt := (hcy.pow 2).mul ((((hcy.add ((hc η).const_mul 2)).pow 2).const_add 1).add (((hc η).pow 2).const_mul 2))
-  have G := (((((r3.pow 2).add (r4.pow 2)).const_mul (ε ^ 2)).sub (((hP η).const_mul 2).mul (((r1.mul r4).sub (r2.mul r3)).const_mul ε))).add
-    (((hP η).pow 2).mul ((r1.pow 2).add (r2.pow 2)))).add (hWt.mul ((r1.pow 2).add (r2.pow 2)))
+  have hcy : HasDerivAt (fun η => f - c η) (-(-P η)) η := (hc η).const_sub f
+  have g0 : HasDerivAt (fun η => f - c η + 2 * c η) _ η := hcy.add ((hc η).const_mul 2)
+  have g1 : HasDerivAt (fun η => (f - c η) ^ 2) _ η := hcy.pow 2
+  have g2 : HasDerivAt (fun η => (f - c η + 2 * c η) ^ 2) _ η := g0.pow 2
+  have g3 : HasDerivAt (fun η => c η ^ 2) _ η := (hc η).pow 2
+  have g4 : HasDerivAt (fun η => 1 + (f - c η + 2 * c η) ^ 2 + 2 * c η ^ 2) _ η := (g2.const_add 1).add (g3.const_mul 2)
+  have g5 : HasDerivAt (fun η => W (c η) f) _ η := g1.mul g4
+  have g6 : HasDerivAt (fun η => a η f ^ 2 + b η f ^ 2) _ η := (r1.pow 2).add (r2.pow 2)
+  have g7 : HasDerivAt (fun η => a1 η f ^ 2 + b1 η f ^ 2) _ η := (r3.pow 2).add (r4.pow 2)
+  have g8 : HasDerivAt (fun η => a η f * b1 η f - b η f * a1 η f) _ η := (r1.mul r4).sub (r2.mul r3)
+  have g9 : HasDerivAt (fun η => P η ^ 2) _ η := (hP η).pow 2
+  have G : HasDerivAt (fun η => dens ε (c η) (P η) (a η f) (b η f) (a1 η f) (b1 η f) f) _ η :=
+    (((g7.const_mul (ε ^ 2)).sub (((hP η).const_mul 2).mul (g8.const_mul ε))).add (g9.mul g6)).add (g5.mul g6)
   refine G.congr_deriv ?_
   unfold rest V V1
   push_cast
