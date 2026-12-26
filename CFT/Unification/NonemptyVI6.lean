@@ -2,7 +2,7 @@ import CFT.Foundations.HypothesisType
 import CFT.Quantum.AffineHeadline
 
 /-!
-# VI.6 の定理の仮定をみたす例（標準の表現 S と恒等写像）
+# VI.6 の定理の仮定をみたす例（標準の表現 S と、S から S への恒等写像）
 -/
 
 open MeasureTheory

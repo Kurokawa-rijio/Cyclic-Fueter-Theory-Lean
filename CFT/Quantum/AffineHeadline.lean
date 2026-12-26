@@ -59,7 +59,7 @@ theorem lc_semigroup (t : ℝ) (ψ : ℝ → ℂ) (u : ℝ) :
 
 theorem lc_surj (f : ℝ → ℂ) : ∃ ψ : ℝ → ℂ, lc ψ = f := by
   refine ⟨fun k => ((rexp (-(Real.log k / 2)) : ℝ) : ℂ) * f (Real.log k), funext fun u => ?_⟩
-  unfold lc
+  show ((rexp (u / 2) : ℝ) : ℂ) * (((rexp (-(Real.log (rexp u) / 2)) : ℝ) : ℂ) * f (Real.log (rexp u))) = f u
   rw [Real.log_exp, ← mul_assoc, ← Complex.ofReal_mul, ← Real.exp_add, add_neg_cancel, Real.exp_zero, Complex.ofReal_one, one_mul]
 
 /-! ### 生成子 -/
@@ -120,8 +120,10 @@ theorem S_generator {f g : L2R} (h : g =ᵐ[volume] fun u => ((rexp u : ℝ) : �
 
 /-! ### 見出し -/
 
+universe u v
+
 /-- 種類：定理（VI.6 の見出し）。物理的内積は (P1)〜(P3) のもとで、ユニタリ同値と正の定数倍を除いて一意 -/
-theorem vi6_headline.{u, v} :
+theorem vi6_headline :
     -- 1. 古典：K の値域と affine の括弧
     ((∀ a b pa c l T : ℝ, 0 < b → pa ≠ 0 →
         8 * c ^ 2 * l < (pa ^ 2 + 4 * c ^ 2 * (b ^ 2 + l ^ 2)) / b
