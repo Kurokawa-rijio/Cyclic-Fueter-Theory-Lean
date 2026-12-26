@@ -38,7 +38,8 @@ theorem mul_skew (a b : ι) (S : Matrix κ ι ℝ) (i : κ) (j : ι) :
 theorem skew_trans (a b : ι) : (pairSkew a b)ᵀ = -pairSkew a b := by
   ext i j
   rw [Matrix.transpose_apply, Matrix.neg_apply, pairSkew_apply, pairSkew_apply]
-  by_cases h1 : i = a <;> by_cases h2 : i = b <;> by_cases h3 : j = a <;> by_cases h4 : j = b <;> simp [h1, h2, h3, h4]
+  simp only [@and_comm (j = a), @and_comm (j = b)]
+  ring
 
 /-- [A_ab, S]（定義） -/
 def ad (a b : ι) (S : Matrix ι ι ℝ) : Matrix ι ι ℝ := pairSkew a b * S - S * pairSkew a b
@@ -212,6 +213,15 @@ theorem symmTraceless_lie_irreducible (h3 : 3 ≤ Fintype.card ι) (W : Submodul
   rw [ad_pairSym p q hpq] at h
   exact half (by norm_num) h
 
+/-- 補題（軽）：3 点以上の集合では、a と違う 2 点がとれる -/
+theorem pick3 {τ : Type*} [Fintype τ] [DecidableEq τ] (h : 3 ≤ Fintype.card τ) (a : τ) : ∃ b d : τ, b ≠ a ∧ d ≠ a ∧ b ≠ d := by
+  obtain ⟨b, d, e, hbd, hbe, hde⟩ := Fintype.two_lt_card_iff.1 (by omega : 2 < Fintype.card τ)
+  by_cases h1 : b = a
+  · exact ⟨d, e, fun h => hbd (by rw [h1, h]), fun h => hbe (by rw [h1, h]), hde⟩
+  · by_cases h2 : d = a
+    · exact ⟨b, e, h1, fun h => hde (by rw [h2, h]), hbe⟩
+    · exact ⟨b, d, h1, h2, hbd⟩
+
 /-- 定理（重）：行も列も 3 以上の長方形の行列は、左からの so(m) と右からの so(n) の作用で既約 -/
 theorem rect_lie_irreducible (h3 : 3 ≤ Fintype.card ι) (h3' : 3 ≤ Fintype.card κ) (W : Submodule ℝ (Matrix ι κ ℝ))
     (hl : ∀ a b : ι, ∀ X ∈ W, pairSkew a b * X ∈ W) (hr : ∀ c d : κ, ∀ X ∈ W, X * pairSkew c d ∈ W) : W = ⊥ ∨ W = ⊤ := by
@@ -223,16 +233,8 @@ theorem rect_lie_irreducible (h3 : 3 ≤ Fintype.card ι) (h3' : 3 ≤ Fintype.c
     by_contra hn
     push_neg at hn
     exact hne (Matrix.ext hn)
-  have pick : ∀ {τ : Type _} [Fintype τ] [DecidableEq τ], 3 ≤ Fintype.card τ → ∀ a : τ, ∃ b d : τ, b ≠ a ∧ d ≠ a ∧ b ≠ d := by
-    intro τ _ _ h a
-    obtain ⟨b, d, e, hbd, hbe, hde⟩ := Fintype.two_lt_card_iff.1 (by omega : 2 < Fintype.card τ)
-    by_cases h1 : b = a
-    · exact ⟨d, e, fun h => hbd (by rw [h1, h]), fun h => hbe (by rw [h1, h]), hde⟩
-    · by_cases h2 : d = a
-      · exact ⟨b, e, h1, fun h => hde (by rw [h2, h]), hbe⟩
-      · exact ⟨b, d, h1, h2, hbd⟩
-  obtain ⟨b, d, hba, hda, hbd⟩ := pick h3 a
-  obtain ⟨b', d', hba', hda', hbd'⟩ := pick h3' c
+  obtain ⟨b, d, hba, hda, hbd⟩ := pick3 h3 a
+  obtain ⟨b', d', hba', hda', hbd'⟩ := pick3 h3' c
   -- 行 a だけを残す
   have row : ∀ Z : Matrix ι κ ℝ, pairSkew a b * (pairSkew a b * (pairSkew a d * (pairSkew a d * Z)))
       = Matrix.of fun i j => if i = a then Z a j else 0 := fun Z => by
