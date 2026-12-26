@@ -1196,6 +1196,7 @@ import CFT.Unification.DyonHiggsQuantizationAssembly
 import CFT.Unification.EYMInitialData
 import CFT.Unification.Ellipsoid54Decomposition
 import CFT.Unification.EllipsoidCubic
+import CFT.Unification.EllipsoidHeadline
 import CFT.Unification.EllipsoidMoments
 import CFT.Unification.EllipsoidMonotone
 import CFT.Unification.EllipsoidRicci
@@ -20588,6 +20589,9 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.IXYM.Fau_diag
 #print axioms CFT.IXYM.ym_first_variation
 #print axioms CFT.IXYM.u1_projection
+#print axioms CFT.SphereVar.CS.cmul
+#print axioms CFT.SphereVar.CS.plus
+#print axioms CFT.SphereVar.JJ_deriv
 #print axioms CFT.SphereVar.DD_jet
 #print axioms CFT.SphereVar.F_deriv
 #print axioms CFT.SphereVar.J0_pos
@@ -20610,6 +20614,16 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SphereVar.J2.mul
 #print axioms CFT.SphereVar.J2_JJ
 #print axioms CFT.SphereVar.JJ_cs
+#print axioms CFT.SphereVar.axes_inv
+#print axioms CFT.SphereVar.axes_pos
+#print axioms CFT.SphereVar.ell_density
+#print axioms CFT.SphereVar.ell_energy
+#print axioms CFT.SphereVar.ell_totals
+#print axioms CFT.SphereVar.ind_01
+#print axioms CFT.SphereVar.ind_sum
+#print axioms CFT.SphereVar.sum_w
+#print axioms CFT.SphereVar.x10c_headline
+#print axioms CFT.SphereVar.zZ_sq
 #print axioms CFT.SphereVar.ibp_w
 #print axioms CFT.SphereVar.moment_step
 #print axioms CFT.SphereVar.qq_deriv

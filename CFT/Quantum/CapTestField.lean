@@ -40,7 +40,6 @@ theorem partials {w : ℝ × ℝ → ℝ} (hw : ContDiff ℝ 2 w) :
       HasDerivAt (fun s => fderiv ℝ w (γ s) a) (fderiv ℝ (fderiv ℝ w) (γ t) v a) t := fun γ v a t h => by
     refine (((d2 (γ t)).comp_hasDerivAt t h).clm_apply (hasDerivAt_const t a)).congr_deriv ?_
     rw [map_zero, add_zero]
-    rfl
   exact ⟨⟨c1.clm_apply continuous_const, c1.clm_apply continuous_const,
     (c2.clm_apply continuous_const).clm_apply continuous_const, (c2.clm_apply continuous_const).clm_apply continuous_const⟩,
     fun η χ => ⟨(d1 (η, χ)).comp_hasDerivAt η (lE η χ), two (fun s => (s, χ)) (1, 0) (1, 0) η (lE η χ),
@@ -112,7 +111,12 @@ theorem coeff_ode {w : ℝ × ℝ → ℝ} (h : IsTest w) (n : ℕ) (η : ℝ) :
       + -((n : ℝ) ^ 2 + 4 * n + 1) * (w (η, χ) * phi n χ)) := by
     unfold coeff
     refine integral_congr_ae ?_
-    have hne : ∀ᵐ x : ℝ ∂volume, x ≠ π := compl_mem_ae_iff.2 (by simp)
+    have hne : ∀ᵐ x : ℝ ∂volume, x ≠ π := by
+      have e : {a : ℝ | ¬a ≠ π} = {π} := by
+        ext a
+        simp
+      rw [ae_iff, e]
+      exact measure_singleton π
     filter_upwards [hne] with χ hχ hm
     rw [uIoc_of_le pi_pos.le] at hm
     have hI : χ ∈ Ioo 0 π := ⟨hm.1, lt_of_le_of_ne hm.2 hχ⟩
