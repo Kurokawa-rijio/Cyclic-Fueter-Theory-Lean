@@ -508,6 +508,7 @@ import CFT.Quantum.ModeTimeEvolution
 import CFT.Quantum.ModulatedBounds
 import CFT.Quantum.ModulatedEnergy
 import CFT.Quantum.ModulatedFlux
+import CFT.Quantum.ModulatedGrowth
 import CFT.Quantum.MomentumSpaceMetrics
 import CFT.Quantum.MonopoleDiracBase
 import CFT.Quantum.MonopoleDiracGauge

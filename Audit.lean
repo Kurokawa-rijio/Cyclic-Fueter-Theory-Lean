@@ -511,6 +511,7 @@ import CFT.Quantum.ModeTimeEvolution
 import CFT.Quantum.ModulatedBounds
 import CFT.Quantum.ModulatedEnergy
 import CFT.Quantum.ModulatedFlux
+import CFT.Quantum.ModulatedGrowth
 import CFT.Quantum.MomentumSpaceMetrics
 import CFT.Quantum.MonopoleDiracBase
 import CFT.Quantum.MonopoleDiracGauge
@@ -9240,6 +9241,13 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ModEnergy.flux_deriv
 #print axioms CFT.ModEnergy.dens_deriv'
 #print axioms CFT.ModEnergy.poly_exp
+#print axioms CFT.ModEnergy.Wave.cont
+#print axioms CFT.ModEnergy.dens_cont
+#print axioms CFT.ModEnergy.rest_cont
+#print axioms CFT.ModEnergy.dens_nonneg
+#print axioms CFT.ModEnergy.int_of_bound
+#print axioms CFT.ModEnergy.Gm_deriv
+#print axioms CFT.ModEnergy.growth_G
 #print axioms CFT.FrameDirac.ballMap_speed
 #print axioms CFT.FrameDirac.ballMap_metric
 #print axioms CFT.MonopoleDirac.em_add_left

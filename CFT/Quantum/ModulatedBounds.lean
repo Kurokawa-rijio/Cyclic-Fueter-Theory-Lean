@@ -8,6 +8,7 @@ import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import Mathlib.MeasureTheory.Integral.ExpDecay
+import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 
 namespace CFT.ModEnergy
 
@@ -20,11 +21,10 @@ theorem exp_abs_int : Integrable fun f : ℝ => Real.exp (-|f|) := by
     refine h.congr_fun (fun f hf => ?_) measurableSet_Ioi
     show Real.exp (-1 * f) = Real.exp (-|f|)
     rw [abs_of_pos hf, neg_one_mul]
-  have h2 : IntegrableOn (fun f : ℝ => Real.exp (-|f|)) (Iio 0) := by
-    have h := h1.comp_neg
-    rw [Set.neg_Ioi, neg_zero] at h
-    simpa only [abs_neg] using h
-  have h3 : IntegrableOn (fun f : ℝ => Real.exp (-|f|)) (Iic 0) := (integrableOn_Iic_iff_integrableOn_Iio).2 h2
+  have h3 : IntegrableOn (fun f : ℝ => Real.exp (-|f|)) (Iic 0) := by
+    refine (integrableOn_exp_Iic 0).congr_fun (fun f hf => ?_) measurableSet_Iic
+    show Real.exp f = Real.exp (-|f|)
+    rw [abs_of_nonpos hf, neg_neg]
   have := h3.union h1
   rwa [Iic_union_Ioi, integrableOn_univ] at this
 
