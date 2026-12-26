@@ -1,5 +1,6 @@
 import CFT.Quantum.NeckQuantumHeadline
 import CFT.Foundations.HypothesisType
+import CFT.Unification.NonemptyTextHandC
 
 /-!
 # V.7-N の定理の仮定をみたす例
@@ -7,7 +8,9 @@ import CFT.Foundations.HypothesisType
 
 open Real
 
-namespace CFT.NonemptyV7N -- 再
+namespace CFT.NonemptyV7N
+
+set_option maxHeartbeats 0
 
 theorem nv_Q_rec : hyp% CFT.NeckModes.Q_rec := ⟨2, one_lt_two, 0, trivial⟩
 theorem nv_Q_zero : hyp% CFT.NeckModes.Q_zero := ⟨2, one_lt_two, trivial⟩
@@ -62,5 +65,24 @@ theorem nv_v7n_backreaction : hyp% CFT.NeckQuantumHeadline.v7n_backreaction := b
     | exact ⟨1, 1 / (4 * π), 1, 1, 1, 0, 0, one_pos, by positivity, one_ne_zero, one_pos, lg, by norm_num, trivial⟩
     | exact ⟨1, 1 / (4 * π), 1, 1, 1, 0, 0, one_pos, by positivity, one_ne_zero, one_pos, lg, by norm_num, r, L, hr, hL, trivial⟩
     | exact ⟨1, 1 / (4 * π), 1, 1, 1, 0, 0, one_pos, by positivity, one_ne_zero, one_pos, lg, by norm_num, r, L, hr, hL, e, trivial⟩
+
+theorem nv_first_order : hyp% CFT.NeckQuantumHeadline.first_order := by
+  have h0 : √(1 + 4 * (0 : ℝ)) = 1 := by norm_num
+  nonvac_split
+  all_goals first
+    | exact ⟨1, one_pos, trivial⟩
+    | exact ⟨1, one_pos, 1, 0, one_pos, le_refl 0, by rw [h0]; norm_num, trivial⟩
+    | exact ⟨1, one_pos, 1, 1, 0, one_pos, le_refl 0, by rw [h0]; norm_num, by norm_num, trivial⟩
+
+section Trig
+open CFT.TrigField CFT.NonemptyTextHandC
+theorem exE (K : Type) [Field K] [Algebra P K] [IsFractionRing P K] : hyp% CFT.NeckQuantumHeadline.neck_einstein2 := by
+  haveI := charZeroK K
+  have h1 : dp K 0 (co K 1) = 0 := by simp [dp_a K, d_co]
+  have h2 : dp K 1 (dp K 1 (co K 1)) = co K 1 * (1 : K) ^ 2 := by simpa using Nxx K
+  nonvac_split
+  all_goals exact ⟨K, inferInstance, inferInstance, dp K, co K 1, 1, 1, si K 2, co K 2, sphS K, h1, h2, by simp, by simp, trivial⟩
+end Trig
+theorem nv_neck_einstein2 : hyp% CFT.NeckQuantumHeadline.neck_einstein2 := exE (FractionRing CFT.TrigField.P)
 
 end CFT.NonemptyV7N

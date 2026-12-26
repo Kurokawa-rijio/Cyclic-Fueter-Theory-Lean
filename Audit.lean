@@ -4949,6 +4949,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Index.VI_6_headline
 #print axioms CFT.Index.V_7p_headline
 #print axioms CFT.Index.V_7p_lag_expand
+#print axioms CFT.Index.V_7N_neck_stress
+#print axioms CFT.Index.V_7N_backreaction
 #print axioms CFT.BridgeQ.bridgeQ_conserved
 #print axioms CFT.BridgeQ.cap_Q_zero
 #print axioms CFT.BridgeQ.neck_Q
@@ -18453,6 +18455,9 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonemptyV7N.lg
 #print axioms CFT.NonemptyV7N.sol_ex
 #print axioms CFT.NonemptyV7N.nv_v7n_backreaction
+#print axioms CFT.NonemptyV7N.nv_first_order
+#print axioms CFT.NonemptyV7N.exE
+#print axioms CFT.NonemptyV7N.nv_neck_einstein2
 #print axioms CFT.NonemptyV7p.lev2
 #print axioms CFT.NonemptyV7p.nv_scalar_spectrum
 #print axioms CFT.NonemptyV7p.nv_vector_spectrum

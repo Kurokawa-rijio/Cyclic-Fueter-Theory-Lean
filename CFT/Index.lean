@@ -1,3 +1,4 @@
+import CFT.Quantum.NeckQuantumHeadline
 import CFT.Quantum.MeronHeadline
 import CFT.Quantum.CapStressHeadline
 /-
@@ -606,13 +607,13 @@ alias V_7p_cap_backreaction_ratio := CFT.FixDyn.cap_backreaction_ratio
 /-- V.7′（ダンベル、完（連言））の旧い部品。代表定理は `CFT.MeronHeadline.v7p_headline` -/
 alias V_7p_backreaction_grows := CFT.FixDyn.backreaction_grows
 
-/-- V.7-N(ダンベル、部（推論欠落）、旧:完(橋)):首 AdS₂ × S² の上の共形場の量子応力。運動学:首。作用:共形場の有効作用(アノマリー)。力学:負の宇宙定数の働き、半径が縮む -/
+/-- V.7-N（ダンベル、完（連言））の旧い部品。代表定理は `CFT.NeckQuantumHeadline.v7n_backreaction` -/
 alias V_7N_neck_ricci := CFT.NeckQuantum.neck_ricci
 
-/-- V.7-N(ダンベル、部（推論欠落）、旧:完(橋)):首 AdS₂ × S² の上の共形場の量子応力。運動学:首。作用:共形場の有効作用(アノマリー)。力学:負の宇宙定数の働き、半径が縮む -/
+/-- V.7-N（ダンベル、完（連言））の旧い部品。代表定理は `CFT.NeckQuantumHeadline.v7n_backreaction` -/
 alias V_7N_neck_H3 := CFT.NeckQuantum.neck_H3
 
-/-- V.7-N(ダンベル、部（推論欠落）、旧:完(橋)):首 AdS₂ × S² の上の共形場の量子応力。運動学:首。作用:共形場の有効作用(アノマリー)。力学:負の宇宙定数の働き、半径が縮む -/
+/-- V.7-N（ダンベル、完（連言））の旧い部品。代表定理は `CFT.NeckQuantumHeadline.v7n_backreaction` -/
 alias V_7N_neck_backreaction := CFT.NeckQuantum.neck_backreaction
 
 
@@ -2365,7 +2366,7 @@ alias XV_27_xv27_tau_coefficient_unique := CFT.WgcCasimirDirac.xv27_tau_coeffici
 /-- V.7′（ダンベル、完（連言））の旧い部品。代表定理は `CFT.MeronHeadline.v7p_headline` -/
 alias V_7p_beta_density_exists_unique := CFT.BetaNeckEllipsoidClassification.beta_density_exists_unique
 
-/-- V.7-N(部（推論欠落）):代表定理 `CFT.BetaNeckEllipsoidClassification.neck_backreaction_sign`。留保:反作用方程式の導出と状態の項の分類が入力 -/
+/-- V.7-N（ダンベル、完（連言））の旧い部品。代表定理は `CFT.NeckQuantumHeadline.v7n_backreaction` -/
 alias V_7_N_neck_backreaction_sign := CFT.BetaNeckEllipsoidClassification.neck_backreaction_sign
 
 /-- VII.4(部（推論欠落）):代表定理 `CFT.BetaNeckEllipsoidClassification.ellipsoid_coeff_strict_local_min`。留保:第一変分の公式、方向の一致、摂動展開、スペクトルの不変性が仮定 -/
@@ -2730,5 +2731,11 @@ alias V_7p_headline := CFT.MeronHeadline.v7p_headline
 
 /-- V.7′（完（連言））：Yang–Mills の作用の二次の変分 -/
 alias V_7p_lag_expand := CFT.MeronAction.Fields.lag_expand
+
+/-- V.7-N（完（連言））：首の上の量子応力。代表定理 `CFT.NeckQuantumHeadline.neck_stress`・`v7n_backreaction` -/
+alias V_7N_neck_stress := CFT.NeckQuantumHeadline.neck_stress
+
+/-- V.7-N（完（連言））：首の反作用 -/
+alias V_7N_backreaction := CFT.NeckQuantumHeadline.v7n_backreaction
 
 end CFT.Index

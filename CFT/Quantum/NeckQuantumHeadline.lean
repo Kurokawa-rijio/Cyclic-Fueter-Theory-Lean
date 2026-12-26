@@ -190,11 +190,9 @@ theorem first_order {l : ℝ} (hl : 0 < l) :
     exact (this.const_add 1).congr_deriv (by norm_num)
   have key : ∀ (f : ℝ → ℝ) (f' : ℝ), HasDerivAt f f' 0 → f 0 = 2 → HasDerivAt (fun ε => l * √(2 / f ε)) (-(l * f' / 4)) 0 := fun f f' hf h0 => by
     have h2 : f 0 ≠ 0 := by rw [h0]; norm_num
-    have := (((hasDerivAt_const (0 : ℝ) (2 : ℝ)).div hf h2).sqrt (by simp only [Pi.div_apply]; rw [h0]; norm_num)).const_mul l
+    have := (((hasDerivAt_const (0 : ℝ) (2 : ℝ)).div hf h2).sqrt (by rw [h0]; norm_num)).const_mul l
     refine this.congr_deriv ?_
-    simp only [Pi.div_apply]
-    rw [h0]
-    norm_num
+    rw [h0, div_self (two_ne_zero' ℝ), Real.sqrt_one]
     ring
   refine ⟨fun r ε hr he h => aux r _ hr (by positivity) h, fun r L ε hL he h h' => aux L _ hL (by positivity) ?_, ?_, ?_⟩
   · rw [h', h]
