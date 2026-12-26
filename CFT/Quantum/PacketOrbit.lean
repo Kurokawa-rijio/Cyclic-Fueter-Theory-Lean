@@ -85,7 +85,6 @@ theorem flow_orbit {q : ℝ → ℝ × ℝ} {P : ℝ → ℝ × ℝ →L[ℝ] �
   · exact ((u (η0 - η)).2.1.comp η (s η)).congr_deriv (by ring)
   · exact ((u (η0 - η)).2.2.2.1.comp η (s η)).congr_deriv (by unfold V1; ring)
   · simp only [sub_self]
-    simp only at e
     unfold V
     linarith
 

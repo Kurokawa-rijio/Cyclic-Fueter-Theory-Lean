@@ -82,3 +82,4 @@ theorem bo_hat {Y x0 R η0 : ℝ} (hs : Supp Y x0 b) {q : ℝ → ℝ × ℝ} {P
   rw [intervalIntegral.integral_comp_sub_left (fun η => hat volume b (q η) (P η)), sub_neg_eq_add]
 
 end CFT.WavePacket
+
