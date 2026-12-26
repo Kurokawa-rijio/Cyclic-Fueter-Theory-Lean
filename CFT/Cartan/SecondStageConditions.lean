@@ -7,6 +7,7 @@
   * `leftker_finrank`：階数 12 なら左核は 9 次元。`cond_rank`：両立条件のうち独立なものは高々 2 本。
 -/
 import CFT.Cartan.SecondStageRankLocus
+import CFT.Cartan.SecondStageSystem
 import CFT.Cartan.TorsionLeftKernel
 
 open scoped Matrix
@@ -56,9 +57,6 @@ def Wv (x : Fin 7 → K) : Fin 4 ⊕ Fin 3 → Row → K
 def dt (w s : Row → K) : K := ∑ ρ, w ρ * s ρ
 
 variable [CharZero K] [Algebra ℚ K]
-
-/-- x での Bochner の多項式の値（定義） -/
-def BjX (x : Fin 7 → K) : K := Bj (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) (x 6)
 
 /-- L0j は e_0 B の短い式と等しい -/
 theorem L0_eq {x : Fin 7 → K} (hx : Dist x) (f : Fin 4 → K) (E : Fin 3 → Fin 4 → K) :

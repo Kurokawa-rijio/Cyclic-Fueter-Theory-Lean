@@ -37,6 +37,7 @@ import CFT.Cartan.SecondStageRank12NearSelRow
 import CFT.Cartan.SecondStageRank12NearStarForms
 import CFT.Cartan.SecondStageRankLocus
 import CFT.Cartan.SecondStageSystem
+import CFT.Cartan.SecondStageSystemDefs
 import CFT.Cartan.TorsionLeftKernel
 import CFT.Cartan.TorsionRow3
 import CFT.Cartan.TorsionRow6
@@ -1722,12 +1723,6 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Cartan.Jet.ker_hess
 #print axioms CFT.Cartan.Jet.inj_iff
 #print axioms CFT.Cartan.Jet.rank_iff
-#print axioms CFT.Cartan.Jet.sum12
-#print axioms CFT.Cartan.Jet.Amat_mulVec
-#print axioms CFT.Cartan.Jet.GB3
-#print axioms CFT.Cartan.Jet.GB4
-#print axioms CFT.Cartan.Jet.GB5
-#print axioms CFT.Cartan.Jet.GB6
 #print axioms CFT.Cartan.Jet.aff_0
 #print axioms CFT.Cartan.Jet.aff_1
 #print axioms CFT.Cartan.Jet.aff_2
@@ -1750,6 +1745,12 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Cartan.Jet.affR_21
 #print axioms CFT.Cartan.Jet.affR_22
 #print axioms CFT.Cartan.Jet.Sys_affine
+#print axioms CFT.Cartan.Jet.sum12
+#print axioms CFT.Cartan.Jet.Amat_mulVec
+#print axioms CFT.Cartan.Jet.GB3
+#print axioms CFT.Cartan.Jet.GB4
+#print axioms CFT.Cartan.Jet.GB5
+#print axioms CFT.Cartan.Jet.GB6
 #print axioms CFT.Cartan.K0
 #print axioms CFT.Cartan.K1
 #print axioms CFT.Cartan.K2

@@ -13,6 +13,7 @@
   断り：階数はどの点でも 12 というわけではない（Δ = 0 の点では落ちる。例は `xdrop`）。「一般の点」は実の点についての開かつ稠密の意味。
   5 の「高々 2 本」が実際に 2 本であること、両立条件をすべてみたす f があること、C2 枠が存在することは含まない。
 -/
+import CFT.Cartan.SecondStageConditions
 import CFT.Cartan.SecondStageDensity
 import CFT.Cartan.SecondStageJetFrame
 import CFT.Cartan.SecondStageRank12

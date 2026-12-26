@@ -35,6 +35,7 @@ import CFT.Cartan.SecondStageRank12NearSelRow
 import CFT.Cartan.SecondStageRank12NearStarForms
 import CFT.Cartan.SecondStageRankLocus
 import CFT.Cartan.SecondStageSystem
+import CFT.Cartan.SecondStageSystemDefs
 import CFT.Cartan.TorsionLeftKernel
 import CFT.Cartan.TorsionRow3
 import CFT.Cartan.TorsionRow6

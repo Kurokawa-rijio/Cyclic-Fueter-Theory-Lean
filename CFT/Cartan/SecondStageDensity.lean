@@ -6,7 +6,7 @@
   (α, β, γ, η) ≠ 0 の点では α を ε だけ動かして楕円面 B = 0 に戻す。Δ は ε の 4 次式で、恒等的に 0 ではない。
   (α, β, γ, η) = 0 の点（S(λ) = 0）では λ を −ε だけずらすと S(λ) < 0 になるので、α だけを 0 でなくする。
 -/
-import CFT.Cartan.SecondStageConditions
+import CFT.Cartan.SecondStageRankLocus
 import CFT.Cartan.SecondStageBochnerSign
 import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.Topology.Algebra.Polynomial

@@ -6,7 +6,7 @@
     Δ(x) = (a²r³ + b²q³ + c²p³ + d²pqr)² − 4pr(ac·pr − bd·q²)²。
   * `rank_iff`：λ が相異なるとき、階数 12 ⇔ Δ(x) ≠ 0。
 -/
-import CFT.Cartan.SecondStageSystem
+import CFT.Cartan.SecondStageSystemDefs
 import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 import Mathlib.Data.Matrix.Rank
 
