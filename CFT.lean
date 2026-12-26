@@ -438,6 +438,7 @@ import CFT.Quantum.MagneticChargeThermo
 import CFT.Quantum.MagneticPhaseSelection
 import CFT.Quantum.MeronAction
 import CFT.Quantum.MeronFields
+import CFT.Quantum.MeronLevels
 import CFT.Quantum.MeronModeCount
 import CFT.Quantum.MeronModeSum
 import CFT.Quantum.MeronSpectrum
