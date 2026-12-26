@@ -343,6 +343,7 @@ import CFT.Quantum.CapStressLocal
 import CFT.Quantum.CasimirAbel
 import CFT.Quantum.ClaimAssemblyXV5To9
 import CFT.Quantum.ClosedUniverseSinglets
+import CFT.Quantum.CoherentCircle
 import CFT.Quantum.CoherentKernel
 import CFT.Quantum.ConformalConstraintsOnStrip
 import CFT.Quantum.ConformalDiracBall
@@ -6639,6 +6640,19 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Singlets.left_invariant
 #print axioms CFT.Singlets.right_conjugates
 #print axioms CFT.Singlets.color_compensates
+#print axioms CFT.Coherent.param_deriv
+#print axioms CFT.Coherent.zc_cont
+#print axioms CFT.Coherent.ck_cont
+#print axioms CFT.Coherent.ph_deriv
+#print axioms CFT.Coherent.ph_cont
+#print axioms CFT.Coherent.cont0
+#print axioms CFT.Coherent.cont1
+#print axioms CFT.Coherent.cont2
+#print axioms CFT.Coherent.ci_deriv
+#print axioms CFT.Coherent.ci1_deriv
+#print axioms CFT.Coherent.zc_pi
+#print axioms CFT.Coherent.ph_pi
+#print axioms CFT.Coherent.circle_eq
 #print axioms CFT.Coherent.ck_deriv
 #print axioms CFT.Coherent.ck1_deriv
 #print axioms CFT.Coherent.ck_curve
