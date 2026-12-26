@@ -168,6 +168,7 @@ import CFT.Foundations.SphereHyperboloidDuality
 import CFT.Foundations.SphereIntegral
 import CFT.Foundations.SphereOperators
 import CFT.Foundations.SphereRelative
+import CFT.Foundations.SquareFubini
 import CFT.Foundations.TrigFunctionField
 import CFT.Foundations.UniformExpansion
 import CFT.Foundations.VariationMethod
@@ -559,6 +560,7 @@ import CFT.Quantum.OmegaQuantumGeometry
 import CFT.Quantum.OscillatorHilbert
 import CFT.Quantum.OscillatorSl2
 import CFT.Quantum.PacketEnergy
+import CFT.Quantum.PacketPosition
 import CFT.Quantum.PacketShift
 import CFT.Quantum.PacketShiftInt
 import CFT.Quantum.PacketSpread

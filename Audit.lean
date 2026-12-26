@@ -171,6 +171,7 @@ import CFT.Foundations.SphereHyperboloidDuality
 import CFT.Foundations.SphereIntegral
 import CFT.Foundations.SphereOperators
 import CFT.Foundations.SphereRelative
+import CFT.Foundations.SquareFubini
 import CFT.Foundations.TrigFunctionField
 import CFT.Foundations.UniformExpansion
 import CFT.Foundations.VariationMethod
@@ -562,6 +563,7 @@ import CFT.Quantum.OmegaQuantumGeometry
 import CFT.Quantum.OscillatorHilbert
 import CFT.Quantum.OscillatorSl2
 import CFT.Quantum.PacketEnergy
+import CFT.Quantum.PacketPosition
 import CFT.Quantum.PacketShift
 import CFT.Quantum.PacketShiftInt
 import CFT.Quantum.PacketSpread
@@ -3765,6 +3767,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SphereCalc.SV.KW_symm
 #print axioms CFT.SphereCalc.SV.KW_sub
 #print axioms CFT.SphereCalc.SV.gap_near
+#print axioms CFT.Superpose.norm_sq_le
+#print axioms CFT.Superpose.cs_fubini
 #print axioms CFT.TrigField.phi_fst
 #print axioms CFT.TrigField.phi_snd
 #print axioms CFT.TrigField.phi_unit
@@ -9876,6 +9880,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ModEnergy.gH_eq
 #print axioms CFT.ModEnergy.gH_cont
 #print axioms CFT.ModEnergy.packet_var
+#print axioms CFT.WavePacket.Loc.int1
+#print axioms CFT.WavePacket.pos2
 #print axioms CFT.WavePacket.Loc.cont
 #print axioms CFT.WavePacket.sq_int
 #print axioms CFT.WavePacket.Loc.Dc
