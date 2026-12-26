@@ -370,6 +370,7 @@ import CFT.Quantum.ConstraintUniqueness
 import CFT.Quantum.CoupledTensorModes
 import CFT.Quantum.CylinderDiracReduction
 import CFT.Quantum.CylinderNoStatic
+import CFT.Quantum.DecayClass
 import CFT.Quantum.DiracDecisionConsequences
 import CFT.Quantum.DiracEigenvalueIdentification
 import CFT.Quantum.DiracEndpointAsymptotics

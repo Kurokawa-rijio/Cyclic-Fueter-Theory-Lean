@@ -373,6 +373,7 @@ import CFT.Quantum.ConstraintUniqueness
 import CFT.Quantum.CoupledTensorModes
 import CFT.Quantum.CylinderDiracReduction
 import CFT.Quantum.CylinderNoStatic
+import CFT.Quantum.DecayClass
 import CFT.Quantum.DiracDecisionConsequences
 import CFT.Quantum.DiracEigenvalueIdentification
 import CFT.Quantum.DiracEndpointAsymptotics
@@ -6995,6 +6996,22 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.CylinderNoStatic.no_static_nonempty
 #print axioms CFT.CylinderNoStatic.cylinder_family
 #print axioms CFT.CylinderNoStatic.cylinder_family_nonempty
+#print axioms CFT.ModEnergy.one_le_x
+#print axioms CFT.ModEnergy.Dm.add
+#print axioms CFT.ModEnergy.Dm.mul
+#print axioms CFT.ModEnergy.Dm.param
+#print axioms CFT.ModEnergy.Dm.num
+#print axioms CFT.ModEnergy.Dm.f
+#print axioms CFT.ModEnergy.Dm.wave
+#print axioms CFT.ModEnergy.Dm.cmul
+#print axioms CFT.ModEnergy.Dm.sq
+#print axioms CFT.ModEnergy.Dm.neg
+#print axioms CFT.ModEnergy.Dm.sub
+#print axioms CFT.ModEnergy.Dm.congr
+#print axioms CFT.ModEnergy.Dm.V
+#print axioms CFT.ModEnergy.Dm.V1
+#print axioms CFT.ModEnergy.poly_exp'
+#print axioms CFT.ModEnergy.Dm.two
 #print axioms CFT.DiracDecisionConsequences.chiral_angle_unique_mod_pi
 #print axioms CFT.DiracDecisionConsequences.thetaPhase_ne_zero_all_chiral
 #print axioms CFT.DiracDecisionConsequences.thetaPhase_periodic
