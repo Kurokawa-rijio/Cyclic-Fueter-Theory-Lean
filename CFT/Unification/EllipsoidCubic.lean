@@ -212,4 +212,3 @@ theorem cubic_coeff {c : Fin 10 → ℝ} (hc : ∀ i, c i = 0 ∨ c i = 1) {k : 
   · linear_combination e2
 
 end CFT.SphereVar
-

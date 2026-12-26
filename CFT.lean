@@ -1204,6 +1204,7 @@ import CFT.Unification.ClaimAssemblyX10B13
 import CFT.Unification.ClaimAssemblyXIXII
 import CFT.Unification.ColorChargeAssembly
 import CFT.Unification.ConvexWzwDensityBridges
+import CFT.Unification.DiagonalFifty
 import CFT.Unification.DomainWallZeroModes
 import CFT.Unification.DyonHiggsQuantizationAssembly
 import CFT.Unification.EYMInitialData

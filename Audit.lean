@@ -1207,6 +1207,7 @@ import CFT.Unification.ClaimAssemblyX10B13
 import CFT.Unification.ClaimAssemblyXIXII
 import CFT.Unification.ColorChargeAssembly
 import CFT.Unification.ConvexWzwDensityBridges
+import CFT.Unification.DiagonalFifty
 import CFT.Unification.DomainWallZeroModes
 import CFT.Unification.DyonHiggsQuantizationAssembly
 import CFT.Unification.EYMInitialData
@@ -20852,6 +20853,15 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.IXYM.Fau_diag
 #print axioms CFT.IXYM.ym_first_variation
 #print axioms CFT.IXYM.u1_projection
+#print axioms CFT.OrthLie.comb_action
+#print axioms CFT.OrthLie.comb_iota
+#print axioms CFT.OrthLie.comb_unique
+#print axioms CFT.OrthLie.five_irreducible
+#print axioms CFT.OrthLie.forall_fin3
+#print axioms CFT.OrthLie.g4_inj
+#print axioms CFT.OrthLie.g6_inj
+#print axioms CFT.OrthLie.g6_lie
+#print axioms CFT.OrthLie.r3_surj
 #print axioms CFT.VII1Assembly.magnetic_ym_thooft_assembly
 #print axioms CFT.XIII3EtaAssembly.xiii3_eta_component_full
 #print axioms CFT.XV5InvariantAssembly.xv5_invariant_regular_cap_neck
