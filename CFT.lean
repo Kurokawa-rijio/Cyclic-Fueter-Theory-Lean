@@ -569,6 +569,7 @@ import CFT.Quantum.OscillatorHilbert
 import CFT.Quantum.OscillatorSl2
 import CFT.Quantum.PacketChoose
 import CFT.Quantum.PacketCircle
+import CFT.Quantum.PacketDeriv
 import CFT.Quantum.PacketEnergy
 import CFT.Quantum.PacketError
 import CFT.Quantum.PacketEvolved
@@ -579,11 +580,13 @@ import CFT.Quantum.PacketKappa
 import CFT.Quantum.PacketLimit
 import CFT.Quantum.PacketMain
 import CFT.Quantum.PacketMult
+import CFT.Quantum.PacketObs
 import CFT.Quantum.PacketOperator
 import CFT.Quantum.PacketOrbit
 import CFT.Quantum.PacketOverlap
 import CFT.Quantum.PacketPosition
 import CFT.Quantum.PacketRay
+import CFT.Quantum.PacketRayDeriv
 import CFT.Quantum.PacketRayInt
 import CFT.Quantum.PacketRealize
 import CFT.Quantum.PacketShift

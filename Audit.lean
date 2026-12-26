@@ -572,6 +572,7 @@ import CFT.Quantum.OscillatorHilbert
 import CFT.Quantum.OscillatorSl2
 import CFT.Quantum.PacketChoose
 import CFT.Quantum.PacketCircle
+import CFT.Quantum.PacketDeriv
 import CFT.Quantum.PacketEnergy
 import CFT.Quantum.PacketError
 import CFT.Quantum.PacketEvolved
@@ -582,11 +583,13 @@ import CFT.Quantum.PacketKappa
 import CFT.Quantum.PacketLimit
 import CFT.Quantum.PacketMain
 import CFT.Quantum.PacketMult
+import CFT.Quantum.PacketObs
 import CFT.Quantum.PacketOperator
 import CFT.Quantum.PacketOrbit
 import CFT.Quantum.PacketOverlap
 import CFT.Quantum.PacketPosition
 import CFT.Quantum.PacketRay
+import CFT.Quantum.PacketRayDeriv
 import CFT.Quantum.PacketRayInt
 import CFT.Quantum.PacketRealize
 import CFT.Quantum.PacketShift
@@ -9550,6 +9553,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.IXAssembly.ix33_small_branch_preferred_and_stable
 #print axioms CFT.IXAssembly.ix33_landau_global_minima
 #print axioms CFT.IXAssembly.ix34_hedgehog_degree_from_jacobian
+#print axioms CFT.NeckDirac.ldirac_neck
+#print axioms CFT.NeckDirac.gN4_clifford
+#print axioms CFT.NeckDirac.tens_fderiv
+#print axioms CFT.NeckDirac.ldirac_split
 #print axioms CFT.NeckExactAssembly.neck_exact_solution
 #print axioms CFT.NeckExactAssembly.neck_ricci_eigenvalues
 #print axioms CFT.NeckExactAssembly.neck_eym_components
@@ -9683,6 +9690,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NeckQuantum.rho_beta_conserved
 #print axioms CFT.NeckQuantum.rho_beta_unique
 #print axioms CFT.NeckQuantum.running_coupling
+#print axioms CFT.NeckDirac.partial_eq
+#print axioms CFT.NeckDirac.fS_deriv
+#print axioms CFT.NeckDirac.d2_iff
+#print axioms CFT.NeckDirac.xv22_headline
 #print axioms CFT.NeckSpin.antisymm_symm_zero
 #print axioms CFT.NeckSpin.lc_unique
 #print axioms CFT.NeckSpin.dNeckE_eq
@@ -9753,6 +9764,9 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.AlphaVI.constraint_conserved
 #print axioms CFT.AlphaVI.instanton_action
 #print axioms CFT.NeckWModeAssembly.neck_w_mode_mass_dimension
+#print axioms CFT.NeckDirac.ldirac_doublet
+#print axioms CFT.NeckDirac.chir_disj
+#print axioms CFT.NeckDirac.neck_index
 #print axioms CFT.NiehYanCoupling.ny_quadratic_cancels
 #print axioms CFT.NiehYanCoupling.holst_quadratic_cross
 #print axioms CFT.NiehYanCoupling.cross_eq_zero_iff
@@ -9952,6 +9966,16 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.WavePacket.Loc.phase
 #print axioms CFT.WavePacket.Xw_loc
 #print axioms CFT.WavePacket.Xw_le
+#print axioms CFT.WavePacket.Xw1_d
+#print axioms CFT.WavePacket.Xw1_loc
+#print axioms CFT.WavePacket.Xw_le2
+#print axioms CFT.WavePacket.zc_norm
+#print axioms CFT.WavePacket.Xw1_le
+#print axioms CFT.WavePacket.Xw1_cont2
+#print axioms CFT.WavePacket.psi1_cont
+#print axioms CFT.WavePacket.psi1_cf
+#print axioms CFT.WavePacket.psiT_dx
+#print axioms CFT.WavePacket.psiTx_split
 #print axioms CFT.ModEnergy.gR_nonneg
 #print axioms CFT.ModEnergy.mom5
 #print axioms CFT.ModEnergy.gD_eq
@@ -10023,6 +10047,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.WavePacket.pos0
 #print axioms CFT.WavePacket.mult_est
 #print axioms CFT.WavePacket.cur_est
+#print axioms CFT.WavePacket.Sq2.mul
+#print axioms CFT.WavePacket.obs_diff
 #print axioms CFT.WavePacket.Box_abs
 #print axioms CFT.WavePacket.ker_cont
 #print axioms CFT.WavePacket.Loc.sh_le
@@ -10047,6 +10073,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.WavePacket.E_nonneg
 #print axioms CFT.WavePacket.nu_ge
 #print axioms CFT.WavePacket.ra_small
+#print axioms CFT.WavePacket.ra1_small
 #print axioms CFT.WavePacket.psir_meas
 #print axioms CFT.WavePacket.halfr_meas
 #print axioms CFT.WavePacket.halfr_nn
@@ -12814,6 +12841,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SelfDualShell.cc_cap
 #print axioms CFT.SelfDualShell.cosh_zeta
 #print axioms CFT.SelfDualShell.xii7_headline
+#print axioms CFT.SelfDualShell.xii7_full
 #print axioms CFT.SelfDual4.eX_chi
 #print axioms CFT.SelfDual4.eX_theta
 #print axioms CFT.SelfDual4.eX_phi
@@ -20430,22 +20458,6 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.IXYM.Fau_diag
 #print axioms CFT.IXYM.ym_first_variation
 #print axioms CFT.IXYM.u1_projection
-#print axioms CFT.NeckDirac.bf_bv
-#print axioms CFT.NeckDirac.chir_disj
-#print axioms CFT.NeckDirac.d2_iff
-#print axioms CFT.NeckDirac.fS_deriv
-#print axioms CFT.NeckDirac.partial_eq
-#print axioms CFT.NeckDirac.xv22_headline
-#print axioms CFT.NeckDirac.ldirac_doublet
-#print axioms CFT.NeckDirac.neck_index
-#print axioms CFT.NeckDirac.gN4_clifford
-#print axioms CFT.NeckDirac.ldirac_neck
-#print axioms CFT.NeckDirac.ldirac_split
-#print axioms CFT.NeckDirac.tens_fderiv
-#print axioms CFT.NeckDirac.gN_deriv
-#print axioms CFT.NeckDirac.lconn_neck
-#print axioms CFT.NeckDirac.strc_neck
-#print axioms CFT.SelfDualShell.xii7_full
 #print axioms CFT.VII1Assembly.magnetic_ym_thooft_assembly
 #print axioms CFT.XIII3EtaAssembly.xiii3_eta_component_full
 #print axioms CFT.XV5InvariantAssembly.xv5_invariant_regular_cap_neck
