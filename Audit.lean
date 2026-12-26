@@ -387,6 +387,7 @@ import CFT.Quantum.EllipsoidEnergy
 import CFT.Quantum.EllipsoidEnergyIntegral
 import CFT.Quantum.EllipsoidForm
 import CFT.Quantum.EllipsoidGaussEquation
+import CFT.Quantum.EllipsoidLower
 import CFT.Quantum.EllipsoidMasslessModes
 import CFT.Quantum.EllipsoidMoments
 import CFT.Quantum.EllipsoidNear
@@ -7282,6 +7283,9 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.EllipsoidDirac.sq_sub_sq
 #print axioms CFT.EllipsoidDirac.scal_principal
 #print axioms CFT.EllipsoidDirac.scal_pos
+#print axioms CFT.EllipsoidSphere.gap_perp
+#print axioms CFT.EllipsoidSphere.lam_near
+#print axioms CFT.EllipsoidSphere.lower
 #print axioms CFT.EllipsoidDirac.lichnerowicz_bochner
 #print axioms CFT.EllipsoidDirac.ellipsoid_kernel_zero
 #print axioms CFT.EllipsoidDirac.intrinsic_rel

@@ -25,7 +25,7 @@ theorem res_B (hγ : IsCliff γ) {t C c : ℝ} (hc : 0 < c) (hC : 0 ≤ C)
   have e : Kt γ (mt b t) (mt_pos b t) (TU γ b t (s, s')) - lam b t • TU γ b t (s, -s')
       = mulF (fun x => (wF (mt b t) x)⁻¹) (wi_sm (mt_pos b t))
         (KE γ (mt b t) (mt_pos b t) (TU γ b t (s, s')) - lam b t • mulF (wF (mt b t)) (wF_sm (mt_pos b t)) (TU γ b t (s, -s'))) := by
-    rw [map_sub, map_smul, wi_w, Kt_apply]
+    rw [map_sub, map_smul, wi_w (mt_pos b t), Kt_apply]
   rw [e]
   refine (Bt_wi_le (mt_pos b t) hw _).trans ?_
   have a1 := pow_le_pow_left (norm_nonneg _) (hr s s') 2
@@ -41,8 +41,7 @@ theorem res_B (hγ : IsCliff γ) {t C c : ℝ} (hc : 0 < c) (hC : 0 ≤ C)
         linarith
     _ = _ := by
         have hs : √c ^ 2 = c := Real.sq_sqrt hc.le
-        have hs0 : √c ≠ 0 := (Real.sqrt_pos.mpr hc).ne'
-        rw [mul_pow, div_pow, hs]
+        rw [mul_pow (2 * C / √c), div_pow, hs]
         ring
 
 /-- 補題（中）：近似の固有空間の上の B(Kz, Kz) の下からの評価 -/
