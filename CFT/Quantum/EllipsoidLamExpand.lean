@@ -33,8 +33,8 @@ theorem Lam_expand [FiniteDimensional ℝ S] [Nontrivial S] (hγ : IsCliff γ) (
     obtain ⟨C, τ, hC, hτ, h⟩ := area_expand (N := n + 2) hb (by omega)
     refine ⟨C / vol0 (n + 2), τ, by positivity, hτ, fun t ht => ?_⟩
     have e : area (mt b t) / vol0 (n + 2) - (1 + v * t ^ 2) = (area (mt b t) - vol0 (n + 2) * (1 + v * t ^ 2)) / vol0 (n + 2) := by
-      field_simp
-    rw [e, abs_div, abs_of_pos hV, div_mul_eq_mul_div]
+      rw [sub_div, mul_div_cancel_left₀ _ hV.ne']
+    rw [e, abs_div, abs_of_pos hV, div_mul_eq_mul_div C]
     exact div_le_div_of_nonneg_right (h t ht) hV.le
   have x1 := ex_of (root_expand hv n hA h1)
   have x2 : Ex (fun t (_ : Unit) => mu (S := S) γ (mt b t) (mt_pos b t)) (fun _ => (((n + 2 : ℕ) : ℝ) - 1) / 2) (fun _ => 0) (fun _ => lam2 (n + 2) T) :=
@@ -59,7 +59,7 @@ theorem Lam_expand [FiniteDimensional ℝ S] [Nontrivial S] (hγ : IsCliff γ) (
     rw [k, hn]
     field_simp
     ring
-  rw [e1, hn] 
+  rw [e1, hn]
   rw [hn] at e2 a
   rw [e2, ← mul_sub, abs_mul, abs_of_pos hr, mul_assoc]
   exact mul_le_mul_of_nonneg_left (a.trans (mul_le_mul_of_nonneg_right (le_abs_self _) (by positivity))) hr.le
