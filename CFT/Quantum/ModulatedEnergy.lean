@@ -7,6 +7,7 @@
   定理（`dens_deriv`）：∂_ηg = ∂_f(flux) − P(V′(f) − V′(c) − V″(c)y)ρ − 6y(p − Pρ)
   定理（`rest_le`）：右辺の残りは (4|P| + 3)g 以下。
 -/
+import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Pow
 
