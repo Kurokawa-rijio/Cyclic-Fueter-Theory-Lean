@@ -6,8 +6,11 @@
   * 膨張率 θ = ½ tr(h⁻¹h_λ) = ½ e^{−f} tr(h⁻¹h_u)（定義 `expan`）は dθ/du = −e^{−f}(R_uu + ¼ tr((h⁻¹h_u)²))（`expan_deriv`）。
   * h が正定値なら tr(X²) ≥ ½(tr X)²（X = h⁻¹h_u、`trace_sq_le`）。R_uu ≥ 0 なら dθ/dλ ≤ −½θ²。
   * だから θ < 0 の点から、滑らかで h が正定値のまま進めるアフィンの長さは −2/θ より短い（`ix31_focusing`）。
-  * Einstein 方程式（宇宙定数つき）と T_uu ≥ 0 から R_uu ≥ 0。Yang–Mills の応力ではいつも T_uu ≥ 0（`ix31_eym`）。
-  * 平坦な縮む波面 h = (1 − u)²δ では θ = −2/(1 − u) で、限界の長さ 1 にいくらでも近づく（`flat_cone_sharp`）。
+  * 断面がつぶれる点（det h = 0）に近づくと θ → −∞（`ix31_diverge`）。
+  * Einstein 方程式（宇宙定数つき）と T_uu ≥ 0 から同じ結論（`ix31_nec`）。Yang–Mills の応力ではいつも T_uu ≥ 0（`ix31_eym`）。
+  * 縮む波面 h = (1 − u)²δ では θ = −2/(1 − u)、R_uu = 0（`flat_cone_sharp`）。
+  範囲：ずれのない 2+2 の計量で、v = 一定の面の生成線の束（ねじれ 0）。共役点・最大化・大域的な不完全性は述べない。
+  f, h の C² は、u の線の全体で仮定する。
 -/
 import CFT.Quantum.NullSplitRaychaudhuri
 import CFT.Foundations.ShootingLevel
@@ -16,7 +19,7 @@ namespace CFT.NullSplit
 
 set_option maxHeartbeats 1000000
 
-open CFT.DiagonalMetricCurvature CFT.YMAnsatz Real Set
+open CFT.DiagonalMetricCurvature CFT.YMAnsatz Real Set Filter Topology
 
 /-- 断面の行列式 pt − s²（定義） -/
 def secD (p s t : (Fin 4 → ℝ) → ℝ) (y : Fin 4 → ℝ) : ℝ := p y * t y - s y ^ 2
@@ -200,6 +203,118 @@ theorem ix31_focusing (f p s t : (Fin 4 → ℝ) → ℝ) (x : Fin 4 → ℝ) {U
   refine neg_le_neg (mul_le_mul_of_nonneg_left ?_ (exp_pos _).le)
   linarith [hR u hu]
 
+/-- 断面がつぶれると θ → −∞（定理・重）。u < U で h は正定値、R_uu ≥ 0、u = U で det h = 0 なら、u → U で θ → −∞ -/
+theorem ix31_diverge (f p s t : (Fin 4 → ℝ) → ℝ) (x : Fin 4 → ℝ) {U : ℝ} (hU : 0 < U)
+    (hf : ContDiff ℝ 2 fun τ => f (Function.update x 0 τ)) (hp : ContDiff ℝ 2 fun τ => p (Function.update x 0 τ))
+    (hs : ContDiff ℝ 2 fun τ => s (Function.update x 0 τ)) (ht : ContDiff ℝ 2 fun τ => t (Function.update x 0 τ))
+    (hpos : ∀ u ∈ Ico 0 U, 0 < p (Function.update x 0 u) ∧ 0 < secD p s t (Function.update x 0 u))
+    (hend : secD p s t (Function.update x 0 U) = 0)
+    (hR : ∀ u ∈ Ico 0 U, 0 ≤ ricF (nullG f p s t) (invG f p s t) (nullG_symm f p s t) (Function.update x 0 u) 0 0) :
+    Tendsto (fun u => expan f p s t (Function.update x 0 u)) (𝓝[<] U) atBot := by
+  have one : (1 : WithTop ℕ∞) ≤ 2 := by norm_num
+  have df := hf.differentiable one
+  have dp := hp.differentiable one
+  have ds := hs.differentiable one
+  have dt := ht.differentiable one
+  -- θ は減少
+  have anti : ∀ a ∈ Ico 0 U, ∀ b ∈ Ico 0 U, a ≤ b →
+      expan f p s t (Function.update x 0 b) ≤ expan f p s t (Function.update x 0 a) := by
+    intro a ha b hb hab
+    have hm := CFT.Shooting.mono_Icc (a := a) (b := b) (f := fun u => -expan f p s t (Function.update x 0 u))
+      (fun u hu => (expan_deriv f p s t x u hf hp hs ht (hpos u ⟨ha.1.trans hu.1, hu.2.trans_lt hb.2⟩).2.ne').neg) fun u hu => by
+        have hu' : u ∈ Ico 0 U := ⟨ha.1.trans hu.1, hu.2.trans_lt hb.2⟩
+        obtain ⟨a1, a2⟩ := inv_pos_def p s t _ (hpos u hu').1 (hpos u hu').2
+        have k : trU p s t (iP p s t) (iM p s t) (iT p s t) (Function.update x 0 u) ^ 2
+            ≤ 2 * trU2 p s t (iP p s t) (iM p s t) (iT p s t) (Function.update x 0 u) := trace_sq_le a1 a2 _ _ _
+        have k2 := sq_nonneg (trU p s t (iP p s t) (iM p s t) (iT p s t) (Function.update x 0 u))
+        beta_reduce
+        rw [neg_neg]
+        refine mul_nonneg (exp_pos _).le ?_
+        linarith [hR u hu']
+    have h : -expan f p s t (Function.update x 0 a) ≤ -expan f p s t (Function.update x 0 b) :=
+      hm (left_mem_Icc.2 hab) (right_mem_Icc.2 hab) hab
+    linarith
+  -- 下に有界でない
+  have unb : ∀ c : ℝ, ∃ u ∈ Ico 0 U, expan f p s t (Function.update x 0 u) < c := by
+    intro c
+    by_contra hno
+    push_neg at hno
+    obtain ⟨M, hM⟩ := (isCompact_Icc (a := (0 : ℝ)) (b := U)).exists_bound_of_continuousOn
+      (f := fun u => exp (f (Function.update x 0 u))) (Real.continuous_exp.comp hf.continuous).continuousOn
+    have hM' : ∀ u ∈ Ico 0 U, exp (f (Function.update x 0 u)) ≤ M := fun u hu => (le_abs_self _).trans (hM u ⟨hu.1, hu.2.le⟩)
+    set C := 2 * (M * |c|) with hC
+    have dD : ∀ u ∈ Ico 0 U, HasDerivAt (fun τ => secD p s t (Function.update x 0 τ))
+        (trU p s t (iP p s t) (iM p s t) (iT p s t) (Function.update x 0 u) * secD p s t (Function.update x 0 u)) u := by
+      intro u hu
+      have hD := (hpos u hu).2.ne'
+      refine (((dp u).hasDerivAt.mul (dt u).hasDerivAt).sub ((ds u).hasDerivAt.pow 2)).congr_deriv ?_
+      simp only [trU, pd_line, iP, iM, iT]
+      generalize deriv (fun σ => p (Function.update x 0 σ)) u = p'
+      generalize deriv (fun σ => s (Function.update x 0 σ)) u = s'
+      generalize deriv (fun σ => t (Function.update x 0 σ)) u = t'
+      generalize secD p s t (Function.update x 0 u) = D at hD
+      field_simp
+      ring
+    have dex : ∀ u : ℝ, HasDerivAt (fun τ => exp (C * τ)) (exp (C * u) * (C * 1)) u := fun u => ((hasDerivAt_id' u).const_mul C).exp
+    have low : ∀ w ∈ Ico 0 U, secD p s t (Function.update x 0 0) ≤ secD p s t (Function.update x 0 w) * exp (C * w) := by
+      intro w hw
+      have hm := CFT.Shooting.mono_Icc (a := 0) (b := w) (f := fun u => secD p s t (Function.update x 0 u) * exp (C * u))
+        (fun u hu => (dD u ⟨hu.1, hu.2.trans_lt hw.2⟩).mul (dex u)) fun u hu => by
+          have hu' : u ∈ Ico 0 U := ⟨hu.1, hu.2.trans_lt hw.2⟩
+          have hEE : exp (f (Function.update x 0 u)) * exp (-f (Function.update x 0 u)) = 1 := by rw [← exp_add, add_neg_cancel, exp_zero]
+          have e : trU p s t (iP p s t) (iM p s t) (iT p s t) (Function.update x 0 u)
+              = 2 * (exp (f (Function.update x 0 u)) * expan f p s t (Function.update x 0 u)) := by
+            unfold expan
+            linear_combination (-trU p s t (iP p s t) (iM p s t) (iT p s t) (Function.update x 0 u)) * hEE
+          have b1 : -|c| ≤ expan f p s t (Function.update x 0 u) := (neg_abs_le c).trans (hno u hu')
+          have b2 := mul_le_mul_of_nonneg_left b1 (exp_pos (f (Function.update x 0 u))).le
+          have b3 := mul_le_mul_of_nonneg_right (hM' u hu') (abs_nonneg c)
+          have b4 : 0 ≤ trU p s t (iP p s t) (iM p s t) (iT p s t) (Function.update x 0 u) + C := by
+            rw [e, hC]
+            linarith
+          have b5 := mul_nonneg (mul_nonneg (hpos u hu').2.le (exp_pos (C * u)).le) b4
+          beta_reduce
+          linarith
+      have h := hm (left_mem_Icc.2 hw.1) (right_mem_Icc.2 hw.1) hw.1
+      beta_reduce at h
+      rwa [mul_zero, exp_zero, mul_one] at h
+    have cont : Continuous fun u => secD p s t (Function.update x 0 u) * exp (C * u) :=
+      ((hp.continuous.mul ht.continuous).sub (hs.continuous.pow 2)).mul (Real.continuous_exp.comp (continuous_const.mul continuous_id))
+    have lim : Tendsto (fun u => secD p s t (Function.update x 0 u) * exp (C * u)) (𝓝[<] U)
+        (𝓝 (secD p s t (Function.update x 0 U) * exp (C * U))) := (cont.tendsto U).mono_left nhdsWithin_le_nhds
+    have h := ge_of_tendsto lim (by
+      filter_upwards [Ioo_mem_nhdsWithin_Iio' hU] with w hw
+      exact low w ⟨hw.1.le, hw.2⟩)
+    rw [hend, zero_mul] at h
+    exact absurd h (not_le.2 (hpos 0 ⟨le_rfl, hU⟩).2)
+  refine tendsto_atBot.2 fun c => ?_
+  obtain ⟨u, hu, hc⟩ := unb c
+  filter_upwards [Ioo_mem_nhdsWithin_Iio' hu.2] with w hw
+  exact (anti u hu w ⟨hu.1.trans hw.1.le, hw.2⟩ hw.1.le).trans hc.le
+
+/-- Einstein 方程式 G + Λg = κT の uu 成分と T_uu ≥ 0（κ ≥ 0、Λ は任意）から R_uu ≥ 0（定理・軽） -/
+theorem ric_uu_nonneg (f p s t : (Fin 4 → ℝ) → ℝ) (y : Fin 4 → ℝ) {κ Lc Tuu : ℝ} (hκ : 0 ≤ κ) (hT : 0 ≤ Tuu)
+    (h : einF (nullG f p s t) (invG f p s t) (nullG_symm f p s t) y 0 0 + Lc * nullG f p s t y 0 0 = κ * Tuu) :
+    0 ≤ ricF (nullG f p s t) (invG f p s t) (nullG_symm f p s t) y 0 0 := by
+  have g0 : nullG f p s t y 0 0 = 0 := rfl
+  rw [einF_eq, g0, mul_zero, mul_zero, zero_mul, sub_zero, add_zero] at h
+  rw [h]
+  exact mul_nonneg hκ hT
+
+/-- 見出し IX.31、エネルギー条件の形（定理・重）。Einstein 方程式 G + Λg = κT（κ ≥ 0、Λ は任意）と、光の方向のエネルギー条件 T_uu ≥ 0 から、
+    θ(0) < 0 の束が正則で h が正定値のまま進めるアフィンの長さは −2/θ(0) より短い -/
+theorem ix31_nec (f p s t : (Fin 4 → ℝ) → ℝ) (x : Fin 4 → ℝ) {U : ℝ} (hU : 0 ≤ U)
+    (hf : ContDiff ℝ 2 fun τ => f (Function.update x 0 τ)) (hp : ContDiff ℝ 2 fun τ => p (Function.update x 0 τ))
+    (hs : ContDiff ℝ 2 fun τ => s (Function.update x 0 τ)) (ht : ContDiff ℝ 2 fun τ => t (Function.update x 0 τ))
+    (hpos : ∀ u ∈ Icc 0 U, 0 < p (Function.update x 0 u) ∧ 0 < secD p s t (Function.update x 0 u)) {lam : ℝ → ℝ}
+    (hl : ∀ u ∈ Icc 0 U, HasDerivAt lam (exp (f (Function.update x 0 u))) u) {κ Lc : ℝ} (hκ : 0 ≤ κ)
+    (T : (Fin 4 → ℝ) → Fin 4 → Fin 4 → ℝ) (hT : ∀ u ∈ Icc 0 U, 0 ≤ T (Function.update x 0 u) 0 0)
+    (hE : ∀ u ∈ Icc 0 U, einF (nullG f p s t) (invG f p s t) (nullG_symm f p s t) (Function.update x 0 u) 0 0
+      + Lc * nullG f p s t (Function.update x 0 u) 0 0 = κ * T (Function.update x 0 u) 0 0)
+    (h0 : expan f p s t (Function.update x 0 0) < 0) :
+    lam U - lam 0 < -2 / expan f p s t (Function.update x 0 0) :=
+  (ix31_focusing f p s t x hU hf hp hs ht hpos hl (fun u hu => ric_uu_nonneg f p s t _ hκ (hT u hu) (hE u hu)) h0).1
+
 /-- Yang–Mills の場の応力は T_uu ≥ 0（定理・中）。仮定：断面は正定値、F_uu = 0 -/
 theorem ymT_uu_pos (f p s t : (Fin 4 → ℝ) → ℝ) (y : Fin 4 → ℝ) (hp : 0 < p y) (hD : 0 < secD p s t y)
     (F : Fin 3 → Fin 4 → Fin 4 → ℝ) (hF : ∀ a, F a 0 0 = 0) : 0 ≤ ymT (nullG f p s t y) (invG f p s t y) F 0 0 := by
@@ -214,7 +329,7 @@ theorem ymT_uu_pos (f p s t : (Fin 4 → ℝ) → ℝ) (y : Fin 4 → ℝ) (hp :
   positivity
 
 /-- 見出し IX.31、Einstein–Yang–Mills の場合（定理・重）。Einstein 方程式 G + Λg = κT の uu 成分（κ ≥ 0、宇宙定数 Λ は任意、
-    T は Yang–Mills の応力）だけから焦点を結ぶ。エネルギー条件は仮定しない -/
+    T は Yang–Mills の応力）を使う。エネルギー条件は仮定せず、`ymT_uu_pos` から出す -/
 theorem ix31_eym (f p s t : (Fin 4 → ℝ) → ℝ) (x : Fin 4 → ℝ) {U : ℝ} (hU : 0 ≤ U)
     (hf : ContDiff ℝ 2 fun τ => f (Function.update x 0 τ)) (hp : ContDiff ℝ 2 fun τ => p (Function.update x 0 τ))
     (hs : ContDiff ℝ 2 fun τ => s (Function.update x 0 τ)) (ht : ContDiff ℝ 2 fun τ => t (Function.update x 0 τ))
@@ -225,16 +340,12 @@ theorem ix31_eym (f p s t : (Fin 4 → ℝ) → ℝ) (x : Fin 4 → ℝ) {U : �
       + Lc * nullG f p s t (Function.update x 0 u) 0 0
         = κ * ymT (nullG f p s t (Function.update x 0 u)) (invG f p s t (Function.update x 0 u)) (F (Function.update x 0 u)) 0 0)
     (h0 : expan f p s t (Function.update x 0 0) < 0) :
-    lam U - lam 0 < -2 / expan f p s t (Function.update x 0 0) := by
-  refine (ix31_focusing f p s t x hU hf hp hs ht hpos hl (fun u hu => ?_) h0).1
-  have h := hE u hu
-  have g0 : nullG f p s t (Function.update x 0 u) 0 0 = 0 := rfl
-  rw [einF_eq, g0, mul_zero, mul_zero, zero_mul, sub_zero, add_zero] at h
-  rw [h]
-  exact mul_nonneg hκ (ymT_uu_pos f p s t _ (hpos u hu).1 (hpos u hu).2 _ (hF _))
+    lam U - lam 0 < -2 / expan f p s t (Function.update x 0 0) :=
+  ix31_nec f p s t x hU hf hp hs ht hpos hl hκ (fun y => ymT (nullG f p s t y) (invG f p s t y) (F y))
+    (fun u hu => ymT_uu_pos f p s t _ (hpos u hu).1 (hpos u hu).2 _ (hF _)) hE h0
 
-/-- 例（定理・中）：平坦な縮む波面 −2du dv + (1 − u)²(dx² + dy²)。u < 1 で θ = −2/(1 − u)、R_uu = 0。
-    θ(0) = −2 なので限界の長さは 1 で、どの U < 1 でも仮定がすべて成り立つ。評価はこれより良くできない -/
+/-- 例（定理・中）：縮む波面 −2du dv + (1 − u)²(dx² + dy²)。u < 1 で h は正定値、θ = −2/(1 − u)、R_uu = 0。
+    θ(0) = −2 で、`ix31_focusing` の限界の長さは 1 -/
 theorem flat_cone_sharp {u : ℝ} (hu : u < 1) :
     let p : (Fin 4 → ℝ) → ℝ := fun y => (1 - y 0) ^ 2
     let z : (Fin 4 → ℝ) → ℝ := fun _ => 0
