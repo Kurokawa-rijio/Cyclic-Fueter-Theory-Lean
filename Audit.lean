@@ -437,6 +437,7 @@ import CFT.Quantum.MagneticCanonicalWeights
 import CFT.Quantum.MagneticChargeThermo
 import CFT.Quantum.MagneticPhaseSelection
 import CFT.Quantum.MeronModeSum
+import CFT.Quantum.MeronSpectrum
 import CFT.Quantum.MinisuperspaceBoundaryTerms
 import CFT.Quantum.MinisuperspaceEulerLagrange
 import CFT.Quantum.MinisuperspaceNeckAction
@@ -8191,6 +8192,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.MeronModeSum.SA_lim
 #print axioms CFT.MeronModeSum.summable_diff
 #print axioms CFT.MeronModeSum.meron_log
+#print axioms CFT.MeronSpectrum.vector_operator
+#print axioms CFT.MeronSpectrum.two_smul_end
+#print axioms CFT.MeronSpectrum.su2_rep
+#print axioms CFT.MeronSpectrum.cas_eq
 #print axioms CFT.Reduction.kext_divergence
 #print axioms CFT.Reduction.ghy_boundary
 #print axioms CFT.Reduction.action_with_ghy
