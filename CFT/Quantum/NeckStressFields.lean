@@ -144,7 +144,6 @@ theorem lin3 {σ : ℝ} (hσ : 0 < σ) (a b c : ℝ) {g : ℝ → ℝ} (hg : ∀
     unfold J
     rw [← integral_mul_left, ← integral_mul_left, ← integral_mul_left, ← integral_add i0 i1, ← integral_add i01 i2]
     refine setIntegral_congr_fun measurableSet_Ioi fun s hs => ?_
-    simp only
     rw [hg s hs]; ring
   simp only [e]
   have t := (((J_lim 0 hσ).const_mul a).add ((J_lim 1 hσ).const_mul b)).add ((J_lim 2 hσ).const_mul c)
@@ -171,7 +170,6 @@ theorem lin_trace {σ : ℝ} (hσ : 0 < σ) (p q a : ℝ) {g : ℝ → ℝ} (hg 
     unfold J
     rw [← integral_mul_left, ← integral_mul_left, ← integral_mul_left, ← integral_add i0 i1, ← integral_add i01 i2]
     refine setIntegral_congr_fun measurableSet_Ioi fun s hs => ?_
-    simp only
     rw [hg s hs]; ring
   rw [e]; ring
 
@@ -270,7 +268,7 @@ theorem lim_dirac : Tendsto (fun σ : ℝ => 2 * (∑' l : ℕ, 2 * ((l : ℝ) +
     (𝓝[>] 0) (𝓝 (11 / 360)) := by
   have hhalf : Tendsto (fun σ : ℝ => σ / 2) (𝓝[>] 0) (𝓝[>] 0) := by
     refine tendsto_nhdsWithin_iff.mpr ⟨by simpa using hσ0.div_const 2, ?_⟩
-    filter_upwards [self_mem_nhdsWithin] with σ hσ using half_pos hσ
+    filter_upwards [self_mem_nhdsWithin] with σ hσ using half_pos (show (0 : ℝ) < σ from hσ)
   have hv2 := v_lim.comp hhalf
   have hw := ((tendsto_const_nhds (x := (1 : ℝ))).add ((hσ0.pow 2).div_const 12)).add (v_lim.mul (hσ0.pow 4))
   have hr := (((tendsto_const_nhds (x := (1 / 144 : ℝ))).add (v_lim.const_mul 2)).add ((hσ0.pow 2).mul (v_lim.div_const 6))).add ((v_lim.pow 2).mul (hσ0.pow 4))
