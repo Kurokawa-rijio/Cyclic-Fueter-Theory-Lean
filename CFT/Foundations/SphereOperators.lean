@@ -14,6 +14,7 @@ open Finset MeasureTheory Metric Set
 
 variable {N : ℕ} {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S]
 
+open Classical in
 /-- 球面の上の関数を 0 次同次に延ばしたもの（定義） -/
 noncomputable def ex (f : sphere (0 : Eu N) 1 → S) (x : Eu N) : S :=
   if h : x = 0 then 0 else f ⟨‖x‖⁻¹ • x, by
@@ -119,7 +120,7 @@ theorem U_at (j : Fin N) (f : SV N S) (w : sphere (0 : Eu N) 1) : (U j f).at' w 
 noncomputable def A (L : S →L[ℝ] S) : SV N S →ₗ[ℝ] SV N S where
   toFun f := mk (fun x => L (ex f.at' x)) (f.sm.clm L)
   map_add' f g := ext' fun w => by simp only [mk_at, ex_apply, add_at, map_add]
-  map_smul' c f := ext' fun w => by simp only [mk_at, ex_apply, smul_at, map_smul, RingHom.id_apply]
+  map_smul' c f := ext' fun w => by simp only [mk_at, ex_apply, smul_at, _root_.map_smul, RingHom.id_apply]
 
 theorem A_at (L : S →L[ℝ] S) (f : SV N S) (w : sphere (0 : Eu N) 1) : (A L f).at' w = L (f.at' w) := by
   show L (ex f.at' w) = _
@@ -166,7 +167,7 @@ theorem D_A (j : Fin N) (L : S →L[ℝ] S) (f : SV N S) : D j (A L f) = A L (D 
   exact (D_mk j _ (f.sm.clm L) w).trans (d_clm j f.sm L (sph_ne w))
 
 theorem U_A (j : Fin N) (L : S →L[ℝ] S) (f : SV N S) : U j (A L f) = A L (U j f) := ext' fun w => by
-  rw [U_at, A_at, A_at, U_at, map_smul]
+  rw [U_at, A_at, A_at, U_at, _root_.map_smul]
 
 theorem U_U (j k : Fin N) (f : SV N S) : U j (U k f) = U k (U j f) := ext' fun w => by
   simp only [U_at]
