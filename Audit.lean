@@ -125,6 +125,9 @@ import CFT.Foundations.HeadlineAssemblyI234
 import CFT.Foundations.HeadlineAssemblySeamCylinderQuantum
 import CFT.Foundations.HeadlineAssemblyYangMillsMassBackreaction
 import CFT.Foundations.HilbertSchmidtOp
+import CFT.Foundations.HusimiDiff
+import CFT.Foundations.HusimiKernel
+import CFT.Foundations.HusimiSmear
 import CFT.Foundations.HypothesisType
 import CFT.Foundations.HypothesisTypeBranch
 import CFT.Foundations.InvariantInnerProductUniqueness
@@ -1197,6 +1200,7 @@ import CFT.Unification.DyonHiggsQuantizationAssembly
 import CFT.Unification.EYMInitialData
 import CFT.Unification.Ellipsoid54Decomposition
 import CFT.Unification.EllipsoidCubic
+import CFT.Unification.EllipsoidHeadline
 import CFT.Unification.EllipsoidMoments
 import CFT.Unification.EllipsoidMonotone
 import CFT.Unification.EllipsoidRicci
@@ -3116,6 +3120,45 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.HSOp.hsOp_continuous
 #print axioms CFT.HSOp.functional_compact
 #print axioms CFT.HSOp.hsOp_compact
+#print axioms CFT.Husimi.NF_nn
+#print axioms CFT.Husimi.ib_int
+#print axioms CFT.Husimi.ib_mem
+#print axioms CFT.Husimi.ib_nmem
+#print axioms CFT.Husimi.ib_nn
+#print axioms CFT.Husimi.Cz_meas
+#print axioms CFT.Husimi.Cu_meas
+#print axioms CFT.Husimi.Wy_meas
+#print axioms CFT.Husimi.Cu_int
+#print axioms CFT.Husimi.w_le
+#print axioms CFT.Husimi.Cu_bd
+#print axioms CFT.Husimi.Cu_iy
+#print axioms CFT.Husimi.Jv_bd
+#print axioms CFT.Husimi.J_diff
+#print axioms CFT.Husimi.Wy_bd
+#print axioms CFT.Husimi.Wy_zero
+#print axioms CFT.Husimi.Wy_iy
+#print axioms CFT.Husimi.J_zero
+#print axioms CFT.Husimi.ex_norm
+#print axioms CFT.Husimi.ex_add
+#print axioms CFT.Husimi.ex_conj
+#print axioms CFT.Husimi.ex_cont
+#print axioms CFT.Husimi.gaussP
+#print axioms CFT.Husimi.Gs_int
+#print axioms CFT.Husimi.gP_int
+#print axioms CFT.Husimi.joint_int
+#print axioms CFT.Husimi.husimi1
+#print axioms CFT.Husimi.husimi2
+#print axioms CFT.Husimi.husimi
+#print axioms CFT.Husimi.Wd.cpt
+#print axioms CFT.Husimi.Wd.i2
+#print axioms CFT.Husimi.Wd.corr
+#print axioms CFT.Husimi.Cc.i2
+#print axioms CFT.Husimi.Cc.corr
+#print axioms CFT.Husimi.Sb.cz
+#print axioms CFT.Husimi.Cz_bd
+#print axioms CFT.Husimi.Cz_zero
+#print axioms CFT.Husimi.Cz_diff
+#print axioms CFT.Husimi.Cz_W
 #print axioms CFT.HypothesisType.one_lt_pi
 #print axioms CFT.HypothesisType.one_lt_pi_half
 #print axioms CFT.HypothesisType.half_lt_pi
@@ -17546,6 +17589,54 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Ellipsoid54.mat3_parts_unique
 #print axioms CFT.Ellipsoid54.patiSalamSummand_dims
 #print axioms CFT.Ellipsoid54.ellipsoid54_decomposition
+#print axioms CFT.SphereVar.J2.const
+#print axioms CFT.SphereVar.J2.id
+#print axioms CFT.SphereVar.J2.add
+#print axioms CFT.SphereVar.J2.mul
+#print axioms CFT.SphereVar.J2.inv
+#print axioms CFT.SphereVar.J2.comp
+#print axioms CFT.SphereVar.J2.congr
+#print axioms CFT.SphereVar.J2_JJ
+#print axioms CFT.SphereVar.DD_jet
+#print axioms CFT.SphereVar.cubic_coeff
+#print axioms CFT.SphereVar.ind_01
+#print axioms CFT.SphereVar.ind_sum
+#print axioms CFT.SphereVar.axes_pos
+#print axioms CFT.SphereVar.axes_inv
+#print axioms CFT.SphereVar.sum_w
+#print axioms CFT.SphereVar.ell_density
+#print axioms CFT.SphereVar.ell_totals
+#print axioms CFT.SphereVar.zZ_sq
+#print axioms CFT.SphereVar.ell_energy
+#print axioms CFT.SphereVar.x10c_headline
+#print axioms CFT.SphereVar.qq_deriv
+#print axioms CFT.SphereVar.qq_smooth
+#print axioms CFT.SphereVar.qq_nonneg
+#print axioms CFT.SphereVar.qq_le
+#print axioms CFT.SphereVar.CS.cmul
+#print axioms CFT.SphereVar.CS.plus
+#print axioms CFT.SphereVar.sint_field
+#print axioms CFT.SphereVar.qq_one
+#print axioms CFT.SphereVar.uu_pos
+#print axioms CFT.SphereVar.uu_sph
+#print axioms CFT.SphereVar.w_pos
+#print axioms CFT.SphereVar.uu_fderiv
+#print axioms CFT.SphereVar.ibp_w
+#print axioms CFT.SphereVar.moment_step
+#print axioms CFT.SphereVar.JJ_cs
+#print axioms CFT.SphereVar.JJ_deriv
+#print axioms CFT.SphereVar.nat_desc
+#print axioms CFT.SphereVar.eE_pos
+#print axioms CFT.SphereVar.sint_mono
+#print axioms CFT.SphereVar.sint_pos
+#print axioms CFT.SphereVar.J0_pos
+#print axioms CFT.SphereVar.comb4
+#print axioms CFT.SphereVar.J_rec
+#print axioms CFT.SphereVar.ibp_J
+#print axioms CFT.SphereVar.four_rel
+#print axioms CFT.SphereVar.cheb
+#print axioms CFT.SphereVar.SS_deriv
+#print axioms CFT.SphereVar.F_deriv
 #print axioms CFT.SphereVar.kd_pick
 #print axioms CFT.SphereVar.chr1_Dc
 #print axioms CFT.SphereVar.chr1_Hc
@@ -20594,41 +20685,6 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.IXYM.Fau_diag
 #print axioms CFT.IXYM.ym_first_variation
 #print axioms CFT.IXYM.u1_projection
-#print axioms CFT.SphereVar.DD_jet
-#print axioms CFT.SphereVar.F_deriv
-#print axioms CFT.SphereVar.J0_pos
-#print axioms CFT.SphereVar.J_rec
-#print axioms CFT.SphereVar.SS_deriv
-#print axioms CFT.SphereVar.cheb
-#print axioms CFT.SphereVar.comb4
-#print axioms CFT.SphereVar.eE_pos
-#print axioms CFT.SphereVar.four_rel
-#print axioms CFT.SphereVar.ibp_J
-#print axioms CFT.SphereVar.nat_desc
-#print axioms CFT.SphereVar.sint_mono
-#print axioms CFT.SphereVar.sint_pos
-#print axioms CFT.SphereVar.J2.add
-#print axioms CFT.SphereVar.J2.comp
-#print axioms CFT.SphereVar.J2.congr
-#print axioms CFT.SphereVar.J2.const
-#print axioms CFT.SphereVar.J2.id
-#print axioms CFT.SphereVar.J2.inv
-#print axioms CFT.SphereVar.J2.mul
-#print axioms CFT.SphereVar.J2_JJ
-#print axioms CFT.SphereVar.JJ_cs
-#print axioms CFT.SphereVar.ibp_w
-#print axioms CFT.SphereVar.moment_step
-#print axioms CFT.SphereVar.qq_deriv
-#print axioms CFT.SphereVar.qq_le
-#print axioms CFT.SphereVar.qq_nonneg
-#print axioms CFT.SphereVar.qq_one
-#print axioms CFT.SphereVar.qq_smooth
-#print axioms CFT.SphereVar.sint_field
-#print axioms CFT.SphereVar.uu_fderiv
-#print axioms CFT.SphereVar.uu_pos
-#print axioms CFT.SphereVar.uu_sph
-#print axioms CFT.SphereVar.w_pos
-#print axioms CFT.SphereVar.cubic_coeff
 #print axioms CFT.VII1Assembly.magnetic_ym_thooft_assembly
 #print axioms CFT.XIII3EtaAssembly.xiii3_eta_component_full
 #print axioms CFT.XV5InvariantAssembly.xv5_invariant_regular_cap_neck

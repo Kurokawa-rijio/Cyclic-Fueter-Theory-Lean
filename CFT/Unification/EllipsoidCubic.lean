@@ -79,8 +79,8 @@ theorem J2_JJ (hc : ∀ i, c i = 0 ∨ c i = 1) (j : ℕ) (s : ℝ) :
   have e : ∀ i r, JJ c i r 1 = sint fun x => qq c x ^ i := fun i r => sint_congr fun x _ => by
     rw [sub_self, zero_mul, add_zero, Real.one_rpow, mul_one]
   refine ⟨fun t => s * JJ c (j + 1) (s - 1) t, ?_, e j s, by beta_reduce; rw [e], ?_⟩
-  · filter_upwards [lt_mem_nhds (one_pos : (0 : ℝ) < 1)] with t ht using J_deriv hc j s ht
-  · have h := (J_deriv hc (j + 1) (s - 1) one_pos).const_mul s
+  · filter_upwards [lt_mem_nhds (one_pos : (0 : ℝ) < 1)] with t ht using JJ_deriv hc j s ht
+  · have h := (JJ_deriv hc (j + 1) (s - 1) one_pos).const_mul s
     rwa [e] at h
 
 /-- 平均の差 Δ(t) = Q₃/W₃ − Q₁/W₁（定義） -/

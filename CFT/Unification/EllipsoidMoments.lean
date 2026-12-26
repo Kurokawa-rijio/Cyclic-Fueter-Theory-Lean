@@ -5,7 +5,7 @@
   * 部分積分（`sint_field`）：∫ (Σ c_i ω_i ∂_i y + κ y − q Dy(ω)ω − N q y) = 0
   * y = w^s とすると ∫ (2 s t q w^{s−1} + (κ − (2s + N)q)w^s) = 0（`ibp_w`）
   * y = q^j とすると (N + 2j)∫q^{j+1} = (κ + 2j)∫q^j（`moment_step`）
-  * d/dt ∫ q^j w^s = s∫ q^{j+1}w^{s−1}（`J_deriv`、積分記号の下の微分）
+  * d/dt ∫ q^j w^s = s∫ q^{j+1}w^{s−1}（`JJ_deriv`、積分記号の下の微分）
 -/
 import CFT.Unification.SphereDivergence
 import CFT.Unification.SphereYamabe
@@ -51,6 +51,10 @@ theorem qq_le {c : Fin N → ℝ} (hc : ∀ i, c i = 0 ∨ c i = 1) (x : V N) : 
   · rw [zero_mul]
     exact mul_self_nonneg _
   · rw [one_mul]
+
+theorem CS.cmul {F : V N → ℝ} (h : CS F) (a : ℝ) : CS fun x => a * F x := continuous_const.mul h
+
+theorem CS.plus {F G : V N → ℝ} (h : CS F) (k : CS G) : CS fun x => F x + G x := Continuous.add h k
 
 /-- 定理（重）：部分積分 -/
 theorem sint_field (c : Fin N → ℝ) {y : V N → ℝ} (hy : ContDiff ℝ 1 y) :
@@ -113,7 +117,10 @@ theorem uu_fderiv (c : Fin N → ℝ) (t : ℝ) {x : V N} (hx : ‖x‖ = 1) (v 
   obtain ⟨L1, h1, e1⟩ := qq_deriv (fun _ : Fin N => (1 : ℝ)) x
   obtain ⟨L2, h2, e2⟩ := qq_deriv c x
   have h : HasFDerivAt (uu c t) (L1 + (t - 1) • L2 + (2 * (1 - qq (fun _ => 1) x)) • (0 - L1)) x := by
-    have h3 := ((hasFDerivAt_const (1 : ℝ) x).sub h1).pow 2
+    have h3a : HasFDerivAt (fun x : V N => 1 - qq (fun _ => 1) x) (0 - L1) x := (hasFDerivAt_const (1 : ℝ) x).sub h1
+    have h3b := (hasDerivAt_pow 2 (1 - qq (fun _ => 1) x)).comp_hasFDerivAt x h3a
+    have h3 : HasFDerivAt (fun x : V N => (1 - qq (fun _ => 1) x) ^ 2)
+        ((((2 : ℕ) : ℝ) * (1 - qq (fun _ => 1) x) ^ (2 - 1)) • (0 - L1)) x := h3b
     refine ((h1.add (h2.const_mul (t - 1))).add h3).congr_fderiv ?_
     ext v
     simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, smul_eq_mul, ContinuousLinearMap.sub_apply]
@@ -142,7 +149,7 @@ theorem ibp_w {c : Fin N → ℝ} (hc : ∀ i, c i = 0 ∨ c i = 1) {t : ℝ} (h
   have f1 : ∀ i, fderiv ℝ (uu c t) x (e i) = 2 * x i + (t - 1) * (2 * (c i * x i)) := fun i => by
     rw [uu_fderiv c t hx]
     simp only [e_apply, mul_ite, mul_one, mul_zero]
-    rw [sum_ite_eq' univ i, sum_ite_eq' univ i, if_pos (mem_univ i)]
+    simp only [sum_ite_eq', mem_univ, if_true]
   have f2 : fderiv ℝ (uu c t) x x = 2 * (1 + (t - 1) * qq c x) := by
     rw [uu_fderiv c t hx, sum_sq, hx]
     unfold qq
@@ -173,7 +180,9 @@ theorem moment_step {c : Fin N → ℝ} (hc : ∀ i, c i = 0 ∨ c i = 1) (j : �
     refine sint_congr fun x _ => ?_
     obtain ⟨L, h1, h2⟩ := qq_deriv c x
     have hD : ∀ v, fderiv ℝ (fun x : V N => qq c x ^ j) x v = (j : ℝ) * qq c x ^ (j - 1) * (2 * ∑ i, c i * (x i * v i)) := fun v => by
-      rw [(h1.pow j).fderiv, ContinuousLinearMap.smul_apply, h2, smul_eq_mul]
+      have hh := (hasDerivAt_pow j (qq c x)).comp_hasFDerivAt x h1
+      have hh' : HasFDerivAt (fun x : V N => qq c x ^ j) (((j : ℝ) * qq c x ^ (j - 1)) • L) x := hh
+      rw [hh'.fderiv, ContinuousLinearMap.smul_apply, h2, smul_eq_mul]
     have f3 : ∑ i, c i * (x i * fderiv ℝ (fun x : V N => qq c x ^ j) x (e i)) = (j : ℝ) * qq c x ^ (j - 1) * 2 * qq c x := by
       conv_rhs => rw [show qq c x = ∑ i, c i * (x i * x i) from rfl, mul_sum]
       refine sum_congr rfl fun i _ => ?_
@@ -192,7 +201,7 @@ theorem moment_step {c : Fin N → ℝ} (hc : ∀ i, c i = 0 ∨ c i = 1) (j : �
       - qq c x * ((j : ℝ) * qq c x ^ (j - 1) * (2 * qq c x)) - N * (qq c x * qq c x ^ j)
     rw [pow_succ]
     linear_combination (-2 + 2 * qq c x) * hj
-  rw [sint_sub (continuous_const.mul (c1 j)) (continuous_const.mul (c1 (j + 1))), sint_cmul, sint_cmul] at e
+  rw [sint_sub ((c1 j).cmul _) ((c1 (j + 1)).cmul _), sint_cmul, sint_cmul] at e
   linarith
 
 /-- J(j, s; t) = ∫ q^j w^s（定義） -/
@@ -204,7 +213,7 @@ theorem JJ_cs {c : Fin N → ℝ} (hc : ∀ i, c i = 0 ∨ c i = 1) {t : ℝ} (h
   exact (hq.pow j).mul ((continuous_const.add (continuous_const.mul hq)).rpow_const fun ω => Or.inl (w_pos hc ht (norm_sph ω)).ne')
 
 /-- 定理（重）：t についての微分 -/
-theorem J_deriv {c : Fin N → ℝ} (hc : ∀ i, c i = 0 ∨ c i = 1) (j : ℕ) (s : ℝ) {t : ℝ} (ht : 0 < t) :
+theorem JJ_deriv {c : Fin N → ℝ} (hc : ∀ i, c i = 0 ∨ c i = 1) (j : ℕ) (s : ℝ) {t : ℝ} (ht : 0 < t) :
     HasDerivAt (JJ c j s) (s * JJ c (j + 1) (s - 1) t) t := by
   have hb : ∀ r ∈ ball t t, 0 < r := fun r hr => by
     rw [Real.ball_eq_Ioo] at hr

@@ -122,6 +122,9 @@ import CFT.Foundations.HeadlineAssemblyI234
 import CFT.Foundations.HeadlineAssemblySeamCylinderQuantum
 import CFT.Foundations.HeadlineAssemblyYangMillsMassBackreaction
 import CFT.Foundations.HilbertSchmidtOp
+import CFT.Foundations.HusimiDiff
+import CFT.Foundations.HusimiKernel
+import CFT.Foundations.HusimiSmear
 import CFT.Foundations.HypothesisType
 import CFT.Foundations.HypothesisTypeBranch
 import CFT.Foundations.InvariantInnerProductUniqueness
@@ -1194,6 +1197,7 @@ import CFT.Unification.DyonHiggsQuantizationAssembly
 import CFT.Unification.EYMInitialData
 import CFT.Unification.Ellipsoid54Decomposition
 import CFT.Unification.EllipsoidCubic
+import CFT.Unification.EllipsoidHeadline
 import CFT.Unification.EllipsoidMoments
 import CFT.Unification.EllipsoidMonotone
 import CFT.Unification.EllipsoidRicci

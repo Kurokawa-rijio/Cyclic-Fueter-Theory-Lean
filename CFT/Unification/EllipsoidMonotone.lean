@@ -97,9 +97,8 @@ theorem J0_pos (hc : ∀ i, c i = 0 ∨ c i = 1) (ht : 0 < t) (hN : 1 ≤ N) (s 
 /-- 補題（中）：四つの項の一次結合 -/
 theorem comb4 {f1 f2 f3 f4 : V N → ℝ} (h1 : CS f1) (h2 : CS f2) (h3 : CS f3) (h4 : CS f4) (a1 a2 a3 a4 : ℝ) :
     sint (fun x => a1 * f1 x + a2 * f2 x + a3 * f3 x + a4 * f4 x) = a1 * sint f1 + a2 * sint f2 + a3 * sint f3 + a4 * sint f4 := by
-  have k : ∀ {f : V N → ℝ} (a : ℝ), CS f → CS fun x => a * f x := fun a h => continuous_const.mul h
-  rw [sint_add ((Continuous.add (k a1 h1) (k a2 h2)).add (k a3 h3)) (k a4 h4), sint_add (Continuous.add (k a1 h1) (k a2 h2)) (k a3 h3),
-    sint_add (k a1 h1) (k a2 h2), sint_cmul, sint_cmul, sint_cmul, sint_cmul]
+  rw [sint_add (((h1.cmul a1).plus (h2.cmul a2)).plus (h3.cmul a3)) (h4.cmul a4),
+    sint_add ((h1.cmul a1).plus (h2.cmul a2)) (h3.cmul a3), sint_add (h1.cmul a1) (h2.cmul a2), sint_cmul, sint_cmul, sint_cmul, sint_cmul]
 
 /-- 補題（中）：w^{s+1} = w^s·w -/
 theorem J_rec (hc : ∀ i, c i = 0 ∨ c i = 1) (ht : 0 < t) (j : ℕ) (s : ℝ) : JJ c j (s + 1) t = JJ c j s t + (t - 1) * JJ c (j + 1) s t := by
@@ -259,11 +258,11 @@ theorem cheb (hc : ∀ i, c i = 0 ∨ c i = 1) (ht : 0 < t) (ht1 : t ≠ 1) {k n
     rw [g3, g1]
     unfold JJ
     rw [← h3, ← h1, ← sint_cmul, ← sint_cmul]
-    have kc : ∀ {f : V N → ℝ} (a : ℝ), CS f → CS fun x => a * f x := fun a h => continuous_const.mul h
-    have a4 : ∀ {f1 f2 f3 f4 : V N → ℝ}, CS f1 → CS f2 → CS f3 → CS f4 → CS fun x => f1 x + f2 x + f3 x + f4 x := fun h1 h2 h3 h4 =>
-      ((Continuous.add h1 h2).add h3).add h4
-    rw [← sint_sub (kc _ (a4 (kc _ (cs 1 _)) (kc _ (cs 1 _)) (kc _ (cs 0 _)) (kc _ (cs 0 _))))
-      (kc _ (a4 (kc _ (cs 1 _)) (kc _ (cs 1 _)) (kc _ (cs 0 _)) (kc _ (cs 0 _)))), ← sint_cmul]
+    have a4 : ∀ {f1 f2 f3 f4 : V N → ℝ} (a1 a2 a3 a4 : ℝ), CS f1 → CS f2 → CS f3 → CS f4 →
+        CS fun x => a1 * f1 x + a2 * f2 x + a3 * f3 x + a4 * f4 x := fun a1 a2 a3 a4 h1 h2 h3 h4 =>
+      (((h1.cmul a1).plus (h2.cmul a2)).plus (h3.cmul a3)).plus (h4.cmul a4)
+    rw [← sint_sub ((a4 _ _ _ _ (cs 1 _) (cs 1 _) (cs 0 _) (cs 0 _)).cmul _) ((a4 _ _ _ _ (cs 1 _) (cs 1 _) (cs 0 _) (cs 0 _)).cmul _),
+      ← sint_cmul]
     refine sint_congr fun x hx => ?_
     have hw := w_pos hc ht hx
     have r3 : (1 + (t - 1) * qq c x) ^ (-(3 / 2) : ℝ) = (1 + (t - 1) * qq c x) ^ (-(5 / 2) : ℝ) * (1 + (t - 1) * qq c x) := by
@@ -287,8 +286,7 @@ theorem cheb (hc : ∀ i, c i = 0 ∨ c i = 1) (ht : 0 < t) (ht1 : t ≠ 1) {k n
       have h := cs 0 (-(5 / 2))
       simpa only [pow_zero, one_mul] using h
     refine sint_mono ?_ ?_ fun x hx => ?_
-    · exact continuous_const.mul ((((continuous_const.mul (cq 2)).add (continuous_const.mul (cq 1))).add (continuous_const.mul (cq 0))).add
-        (continuous_const.mul (cq 0)))
+    · exact ((((cq 2).cmul _).plus ((cq 1).cmul _)).plus ((cq 0).cmul _) |>.plus ((cq 0).cmul _)).cmul _
     · exact ((continuous_const.mul (((continuous_const.mul cw).add (continuous_const.mul (continuous_const.add cw))).add
         continuous_const)).mul ((cqq.sub continuous_const).pow 2)).mul cr
     · have hw := w_pos hc ht hx
@@ -325,8 +323,8 @@ theorem cheb (hc : ∀ i, c i = 0 ∨ c i = 1) (ht : 0 < t) (ht1 : t ≠ 1) {k n
 noncomputable def FF (c : Fin N → ℝ) (κ n t : ℝ) : ℝ := t ^ (-(κ / n)) * SS c κ n t * JJ c 0 (1 / 2) t ^ (-((n - 2) / n))
 
 theorem SS_deriv (hc : ∀ i, c i = 0 ∨ c i = 1) (ht : 0 < t) (κ n : ℝ) : HasDerivAt (SS c κ n) (SS' c κ n t) t := by
-  have d1 := J_deriv hc 0 (-(1 / 2)) ht
-  have d3 := J_deriv hc 0 (-(3 / 2)) ht
+  have d1 := JJ_deriv hc 0 (-(1 / 2)) ht
+  have d3 := JJ_deriv hc 0 (-(3 / 2)) ht
   rw [show -(1 / 2 : ℝ) - 1 = -(3 / 2) by norm_num] at d1
   rw [show -(3 / 2 : ℝ) - 1 = -(5 / 2) by norm_num] at d3
   have it := hasDerivAt_id' t
@@ -346,7 +344,7 @@ theorem F_deriv (hc : ∀ i, c i = 0 ∨ c i = 1) (ht : 0 < t) {κ n : ℝ} (hn 
     (hS : SS c κ n t ≠ 0) (hV : 0 < JJ c 0 (1 / 2) t) :
     HasDerivAt (FF c κ n) (-(FF c κ n t * ((n - 2) / (2 * t)) * (W3 c κ n t 1 / W3 c κ n t 0 - W1 c κ n t 1 / W1 c κ n t 0))) t := by
   obtain ⟨r1, r2, r3, r4⟩ := four_rel hc ht hκ hN
-  have dV := J_deriv hc 0 (1 / 2) ht
+  have dV := JJ_deriv hc 0 (1 / 2) ht
   rw [show (1 / 2 : ℝ) - 1 = -(1 / 2) by norm_num, zero_add] at dV
   have h := (((hasDerivAt_id' t).rpow_const (p := -(κ / n)) (Or.inl ht.ne')).mul (SS_deriv hc ht κ n)).mul
     (dV.rpow_const (p := -((n - 2) / n)) (Or.inl hV.ne'))
