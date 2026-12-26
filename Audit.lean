@@ -162,6 +162,7 @@ import CFT.Foundations.SmoothOnOpenSet
 import CFT.Foundations.SpecialRelativityLaws
 import CFT.Foundations.SphereCalculus
 import CFT.Foundations.SphereHyperboloidDuality
+import CFT.Foundations.SphereIntegral
 import CFT.Foundations.TrigFunctionField
 import CFT.Foundations.VariationMethod
 import CFT.Foundations.VariationalFundamentalLemma
@@ -3550,6 +3551,18 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.RootDuality.hemisphere_deriv
 #print axioms CFT.RootDuality.hemisphere_conformal
 #print axioms CFT.RootDuality.equator_at_infinity
+#print axioms CFT.SphereCalc.sph_ne
+#print axioms CFT.SphereCalc.sph_norm
+#print axioms CFT.SphereCalc.Sm.contOn
+#print axioms CFT.SphereCalc.Sm.int
+#print axioms CFT.SphereCalc.polar
+#print axioms CFT.SphereCalc.exists_cut
+#print axioms CFT.SphereCalc.cut_props
+#print axioms CFT.SphereCalc.int_deriv_zero
+#print axioms CFT.SphereCalc.radial_cut
+#print axioms CFT.SphereCalc.int_d_aux
+#print axioms CFT.SphereCalc.vol0_pos
+#print axioms CFT.SphereCalc.int_d
 #print axioms CFT.TrigField.phi_fst
 #print axioms CFT.TrigField.phi_snd
 #print axioms CFT.TrigField.phi_unit
