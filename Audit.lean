@@ -468,6 +468,7 @@ import CFT.Quantum.GaugeCurvature
 import CFT.Quantum.GaugeFieldRealization
 import CFT.Quantum.GaugeInvariantL0
 import CFT.Quantum.GaugePerturbation
+import CFT.Quantum.GaussPacket
 import CFT.Quantum.GeometryRederivation
 import CFT.Quantum.GravitonFock
 import CFT.Quantum.GravitonHeadline
@@ -8662,6 +8663,26 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.GaugePert.yml_succ
 #print axioms CFT.GaugePert.ym_tensor
 #print axioms CFT.GaugePert.ym_tensor_iff
+#print axioms CFT.ModEnergy.gE_deriv
+#print axioms CFT.ModEnergy.ph_deriv
+#print axioms CFT.ModEnergy.ga_deriv
+#print axioms CFT.ModEnergy.gb_deriv
+#print axioms CFT.ModEnergy.ga1_deriv
+#print axioms CFT.ModEnergy.gb1_deriv
+#print axioms CFT.ModEnergy.g_cont
+#print axioms CFT.ModEnergy.g1_cont
+#print axioms CFT.ModEnergy.g2_cont
+#print axioms CFT.ModEnergy.gE_le
+#print axioms CFT.ModEnergy.gN_pos
+#print axioms CFT.ModEnergy.g_de
+#print axioms CFT.ModEnergy.De.yc
+#print axioms CFT.ModEnergy.De.kc
+#print axioms CFT.ModEnergy.De.dv
+#print axioms CFT.ModEnergy.g1_de
+#print axioms CFT.ModEnergy.g2_de
+#print axioms CFT.ModEnergy.Nice.of
+#print axioms CFT.ModEnergy.ga_nice
+#print axioms CFT.ModEnergy.gb_nice
 #print axioms CFT.GeoRe.cs_from_maurer_cartan
 #print axioms CFT.GeoRe.ijk
 #print axioms CFT.GeoRe.iota_bracket
