@@ -157,6 +157,7 @@ import CFT.Foundations.RayleighSchrodingerPerturbation
 import CFT.Foundations.RealFormsQuantumMetric
 import CFT.Foundations.RiccatiFocusing
 import CFT.Foundations.SelfDualTwoForms
+import CFT.Foundations.ShootingLevel
 import CFT.Foundations.Sl2Strings
 import CFT.Foundations.SmoothFunctionDerivations
 import CFT.Foundations.SmoothFunctionRationalAlgebra
@@ -454,6 +455,7 @@ import CFT.Quantum.FRWCurvature
 import CFT.Quantum.FRWQuantumStress
 import CFT.Quantum.FermionDiracSpectrum
 import CFT.Quantum.FermionTorsionAnomaly
+import CFT.Quantum.FiniteCouplingLevel
 import CFT.Quantum.FiniteWave
 import CFT.Quantum.FischerHarmonicDimension
 import CFT.Quantum.FockCompletion

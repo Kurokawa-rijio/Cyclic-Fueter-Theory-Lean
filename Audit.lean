@@ -160,6 +160,7 @@ import CFT.Foundations.RayleighSchrodingerPerturbation
 import CFT.Foundations.RealFormsQuantumMetric
 import CFT.Foundations.RiccatiFocusing
 import CFT.Foundations.SelfDualTwoForms
+import CFT.Foundations.ShootingLevel
 import CFT.Foundations.Sl2Strings
 import CFT.Foundations.SmoothFunctionDerivations
 import CFT.Foundations.SmoothFunctionRationalAlgebra
@@ -457,6 +458,7 @@ import CFT.Quantum.FRWCurvature
 import CFT.Quantum.FRWQuantumStress
 import CFT.Quantum.FermionDiracSpectrum
 import CFT.Quantum.FermionTorsionAnomaly
+import CFT.Quantum.FiniteCouplingLevel
 import CFT.Quantum.FiniteWave
 import CFT.Quantum.FischerHarmonicDimension
 import CFT.Quantum.FockCompletion
@@ -20344,3 +20346,14 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.VII1Assembly.magnetic_ym_thooft_assembly
 #print axioms CFT.XIII3EtaAssembly.xiii3_eta_component_full
 #print axioms CFT.XV5InvariantAssembly.xv5_invariant_regular_cap_neck
+#print axioms CFT.Shooting.mono_Icc
+#print axioms CFT.Shooting.pos_sys
+#print axioms CFT.Shooting.stay_pos
+#print axioms CFT.Shooting.sol_close
+#print axioms CFT.Shooting.pos_of_nonneg
+#print axioms CFT.Shooting.shooting
+#print axioms CFT.FiniteCoupling.pk_cont
+#print axioms CFT.FiniteCoupling.neg_at_one
+#print axioms CFT.FiniteCoupling.pos_at_small
+#print axioms CFT.FiniteCoupling.mem_of_decay
+#print axioms CFT.FiniteCoupling.finite_coupling_coincidence
