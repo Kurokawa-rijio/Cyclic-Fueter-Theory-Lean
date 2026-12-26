@@ -74,7 +74,7 @@ theorem ok_ptK [CharZero K] {l0 l1 l2 : K} (al be ga et f0 f1 f2 f3 : K) (hp : l
     Ok (ptK l0 l1 l2 al be ga et f0 f1 f2 f3) :=
   ⟨by simp only [ptK]; ring, mul_inv_cancel₀ hp, mul_inv_cancel₀ hq, mul_inv_cancel₀ hr, mul_one_div_cancel two_ne_zero, hp, hq, hr⟩
 
-variable [CharZero K]
+variable [CharZero K] [Algebra ℚ K]
 
 /-- 捩れの行 0 -/
 theorem T_0 {l0 l1 l2 : K} (al be ga et f0 f1 f2 f3 : K) (E : Fin 3 → Fin 4 → K) (hp : l0 - l1 ≠ 0) (hq : l0 - l2 ≠ 0) (hr : l1 - l2 ≠ 0) :
