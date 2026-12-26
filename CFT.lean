@@ -576,6 +576,7 @@ import CFT.Quantum.OscillatorHilbert
 import CFT.Quantum.OscillatorSl2
 import CFT.Quantum.PacketChoose
 import CFT.Quantum.PacketCircle
+import CFT.Quantum.PacketClockLimit
 import CFT.Quantum.PacketDeriv
 import CFT.Quantum.PacketEnergy
 import CFT.Quantum.PacketError

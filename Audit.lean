@@ -579,6 +579,7 @@ import CFT.Quantum.OscillatorHilbert
 import CFT.Quantum.OscillatorSl2
 import CFT.Quantum.PacketChoose
 import CFT.Quantum.PacketCircle
+import CFT.Quantum.PacketClockLimit
 import CFT.Quantum.PacketDeriv
 import CFT.Quantum.PacketEnergy
 import CFT.Quantum.PacketError
@@ -6610,6 +6611,12 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.CapDiracPartner.mass_sign_change_and_peak
 #print axioms CFT.CapDiracPartner.mass_W_over_r_sign
 #print axioms CFT.CapDiracPartner.neck_zero_mode_and_energy
+#print axioms CFT.CapGeg.phi_trig
+#print axioms CFT.CapGeg.phi_deriv
+#print axioms CFT.CapGeg.phi_cont
+#print axioms CFT.CapGeg.phi_ode
+#print axioms CFT.CapGeg.span_G
+#print axioms CFT.CapGeg.phi_complete
 #print axioms CFT.CapLinear.isOpen_capDom
 #print axioms CFT.CapLinear.mem_cap
 #print axioms CFT.CapLinear.zero_of_punctured
@@ -6741,6 +6748,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.CapStress.conserved_at
 #print axioms CFT.CapStress.total_conserved_at
 #print axioms CFT.CapStress.cap_conserved
+#print axioms CFT.CapGeg.partials
+#print axioms CFT.CapGeg.test_poles
+#print axioms CFT.CapGeg.coeff_ode
+#print axioms CFT.CapGeg.x11w_headline
 #print axioms CFT.CasimirAbel.cube_choose
 #print axioms CFT.CasimirAbel.hasSum_cube
 #print axioms CFT.CasimirAbel.sum_cosh
@@ -9980,6 +9991,12 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.WavePacket.Loc.phase
 #print axioms CFT.WavePacket.Xw_loc
 #print axioms CFT.WavePacket.Xw_le
+#print axioms CFT.WavePacket.div_kap
+#print axioms CFT.WavePacket.mo_int
+#print axioms CFT.WavePacket.nst_dx
+#print axioms CFT.WavePacket.dens_real
+#print axioms CFT.WavePacket.dens_est
+#print axioms CFT.WavePacket.cur_est'
 #print axioms CFT.WavePacket.Xw1_d
 #print axioms CFT.WavePacket.Xw1_loc
 #print axioms CFT.WavePacket.Xw_le2

@@ -28,7 +28,7 @@ theorem Sq2.mul {F H : ℝ × ℝ → ℂ} (h : Sq2 F) (h' : Sq2 H) : Integrable
 theorem obs_diff (hε : 0 < ε) (h1 : ε ≤ 1) (e : ∀ q, Ψ q = Ψ0 q + Ψr q) (e' : ∀ q, T q = T0 q + Tr q) (s0 : Sq2 Ψ0) (t0 : Sq2 T0) (mr : StronglyMeasurable Ψr)
     (mt : StronglyMeasurable Tr) (z0 : ∀ q : ℝ × ℝ, q.1 ≤ 0 → T0 q = 0) (zr : ∀ q : ℝ × ℝ, q.1 ≤ 0 → Tr q = 0) (iG : Integrable G) (iG' : Integrable G')
     (g0 : ∀ q, 0 ≤ G q) (g0' : ∀ q, 0 ≤ G' q) (hr : ∀ q : ℝ × ℝ, 0 < q.1 → ‖Ψr q‖ ^ 2 ≤ G q) (hr' : ∀ q : ℝ × ℝ, 0 < q.1 → ‖Tr q‖ ^ 2 ≤ G' q) :
-    ‖(∫ q, (starRingEnd ℂ) (Ψ q) * T q) - ∫ q, (starRingEnd ℂ) (Ψ0 q) * T0 q‖
+    Integrable (fun q => (starRingEnd ℂ) (Ψ q) * T q) ∧ ‖(∫ q, (starRingEnd ℂ) (Ψ q) * T q) - ∫ q, (starRingEnd ℂ) (Ψ0 q) * T0 q‖
       ≤ 1 / ε * ((∫ q, G' q) + ∫ q, G q) + ε / 2 * ((∫ q, ‖T0 q‖ ^ 2) + ∫ q, ‖Ψ0 q‖ ^ 2) := by
   have i0 := s0.mul t0
   set D : ℝ × ℝ → ℂ := fun q => (starRingEnd ℂ) (Ψ q) * T q - (starRingEnd ℂ) (Ψ0 q) * T0 q with hD
@@ -53,6 +53,7 @@ theorem obs_diff (hε : 0 < ε) (h1 : ε ≤ 1) (e : ∀ q, Ψ q = Ψ0 q + Ψr q
   have iD : Integrable D := Integrable.mono' iU (((continuous_conj.comp_stronglyMeasurable mΨ).mul mT).sub ((continuous_conj.comp_stronglyMeasurable s0.m).mul t0.m)).aestronglyMeasurable
     (Eventually.of_forall le)
   have iT : Integrable fun q => (starRingEnd ℂ) (Ψ q) * T q := (iD.add i0).congr (Eventually.of_forall fun q => by simp only [hD, Pi.add_apply]; ring)
+  refine ⟨iT, ?_⟩
   rw [← integral_sub iT i0]
   refine (norm_integral_le_of_norm_le iU (Eventually.of_forall le)).trans (le_of_eq ?_)
   have k1 : Integrable fun q => 1 / ε * (G' q + G q) := (iG'.add iG).const_mul _
@@ -60,4 +61,3 @@ theorem obs_diff (hε : 0 < ε) (h1 : ε ≤ 1) (e : ∀ q, Ψ q = Ψ0 q + Ψr q
   rw [integral_add k1 k2, integral_mul_left, integral_mul_left, integral_add iG' iG, integral_add t0.i s0.i]
 
 end CFT.WavePacket
-
