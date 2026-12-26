@@ -1,5 +1,5 @@
 /-
-  II.4：Codazzi の方程式の一般解（1 段目）と、構造式・両立条件。
+  II.4：Codazzi の方程式と σ₁・σ₂ 一定からなる 1 段目の一次方程式の一般解と、構造式・両立条件。
 
   Ricci の固有値 x = λ₀、y = λ₁、z = λ₂ が相異なる点で、未知数 D_ki = e_k λ_i（9 個）と接続の係数 G_ijk = Γ_ijk（i, j について反対称、9 個）についての
   一次方程式：Codazzi の方程式 (∇_k Ric)_ij = (∇_i Ric)_kj、e_k σ₁ = 0、e_k σ₂ = 0 を考える。
@@ -59,7 +59,7 @@ theorem gen_solves {K : Type*} [CommRing K] (l : Fin 3 → K) (f : Fin 4 → K) 
   · intro k
     fin_cases k <;> simp [genD] <;> ring
 
-/-- 定理（重）：Codazzi の方程式の 1 段目の一般解。固有値が相異なるとき、解は (α, β, γ, η) とちょうど 1 対 1 に対応する -/
+/-- 定理（重）：Codazzi の方程式と σ₁・σ₂ 一定（`Stage1`）の一般解。固有値が相異なるとき、解は (α, β, γ, η) とちょうど 1 対 1 に対応する -/
 theorem codazzi_general_solution (l : Fin 3 → ℝ) (h01 : l 0 ≠ l 1) (h02 : l 0 ≠ l 2) (h12 : l 1 ≠ l 2)
     (D : Fin 3 → Fin 3 → ℝ) (G : Fin 3 → Fin 3 → Fin 3 → ℝ) :
     Stage1 l D G ↔ ∃! f : Fin 4 → ℝ, D = genD l f ∧ G = genG l f := by
@@ -190,8 +190,9 @@ theorem frame_general {R : Type*} [CommRing R] [Algebra ℚ R] {F : Frame R} {l 
 /-- 見出し II.4（組立て定理・重）。
     (1) Codazzi の方程式（と σ₁, σ₂ 一定）の 1 段目の一般解：相異なる固有値の点で、解は (α, β, γ, η) とちょうど 1 対 1
     (2) C2 の枠では、e_k λ_i と Γ は実際にその形
-    (3) 構造式（曲率 = Ricci の固有値から決まる形）、Bochner の両立条件、固有値が一致するときの反例（`ii4_headline_assembly`）
-    (4) 第一段階の両立条件：曲率の構造式の 9 本（S…）、固有値の二階微分の可換性の 9 本（T…）、これらから出る代数の条件 B = 0 -/
+    (3) 構造式（曲率 = Ricci の固有値から決まる形）、Bochner の両立条件、固有値が一致するとき 1 段目の式だけでは
+        Γ₀₂₂ の公式が成り立たない例（λ = 0、Ric = diag λ は課していない）（`ii4_headline_assembly`）
+    (4) 第一段階の両立条件（C2 の枠なら成り立つ必要条件。十分性＝枠の存在は述べない）：曲率の構造式の 9 本（S…）、固有値の二階微分の可換性の 9 本（T…）、これらから出る代数の条件 B = 0 -/
 theorem ii4_headline :
     (∀ l : Fin 3 → ℝ, l 0 ≠ l 1 → l 0 ≠ l 2 → l 1 ≠ l 2 → ∀ D G, Stage1 l D G ↔ ∃! f : Fin 4 → ℝ, D = genD l f ∧ G = genG l f) ∧
     (type_of% @frame_general.{0}) ∧ (type_of% @CFT.StrongClaimRange.ii4_headline_assembly.{0}) ∧

@@ -1207,6 +1207,7 @@ import CFT.Unification.ClaimAssemblyX10B13
 import CFT.Unification.ClaimAssemblyXIXII
 import CFT.Unification.ColorChargeAssembly
 import CFT.Unification.ConvexWzwDensityBridges
+import CFT.Unification.DiagonalFifty
 import CFT.Unification.DomainWallZeroModes
 import CFT.Unification.DyonHiggsQuantizationAssembly
 import CFT.Unification.EYMInitialData
@@ -17652,6 +17653,15 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ConvexWzwDensity.ix29_general_energy_temperature
 #print axioms CFT.ConvexWzwDensity.laplace_integrand_saddle_bound
 #print axioms CFT.ConvexWzwDensity.ix29_laplace_saddle_bound_at_temperature
+#print axioms CFT.OrthLie.forall_fin3
+#print axioms CFT.OrthLie.comb_iota
+#print axioms CFT.OrthLie.r3_surj
+#print axioms CFT.OrthLie.comb_action
+#print axioms CFT.OrthLie.comb_unique
+#print axioms CFT.OrthLie.five_irreducible
+#print axioms CFT.OrthLie.g6_lie
+#print axioms CFT.OrthLie.g6_inj
+#print axioms CFT.OrthLie.g4_inj
 #print axioms CFT.Chirality.jr_unique
 #print axioms CFT.Chirality.kink_plus
 #print axioms CFT.Chirality.kink_minus
@@ -20819,6 +20829,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.XII4NeckAssembly.xii4_spin_only_monopole
 #print axioms CFT.XII4NeckAssembly.xii4_neck_rotation_boost_complete
 #print axioms CFT.OrthLie.psE_action
+#print axioms CFT.OrthLie.psE_lie
 #print axioms CFT.OrthLie.x10_headline
 #print axioms CFT.XV12CanonicalMass.xv12_explicit_matter_mass_eq_iff_combination
 #print axioms CFT.XV12CanonicalMass.xv12_constraints_iff_mass_eq_and_momentum
