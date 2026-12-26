@@ -213,4 +213,3 @@ theorem xii7_full {l m : ℝ} (hl : 0 < l) (hm : 0 < m) :
       exact key η hη
 
 end CFT.SelfDualShell
-
