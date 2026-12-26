@@ -399,6 +399,7 @@ import CFT.Quantum.EllipsoidPlaneEst
 import CFT.Quantum.EllipsoidPlaneForm
 import CFT.Quantum.EllipsoidQuasiMode
 import CFT.Quantum.EllipsoidResidual
+import CFT.Quantum.EllipsoidRoot
 import CFT.Quantum.EllipsoidShapeOperator
 import CFT.Quantum.EllipsoidSphereModel
 import CFT.Quantum.EllipsoidUpper
@@ -7393,6 +7394,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.EllipsoidSphere.R2_est
 #print axioms CFT.EllipsoidSphere.res_eq
 #print axioms CFT.EllipsoidSphere.res_est
+#print axioms CFT.EllipsoidSphere.pow_near
+#print axioms CFT.EllipsoidSphere.root_near
+#print axioms CFT.EllipsoidSphere.ex_of
+#print axioms CFT.EllipsoidSphere.root_expand
 #print axioms CFT.EllipsoidDirac.pr_apply
 #print axioms CFT.EllipsoidDirac.sh_apply
 #print axioms CFT.EllipsoidDirac.two_le

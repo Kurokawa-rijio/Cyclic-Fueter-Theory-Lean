@@ -43,7 +43,8 @@ theorem area_expand (hb : ∑ j, b j = 0) (hN : N ≠ 0) : ∃ C τ : ℝ, 0 ≤
   have q2 : ∫ w, qF b w * qF b w ∂sg N = 2 * ((∑ j, b j ^ 2) * vol0 N / N) / (N + 2) := by rw [eq_div_iff hN2, mul_comm, int_qq hb, q1]
   have e1 : ∫ w, -qF b (w : Eu N) ∂sg N = 0 := by rw [MeasureTheory.integral_neg, int_q hb, neg_zero]
   have e2 : ∫ w, (pF b (w : Eu N) - qF b w ^ 2 / 2) ∂sg N = (∑ j, b j ^ 2) * vol0 N / N - 1 / 2 * (2 * ((∑ j, b j ^ 2) * vol0 N / N) / (N + 2)) := by
-    rw [← q1, ← q2, ← MeasureTheory.integral_mul_left, ← MeasureTheory.integral_sub (pF_sm b).int ((Sm.const (1 / 2 : ℝ)).mul ((qF_sm b).mul (qF_sm b))).int, q1]
+    have q4 : 2 * ((∑ j, b j ^ 2) * vol0 N / N) / (N + 2) = ∫ w, qF b (w : Eu N) * qF b w ∂sg N := q2.symm
+    rw [q4, ← q1, ← MeasureTheory.integral_mul_left, ← MeasureTheory.integral_sub (pF_sm b).int ((Sm.const (1 / 2 : ℝ)).mul ((qF_sm b).mul (qF_sm b))).int]
     exact MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall fun w => by ring)
   have e3 : ∫ _w : sphere (0 : Eu N) 1, (1 : ℝ) ∂sg N = vol0 N := rfl
   rw [e1, e2, e3] at h
