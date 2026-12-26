@@ -97,7 +97,8 @@ open Filter Topology MeronModeSum
 /-- 補題（中）：K の近くの項は 0 に近づく -/
 theorem edge {ε : ℝ} (hε : 0 < ε) (c β : ℝ) : Tendsto (fun x : ℝ => (x ^ 2 + c) * h ε (x ^ 2 + β)) atTop (𝓝 0) := by
   have hl : Tendsto (fun x : ℝ => x ^ 2 + β) atTop atTop := tendsto_atTop_add_const_right _ _ (tendsto_pow_atTop two_ne_zero)
-  have hy : Tendsto (fun x : ℝ => ε * √(x ^ 2 + β)) atTop atTop := (Real.tendsto_sqrt_atTop.comp hl).const_mul_atTop hε
+  have hy : Tendsto (fun x : ℝ => ε * √(x ^ 2 + β)) atTop atTop := (show Tendsto (fun x : ℝ => √(x ^ 2 + β)) atTop atTop from tendsto_atTop.mpr fun c => by
+    filter_upwards [hl.eventually_ge_atTop (c ^ 2)] with x hx using Real.le_sqrt_of_sq_le hx).const_mul_atTop hε
   have k3 := (Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero 3).comp hy
   have k1 := (Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero 1).comp hy
   have k := (k3.const_mul (1 / ε ^ 3)).add (k1.const_mul ((c - β) / ε))
