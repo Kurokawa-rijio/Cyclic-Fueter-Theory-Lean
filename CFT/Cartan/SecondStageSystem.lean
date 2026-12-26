@@ -322,7 +322,8 @@ theorem affR_22 {x : Fin 7 → K} (hx : Dist x) (f : Fin 4 → K) (E : Fin 3 →
   generalize x 1 - x 2 = R at *
   ring
 
-/-- 種類：定理。21 本の式は E について一次で、係数は x だけで決まる -/
+/-- 種類：定理。21 本の式は E について一次で、係数は x だけで決まる。
+仮定 hx（固有値が相異なる）は恒等式としては不要（使う場面ではいつも成り立つので、付けたままにしている） -/
 theorem Sys_affine {x : Fin 7 → K} (hx : Dist x) (f : Fin 4 → K) (E : Fin 3 → Fin 4 → K) (ρ : Row) :
     Sys x f E ρ = AE x E ρ + Sys x f 0 ρ := by
   rcases ρ with i | ⟨k, m⟩

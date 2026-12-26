@@ -2,7 +2,8 @@
   II.5 の段 2b：任意の C2 枠で、e_k v と e_k(e_m B) が短い式で書けること。
 
   * `X_frame`：e_k v = X P k v。`e_X`：e_k(X P m v) = DX P (X P k) (E k) m v。
-  * `e_BB_Lw`：e_k B = Lw P k。`e_Lw`：e_k(Lw P m) = Rw P E k m。どちらも連鎖律で、B = 0 は使わない。
+  * `e_BB_Lw`：e_k B = Lw P k。`e_Lw`：e_k(Lw P m) = Rw P E k m。どちらも連鎖律で、証明の中で B = 0 を使わない
+    （仮定 C2 からは B = 0 も出るので、型だけからは読めない）。
   * `Lw_frame`：Lw P k = 0。`Rw_frame`：Rw P E k m = 0（B = 0 から）。
   断り：実の点をもつ C2 枠があるかどうかは、ここでは未解決。
 -/
@@ -388,13 +389,13 @@ theorem e_GB (k : Fin 3) (v : Fin 7) : F.e k (GB (ptF F lam) v) = dGB (ptF F lam
   · exact eGB_5 H k
   · exact eGB_6 H k
 
-/-- 種類：定理。連鎖律 e_k B = Lw P k（B = 0 は使わない） -/
+/-- 種類：定理。連鎖律 e_k B = Lw P k（証明で B = 0 は使わない） -/
 theorem e_BB_Lw (k : Fin 3) : F.e k (BB (ptF F lam)) = Lw (ptF F lam) k := by
   rw [e_BB H k]
   unfold Lw
   rw [← X_frame H k]
 
-/-- 種類：定理。連鎖律 e_k(Lw P m) = Rw P E k m（B = 0 は使わない）。先に e_m、後から e_k -/
+/-- 種類：定理。連鎖律 e_k(Lw P m) = Rw P E k m（証明で B = 0 は使わない）。先に e_m、後から e_k -/
 theorem e_Lw (k m : Fin 3) :
     F.e k (Lw (ptF F lam) m) = Rw (ptF F lam) (fun k j => F.e k (fF F lam j)) k m := by
   unfold Lw Rw

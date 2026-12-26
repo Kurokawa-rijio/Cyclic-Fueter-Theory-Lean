@@ -4,7 +4,7 @@
   x = (λ₀, λ₁, λ₂, α, β, γ, η)、f = e₂(α, β, γ, η)、未知数 E k j = e_k f_j（12 個）。
   * `Sys`：捩れの式の分子 n_i（12 本）と e_k(e_m B)（9 本、`Rw`）。
   * `AE`：E についての一次の部分。`Amat`：その行列。係数は x だけで決まり、f によらない（`SecondStageSystem` の `Sys_affine`）。
-  * `cL_eq`：e_k(e_m B) の E の係数は ∂(e_m B)/∂f_j。
+  * `cL`：∂(e_m B)/∂f_j。e_k(e_m B) の E k j の係数がこれに等しいことは、`SecondStageSystem` の `affR_*`。
 -/
 import CFT.Cartan.SecondStageJetTorsionA
 import Mathlib.LinearAlgebra.Matrix.ToLin
