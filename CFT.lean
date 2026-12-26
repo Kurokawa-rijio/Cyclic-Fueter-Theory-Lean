@@ -554,6 +554,7 @@ import CFT.Quantum.OddDiracIndexMonopoleZeroMode
 import CFT.Quantum.OmegaQuantumGeometry
 import CFT.Quantum.OscillatorHilbert
 import CFT.Quantum.OscillatorSl2
+import CFT.Quantum.PacketEnergy
 import CFT.Quantum.ParityPullback
 import CFT.Quantum.PhysicalBranchAffine
 import CFT.Quantum.PhysicalInnerProductAssembly

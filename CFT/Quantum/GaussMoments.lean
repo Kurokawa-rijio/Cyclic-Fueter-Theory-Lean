@@ -40,7 +40,7 @@ theorem mom_le (hε : 0 < ε) (k : ℕ) (y : ℝ) :
   have e1 : y ^ 2 = 2 * ε * t := by rw [ht]; field_simp
   have e2 : Real.exp (-(1 / ε) * y ^ 2) = Real.exp (-t) * Real.exp (-t) := by
     rw [← Real.exp_add]; congr 1; rw [e1]; field_simp; ring
-  have e3 : Real.exp (-(1 / (2 * ε)) * y ^ 2) = Real.exp (-t) := by congr 1; rw [e1]; field_simp
+  have e3 : Real.exp (-(1 / (2 * ε)) * y ^ 2) = Real.exp (-t) := by congr 1; rw [e1]; field_simp; ring
   have h := Real.pow_div_factorial_le_exp t t0 k
   rw [div_le_iff₀ (by exact_mod_cast k.factorial_pos)] at h
   have e4 : Real.exp t * Real.exp (-t) = 1 := by rw [← Real.exp_add, add_neg_cancel, Real.exp_zero]

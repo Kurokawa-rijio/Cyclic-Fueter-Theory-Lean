@@ -557,6 +557,7 @@ import CFT.Quantum.OddDiracIndexMonopoleZeroMode
 import CFT.Quantum.OmegaQuantumGeometry
 import CFT.Quantum.OscillatorHilbert
 import CFT.Quantum.OscillatorSl2
+import CFT.Quantum.PacketEnergy
 import CFT.Quantum.ParityPullback
 import CFT.Quantum.PhysicalBranchAffine
 import CFT.Quantum.PhysicalInnerProductAssembly
@@ -9829,6 +9830,14 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.TwoN.Osc.toFun_intertwines
 #print axioms CFT.TwoN.Osc.flip_unitary
 #print axioms CFT.TwoN.Osc.quantum_n
+#print axioms CFT.ModEnergy.gR_nonneg
+#print axioms CFT.ModEnergy.mom5
+#print axioms CFT.ModEnergy.gD_eq
+#print axioms CFT.ModEnergy.gD_cont
+#print axioms CFT.ModEnergy.packet_dens
+#print axioms CFT.ModEnergy.gH_eq
+#print axioms CFT.ModEnergy.gH_cont
+#print axioms CFT.ModEnergy.packet_var
 #print axioms CFT.Parity.e0v
 #print axioms CFT.Parity.e1v
 #print axioms CFT.Parity.e2v
