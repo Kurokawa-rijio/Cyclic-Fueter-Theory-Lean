@@ -2,7 +2,7 @@
 
 `scripts/NonemptyCoverage.py` で作る。範囲は、台帳の「完」の行の**定理名の欄**にある定理。
 
-- 項目 149、定理 991、例の証明があるもの 991、ないもの 0
+- 項目 150、定理 999、例の証明があるもの 999、ないもの 0
 - 例は、定理の型の表に出た仮定（∧ の枝ごと、宇宙 0。↔・∃・¬・≠・∀ᶠ の内側と定義の中は開かない）をみたす値。定数や 0 のこともある
 
 ## 仮定を一つだけ外した残りについて示したもの
@@ -62,6 +62,7 @@
 | V.7 (Z31) | `CFT.CapStress.v7_headline` → `CFT.NonemptyV7.nv_v7_headline`<br>`CFT.CapStress.goldstone` → `CFT.NonemptyV7.nv_goldstone`<br>`CFT.FRWCurvature.curvature` → `CFT.NonemptyV7.exCap`<br>`CFT.ScalarTraceAnomaly.box_eq` → `CFT.NonemptyV7.nv_box_eq`<br>`CFT.ScalarTraceAnomaly.trace_anomaly` → `CFT.NonemptyV7.nv_trace_anomaly`<br>`CFT.ConformalTrace.conserved` → `CFT.NonemptyV7.nv_conserved`<br>`CFT.AdiabaticMode.mode_iff` → `CFT.NonemptyV7.nv_mode_iff`<br>`CFT.AdiabaticMode.w2_deriv` → `CFT.NonemptyV7.nv_w2_deriv`<br>`CFT.AdiabaticMode.wkb_expansion` → `CFT.NonemptyV7.nv_wkb_expansion`<br>`CFT.DiracMode.bloch` → `CFT.NonemptyV7.nv_bloch`<br>`CFT.DiracMode.algebra` → `CFT.NonemptyV7.nv_algebra`<br>`CFT.DiracMode.x0_deriv` → `CFT.NonemptyV7.nv_x0_deriv`<br>`CFT.DiracMode.z0_deriv` → `CFT.NonemptyV7.nv_z0_deriv`<br>`CFT.DiracMode.y1_deriv` → `CFT.NonemptyV7.nv_y1_deriv`<br>`CFT.DiracMode.x2_deriv` → `CFT.NonemptyV7.nv_x2_deriv`<br>`CFT.DiracMode.z2_deriv` → `CFT.NonemptyV7.nv_z2_deriv`<br>`CFT.DiracMode.y3_deriv` → `CFT.NonemptyV7.nv_y3_deriv`<br>`CFT.VectorMode.longitudinal` → `CFT.NonemptyV7.nv_longitudinal`<br>`CFT.VectorMode.scalar_exp` → `CFT.NonemptyV7.nv_scalar_exp`<br>`CFT.VectorMode.long_exp` → `CFT.NonemptyV7.nv_long_exp`<br>`CFT.VectorMode.IsExp.expansion` → `CFT.NonemptyV7.nv_expansion`<br>`CFT.VectorMode.diff_energy` → `CFT.NonemptyV7.nv_diff_energy`<br>`CFT.VectorMode.energy_form` → `CFT.NonemptyV7.nv_energy_form`<br>`CFT.VectorMode.long_log` → `CFT.NonemptyV7.nv_long_log`<br>`CFT.VectorMode.sg0_deriv` → `CFT.NonemptyV7.nv_sg0_deriv`<br>`CFT.VectorMode.sp_deriv` → `CFT.NonemptyV7.nv_sp_deriv`<br>`CFT.VectorMode.sp1_deriv` → `CFT.NonemptyV7.nv_sp1_deriv`<br>`CFT.VectorMode.lg0_deriv` → `CFT.NonemptyV7.nv_lg0_deriv`<br>`CFT.VectorMode.lg2_deriv` → `CFT.NonemptyV7.nv_lg2_deriv`<br>`CFT.VectorMode.lp_deriv` → `CFT.NonemptyV7.nv_lp_deriv`<br>`CFT.VectorMode.lp1_deriv` → `CFT.NonemptyV7.nv_lp1_deriv`<br>`CFT.QuantumStressJTZeroMode.v7_backreaction_roots` → `CFT.NonemptyV7.nv_roots`<br>`CFT.QuantumStressAssembly.quantum_stress_backreaction` → `CFT.NonemptyV7.nv_quantum_stress_backreaction` |
 | VI.3 (U21′) | `CFT.VIStatic.static_S3_YM_impossible` → `CFT.NonemptyHandB.nv_VIStatic_static_S3_YM_impossible`<br>`CFT.AlphaVI.s3_not_ultrastatic` → `CFT.NonemptyB.nv_AlphaVI_s3_not_ultrastatic`<br>`CFT.SmoothBridge.static_S3_YM_impossible_smooth` → `CFT.NonemptyHandB.nv_SmoothBridge_static_S3_YM_impossible_smooth` |
 | VI.4 (Z33) | `CFT.WKB2.wdw_exact_of` → `CFT.NonemptyHandB.nv_WKB2_wdw_exact_of`<br>`CFT.WKB2.wdw_exact_neg` → `CFT.NonemptyHandB.nv_WKB2_wdw_exact_neg`<br>`CFT.WKB2.wdw_exact_LB` → `CFT.NonemptyHandB.nv_WKB2_wdw_exact_LB`<br>`CFT.WKB2.wdw_exact_LB_neg` → `CFT.NonemptyHandB.nv_WKB2_wdw_exact_LB_neg` |
+| VI.6 (Z35) | `CFT.PhysInner.vi6_headline` → `CFT.NonemptyVI6.exHeadline`<br>`CFT.PhysInner.classification` → `CFT.NonemptyVI6.exClassification`<br>`CFT.PhysInner.phys_model` → `CFT.NonemptyVI6.exPhysModel`<br>`CFT.PhysInner.inner_unique` → `CFT.NonemptyVI6.exInnerUnique`<br>`CFT.PhysInner.S_irred` → `CFT.NonemptyVI6.exIrred`<br>`CFT.PhysInner.khat_sa` → `CFT.NonemptyVI6.exKhat`<br>`CFT.PhysInner.dhat_sa` → `CFT.NonemptyVI6.exDhat`<br>`CFT.PhysInner.half_plane` → `CFT.NonemptyVI6.exHalfPlane` |
 | VII.1 (Z24〜26) | `CFT.Bundle.dirac_quantization` → `CFT.NonemptyB.nv_Bundle_dirac_quantization`<br>`CFT.Bundle.chern_eq_two_q` → `CFT.NonemptyB.nv_Bundle_chern_eq_two_q`<br>`CFT.MagneticChargeAssembly.magnetic_charge_quantization` → `CFT.NonemptyB.nv_MagneticChargeAssembly_magnetic_charge_quantization` |
 | VII.3 (Z28) | `CFT.N1.center_pure_trivial` → `CFT.NonemptyRestB.nv_N1_center_pure_trivial`<br>`CFT.N1.no_mixing` → `CFT.NonemptyB.nv_N1_no_mixing`<br>`CFT.HyperchargeObstructionAssembly.hypercharge_left_obstruction` → `CFT.NonemptyHandB.nv_HyperchargeObstructionAssembly_hypercharge_left_obstruction`<br>`CFT.HyperchargeCommutantAssembly.hypercharge_obstruction_so4` → `CFT.NonemptyHandB.nv_HyperchargeCommutantAssembly_hypercharge_obstruction_so4` |
 | VII.6 (Z28-f) | `CFT.OddIndexMonopole.vii6_odd_dirac_index_zero` → `CFT.NonemptyHandB.nv_OddIndexMonopole_vii6_odd_dirac_index_zero`<br>`CFT.Reinforce.index_eq_zero_finrank` → `CFT.NonemptyB.nv_Reinforce_index_eq_zero_finrank` |
@@ -179,8 +180,10 @@
 
 ## 本文か索引（`CFT/Index.lean`）にだけ名前が出る定理
 
-259 本のうち、例の証明があるもの 244。ないものは、差し替えた旧い定理、仮定が両立しないか首にあてはまらない旧い部品、別の定理に置き換わった旧い組立て（XV.26 の周期解の枝は、例があるかを調べていない）：
+265 本のうち、例の証明があるもの 244。ないものは、差し替えた旧い定理、仮定が両立しないか首にあてはまらない旧い部品、別の定理に置き換わった旧い組立て（XV.26 の周期解の枝は、例があるかを調べていない）：
 
+- `CFT.AlphaCompleteA.H_a`（VI.6 (Z35)、VI.6（索引））
+- `CFT.AlphaVI.bracket_TK`（VI.6 (Z35)、VI.6（索引））
 - `CFT.Assembly.headline_cylinder_family`（XIV.2、XIV.2（索引））
 - `CFT.BetaNeckEllipsoidClassification.neck_backreaction_sign`（V.7（索引））
 - `CFT.ClaimAssemblyX10B13.neck_temperature_acceleration_classification`（X.13）
@@ -192,6 +195,10 @@
 - `CFT.NeckSelection.xv7_neck_unique_from_field_equations`（XV.7）
 - `CFT.NoKillingSpinorAssembly.no_killing_spinor_cap_assembly`（VIII.7 (Z44)）
 - `CFT.NonemptyYamabeNeck.neck_temperature_of_dilaton`（X.13、X.13（索引））
+- `CFT.PhysInner.exists_P_ne_zero`（VI.6 (Z35)）
+- `CFT.PhysInnerAssembly.physical_inner_unique_of_classification`（VI.6 (Z35)）
+- `CFT.PhysInnerAssembly.standard_realization`（VI.6 (Z35)）
+- `CFT.PhysInnerUniqueness.physical_inner_product_uniqueness_assembly`（VI.6 (Z35)、VI.6（索引））
 - `CFT.RemainingSteps.xv26_phase_portrait_assembly`（XV.26（索引））
 - `CFT.SphericalReductionDerivation.spherical_reduction_derivation`（IX.10（索引））
 - `CFT.XV9Graviton.xv9_graviton_general_solution`（XV.9、XV.9（索引））

@@ -20,6 +20,7 @@
   （物理的内積は同値を除いて一意に決まる）という推論段を証明する。
   自己共役性（P1 の作用素論的な内容）と既約性（P3）の同定も
   入力として残る。
+  （2026-12-26：分類定理を使わない一意性の証明は `CFT.PhysInner.vi6_headline`。）
 -/
 import CFT.Quantum.AffineQuantizationInnerProduct
 import CFT.Quantum.PhysicalInnerProductIntegral

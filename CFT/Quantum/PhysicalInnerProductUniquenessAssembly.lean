@@ -19,6 +19,7 @@
   「(P1)〜(P3) を満たす任意の二つの表現は互いに同値である」という
   推論段を証明する。自己共役性（P1 の作用素論的な内容）と既約性
   （P3）の同定も入力として残る。
+  （2026-12-26：分類定理を使わない一意性の証明は `CFT.PhysInner.vi6_headline`。）
 -/
 import CFT.Quantum.PhysicalInnerProductAssembly
 

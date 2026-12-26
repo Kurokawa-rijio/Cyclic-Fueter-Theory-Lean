@@ -7,6 +7,7 @@ import CFT.Quantum.CapStressHeadline
 -/
 import CFT.Quantum.GravitonHeadline
 import CFT.Spherical.DumbbellShapeHeadline
+import CFT.Quantum.AffineHeadline
 import CFT.Quantum.SchwarzianDensityHeadline
 import CFT.Quantum.TensorMixingHeadline
 import CFT.Quantum.ResidualGauge
@@ -634,10 +635,10 @@ alias VI_4_wdw_exact_neg := CFT.WKB2.wdw_exact_neg
 /-- VI.4(ダンベル、完（連言）)：WDW の厳密解。この定理が述べること：Laplace–Beltrami の順序で、負の枝も厳密解（2026-12-16 突き合わせで追加）。種類：定理 -/
 alias VI_4_wdw_exact_LB_neg := CFT.WKB2.wdw_exact_LB_neg
 
-/-- VI.6(ダンベル、部（推論欠落）、旧:完(外)):物理的内積(P1〜P3 のもとで一意)。運動学:ミニ超空間。作用:EH の縮約。力学:内積 -/
+/-- VI.6(ダンベル、完（連言）、旧:🔒):部品。見出しは `VI_6_headline` -/
 alias VI_6_bracket_TK := CFT.AlphaVI.bracket_TK
 
-/-- VI.6(ダンベル、部（推論欠落）、旧:完(外)):物理的内積(P1〜P3 のもとで一意)。運動学:ミニ超空間。作用:EH の縮約。力学:内積 -/
+/-- VI.6(ダンベル、完（連言）、旧:🔒):部品。見出しは `VI_6_headline` -/
 alias VI_6_H_a := CFT.AlphaCompleteA.H_a
 
 /-- VI.8(ダンベル、部（推論欠落）、旧:完(外)):半古典極限。運動学:ミニ超空間。作用:EH の縮約。力学:半古典極限 -/
@@ -2189,7 +2190,7 @@ alias XV_15_xv15_slice_mass_const_F := CFT.XV15Assembly.xv15_slice_mass_const_F
 /-- XV.16(部（推論欠落）):代表定理 `CFT.JTNeck.xv16_jt_neck_assembly`。留保:密度への縮約と積分の形・Gauss–Bonnetの同定が入力 -/
 alias XV_16_xv16_jt_neck_assembly := CFT.JTNeck.xv16_jt_neck_assembly
 
-/-- VI.6(部品完):代表定理 `CFT.PhysInnerUniqueness.physical_inner_product_uniqueness_assembly`。留保:affine群の既約ユニタリ表現の分類と自己共役性・既約性の同定が入力 -/
+/-- VI.6:旧い部品 `CFT.PhysInnerUniqueness.physical_inner_product_uniqueness_assembly`（分類定理を仮定に置いた形）。見出しは `VI_6_headline` -/
 alias VI_6_physical_inner_product_uniqueness_assembly := CFT.PhysInnerUniqueness.physical_inner_product_uniqueness_assembly
 
 /-- X.3(部品完):代表定理 `CFT.GaugeConnectionSU2LC.gauge_field_connection_su2_levi_civita`。留保:ρの像の全射性と計量同定が入力 -/
@@ -2719,5 +2720,8 @@ alias V_7_headline := CFT.CapStress.v7_headline
 
 /-- V.7（完（連言））：a(η)²(−dη² + dΩ₃) の曲率（Levi-Civita 接続から） -/
 alias V_7_curvature := CFT.FRWCurvature.curvature
+
+/-- VI.6(完（連言）):物理的内積の一意性 `CFT.PhysInner.vi6_headline`。交換関係は積分した形で要請する。外部の分類定理は使わない -/
+alias VI_6_headline := CFT.PhysInner.vi6_headline
 
 end CFT.Index
