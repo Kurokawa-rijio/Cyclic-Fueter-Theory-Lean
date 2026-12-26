@@ -250,9 +250,9 @@ theorem operators (a1 a2 a3 : N) :
       rw [sub_eq_iff_eq_add] at h1 h2
       simp only [D1, D2, D3, LinearMap.add_apply, LinearMap.smul_apply, map_add, _root_.map_smul, c31, c13, h1, h2]
       module
-    have tt1 : ∀ u, (2 * Φ.X1 + Φ.br Φ.e1) u = (2 : ℂ) • Φ.D1 u := t _ _
-    have tt2 : ∀ u, (2 * Φ.X2 + Φ.br Φ.e2) u = (2 : ℂ) • Φ.D2 u := t _ _
-    have tt3 : ∀ u, (2 * Φ.X3 + Φ.br Φ.e3) u = (2 : ℂ) • Φ.D3 u := t _ _
+    have T1 : (2 * Φ.X1 + Φ.br Φ.e1 : Module.End ℂ N) = (2 : ℂ) • Φ.D1 := LinearMap.ext fun u => t _ _ u
+    have T2 : (2 * Φ.X2 + Φ.br Φ.e2 : Module.End ℂ N) = (2 : ℂ) • Φ.D2 := LinearMap.ext fun u => t _ _ u
+    have T3 : (2 * Φ.X3 + Φ.br Φ.e3 : Module.End ℂ N) = (2 : ℂ) • Φ.D3 := LinearMap.ext fun u => t _ _ u
     have s12 : ∀ u, Φ.br Φ.e3 u = (4 : ℂ) • Φ.D3 u - (2 : ℂ) • (Φ.D1 (Φ.D2 u) - Φ.D2 (Φ.D1 u)) := fun u => by rw [r12]; module
     have s23 : ∀ u, Φ.br Φ.e1 u = (4 : ℂ) • Φ.D1 u - (2 : ℂ) • (Φ.D2 (Φ.D3 u) - Φ.D3 (Φ.D2 u)) := fun u => by rw [r23]; module
     have s31 : ∀ u, Φ.br Φ.e2 u = (4 : ℂ) • Φ.D2 u - (2 : ℂ) • (Φ.D3 (Φ.D1 u) - Φ.D1 (Φ.D3 u)) := fun u => by rw [r31]; module
@@ -260,15 +260,18 @@ theorem operators (a1 a2 a3 : N) :
     rw [act_apply]
     fin_cases d
     · show _ = (4 : ℂ) • Φ.l1 a1 a2 a3
-      simp [sqE, curlE, gradDiv, curvF, -LinearMap.add_apply, tt1, tt2, tt3, f4]
+      simp only [sqE, curlE, gradDiv, curvF, T1, T2, T3]
+      simp [f4]
       simp only [l1, c1, c2, c3, dv, s12, s31, map_add, map_sub, _root_.map_smul]
-      done
+      module
     · show _ = (4 : ℂ) • Φ.l2 a1 a2 a3
-      simp [sqE, curlE, gradDiv, curvF, -LinearMap.add_apply, tt1, tt2, tt3, f4]
+      simp only [sqE, curlE, gradDiv, curvF, T1, T2, T3]
+      simp [f4]
       simp only [l2, c1, c2, c3, dv, s12, s23, map_add, map_sub, _root_.map_smul]
       module
     · show _ = (4 : ℂ) • Φ.l3 a1 a2 a3
-      simp [sqE, curlE, gradDiv, curvF, -LinearMap.add_apply, tt1, tt2, tt3, f4]
+      simp only [sqE, curlE, gradDiv, curvF, T1, T2, T3]
+      simp [f4]
       simp only [l3, c1, c2, c3, dv, s23, s31, map_add, map_sub, _root_.map_smul]
       module
 
