@@ -38,7 +38,7 @@ theorem J_eq (hγ : IsCliff γ) (hN : N ≠ 0) (hb : ∑ j, b j = 0) {t : ℝ} (
       ← MeasureTheory.integral_add s1.int i2, ← MeasureTheory.integral_add i12 i3, ← MeasureTheory.integral_sub i123 i4]
     rfl
   have j3 := ip_Ws_Kr hγ hN hb s
-  rw [k1, ip_co_KE, ip_Ws_KE hγ, ip_wTt hγ, inner_sub_right, j3, j5]
+  rw [k1, ip_co_KE hm, ip_Ws_KE hγ hm, ip_wTt hγ hm, inner_sub_right, j3, j5]
   unfold g2
   ring
 

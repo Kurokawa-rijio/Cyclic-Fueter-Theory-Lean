@@ -384,6 +384,7 @@ import CFT.Quantum.EllipsoidEnergyIntegral
 import CFT.Quantum.EllipsoidGaussEquation
 import CFT.Quantum.EllipsoidMasslessModes
 import CFT.Quantum.EllipsoidMoments
+import CFT.Quantum.EllipsoidNear
 import CFT.Quantum.EllipsoidNormal
 import CFT.Quantum.EllipsoidQuasiMode
 import CFT.Quantum.EllipsoidResidual
