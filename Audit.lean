@@ -519,6 +519,7 @@ import CFT.Quantum.HiggsReduction
 import CFT.Quantum.HjWkbSigmaExistence
 import CFT.Quantum.IdempotentRankTrace
 import CFT.Quantum.InitialPacket
+import CFT.Quantum.InvMeasure
 import CFT.Quantum.JTFromReduction
 import CFT.Quantum.JuttnerMaxwell
 import CFT.Quantum.KMSFluctuationDissipation
@@ -556,6 +557,7 @@ import CFT.Quantum.ModulatedFlux
 import CFT.Quantum.ModulatedGrowth
 import CFT.Quantum.MollEst
 import CFT.Quantum.MollHat
+import CFT.Quantum.MollInv
 import CFT.Quantum.MollKernel
 import CFT.Quantum.MollStep
 import CFT.Quantum.MollTest
@@ -9330,6 +9332,17 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ModEnergy.Nice.mem
 #print axioms CFT.ModEnergy.Eig.v_int
 #print axioms CFT.ModEnergy.initial_dens
+#print axioms CFT.Semiclassical.Fl.neg
+#print axioms CFT.Semiclassical.Fl.lipn
+#print axioms CFT.Semiclassical.Fl.cont
+#print axioms CFT.Semiclassical.Fl.inv'
+#print axioms CFT.Semiclassical.apx_abs
+#print axioms CFT.Semiclassical.apx_lip
+#print axioms CFT.Semiclassical.apx_ne
+#print axioms CFT.Semiclassical.apx_lim
+#print axioms CFT.Semiclassical.InvH.apx
+#print axioms CFT.Semiclassical.InvH.cpt
+#print axioms CFT.Semiclassical.InvH.borel
 #print axioms CFT.JT.reduction_identity
 #print axioms CFT.JT.div_total
 #print axioms CFT.JT.magnetic_F2
@@ -9741,6 +9754,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Semiclassical.sm_zero
 #print axioms CFT.Semiclassical.ta_sub
 #print axioms CFT.Semiclassical.ex_add
+#print axioms CFT.Semiclassical.prod_neg_inv
 #print axioms CFT.Semiclassical.sm_shift
 #print axioms CFT.Semiclassical.kap_scale
 #print axioms CFT.Semiclassical.ex_co
@@ -9748,6 +9762,11 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Semiclassical.Ff_cpt
 #print axioms CFT.Semiclassical.moll_fub
 #print axioms CFT.Semiclassical.sm_hat
+#print axioms CFT.Semiclassical.Fl_cont
+#print axioms CFT.Semiclassical.exp_sub
+#print axioms CFT.Semiclassical.Wt.mono
+#print axioms CFT.Semiclassical.step
+#print axioms CFT.Semiclassical.moll_inv
 #print axioms CFT.Semiclassical.bT_coord
 #print axioms CFT.Semiclassical.norm_coord
 #print axioms CFT.Semiclassical.bT_poly

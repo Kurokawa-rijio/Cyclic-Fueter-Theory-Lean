@@ -516,6 +516,7 @@ import CFT.Quantum.HiggsReduction
 import CFT.Quantum.HjWkbSigmaExistence
 import CFT.Quantum.IdempotentRankTrace
 import CFT.Quantum.InitialPacket
+import CFT.Quantum.InvMeasure
 import CFT.Quantum.JTFromReduction
 import CFT.Quantum.JuttnerMaxwell
 import CFT.Quantum.KMSFluctuationDissipation
@@ -553,6 +554,7 @@ import CFT.Quantum.ModulatedFlux
 import CFT.Quantum.ModulatedGrowth
 import CFT.Quantum.MollEst
 import CFT.Quantum.MollHat
+import CFT.Quantum.MollInv
 import CFT.Quantum.MollKernel
 import CFT.Quantum.MollStep
 import CFT.Quantum.MollTest

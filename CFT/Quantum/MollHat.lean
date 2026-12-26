@@ -37,9 +37,15 @@ noncomputable def cX (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] (δ :
 /-- 定数（定義） -/
 noncomputable def cE (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] (δ : ℝ) : ℝ := |((δ⁻¹) ^ Module.finrank ℝ E)⁻¹|
 
+theorem prod_neg_inv : (μ.prod (volume : Measure (Vn E))).IsNegInvariant := ⟨by
+  have h := Measure.map_prod_map μ (volume : Measure (Vn E)) measurable_neg measurable_neg
+  rw [Measure.map_neg_eq_self, Measure.map_neg_eq_self] at h
+  exact h.symm⟩
+
 /-- 補題（重）：変数の取り替え -/
 theorem sm_shift (δ : ℝ) (hδ : 0 < δ) (w : E × (E →L[ℝ] ℝ) → ℝ) (z : E × Vn E) :
     sm μ δ w (ta z) = cX E δ * ∫ x : E × Vn E, kk μ (δ⁻¹ • (z - x)) * w (ta x) ∂(μ.prod volume) := by
+  haveI := prod_neg_inv (μ := μ)
   have h1 : sm μ δ w (ta z) = ∫ x : E × Vn E, (fun u : E × Vn E => kk μ (δ⁻¹ • u) * w (ta (z - u))) (δ • x) ∂(μ.prod volume) := by
     unfold sm
     refine integral_congr_ae (Eventually.of_forall fun x => ?_)
@@ -66,8 +72,10 @@ theorem kap_scale (hδ : 0 < δ) (P : Vn E) : ((kap μ (δ⁻¹ • P) : ℝ) : 
   rw [h1, Measure.integral_comp_smul μ (fun y : E => wc μ 0 (δ • y) * ex P y) δ⁻¹]
   exact Complex.real_smul
 
-theorem ex_co {α : Type} [TopologicalSpace α] {f : α → Vn E} {g : α → E} (hf : Continuous f) (hg : Continuous g) : Continuous fun a => ex (f a) (g a) :=
-  ex_cont.comp (hf.prod_mk hg)
+theorem ex_co {α : Type} [TopologicalSpace α] {f : α → Vn E} {g : α → E} (hf : Continuous f) (hg : Continuous g) : Continuous fun a => ex (f a) (g a) := by
+  have h1 : Continuous fun a => Te E (g a) := (Te E).continuous.comp hg
+  have h2 : Continuous fun a => (inner (f a) (Te E (g a)) : ℝ) := hf.inner h1
+  exact Complex.continuous_exp.comp ((Complex.continuous_ofReal.comp h2).mul continuous_const)
 
 /-- 補題（中）：被積分関数（定義） -/
 noncomputable def Ff (μ : Measure E) (w : E × (E →L[ℝ] ℝ) → ℝ) (δ : ℝ) (q : E) (P : Vn E) (z : (E × Vn E) × E) : ℂ :=
@@ -109,7 +117,8 @@ theorem moll_fub (h : Wt K δ w) (hδ : 0 < δ) (q : E) (P : Vn E) :
     rw [← integral_mul_left, ← integral_mul_right]
     refine integral_congr_ae (Eventually.of_forall fun x => ?_)
     show wc μ 0 (δ • y) * ((w (ta x) : ℂ) * (((bu E (δ⁻¹ • (q - x.1)) : ℝ) : ℂ) * ex (-x.2) y)) * ex P y = (w (ta x) : ℂ) * (((bu E (δ⁻¹ • (q - x.1)) : ℝ) : ℂ) * (wc μ 0 (δ • y) * ex (P - x.2) y))
-    rw [sub_eq_add_neg, ex_add]
+    have ea : ex (P - x.2) y = ex P y * ex (-x.2) y := by rw [sub_eq_add_neg P, ex_add]
+    rw [ea]
     ring
   rw [integral_congr_ae (Eventually.of_forall e1), integral_congr_ae (Eventually.of_forall e2)]
   exact sw1

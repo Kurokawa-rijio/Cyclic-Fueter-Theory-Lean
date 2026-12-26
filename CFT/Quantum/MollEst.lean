@@ -135,3 +135,4 @@ theorem sm_zero (h : Wt K δ w) (hδ : 0 < δ) {z : E × (E →L[ℝ] ℝ)} (hz 
     rw [h2, zero_mul, zero_mul]
 
 end CFT.Semiclassical
+

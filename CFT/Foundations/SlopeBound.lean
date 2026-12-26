@@ -14,7 +14,7 @@ theorem slope_bound {f : ℝ → ℝ} {T C : ℝ} (hT : 0 ≤ T) (hf : Continuou
   have key : ∀ η : ℝ, 0 < η → |f T - f 0| ≤ (C + η) * T := fun η hη => by
     have h := image_norm_le_of_liminf_right_slope_norm_lt_deriv_boundary (f := fun t => f t - f 0) (f' := fun _ => C) (a := 0) (b := T)
       (hf.sub continuousOn_const) (fun t ht r hr => ?_) (B := fun t => (C + η) * t) (B' := fun _ => C + η) (by simp) (by fun_prop)
-      (fun t _ => by simpa using ((hasDerivAt_id t).const_mul (C + η)).hasDerivWithinAt) (fun t _ _ => by linarith) (right_mem_Icc.2 hT)
+      (fun t _ => by simpa using ((hasDerivAt_id t).const_mul (C + η)).hasDerivWithinAt) (fun t _ _ => lt_add_of_pos_right C hη) (right_mem_Icc.2 hT)
     · exact h
     · obtain ⟨M, hM⟩ := hs t ht
       refine Eventually.frequently ?_
