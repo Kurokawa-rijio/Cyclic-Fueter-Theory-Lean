@@ -685,7 +685,7 @@ theorem corr_core {l A h s : ℝ} (hl : 0 < l) (hA : 0 < A) (hs : 0 < s) (w : �
       _ = _ := by rw [hZ]; simp only [Matrix.mul_assoc]
   have T1 : -s3 * (A⁻¹ • (gV θ φ * (∑ b, ((s * A / l) • Xss θ φ) b • d b) * (gV θ φ)ᵀ) + h • (gV θ φ * χ * (gV θ φ)ᵀ))
       = (s / l) • (gV θ φ * (ns (Xss θ φ) * ∑ b, Xss θ φ b • D b) * (gV θ φ)ᵀ) + h • (gV θ φ * (ns (Xss θ φ) * χ) * (gV θ φ)ᵀ) := by
-    rw [er, Matrix.mul_smul, Matrix.smul_mul, smul_smul, show A⁻¹ * (s * A / l) = s / l by field_simp; ring, Matrix.mul_add, Matrix.mul_smul,
+    rw [er, Matrix.mul_smul, Matrix.smul_mul, smul_smul, show A⁻¹ * (s * A / l) = s / l by field_simp, Matrix.mul_add, Matrix.mul_smul,
       Matrix.mul_smul, mv _ q1, mv _ q1]
   have T2 : -s1 * (l⁻¹ • (gVt θ φ * χ * (gV θ φ)ᵀ + gV θ φ * (∑ b, Xst s θ φ b • d b) * (gV θ φ)ᵀ + gV θ φ * χ * (gVt θ φ)ᵀ)
           + (cos θ / (l * sin θ) / 2) • (gV θ φ * χ * (gV θ φ)ᵀ) + gV θ φ * χ * (gV θ φ)ᵀ * (l⁻¹ • Bt w)ᵀ)
