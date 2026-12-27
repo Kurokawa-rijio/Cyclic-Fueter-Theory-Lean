@@ -250,10 +250,10 @@ noncomputable def UF (S : ℝ → ℝ) (Ψ : ℝ × (Fin 3 → ℝ) → V2 × V2
 theorem gV_diff (y : X4) (i j : Fin 2) : DifferentiableAt ℝ (fun y : X4 => gV y.2.1 y.2.2 i j) y := by
   have f2 : DifferentiableAt ℝ (fun y : X4 => y.2.1) y := differentiableAt_snd.fst
   have f3 : DifferentiableAt ℝ (fun y : X4 => y.2.2) y := differentiableAt_snd.snd
-  have a1 : DifferentiableAt ℝ (fun y : X4 => hS y.2.1) y := (half_deriv y.2.1 y.2.2).1.differentiableAt.comp y f2
-  have a2 : DifferentiableAt ℝ (fun y : X4 => hC y.2.1) y := (half_deriv y.2.1 y.2.2).2.1.differentiableAt.comp y f2
-  have a3 : DifferentiableAt ℝ (fun y : X4 => hE y.2.2) y := (half_deriv y.2.1 y.2.2).2.2.1.differentiableAt.comp y f3
-  have a4 : DifferentiableAt ℝ (fun y : X4 => hF y.2.2) y := (half_deriv y.2.1 y.2.2).2.2.2.differentiableAt.comp y f3
+  have a1 : DifferentiableAt ℝ (fun y : X4 => hS y.2.1) y := DifferentiableAt.comp (g := hS) (f := fun y : X4 => y.2.1) y (half_deriv y.2.1 y.2.2).1.differentiableAt f2
+  have a2 : DifferentiableAt ℝ (fun y : X4 => hC y.2.1) y := DifferentiableAt.comp (g := hC) (f := fun y : X4 => y.2.1) y (half_deriv y.2.1 y.2.2).2.1.differentiableAt f2
+  have a3 : DifferentiableAt ℝ (fun y : X4 => hE y.2.2) y := DifferentiableAt.comp (g := hE) (f := fun y : X4 => y.2.2) y (half_deriv y.2.1 y.2.2).2.2.1.differentiableAt f3
+  have a4 : DifferentiableAt ℝ (fun y : X4 => hF y.2.2) y := DifferentiableAt.comp (g := hF) (f := fun y : X4 => y.2.2) y (half_deriv y.2.1 y.2.2).2.2.2.differentiableAt f3
   fin_cases i <;> fin_cases j
   · exact (a1.mul a3).neg
   · exact a2.mul a4
@@ -359,7 +359,7 @@ theorem DA_apply {r P W : ℝ → ℝ} {χ : (Fin 3 → ℝ) → V2} {x : Fin 3 
       = ((1 - r1) / r (P (nr x))) • ∑ a, (x a / nr x) • gL a (χ x) := by
     rw [Finset.smul_sum]
     refine Finset.sum_congr rfl fun a _ => ?_
-    rw [pF a, one_smul, smul_eq_mul, mul_smul, smul_comm]
+    rw [pF a, one_smul, smul_eq_mul, MulAction.mul_smul, smul_comm]
   have t3 : ∑ a, gL a ((cf r P x)⁻¹ • isoR (hedge (W (P (nr x))) x a) (χ x))
       = (cf r P x)⁻¹ • ∑ a, gL a (isoR (hedge (W (P (nr x))) x a) (χ x)) := by
     rw [Finset.smul_sum]
@@ -379,9 +379,9 @@ theorem ldirac_congr {ι X V : Type*} [Fintype ι] [DecidableEq ι] [NormedAddCo
   rw [h.fderiv_eq, h.eq_of_nhds]
 
 /-- 直交座標の枠 Ω⁻¹(∂_η, F⁻¹∂_a) とその双対（定義）：Ω = a(P(|x|))、F = r/|x|、r = ℓ/a -/
-noncomputable def cE (a P : ℝ → ℝ) (l : ℝ) (i : Fin 4) (y : ℝ × (Fin 3 → ℝ)) : ℝ × (Fin 3 → ℝ) :=
+noncomputable def dcE (a P : ℝ → ℝ) (l : ℝ) (i : Fin 4) (y : ℝ × (Fin 3 → ℝ)) : ℝ × (Fin 3 → ℝ) :=
   (a (P (nr y.2)))⁻¹ • stE (cf (fun t => l / a t) P) i y
-noncomputable def cT (a P : ℝ → ℝ) (l : ℝ) (i : Fin 4) (y : ℝ × (Fin 3 → ℝ)) : (ℝ × (Fin 3 → ℝ)) →L[ℝ] ℝ :=
+noncomputable def dcT (a P : ℝ → ℝ) (l : ℝ) (i : Fin 4) (y : ℝ × (Fin 3 → ℝ)) : (ℝ × (Fin 3 → ℝ)) →L[ℝ] ℝ :=
   a (P (nr y.2)) • stT (cf (fun t => l / a t) P) i y
 
 /-- 直交座標の側の一つの成分（定義）：(s/ℓ)Σσ_a(∂_aχ + χA_aᵀ) + κΣx̂_aσ_aχ、κ = a′/(2a²) − 1/ℓ -/
@@ -392,7 +392,7 @@ noncomputable def cC (w l κ : ℝ) (x : Fin 3 → ℝ) (d : Fin 3 → V2) (χ :
 theorem cart_dirac {a P W : ℝ → ℝ} {a1 l : ℝ} {η : ℝ} {x : Fin 3 → ℝ} {Ψ : ℝ × (Fin 3 → ℝ) → V2 × V2} (hl : 0 < l) (hs : 0 < nr x)
     (ha : HasDerivAt a a1 (P (nr x))) (h0 : 0 < a (P (nr x))) (hP : HasDerivAt P (l / a (P (nr x)) / nr x) (nr x))
     (hΨ : DifferentiableAt ℝ Ψ (η, x)) :
-    ldirac sgn (cE a P l) (cT a P l) gamW (hedA P W) Ψ (η, x)
+    ldirac sgn (dcE a P l) (dcT a P l) gamW (hedA P W) Ψ (η, x)
       = ((a (P (nr x)))⁻¹ • (fderiv ℝ Ψ (η, x) (1, 0)).2 + cC (W (P (nr x))) l (a1 / a (P (nr x)) ^ 2 / 2 - 1 / l) x
             (fun b => (fderiv ℝ Ψ (η, x) (0, Pi.single b 1)).2) (Ψ (η, x)).2,
           -((a (P (nr x)))⁻¹ • (fderiv ℝ Ψ (η, x) (1, 0)).1) + cC (W (P (nr x))) l (a1 / a (P (nr x)) ^ 2 / 2 - 1 / l) x
@@ -428,8 +428,8 @@ theorem cart_dirac {a P W : ℝ → ℝ} {a1 l : ℝ} {η : ℝ} {x : Fin 3 → 
       + (3 / 2 * A ^ (3 / 2 - 1 : ℝ) * (l / A / s * a1)) • (x b / s) • Ψ (η, x) := fun b => by
     rw [χv]
     show _ + (3 / 2 * A ^ (3 / 2 - 1 : ℝ) * fderiv ℝ (fun y => a (P (nr y))) x (Pi.single b 1)) • Ψ (η, x) = _
-    rw [o2 b, smul_smul]
-    congr 2
+    rw [o2 b]
+    refine congrArg _ (Eq.trans (congrArg (fun t : ℝ => t • Ψ (η, x)) ?_) (MulAction.mul_smul _ _ _))
     show 3 / 2 * A ^ (3 / 2 - 1 : ℝ) * (x b / s * (l / A / s * a1)) = _
     ring
   have χ0 : χ (η, x) = A ^ (3 / 2 : ℝ) • Ψ (η, x) := rfl
@@ -440,8 +440,7 @@ theorem cart_dirac {a P W : ℝ → ℝ} {a1 l : ℝ} {η : ℝ} {x : Fin 3 → 
     show Ψ y = Ω y ^ (-(3 / 2) : ℝ) • Ω y ^ (3 / 2 : ℝ) • Ψ y
     rw [smul_smul, ← Real.rpow_add hy, neg_add_cancel, Real.rpow_zero, one_smul]
   have main := static_conformal (r := r) (P := P) (W := W) (Ω := Ω) (χ := χ) (η := η) (x := x) hF hd oD.differentiableAt h0 χD.differentiableAt
-  rw [ldirac_congr near]
-  refine (main).trans ?_
+  refine (ldirac_congr near).trans (main.trans ?_)
   obtain ⟨d1, d2, e1, e2⟩ := slice_derivs χD.differentiableAt
   rw [e1, e2, DA_apply hs hr0 hP hr, DA_apply hs hr0 hP hr, χt]
   simp only [d1, d2, χa]
@@ -673,13 +672,13 @@ theorem corr_core {l A h s : ℝ} (hl : 0 < l) (hA : 0 < A) (hs : 0 < s) (w : �
         _ = _ := by rw [h2]; simp only [Matrix.mul_assoc]
   have er : ∑ b, ((s * A / l) • Xss θ φ) b • d b = (s * A / l) • ∑ b, Xss θ φ b • D b := by
     rw [← cov, g1, Matrix.transpose_zero, Matrix.mul_zero, add_zero, Finset.smul_sum]
-    exact Finset.sum_congr rfl fun b _ => by rw [Pi.smul_apply, smul_eq_mul, mul_smul]
+    exact Finset.sum_congr rfl fun b _ => by rw [Pi.smul_apply, smul_eq_mul, MulAction.mul_smul]
   have et : ∑ b, Xst s θ φ b • D b = s • ∑ b, nt θ φ b • D b := by
     rw [Finset.smul_sum]
-    exact Finset.sum_congr rfl fun b _ => by rw [Xst_eq, mul_smul]
+    exact Finset.sum_congr rfl fun b _ => by rw [Xst_eq, MulAction.mul_smul]
   have ep : ∑ b, Xsp s θ φ b • D b = (s * sin θ) • ∑ b, np φ b • D b := by
     rw [Finset.smul_sum]
-    exact Finset.sum_congr rfl fun b _ => by rw [Xsp_eq, mul_smul]
+    exact Finset.sum_congr rfl fun b _ => by rw [Xsp_eq, MulAction.mul_smul]
   have mv : ∀ {Z R : M2c} (M : M2c), Z * gV θ φ = gV θ φ * R → Z * (gV θ φ * M * (gV θ φ)ᵀ) = gV θ φ * (R * M) * (gV θ φ)ᵀ := fun {Z R} M hZ => by
     calc _ = (Z * gV θ φ) * M * (gV θ φ)ᵀ := by simp only [Matrix.mul_assoc]
       _ = _ := by rw [hZ]; simp only [Matrix.mul_assoc]
@@ -766,7 +765,7 @@ theorem dirac_corr {a S P W : ℝ → ℝ} {a1 l η ρ θ φ : ℝ} {Ψ : ℝ ×
     (hS0 : 0 < S ρ) (hS : HasDerivAt S (S ρ * a ρ / l) ρ) (hP0 : P (S ρ) = ρ) (hP : HasDerivAt P (l / a ρ / S ρ) (S ρ)) (hθ : sin θ ≠ 0)
     (hΨ : DifferentiableAt ℝ Ψ (η, Xs (S ρ) θ φ)) :
     ldirac sgn (nE a l) (nT a l) gD (aW W) (UF S Ψ) ((η, ρ), (θ, φ))
-      = Ut θ φ (ldirac sgn (cE a P l) (cT a P l) gamW (hedA P W) Ψ (η, Xs (S ρ) θ φ)) := by
+      = Ut θ φ (ldirac sgn (dcE a P l) (dcT a P l) gamW (hedA P W) Ψ (η, Xs (S ρ) θ φ)) := by
   have n := nr_Xs hS0 θ φ
   have c := cart_dirac (P := P) (W := W) (η := η) (x := Xs (S ρ) θ φ) (Ψ := Ψ) hl (by rw [n]; exact hS0) (by rw [n, hP0]; exact ha)
     (by rw [n, hP0]; exact h0) (by rw [n, hP0]; exact hP) hΨ
@@ -879,10 +878,10 @@ theorem neck_radial {l ρ : ℝ} (hl : 0 < l) (hρ : ρ ∈ Set.Ioo 0 π) :
 theorem xv22_dirac_corr {l : ℝ} (hl : 0 < l) {η ρ θ φ : ℝ} (hρ : ρ ∈ Set.Ioo 0 π) (hθ : θ ∈ Set.Ioo 0 π) {Ψ : ℝ × (Fin 3 → ℝ) → V2 × V2}
     (hΨ : DifferentiableAt ℝ Ψ (η, Xs (tan (ρ / 2)) θ φ)) :
     (∀ W : ℝ → ℝ, ldirac sgn (nE (fun ρ => l / sin ρ) l) (nT (fun ρ => l / sin ρ) l) gD (aW W) (UF (fun t => tan (t / 2)) Ψ) ((η, ρ), (θ, φ))
-      = Ut θ φ (ldirac sgn (cE (fun ρ => l / sin ρ) (fun s => 2 * arctan s) l) (cT (fun ρ => l / sin ρ) (fun s => 2 * arctan s) l) gamW
+      = Ut θ φ (ldirac sgn (dcE (fun ρ => l / sin ρ) (fun s => 2 * arctan s) l) (dcT (fun ρ => l / sin ρ) (fun s => 2 * arctan s) l) gamW
           (hedA (fun s => 2 * arctan s) W) Ψ (η, Xs (tan (ρ / 2)) θ φ))) ∧
     (ldirac sgn (nE (fun ρ => l / sin ρ) l) (nT (fun ρ => l / sin ρ) l) gD aD (UF (fun t => tan (t / 2)) Ψ) ((η, ρ), (θ, φ)) = 0 ↔
-      ldirac sgn (cE (fun ρ => l / sin ρ) (fun s => 2 * arctan s) l) (cT (fun ρ => l / sin ρ) (fun s => 2 * arctan s) l) gamW
+      ldirac sgn (dcE (fun ρ => l / sin ρ) (fun s => 2 * arctan s) l) (dcT (fun ρ => l / sin ρ) (fun s => 2 * arctan s) l) gamW
           (hedA (fun s => 2 * arctan s) fun _ => 0) Ψ (η, Xs (tan (ρ / 2)) θ φ) = 0) ∧
     ((∀ v w, Ut θ φ (v + w) = Ut θ φ v + Ut θ φ w) ∧ (∀ (c : ℝ) w, Ut θ φ (c • w) = c • Ut θ φ w) ∧ ∀ w, Ut θ φ w = 0 → w = 0) := by
   have sρ := sin_pos_of_mem_Ioo hρ
