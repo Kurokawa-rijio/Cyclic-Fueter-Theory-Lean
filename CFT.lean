@@ -570,6 +570,7 @@ import CFT.Quantum.MonopoleZeroModeComplete
 import CFT.Quantum.MonopoleZeroModeHeadline
 import CFT.Quantum.MonopoleZeroModePoles
 import CFT.Quantum.MonopoleZeroModes
+import CFT.Quantum.NeckBlackHole
 import CFT.Quantum.NeckDensityPhaseDegreeAssembly
 import CFT.Quantum.NeckDiracSplit
 import CFT.Quantum.NeckExactAssembly
