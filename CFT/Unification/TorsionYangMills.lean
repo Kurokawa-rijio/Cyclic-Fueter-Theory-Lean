@@ -126,7 +126,7 @@ theorem bianchi2 (Ω : ι → ι → ι → R) (n j a k m : ι) :
         + ∑ x, F.br m a x • F.mF Ω k x)
       + (F.mE m (F.mF Ω a k) + (mOm Ω m * F.mF Ω a k - F.mF Ω a k * mOm Ω m)
         + ∑ x, F.br a k x • F.mF Ω m x) = 0 := by
-    rw [F.bianchi2_aux Ω a k m, F.bianchi2_aux Ω k m a, F.bianchi2_aux Ω m a k, ← sub_eq_zero.mpr hJ]
+    rw [F.bianchi2_aux Ω a k m, F.bianchi2_aux Ω k m a, F.bianchi2_aux Ω m a k, ← neg_eq_zero.mpr hJ]
     simp only [mul_sub, sub_mul, mul_add, add_mul, mul_assoc]
     abel
   have h := congrFun (congrFun hM n) j
@@ -191,6 +191,7 @@ theorem ricci_id (Ω : ι → ι → ι → R) (f : ι → R) (b k d : ι) :
       ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
     refine Finset.sum_congr rfl fun x _ => ?_
     simp only [curv, br, sub_mul, Finset.sum_sub_distrib]
+    ring
   rw [hR]
   simp only [sub_mul, Finset.sum_sub_distrib] at ht
   simp only [D2, D1, map_sub, l1, mul_sub, Finset.sum_add_distrib, Finset.sum_sub_distrib, l2, l3]
@@ -244,7 +245,6 @@ theorem div_eq {H : ι → ι → ι → R} (hH : Alt3 H) (s : ℚ) (b k d : ι)
     Finset.sum_const_zero, ← Finset.mul_sum] at hs hB
   simp only [divG, D2, hric, hd, Finset.sum_add_distrib, Finset.sum_sub_distrib, v1, v2]
   rw [w1, w2, hn] at hB
-  simp only [← Finset.mul_sum] at hB ⊢
   linear_combination hs + hB
 
 /-- **Bergshoeff–de Roo 型の恒等式**:dH = 0 なら
@@ -277,7 +277,7 @@ theorem ymTor_eq {H : ι → ι → ι → R} (hH : Alt3 H) (hd : ∀ a b c d, F
   simp only [ymTor]
   rw [hG]
   simp only [h4]
-  linear_combination h1 + 2 * h2
+  linear_combination h1 - 2 * h2
 
 /-- dH = 0 で低次の方程式 E = 0 が成り立てば、Ω_{−s} のゲージ場の方程式が成り立つ -/
 theorem ymTor_of_lowE {H : ι → ι → ι → R} (hH : Alt3 H) (hd : ∀ a b c d, F.dH H a b c d = 0)
