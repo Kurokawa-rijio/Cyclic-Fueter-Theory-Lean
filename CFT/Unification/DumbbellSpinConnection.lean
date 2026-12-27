@@ -170,10 +170,8 @@ noncomputable def pdQ (hΩ : IsOpen Ω) (i : Fin n) : Derivation ℚ (SmOn Ω) (
     { toFun := fun f => pdOn hΩ i f
       map_add' := fun f g => map_add _ f g
       map_smul' := fun q f => by
-        have h : q • f = constOn (q : ℝ) * f := rfl
-        have h' : q • pdOn hΩ i f = constOn (q : ℝ) * pdOn hΩ i f := rfl
-        rw [h, Derivation.leibniz, pdOn_constOn, smul_zero, add_zero, smul_eq_mul]
-        exact h'.symm }
+        show pdOn hΩ i (constOn (q : ℝ) * f) = constOn (q : ℝ) * pdOn hΩ i f
+        rw [Derivation.leibniz, pdOn_constOn, smul_zero, add_zero, smul_eq_mul] }
     (fun f g => (pdOn hΩ i).leibniz f g)
 
 theorem pdQ_apply (hΩ : IsOpen Ω) (i : Fin n) (f : SmOn Ω) : pdQ hΩ i f = pdOn hΩ i f := rfl
@@ -288,12 +286,15 @@ theorem cap_ricci_ne {l : ℝ} (hl : l ≠ 0) : (capFrame hl).ricT (capFrame hl)
     (c := constOn (l / 2)⁻¹) (fun a => pdOn_constOn capDom_open a _)
     (mul_invOn (1 + rsq) one_add_rsq_ne) (capU_mul_capV hl) (capU_harmonic l)
     (show (0 : Fin 4) ≠ 1 by decide)
-  have h2 := h1.symm.trans h
+  have h2 := eq_zero_of_two_mul (eq_zero_of_two_mul (eq_zero_of_two_mul (eq_zero_of_two_mul
+    (show 2 * (2 * (2 * (2 * (constOn (l / 2)⁻¹ * (1 - invOn (1 + rsq) one_add_rsq_ne)
+      * constOn (l / 2)⁻¹ * (invOn (1 + rsq) one_add_rsq_ne * invOn (1 + rsq) one_add_rsq_ne
+        * invOn (1 + rsq) one_add_rsq_ne) * (coordOn capDom 0 * coordOn capDom 1))))) = 0 by linear_combination -(h1.symm.trans h)))))
   have hp : (fun i : Fin 4 => if i = 0 ∨ i = 1 then (1 : ℝ) else 0) ∈ capDom := by
     simp [capDom]
   have h3 := congrFun (congrArg Subtype.val h2) ⟨_, hp⟩
   have hc : (l / 2)⁻¹ ≠ 0 := inv_ne_zero (by simpa using hl)
-  have h4 : -16 * ((l / 2)⁻¹ * (1 - (1 + (1 * 1 + 1 * 1 + 0 * 0 + 0 * 0 : ℝ))⁻¹) * (l / 2)⁻¹
+  have h4 : ((l / 2)⁻¹ * (1 - (1 + (1 * 1 + 1 * 1 + 0 * 0 + 0 * 0 : ℝ))⁻¹) * (l / 2)⁻¹
       * ((1 + (1 * 1 + 1 * 1 + 0 * 0 + 0 * 0 : ℝ))⁻¹ * (1 + (1 * 1 + 1 * 1 + 0 * 0 + 0 * 0 : ℝ))⁻¹
         * (1 + (1 * 1 + 1 * 1 + 0 * 0 + 0 * 0 : ℝ))⁻¹) * (1 * 1)) = 0 := by
     simpa [rsq, invOn, constOn, coordOn] using h3
