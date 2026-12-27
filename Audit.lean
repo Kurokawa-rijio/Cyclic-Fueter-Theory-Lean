@@ -121,6 +121,7 @@ import CFT.Foundations.GleasonIsolatedJump
 import CFT.Foundations.GleasonIsolatedTwoAxis
 import CFT.Foundations.GleasonPoleReduction
 import CFT.Foundations.GoursatExistence
+import CFT.Foundations.GroundBarrier
 import CFT.Foundations.HeadlineAssemblyClock
 import CFT.Foundations.HeadlineAssemblyI234
 import CFT.Foundations.HeadlineAssemblySeamCylinderQuantum
@@ -507,6 +508,7 @@ import CFT.Quantum.GeometryRederivation
 import CFT.Quantum.GravitonFock
 import CFT.Quantum.GravitonHeadline
 import CFT.Quantum.GravitonModeGeneralSolution
+import CFT.Quantum.GroundLevelBound
 import CFT.Quantum.H1BilocalAction
 import CFT.Quantum.H1MatterCoupling
 import CFT.Quantum.H1SchwarzianMatch
@@ -3147,6 +3149,11 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Goursat.extR_cont
 #print axioms CFT.Goursat.wz_cont
 #print axioms CFT.Goursat.goursat_exists
+#print axioms CFT.GroundBarrier.no_growth
+#print axioms CFT.GroundBarrier.half_line
+#print axioms CFT.GroundBarrier.pE_cont
+#print axioms CFT.GroundBarrier.zero_right
+#print axioms CFT.GroundBarrier.no_low_level
 #print axioms CFT.Assembly.ix17_cap_radiation_max_radius_friedmann
 #print axioms CFT.Assembly.x9_common_gaussian_clock
 #print axioms CFT.Assembly.xii5_common_conformal_clock
@@ -9208,6 +9215,28 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.XV9Graviton.oscillator_unique
 #print axioms CFT.XV9Graviton.oscillator_general_solution
 #print axioms CFT.XV9Graviton.xv9_graviton_general_solution
+#print axioms CFT.GroundLevel.Gq_deriv
+#print axioms CFT.GroundLevel.bern8
+#print axioms CFT.GroundLevel.bern4
+#print axioms CFT.GroundLevel.q_between
+#print axioms CFT.GroundLevel.cert1_lo
+#print axioms CFT.GroundLevel.cert1_hi
+#print axioms CFT.GroundLevel.cert2_lo
+#print axioms CFT.GroundLevel.cert2_hi
+#print axioms CFT.GroundLevel.cert3_lo
+#print axioms CFT.GroundLevel.cert3_hi
+#print axioms CFT.GroundLevel.cert4_lo
+#print axioms CFT.GroundLevel.cert4_hi
+#print axioms CFT.GroundLevel.cert5_lo
+#print axioms CFT.GroundLevel.cert5_hi
+#print axioms CFT.GroundLevel.cert6_lo
+#print axioms CFT.GroundLevel.cert6_hi
+#print axioms CFT.GroundLevel.of_cert
+#print axioms CFT.GroundLevel.no_low
+#print axioms CFT.GroundLevel.ground_level
+#print axioms CFT.GroundLevel.ground_level_nonempty
+#print axioms CFT.GroundLevel.xii8_ground
+#print axioms CFT.GroundLevel.xii8_ground_nonempty
 #print axioms CFT.H1.h1_cpow_ofReal_sq
 #print axioms CFT.H1.h1_ofReal_mul_cpow
 #print axioms CFT.H1.h1_bilocal_ratio_symm
