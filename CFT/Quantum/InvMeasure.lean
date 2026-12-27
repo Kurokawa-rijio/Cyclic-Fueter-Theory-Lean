@@ -139,7 +139,7 @@ theorem InvH.cpt (H : InvH μ O e G U S Kl ν) {T : ℝ} (hT : 0 ≤ T) {A : Set
   have rp : ∀ n, 0 < r n := fun n => by positivity
   have rl : ∀ n, r n ≤ r0 := fun n => mul_le_of_le_one_right r00.le (by rw [div_le_one (by positivity)]; linarith [Nat.cast_nonneg (α := ℝ) n])
   have rt : Tendsto r atTop (𝓝 0) := by
-    have := (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).const_mul r0
+    have := tendsto_one_div_add_atTop_nhds_zero_nat.const_mul r0
     rwa [mul_zero] at this
   have mK : MeasurableSet (K ×ˢ (univ : Set (E →L[ℝ] ℝ))) := hK.isClosed.measurableSet.prod MeasurableSet.univ
   have ib : Integrable ((K ×ˢ (univ : Set (E →L[ℝ] ℝ))).indicator fun _ => (1 : ℝ)) ν := (integrable_indicator_iff mK).2 (integrableOn_const.2 (Or.inr (H.hf K hK hKO')))
