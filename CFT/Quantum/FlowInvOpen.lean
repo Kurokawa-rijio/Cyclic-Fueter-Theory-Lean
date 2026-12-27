@@ -37,19 +37,19 @@ theorem compact_exhaust (hO : IsOpen O) : ∃ F : ℕ → Set E, (∀ n, IsCompa
     exact image_subset _ hn
 
 /-- [0, T] の間 −h/2 の流れの方程式をみたす曲線（定義） -/
-def Sol (e : ι → E) (G : ι → ι → ℝ) (U : E → ℝ) (T : ℝ) (y : ℝ → E × (E →L[ℝ] ℝ)) : Prop :=
+def FlSol (e : ι → E) (G : ι → ι → ℝ) (U : E → ℝ) (T : ℝ) (y : ℝ → E × (E →L[ℝ] ℝ)) : Prop :=
   ∀ t ∈ Icc 0 T, HasDerivWithinAt y (vel e G (y t).2, (1 / 2 : ℝ) • fderiv ℝ U (y t).1) (Icc 0 T) t
 
 /-- 補題（中）：開集合 O′ の上で U = U′ なら、O′ にとどまる曲線については、U の流れの解と U′ の流れの解は同じ -/
-theorem Sol.congr {O' : Set E} (hO' : IsOpen O') (hq : ∀ q ∈ O', U' q = U q) {T : ℝ} {y : ℝ → E × (E →L[ℝ] ℝ)}
-    (hy : ∀ t ∈ Icc 0 T, (y t).1 ∈ O') (h : Sol e G U T y) : Sol e G U' T y := fun t ht => by
+theorem FlSol.congr {O' : Set E} (hO' : IsOpen O') (hq : ∀ q ∈ O', U' q = U q) {T : ℝ} {y : ℝ → E × (E →L[ℝ] ℝ)}
+    (hy : ∀ t ∈ Icc 0 T, (y t).1 ∈ O') (h : FlSol e G U T y) : FlSol e G U' T y := fun t ht => by
   have f : fderiv ℝ U' (y t).1 = fderiv ℝ U (y t).1 := Filter.EventuallyEq.fderiv_eq (by filter_upwards [hO'.mem_nhds (hy t ht)] with q h using hq q h)
   rw [f]
   exact h t ht
 
 /-- 補題（中）：大域 Lipschitz な場では、解は大域の流れに等しい -/
-theorem Sol.eq_flow {Kl : ℝ≥0} (hV : LipschitzWith Kl (Xh e G U)) {S : ℝ → E × (E →L[ℝ] ℝ) → E × (E →L[ℝ] ℝ)} (hS : Fl (Xh e G U) S) {T : ℝ}
-    {y : ℝ → E × (E →L[ℝ] ℝ)} (h : Sol e G U T y) : ∀ t ∈ Icc 0 T, y t = S t (y 0) := by
+theorem FlSol.eq_flow {Kl : ℝ≥0} (hV : LipschitzWith Kl (Xh e G U)) {S : ℝ → E × (E →L[ℝ] ℝ) → E × (E →L[ℝ] ℝ)} (hS : Fl (Xh e G U) S) {T : ℝ}
+    {y : ℝ → E × (E →L[ℝ] ℝ)} (h : FlSol e G U T y) : ∀ t ∈ Icc 0 T, y t = S t (y 0) := by
   have q : EqOn y (fun t => S t (y 0)) (Icc 0 T) := by
     refine ODE_solution_unique (v := fun _ => Xh e G U) (K := Kl) (fun _ => hV) (fun t ht => (h t ht).continuousWithinAt) (fun t ht => ?_)
       (fun t _ => (hS.der (y 0) t).continuousAt.continuousWithinAt) (fun t _ => (hS.der (y 0) t).hasDerivWithinAt) (by show y 0 = S 0 (y 0); rw [hS.zero])
@@ -68,7 +68,7 @@ theorem flow_inv_open (hO : IsOpen O) (hU : ∀ n : ℕ, ContDiffOn ℝ n U O) (
   intro T A γ hT hA g0 gd gO
   obtain ⟨F, hc, hs, hm, hall⟩ := compact_exhaust hO
   -- 解の q の部分は、どれかの F_n に入る
-  have ent : ∀ y : ℝ → E × (E →L[ℝ] ℝ), Sol e G U T y → (∀ t ∈ Icc 0 T, (y t).1 ∈ O) → ∃ n, ∀ t ∈ Icc 0 T, (y t).1 ∈ F n := fun y hy hyO => by
+  have ent : ∀ y : ℝ → E × (E →L[ℝ] ℝ), FlSol e G U T y → (∀ t ∈ Icc 0 T, (y t).1 ∈ O) → ∃ n, ∀ t ∈ Icc 0 T, (y t).1 ∈ F n := fun y hy hyO => by
     have c : ContinuousOn (fun t => (y t).1) (Icc 0 T) := continuous_fst.comp_continuousOn fun t ht => (hy t ht).continuousWithinAt
     obtain ⟨n, hn⟩ := hall _ (isCompact_Icc.image_of_continuousOn c) (by rintro _ ⟨t, ht, rfl⟩; exact hyO t ht)
     exact ⟨n, fun t ht => hn ⟨t, ht, rfl⟩⟩
@@ -77,12 +77,12 @@ theorem flow_inv_open (hO : IsOpen O) (hU : ∀ n : ℕ, ContDiffOn ℝ n U O) (
   choose Kl k0 hV using fun n => Xh_lip (e := e) (G := G) (s1 n) (s2 n)
   choose S hS using fun n => fl (hV n)
   -- F_n にとどまる U の解は S^n
-  have eq1 : ∀ n (y : ℝ → E × (E →L[ℝ] ℝ)), Sol e G U T y → (∀ t ∈ Icc 0 T, (y t).1 ∈ F n) → ∀ t ∈ Icc 0 T, y t = S n t (y 0) := fun n y hy hyF =>
-    (Sol.congr (o1 n) (o4 n) (fun t ht => o2 n (hyF t ht)) hy).eq_flow (hV n) (hS n)
+  have eq1 : ∀ n (y : ℝ → E × (E →L[ℝ] ℝ)), FlSol e G U T y → (∀ t ∈ Icc 0 T, (y t).1 ∈ F n) → ∀ t ∈ Icc 0 T, y t = S n t (y 0) := fun n y hy hyF =>
+    (FlSol.congr (o1 n) (o4 n) (fun t ht => o2 n (hyF t ht)) hy).eq_flow (hV n) (hS n)
   -- S^n が F_n にとどまれば、U の解
-  have sol : ∀ n z, (∀ t ∈ Icc 0 T, (S n t z).1 ∈ F n) → Sol e G U T fun t => S n t z := fun n z hz => by
-    have h1 : Sol e G (U' n) T fun t => S n t z := fun t _ => ((hS n).der z t).hasDerivWithinAt
-    exact Sol.congr (o1 n) (fun q hq => (o4 n q hq).symm) (fun t ht => o2 n (hz t ht)) h1
+  have sol : ∀ n z, (∀ t ∈ Icc 0 T, (S n t z).1 ∈ F n) → FlSol e G U T fun t => S n t z := fun n z hz => by
+    have h1 : FlSol e G (U' n) T fun t => S n t z := fun t _ => ((hS n).der z t).hasDerivWithinAt
+    exact FlSol.congr (o1 n) (fun q hq => (o4 n q hq).symm) (fun t ht => o2 n (hz t ht)) h1
   -- A_n の二つの書き方
   let B : ℕ → Set (E × (E →L[ℝ] ℝ)) := fun n => {z | z ∈ A ∧ ∀ t ∈ Icc 0 T, (γ z t).1 ∈ F n}
   have eB : ∀ n, B n = A ∩ ⋂ t ∈ Icc 0 T, {z | (S n t z).1 ∈ F n} := fun n => by

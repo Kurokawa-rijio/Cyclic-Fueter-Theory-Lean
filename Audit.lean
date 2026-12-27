@@ -8611,8 +8611,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Fischer.harmonic_dim_small
 #print axioms CFT.Fischer.casimir_eigen
 #print axioms CFT.Semiclassical.compact_exhaust
-#print axioms CFT.Semiclassical.Sol.congr
-#print axioms CFT.Semiclassical.Sol.eq_flow
+#print axioms CFT.Semiclassical.FlSol.congr
+#print axioms CFT.Semiclassical.FlSol.eq_flow
 #print axioms CFT.Semiclassical.flow_inv_open
 #print axioms CFT.Semiclassical.limit_measure_open
 #print axioms CFT.Semiclassical.nv_limit_measure_unique
