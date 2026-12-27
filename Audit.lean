@@ -1229,6 +1229,7 @@ import CFT.Unification.BFBoundLinearModes
 import CFT.Unification.BMinusLDirection
 import CFT.Unification.BPSPositivityNoGo
 import CFT.Unification.BianchiFaradayChargeConservation
+import CFT.Unification.BismutFrame
 import CFT.Unification.BlockOrthogonalEquivariance
 import CFT.Unification.BridgeCommonClock
 import CFT.Unification.BridgeNeckTemperature
@@ -17982,6 +17983,22 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.BianchiFaradayCharge.faraday_three
 #print axioms CFT.BianchiFaradayCharge.charge_conservation_components
 #print axioms CFT.BianchiFaradayCharge.bianchi_faraday_charge_conservation
+#print axioms CFT.BdR.eq_zero_of_two_mul
+#print axioms CFT.BdR.Alt3.s13
+#print axioms CFT.BdR.Alt3.cyc
+#print axioms CFT.BdR.OFrame.curv_anti_form
+#print axioms CFT.BdR.OFrame.curv_anti_fiber
+#print axioms CFT.BdR.OFrame.jacobi
+#print axioms CFT.BdR.OFrame.bianchi1
+#print axioms CFT.BdR.OFrame.riem_pair
+#print axioms CFT.BdR.OFrame.curv_add
+#print axioms CFT.BdR.OFrame.D3_s12
+#print axioms CFT.BdR.OFrame.D3_s23
+#print axioms CFT.BdR.OFrame.D3_smul
+#print axioms CFT.BdR.OFrame.curv_Om
+#print axioms CFT.BdR.OFrame.HH_pair
+#print axioms CFT.BdR.OFrame.exchange
+#print axioms CFT.BdR.OFrame.exchange_of_closed
 #print axioms CFT.BlockOrthogonal.star_eq_transpose
 #print axioms CFT.BlockOrthogonal.orth_iff_transpose_mul
 #print axioms CFT.BlockOrthogonal.orth_iff_mul_transpose
