@@ -9,6 +9,9 @@
 import CFT.Foundations.ShootingLevel
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Group.Integral
+import Mathlib.MeasureTheory.Measure.Haar.Unique
+import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 
 open Set Filter Topology MeasureTheory
 

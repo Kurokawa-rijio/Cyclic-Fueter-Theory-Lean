@@ -287,3 +287,4 @@ theorem xii8_ground_nonempty : hyp% xii8_ground := by
   exact ⟨⟨g, hg, _, ψ, ψ1, ψ2, h1, h2, hL, ⟨0, (hp 0).ne'⟩, he, trivial⟩, ⟨0, trivial⟩⟩
 
 end CFT.GroundLevel
+
