@@ -1,15 +1,17 @@
 /-
-  IX.14 の段 1′：Euclid の AdS₂ の円板を一周できる曲線の外的曲率。
+  IX.14 の段 1′：Euclid の AdS₂ の円板の座標 (θ, ρ) での、曲線の各点の外的曲率（円板を一周する曲線にも使える座標）。
 
   * 計量 dρ² + sinh²ρ dθ²（半径 1、座標 x 0 = θ、x 1 = ρ、`dg`）。Christoffel 記号・共変加速度・内積は、計量を引数にとる
-    一般の式（`gGam`・`gAccel`・`gIp`）で定義する。Poincaré 座標の `CFT.SchwBdy` の定義はその特別な場合（`poincare_same`）。
+    一般の式（`gGam`・`gAccel`・`gIp`）で定義する。`CFT.SchwBdy` の `Gam`・`accel`・`ip` は、
+    この式に Poincaré 座標の計量を入れたもの（`poincare_same`。法線と K、二つの座標の間の等長性は含まない）。
   * 法線 `dn` は、θ が増える向きに進むとき ρ が増える側（円板の外側）を向く。K = −g(n, ∇_u γ′)/g(γ′, γ′)（`Kd`）。
-  * `Kd_circle`：半径 ρ の円で K = coth ρ。
+  * `Kd_circle`：半径 ρ > 0 の円を θ が増える向きに回ると K = coth ρ。
   * sinh ρ = 1/(εe^σ)、q = √(1 + ε²e^{2σ})、w = √(1 − ε²σ′²/q²)、θ′ = e^σ w とおくと、
-    長さの条件 g(γ′, γ′) = 1/ε²（`disk_length`）が成り立ち、
-    K = wq + ε²(σ″/q − ε²e^{2σ}σ′²/q³)/w（`Kd_exact`、近似はない）、
+    長さの条件 g(γ′, γ′) = 1/ε²（`disk_curve` の前半）が成り立ち、
+    K = wq + ε²(σ″/q − ε²e^{2σ}σ′²/q³)/w（`disk_curve` の後半、近似はない）、
     (K − 1)/ε² = (e^{2σ} − σ′²)/(wq + 1) + (σ″/q − ε²e^{2σ}σ′²/q³)/w（`Kd_sub_one`）。
-  範囲：ε は一つに固定した式。ε → 0 の極限と、曲線が閉じる条件は次の段。半径 ℓ のとき K が 1/ℓ 倍になることは示していない。
+  範囲：ε は一つに固定した、各時刻での式。ε → 0 の極限と、曲線が閉じる条件は `SchwarzianDiskLimit`。
+  長さの条件をみたす曲線がすべてこの形になること（逆向き）は示していない。半径 ℓ のとき K が 1/ℓ 倍になることは示していない。
 -/
 import CFT.Quantum.SchwarzianBoundaryCurve
 import Mathlib.Analysis.SpecialFunctions.Arsinh

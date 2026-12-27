@@ -6,12 +6,12 @@
   * `Kext_formula`：K = (T′(T′² + Z′²) + Z(T′Z″ − Z′T″))/(T′² + Z′²)^{3/2}。
   * `Kext_exact`：Z = εe^σ、T′ = e^σ√(1 − ε²σ′²) なら、長さの条件 g(γ′, γ′) = 1/ε²（`length_condition`）が成り立ち、
     K = √(1 − ε²σ′²) + ε²σ″/√(1 − ε²σ′²)。近似はない。
-  * `curve_form`：逆に、Z > 0、T1 > 0 で (T1² + Z′²)/Z² = 1/ε² なら、T1 と Z はこの形になる（T1 は T′ にあたる関数。代数的な主張）。
+  * `curve_form`：逆に、Z > 0、T1 > 0 で (T1² + Z′²)/Z² = 1/ε² なら、T1 と Z はこの形になる（T1 は T′ にあたる関数で、T1 については代数的な主張）。
   * `Kext_limit`：σ を固定して ε → 0 とすると (K − 1)/ε² → σ″ − σ′²/2。f′ = e^σ の Schwarz 微分に等しい（`sch_exp`）。
   * `boundary_action_limit`：∫₀^β φ_r (K − 1)/ε² du → φ_r ∫₀^β Sch(f) du。
   範囲：T が実数値で T′ > 0 の、開いた曲線の片だけ。σ は実数値の 2 階微分できる関数で、ε によらない（T が ε による）。
   円板を一周する閉じた曲線、とくに f = tan(πu/β) は、この設定には入らない（f′ が途中で発散する）。円板を一周する場合は
-  `SchwarzianDiskCurve` の座標 (θ, ρ) で扱う。T が f に近づくことはここでは述べていない（K は T の平行移動によらない）。
+  `SchwarzianDiskCurve` の座標 (θ, ρ) と `SchwarzianDiskLimit` で扱う。T が f に近づくことはここでは述べていない（K は T の平行移動によらない）。
   φ_r(K − 1)/ε² は、境界の値 φ_b = φ_r/ε と線素 du/ε の積。バルクの項、位相の項、作用全体の係数は含まない。半径は ℓ = 1。
   `normal` は進む向きの右側の法線。
 -/
@@ -244,7 +244,7 @@ theorem Kext_exact (hε : 0 < ε) (h0 : ∀ t, HasDerivAt σ (σ1 t) t) (h1 : �
   field_simp
   linear_combination (rexp (σ u) ^ 3 * ε ^ 2 * σ2 u * c) * hcs
 
-/-- 逆：Z > 0、T′ > 0 で長さの条件をみたす曲線は、σ = log(Z/ε) として上の形になる -/
+/-- 逆：Z > 0、T1 > 0 で (T1² + Z′²)/Z² = 1/ε² なら、σ = log(Z/ε) として上の形になる（T1 は T′ にあたる関数） -/
 theorem curve_form (hε : 0 < ε) {Z Z1 T1 : ℝ → ℝ} (hZ : ∀ t, HasDerivAt Z (Z1 t) t) (hpos : ∀ t, 0 < Z t) (hT1 : ∀ t, 0 < T1 t)
     (hl : ∀ t, (T1 t ^ 2 + Z1 t ^ 2) / Z t ^ 2 = 1 / ε ^ 2) (t : ℝ) :
     Z t = ε * rexp (Real.log (Z t / ε)) ∧ HasDerivAt (fun s => Real.log (Z s / ε)) (Z1 t / Z t) t ∧
