@@ -1,6 +1,6 @@
 {
   "title": "Depicting Physics in Lean 4",
-  "description": "This archive writes physics in Lean 4, a language a machine can check. Each theorem is proved from its stated assumptions, so it is clear which steps of a calculation are proved and which still rest on inputs. The purpose is to make the algebraic identities, geometric correspondences and field-equation calculations auditable—not to present a completed physical unification.\n\nVersion 1.4.0 contains 7243 audited theorem declarations in 612 modules. This counts declarations, not independent claims: it is the number of `#print axioms` lines in `Audit.lean`, minus the 556 aliases in the index module (7799 lines in all). They build without sorry and without project-specific axioms. Every module is listed below with what it closes. Consecutive steps of one proof are grouped on one line. The labels in some file names (G, Q, F, R, E2, QG, H) refer to the author's internal list of propositions.\n\nThe full list of modules, with what each one closes, the inputs that are not proved in Lean and the corrections to earlier records, is in docs/ZENODO_DESCRIPTION_v1.4.0.md.\n\nThe project targets Lean 4.15.0 and Mathlib v4.15.0. To reproduce the build, install Elan and run `lake update`, `lake exe cache get` and `lake build` from the repository root.",
+  "description": "This archive writes physics in Lean 4, a language a machine can check. Each theorem is proved from its stated assumptions, so it is clear which steps of a calculation are proved and which still rest on inputs. The purpose is to make the algebraic identities, geometric correspondences and field-equation calculations auditable—not to present a completed physical unification.\n\nVersion 2.0.1 contains 18909 public theorem and lemma declarations in 1368 modules (version 1.4.0: 7243 in 612). This counts declarations, not independent claims: it is the number of `#print axioms` lines in `Audit.lean` (19743), minus the 834 aliases. The whole tree was built in one CI run, and the sources contain no sorry, admit, native_decide or axiom declaration. The last complete run of the axiom audit covered 16976 entries (2026-12-25); modules added or changed since then were audited in the partial runs that accompany each change, and an audit of the whole tree of this version was still running when it was archived. The modules are listed below with what they close; the additions of this version come first, grouped by result. The labels in some file names (G, Q, F, R, E2, QG, H, L, A1, B1 and Roman numerals) refer to the author's internal list of propositions. Of the 182 items in that list, 167 are recorded as complete, 5 rest on numerical results, and 10 are open or partial.\n\nThe full list of modules, with what each one closes, the inputs that are not proved in Lean and the corrections to earlier records, is in docs/ZENODO_DESCRIPTION_v2.0.1.md. The ledger items with their theorems and files are listed in docs/PROOF_INDEX_JA.md.\n\nThe project targets Lean 4.15.0 and Mathlib v4.15.0. To reproduce the build, install Elan and run `lake update`, `lake exe cache get` and `lake build` from the repository root.",
   "creators": [
     {
       "name": "Kurokawa, Ryojiro"
@@ -37,10 +37,12 @@
     "Hawking radiation",
     "Asymptotic freedom",
     "Meron",
-    "Minisuperspace quantum gravity"
+    "Minisuperspace quantum gravity",
+    "Semiclassical limit",
+    "Wigner measure"
   ],
   "upload_type": "software",
   "language": "eng",
-  "version": "1.4.0",
+  "version": "2.0.1",
   "license": "MIT"
 }
