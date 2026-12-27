@@ -228,6 +228,7 @@ import CFT.Geometry.HyperbolicCurvature
 import CFT.Geometry.MonopoleLangevin
 import CFT.Geometry.NeckActionGaussBonnet
 import CFT.Geometry.NeckActionHeadline
+import CFT.Geometry.NeckGeodesic
 import CFT.Geometry.NeckGluing
 import CFT.Geometry.NeckPatchGaussBonnet
 import CFT.Geometry.NeckPolygonAction
@@ -21129,6 +21130,28 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.IXYM.Fau_diag
 #print axioms CFT.IXYM.ym_first_variation
 #print axioms CFT.IXYM.u1_projection
+#print axioms CFT.NeckPatch.cos_th
+#print axioms CFT.NeckPatch.covA_eq
+#print axioms CFT.NeckPatch.geoQuad_dds
+#print axioms CFT.NeckPatch.geoQuad_ds
+#print axioms CFT.NeckPatch.geoQuad_geo
+#print axioms CFT.NeckPatch.geoQuad_im
+#print axioms CFT.NeckPatch.geoQuad_kS
+#print axioms CFT.NeckPatch.geoQuad_patch
+#print axioms CFT.NeckPatch.geoQuad_smooth
+#print axioms CFT.NeckPatch.geo_iff
+#print axioms CFT.NeckPatch.geo_volume_eq
+#print axioms CFT.NeckPatch.qq_bound
+#print axioms CFT.NeckPatch.qq_deriv
+#print axioms CFT.NeckPatch.re_im
+#print axioms CFT.NeckPatch.sideK_zero
+#print axioms CFT.NeckPatch.side_reg
+#print axioms CFT.NeckPatch.sin_th
+#print axioms CFT.NeckPatch.th_bound
+#print axioms CFT.NeckPatch.th_deriv
+#print axioms CFT.NeckPatch.th_smooth
+#print axioms CFT.NeckPatch.xiii4e_geodesic
+#print axioms CFT.NeckPatch.xiii4e_geodesic_nonempty
 #print axioms CFT.VII1Assembly.magnetic_ym_thooft_assembly
 #print axioms CFT.XIII3EtaAssembly.xiii3_eta_component_full
 #print axioms CFT.XV5InvariantAssembly.xv5_invariant_regular_cap_neck

@@ -225,6 +225,7 @@ import CFT.Geometry.HyperbolicCurvature
 import CFT.Geometry.MonopoleLangevin
 import CFT.Geometry.NeckActionGaussBonnet
 import CFT.Geometry.NeckActionHeadline
+import CFT.Geometry.NeckGeodesic
 import CFT.Geometry.NeckGluing
 import CFT.Geometry.NeckPatchGaussBonnet
 import CFT.Geometry.NeckPolygonAction
