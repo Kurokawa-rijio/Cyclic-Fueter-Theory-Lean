@@ -91,6 +91,19 @@ theorem xs2 (x y z : ℝ) : xs x y z = !![(z : ℂ), (x : ℂ) - Complex.I * y; 
   ext i j
   fin_cases i <;> fin_cases j <;> simp [s1, s2, s3] <;> ring
 
+theorem add2 (a b c d a' b' c' d' : ℂ) : !![a, b; c, d] + !![a', b'; c', d'] = !![a + a', b + b'; c + c', d + d'] := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> rfl
+
+theorem neg2 (a b c d : ℂ) : -!![a, b; c, d] = !![-a, -b; -c, -d] := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> rfl
+
+theorem xs2 (x y z : ℝ) : xs x y z = !![(z : ℂ), (x : ℂ) - Complex.I * y; (x : ℂ) + Complex.I * y, -(z : ℂ)] := by
+  unfold xs
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [s1, s2, s3] <;> ring
+
 /-- 計算（重）：V は (x̂·σ, θ̂·σ, φ̂·σ) を (−σ₃, −σ₁, σ₂) に回す。スピンの枠の回転は −σ₁(sin θ ∂_θV + ½cos θ V) + σ₂∂_φV = sin θ σ₃V -/
 theorem spin_rot (θ φ : ℝ) :
     -s3 * gV θ φ = gV θ φ * xs (sin θ * cos φ) (sin θ * sin φ) (cos θ) ∧
