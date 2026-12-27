@@ -1,5 +1,5 @@
 /-
-  VI.6：(K, T) は古典の軌道を一つずつ分ける。簡約位相空間は半平面。
+  VI.6：(K, T) は古典の軌道を一つずつ分ける。K > K₀ の部分の簡約位相空間は、(K, T) で半平面と一対一。
 
   首の縮約の Hamiltonian H = (1/4c)(a p_a²/b² − 2p_a p_b/b) − c a(1 − l²/b²)（`CFT.AlphaCompleteA.Hfun`）の拘束面 H = 0、b > 0、K > K₀ = 8c²l の上で
   * K = (p_a² + 4c²(b² + l²))/b と、T = ab/(2p_a) は流れで保存する（`Kc_const`・`Tc_const`）。
@@ -9,6 +9,8 @@
       b = B + r cos θ、p_a = 2cr sin θ、a = 4cτr sin θ/b、p_b = −8c²τr cos θ/b、 B = C/(8c²)、r² = B² − l²
     全時間で存在する（`orbit_solution`）
   * 二つの点が同じ軌道の上にあること ⇔ (K, T) が等しいこと。(K, T) の値は半平面 K > K₀、T ∈ ℝ の全体（`vi6_orbits`）
+  断り：K = K₀（b = ℓ、p_a = 0）は含まない。そこでは T が定まらず、軌道は (a, p_b) の楕円。T = 0 の軌道は a ≡ 0 で、計量は退化する。
+  一対一は集合としてで、位相・シンプレクティック構造の同型は述べない。
 -/
 import CFT.Quantum.AffineHeadline
 import CFT.Foundations.HypothesisType
@@ -32,7 +34,7 @@ noncomputable def Kc (c l : ℝ) (z : Pt) : ℝ := (z.pa ^ 2 + 4 * c ^ 2 * (z.b 
 /-- p_a² − 4c²(b² − l²)（定義） -/
 def Dc (c l : ℝ) (z : Pt) : ℝ := z.pa ^ 2 - 4 * c ^ 2 * (z.b ^ 2 - l ^ 2)
 
-/-- T（定義）。p_a = 0 でも意味をもつ形 -/
+/-- T（定義）。p_a = 0 でも意味をもつ形（H = 0、K > K₀ の上で使う。面の外では ab/(2p_a) と一致しない） -/
 noncomputable def Tc (c l : ℝ) (z : Pt) : ℝ := (2 * z.pa * (z.a * z.b) + Dc c l z * (z.b ^ 2 * z.pb)) / ((2 * z.pa) ^ 2 + Dc c l z ^ 2)
 
 /-- 拘束面の、K > K₀ の部分（定義） -/
@@ -376,7 +378,7 @@ theorem on_orbit (hc : 0 < c) (hl : 0 < l) {z : Pt} (h : On c l z) :
     (1) 拘束面 H = 0（b > 0、K > K₀）の二つの点が、流れの全時間の解で結ばれること ⇔ (K, T) が等しいこと
     (2) (K, T) の値は、半平面 K > K₀ = 8c²l、T ∈ ℝ の全体
     (3) 拘束面のどの点からも、全時間の解が出る
-    だから、簡約位相空間（軌道の空間）は (K, T) で半平面と一対一。p_a ≠ 0 では T = ab/(2p_a) -/
+    だから、K > K₀ の部分の軌道の空間は、集合として (K, T) で半平面と一対一。p_a ≠ 0 では T = ab/(2p_a) -/
 theorem vi6_orbits (hc : 0 < c) (hl : 0 < l) :
     (∀ z w, On c l z → On c l w → ((∃ γ : ℝ → Pt, Traj c l γ ∧ γ 0 = z ∧ ∃ η, γ η = w) ↔ Kc c l z = Kc c l w ∧ Tc c l z = Tc c l w)) ∧
     (∀ C τ, 8 * c ^ 2 * l < C → ∃ z, On c l z ∧ Kc c l z = C ∧ Tc c l z = τ) ∧
