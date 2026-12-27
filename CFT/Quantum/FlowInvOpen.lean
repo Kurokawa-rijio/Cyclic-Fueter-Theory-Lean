@@ -104,7 +104,7 @@ theorem flow_inv_open (hO : IsOpen O) (hU : ∀ n : ℕ, ContDiffOn ℝ n U O) (
   have mB : ∀ n, MeasurableSet (B n) := fun n => by
     rw [eB n]
     refine hA.inter (IsClosed.measurableSet (isClosed_biInter fun t ht => ?_))
-    exact (hc n).isClosed.preimage (continuous_fst.comp ((hS n).cont (hV n) (k0 n) ht.1).1)
+    exact (hc n).isClosed.preimage (continuous_fst.comp (Fl.cont (hS n) (hV n) (k0 n) ht.1).1)
   have mono : Monotone B := fun a b hab z hz => ⟨hz.1, fun t ht => hm hab (hz.2 t ht)⟩
   have uB : ⋃ n, B n = A := by
     refine Subset.antisymm (iUnion_subset fun n z hz => hz.1) fun z hz => ?_
