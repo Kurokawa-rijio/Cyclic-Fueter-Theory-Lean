@@ -13,6 +13,15 @@
     * exchange:F^s(k,d)_ab − F^{−s}(a,b)_kd = s (dH)_kabd。
       dH = 0 なら F^s(k,d)_ab = F^{−s}(a,b)_kd(exchange_of_closed)
 
+  記号の約束と断り:
+    * F^s(k,d)_ab は curv (Om H s) a b k d、すなわち ⟨F(e_k, e_d) e_b, e_a⟩。
+      曲率は R(X,Y) = ∇_X∇_Y − ∇_Y∇_X − ∇_[X,Y] の約束
+    * ⟨∇^s_{e_c} e_b, e_a⟩ = Γ_abc + s H_abc なので、∇^s_X Y = ∇_X Y − s H(X,Y,·)。
+      接続形式で書けば (Ω_s)_c^{ab} = ω_c^{ab} + s H_c^{ab}
+    * ファイル名の Bismut は、完全反対称な捩れをもつ計量接続という意味で使う。
+      複素構造 J は仮定しない(エルミート多様体の Bismut–Strominger 接続そのものではない)
+    * 計量は正定値(Euclid)。枠が接空間を張ることは仮定に書いていない(張る枠が普通の計量にあたる)
+
   作用や場の方程式はまだ出てこない(次の段)。
 -/
 import Mathlib.RingTheory.Derivation.Basic

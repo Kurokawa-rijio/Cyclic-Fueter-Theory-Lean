@@ -1366,6 +1366,7 @@ import CFT.Unification.StandardEmbeddingEOM
 import CFT.Unification.StringAttractorDilaton
 import CFT.Unification.SymmetricUtiyamaInvariant
 import CFT.Unification.THooftTensor
+import CFT.Unification.TorsionYangMills
 import CFT.Unification.TwistZeroModeAssembly
 import CFT.Unification.UnificationConsistencyChecks
 import CFT.Unification.UnifiedEquationPhases
@@ -21251,6 +21252,18 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Thooft.n_dot_dn
 #print axioms CFT.Thooft.connection_decomp
 #print axioms CFT.Thooft.thooft_identity
+#print axioms CFT.BdR.OFrame.mE_add
+#print axioms CFT.BdR.OFrame.mE_sub
+#print axioms CFT.BdR.OFrame.mE_mul
+#print axioms CFT.BdR.OFrame.mE_sum_smul
+#print axioms CFT.BdR.OFrame.mE_comm
+#print axioms CFT.BdR.OFrame.mF_eq
+#print axioms CFT.BdR.OFrame.bianchi2_aux
+#print axioms CFT.BdR.OFrame.bianchi2
+#print axioms CFT.BdR.OFrame.ricci_id
+#print axioms CFT.BdR.OFrame.div_eq
+#print axioms CFT.BdR.OFrame.ymTor_eq
+#print axioms CFT.BdR.OFrame.ymTor_of_lowE
 #print axioms CFT.TwistZeroModeAssembly.singlet_gauge_yukawa_residual
 #print axioms CFT.TwistZeroModeAssembly.twist_coefficient_eq_zero_iff
 #print axioms CFT.TwistZeroModeAssembly.conformal_twist_residual_zero
