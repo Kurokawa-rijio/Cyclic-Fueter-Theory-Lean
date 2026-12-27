@@ -136,9 +136,9 @@ theorem regions {Y1 Y2 Y3 : ℝ} (h : OnH Y1 Y2 Y3) (h2 : -1 < Y2) :
     have q := Real.sq_sqrt p.le
     have n : Y1 ≠ 0 := fun h0 => by rw [h0] at h; nlinarith [sq_nonneg Y3]
     rcases lt_or_gt_of_ne n with neg | pos
-    · obtain ⟨e1, e2⟩ := key (a := Y3) (b := -Y1) R (by rw [q]; linear_combination h) (by linarith)
+    · obtain ⟨e1, e2⟩ := key (a := Y3) (b := -Y1) R (by rw [q]; linear_combination -h) (by linarith)
       exact Or.inr (Or.inr (Or.inr (Or.inl ⟨a, neg, _, by linarith, e1⟩)))
-    · obtain ⟨e1, e2⟩ := key (a := Y3) (b := Y1) R (by rw [q]; linear_combination h) pos
+    · obtain ⟨e1, e2⟩ := key (a := Y3) (b := Y1) R (by rw [q]; linear_combination -h) pos
       exact Or.inr (Or.inr (Or.inl ⟨a, pos, _, e2, e1⟩))
   · refine Or.inr (Or.inr (Or.inr (Or.inr ⟨eq, ?_⟩)))
     rw [eq] at h
@@ -160,7 +160,7 @@ theorem neck_meets_all :
     (|cos 1 * cosh 0| < 1 ∧ 0 < sin 1) ∧ (|cos (-1) * cosh 0| < 1 ∧ sin (-1) < 0) := by
   have s1 : 0 < sinh 1 := Real.sinh_pos_iff.mpr one_pos
   have c1 : 1 < cosh 1 := Real.one_lt_cosh.mpr one_ne_zero
-  have p := Real.pi_gt_three
+  have p := Real.two_le_pi
   have t1 : 0 < sin 1 := Real.sin_pos_of_pos_of_lt_pi one_pos (by linarith)
   have a : |cos 1| < 1 := by
     have := Real.sin_sq_add_cos_sq 1

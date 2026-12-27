@@ -1294,6 +1294,7 @@ import CFT.Unification.NonemptyHandF
 import CFT.Unification.NonemptyHandG
 import CFT.Unification.NonemptyHeadlines
 import CFT.Unification.NonemptyII5
+import CFT.Unification.NonemptyIX14
 import CFT.Unification.NonemptyIndex
 import CFT.Unification.NonemptyIndexHand
 import CFT.Unification.NonemptyNew
@@ -19511,6 +19512,18 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonemptyII5.exCond
 #print axioms CFT.NonemptyII5.star_B
 #print axioms CFT.NonemptyII5.exHeadline
+#print axioms CFT.NonemptyIX14.pos
+#print axioms CFT.NonemptyIX14.dθ
+#print axioms CFT.NonemptyIX14.wθ
+#print axioms CFT.NonemptyIX14.dσ
+#print axioms CFT.NonemptyIX14.dσ1
+#print axioms CFT.NonemptyIX14.cσ2
+#print axioms CFT.NonemptyIX14.exHeadline
+#print axioms CFT.NonemptyIX14.exEmbed
+#print axioms CFT.NonemptyIX14.onH
+#print axioms CFT.NonemptyIX14.exCover
+#print axioms CFT.NonemptyIX14.exRegions
+#print axioms CFT.NonemptyIX14.exRN
 #print axioms CFT.NonemptyIndex.nv_NullSplit_raychaudhuri
 #print axioms CFT.NonemptyIndex.nv_NullSplit_constraint_uu
 #print axioms CFT.NonemptyIndex.nv_AlphaI_det_lorentz
