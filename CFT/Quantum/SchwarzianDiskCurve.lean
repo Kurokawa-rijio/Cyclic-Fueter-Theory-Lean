@@ -44,7 +44,7 @@ noncomputable def dgi (x : Fin 2 → ℝ) (a b : Fin 2) : ℝ := if a = b then (
 
 theorem dg_inv {x : Fin 2 → ℝ} (hx : sinh (x 1) ≠ 0) (a c : Fin 2) : ∑ b, dg x a b * dgi x b c = if a = c then 1 else 0 := by
   have h2 : sinh (x 1) ^ 2 ≠ 0 := pow_ne_zero 2 hx
-  fin_cases a <;> fin_cases c <;> simp [dg, dgi, Fin.sum_univ_two, h2] <;> exact mul_inv_cancel₀ h2
+  fin_cases a <;> fin_cases c <;> simp [dg, dgi, Fin.sum_univ_two, h2]
 
 theorem pd_dg (x : Fin 2 → ℝ) (a b c : Fin 2) :
     pd c (fun y => dg y a b) x = if a = 0 ∧ b = 0 ∧ c = 1 then 2 * sinh (x 1) * cosh (x 1) else 0 := by
@@ -89,7 +89,7 @@ theorem dn_spec {γ : ℝ → Fin 2 → ℝ} {u : ℝ} (hs : sinh (γ u 1) ≠ 0
   · field_simp
     ring
   · field_simp
-    linear_combination (-(sinh (γ u 1)) ^ 2) * h2
+    linear_combination (-(sinh (γ u 1)) ^ 2 * s ^ 2) * h2
 
 /-- 外的曲率の式。v は速さ -/
 theorem Kd_formula {θ ρ θ1 ρ1 : ℝ → ℝ} {θ2 ρ2 u v : ℝ} (hθ : ∀ᶠ t in 𝓝 u, HasDerivAt θ (θ1 t) t) (hθ1 : HasDerivAt θ1 θ2 u)
@@ -180,7 +180,8 @@ theorem root_eq (hε : 0 < ε) (σ : ℝ → ℝ) (t : ℝ) : √(1 + (ε⁻¹ *
   have h : 1 + (ε⁻¹ * (rexp (σ t))⁻¹) ^ 2 = (qq ε σ t * ε⁻¹ * (rexp (σ t))⁻¹) ^ 2 := by
     have e1 := (Real.exp_pos (σ t)).ne'
     have e2 := hε.ne'
-    rw [mul_pow, mul_pow, qq_sq]
+    have e3 : (qq ε σ t * ε⁻¹ * (rexp (σ t))⁻¹) ^ 2 = qq ε σ t ^ 2 * (ε⁻¹ * (rexp (σ t))⁻¹) ^ 2 := by ring
+    rw [e3, qq_sq]
     field_simp
     ring
   rw [h, Real.sqrt_sq]
@@ -282,7 +283,8 @@ theorem disk_curve (hε : 0 < ε) (h0 : ∀ t, HasDerivAt σ (σ1 t) t) (h1 : �
   obtain ⟨a, b⟩ := Kd_formula (Eventually.of_forall hθ) hθ1 (Eventually.of_forall (hasDerivAt_rho hε h0)) hρ1 hs (inv_pos.mpr hε)
     (disk_speed (σ := σ) hε hu)
   refine ⟨a, ?_⟩
-  rw [b, sinh_rho, cosh_rho hε, inv_pow, div_inv_eq_mul]
+  have d : ∀ x : ℝ, x / ε⁻¹ ^ 3 = x * ε ^ 3 := fun x => by rw [inv_pow, div_inv_eq_mul]
+  rw [b, sinh_rho, cosh_rho hε, d]
   exact alg_K r1 r2 r3 r4 r5 r6
 
 /-- (K − 1)/ε² にあたる式（定義） -/
