@@ -25,7 +25,7 @@ namespace CFT.BdR
 
 open CFT.SmoothBridge
 
-/-! ### 枠と座標 -/
+/-! ### 枠と座標(e_a x_i = V δ_ai) -/
 
 theorem capFrame_e {l : ℝ} (hl : l ≠ 0) (a i : Fin 4) :
     (capFrame hl).e a (coordOn capDom i) = capV l * dl (SmOn capDom) a i := by

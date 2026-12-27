@@ -20389,6 +20389,13 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonemptyVII4.nv_Gam_Ws
 #print axioms CFT.NonemptyVIII2.alt0
 #print axioms CFT.NonemptyVIII2.exHeadline
+#print axioms CFT.NonemptyVIII2.exDumbbell
+#print axioms CFT.NonemptyVIII2.dH0
+#print axioms CFT.NonemptyVIII2.exIdentity
+#print axioms CFT.NonemptyVIII2.capPt
+#print axioms CFT.NonemptyVIII2.neckPt
+#print axioms CFT.NonemptyVIII2.exCapMetric
+#print axioms CFT.NonemptyVIII2.exNeckMetric
 #print axioms CFT.NonemptyYamabeNeck.nonempty_color_explicit_witness
 #print axioms CFT.NonemptyYamabeNeck.nonempty_slice_explicit_witness
 #print axioms CFT.NonemptyYamabeNeck.yamabe_nat_degree_classification
