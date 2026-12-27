@@ -1244,6 +1244,7 @@ import CFT.Unification.ConvexWzwDensityBridges
 import CFT.Unification.CubicInvariant
 import CFT.Unification.DiagonalFifty
 import CFT.Unification.DomainWallZeroModes
+import CFT.Unification.DumbbellMetric
 import CFT.Unification.DumbbellSpinConnection
 import CFT.Unification.DyonHiggsQuantizationAssembly
 import CFT.Unification.EYMInitialData
