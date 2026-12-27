@@ -52,6 +52,7 @@ theorem geo_iff {l θ : ℝ} (hl : l ≠ 0) (hθ : sin θ ≠ 0) {z v a : ℂ} (
     · show v.im = 0
       nlinarith [sq_nonneg v.re, sq_nonneg v.im]
   rw [← kgd_eq z v a hv, ← h0, ← h1]
+  unfold Geo
   generalize covA l θ z v a = X at h2 h3 ⊢
   constructor
   · rintro ⟨m, hm⟩
@@ -148,7 +149,7 @@ theorem qq_bound (s : ℝ) : 0 < qq s ∧ qq s < 1 := by
   have h2 : cosh 1 < 2 := by
     rw [cosh_eq]
     have a := exp_one_lt_d9
-    have b : rexp (-1) < 1 := exp_lt_one (by norm_num)
+    have b : rexp (-1) < 1 := Real.exp_lt_one (by norm_num)
     linarith
   unfold qq
   exact ⟨half_pos (cosh_pos _), by linarith⟩
@@ -213,7 +214,7 @@ theorem geoQuad_dds (s t : ℝ) : ds (ds geoQuad) (s, t) = ((-sin s : ℝ) : ℂ
     exact g
   · refine k2.unique ?_
     rw [geoQuad_ds.2]
-    exact hasDerivAt_const t _
+    exact hasDerivAt_const t (((th s : ℝ) : ℂ) * Complex.I)
 
 theorem re_im (x y : ℝ) : ((x : ℂ) + (y : ℂ) * Complex.I).re = x ∧ ((x : ℂ) + (y : ℂ) * Complex.I).im = y := by
   constructor <;> simp
@@ -246,9 +247,9 @@ theorem geoQuad_kS {s : ℝ} (hs : cos s ≠ 0) {t : ℝ} (ht : t = 0 ∨ t = 1)
   beta_reduce
   rw [(re_im _ _).1, (re_im _ _).2, (re_im _ _).1, (re_im _ _).2]
   rcases ht with rfl | rfl
-  · rw [zero_mul, add_zero, cos_pi_div_two]
-    simp
-  · rw [one_mul, one_mul, one_mul, add_comm (π / 2) (th s), cos_add_pi_div_two, sin_add_pi_div_two]
+  · simp
+  · simp only [one_mul]
+    rw [add_comm (π / 2) (th s), cos_add_pi_div_two, sin_add_pi_div_two]
     have c := (cos_th s).ne'
     have S := sin_th s
     have hq : qq s = cosh (sin s) / 2 := rfl
@@ -274,7 +275,7 @@ theorem geoQuad_kS {s : ℝ} (hs : cos s ≠ 0) {t : ℝ} (ht : t = 0 ∨ t = 1)
     rw [div_add' _ _ _ n, div_eq_zero_iff]
     left
     have k : C * (cos s * w - -sin s * u + -T / C * cos s * (cos s * cos s + u * u)) = 0 := by
-      have k2 : C * (-T / C) = -T := by field_simp
+      have k2 : C * (-T / C) = -T := mul_div_cancel₀ _ c
       linear_combination cos s * e2 + sin s * e1 + cos s * (cos s * cos s + u * u) * k2 - cos s * cos s * cos s * S
     exact (mul_eq_zero.1 k).resolve_left c
 
