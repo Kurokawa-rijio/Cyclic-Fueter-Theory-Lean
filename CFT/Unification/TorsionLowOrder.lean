@@ -1,10 +1,12 @@
 /-
-  VIII.2 の補題の 3 段目:低次の方程式 E = 0 は、計量の方程式と H の方程式の組である
+  VIII.2 の補題の 3 段目:f = ∂φ、s ≠ 0 のとき、低次の方程式 E = 0 は
+  計量の方程式(下の断りの意味)と H の方程式の組と同値である
 
   記号は BismutFrame.lean と TorsionYangMills.lean のとおり(任意次元、正規直交枠、Euclid 符号)。
     G_bd = R_bd + 2 (∇_d f)_b − s² Σ_ax H_bax H_dax          (metricEq)
     B_bd = Σ_a (∇_a H)_abd − 2 Σ_a f_a H_abd                  (fluxEq)
-  s = 1/2、f = ∂φ のとき、G = R_bd + 2∇_b∇_dφ − (1/4)H²_bd、B = e^{2φ}∇^a(e^{−2φ}H_abd)。
+  s = 1/2、f = ∂φ のとき、G = R_bd + 2∇_b∇_dφ − (1/4)H²_bd、B = e^{2φ}∇^a(e^{−2φ}H_abd)
+  (H²_bd = Σ_ax H_bax H_dax)。
 
   定理:
     * lowE_split:E_bd = G_bd + s B_bd(f は任意)
@@ -13,8 +15,9 @@
     * lowE_zero_iff:f = ∂φ、s ≠ 0 なら、E = 0 ⇔ G = 0 かつ B = 0
     * ymTor_of_eqs:dH = 0、G = 0、B = 0 なら、Ω_{−s} のゲージ場の方程式が成り立つ
 
-  断り:G と B が作用の変分から出ることは形式化していない。計量の方程式は、ディラトンの方程式と
-  組んで R g の項を消した形で書いてある。ディラトンの方程式は使わない。
+  断り:G と B が作用の変分から出ることは形式化していない。計量の変分だけから出る式は
+  G_bd − (1/2) g_bd Φ = 0(Φ はディラトンの方程式の左辺)で、G = 0 はディラトンの方程式 Φ = 0 を使って
+  Φ の項を消した形である。Φ = 0 そのものは E = 0 に含まれず、この段の定理では使わない。
 -/
 import CFT.Unification.TorsionYangMills
 
