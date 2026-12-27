@@ -98,7 +98,7 @@ theorem nv_lapse_reparam : hyp% CFT.Semiclassical.lapse_reparam := by
   have d := fun η => flow_conserves G2_symm h (fun η => U2_dif _) η
   have c : ∀ η, sym e2 G2 U2 (q η) (P η) = 0 := fun η =>
     (is_const_of_deriv_eq_zero (fun η => (d η).differentiableAt) (fun η => (d η).deriv) η 0).trans h0
-  exact ⟨ℝ × ℝ, inferInstance, inferInstance, Fin 2, inferInstance, e2, G2, U2, q, P, h, fun _ => 2, fun η => differentiableAt_const _, fun t => 2 * t,
+  exact ⟨ℝ × ℝ, inferInstance, inferInstance, Fin 2, inferInstance, e2, G2, U2, inferInstance, inferInstance, inferInstance, q, P, h, fun _ => 2, fun η => differentiableAt_const _, fun t => 2 * t,
     fun t => by simpa using (hasDerivAt_id t).const_mul (2 : ℝ), c, 0, trivial⟩
 
 theorem nv_orbit_clock : hyp% CFT.WavePacket.orbit_clock := by
