@@ -4,7 +4,7 @@ import CFT.Quantum.LongNeckHeadline
 /-!
 # IX.14 の定理の仮定をみたす例
 
-円周の取り直しの例は、円でないもの θ = u + sin(u)/2（周期 2π、θ′ = 1 + cos(u)/2）。
+円周の取り直しの例には、円でないものを使う：θ = u + sin(u)/2（周期 2π、θ′ = 1 + cos(u)/2）。
 -/
 
 namespace CFT.NonemptyIX14
