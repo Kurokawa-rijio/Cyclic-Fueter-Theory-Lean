@@ -537,6 +537,7 @@ import CFT.Quantum.MeasureMain
 import CFT.Quantum.MeasurePositive
 import CFT.Quantum.MeasureSupport
 import CFT.Quantum.MeasureSymbol
+import CFT.Quantum.MeasureUnique
 import CFT.Quantum.MeronAction
 import CFT.Quantum.MeronFields
 import CFT.Quantum.MeronHeadline
