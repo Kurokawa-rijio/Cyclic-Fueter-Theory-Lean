@@ -1,20 +1,27 @@
 /-
   VIII.2 の補題の 2 段目:Bergshoeff–de Roo 型の恒等式(任意次元、正規直交枠)
 
-  記号は BismutFrame.lean のとおり。Ω_s = Γ + s H、F^s をその曲率、f_a を任意の 1 階の量として
+  記号は BismutFrame.lean のとおり。Ω_s = Γ + s H、F^s をその曲率、f_a を任意の 1 形式の枠の成分として
     E_bd = Σ_a F^s(a,d)_ab + 2 (∇^s_d f)_b                         (lowE)
     Y_b,kd = Σ_a ∇_a F^{−s}(a,b)_kd − 2 Σ_a f_a F^{−s}(a,b)_kd + s Σ_ax H_abx F^{−s}(a,x)_kd   (ymTor)
   とおく。Y の微分は、形の添字 a, b に Levi-Civita、so(n) の添字 k, d に Ω_{−s} を使う。
 
   定理:
     * bianchi2:任意の接続 Ω の第二 Bianchi 恒等式
-    * ricci_id:∇^s∇^s f の反対称化は曲率を f にかけたもの
+    * ricci_id:∇_k(∇f)_bd − ∇_d(∇f)_bk = −Σ_x F(k,d)_xb f_x
     * ymTor_eq:dH = 0 なら Y_b,kd = ∇_k E_bd − ∇_d E_bk
       (右辺の微分は b に Ω_s、形の添字に Levi-Civita)
-    * ymTor_of_lowE:dH = 0 かつ E = 0 なら Y = 0
+    * ymTor_of_lowE:dH = 0 かつ E = 0 なら Y = 0(逆は主張しない)
 
-  s は任意の有理数、f は勾配でなくてもよい。ヘテロティックの場合は s = 1/2、f = ∂φ で読む。
-  E の対称・反対称部分を計量・H の方程式と結ぶことと、作用との同定は、ここには入っていない。
+  断り:
+    * s は任意の有理数、f は勾配でなくてもよい。s ≠ 0 は H の正規化のとり方にあたる。
+      E の反対称部分を H の方程式と読めるのは f が勾配のとき(TorsionLowOrder.lean)
+    * ヘテロティックでは、α′ の最低次(dH = 0)で s = 1/2、f = ∂φ として読む。
+      ディラトンの方程式は E = 0 に含まれない
+    * Y を作用の A についての変分と読むには、A を独立な変数とみて、作用の F² の係数と
+      H の Chern–Simons 項の係数の比を決め、B の方程式を使う必要がある。その変分は形式化していない
+    * 「Bergshoeff–de Roo 型」は、補題の核になる恒等式という意味。
+      作用を Ω_{−s} で変分する部分と、α′ の次数の議論は入っていない
 -/
 import CFT.Unification.BismutFrame
 import Mathlib.Data.Matrix.Basic

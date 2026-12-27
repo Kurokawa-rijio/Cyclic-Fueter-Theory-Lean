@@ -1363,6 +1363,7 @@ import CFT.Unification.StandardEmbeddingEOM
 import CFT.Unification.StringAttractorDilaton
 import CFT.Unification.SymmetricUtiyamaInvariant
 import CFT.Unification.THooftTensor
+import CFT.Unification.TorsionLowOrder
 import CFT.Unification.TorsionYangMills
 import CFT.Unification.TwistZeroModeAssembly
 import CFT.Unification.UnificationConsistencyChecks
