@@ -158,13 +158,12 @@ theorem neck_meets_all :
     (sin 0 = 0 ∧ cos 0 * cosh 0 = 1 ∧ cos 0 * sinh 0 = 0) ∧
     (1 < cos 0 * cosh 1 ∧ 0 < cos 0 * sinh 1) ∧ (1 < cos 0 * cosh (-1) ∧ cos 0 * sinh (-1) < 0) ∧
     (|cos 1 * cosh 0| < 1 ∧ 0 < sin 1) ∧ (|cos (-1) * cosh 0| < 1 ∧ sin (-1) < 0) := by
-  have s1 : 0 < sinh 1 := Real.sinh_pos_iff.mpr one_pos
-  have c1 : 1 < cosh 1 := Real.one_lt_cosh.mpr one_ne_zero
   have p := Real.two_le_pi
   have t1 : 0 < sin 1 := Real.sin_pos_of_pos_of_lt_pi one_pos (by linarith)
   have a : |cos 1| < 1 := by
     have := Real.sin_sq_add_cos_sq 1
-    exact abs_lt_one_iff_mul_self_lt_one.mpr (by nlinarith)
-  refine ⟨by simp, ⟨by simpa using c1, by simpa using s1⟩, ⟨by simpa using c1, by simpa using s1⟩, ⟨by simpa using a, t1⟩, ⟨by simpa using a, by simpa using t1⟩⟩
+    have t2 : 0 < sin 1 ^ 2 := pow_pos t1 2
+    exact (sq_lt_one_iff_abs_lt_one _).mp (by linarith)
+  refine ⟨by simp, ⟨by simp, by simp⟩, ⟨by simp, by simp⟩, ⟨by simpa using a, t1⟩, ⟨by simpa using a, by simpa using t1⟩⟩
 
 end CFT.NeckBH

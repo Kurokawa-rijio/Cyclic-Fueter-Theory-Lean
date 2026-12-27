@@ -9,7 +9,7 @@
   3. 4 次元の極限に近いブラックホール（r₊ = ℓ + δ）の S − πℓ²/G と M − ℓ/G の主要項は 4π²CT、2π²CT²、C = ℓ³/G。
      首の極限の円板での境界の値 φ_b ε → 2ℓ³ = φ_r から出る C = φ_r/(2G) と同じ。
   4. 首の半分の長さ L = ∫_{u_c}^{π/2} ℓ du/sin u なら sin u_c = 1/cosh(L/ℓ)。円板の半径 L/ℓ では ε = β/(2π sinh(L/ℓ)) で、L → ∞ なら ε → 0。
-  5. Z(β) = e^{S₀}Z_s(C, β)。Z_s は、古典の Schwarzian の H = (p² + e^x)/(2C) を量子化した分配関数（IX.29）。
+  5. Z(β) = e^{S₀}Z_s(C, β)。Z_s は、古典の Schwarzian の H = (p² + e^x)/(2C) を量子化した分配関数（IX.29、`CFT.SchwEigen.Zs`）。
      log Z = S₀ + (3/2)log C − (3/2)log β + 2π²C/β + 定数、E(β) = −∂_β log Z = 3/(2β) + 2π²C/β²、
      S(T) = S₀ + 4π²CT + (3/2)log T + 定数、T S′(T) = 3/2 + 4π²CT > 0。ħ log Z_s(C/ħ, β) → 2π²C/β（ħ → 0⁺）で、2 の円の値と同じ。
   「対称な dilaton = 永遠のブラックホール」は `NeckEternal`（`neck_embed`・`neck_cover`・`regions`）と `rn_neck_limit`。
