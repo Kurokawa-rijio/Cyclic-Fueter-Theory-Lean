@@ -106,7 +106,7 @@ theorem scalR_disk {x : Fin 2 → ℝ} (hx : sinh (x 1) ≠ 0) : scalR dg dgi x 
   generalize cosh (x 1) = C at cs ⊢
   generalize sinh (x 1) = S at hx cs ⊢
   field_simp
-  linear_combination (-2 * S ^ 2) * cs
+  linear_combination (-S ^ 7) * cs
 
 /-- 共変の 2 階微分 ∇_a∇_bφ（定義） -/
 noncomputable def hess (g gi : (Fin 2 → ℝ) → Fin 2 → Fin 2 → ℝ) (φ : (Fin 2 → ℝ) → ℝ) (x : Fin 2 → ℝ) (a b : Fin 2) : ℝ :=
