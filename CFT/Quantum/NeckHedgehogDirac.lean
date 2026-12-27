@@ -455,6 +455,7 @@ theorem cart_dirac {a P W : ℝ → ℝ} {a1 l : ℝ} {η : ℝ} {x : Fin 3 → 
   have cfe : (cf r P x)⁻¹ = s * A / l := by
     show (l / A / s)⁻¹ = s * A / l
     field_simp
+    ring
   -- 一つの成分
   have comp : ∀ (d : Fin 3 → V2) (u : V2), A ^ (-(5 / 2) : ℝ) • ((cf r P x)⁻¹ • (∑ b, gL b (A ^ (3 / 2 : ℝ) • d b
         + (3 / 2 * A ^ (3 / 2 - 1 : ℝ) * (l / A / s * a1)) • (x b / s) • u) + ∑ b, gL b (isoR (hedge (W (P s)) x b) (A ^ (3 / 2 : ℝ) • u)))
@@ -464,13 +465,13 @@ theorem cart_dirac {a P W : ℝ → ℝ} {a1 l : ℝ} {η : ℝ} {x : Fin 3 → 
     have s1 : ∑ b, gL b (A ^ (3 / 2 : ℝ) • d b + (3 / 2 * A ^ (3 / 2 - 1 : ℝ) * (l / A / s * a1)) • (x b / s) • u)
         = A ^ (3 / 2 : ℝ) • ∑ b, gL b (d b) + (3 / 2 * A ^ (3 / 2 - 1 : ℝ) * (l / A / s * a1)) • ∑ b, (x b / s) • gL b u := by
       rw [Finset.smul_sum, Finset.smul_sum, ← Finset.sum_add_distrib]
-      exact Finset.sum_congr rfl fun b _ => by rw [map_add, map_smul, map_smul, map_smul]
+      exact Finset.sum_congr rfl fun b _ => by rw [_root_.map_add, LinearMap.map_smul, LinearMap.map_smul, LinearMap.map_smul]
     have s2 : ∑ b, gL b (isoR (hedge (W (P s)) x b) (A ^ (3 / 2 : ℝ) • u)) = A ^ (3 / 2 : ℝ) • ∑ b, gL b (isoR (hedge (W (P s)) x b) u) := by
       rw [Finset.smul_sum]
-      exact Finset.sum_congr rfl fun b _ => by rw [i1, map_smul]
+      exact Finset.sum_congr rfl fun b _ => by rw [i1, LinearMap.map_smul]
     have s3 : ∑ b, (x b / s) • gL b (A ^ (3 / 2 : ℝ) • u) = A ^ (3 / 2 : ℝ) • ∑ b, (x b / s) • gL b u := by
       rw [Finset.smul_sum]
-      exact Finset.sum_congr rfl fun b _ => by rw [map_smul, smul_comm]
+      exact Finset.sum_congr rfl fun b _ => by rw [LinearMap.map_smul, smul_comm]
     have s4 : ∑ b, gL b (d b + isoR (hedge (W (P s)) x b) u) = ∑ b, gL b (d b) + ∑ b, gL b (isoR (hedge (W (P s)) x b) u) := by
       rw [← Finset.sum_add_distrib]
       exact Finset.sum_congr rfl fun b _ => map_add _ _ _
@@ -684,8 +685,8 @@ theorem corr_core {l A h s : ℝ} (hl : 0 < l) (hA : 0 < A) (hs : 0 < s) (w : �
       _ = _ := by rw [hZ]; simp only [Matrix.mul_assoc]
   have T1 : -s3 * (A⁻¹ • (gV θ φ * (∑ b, ((s * A / l) • Xss θ φ) b • d b) * (gV θ φ)ᵀ) + h • (gV θ φ * χ * (gV θ φ)ᵀ))
       = (s / l) • (gV θ φ * (ns (Xss θ φ) * ∑ b, Xss θ φ b • D b) * (gV θ φ)ᵀ) + h • (gV θ φ * (ns (Xss θ φ) * χ) * (gV θ φ)ᵀ) := by
-    rw [er, Matrix.mul_add, Matrix.mul_smul, Matrix.mul_smul, mv _ q1, mv _ q1, Matrix.mul_smul, Matrix.mul_smul, Matrix.smul_mul, smul_smul,
-      show A⁻¹ * (s * A / l) = s / l by field_simp; ring]
+    rw [er, Matrix.mul_smul, Matrix.smul_mul, smul_smul, show A⁻¹ * (s * A / l) = s / l by field_simp; ring, Matrix.mul_add, Matrix.mul_smul,
+      Matrix.mul_smul, mv _ q1, mv _ q1]
   have T2 : -s1 * (l⁻¹ • (gVt θ φ * χ * (gV θ φ)ᵀ + gV θ φ * (∑ b, Xst s θ φ b • d b) * (gV θ φ)ᵀ + gV θ φ * χ * (gVt θ φ)ᵀ)
           + (cos θ / (l * sin θ) / 2) • (gV θ φ * χ * (gV θ φ)ᵀ) + gV θ φ * χ * (gV θ φ)ᵀ * (l⁻¹ • Bt w)ᵀ)
       = (s / l) • (gV θ φ * (ns (nt θ φ) * ∑ b, nt θ φ b • D b) * (gV θ φ)ᵀ)
@@ -865,7 +866,6 @@ theorem neck_radial {l ρ : ℝ} (hl : 0 < l) (hρ : ρ ∈ Set.Ioo 0 π) :
     have e : 1 + (sin (ρ / 2) / cos (ρ / 2)) ^ 2 = 1 / cos (ρ / 2) ^ 2 := by
       rw [div_pow]
       field_simp
-      linarith
     rw [e]
     field_simp
     ring
