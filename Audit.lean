@@ -1247,6 +1247,7 @@ import CFT.Unification.ConvexWzwDensityBridges
 import CFT.Unification.CubicInvariant
 import CFT.Unification.DiagonalFifty
 import CFT.Unification.DomainWallZeroModes
+import CFT.Unification.DumbbellMetric
 import CFT.Unification.DumbbellSpinConnection
 import CFT.Unification.DyonHiggsQuantizationAssembly
 import CFT.Unification.EYMInitialData
@@ -18190,6 +18191,21 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Chirality.helicity_chern
 #print axioms CFT.Chirality.chiral_protected
 #print axioms CFT.Chirality.conjugate_branch
+#print axioms CFT.BdR.capFrame_e
+#print axioms CFT.BdR.neckFrame_e
+#print axioms CFT.BdR.fderiv_dir
+#print axioms CFT.BdR.hasFDerivAt_sq
+#print axioms CFT.BdR.capR_pos
+#print axioms CFT.BdR.capR_sq
+#print axioms CFT.BdR.neckR_pos
+#print axioms CFT.BdR.neckR_sq
+#print axioms CFT.BdR.capR_deriv
+#print axioms CFT.BdR.neckR_deriv
+#print axioms CFT.BdR.capU_mul_r
+#print axioms CFT.BdR.cap_coords
+#print axioms CFT.BdR.cap_metric
+#print axioms CFT.BdR.neck_coords
+#print axioms CFT.BdR.neck_metric
 #print axioms CFT.BdR.lap_const_mul
 #print axioms CFT.BdR.D_rsq
 #print axioms CFT.BdR.lap_inv_rsq

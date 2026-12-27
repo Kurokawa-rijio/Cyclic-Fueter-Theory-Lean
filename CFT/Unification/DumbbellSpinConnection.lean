@@ -4,15 +4,19 @@
   ℝ⁴ の開集合の上の実数値 C^∞ 関数の環(SmoothOnOpenSet.lean の SmOn)と、実際の偏微分を使う。
     帽子:g = U² δ、U = (ℓ/2)(1 + 1/r²)、r² = x₀² + x₁² + x₂² + x₃²、定義域は r ≠ 0
     首  :g = U² δ、U = ℓ/ρ、ρ² = x₁² + x₂² + x₃²、定義域は ρ ≠ 0
-  r = e^σ とおけば帽子は ℓ²cosh²σ(dσ² + dΩ₃²)、首は (ℓ²/ρ²)(dx₀² + dρ²) + ℓ²dΩ₂²(H² × S²)である。
-  この座標の読みかえは、このファイルでは証明していない。
+  計量は「枠 e_a = U⁻¹∂_a を正規直交とみなす」という形で入っている。球座標の形
+    帽子:ℓ²cosh²σ(dσ² + dΩ₃²)(r = e^σ)、首:(ℓ²/ρ²)(dx₀² + dρ²) + ℓ²dΩ₂²(H² × S²)
+  との一致は DumbbellMetric.lean で示す。
 
   定理:
     * cap_yangMills, neck_yangMills:スピン接続の曲率 F は Σ_a ∇_aF(a,b)_kd = 0 をみたす
-    * cap_ricci_ne, neck_ricci_ne:Ricci テンソルは 0 でない(したがって曲率も 0 でない)
+    * cap_ricci_ne, neck_ricci_ne:Ricci テンソルは関数として 0 でない(ある点で 0 でない)
 
-  断り:Ricci テンソルが 0 でないので、帽子と首は H = 0、φ = 一定 の低次の計量の方程式をみたさない。
-  ここで示すのは、スピン接続のゲージ場の方程式だけである。帽子と首の接合面は扱わない(それぞれの領域の中だけ)。
+  断り:
+    * Ricci テンソルが 0 でないので、曲率も 0 でなく、H = 0、φ = 一定 の低次の計量の方程式 R_bd = 0 は
+      みたされない(この推論は言葉で述べたもの)。ここで示すのは、スピン接続のゲージ場の方程式だけである
+    * 定義域は r ≠ 0、ρ ≠ 0 の全体で、ダンベルで実際に使う範囲より広い
+    * 帽子と首の接合面は扱わない(それぞれの領域の中だけ)
 -/
 import CFT.Unification.ConformalFlatYangMills
 import CFT.Foundations.SmoothOnOpenSet
@@ -119,7 +123,7 @@ theorem cap_ricci_offdiag {U c T : R} (hc : ∀ a, P.D a c = 0)
   rw [P.cf_ricci hUV (by simp), P.harm_inv hUV hU, h3]
   simp only [dl, if_neg hbd]; ring
 
-/-- 首の Ricci テンソルの非対角成分(b, d は x₁, x₂, x₃ の相異なる二つ)。V = c ρ -/
+/-- 首の Ricci テンソルの (1,2) 成分。V = c ρ -/
 theorem neck_ricci_offdiag {U c S Y : R} (hc : ∀ a, P.D a c = 0)
     (hS : S * S = X 1 * X 1 + X 2 * X 2 + X 3 * X 3) (hSY : S * Y = 1)
     (hUV : U * (c * S) = 1) (hU : P.lap U = 0) :
@@ -356,7 +360,7 @@ theorem neck_ricci_ne {l : ℝ} (hl : l ≠ 0) : (neckFrame hl).ricT (neckFrame 
     (c := constOn l⁻¹) (fun a => pdOn_constOn neckDom_open a _)
     (sqrtOn_mul_self rhosq rhosq_pos) (mul_invOn rho rho_ne) (neckU_mul_neckV hl) (neckU_harmonic l)
   have h2 := h1.symm.trans h
-  -- 両辺に ℓ²ρ²/2 をかけて x₁x₂ = 0 を出す
+  -- 両辺に −ℓ²ρ² をかけて 2x₁x₂ = 0 を出す
   have k1 := constOn_inv_mul (Ω := neckDom) hl
   have k2 := mul_invOn rho rho_ne
   have h3 : 2 * (coordOn neckDom 1 * coordOn neckDom 2) = 0 := by
