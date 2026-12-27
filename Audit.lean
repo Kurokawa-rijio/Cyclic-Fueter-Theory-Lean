@@ -9236,7 +9236,9 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.GroundLevel.of_cert
 #print axioms CFT.GroundLevel.no_low
 #print axioms CFT.GroundLevel.ground_level
+#print axioms CFT.GroundLevel.ground_level_complex
 #print axioms CFT.GroundLevel.ground_level_nonempty
+#print axioms CFT.GroundLevel.ground_level_complex_nonempty
 #print axioms CFT.GroundLevel.xii8_ground
 #print axioms CFT.GroundLevel.xii8_ground_nonempty
 #print axioms CFT.H1.h1_cpow_ofReal_sq

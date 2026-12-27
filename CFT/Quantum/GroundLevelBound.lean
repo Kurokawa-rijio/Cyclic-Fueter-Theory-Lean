@@ -1,5 +1,6 @@
 /-
-  XII.8（n = 0）：H_K = p²/(4K) + K(1 − f²)² の L² の固有値は、どの K > 0 でも ½ より大きい（`ground_level`）。
+  XII.8（n = 0）：H_K = p²/(4K) + K(1 − f²)² の、2 回微分可能な L² の固有関数の固有値は、どの K > 0 でも ½ より大きい
+  （実数値は `ground_level`、複素数値は `ground_level_complex`）。
   したがって n = 0 の準位 ½ は、どの結合定数でも H_K の準位と一致しない（`xii8_ground`）。
 
   a = 1/(2K) の全体 a > 0 を、比較の関数 G（`CFT.GroundBarrier.no_low_level`）7 個で覆う：
@@ -236,7 +237,7 @@ theorem no_low {K E : ℝ} (hK : 0 < K) (hE : E ≤ 1 / 2) {v w : ℝ → ℝ} (
   · exact of_cert (by norm_num) (by norm_num) (by unfold Gq; norm_num) cert5_lo cert5_hi (by norm_num) (by norm_num) hK ha h4 h3 hE hs hi
   exact of_cert (by norm_num) (by norm_num) (by unfold Gq; norm_num) cert6_lo cert6_hi (by norm_num) (by norm_num) hK ha a0.le h4 hE hs hi
 
-/-- XII.8（定理・重）：どの K > 0 でも、H_K = p²/(4K) + K(1 − f²)² の L² の固有関数（0 でない解、偶関数でなくてもよい）の固有値は ½ より大きい。
+/-- XII.8（定理・重）：どの K > 0 でも、H_K = p²/(4K) + K(1 − f²)² の、実数値で 2 回微分可能な L² の固有関数（0 でない解、偶関数でなくてもよい）の固有値は ½ より大きい。
     遠方での減衰は L² であることだけを仮定する -/
 theorem ground_level {K E : ℝ} (hK : 0 < K) {ψ ψ1 ψ2 : ℝ → ℝ} (h1 : ∀ f, HasDerivAt ψ (ψ1 f) f) (h2 : ∀ f, HasDerivAt ψ1 (ψ2 f) f)
     (hL : Memℒp ψ 2 (volume : Measure ℝ)) (hne : ∃ f, ψ f ≠ 0)
@@ -251,13 +252,39 @@ theorem ground_level {K E : ℝ} (hK : 0 < K) {ψ ψ1 ψ2 : ℝ → ℝ} (h1 : �
   · refine hL.integrable_sq.congr (Eventually.of_forall fun x => ?_)
     exact sq (ψ x)
 
+/-- XII.8（定理・重）：複素数値の固有関数でも、固有値 E は ½ より大きい（実部と虚部に分ける） -/
+theorem ground_level_complex {K E : ℝ} (hK : 0 < K) {ψ ψ1 ψ2 : ℝ → ℂ} (h1 : ∀ f, HasDerivAt ψ (ψ1 f) f) (h2 : ∀ f, HasDerivAt ψ1 (ψ2 f) f)
+    (hL : Memℒp ψ 2 (volume : Measure ℝ)) (hne : ∃ f, ψ f ≠ 0)
+    (he : ∀ f, -(ψ2 f) / ((4 * K : ℝ) : ℂ) + ((K * (1 - f ^ 2) ^ 2 : ℝ) : ℂ) * ψ f = (E : ℂ) * ψ f) : 1 / 2 < E := by
+  have dr : ∀ {g : ℝ → ℂ} {d : ℂ} {x : ℝ}, HasDerivAt g d x → HasDerivAt (fun t => (g t).re) d.re x := fun h =>
+    Complex.reCLM.hasFDerivAt.comp_hasDerivAt _ h
+  have di : ∀ {g : ℝ → ℂ} {d : ℂ} {x : ℝ}, HasDerivAt g d x → HasDerivAt (fun t => (g t).im) d.im x := fun h =>
+    Complex.imCLM.hasFDerivAt.comp_hasDerivAt _ h
+  obtain ⟨f, hf⟩ := hne
+  by_cases hr : (ψ f).re = 0
+  · refine ground_level hK (fun x => di (h1 x)) (fun x => di (h2 x)) hL.im ⟨f, fun hi => hf (Complex.ext hr hi)⟩ fun x => ?_
+    have := congrArg Complex.im (he x)
+    rw [Complex.add_im, Complex.div_ofReal_im, Complex.im_ofReal_mul, Complex.im_ofReal_mul, Complex.neg_im] at this
+    exact this
+  · refine ground_level hK (fun x => dr (h1 x)) (fun x => dr (h2 x)) hL.re ⟨f, hr⟩ fun x => ?_
+    have := congrArg Complex.re (he x)
+    rw [Complex.add_re, Complex.div_ofReal_re, Complex.re_ofReal_mul, Complex.re_ofReal_mul, Complex.neg_re] at this
+    exact this
+
 /-- 仮定をみたす例：n = 1 の一致する準位 -/
 theorem ground_level_nonempty : hyp% ground_level := by
   obtain ⟨K, hK, -, ψ, ψ1, ψ2, h1, h2, -, hp, -, hL, he⟩ := CFT.FiniteCoupling.finite_coupling_coincidence 1 le_rfl
   exact ⟨K, _, hK, ψ, ψ1, ψ2, h1, h2, hL, ⟨0, (hp 0).ne'⟩, he, trivial⟩
 
+/-- 仮定をみたす例：n = 1 の一致する準位を複素数値とみたもの -/
+theorem ground_level_complex_nonempty : hyp% ground_level_complex := by
+  obtain ⟨K, hK, -, ψ, ψ1, ψ2, h1, h2, -, hp, -, hL, he⟩ := CFT.FiniteCoupling.finite_coupling_coincidence 1 le_rfl
+  refine ⟨K, ((1 : ℕ) : ℝ) + 1 / 2, hK, fun f => (ψ f : ℂ), fun f => (ψ1 f : ℂ), fun f => (ψ2 f : ℂ), fun f => (h1 f).ofReal_comp,
+    fun f => (h2 f).ofReal_comp, hL.ofReal, ⟨0, Complex.ofReal_ne_zero.2 (hp 0).ne'⟩, fun f => ?_, trivial⟩
+  rw [← Complex.ofReal_neg, ← Complex.ofReal_div, ← Complex.ofReal_mul, ← Complex.ofReal_add, ← Complex.ofReal_mul, he f]
+
 /-- 見出し XII.8 の n = 0 の部分（組立て定理・重）：
-    (1) n = 0：どの結合定数 g > 0 でも、K = 3π²/g² のハミルトニアン（ħ = 1）の L² の固有値は 0 + ½ と一致しない（いつも大きい）
+    (1) n = 0：どの結合定数 g > 0 でも、K = 3π²/g² のハミルトニアン（ħ = 1）の L² の固有値（固有関数は実数値で 2 回微分可能）は 0 + ½ と一致しない（いつも大きい）
     (2) n ≥ 1：一致する結合定数がある（`finite_coupling_coincidence`）。
     したがって、n + ½ が H_K のある K > 0 での L² の固有値になるのは、n ≥ 1 のとき、かつそのときに限る -/
 theorem xii8_ground :
@@ -287,4 +314,3 @@ theorem xii8_ground_nonempty : hyp% xii8_ground := by
   exact ⟨⟨g, hg, _, ψ, ψ1, ψ2, h1, h2, hL, ⟨0, (hp 0).ne'⟩, he, trivial⟩, ⟨0, trivial⟩⟩
 
 end CFT.GroundLevel
-
