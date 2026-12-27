@@ -34,6 +34,15 @@ theorem cont_ww (h : Continuous σ) (h1 : Continuous σ1) :
   have b : Continuous fun p : (ℝ × ℝ) × ℝ => p.1.1 ^ 2 * σ1 p.2 ^ 2 := by fun_prop
   exact (continuous_const.sub (b.mul (a.pow 2))).sqrt
 
+theorem cont_ww_u (h : Continuous σ) (h1 : Continuous σ1) (ε c : ℝ) : Continuous fun u => ww ε (fun t => σ t + c) σ1 u := by
+  have ip : Continuous fun u : ℝ => (((ε, c), u) : (ℝ × ℝ) × ℝ) := by fun_prop
+  exact (cont_ww h h1).comp ip
+
+theorem cont_integrand (h : Continuous σ) (h1 : Continuous σ1) (ε c : ℝ) :
+    Continuous fun u => rexp (σ u + c) * ww ε (fun t => σ t + c) σ1 u := by
+  have a : Continuous fun u => rexp (σ u + c) := Real.continuous_exp.comp (h.add continuous_const)
+  exact a.mul (cont_ww_u h h1 ε c)
+
 /-- 角度の進み（定義） -/
 noncomputable def adv (σ σ1 : ℝ → ℝ) (v : ℝ) (p : ℝ × ℝ) : ℝ := ∫ u in (0 : ℝ)..v, rexp (σ u + p.2) * ww p.1 (fun t => σ t + p.2) σ1 u
 
@@ -88,8 +97,7 @@ theorem closing {β ε M : ℝ} (hβ : 0 < β) (h : Continuous σ) (h1 : Continu
     rw [this, ← Real.exp_add, hC, neg_add_cancel, Real.exp_zero]
   have cp : Continuous fun c : ℝ => ((ε, c) : ℝ × ℝ) := by fun_prop
   have cf : Continuous fun c => adv σ σ1 β (ε, c) := (cont_adv h h1 β).comp cp
-  have ci : ∀ c : ℝ, Continuous fun u => rexp (σ u + c) * ww ε (fun t => σ t + c) σ1 u := fun c =>
-    (Real.continuous_exp.comp (h.add continuous_const)).mul ((cont_ww h h1).comp (by fun_prop : Continuous fun u : ℝ => (((ε, c), u) : (ℝ × ℝ) × ℝ)))
+  have ci := cont_integrand h h1 ε
   have ce : Continuous fun u => rexp (σ u) := Real.continuous_exp.comp h
   have lo : adv σ σ1 β (ε, 0) ≤ 2 * π := by
     rw [← hn]
@@ -201,8 +209,7 @@ theorem theta_limit (h0 : Continuous σ) (h1 : Continuous σ1) (hθ : ∀ t, Has
   have b := a.add_const (θ 0)
   rw [sub_add_cancel] at b
   refine b.congr fun ε => ?_
-  have ci : Continuous fun s => rexp (σ s + c ε) * ww ε (fun t => σ t + c ε) σ1 s :=
-    (Real.continuous_exp.comp (h0.add continuous_const)).mul ((cont_ww h0 h1).comp (by fun_prop : Continuous fun s : ℝ => (((ε, c ε), s) : (ℝ × ℝ) × ℝ)))
+  have ci := cont_integrand h0 h1 ε (c ε)
   have i := intervalIntegral.integral_eq_sub_of_hasDerivAt (a := 0) (b := u) (fun t _ => hT ε t) (ci.intervalIntegrable _ _)
   show adv σ σ1 u (ε, c ε) + θ 0 = TT ε u
   unfold adv

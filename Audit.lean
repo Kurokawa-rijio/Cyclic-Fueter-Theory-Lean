@@ -13234,6 +13234,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SchwDisk.Kd_sub_one
 #print axioms CFT.SchwDisk.cont_qqinv
 #print axioms CFT.SchwDisk.cont_ww
+#print axioms CFT.SchwDisk.cont_ww_u
+#print axioms CFT.SchwDisk.cont_integrand
 #print axioms CFT.SchwDisk.cont_adv
 #print axioms CFT.SchwDisk.ww_zero
 #print axioms CFT.SchwDisk.qq_zero
