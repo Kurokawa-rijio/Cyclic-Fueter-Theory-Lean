@@ -2,9 +2,10 @@
   X.10（5）：2 次の調和関数の回転と、対称トレースレス行列の共役 S ↦ RSRᵀ の対応。
 
   ℝᴺ の回転 R（RRᵀ = 1）は、関数に (R·f)(x) = f(Rᵀx) = f(R⁻¹x) で働く（`rot`）。f = ⟨x, Sx⟩ なら R·f = ⟨x, RSRᵀx⟩（`rot_quad`）。
-  * S は f からただ一つに決まる（`ellipsoid_harm_unique`）ので、2 次の調和関数の空間と対称トレースレス行列の空間は、O(10) の作用ごと同じ
+  * S は f からただ一つに決まる（`ellipsoid_harm_unique`）ので、2 次の調和関数の空間と対称トレースレス行列の空間は、
+    O(10) の作用ごと同じ（逆向き S ↦ f は `ellipsoid_harm`、作用であることは `rot_mul`）
   * 無限小の形：R(0) = 1 の直交行列の曲線の微分 M は反対称で、R(t)·f の微分は ⟨x, (MS − SM)x⟩（`rot_deriv`）。
-    これが X.10 で 54 への so(10) の作用としたもの。反対称な M はすべて R(t) = exp(tM) で現れる（`skew_curve`）
+    これが X.10 で 54 への so(10) の作用としたもの。反対称な M はすべて現れる（`skew_curve`、証明では R(t) = exp(tM) をとる）
 -/
 import CFT.Unification.XTenHeadline
 import CFT.Foundations.HypothesisType
@@ -23,7 +24,7 @@ noncomputable def mv (R : Matrix (Fin N) (Fin N) ℝ) (x : V N) : V N := (WithLp
 /-- 回転の関数への作用 (R·f)(x) = f(Rᵀx)（定義） -/
 noncomputable def rot (R : Matrix (Fin N) (Fin N) ℝ) (f : V N → ℝ) (x : V N) : ℝ := f (mv Rᵀ x)
 
-theorem quad_dot (S : Matrix (Fin N) (Fin N) ℝ) (x : V N) : quad S x = (x : Fin N → ℝ) ⬝ᵥ S *ᵥ x := by
+theorem quad_mulVec (S : Matrix (Fin N) (Fin N) ℝ) (x : V N) : quad S x = (x : Fin N → ℝ) ⬝ᵥ S *ᵥ x := by
   unfold quad
   show _ = ∑ i, x i * ∑ j, S i j * x j
   refine sum_congr rfl fun i _ => ?_
@@ -34,7 +35,7 @@ theorem quad_dot (S : Matrix (Fin N) (Fin N) ℝ) (x : V N) : quad S x = (x : Fi
 theorem rot_quad (R S : Matrix (Fin N) (Fin N) ℝ) : rot R (quad S) = quad (R * S * Rᵀ) := by
   funext x
   show quad S (mv Rᵀ x) = _
-  rw [quad_dot, quad_dot]
+  rw [quad_mulVec, quad_mulVec]
   show (Rᵀ *ᵥ (x : Fin N → ℝ)) ⬝ᵥ S *ᵥ (Rᵀ *ᵥ (x : Fin N → ℝ)) = _
   rw [← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, Matrix.dotProduct_mulVec (x : Fin N → ℝ) R, Matrix.mulVec_transpose]
 
@@ -54,7 +55,7 @@ theorem rot_mul (R R' : Matrix (Fin N) (Fin N) ℝ) (f : V N → ℝ) : rot (R *
     rw [Matrix.transpose_one, Matrix.one_mulVec]
     rfl
 
-/-- 補題（中）：直交行列は内積を保つ（球面を球面に移す） -/
+/-- 補題（中）：直交行列は内積を保つ -/
 theorem mv_ip {R : Matrix (Fin N) (Fin N) ℝ} (hR : R * Rᵀ = 1) (x y : V N) : ip (mv Rᵀ x) (mv Rᵀ y) = ip x y := by
   have e : ∀ a b : V N, ip a b = (a : Fin N → ℝ) ⬝ᵥ (b : Fin N → ℝ) := fun a b => ip_eq a b
   rw [e, e]
@@ -162,13 +163,13 @@ theorem ellipsoid_harm_unique (f : V 10 → ℝ) : Harm 2 f ↔ ∃! S, S ∈ sy
 
 /-- X.10（組立て定理・重）：2 次の調和関数の回転と S ↦ RSRᵀ の対応。
     (1) 2 次の調和関数 f と S ∈ 54 は、f = ⟨x, Sx⟩ で一対一
-    (2) O(10) の元 R の回転 (R·f)(x) = f(Rᵀx) は、S ↦ RSRᵀ にあたる。RSRᵀ は再び 54 に入る
+    (2) O(10) の元 R の回転 (R·f)(x) = f(Rᵀx) は、S ↦ RSRᵀ にあたる。RSRᵀ は再び 54 に入り、どの S ∈ 54 も調和関数を与える
     (3) 無限小の形：直交行列の曲線 R(t)（R(0) = 1、微分 M）について、M は反対称、R(t)·f の微分は MS − SM にあたる
     (4) 反対称な M は、すべて (3) の形で現れる -/
 theorem x10_rotation :
     (∀ f : V 10 → ℝ, Harm 2 f ↔ ∃! S, S ∈ symmTracelessSubmodule (Fin 4 ⊕ Fin 6) ∧ f = quad (up S)) ∧
     (∀ R : Matrix (Fin 4 ⊕ Fin 6) (Fin 4 ⊕ Fin 6) ℝ, R * Rᵀ = 1 → ∀ S ∈ symmTracelessSubmodule (Fin 4 ⊕ Fin 6),
-      R * S * Rᵀ ∈ symmTracelessSubmodule (Fin 4 ⊕ Fin 6) ∧ rot (up R) (quad (up S)) = quad (up (R * S * Rᵀ))) ∧
+      Harm 2 (quad (up S)) ∧ R * S * Rᵀ ∈ symmTracelessSubmodule (Fin 4 ⊕ Fin 6) ∧ rot (up R) (quad (up S)) = quad (up (R * S * Rᵀ))) ∧
     (∀ (R : ℝ → Matrix (Fin 4 ⊕ Fin 6) (Fin 4 ⊕ Fin 6) ℝ) (M : Matrix (Fin 4 ⊕ Fin 6) (Fin 4 ⊕ Fin 6) ℝ), R 0 = 1 →
       (∀ t, R t * (R t)ᵀ = 1) → (∀ i j, HasDerivAt (fun t => R t i j) (M i j) 0) → Mᵀ = -M ∧
         ∀ S x, HasDerivAt (fun t => rot (up (R t)) (quad (up S)) x) (quad (up (M * S - S * M)) x) 0) ∧
@@ -176,7 +177,7 @@ theorem x10_rotation :
       (∀ t, R t * (R t)ᵀ = 1) ∧ ∀ i j, HasDerivAt (fun t => R t i j) (M i j) 0) := by
   have o : up 1 = 1 := Matrix.submatrix_one_equiv _
   have tr : ∀ A, (up A)ᵀ = up Aᵀ := fun A => rfl
-  refine ⟨ellipsoid_harm_unique, fun R hR S hS => ⟨⟨?_, ?_⟩, ?_⟩, fun R M h1 h2 h3 => ?_, fun M hM => ?_⟩
+  refine ⟨ellipsoid_harm_unique, fun R hR S hS => ⟨(ellipsoid_harm _).2 ⟨S, hS, rfl⟩, ⟨?_, ?_⟩, ?_⟩, fun R M h1 h2 h3 => ?_, fun M hM => ?_⟩
   · rw [Matrix.transpose_mul, Matrix.transpose_mul, Matrix.transpose_transpose, hS.1, Matrix.mul_assoc]
   · rw [Matrix.trace_mul_comm, ← Matrix.mul_assoc, Matrix.mul_eq_one_comm.1 hR, Matrix.one_mul]
     exact hS.2
