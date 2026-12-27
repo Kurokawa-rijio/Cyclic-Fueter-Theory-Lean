@@ -32,7 +32,7 @@ theorem cσ2 : Continuous fun t => (-cos t / 2 * (1 + cos t / 2) - -sin t / 2 * 
   refine Continuous.div (by fun_prop) (by fun_prop) fun t => pow_ne_zero 2 (pos t).ne'
 
 theorem exHeadline : hyp% CFT.LongNeck.ix14_headline := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · exact ⟨1, 1, one_pos, one_pos, 1, 1, 1, trivial⟩
   · exact ⟨1, 1, one_pos, one_pos, 2 * π, 1, _, _, _, _, two_pi_pos, dσ, dσ1, cσ2, dθ, wθ, trivial⟩
   · exact ⟨1, 1, one_pos, one_pos, 1, 1, one_pos, fun _ => 1, trivial⟩
@@ -40,7 +40,6 @@ theorem exHeadline : hyp% CFT.LongNeck.ix14_headline := by
   · exact ⟨1, 1, one_pos, one_pos, 1, one_pos, trivial⟩
   · refine ⟨1, 1, one_pos, one_pos, 1, _, one_pos, ?_, rfl, trivial⟩
     linarith [Real.two_le_pi]
-  · exact ⟨1, 1, one_pos, one_pos, 1, one_pos, trivial⟩
   · exact ⟨1, 1, one_pos, one_pos, 1, 1, 1, one_pos, one_pos, trivial⟩
 
 theorem exEmbed : hyp% CFT.NeckBH.neck_embed :=
