@@ -2,7 +2,7 @@
 
 `scripts/GenerateProofIndex.py` が生成する。手で書き換えない。見出しの全文・限定は `docs/CLAIM_STATUS_JA.md`、モジュールの一覧は `FILE_GUIDE.md`。
 
-項目 182：完 168、部 5、数値 5、🔒 4
+項目 182：完 169、部 5、数値 5、🔒 3
 
 ## I　四元数と量子球（8 件）
 
@@ -177,12 +177,15 @@
   - `CFT/Quantum/WDWTwoBranches.lean`：`wdw_exact_of`、`wdw_exact_neg`、`wdw_exact_LB`、`wdw_exact_LB_neg`
 - **VI.6**（完（連言）物理的内積(P1〜P3 のもとで一意)
   - `CFT/Quantum/AffineHeadline.lean`：`vi6_headline`、`half_plane`
+  - `CFT/Quantum/AffineDilation.lean`：`phys_model_dhat`
+  - `CFT/Quantum/ClassicalOrbits.lean`：`vi6_orbits`
   - `CFT/Quantum/AffineUniqueness.lean`：`classification`、`inner_unique`
   - `CFT/Quantum/AffinePhysicalSpace.lean`：`phys_model`
   - `CFT/Quantum/AffineStandardIrreducible.lean`：`S_irred`
   - `CFT/Quantum/AffineGenerators.lean`：`khat_sa`、`dhat_sa`
 - **VI.8**（完（連言））半古典極限
   - `CFT/Quantum/SemiclassicalFinal.lean`：`limit_measure_full`、`uniform_measure`、`orbit_measure`、`moving_orbit`、`window_exists`
+  - `CFT/Quantum/FlowInvOpen.lean`：`limit_measure_open`、`flow_inv_open`
   - `CFT/Quantum/MeasureUnique.lean`：`limit_measure_unique`、`measure_unique`
   - `CFT/Quantum/InvLocal.lean`：`flow_invariant`
   - `CFT/Quantum/SemiclassicalLimit.lean`：`time_emergence`
@@ -245,9 +248,10 @@
 
 ## VIII　弦の側との比較（4 件）
 
-- **VIII.2**（🔒）標準埋め込み、α′ 項の消失(Euclid の断面、Ω ∈ so(4))
-  - `CFT/Unification/StandardEmbeddingEOM.lean`：`all_alpha_terms_vanish`
-  - `CFT/Unification/GaugeStandardEmbedding.lean`：`ymH_embed_iff`、`iota_antisymm`
+- **VIII.2**（完（連言）標準埋め込み A = ι(Ω)、α′ 項の消失(Euclid の断面、Ω ∈ so(4))
+  - `CFT/Unification/StandardEmbeddingHeadline.lean`：`viii2_headline`、`viii2_dumbbell`
+  - `CFT/Unification/TorsionYangMills.lean`：`ymTor_eq`
+  - `CFT/Unification/DumbbellMetric.lean`：`cap_metric`、`neck_metric`
 - **VIII.3**（完（連言）アトラクターとエントロピー
   - `CFT/Unification/StringAttractorDilaton.lean`：`string_attractor`、`no_attractor_magnetic`、`veff_min`
   - `CFT/Unification/ClaimAssemblyVIIVIII.lean`：`attractor_entropy_veff`
@@ -571,6 +575,8 @@
   - `CFT/Spherical/ConformalFrameOmega.lean`：`quantized`
   - `CFT/Spherical/OmegaCloseItems.lean`：`oc_well`、`oc_parity`
   - `CFT/Quantum/NumericCertificationAssembly.lean`：`headline_weak_coupling_no_coincidence`
+  - `CFT/Quantum/GroundLevelBound.lean`：`xii8_ground`、`ground_level`、`ground_level_complex`
+  - `CFT/Foundations/GroundBarrier.lean`：`no_low_level`
 
 ## XIII　帽子と首の共形の形（13 件）
 
@@ -782,6 +788,7 @@
   - `CFT/Quantum/NeckZeroModeHeadline.lean`：`neck_index`
   - `CFT/Quantum/NeckDiracSplit.lean`：`ldirac_split`
   - `CFT/Quantum/NeckFrameDirac.lean`：`lconn_neck`
+  - `CFT/Quantum/NeckHedgehogGauge.lean`：`xv22_hedgehog_gauge`、`hedA_pull`、`gauge_cov`
 - **XV.23**（完（連言）Dirac 場(4)反作用を含む整合性
   - `CFT/Foundations/ClaimAssembly.lean`：`fer_ym_constraint_prop`
   - `CFT/Quantum/FermionDiracSpectrum.lean`：`fer_constraint_prop`、`fer_ym_conservation`
