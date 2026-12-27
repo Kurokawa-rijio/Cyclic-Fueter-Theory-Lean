@@ -342,7 +342,7 @@ theorem disk_saddle (C : ℝ) {β : ℝ} (hβ : 0 < β) :
   rw [← h]
   exact (saddle_value C hβ).2
 
-/-- 円 θ = 2πu/β、sinh ρ_b = β/(2πε)：閉じていて、速さは 1/ε。作用の極限は −I → φ₀/(4G₂) + 2π²C/β、C = φ_r/(8πG₂) -/
+/-- 円 θ = 2πu/β、sinh ρ_b = β/(2πε)：速さは 1/ε。作用の極限は −I → φ₀/(4G₂) + 2π²C/β、C = φ_r/(8πG₂) -/
 theorem circle_action {β G2 : ℝ} (hβ : 0 < β) (hG : G2 ≠ 0) (φ0 φr : ℝ) :
     (∀ ε : ℝ, 0 < ε → ∀ u, √(gIp dg (curve (fun t => 2 * π / β * t) (fun _ => arsinh (β / (2 * π * ε))) u)
         (vel (curve (fun t => 2 * π / β * t) (fun _ => arsinh (β / (2 * π * ε)))) u)

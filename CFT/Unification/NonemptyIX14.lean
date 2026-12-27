@@ -32,7 +32,7 @@ theorem cσ2 : Continuous fun t => (-cos t / 2 * (1 + cos t / 2) - -sin t / 2 * 
   refine Continuous.div (by fun_prop) (by fun_prop) fun t => pow_ne_zero 2 (pos t).ne'
 
 theorem exHeadline : hyp% CFT.LongNeck.ix14_headline := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · exact ⟨1, 1, one_pos, one_pos, 1, 1, 1, trivial⟩
   · exact ⟨1, 1, one_pos, one_pos, 2 * π, 1, _, _, _, _, two_pi_pos, dσ, dσ1, cσ2, dθ, wθ, trivial⟩
   · exact ⟨1, 1, one_pos, one_pos, 1, 1, one_pos, fun _ => 1, trivial⟩
@@ -40,19 +40,21 @@ theorem exHeadline : hyp% CFT.LongNeck.ix14_headline := by
   · exact ⟨1, 1, one_pos, one_pos, 1, one_pos, trivial⟩
   · refine ⟨1, 1, one_pos, one_pos, 1, _, one_pos, ?_, rfl, trivial⟩
     linarith [Real.two_le_pi]
-  · exact ⟨1, 1, one_pos, one_pos, 1, one_pos, trivial⟩
   · exact ⟨1, 1, one_pos, one_pos, 1, 1, 1, one_pos, one_pos, trivial⟩
 
 theorem exEmbed : hyp% CFT.NeckBH.neck_embed :=
   ⟨fun s => s, fun s => 2 * s, 1, 2, 1, hasDerivAt_id 1, ((hasDerivAt_id (1 : ℝ)).const_mul 2).congr_deriv (mul_one 2), trivial⟩
 
-theorem onH : OnH 0 1 0 := by
+/-- 右の外側の点 -/
+theorem onH : OnH 0 (5 / 4) (3 / 4) := by
   unfold OnH
   norm_num
 
-theorem exCover : hyp% CFT.NeckBH.neck_cover := ⟨0, 1, 0, onH, by norm_num, one_pos, trivial⟩
+theorem exCover : hyp% CFT.NeckBH.neck_cover := ⟨0, 5 / 4, 3 / 4, onH, by norm_num, by norm_num, trivial⟩
 
-theorem exRegions : hyp% CFT.NeckBH.regions := ⟨0, 1, 0, onH, by norm_num, trivial⟩
+theorem exRegions : hyp% CFT.NeckBH.regions := ⟨0, 5 / 4, 3 / 4, onH, by norm_num, trivial⟩
+
+theorem exMeets : hyp% CFT.NeckBH.neck_meets_all := trivial
 
 theorem exRN : hyp% CFT.NeckBH.rn_neck_limit := ⟨1, one_pos, 2, 1, by norm_num, trivial⟩
 
