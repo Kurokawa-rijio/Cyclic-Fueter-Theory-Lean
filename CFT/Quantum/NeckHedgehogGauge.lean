@@ -106,7 +106,7 @@ theorem Xs_deriv (s θ φ : ℝ) (a : Fin 3) : HasDerivAt (fun s => Xs s θ φ a
   · exact ⟨m _, (hasDerivAt_cos θ).const_mul s, hasDerivAt_const φ _⟩
 
 theorem nr_Xs {s : ℝ} (hs : 0 < s) (θ φ : ℝ) : nr (Xs s θ φ) = s := by
-  have : rr (Xs s θ φ) = s ^ 2 := by
+  have : CFT.FrameDirac.rr (Xs s θ φ) = s ^ 2 := by
     show (s * (sin θ * cos φ)) ^ 2 + (s * (sin θ * sin φ)) ^ 2 + (s * cos θ) ^ 2 = s ^ 2
     linear_combination s ^ 2 * sin θ ^ 2 * sin_sq_add_cos_sq φ + s ^ 2 * sin_sq_add_cos_sq θ
   unfold nr
@@ -118,16 +118,19 @@ noncomputable def pullG (w : ℝ) (x v : Fin 3 → ℝ) : Matrix (Fin 2) (Fin 2)
 /-- 補題（軽）：`hedA`（XV.21 のゲージ場の 1 形式）は、等スピンの添字への `pullG` の作用 -/
 theorem hedA_pull (P W : ℝ → ℝ) (X v : ℝ × (Fin 3 → ℝ)) (Φ : V2 × V2) :
     hedA P W X v Φ = (isoR (pullG (W (P (nr X.2))) X.2 v.2) Φ.1, isoR (pullG (W (P (nr X.2))) X.2 v.2) Φ.2) := by
-  have k : ∀ M : V2, isoR (pullG (W (P (nr X.2))) X.2 v.2) M = ∑ a, v.2 a • isoR (hedge (W (P (nr X.2))) X.2 a) M := fun M => by
-    show (M * (pullG (W (P (nr X.2))) X.2 v.2)ᵀ : Matrix (Fin 2) (Fin 2) ℂ) = ∑ a, v.2 a • (M * (hedge (W (P (nr X.2))) X.2 a)ᵀ : Matrix (Fin 2) (Fin 2) ℂ)
+  have k : ∀ M : Matrix (Fin 2) (Fin 2) ℂ, M * (pullG (W (P (nr X.2))) X.2 v.2)ᵀ = ∑ a, v.2 a • (M * (hedge (W (P (nr X.2))) X.2 a)ᵀ) := fun M => by
     unfold pullG
     rw [Matrix.transpose_sum, Matrix.mul_sum]
     refine Finset.sum_congr rfl fun a _ => ?_
     rw [Matrix.transpose_smul, Matrix.mul_smul]
     ext i j
     simp only [Matrix.smul_apply, smul_eq_mul, Complex.real_smul]
-  rw [k, k, hedA_apply, LinearMap.sum_apply, ← Prod.mk_sum]
-  exact Finset.sum_congr rfl fun a _ => rfl
+  rw [hedA_apply, LinearMap.sum_apply]
+  refine Prod.ext ?_ ?_
+  · rw [Prod.fst_sum]
+    exact (k Φ.1).symm
+  · rw [Prod.snd_sum]
+    exact (k Φ.2).symm
 
 theorem pull_gen (w : ℝ) (x v : Fin 3 → ℝ) (a b c : ℝ) (ha : a = v 1 * (x 2 / nr x) - v 2 * (x 1 / nr x)) (hb : b = v 2 * (x 0 / nr x) - v 0 * (x 2 / nr x))
     (hc : c = v 0 * (x 1 / nr x) - v 1 * (x 0 / nr x)) :
@@ -224,7 +227,7 @@ theorem gV_su2 (θ φ : ℝ) : gV θ φ * (gV θ φ)ᴴ = 1 ∧ (gV θ φ)ᴴ * 
   have cC : star (hC θ) = hC θ := Complex.conj_ofReal _
   have cE : star (hE φ) = hF φ := by
     unfold hE hF
-    rw [Complex.star_def, ← Complex.exp_conj, map_mul, Complex.conj_ofReal, Complex.conj_I, mul_neg]
+    rw [Complex.star_def, ← Complex.exp_conj, _root_.map_mul, Complex.conj_ofReal, Complex.conj_I, mul_neg]
   have cF : star (hF φ) = hE φ := by rw [← cE, star_star]
   have e : (gV θ φ)ᴴ = gVi θ φ := by
     ext i j
@@ -288,16 +291,16 @@ theorem hedge_gauge (w : ℝ) {s : ℝ} (hs : 0 < s) (θ φ : ℝ) :
 /-- 定理（中）：V は x̂·τ を −τ₃ に回す -/
 theorem gV_rotates (θ φ : ℝ) : gV θ φ * xs (sin θ * cos φ) (sin θ * sin φ) (cos θ) = -s3 * gV θ φ := by
   obtain ⟨h1, h2, h3, h4, h5, h6⟩ := half_facts θ φ
-  have e : xs (sin θ * cos φ) (sin θ * sin φ) (cos θ) = !![((cos θ : ℝ) : ℂ), ((sin θ : ℝ) : ℂ) * hF φ ^ 2; ((sin θ : ℝ) : ℂ) * hE φ ^ 2, -((cos θ : ℝ) : ℂ)] := by
+  have he : xs (sin θ * cos φ) (sin θ * sin φ) (cos θ) = !![((cos θ : ℝ) : ℂ), ((sin θ : ℝ) : ℂ) * hF φ ^ 2; ((sin θ : ℝ) : ℂ) * hE φ ^ 2, -((cos θ : ℝ) : ℂ)] := by
     rw [h5, h6]
     unfold xs
     ext i j
     fin_cases i <;> fin_cases j <;> simp [s1, s2, s3] <;> ring
-  have e3 : -s3 = !![(-1 : ℂ), 0; 0, 1] := by
+  have hs3 : -s3 = !![(-1 : ℂ), 0; 0, 1] := by
     unfold s3
     ext i j
     fin_cases i <;> fin_cases j <;> simp
-  rw [e, e3, h3, h4]
+  rw [he, hs3, h3, h4]
   unfold gV
   generalize hS θ = S at *
   generalize hC θ = C at *
@@ -332,11 +335,17 @@ theorem aD_eq (x v : X4) (Φ : Fin 2 → V4) (k : Fin 2) : aD x v Φ k = ∑ j, 
 theorem gauge_cov {V : ℝ → Matrix (Fin 2) (Fin 2) ℂ} {A A' dV : Matrix (Fin 2) (Fin 2) ℂ} {ψ : ℝ → Fin 2 → ℂ} {dψ : Fin 2 → ℂ} {t : ℝ}
     (hV : ∀ i j, HasDerivAt (fun t => V t i j) (dV i j) t) (hψ : ∀ i, HasDerivAt (fun t => ψ t i) (dψ i) t) (h : A' * V t = V t * A - dV) (i : Fin 2) :
     ∃ D : ℂ, HasDerivAt (fun t => (V t *ᵥ ψ t) i) D t ∧ D + (A' *ᵥ (V t *ᵥ ψ t)) i = (V t *ᵥ (dψ + A *ᵥ ψ t)) i := by
-  have e : ∀ t, (V t *ᵥ ψ t) i = V t i 0 * ψ t 0 + V t i 1 * ψ t 1 := fun t => Fin.sum_univ_two _
+  have e : ∀ t, (V t *ᵥ ψ t) i = V t i 0 * ψ t 0 + V t i 1 * ψ t 1 := fun t => by
+    show ∑ j, V t i j * ψ t j = _
+    exact Fin.sum_univ_two _
   refine ⟨_, (((hV i 0).mul (hψ 0)).add ((hV i 1).mul (hψ 1))).congr_of_eventuallyEq (Filter.Eventually.of_forall e), ?_⟩
   rw [Matrix.mulVec_mulVec, h, Matrix.sub_mulVec, Matrix.mulVec_add, Matrix.mulVec_mulVec, Pi.sub_apply, Pi.add_apply]
-  have a1 : (dV *ᵥ ψ t) i = dV i 0 * ψ t 0 + dV i 1 * ψ t 1 := Fin.sum_univ_two _
-  have a2 : (V t *ᵥ dψ) i = V t i 0 * dψ 0 + V t i 1 * dψ 1 := Fin.sum_univ_two _
+  have a1 : (dV *ᵥ ψ t) i = dV i 0 * ψ t 0 + dV i 1 * ψ t 1 := by
+    show ∑ j, dV i j * ψ t j = _
+    exact Fin.sum_univ_two _
+  have a2 : (V t *ᵥ dψ) i = V t i 0 * dψ 0 + V t i 1 * dψ 1 := by
+    show ∑ j, V t i j * dψ j = _
+    exact Fin.sum_univ_two _
   rw [a1, a2]
   ring
 
@@ -349,8 +358,14 @@ noncomputable def nVp (θ φ : ℝ) : Matrix (Fin 2) (Fin 2) ℂ := !![-(hS θ *
 
 theorem nV_deriv (θ φ : ℝ) (i j : Fin 2) : HasDerivAt (fun θ => nV θ φ i j) (nVt θ φ i j) θ ∧ HasDerivAt (fun φ => nV θ φ i j) (nVp θ φ i j) φ := by
   obtain ⟨d1, d2, d3, d4⟩ := half_deriv θ φ
-  have q3 : HasDerivAt (fun φ => hE φ ^ 2) (Complex.I * hE φ ^ 2) φ := (d3.pow 2).congr_deriv (by push_cast; ring)
-  have q4 : HasDerivAt (fun φ => hF φ ^ 2) (-(Complex.I * hF φ ^ 2)) φ := (d4.pow 2).congr_deriv (by push_cast; ring)
+  have q3 : HasDerivAt (fun φ => hE φ ^ 2) (Complex.I * hE φ ^ 2) φ := by
+    refine (d3.pow 2).congr_deriv ?_
+    push_cast
+    ring
+  have q4 : HasDerivAt (fun φ => hF φ ^ 2) (-(Complex.I * hF φ ^ 2)) φ := by
+    refine (d4.pow 2).congr_deriv ?_
+    push_cast
+    ring
   fin_cases i <;> fin_cases j
   · exact ⟨(d1.mul_const _).neg, (q3.const_mul _).neg⟩
   · exact ⟨d2, hasDerivAt_const φ _⟩
@@ -444,6 +459,8 @@ theorem xv22_hedgehog_gauge {s : ℝ} (hs : 0 < s) (θ φ : ℝ) :
     fin_cases i <;> fin_cases j <;> simp
 
 /-- 仮定をみたす例 -/
-theorem xv22_hedgehog_gauge_nonempty : hyp% xv22_hedgehog_gauge := ⟨1, one_pos, 1, 0, trivial⟩
+theorem xv22_hedgehog_gauge_nonempty : hyp% xv22_hedgehog_gauge :=
+  ⟨⟨1, one_pos, 1, 0, trivial⟩, ⟨1, one_pos, 1, 0, 0, trivial⟩, ⟨1, one_pos, 1, 0, 0, 0, trivial⟩, ⟨1, one_pos, 1, 0, 0, trivial⟩,
+    ⟨1, one_pos, 1, 0, 0, 0, 0, 0, trivial⟩⟩
 
 end CFT.NeckDirac
