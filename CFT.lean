@@ -1239,6 +1239,7 @@ import CFT.Unification.ClaimAssemblyX
 import CFT.Unification.ClaimAssemblyX10B13
 import CFT.Unification.ClaimAssemblyXIXII
 import CFT.Unification.ColorChargeAssembly
+import CFT.Unification.ConformalFlatYangMills
 import CFT.Unification.ConvexWzwDensityBridges
 import CFT.Unification.CubicInvariant
 import CFT.Unification.DiagonalFifty

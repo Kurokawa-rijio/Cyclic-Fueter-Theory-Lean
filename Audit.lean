@@ -1242,6 +1242,7 @@ import CFT.Unification.ClaimAssemblyX
 import CFT.Unification.ClaimAssemblyX10B13
 import CFT.Unification.ClaimAssemblyXIXII
 import CFT.Unification.ColorChargeAssembly
+import CFT.Unification.ConformalFlatYangMills
 import CFT.Unification.ConvexWzwDensityBridges
 import CFT.Unification.CubicInvariant
 import CFT.Unification.DiagonalFifty
@@ -18124,6 +18125,16 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ClaimAssemblyXIXII.xii3_cap_selfdual_phase_modulus
 #print axioms CFT.ClaimAssemblyXIXII.xii4_neck_rotation_boost
 #print axioms CFT.ColorChargeAssembly.color_charge_conserved_at_junction
+#print axioms CFT.BdR.dl_comm
+#print axioms CFT.BdR.dl_self
+#print axioms CFT.BdR.sum_dl
+#print axioms CFT.BdR.sum_dl2
+#print axioms CFT.BdR.Flat.D_dl
+#print axioms CFT.BdR.Flat.cf_riem
+#print axioms CFT.BdR.Flat.cf_ricci
+#print axioms CFT.BdR.Flat.harm_inv
+#print axioms CFT.BdR.OFrame.div_riem
+#print axioms CFT.BdR.Flat.cf_yangMills
 #print axioms CFT.ConvexWzwDensity.ellipsoid_principal_curvature_pos
 #print axioms CFT.ConvexWzwDensity.convex_weighted_no_massless
 #print axioms CFT.ConvexWzwDensity.ellipsoid_weighted_no_massless
