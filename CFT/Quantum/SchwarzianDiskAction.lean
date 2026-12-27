@@ -8,9 +8,13 @@
   * `mI`：作用の符号を変えたもの −I = (1/16πG₂)[φ₀(∫R + 2∮K ds) + ∫φ(R + 2) + 2∮φ_b(K − 1)ds]（定義）。
   * `mI_exact`：−I = φ₀/(4G₂) + (1/8πG₂)∮φ_b(K − 1)ds。中の φ によらない（R = −2 だから）。
   * `schwarzian_from_disk`：円周の取り直し θ に対し、−I → φ₀/(4G₂) + C∫₀^β Sch(tan(θ/2)) du、C = φ_r/(8πG₂)。
-  * `disk_saddle`：θ = 2πu/β では φ₀/(4G₂) + 2π²C/β。
+  * `disk_saddle`・`circle_action`：θ = 2πu/β では C∫Sch = 2π²C/β、−I → φ₀/(4G₂) + 2π²C/β（停留点であることは示していない）。
   * `phi_h_limit`：円の境界で φ_h cosh ρ_b = φ_r/ε とすると φ_h → 2πφ_r/β。
-  範囲：内側の積分 `bulk` は、角度を境界の時刻 u で表した極座標の二重積分として定義した（θ′ > 0 の曲線で使う）。面積要素は sinh ρ dρ dθ。
+  範囲：内側の積分 `bulk` は、角度を境界の時刻 u で表した極座標の二重積分として定義した。内側の面積分になるのは、θ′ > 0、ρ > 0 で
+  ちょうど一周する曲線のとき（`schwarzian_from_disk` の曲線はこれをみたす）。面積要素は sinh ρ dρ dθ。原点 ρ = 0 は座標の外で、
+  θ の周期が 2π なので滑らかな点になる（このことは型の外）。
+  `mI` の中の φ と境界の値 φ_b は独立な引数。計量を R = −2 に固定したので、中の φ は作用に効かない。dilaton の方程式の解
+  φ_h cosh ρ が境界で φ_r/ε に合うのは円のときだけ（`phi_h_limit`）。一般の θ は、dilaton の方程式を課さない経路である。
   K − 1 の「−1」は発散を消すために足す項で、曲率の計算からは出ない。半径は ℓ = 1。1 ループの寄与は含まない。
 -/
 import CFT.Quantum.SchwarzianReparam
@@ -293,7 +297,8 @@ theorem schwarzian_from_disk {β G2 : ℝ} (hβ : 0 < β) (hG : G2 ≠ 0) (φ0 �
     (h1 : ∀ t, HasDerivAt σ1 (σ2 t) t) (h2 : Continuous σ2) (hθ : ∀ t, HasDerivAt θ (rexp (σ t)) t) (hw : ∀ u, θ (u + β) = θ u + 2 * π) :
     ∃ γ : ℝ → ℝ → Fin 2 → ℝ,
       (∀ᶠ ε in 𝓝[>] (0 : ℝ), (∀ u, γ ε (u + β) 0 = γ ε u 0 + 2 * π ∧ γ ε (u + β) 1 = γ ε u 1) ∧
-        (∀ u, 0 < vel (γ ε) u 0) ∧ bdry (fun _ => 1) β (γ ε) = β / ε ∧
+        (∀ u, 0 < vel (γ ε) u 0) ∧ (∀ u, 0 < γ ε u 1) ∧ (∀ u, √(gIp dg (γ ε u) (vel (γ ε) u) (vel (γ ε) u)) = 1 / ε) ∧
+        bdry (fun _ => 1) β (γ ε) = β / ε ∧
         bulk (scalR dg dgi) β (γ ε) + 2 * bdry (Kd (γ ε)) β (γ ε) = 4 * π) ∧
       (∀ u, Tendsto (fun ε => γ ε u 0) (𝓝[>] 0) (𝓝 (θ u))) ∧
       ∀ φ : (Fin 2 → ℝ) → ℝ, Tendsto (fun ε => mI G2 φ0 (φr / ε) φ β (γ ε)) (𝓝[>] 0)
@@ -309,11 +314,13 @@ theorem schwarzian_from_disk {β G2 : ℝ} (hβ : 0 < β) (hG : G2 ≠ 0) (φ0 �
     · have := (he.2.2.1 0).2
       rwa [zero_add] at this
   refine ⟨fun ε => curve (TT ε) (rho ε fun s => σ s + c ε), ?_, lim, fun φ => ?_⟩
-  · filter_upwards [ev, gb] with ε he hg
-    refine ⟨fun u => ⟨(he.2.2.1 u).2, (he.2.2.1 u).1⟩, fun u => ?_, ?_, hg⟩
+  · filter_upwards [ev, gb, self_mem_nhdsWithin] with ε he hg hε
+    refine ⟨fun u => ⟨(he.2.2.1 u).2, (he.2.2.1 u).1⟩, fun u => ?_, fun u => ?_, he.2.2.2.1, ?_, hg⟩
     · have v0 : vel (curve (TT ε) (rho ε fun s => σ s + c ε)) u 0 = rexp (σ u + c ε) * ww ε (fun s => σ s + c ε) σ1 u := (hT ε u).deriv
       rw [v0]
       exact he.2.1 u
+    · have hε0 : (0 : ℝ) < ε := hε
+      exact Real.arsinh_pos_iff.mpr (mul_pos (inv_pos.mpr hε0) (inv_pos.mpr (Real.exp_pos _)))
     · unfold bdry
       simp only [one_mul]
       exact he.2.2.2.2
@@ -333,6 +340,18 @@ theorem disk_saddle (C : ℝ) {β : ℝ} (hβ : 0 < β) :
     (fun t => hasDerivAt_const t (0 : ℝ)) a
   rw [← h]
   exact (saddle_value C hβ).2
+
+/-- θ = 2πu/β での作用の極限：−I → φ₀/(4G₂) + 2π²C/β、C = φ_r/(8πG₂) -/
+theorem circle_action {β G2 : ℝ} (hβ : 0 < β) (hG : G2 ≠ 0) (φ0 φr : ℝ) :
+    ∃ γ : ℝ → ℝ → Fin 2 → ℝ, (∀ u, Tendsto (fun ε => γ ε u 0) (𝓝[>] 0) (𝓝 (2 * π / β * u))) ∧
+      ∀ φ : (Fin 2 → ℝ) → ℝ, Tendsto (fun ε => mI G2 φ0 (φr / ε) φ β (γ ε)) (𝓝[>] 0)
+        (𝓝 (φ0 / (4 * G2) + 2 * π ^ 2 * (φr / (8 * π * G2)) / β)) := by
+  obtain ⟨a, b⟩ := example_circle hβ
+  obtain ⟨γ, -, h1, h2⟩ := schwarzian_from_disk (σ := fun _ => Real.log (2 * π / β)) (σ1 := fun _ => 0) (σ2 := fun _ => 0) hβ hG φ0 φr
+    (fun t => hasDerivAt_const t _) (fun t => hasDerivAt_const t (0 : ℝ)) continuous_const a b
+  refine ⟨γ, h1, fun φ => ?_⟩
+  rw [← disk_saddle _ hβ]
+  exact h2 φ
 
 /-- 円の境界 sinh ρ_b = β/(2πε) で φ_h cosh ρ_b = φ_r/ε とすると、φ_h → 2πφ_r/β -/
 theorem phi_h_limit (φr : ℝ) {β : ℝ} (hβ : 0 < β) :
