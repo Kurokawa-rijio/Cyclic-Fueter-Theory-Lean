@@ -50,28 +50,28 @@ end General
 
 /-- 定理（中・主）：一様な宇宙での存在 -/
 theorem uniform_measure {R : ℝ} (hR : 0 < R) : ∃ (ε : ℕ → ℝ) (Ψ : ℕ → ℝ × ℝ → ℂ) (φ : ℕ → ℕ) (m : ((ℝ × ℝ) × (ℝ × ℝ) → ℂ) → ℂ) (ν : Measure ((ℝ × ℝ) × (ℝ × ℝ →L[ℝ] ℝ))),
-    Family volume (Ioo 0 R ×ˢ univ) e2 G2 U2 ε Ψ ∧ StrictMono φ ∧
-      (∀ b, Test (Ioo 0 R ×ˢ univ) b → Tendsto (fun k => wig volume (ε (φ k) / 2) (Ψ (φ k)) b) atTop (𝓝 (m b)) ∧ m b = ∫ p, hat volume b p.1 p.2 ∂ν) ∧
+    Family volume (Ioo 0 R ×ˢ univ) e2 G2 U2 ε Ψ ∧ StrictMono φ ∧ (∀ K, IsCompact K → K ⊆ Ioo 0 R ×ˢ univ → ν (K ×ˢ univ) < ⊤) ∧
+      (∀ b, Test (Ioo 0 R ×ˢ univ) b → Tendsto (fun k => wig volume (ε (φ k) / 2) (Ψ (φ k)) b) atTop (𝓝 (m b)) ∧ Integrable (fun p : (ℝ × ℝ) × (ℝ × ℝ →L[ℝ] ℝ) => hat volume b p.1 p.2) ν ∧ m b = ∫ p, hat volume b p.1 p.2 ∂ν) ∧
       (∀ᵐ p ∂ν, p.1 ∈ Ioo 0 R ×ˢ (univ : Set ℝ) ∧ sym e2 G2 U2 p.1 p.2 = 0) ∧ FlowInv (Ioo 0 R ×ˢ univ) e2 G2 U2 ν := by
   haveI : (volume : Measure (ℝ × ℝ)).IsAddHaarMeasure := by
     rw [Measure.volume_eq_prod]; infer_instance
   have hO : IsOpen (Ioo 0 R ×ˢ (univ : Set ℝ)) := isOpen_Ioo.prod isOpen_univ
   obtain ⟨ε, Ψ, h, -⟩ := uniform_family_exists hR
   obtain ⟨φ, m, hφ, hm⟩ := (time_emergence hO G2_symm (fun n => U2_smooth n _) h).1
-  obtain ⟨ν, -, h2, h3, h4⟩ := limit_measure_full hO G2_symm (fun n => U2_smooth n _) h hφ hm
-  exact ⟨ε, Ψ, φ, m, ν, h, hφ, fun b hb => ⟨hm b hb, (h2 b hb).2⟩, h3, h4⟩
+  obtain ⟨ν, h1, h2, h3, h4⟩ := limit_measure_full hO G2_symm (fun n => U2_smooth n _) h hφ hm
+  exact ⟨ε, Ψ, φ, m, ν, h, hφ, h1, fun b hb => ⟨hm b hb, h2 b hb⟩, h3, h4⟩
 
 /-- 定理（重・主）：軌道を実現する族の極限の測度。全体の質量は π -/
 theorem orbit_measure {q : ℝ → ℝ × ℝ} {P : ℝ → ℝ × ℝ →L[ℝ] ℝ} (h : Flow e2 G2 U2 q P) (h0 : sym e2 G2 U2 (q 0) (P 0) = 0) (hx : (q 0).1 ≠ 0 ∨ P 0 (1, 0) ≠ 0) :
-    ∃ (η0 : ℝ) (Ψ : ℝ → ℝ × ℝ → ℂ), (∀ ε, 0 < ε → Wdw ε (Ψ ε)) ∧
+    ∃ (R η0 : ℝ) (Ψ : ℝ → ℝ × ℝ → ℂ), 0 < R ∧ (∀ η, (q η).1 = R * Real.cos (η - η0)) ∧ (∀ ε, 0 < ε → Wdw ε (Ψ ε)) ∧
       ((volume.restrict (Ioc (η0 - Real.pi / 2) (η0 + Real.pi / 2))).map fun η => (q η, P η)) univ = ENNReal.ofReal Real.pi ∧
       ∀ b, Test Opos b → Tendsto (fun ε => wig volume (ε / 2) (Ψ ε) b) (𝓝[>] 0)
         (𝓝 (∫ p, hat volume b p.1 p.2 ∂((volume.restrict (Ioc (η0 - Real.pi / 2) (η0 + Real.pi / 2))).map fun η => (q η, P η)))) := by
   haveI : (volume : Measure (ℝ × ℝ)).IsAddHaarMeasure := by
     rw [Measure.volume_eq_prod]; infer_instance
-  obtain ⟨R, η0, -, -, Ψ, h1, h2⟩ := orbit_realized h h0 hx
+  obtain ⟨R, η0, hR, x, Ψ, h1, h2⟩ := orbit_realized h h0 hx
   have c : Continuous fun η => (q η, P η) := (continuous_iff_continuousAt.2 fun η => (h.dq η).continuousAt).prod_mk (continuous_iff_continuousAt.2 fun η => (h.dP η).continuousAt)
-  refine ⟨η0, Ψ, h1, ?_, fun b hb => ?_⟩
+  refine ⟨R, η0, Ψ, hR, x, h1, ?_, fun b hb => ?_⟩
   · rw [Measure.map_apply c.measurable MeasurableSet.univ, preimage_univ, Measure.restrict_apply_univ, Real.volume_Ioc]
     congr 1; ring
   · rw [integral_map c.aemeasurable (hat_cont hb).aestronglyMeasurable, ← intervalIntegral.integral_of_le (by linarith [Real.pi_pos])]
