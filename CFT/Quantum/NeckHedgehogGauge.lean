@@ -359,12 +359,10 @@ noncomputable def nVp (θ φ : ℝ) : Matrix (Fin 2) (Fin 2) ℂ := !![-(hS θ *
 theorem nV_deriv (θ φ : ℝ) (i j : Fin 2) : HasDerivAt (fun θ => nV θ φ i j) (nVt θ φ i j) θ ∧ HasDerivAt (fun φ => nV θ φ i j) (nVp θ φ i j) φ := by
   obtain ⟨d1, d2, d3, d4⟩ := half_deriv θ φ
   have q3 : HasDerivAt (fun φ => hE φ ^ 2) (Complex.I * hE φ ^ 2) φ := by
-    refine (d3.pow 2).congr_deriv ?_
-    push_cast
+    refine ((d3.mul d3).congr_of_eventuallyEq (Filter.Eventually.of_forall fun x => sq _)).congr_deriv ?_
     ring
   have q4 : HasDerivAt (fun φ => hF φ ^ 2) (-(Complex.I * hF φ ^ 2)) φ := by
-    refine (d4.pow 2).congr_deriv ?_
-    push_cast
+    refine ((d4.mul d4).congr_of_eventuallyEq (Filter.Eventually.of_forall fun x => sq _)).congr_deriv ?_
     ring
   fin_cases i <;> fin_cases j
   · exact ⟨(d1.mul_const _).neg, (q3.const_mul _).neg⟩
