@@ -484,6 +484,7 @@ import CFT.Quantum.FermionTorsionAnomaly
 import CFT.Quantum.FiniteCouplingLevel
 import CFT.Quantum.FiniteWave
 import CFT.Quantum.FischerHarmonicDimension
+import CFT.Quantum.FlowInvOpen
 import CFT.Quantum.FockCompletion
 import CFT.Quantum.FoldyWouthuysenExact
 import CFT.Quantum.FoldyWouthuysenExpansion
@@ -8606,6 +8607,14 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Fischer.choose_sub_eq_sq
 #print axioms CFT.Fischer.harmonic_dim_small
 #print axioms CFT.Fischer.casimir_eigen
+#print axioms CFT.Semiclassical.compact_exhaust
+#print axioms CFT.Semiclassical.Sol.congr
+#print axioms CFT.Semiclassical.Sol.eq_flow
+#print axioms CFT.Semiclassical.flow_inv_open
+#print axioms CFT.Semiclassical.limit_measure_open
+#print axioms CFT.Semiclassical.nv_limit_measure_unique
+#print axioms CFT.Semiclassical.nv_limit_measure_open
+#print axioms CFT.Semiclassical.nv_flow_inv_open
 #print axioms CFT.FockCompletion.basisVec_apply
 #print axioms CFT.FockCompletion.inner_basisVec
 #print axioms CFT.FockCompletion.orthonormal_basisVec

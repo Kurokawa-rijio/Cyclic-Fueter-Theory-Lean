@@ -3,7 +3,8 @@
 
   位相空間 E × E* の上の測度 ν で、K × E*（K ⊂ O はコンパクト）の上で有限、q ∈ O の上に載るものは、
   試験関数 b ∈ C_c^∞(O × E) の Fourier 変換の積分 ∫b̂ dν だけで決まる（`measure_unique`）。
-  だから、半古典極限 m を m(b) = ∫b̂ dν と書く測度 ν は、ただ一つ（`limit_measure_unique`）。
+  だから、半古典極限 m を m(b) = ∫b̂ dν と書く、上の二つの条件をみたす測度 ν は、m ごとにただ一つ（`limit_measure_unique`。
+  部分列が違えば m と ν は違いうる）。
   証明：Lipschitz でコンパクトな台の w に対し、磨いた関数 w_δ は b̂ の形（`sm_hat`）で、∫w_δ dν → c₀∫w dν。
   コンパクト集合の指示関数を w で近似し、コンパクト集合の測度、可測集合の測度の順に決まる。
 -/
@@ -92,7 +93,7 @@ theorem apx_measure {B : Set (E × (E →L[ℝ] ℝ))} (hB : IsCompact B) (hn : 
         exact apx_abs (rp n) _) (Eventually.of_forall fun z => apx_lim hB.isClosed hn _ rp rt)
   rwa [integral_indicator_const _ hB.isClosed.measurableSet, smul_eq_mul, mul_one] at l
 
-/-- 定理（重）：コンパクト集合の測度は、b̂ の積分から決まる -/
+/-- 定理（重）：O × E* の中のコンパクト集合の測度は、b̂ の積分から決まる -/
 theorem compact_determined (hO : IsOpen O) (f1 : ∀ K, IsCompact K → K ⊆ O → ν₁ (K ×ˢ univ) < ⊤) (f2 : ∀ K, IsCompact K → K ⊆ O → ν₂ (K ×ˢ univ) < ⊤)
     (heq : ∀ b, Test O b → ∫ p, hat μ b p.1 p.2 ∂ν₁ = ∫ p, hat μ b p.1 p.2 ∂ν₂) {B : Set (E × (E →L[ℝ] ℝ))} (hB : IsCompact B) (hBO : ∀ z ∈ B, z.1 ∈ O) :
     ν₁ B = ν₂ B := by
@@ -147,7 +148,7 @@ theorem open_exhaust (hO : IsOpen O) : ∃ F : ℕ → Set E, (∀ n, IsCompact 
     exact hk.trans (Nat.cast_le.2 (le_max_right _ _))
   · exact inter_subset_inter (h4 hab) (closedBall_subset_closedBall (Nat.cast_le.2 hab))
 
-/-- 定理（重・主）：O × E* の上の測度は、b̂ の積分から決まる -/
+/-- 定理（重・主）：K × E*（K ⊂ O はコンパクト）の上で有限で、O × E* の上に載る測度は、b̂ の積分から決まる -/
 theorem measure_unique (hO : IsOpen O) (f1 : ∀ K, IsCompact K → K ⊆ O → ν₁ (K ×ˢ univ) < ⊤) (f2 : ∀ K, IsCompact K → K ⊆ O → ν₂ (K ×ˢ univ) < ⊤)
     (o1 : ∀ᵐ p ∂ν₁, p.1 ∈ O) (o2 : ∀ᵐ p ∂ν₂, p.1 ∈ O)
     (heq : ∀ b, Test O b → ∫ p, hat μ b p.1 p.2 ∂ν₁ = ∫ p, hat μ b p.1 p.2 ∂ν₂) : ν₁ = ν₂ := by
@@ -177,7 +178,7 @@ theorem measure_unique (hO : IsOpen O) (f1 : ∀ K, IsCompact K → K ⊆ O → 
   rw [sup ν₁ f1 n _ mD fun z hz => hz.2.1, sup ν₂ f2 n _ mD fun z hz => hz.2.1]
   exact iSup_congr fun Q => iSup_congr fun hQ => iSup_congr fun cQ => compact_determined hO f1 f2 heq cQ fun z hz => hs n (hQ hz).2.1
 
-/-- 仮定をみたす例：軌道の測度のほか、点測度でもよい。ここでは原点の点測度 -/
+/-- 仮定をみたす例：原点の点測度 -/
 theorem measure_unique_nonempty : hyp% measure_unique := by
   refine ⟨ℝ, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, volume, inferInstance, univ, Measure.dirac 0, Measure.dirac 0, isOpen_univ,
     fun K _ _ => measure_lt_top _ _, fun K _ _ => measure_lt_top _ _, Eventually.of_forall fun _ => mem_univ _, Eventually.of_forall fun _ => mem_univ _, fun _ _ => rfl, trivial⟩
