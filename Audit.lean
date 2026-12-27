@@ -819,6 +819,7 @@ import CFT.Quantum.SchwarzianDiskCurve
 import CFT.Quantum.SchwarzianDiskLimit
 import CFT.Quantum.SchwarzianEigenfunction
 import CFT.Quantum.SchwarzianLaplace
+import CFT.Quantum.SchwarzianReparam
 import CFT.Quantum.SchwarzianStateDensity
 import CFT.Quantum.SchwarzianThermoJuttnerCore
 import CFT.Quantum.SchwarzschildEuclideanAction
@@ -13297,6 +13298,12 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SchwLaplace.fold
 #print axioms CFT.SchwLaplace.sinh_laplace
 #print axioms CFT.SchwLaplace.density_laplace
+#print axioms CFT.SchwDisk.periodic_of_winding
+#print axioms CFT.SchwDisk.bound_of_periodic
+#print axioms CFT.SchwDisk.integral_sg_eq_sch
+#print axioms CFT.SchwDisk.closing_bound_tendsto
+#print axioms CFT.SchwDisk.closed_family
+#print axioms CFT.SchwDisk.example_circle
 #print axioms CFT.SchwEigen.KI_pos
 #print axioms CFT.SchwEigen.KI_abs_le
 #print axioms CFT.SchwEigen.half_sq_le

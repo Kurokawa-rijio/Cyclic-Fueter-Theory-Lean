@@ -816,6 +816,7 @@ import CFT.Quantum.SchwarzianDiskCurve
 import CFT.Quantum.SchwarzianDiskLimit
 import CFT.Quantum.SchwarzianEigenfunction
 import CFT.Quantum.SchwarzianLaplace
+import CFT.Quantum.SchwarzianReparam
 import CFT.Quantum.SchwarzianStateDensity
 import CFT.Quantum.SchwarzianThermoJuttnerCore
 import CFT.Quantum.SchwarzschildEuclideanAction
