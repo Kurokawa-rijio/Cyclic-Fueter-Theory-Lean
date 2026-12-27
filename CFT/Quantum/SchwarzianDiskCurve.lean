@@ -48,11 +48,8 @@ theorem dg_inv {x : Fin 2 → ℝ} (hx : sinh (x 1) ≠ 0) (a c : Fin 2) : ∑ b
 
 theorem pd_dg (x : Fin 2 → ℝ) (a b c : Fin 2) :
     pd c (fun y => dg y a b) x = if a = 0 ∧ b = 0 ∧ c = 1 then 2 * sinh (x 1) * cosh (x 1) else 0 := by
-  have k : HasDerivAt (fun s : ℝ => sinh s ^ 2) (2 * sinh (x 1) * cosh (x 1)) (x 1) :=
-    ((Real.hasDerivAt_sinh (x 1)).pow 2).congr_deriv (by push_cast; ring)
   unfold pd dg
   fin_cases a <;> fin_cases b <;> fin_cases c <;> simp [Function.update_apply]
-  exact k.deriv.trans (by ring)
 
 theorem gGam_table {x : Fin 2 → ℝ} (hx : sinh (x 1) ≠ 0) :
     gGam dg dgi x 0 0 0 = 0 ∧ gGam dg dgi x 0 0 1 = cosh (x 1) / sinh (x 1) ∧ gGam dg dgi x 0 1 0 = cosh (x 1) / sinh (x 1) ∧
