@@ -238,7 +238,7 @@ theorem Kext_exact (hε : 0 < ε) (h0 : ∀ t, HasDerivAt σ (σ1 t) t) (h1 : �
   have hE' := hE.ne'
   have hc' := hc.ne'
   field_simp
-  linear_combination (rexp (σ u) ^ 3 * ε ^ 2 * σ2 u) * hcs
+  linear_combination (rexp (σ u) ^ 3 * ε ^ 2 * σ2 u * c) * hcs
 
 /-- 逆：Z > 0、T′ > 0 で長さの条件をみたす曲線は、σ = log(Z/ε) として上の形になる -/
 theorem curve_form (hε : 0 < ε) {Z Z1 T1 : ℝ → ℝ} (hZ : ∀ t, HasDerivAt Z (Z1 t) t) (hpos : ∀ t, 0 < Z t) (hT1 : ∀ t, 0 < T1 t)
@@ -252,7 +252,7 @@ theorem curve_form (hε : 0 < ε) {Z Z1 T1 : ℝ → ℝ} (hZ : ∀ t, HasDerivA
   have key : T1 t ^ 2 = (Z t / ε) ^ 2 * (1 - ε ^ 2 * (Z1 t / Z t) ^ 2) := by
     have := hl t
     field_simp at this ⊢
-    linear_combination this
+    linear_combination (Z t ^ 2) * this
   have hlt : ε ^ 2 * (Z1 t / Z t) ^ 2 < 1 := by
     have h1 : 0 < (Z t / ε) ^ 2 * (1 - ε ^ 2 * (Z1 t / Z t) ^ 2) := key ▸ pow_pos (hT1 t) 2
     have h2 := (pos_iff_pos_of_mul_pos h1).mp (by positivity)
@@ -283,7 +283,7 @@ theorem Kext_sub_one (hε : 0 < ε) (h0 : ∀ t, HasDerivAt σ (σ1 t) t) (h1 : 
   have a2 : 1 + c ≠ 0 := by positivity
   have a3 := hε.ne'
   field_simp
-  linear_combination (c) * hcs
+  linear_combination (c ^ 2) * hcs
 
 theorem cc_tendsto (σ1 : ℝ → ℝ) (u : ℝ) : Tendsto (fun ε => cc ε σ1 u) (𝓝 0) (𝓝 1) := by
   have h : Continuous fun ε : ℝ => cc ε σ1 u := by
@@ -334,7 +334,7 @@ theorem boundary_action_limit {f : ℝ → ℝ} (φr β : ℝ) (h0 : ∀ t, HasD
   have pt : ∀ ε, ε ^ 2 * M ^ 2 < 3 / 4 → ∀ u ∈ Set.uIcc (0 : ℝ) β, ε ^ 2 * σ1 u ^ 2 < 3 / 4 := fun ε h u hu => by
     have a := hM u hu
     rw [Real.norm_eq_abs] at a
-    have b : σ1 u ^ 2 ≤ M ^ 2 := by rw [← sq_abs]; exact pow_le_pow_left (abs_nonneg _) a 2
+    have b : σ1 u ^ 2 ≤ M ^ 2 := by rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) a 2
     nlinarith [sq_nonneg ε]
   rw [← intervalIntegral.integral_const_mul]
   have main : Tendsto (fun ε => ∫ u in (0 : ℝ)..β, φr * kk ε σ1 σ2 u) (𝓝[>] 0) (𝓝 (∫ u in (0 : ℝ)..β, φr * sch f u)) := by
