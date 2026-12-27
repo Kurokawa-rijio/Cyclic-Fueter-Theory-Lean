@@ -1226,6 +1226,7 @@ import CFT.Unification.BFBoundLinearModes
 import CFT.Unification.BMinusLDirection
 import CFT.Unification.BPSPositivityNoGo
 import CFT.Unification.BianchiFaradayChargeConservation
+import CFT.Unification.BismutFrame
 import CFT.Unification.BlockOrthogonalEquivariance
 import CFT.Unification.BridgeCommonClock
 import CFT.Unification.BridgeNeckTemperature
