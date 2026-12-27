@@ -18,7 +18,7 @@ open Set Filter Topology MeasureTheory
 
 namespace CFT.GroundLevel
 
-open CFT.Shooting CFT.GroundBarrier
+open CFT.LinearOde CFT.Shooting CFT.GroundBarrier
 
 /-- 4 次の比較の関数（定義）と、その微分 -/
 def Gq (b c d e x : ℝ) : ℝ := b * x + c * x ^ 2 + d * x ^ 3 + e * x ^ 4

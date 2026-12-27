@@ -13,7 +13,7 @@ open Set Filter Topology MeasureTheory
 
 namespace CFT.GroundBarrier
 
-open CFT.Shooting
+open CFT.LinearOde CFT.Shooting
 
 /-- ψ″ = pE·ψ の係数（定義）：4K²(1 − x²)² − 4KE -/
 def pE (K E x : ℝ) : ℝ := 4 * K ^ 2 * (1 - x ^ 2) ^ 2 - 4 * K * E
@@ -57,8 +57,7 @@ theorem no_growth {p v w : ℝ → ℝ} (hs : IsSol p v w) (hi : Integrable fun 
     set T := X + (1 - v X * w X) / c with hT
     have b0 : 0 ≤ 1 - v X * w X := by linarith [hex X le_rfl]
     have hXT : X ≤ T := by
-      have : 0 ≤ (1 - v X * w X) / c := by positivity
-      linarith
+      exact le_add_of_nonneg_right (div_nonneg b0 hc.le)
     have b1 := mono_Icc (a := X) (b := T) (f := fun x => v x * w x - c * x) (f' := fun x => w x * w x + v x * (p x * v x) - c * 1)
       (fun y _ => (dF y).sub ((hasDerivAt_id' y).const_mul c)) (fun y hy => by
         have h3 := h y hy.1 (hex y hy.1)
@@ -171,7 +170,7 @@ theorem zero_right {q v w : ℝ → ℝ} (hq : Continuous q) (hs : IsSol q v w) 
   have lim : ∀ f : ℝ → ℝ, Continuous f → (∀ x ∈ Ioo 0 r, f x = 0) → f 0 = 0 := fun f cf hf => by
     have h1 : Tendsto f (𝓝[>] 0) (𝓝 (f 0)) := cf.continuousAt.tendsto.mono_left nhdsWithin_le_nhds
     have h2 : f =ᶠ[𝓝[>] 0] fun _ => 0 := by
-      filter_upwards [Ioo_mem_nhdsWithin_Ioi (left_mem_Ico.2 hr)] with y hy using hf y hy
+      filter_upwards [Ioo_mem_nhdsGT_of_mem (left_mem_Ico.2 hr)] with y hy using hf y hy
     exact tendsto_nhds_unique (h1.congr' h2) tendsto_const_nhds
   have v0 := lim v cv h
   have w0 := lim w cw hw
