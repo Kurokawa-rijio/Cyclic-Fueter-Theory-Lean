@@ -8,13 +8,14 @@
   * `mI`：作用の符号を変えたもの −I = (1/16πG₂)[φ₀(∫R + 2∮K ds) + ∫φ(R + 2) + 2∮φ_b(K − 1)ds]（定義）。
   * `mI_exact`：−I = φ₀/(4G₂) + (1/8πG₂)∮φ_b(K − 1)ds。中の φ によらない（R = −2 だから）。
   * `schwarzian_from_disk`：円周の取り直し θ に対し、−I → φ₀/(4G₂) + C∫₀^β Sch(tan(θ/2)) du、C = φ_r/(8πG₂)。
-  * `disk_saddle`・`circle_action`：θ = 2πu/β では C∫Sch = 2π²C/β、−I → φ₀/(4G₂) + 2π²C/β（停留点であることは示していない）。
+  * `disk_saddle`・`circle_action`：θ = 2πu/β では C∫Sch = 2π²C/β。円 sinh ρ_b = β/(2πε) で −I → φ₀/(4G₂) + 2π²C/β
+    （停留点であることは示していない）。
   * `phi_h_limit`：円の境界で φ_h cosh ρ_b = φ_r/ε とすると φ_h → 2πφ_r/β。
   範囲：内側の積分 `bulk` は、角度を境界の時刻 u で表した極座標の二重積分として定義した。内側の面積分になるのは、θ′ > 0、ρ > 0 で
   ちょうど一周する曲線のとき（`schwarzian_from_disk` の曲線はこれをみたす）。面積要素は sinh ρ dρ dθ。原点 ρ = 0 は座標の外で、
   θ の周期が 2π なので滑らかな点になる（このことは型の外）。
   `mI` の中の φ と境界の値 φ_b は独立な引数。計量を R = −2 に固定したので、中の φ は作用に効かない。dilaton の方程式の解
-  φ_h cosh ρ が境界で φ_r/ε に合うのは円のときだけ（`phi_h_limit`）。一般の θ は、dilaton の方程式を課さない経路である。
+  φ_h cosh ρ は、同心の円の境界でなら φ_r/ε に合わせられる（`phi_h_limit`）。一般の θ は、dilaton の方程式を課さない経路である。
   K − 1 の「−1」は発散を消すために足す項で、曲率の計算からは出ない。半径は ℓ = 1。1 ループの寄与は含まない。
 -/
 import CFT.Quantum.SchwarzianReparam
@@ -341,17 +342,46 @@ theorem disk_saddle (C : ℝ) {β : ℝ} (hβ : 0 < β) :
   rw [← h]
   exact (saddle_value C hβ).2
 
-/-- θ = 2πu/β での作用の極限：−I → φ₀/(4G₂) + 2π²C/β、C = φ_r/(8πG₂) -/
+/-- 円 θ = 2πu/β、sinh ρ_b = β/(2πε)：閉じていて、速さは 1/ε。作用の極限は −I → φ₀/(4G₂) + 2π²C/β、C = φ_r/(8πG₂) -/
 theorem circle_action {β G2 : ℝ} (hβ : 0 < β) (hG : G2 ≠ 0) (φ0 φr : ℝ) :
-    ∃ γ : ℝ → ℝ → Fin 2 → ℝ, (∀ u, Tendsto (fun ε => γ ε u 0) (𝓝[>] 0) (𝓝 (2 * π / β * u))) ∧
-      ∀ φ : (Fin 2 → ℝ) → ℝ, Tendsto (fun ε => mI G2 φ0 (φr / ε) φ β (γ ε)) (𝓝[>] 0)
-        (𝓝 (φ0 / (4 * G2) + 2 * π ^ 2 * (φr / (8 * π * G2)) / β)) := by
+    (∀ ε : ℝ, 0 < ε → ∀ u, √(gIp dg (curve (fun t => 2 * π / β * t) (fun _ => arsinh (β / (2 * π * ε))) u)
+        (vel (curve (fun t => 2 * π / β * t) (fun _ => arsinh (β / (2 * π * ε)))) u)
+        (vel (curve (fun t => 2 * π / β * t) (fun _ => arsinh (β / (2 * π * ε)))) u)) = 1 / ε) ∧
+      ∀ φ : (Fin 2 → ℝ) → ℝ, Tendsto (fun ε => mI G2 φ0 (φr / ε) φ β (curve (fun t => 2 * π / β * t) (fun _ => arsinh (β / (2 * π * ε)))))
+        (𝓝[>] 0) (𝓝 (φ0 / (4 * G2) + 2 * π ^ 2 * (φr / (8 * π * G2)) / β)) := by
+  have h : 0 < 2 * π / β := div_pos (mul_pos two_pos Real.pi_pos) hβ
   obtain ⟨a, b⟩ := example_circle hβ
-  obtain ⟨γ, -, h1, h2⟩ := schwarzian_from_disk (σ := fun _ => Real.log (2 * π / β)) (σ1 := fun _ => 0) (σ2 := fun _ => 0) hβ hG φ0 φr
-    (fun t => hasDerivAt_const t _) (fun t => hasDerivAt_const t (0 : ℝ)) continuous_const a b
-  refine ⟨γ, h1, fun φ => ?_⟩
-  rw [← disk_saddle _ hβ]
-  exact h2 φ
+  have w1 : ∀ ε t, ww ε (fun _ => Real.log (2 * π / β)) (fun _ => 0) t = 1 := fun ε t => by simp [ww]
+  have hr : ∀ ε, rho ε (fun _ => Real.log (2 * π / β)) = fun _ => arsinh (β / (2 * π * ε)) := fun ε => by
+    funext t
+    unfold rho
+    rw [Real.exp_log h]
+    congr 1
+    rw [inv_div, ← div_eq_inv_mul, div_div]
+  have hT : ∀ ε t : ℝ, HasDerivAt (fun u => 2 * π / β * u) (rexp ((fun _ : ℝ => Real.log (2 * π / β)) t) * ww ε (fun _ => Real.log (2 * π / β)) (fun _ => 0) t) t :=
+    fun ε t => by rw [w1, mul_one]; exact a t
+  have z0 : ∀ t : ℝ, HasDerivAt (fun _ : ℝ => Real.log (2 * π / β)) ((fun _ : ℝ => (0 : ℝ)) t) t := fun t => hasDerivAt_const t _
+  have z1 : ∀ t : ℝ, HasDerivAt (fun _ : ℝ => (0 : ℝ)) ((fun _ : ℝ => (0 : ℝ)) t) t := fun t => hasDerivAt_const t _
+  have hs : ∀ ε t : ℝ, ε ^ 2 * (fun _ : ℝ => (0 : ℝ)) t ^ 2 < 1 := fun ε t => by norm_num
+  refine ⟨fun ε hε u => ?_, fun φ => ?_⟩
+  · have := (disk_curve (u := u) hε z0 z1 (hT ε) (hs ε u)).1
+    rw [hr] at this
+    rw [this, Real.sqrt_sq (inv_pos.mpr hε).le, one_div]
+  · have hT' : ∀ ε t : ℝ, HasDerivAt ((fun (_ : ℝ) (u : ℝ) => 2 * π / β * u) ε)
+        (rexp ((fun _ : ℝ => Real.log (2 * π / β)) t + (fun _ : ℝ => (0 : ℝ)) ε) * ww ε (fun s => (fun _ : ℝ => Real.log (2 * π / β)) s + (fun _ : ℝ => (0 : ℝ)) ε) (fun _ => 0) t) t :=
+      fun ε t => by simpa only [add_zero] using hT ε t
+    have act := disk_action_limit (σ := fun _ => Real.log (2 * π / β)) (σ1 := fun _ => 0) (σ2 := fun _ => 0) (M := 0) φr β z0 z1 continuous_const
+      (fun u => by simp) (c := fun _ => 0) tendsto_const_nhds (fun _ u => 2 * π / β * u) hT'
+    simp only [add_zero, hr] at act
+    rw [(saddle_value φr hβ).2] at act
+    have r := (act.const_mul (1 / (8 * π * G2))).const_add (φ0 / (4 * G2))
+    have e : φ0 / (4 * G2) + 1 / (8 * π * G2) * (2 * π ^ 2 * φr / β) = φ0 / (4 * G2) + 2 * π ^ 2 * (φr / (8 * π * G2)) / β := by ring
+    rw [e] at r
+    refine r.congr' ?_
+    filter_upwards [self_mem_nhdsWithin] with ε hε
+    have gb := gauss_bonnet (β := β) hε z0 z1 continuous_const (fun _ => rfl) (fun _ => rfl) (hT ε) (hs ε) (by have := b 0; simpa using this)
+    rw [hr] at gb
+    exact (mI_exact hG φ gb).symm
 
 /-- 円の境界 sinh ρ_b = β/(2πε) で φ_h cosh ρ_b = φ_r/ε とすると、φ_h → 2πφ_r/β -/
 theorem phi_h_limit (φr : ℝ) {β : ℝ} (hβ : 0 < β) :

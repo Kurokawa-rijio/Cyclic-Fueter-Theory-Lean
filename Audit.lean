@@ -530,6 +530,7 @@ import CFT.Quantum.KantowskiSachsWDW
 import CFT.Quantum.KappaMeronZeroPoint
 import CFT.Quantum.LeftInvariantFrame
 import CFT.Quantum.LiftingSteps
+import CFT.Quantum.LongNeckHeadline
 import CFT.Quantum.LongNeckSchwarzianAssembly
 import CFT.Quantum.LorentzFrameDirac
 import CFT.Quantum.MagneticCanonicalWeights
@@ -577,6 +578,7 @@ import CFT.Quantum.MonopoleZeroModes
 import CFT.Quantum.NeckBlackHole
 import CFT.Quantum.NeckDensityPhaseDegreeAssembly
 import CFT.Quantum.NeckDiracSplit
+import CFT.Quantum.NeckEternal
 import CFT.Quantum.NeckExactAssembly
 import CFT.Quantum.NeckFieldSelection
 import CFT.Quantum.NeckFrameDirac
@@ -1293,6 +1295,7 @@ import CFT.Unification.NonemptyHandF
 import CFT.Unification.NonemptyHandG
 import CFT.Unification.NonemptyHeadlines
 import CFT.Unification.NonemptyII5
+import CFT.Unification.NonemptyIX14
 import CFT.Unification.NonemptyIndex
 import CFT.Unification.NonemptyIndexHand
 import CFT.Unification.NonemptyNew
@@ -9474,6 +9477,15 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.LiftingSteps.juttner_bound_integrable
 #print axioms CFT.LiftingSteps.juttner_integral_to_maxwell
 #print axioms CFT.LiftingSteps.no_superposition_open
+#print axioms CFT.LongNeck.density_expansion
+#print axioms CFT.LongNeck.log_Zs
+#print axioms CFT.LongNeck.Zs_pos
+#print axioms CFT.LongNeck.log_Z
+#print axioms CFT.LongNeck.energy_Z
+#print axioms CFT.LongNeck.Sq_eq
+#print axioms CFT.LongNeck.Sq_deriv
+#print axioms CFT.LongNeck.semiclassical
+#print axioms CFT.LongNeck.ix14_headline
 #print axioms CFT.LongNeckSchwarzian.junction_two_sided
 #print axioms CFT.LongNeckSchwarzian.junction_small_of_long_neck
 #print axioms CFT.LongNeckSchwarzian.junction_tendsto_zero
@@ -9994,6 +10006,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NeckBH.TRN_eq
 #print axioms CFT.NeckBH.rn_thermo
 #print axioms CFT.NeckBH.rn_schwarzian
+#print axioms CFT.NeckBH.temperature_scaled
+#print axioms CFT.NeckBH.lam_cancels
+#print axioms CFT.NeckBH.coupling_value
+#print axioms CFT.NeckBH.rn_free_energy
 #print axioms CFT.NeckBH.junction_from_length
 #print axioms CFT.NeckBH.long_neck
 #print axioms CFT.IXAssembly.ix15_neck_mode_dimension_characterization
@@ -10006,6 +10022,12 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NeckDirac.gN4_clifford
 #print axioms CFT.NeckDirac.tens_fderiv
 #print axioms CFT.NeckDirac.ldirac_split
+#print axioms CFT.NeckBH.neck_embed
+#print axioms CFT.NeckBH.neck_cover
+#print axioms CFT.NeckBH.exterior_embed
+#print axioms CFT.NeckBH.interior_embed
+#print axioms CFT.NeckBH.regions
+#print axioms CFT.NeckBH.neck_meets_all
 #print axioms CFT.NeckExactAssembly.neck_exact_solution
 #print axioms CFT.NeckExactAssembly.neck_ricci_eigenvalues
 #print axioms CFT.NeckExactAssembly.neck_eym_components
@@ -19499,6 +19521,18 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonemptyII5.exCond
 #print axioms CFT.NonemptyII5.star_B
 #print axioms CFT.NonemptyII5.exHeadline
+#print axioms CFT.NonemptyIX14.pos
+#print axioms CFT.NonemptyIX14.dθ
+#print axioms CFT.NonemptyIX14.wθ
+#print axioms CFT.NonemptyIX14.dσ
+#print axioms CFT.NonemptyIX14.dσ1
+#print axioms CFT.NonemptyIX14.cσ2
+#print axioms CFT.NonemptyIX14.exHeadline
+#print axioms CFT.NonemptyIX14.exEmbed
+#print axioms CFT.NonemptyIX14.onH
+#print axioms CFT.NonemptyIX14.exCover
+#print axioms CFT.NonemptyIX14.exRegions
+#print axioms CFT.NonemptyIX14.exRN
 #print axioms CFT.NonemptyIndex.nv_NullSplit_raychaudhuri
 #print axioms CFT.NonemptyIndex.nv_NullSplit_constraint_uu
 #print axioms CFT.NonemptyIndex.nv_AlphaI_det_lorentz
