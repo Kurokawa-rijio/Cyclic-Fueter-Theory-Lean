@@ -815,6 +815,7 @@ import CFT.Quantum.SchwarzianBoundaryCurve
 import CFT.Quantum.SchwarzianClassical
 import CFT.Quantum.SchwarzianDensityEnsembles
 import CFT.Quantum.SchwarzianDensityHeadline
+import CFT.Quantum.SchwarzianDiskAction
 import CFT.Quantum.SchwarzianDiskCurve
 import CFT.Quantum.SchwarzianDiskLimit
 import CFT.Quantum.SchwarzianEigenfunction
@@ -13230,6 +13231,21 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SchwEigen.sqrt_aux
 #print axioms CFT.SchwEigen.mean_energy
 #print axioms CFT.SchwEigen.ix29_headline
+#print axioms CFT.SchwDisk.gGam_gf
+#print axioms CFT.SchwDisk.pd_one
+#print axioms CFT.SchwDisk.pd_zero
+#print axioms CFT.SchwDisk.deriv_coth
+#print axioms CFT.SchwDisk.deriv_sc
+#print axioms CFT.SchwDisk.scalR_disk
+#print axioms CFT.SchwDisk.dilaton_eq
+#print axioms CFT.SchwDisk.inner_R
+#print axioms CFT.SchwDisk.inner_phi
+#print axioms CFT.SchwDisk.turning
+#print axioms CFT.SchwDisk.gauss_bonnet
+#print axioms CFT.SchwDisk.mI_exact
+#print axioms CFT.SchwDisk.schwarzian_from_disk
+#print axioms CFT.SchwDisk.disk_saddle
+#print axioms CFT.SchwDisk.phi_h_limit
 #print axioms CFT.SchwDisk.poincare_same
 #print axioms CFT.SchwDisk.dg_inv
 #print axioms CFT.SchwDisk.pd_dg
