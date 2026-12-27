@@ -368,6 +368,7 @@ import CFT.Quantum.CapStressLocal
 import CFT.Quantum.CapTestField
 import CFT.Quantum.CasimirAbel
 import CFT.Quantum.ClaimAssemblyXV5To9
+import CFT.Quantum.ClassicalOrbits
 import CFT.Quantum.ClosedUniverseSinglets
 import CFT.Quantum.CoherentCircle
 import CFT.Quantum.CoherentKernel

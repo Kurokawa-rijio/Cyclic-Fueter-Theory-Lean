@@ -371,6 +371,7 @@ import CFT.Quantum.CapStressLocal
 import CFT.Quantum.CapTestField
 import CFT.Quantum.CasimirAbel
 import CFT.Quantum.ClaimAssemblyXV5To9
+import CFT.Quantum.ClassicalOrbits
 import CFT.Quantum.ClosedUniverseSinglets
 import CFT.Quantum.CoherentCircle
 import CFT.Quantum.CoherentKernel
@@ -7048,6 +7049,21 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ClaimAssemblyXV.xv8_reduced_density_eq_wave
 #print axioms CFT.ClaimAssemblyXV.xv8_reduced_density_zero_iff
 #print axioms CFT.ClaimAssemblyXV.xv9_graviton_mode
+#print axioms CFT.NeckOrbit.Tc_spec
+#print axioms CFT.NeckOrbit.Tc_eq
+#print axioms CFT.NeckOrbit.on_ext
+#print axioms CFT.NeckOrbit.Kc_const
+#print axioms CFT.NeckOrbit.H_const
+#print axioms CFT.NeckOrbit.on_traj
+#print axioms CFT.NeckOrbit.Tc_const
+#print axioms CFT.NeckOrbit.orb_pos
+#print axioms CFT.NeckOrbit.clk_deriv
+#print axioms CFT.NeckOrbit.clk_inverse
+#print axioms CFT.NeckOrbit.orbit_solution
+#print axioms CFT.NeckOrbit.circle_angle
+#print axioms CFT.NeckOrbit.on_orbit
+#print axioms CFT.NeckOrbit.vi6_orbits
+#print axioms CFT.NeckOrbit.vi6_orbits_nonempty
 #print axioms CFT.Singlets.antisym_sym_contract
 #print axioms CFT.Singlets.unit_mul_isometry
 #print axioms CFT.Singlets.left_invariant
