@@ -56,12 +56,7 @@ theorem rot_mul (R R' : Matrix (Fin N) (Fin N) ℝ) (f : V N → ℝ) : rot (R *
 
 /-- 補題（中）：直交行列は内積を保つ（球面を球面に移す） -/
 theorem mv_ip {R : Matrix (Fin N) (Fin N) ℝ} (hR : R * Rᵀ = 1) (x y : V N) : ip (mv Rᵀ x) (mv Rᵀ y) = ip x y := by
-  have e : ∀ a b : V N, ip a b = (a : Fin N → ℝ) ⬝ᵥ (b : Fin N → ℝ) := fun a b => by
-    unfold ip
-    rw [PiLp.inner_apply]
-    refine sum_congr rfl fun i _ => ?_
-    show b i * a i = a i * b i
-    ring
+  have e : ∀ a b : V N, ip a b = (a : Fin N → ℝ) ⬝ᵥ (b : Fin N → ℝ) := fun a b => ip_eq a b
   rw [e, e]
   show (Rᵀ *ᵥ (x : Fin N → ℝ)) ⬝ᵥ (Rᵀ *ᵥ (y : Fin N → ℝ)) = _
   rw [Matrix.mulVec_transpose R (x : Fin N → ℝ), ← Matrix.dotProduct_mulVec, Matrix.mulVec_mulVec, hR, Matrix.one_mulVec]
