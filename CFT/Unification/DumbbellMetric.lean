@@ -7,13 +7,16 @@
     U(p)² Σ_i v_i w_i = (ℓ²/ρ²)( v₀w₀ + dρ(v)dρ(w) ) + ℓ² Σ_i dm_i(v) dm_i(w)        (neck_metric)
   v, w は任意の接ベクトル、d は実際の微分(fderiv)、U は DumbbellSpinConnection.lean の capU, neckU の値。
   Σ n_i² = 1、e^σ n_i = x_i、Σ m_i² = 1、ρ m_i = x_i も示す(座標の読みかえ)。
-  枠 e_a = U⁻¹∂_a であること(capFrame_e, neckFrame_e)と合わせると、e_a はこの計量の正規直交枠である。
+  枠 e_a = U⁻¹∂_a であること(capFrame_e, neckFrame_e)と UV = 1 を合わせて読めば、
+  ℓ ≠ 0 のとき e_a はこの計量の正規直交枠である(定理としては述べていない)。
 
   断り:
     * Σ dn_i² を S³ の、Σ dm_i² を S² の標準の計量と読むのは、単位球面に ℝ⁴、ℝ³ から誘導した計量としてである
       (角度座標の式は書いていない)。(ℓ²/ρ²)(dx₀² + dρ²) は半径 ℓ の H² の上半平面の計量
-    * ローレンツ側の帽子 ℓ²cos²η(−dη² + dΩ₃²) は σ = iη とした解析接続で、Lean では扱わない。
-      ℝ⁴ の直交座標の Wick 回転ではない
+    * ローレンツ側の帽子 ℓ²cos²η(−dη² + dΩ₃²) は σ = iη とした解析接続で、この対応は Lean では扱わない。
+      ℝ⁴ の直交座標の Wick 回転ではない。Euclid 側の計量は、σ = 0 でくびれた全体(−∞ < σ < ∞)である
+    * 示すのは各点での双線形形式の等式。ℝ × S³、H² × S² との微分同相は主張しない。
+      「半径 ℓ」と読むのは ℓ > 0 のとき
 -/
 import CFT.Unification.DumbbellSpinConnection
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
@@ -22,7 +25,7 @@ namespace CFT.BdR
 
 open CFT.SmoothBridge
 
-/-! ### 枠と座標 -/
+/-! ### 枠と座標(e_a x_i = V δ_ai) -/
 
 theorem capFrame_e {l : ℝ} (hl : l ≠ 0) (a i : Fin 4) :
     (capFrame hl).e a (coordOn capDom i) = capV l * dl (SmOn capDom) a i := by
