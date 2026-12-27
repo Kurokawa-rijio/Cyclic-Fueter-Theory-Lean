@@ -45,7 +45,7 @@ structure Alt3 (H : ι → ι → ι → R) : Prop where
   s23 : ∀ a b c, H a b c = -H a c b
 
 theorem Alt3.s13 {H : ι → ι → ι → R} (h : Alt3 H) (a b c : ι) : H a b c = -H c b a := by
-  rw [h.s12 a b c, h.s23 b a c, h.s12 b c a]
+  rw [h.s12 a b c, h.s23 b a c, h.s12 b c a, neg_neg]
 
 theorem Alt3.cyc {H : ι → ι → ι → R} (h : Alt3 H) (a b c : ι) : H a b c = H b c a := by
   rw [h.s12 a b c, h.s23 b a c, neg_neg]
@@ -153,10 +153,8 @@ theorem bianchi1 (n j k m : ι) : F.Riem n j k m + F.Riem n k m j + F.Riem n m j
       = (F.e k (F.Γ n j m) - F.e m (F.Γ n j k)) + (F.e m (F.Γ n k j) - F.e j (F.Γ n k m))
         + (F.e j (F.Γ n m k) - F.e k (F.Γ n m j)) := by
     simp only [br, map_sub]; ring
-  rw [Finset.sum_add_distrib, Finset.sum_add_distrib, Finset.sum_sub_distrib,
-    Finset.sum_sub_distrib, Finset.sum_sub_distrib, Finset.sum_add_distrib,
-    Finset.sum_add_distrib] at hs
-  simp only [Riem, curv]
+  simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib] at hs
+  simp only [Riem, curv, Finset.sum_sub_distrib]
   linear_combination hJ + hs - hd
 
 /-- 曲率の対称性 R_abkd = R_kdab -/
@@ -193,9 +191,8 @@ theorem curv_add (P : ι → ι → ι → R) (n j k m : ι) :
           + (P n x k * P x j m - P n x m * P x j k)) :=
     Finset.sum_congr rfl fun x _ => by
       rw [F.metric n x k, F.metric n x m]; simp only [br]; ring
-  rw [Finset.sum_add_distrib, Finset.sum_add_distrib, Finset.sum_sub_distrib,
-    Finset.sum_sub_distrib, Finset.sum_sub_distrib] at hs
-  simp only [Riem, curv, D3, map_add]
+  simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib] at hs
+  simp only [Riem, curv, D3, map_add, Finset.sum_add_distrib, Finset.sum_sub_distrib]
   linear_combination hs
 
 /-- 共変微分は完全反対称性を保つ(1) -/
@@ -223,7 +220,7 @@ theorem D3_s23 {H : ι → ι → ι → R} (hH : Alt3 H) (a b c d : ι) :
 theorem D3_smul (s : ℚ) (H : ι → ι → ι → R) (a b c d : ι) :
     F.D3 (fun a b c => algebraMap ℚ R s * H a b c) a b c d = algebraMap ℚ R s * F.D3 H a b c d := by
   have h0 : F.e a (algebraMap ℚ R s * H b c d) = algebraMap ℚ R s * F.e a (H b c d) := by
-    rw [← Algebra.smul_def, map_smul, Algebra.smul_def]
+    rw [Derivation.leibniz, Derivation.map_algebraMap, smul_zero, add_zero, smul_eq_mul]
   simp only [D3]
   rw [h0, mul_sub, Finset.mul_sum]
   congr 1
