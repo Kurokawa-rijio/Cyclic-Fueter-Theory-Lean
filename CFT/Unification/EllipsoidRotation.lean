@@ -23,7 +23,7 @@ noncomputable def mv (R : Matrix (Fin N) (Fin N) ℝ) (x : V N) : V N := (WithLp
 /-- 回転の関数への作用 (R·f)(x) = f(Rᵀx)（定義） -/
 noncomputable def rot (R : Matrix (Fin N) (Fin N) ℝ) (f : V N → ℝ) (x : V N) : ℝ := f (mv Rᵀ x)
 
-theorem quad_eq (S : Matrix (Fin N) (Fin N) ℝ) (x : V N) : quad S x = (x : Fin N → ℝ) ⬝ᵥ S *ᵥ x := by
+theorem quad_dot (S : Matrix (Fin N) (Fin N) ℝ) (x : V N) : quad S x = (x : Fin N → ℝ) ⬝ᵥ S *ᵥ x := by
   unfold quad
   show _ = ∑ i, x i * ∑ j, S i j * x j
   refine sum_congr rfl fun i _ => ?_
@@ -34,7 +34,7 @@ theorem quad_eq (S : Matrix (Fin N) (Fin N) ℝ) (x : V N) : quad S x = (x : Fin
 theorem rot_quad (R S : Matrix (Fin N) (Fin N) ℝ) : rot R (quad S) = quad (R * S * Rᵀ) := by
   funext x
   show quad S (mv Rᵀ x) = _
-  rw [quad_eq, quad_eq]
+  rw [quad_dot, quad_dot]
   show (Rᵀ *ᵥ (x : Fin N → ℝ)) ⬝ᵥ S *ᵥ (Rᵀ *ᵥ (x : Fin N → ℝ)) = _
   rw [← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, Matrix.dotProduct_mulVec (x : Fin N → ℝ) R, Matrix.mulVec_transpose]
 
@@ -57,7 +57,8 @@ theorem rot_mul (R R' : Matrix (Fin N) (Fin N) ℝ) (f : V N → ℝ) : rot (R *
 /-- 補題（中）：直交行列は内積を保つ（球面を球面に移す） -/
 theorem mv_ip {R : Matrix (Fin N) (Fin N) ℝ} (hR : R * Rᵀ = 1) (x y : V N) : ip (mv Rᵀ x) (mv Rᵀ y) = ip x y := by
   have e : ∀ a b : V N, ip a b = (a : Fin N → ℝ) ⬝ᵥ (b : Fin N → ℝ) := fun a b => by
-    show ∑ i, _ = ∑ i, _
+    unfold ip
+    rw [PiLp.inner_apply]
     refine sum_congr rfl fun i _ => ?_
     show b i * a i = a i * b i
     ring
@@ -91,7 +92,7 @@ theorem rot_deriv {R : ℝ → Matrix (Fin N) (Fin N) ℝ} {M : Matrix (Fin N) (
       simp only [Matrix.mul_apply, Matrix.transpose_apply]
     simp only [e]
     refine (HasDerivAt.sum fun j _ => (HasDerivAt.sum fun i _ => (h3 a i).mul_const (T i j)).mul (h3 b j)).congr_deriv ?_
-    have e2 : (M * T + T * Mᵀ) a b = (M * T * (1 : Matrix (Fin N) (Fin N) ℝ)ᵀ + 1 * T * Mᵀ) a b := by
+    have e2 : (M * T + T * Mᵀ) a b = (M * T * (1 : Matrix (Fin N) (Fin N) ℝ)ᵀ + (1 : Matrix (Fin N) (Fin N) ℝ) * T * Mᵀ : Matrix (Fin N) (Fin N) ℝ) a b := by
       rw [Matrix.transpose_one, Matrix.mul_one, Matrix.one_mul]
     rw [e2, Matrix.add_apply, ← h1]
     simp only [Matrix.mul_apply, Matrix.transpose_apply]
@@ -99,7 +100,7 @@ theorem rot_deriv {R : ℝ → Matrix (Fin N) (Fin N) ℝ} {M : Matrix (Fin N) (
   have sk : Mᵀ = -M := by
     ext a b
     have k := key 1 a b
-    have c : (fun t => (R t * 1 * (R t)ᵀ) a b) = fun _ => (1 : Matrix (Fin N) (Fin N) ℝ) a b := funext fun t => by rw [Matrix.mul_one, h2]
+    have c : (fun t => (R t * (1 : Matrix (Fin N) (Fin N) ℝ) * (R t)ᵀ : Matrix (Fin N) (Fin N) ℝ) a b) = fun _ => (1 : Matrix (Fin N) (Fin N) ℝ) a b := funext fun t => by rw [Matrix.mul_one, h2]
     rw [c] at k
     have z := k.unique (hasDerivAt_const (0 : ℝ) _)
     rw [Matrix.mul_one, Matrix.one_mul, Matrix.add_apply] at z
@@ -125,7 +126,7 @@ theorem skew_curve {M : Matrix (Fin N) (Fin N) ℝ} (hM : Mᵀ = -M) : ∃ R : �
     rw [zero_smul, NormedSpace.exp_zero]
   · beta_reduce
     rw [← Matrix.exp_transpose, Matrix.transpose_smul, hM, smul_neg,
-      ← Matrix.exp_add_of_commute _ _ (Commute.refl (t • M)).neg_right, add_neg_cancel, NormedSpace.exp_zero]
+      ← Matrix.exp_add_of_commute ℝ _ _ (Commute.refl (t • M)).neg_right, add_neg_cancel, NormedSpace.exp_zero]
   · have h : HasDerivAt (fun t : ℝ => NormedSpace.exp ℝ (t • M)) (NormedSpace.exp ℝ ((0 : ℝ) • M) * M) 0 := hasDerivAt_exp_smul_const M 0
     rw [zero_smul, NormedSpace.exp_zero, Matrix.one_mul] at h
     exact ((LinearMap.toContinuousLinearMap (Matrix.entryLinearMap ℝ ℝ i j)).hasFDerivAt.comp_hasDerivAt (0 : ℝ) h)
