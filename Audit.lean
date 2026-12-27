@@ -1247,6 +1247,7 @@ import CFT.Unification.ConvexWzwDensityBridges
 import CFT.Unification.CubicInvariant
 import CFT.Unification.DiagonalFifty
 import CFT.Unification.DomainWallZeroModes
+import CFT.Unification.DumbbellSpinConnection
 import CFT.Unification.DyonHiggsQuantizationAssembly
 import CFT.Unification.EYMInitialData
 import CFT.Unification.Ellipsoid54Decomposition
@@ -18171,6 +18172,33 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Chirality.helicity_chern
 #print axioms CFT.Chirality.chiral_protected
 #print axioms CFT.Chirality.conjugate_branch
+#print axioms CFT.BdR.lap_const_mul
+#print axioms CFT.BdR.D_rsq
+#print axioms CFT.BdR.lap_inv_rsq
+#print axioms CFT.BdR.D_rhosq
+#print axioms CFT.BdR.D_rho
+#print axioms CFT.BdR.lap_inv_rho
+#print axioms CFT.BdR.cap_ricci_offdiag
+#print axioms CFT.BdR.neck_ricci_offdiag
+#print axioms CFT.BdR.pdQ_apply
+#print axioms CFT.BdR.pdQ_coord
+#print axioms CFT.BdR.sqrtOn_mul_self
+#print axioms CFT.BdR.constOn_mul
+#print axioms CFT.BdR.constOn_inv_mul
+#print axioms CFT.BdR.capDom_open
+#print axioms CFT.BdR.rsq_pos
+#print axioms CFT.BdR.one_add_rsq_ne
+#print axioms CFT.BdR.capU_mul_capV
+#print axioms CFT.BdR.capU_harmonic
+#print axioms CFT.BdR.cap_yangMills
+#print axioms CFT.BdR.cap_ricci_ne
+#print axioms CFT.BdR.neckDom_open
+#print axioms CFT.BdR.rhosq_pos
+#print axioms CFT.BdR.rho_ne
+#print axioms CFT.BdR.neckU_mul_neckV
+#print axioms CFT.BdR.neckU_harmonic
+#print axioms CFT.BdR.neck_yangMills
+#print axioms CFT.BdR.neck_ricci_ne
 #print axioms CFT.DyonHiggsQuantization.xi5_dyon_neck_assembly
 #print axioms CFT.DyonHiggsQuantization.xi7_higgs_cap_neck_assembly
 #print axioms CFT.DyonHiggsQuantization.xv8_reduced_gauge_assembly
