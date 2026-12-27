@@ -826,6 +826,7 @@ import CFT.Quantum.SelfDualMassShell
 import CFT.Quantum.SelfDualUniform
 import CFT.Quantum.SemiclassicalClock
 import CFT.Quantum.SemiclassicalExamples
+import CFT.Quantum.SemiclassicalFinal
 import CFT.Quantum.SemiclassicalFlow
 import CFT.Quantum.SemiclassicalLimit
 import CFT.Quantum.SemiclassicalMeasure
@@ -9346,7 +9347,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Semiclassical.apx_lip
 #print axioms CFT.Semiclassical.apx_ne
 #print axioms CFT.Semiclassical.apx_lim
-#print axioms CFT.Semiclassical.InvH.apx
+#print axioms CFT.Semiclassical.InvH.near_fn
 #print axioms CFT.Semiclassical.InvH.cpt
 #print axioms CFT.Semiclassical.InvH.borel
 #print axioms CFT.JT.reduction_identity
@@ -13336,6 +13337,12 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Semiclassical.uniform_family_exists
 #print axioms CFT.Semiclassical.uniform_factor
 #print axioms CFT.Semiclassical.two_factor
+#print axioms CFT.Semiclassical.limit_measure_full
+#print axioms CFT.Semiclassical.hat_cont
+#print axioms CFT.Semiclassical.uniform_measure
+#print axioms CFT.Semiclassical.orbit_measure
+#print axioms CFT.Semiclassical.moving_orbit
+#print axioms CFT.Semiclassical.window_exists
 #print axioms CFT.Semiclassical.flow_conserves
 #print axioms CFT.Semiclassical.slice_cpt
 #print axioms CFT.Semiclassical.exp_cont

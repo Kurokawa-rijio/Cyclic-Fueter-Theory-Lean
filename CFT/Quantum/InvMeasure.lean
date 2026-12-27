@@ -88,7 +88,7 @@ structure InvH (μ : Measure E) (O : Set E) (e : ι → E) (G : ι → ι → �
   hi : ∀ b, Test O b → Integrable (fun p : E × (E →L[ℝ] ℝ) => hat μ b p.1 p.2) ν
 
 /-- 定理（重）：近似の関数では不変 -/
-theorem InvH.apx (H : InvH μ O e G U S Kl ν) {T : ℝ} (hT : 0 ≤ T) {A : Set (E × (E →L[ℝ] ℝ))} (hA : IsCompact A) (hn : A.Nonempty) (hK0 : IsCompact K0) (hKO : K0 ⊆ O)
+theorem InvH.near_fn (H : InvH μ O e G U S Kl ν) {T : ℝ} (hT : 0 ≤ T) {A : Set (E × (E →L[ℝ] ℝ))} (hA : IsCompact A) (hn : A.Nonempty) (hK0 : IsCompact K0) (hKO : K0 ⊆ O)
     (ht : ∀ z ∈ A, ∀ t ∈ Icc 0 T, (S t z).1 ∈ K0) :
     ∃ (K : Set E) (r0 : ℝ), IsCompact K ∧ K ⊆ O ∧ 0 < r0 ∧ ∀ r, 0 < r → r ≤ r0 →
       (∫ z, apx (S T '' A) r (S T z) ∂ν = ∫ z, apx (S T '' A) r z ∂ν) ∧ ∀ t ∈ Icc 0 T, ∀ z, apx (S T '' A) r (S t z) ≠ 0 → z.1 ∈ K := by
@@ -132,13 +132,15 @@ theorem InvH.cpt (H : InvH μ O e G U S Kl ν) {T : ℝ} (hT : 0 ≤ T) {A : Set
     (ht : ∀ z ∈ A, ∀ t ∈ Icc 0 T, (S t z).1 ∈ K0) : ν (S T '' A) = ν A := by
   rcases A.eq_empty_or_nonempty with rfl | hn
   · rw [image_empty]
-  obtain ⟨K, r0, hK, hKO', r00, hr⟩ := H.apx hT hA hn hK0 hKO ht
+  obtain ⟨K, r0, hK, hKO', r00, hr⟩ := H.near_fn hT hA hn hK0 hKO ht
   have cT := Fl.cont H.h H.hV H.hKl hT
   have hB : IsCompact (S T '' A) := hA.image cT.1
   let r : ℕ → ℝ := fun n => r0 * (1 / ((n : ℝ) + 1))
   have rp : ∀ n, 0 < r n := fun n => by positivity
   have rl : ∀ n, r n ≤ r0 := fun n => mul_le_of_le_one_right r00.le (by rw [div_le_one (by positivity)]; linarith [Nat.cast_nonneg (α := ℝ) n])
-  have rt : Tendsto r atTop (𝓝 0) := by simpa using tendsto_one_div_add_atTop_nhds_zero_nat.const_mul r0
+  have rt : Tendsto r atTop (𝓝 0) := by
+    have := (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).const_mul r0
+    rwa [mul_zero] at this
   have mK : MeasurableSet (K ×ˢ (univ : Set (E →L[ℝ] ℝ))) := hK.isClosed.measurableSet.prod MeasurableSet.univ
   have ib : Integrable ((K ×ˢ (univ : Set (E →L[ℝ] ℝ))).indicator fun _ => (1 : ℝ)) ν := (integrable_indicator_iff mK).2 (integrableOn_const.2 (Or.inr (H.hf K hK hKO')))
   have dm : ∀ t ∈ Icc 0 T, ∀ n z, ‖apx (S T '' A) (r n) (S t z)‖ ≤ (K ×ˢ (univ : Set (E →L[ℝ] ℝ))).indicator (fun _ => (1 : ℝ)) z := fun t ht' n z => by

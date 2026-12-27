@@ -823,6 +823,7 @@ import CFT.Quantum.SelfDualMassShell
 import CFT.Quantum.SelfDualUniform
 import CFT.Quantum.SemiclassicalClock
 import CFT.Quantum.SemiclassicalExamples
+import CFT.Quantum.SemiclassicalFinal
 import CFT.Quantum.SemiclassicalFlow
 import CFT.Quantum.SemiclassicalLimit
 import CFT.Quantum.SemiclassicalMeasure

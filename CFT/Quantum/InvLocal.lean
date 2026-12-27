@@ -115,4 +115,3 @@ theorem flow_invariant (hO : IsOpen O) (hU : ∀ n : ℕ, ContDiffOn ℝ n U O)
   exact gK z hz' t ht
 
 end CFT.Semiclassical
-
