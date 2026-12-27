@@ -327,6 +327,7 @@ import CFT.Junction.RealFunctionJunction
 import CFT.Junction.RootJunctionJump
 import CFT.Junction.SphericalJunction
 import CFT.Quantum.AdiabaticMode
+import CFT.Quantum.AffineDilation
 import CFT.Quantum.AffineEquivalence
 import CFT.Quantum.AffineGenerators
 import CFT.Quantum.AffineHeadline
@@ -6431,6 +6432,12 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.AdiabaticMode.omega_deriv
 #print axioms CFT.AdiabaticMode.w2_deriv
 #print axioms CFT.AdiabaticMode.wkb_expansion
+#print axioms CFT.PhysInner.lK_smooth
+#print axioms CFT.PhysInner.to_shift
+#print axioms CFT.PhysInner.dhat_formula
+#print axioms CFT.PhysInner.phys_model_dhat
+#print axioms CFT.PhysInner.phys_model_dhat_nonempty
+#print axioms CFT.PhysInner.dhat_formula_nonempty
 #print axioms CFT.PhysInner.gram_norm
 #print axioms CFT.PhysInner.gram_isometry
 #print axioms CFT.PhysInner.dense_eq
