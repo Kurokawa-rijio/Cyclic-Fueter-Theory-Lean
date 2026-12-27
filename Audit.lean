@@ -589,6 +589,7 @@ import CFT.Quantum.NeckFrameDirac
 import CFT.Quantum.NeckGeometricOptics
 import CFT.Quantum.NeckGrowthHeadline
 import CFT.Quantum.NeckGrowthMode
+import CFT.Quantum.NeckHedgehogDirac
 import CFT.Quantum.NeckHedgehogGauge
 import CFT.Quantum.NeckInvariantConfiguration
 import CFT.Quantum.NeckKillingFields
@@ -10125,6 +10126,27 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NeckGrowth.sol_zero
 #print axioms CFT.NeckGrowth.sol_even
 #print axioms CFT.NeckGrowth.neck_mode
+#print axioms CFT.NeckDirac.J_add
+#print axioms CFT.NeckDirac.J_smul
+#print axioms CFT.NeckDirac.gD_J
+#print axioms CFT.NeckDirac.J_inj
+#print axioms CFT.NeckDirac.add2
+#print axioms CFT.NeckDirac.neg2
+#print axioms CFT.NeckDirac.xs2
+#print axioms CFT.NeckDirac.spin_rot
+#print axioms CFT.NeckDirac.rt_add
+#print axioms CFT.NeckDirac.rt_smul
+#print axioms CFT.NeckDirac.rt_neg
+#print axioms CFT.NeckDirac.Ut_add
+#print axioms CFT.NeckDirac.Ut_smul
+#print axioms CFT.NeckDirac.Ut_inj
+#print axioms CFT.NeckDirac.rt_deriv
+#print axioms CFT.NeckDirac.J_deriv
+#print axioms CFT.NeckDirac.U_curve
+#print axioms CFT.NeckDirac.Xi_diff
+#print axioms CFT.NeckDirac.gV_diff
+#print axioms CFT.NeckDirac.UF_diff
+#print axioms CFT.NeckDirac.UF_partials
 #print axioms CFT.NeckDirac.half_facts
 #print axioms CFT.NeckDirac.half_deriv
 #print axioms CFT.NeckDirac.m2
