@@ -121,8 +121,7 @@ theorem gYM_mOm {H : ι → ι → ι → R} (hH : Alt3 H) (s : ℚ) (f : ι →
 
 variable [DecidableEq p] {m : Type*} [Fintype m] [DecidableEq m]
 
-omit [Fintype ι] [Fintype p] [DecidableEq p] [Fintype m] [DecidableEq m] in
-theorem eM_iota [Fintype ι] (a : ι) (X : Matrix p p R) :
+theorem eM_iota (a : ι) (X : Matrix p p R) :
     F.eM a (iota (m := m) X) = iota (F.eM a X) := by
   ext (i | i) (j | j) <;> simp [eM, iota]
 
