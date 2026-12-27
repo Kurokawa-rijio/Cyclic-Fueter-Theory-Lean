@@ -96,7 +96,7 @@ theorem energy_Z {C β : ℝ} (S0 : ℝ) (hC : 0 < C) (hβ : 0 < β) :
     ((hasDerivAt_inv hb).const_mul (2 * π ^ 2 * C))).add_const kZ)
   have e : (fun b => Real.log (rexp S0 * Zs C b)) =ᶠ[𝓝 β] fun b => S0 + 3 / 2 * Real.log C - 3 / 2 * Real.log b + 2 * π ^ 2 * C * b⁻¹ + kZ := by
     filter_upwards [eventually_gt_nhds hβ] with b hb
-    rw [log_Z S0 hC hb, div_eq_mul_inv]
+    rw [log_Z S0 hC hb, div_eq_mul_inv (2 * π ^ 2 * C) b]
   refine (h.congr_of_eventuallyEq e).congr_deriv ?_
   field_simp
   ring
