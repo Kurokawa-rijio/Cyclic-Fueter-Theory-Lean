@@ -573,6 +573,7 @@ import CFT.Quantum.MonopoleZeroModes
 import CFT.Quantum.NeckBlackHole
 import CFT.Quantum.NeckDensityPhaseDegreeAssembly
 import CFT.Quantum.NeckDiracSplit
+import CFT.Quantum.NeckEternal
 import CFT.Quantum.NeckExactAssembly
 import CFT.Quantum.NeckFieldSelection
 import CFT.Quantum.NeckFrameDirac

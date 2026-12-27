@@ -576,6 +576,7 @@ import CFT.Quantum.MonopoleZeroModes
 import CFT.Quantum.NeckBlackHole
 import CFT.Quantum.NeckDensityPhaseDegreeAssembly
 import CFT.Quantum.NeckDiracSplit
+import CFT.Quantum.NeckEternal
 import CFT.Quantum.NeckExactAssembly
 import CFT.Quantum.NeckFieldSelection
 import CFT.Quantum.NeckFrameDirac
@@ -9985,6 +9986,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NeckBH.TRN_eq
 #print axioms CFT.NeckBH.rn_thermo
 #print axioms CFT.NeckBH.rn_schwarzian
+#print axioms CFT.NeckBH.temperature_scaled
+#print axioms CFT.NeckBH.lam_cancels
+#print axioms CFT.NeckBH.coupling_value
+#print axioms CFT.NeckBH.rn_free_energy
 #print axioms CFT.NeckBH.junction_from_length
 #print axioms CFT.NeckBH.long_neck
 #print axioms CFT.IXAssembly.ix15_neck_mode_dimension_characterization
@@ -9997,6 +10002,12 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NeckDirac.gN4_clifford
 #print axioms CFT.NeckDirac.tens_fderiv
 #print axioms CFT.NeckDirac.ldirac_split
+#print axioms CFT.NeckBH.neck_embed
+#print axioms CFT.NeckBH.neck_cover
+#print axioms CFT.NeckBH.exterior_embed
+#print axioms CFT.NeckBH.interior_embed
+#print axioms CFT.NeckBH.regions
+#print axioms CFT.NeckBH.neck_meets_all
 #print axioms CFT.NeckExactAssembly.neck_exact_solution
 #print axioms CFT.NeckExactAssembly.neck_ricci_eigenvalues
 #print axioms CFT.NeckExactAssembly.neck_eym_components
