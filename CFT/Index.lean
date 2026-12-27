@@ -255,6 +255,7 @@ import CFT.Unification.XTenHeadline
 import CFT.Unification.EllipsoidHeadline
 import CFT.Quantum.CapTestField
 import CFT.Geometry.NeckActionHeadline
+import CFT.Quantum.SemiclassicalFinal
 
 namespace CFT.Index
 
@@ -657,10 +658,10 @@ alias VI_6_bracket_TK := CFT.AlphaVI.bracket_TK
 /-- VI.6(ダンベル、完（連言）、旧:🔒):部品。見出しは `VI_6_headline` -/
 alias VI_6_H_a := CFT.AlphaCompleteA.H_a
 
-/-- VI.8(ダンベル、部（推論欠落）、旧:完(外)):半古典極限。運動学:ミニ超空間。作用:EH の縮約。力学:半古典極限 -/
+/-- VI.8:旧い部品（縮約模型）。いまの見出しは VI_8_limit_measure・VI_8_orbit_clock -/
 alias VI_8_constraint_conserved := CFT.AlphaVI.constraint_conserved
 
-/-- VI.8(ダンベル、部（推論欠落）、旧:完(外)):半古典極限。運動学:ミニ超空間。作用:EH の縮約。力学:半古典極限 -/
+/-- VI.8:旧い部品（縮約模型）。いまの見出しは VI_8_limit_measure・VI_8_orbit_clock -/
 alias VI_8_instanton_action := CFT.AlphaVI.instanton_action
 
 
@@ -2799,5 +2800,17 @@ alias X_11_W_headline := CFT.CapGeg.x11w_headline
 
 /-- XIII.4-E(完（連言）):首のユークリッド作用は角と χ だけで決まる `CFT.NeckPatch.xiii4e_headline`。GHY と角の項は定義 -/
 alias XIII_4_E_headline := CFT.NeckPatch.xiii4e_headline
+
+/-- VI.8-A(完（連言）):半古典極限は正の測度で、h = 0 の上にあり流れで不変 `CFT.Semiclassical.limit_measure_full` -/
+alias VI_8_limit_measure := CFT.Semiclassical.limit_measure_full
+
+/-- VI.8-A(完（連言）):一様な宇宙での存在 `CFT.Semiclassical.uniform_measure` -/
+alias VI_8_uniform_measure := CFT.Semiclassical.uniform_measure
+
+/-- VI.8-B・C(完（連言）):古典の軌道を実現する厳密解と、時計 x の読み方 `CFT.WavePacket.orbit_clock` -/
+alias VI_8_orbit_clock := CFT.WavePacket.orbit_clock
+
+/-- VI.8-B(完（連言）):軌道の極限の測度、全体の質量は π `CFT.Semiclassical.orbit_measure` -/
+alias VI_8_orbit_measure := CFT.Semiclassical.orbit_measure
 
 end CFT.Index

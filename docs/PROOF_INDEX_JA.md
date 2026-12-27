@@ -1,0 +1,808 @@
+# 証明の索引（台帳の項目 → 定理 → ファイル）
+
+`scripts/GenerateProofIndex.py` が生成する。手で書き換えない。見出しの全文・限定は `docs/CLAIM_STATUS_JA.md`、モジュールの一覧は `FILE_GUIDE.md`。
+
+項目 182：完 167、部 5、🔒 5、数値 5
+
+## I　四元数と量子球（8 件）
+
+- **I.1**（完（連言））四元数の規約とノルムの乗法性
+  - `CFT/Foundations/QuaternionBasics.lean`：`i_sq`
+  - 同じ名前が複数：`ijk`
+  - `CFT/Foundations/FueterOperatorSquares.lean`：`conj_product`
+  - `CFT/Foundations/QuaternionConventionsNorm.lean`：`quaternion_conventions_and_norm_mul`
+- **I.2**（完（連言）巡回 Fueter 係数とその核
+  - `CFT/Foundations/HeadlineAssemblyI234.lean`：`i2_cyclic_fueter_kernel_rank`
+- **I.3**（完（連言）ρ
+  - `CFT/Foundations/HeadlineAssemblyI234.lean`：`i3_rho_su2_lorentz_real_structures`
+- **I.4**（完（連言）H² = E²、射影 P、量子計量
+  - `CFT/Foundations/HeadlineAssemblyI234.lean`：`i4_dirac_projector_quantum_metric`
+- **I.5**（完（単一）Q(p) の開いた上半球への全単射（単位四元数、半径 1）
+  - `CFT/Geometry/OpenHemisphereBijection.lean`：`qmap_bij`
+  - `CFT/Foundations/QuaternionBasics.lean`：`qD_unit`、`qD_upper`、`Qm_unit`
+- **I.6**（完（連言）Berry 曲率と Wigner 曲率の非ゲージ同値性
+  - `CFT/Foundations/BerryWignerConnections.lean`：`berry_not_gauge_wigner`、`curv_formula`、`ratio`
+  - `CFT/Foundations/BerryWignerCurvatureJet.lean`：`wigner_curvature_jet`、`berry_curvature_jet`
+- **I.7**（完（連言）H³ 上の Berry 接続と BPS 単極子
+  - `CFT/Geometry/HyperbolicBPSMonopoleClosed.lean`：`bps`、`bps_closed`、`aB_eq`、`apB_eq`
+  - `CFT/Geometry/HyperbolicBPSMonopole.lean`：`starF_closed`
+  - `CFT/Foundations/QuaternionBasics.lean`：`bps_k`、`bps_f`
+- **I.8**（完（連言）量子半球と相対双曲面は一つのものの二つの顔
+  - `CFT/Foundations/OneThingTwoFaces.lean`：`two_faces`
+  - `CFT/Foundations/G1RealStructures.lean`：`g1_tau1_fixed_det`、`g1_tau2_fixed_lorentz`、`g1_kappa_eq_tau1_tau2`
+  - `CFT/Foundations/SphereHyperboloidDuality.lean`：`det_M`、`real_slice_unitary`、`imag_slice_hermitian`、`wick_path`、`curvature_flip`、`hemisphere_on_sphere`、`hemisphere_deriv`、`hemisphere_conformal`、`equator_at_infinity`
+
+## II　3 次元の枠と空間の相（7 件）
+
+- **II.1**（完（連言）EYM + GHY 作用、W = r′ とスピン接続の関係
+  - `CFT/Unification/ActionSpinConnection.lean`：`spin_torsion_free`、`spin_is_witten`、`lambda_zero`、`junction_ghy`
+  - `CFT/Unification/SpinConnectionUnique.lean`：`spin_unique`
+  - `CFT/Unification/EYMInitialData.lean`：`ym_stress`、`sector_geodesic`、`phase_form`
+- **II.2**（部（推論欠落）平坦・S³(ℓ)・S²×ℝ 相の分類(CIS Theorem A)
+  - `CFT/Unification/UnifiedEquationPhases.lean`：`three_phases`
+  - `CFT/Unification/EYMInitialData.lean`：`phase_neck`
+- **II.3**（完（連言）大域的分類
+  - `CFT/Spherical/SliceGlobalPhases.lean`：`s3_global`、`s3_amplitude`、`s3_pole_regular`、`flat_global`
+  - `CFT/Unification/EYMInitialData.lean`：`phase_neck`
+- **II.4**（完（連言）相異なる Ricci 固有値の点での、Codazzi の方程式と σ₁・σ₂ 一定からなる 1 段目の一次方程式の一般解(4 個の数と 1 対 1)、構造式、第一段階の両立条件(必
+  - `CFT/Cartan/CodazziGeneralSolution.lean`：`ii4_headline`、`codazzi_general_solution`
+  - `CFT/Geometry/StrongClaimRangeAssembly.lean`：`ii4_headline_assembly`
+- **II.5**（完（連言）第二段階の両立条件(C2 枠
+  - `CFT/Cartan/SecondStageHeadline.lean`：`ii5_headline`
+  - `CFT/Cartan/SecondStageJetFrame.lean`：`e_BB_Lw`、`e_Lw`
+  - `CFT/Cartan/BjVanishesOnC2.lean`：`Bj_frame`
+- **II.6**（完（単一））対角型・整列型の非存在
+  - `CFT/Geometry/DiagonalClassNonexistence.lean`：`diagonal_class_degenerate`、`flow_s1`
+- **II.9**（完（単一）静的解は首(W ≡ 0)か平坦(W ≡ ±1)のみ
+  - `CFT/Spherical/StaticDumbbellNonexistence.lean`：`static_classification`、`static_W_trichotomy`、`const_of_discrete`、`flow_E0`、`E0_eq`
+  - `CFT/Unification/UnifiedEquationPhases.lean`：`br_lapse_d1`
+
+## III　接合（8 件）
+
+- **III.1**（完（連言）Israel 接合と法線応力の跳び
+  - `CFT/Junction/DumbbellJunctionNecessity.lean`：`israel_jump`
+  - `CFT/Junction/IsraelJunctionFromCurvature.lean`：`gauss_tube`
+  - `CFT/Junction/RealFunctionJunction.lean`：`rj_tube_mismatch`、`rj_color_dumbbell`
+  - `CFT/Junction/IsraelTimelikeObstructionAssembly.lean`：`timelike_shellfree_impossible`
+- **III.2**（完（連言）波面での k^μ[T_μν] = 0
+  - `CFT/Junction/NullDiscontinuityStress.lean`：`null_front`
+  - `CFT/Junction/IsraelJunctionFromCurvature.lean`：`jump_mixed`
+  - `CFT/Junction/RealFunctionJunction.lean`：`rj_null_real`、`rj_front_tangential`
+- **III.3**（完（単一））質量の下限 M₂ ≥ r₀
+  - `CFT/Spherical/DumbbellShapeBasics.lean`：`penrose_from_constraints`
+  - `CFT/Junction/DumbbellJunctionNecessity.lean`：`integrand_nonneg`
+- **III.4**（完（連言）a = ℓ、首は平坦に開けない
+  - `CFT/Junction/NeckNoFlatAssembly.lean`：`neck_radius_and_no_flat`
+  - `CFT/Junction/DumbbellJunctionNecessity.lean`：`a_eq_l`、`M2_neck`
+  - `CFT/Junction/CapNeckGluing.lean`：`no_flat_from_constraints`
+- **III.5**（完（連言）Schwarzschild は条件 (I) を満たさない
+  - `CFT/Junction/DumbbellJunctionNecessity.lean`：`schw_not_I`
+  - `CFT/Geometry/SchwarzschildSectionalCurvature.lean`：`schwarzschild_not_condition_I`
+- **III.6**（完（連言）平坦極限との整合
+  - `CFT/Junction/DumbbellJunctionNecessity.lean`：`cap_newton`、`flat_mass_rate`
+- **III.7**（完（単一））ℓ*/(2G) = √π M_Pl/g
+  - `CFT/Foundations/ClaimAssembly.lean`：`ell_min_mass_of_einstein`
+  - `CFT/Junction/DumbbellJunctionNecessity.lean`：`min_mass`
+  - `CFT/Unification/EYMInitialData.lean`：`ell_cap`
+- **III.9**（完（連言）Gauss–Codazzi、時間的・空間的・ヌルの接合
+  - `CFT/Junction/SphericalJunction.lean`：`no_shell_iff`、`constraint_form`
+  - `CFT/Junction/RealFunctionJunction.lean`：`rj_slice_dumbbell`
+  - `CFT/Junction/IsraelTimelikeObstructionAssembly.lean`：`gauss_shellfree_gnn_eq`
+
+## IV　時間発展とミニ超空間（9 件）
+
+- **IV.1**（部（推論欠落）初期データと適切性
+  - `CFT/Spherical/CapNeckIntegrals.lean`：`cap_constraint`、`junction_jumps`
+  - 同じ名前が複数：`neck_constraint`
+- **IV.2**（完（連言）波面での跳びの輸送
+  - `CFT/Spherical/WavefrontEvolution.lean`：`jump_const`、`ruu_jump`
+  - `CFT/Spherical/GoursatEvolutionConstraints.lean`：`goursat_W`
+  - `CFT/Junction/RealFunctionJunction.lean`：`rj_Wu_transport`、`rj_ruu_corner`
+- **IV.3**（完（単一））二重ヌル方程式から中心の式を導出
+  - `CFT/Spherical/CompletionNeckDynamics.lean`：`center_ode`
+- **IV.4**（完（単一））中心の質量 dE/dτ = −2W²r′
+  - `CFT/Foundations/ClaimAssembly.lean`：`energy_deriv_nonneg`
+  - `CFT/Spherical/WavefrontEvolution.lean`：`energy_deriv`、`energy_nondecreasing`
+- **IV.5**（完（連言））有限時間崩壊、t < πr₁/2
+  - `CFT/Spherical/NeckThroatCollapse.lean`：`acc_le`、`r_lt`
+  - `CFT/Spherical/NeckCollapseExact.lean`：`collapse_reaches_zero`
+- **IV.7**（完（連言）gd と首のヌル波面
+  - `CFT/Spherical/WavefrontEvolution.lean`：`front_deriv`
+  - `CFT/Spherical/GoursatEvolutionConstraints.lean`：`front_gd_inv`、`neck_mercator`
+- **IV.8**（完（連言）波面到着時間、キャップ寿命
+  - `CFT/Spherical/WavefrontEvolution.lean`：`fronts_meet_before`、`cap_lifetime`
+- **IV.9**（完（連言））平坦極限
+  - `CFT/Spherical/GoursatEvolutionConstraints.lean`：`flat_clock`、`flat_front`
+- **IV.12**（完（連言）HJ 厳密解と WKB 波動関数の WDW 解
+  - 同じ名前が複数：`hj_exact`、`wdw_exact`
+  - `CFT/Spherical/HjWkbAssembly.lean`：`hj_wkb_wdw_exact`
+
+## V　Dirac 場と量子応力（7 件）
+
+- **V.1**（完（連言）共形対応、FW 生成子、スピン接続、FW 変換(静的な外場)
+  - `CFT/Quantum/WignerRotationHolonomy.lean`：`metric_pullback`、`transport`、`berry_fueter_gauge`
+  - `CFT/Quantum/FoldyWouthuysenExpansion.lean`：`fw_order2`
+  - `CFT/Quantum/FoldyWouthuysenSecond.lean`：`second_fw`、`double_comm_pi`
+  - `CFT/Quantum/FwBetaNeckAssembly.lean`：`fw_two_steps`、`double_comm_pi_sum`
+  - `CFT/Quantum/ConformalDiracBall.lean`：`v1_conformal_headline`
+  - `CFT/Quantum/BerryFueterGlobalGauge.lean`：`v1_connection_headline`
+  - `CFT/Quantum/SpinConnectionPullback.lean`：`v1_spin_connection_headline`
+  - `CFT/Quantum/MomentumSpaceMetrics.lean`：`ballMap_metric`
+  - `CFT/Quantum/FoldyWouthuysenStaticField.lean`：`v1_fw_headline_smooth`
+  - `CFT/Quantum/HemisphereDiracHeatKernel.lean`：`fw_generator`
+  - `CFT/Quantum/FoldyWouthuysenExact.lean`：`fw_exact`
+- **V.2**（完（連言）準位 3/2 − 3λ、3/2 + λ(左不変な 4 次元の部分空間)
+  - `CFT/Quantum/HemisphereDiracHeatKernel.lean`：`SS_singlet`、`level_shift`、`level_triplet`
+- **V.4**（完（連言）Gauss 写像から sin²χ = 2Gm/r
+  - `CFT/Quantum/HemisphereDiracHeatKernel.lean`：`gauss_compactness`、`gauss_vacuum`
+  - `CFT/Geometry/GaussMapSinSqMass.lean`：`sin_sq_chi_eq_two_Gm_div_r`
+- **V.5**（完（連言）端点 Dirac 方程式の limit-point 性(動径の作用素で κ ≥ 1/2 の一般の場合と、帽子の両極の一重項 κ = 1)
+  - `CFT/Spherical/CapNeckIntegrals.lean`：`endpoint_F`
+  - `CFT/Quantum/DiracEndpointAsymptotics.lean`：`xy_system`
+  - `CFT/Quantum/DiracLimitPointCap.lean`：`v5_headline`、`not_limitPoint_of_lt_half`、`weyl_one_dim`、`cap_limitPoint`、`cap_left_pole`、`cap_right_pole`
+  - `CFT/Quantum/DiracLimitPoint.lean`：`endpoint_zero`、`limitPoint_of_half_le`
+- **V.7**（完（連言）量子応力と反作用
+  - `CFT/Quantum/CapStressHeadline.lean`：`v7_headline`、`goldstone`
+  - `CFT/Quantum/FRWCurvature.lean`：`curvature`
+  - `CFT/Quantum/ScalarTraceAnomaly.lean`：`box_eq`、`trace_anomaly`
+  - `CFT/Quantum/ConformalTrace.lean`：`conserved`
+  - `CFT/Quantum/CapStressLocal.lean`：`total_conserved_at`、`cap_conserved`
+  - `CFT/Quantum/AdiabaticMode.lean`：`mode_iff`、`w2_deriv`、`wkb_expansion`
+  - `CFT/Quantum/DiracMode.lean`：`bloch`、`algebra`、`x0_deriv`、`z0_deriv`、`y1_deriv`、`x2_deriv`、`z2_deriv`、`y3_deriv`
+  - `CFT/Quantum/VectorMode.lean`：`longitudinal`、`scalar_exp`、`long_exp`、`expansion`、`diff_energy`、`energy_form`、`long_log`、`sg0_deriv`、`sp_deriv`、`sp1_deriv`、`lg0_deriv`、`lg2_deriv`、`lp_deriv`、`lp1_deriv`
+  - `CFT/Quantum/QuantumStressJTZeroModeClassification.lean`：`v7_backreaction_roots`
+  - `CFT/Quantum/QuantumStressBackreactionAssembly.lean`：`quantum_stress_backreaction`
+- **V.7-N**（完（連言）首 AdS₂ × S² の上の自由な共形場(共形結合のスカラー n_S、Dirac n_D、背景 SU(2) に結合しないゲージ場 n_V)の量子応力
+  - `CFT/Quantum/NeckQuantumHeadline.lean`：`neck_stress`、`neck_einstein2`、`v7n_backreaction`、`first_order`
+  - `CFT/Quantum/NeckStressFields.lean`：`three_fields`、`dirac_modes`、`dirac_sum`
+  - `CFT/Quantum/NeckStress.lean`：`heat_orders`、`dker_deriv`
+  - `CFT/Quantum/NeckModes.lean`：`Q_zero`、`Q_rec`、`Q_ode`、`Q_log`、`sum1`、`sum2`
+- **V.7′**（完（連言）背景 SU(2) 場(メロン W = 0)の量子揺らぎと反作用
+  - `CFT/Quantum/MeronHeadline.lean`：`v7p_headline`、`background_energy`
+  - `CFT/Quantum/MeronAction.lean`：`mag_expand`、`lag_expand`、`ghost`、`operators`
+  - `CFT/Quantum/MeronSpectrum.lean`：`vector_operator`、`scalar_spectrum`、`vector_spectrum`
+  - `CFT/Foundations/Sl2Strings.lean`：`decomposition`
+  - `CFT/Quantum/MeronFields.lean`：`qq_prim`、`qq_independent`
+  - `CFT/Quantum/MeronLevels.lean`：`level`、`vector_functions`、`scalar_functions`
+  - `CFT/Quantum/MeronModeCount.lean`：`idx_sum`、`reindex`、`Emer_lim`、`meron_energy`
+  - `CFT/Quantum/MeronModeSum.lean`：`meron_log`
+
+## VI　量子化と半古典極限（4 件）
+
+- **VI.3**（完（単一））S³ 相は宇宙定数なしでは静的でない
+  - `CFT/Spherical/UltrastaticSphereNoGo.lean`：`static_S3_YM_impossible`
+  - `CFT/Quantum/NeckWDWReducedPhase.lean`：`s3_not_ultrastatic`
+  - `CFT/Spherical/UltrastaticSphereSmooth.lean`：`static_S3_YM_impossible_smooth`
+- **VI.4**（完（連言）WDW 方程式の厳密解(二つの順序、二つの枝)
+  - `CFT/Quantum/WDWTwoBranches.lean`：`wdw_exact_of`、`wdw_exact_neg`、`wdw_exact_LB`、`wdw_exact_LB_neg`
+- **VI.6**（完（連言）物理的内積(P1〜P3 のもとで一意)
+  - `CFT/Quantum/AffineHeadline.lean`：`vi6_headline`、`half_plane`
+  - `CFT/Quantum/AffineUniqueness.lean`：`classification`、`inner_unique`
+  - `CFT/Quantum/AffinePhysicalSpace.lean`：`phys_model`
+  - `CFT/Quantum/AffineStandardIrreducible.lean`：`S_irred`
+  - `CFT/Quantum/AffineGenerators.lean`：`khat_sa`、`dhat_sa`
+- **VI.8**（完（連言））半古典極限
+  - `CFT/Quantum/SemiclassicalFinal.lean`：`limit_measure_full`、`uniform_measure`、`orbit_measure`、`moving_orbit`、`window_exists`
+  - `CFT/Quantum/InvLocal.lean`：`flow_invariant`
+  - `CFT/Quantum/SemiclassicalLimit.lean`：`time_emergence`
+  - `CFT/Quantum/SemiclassicalFlow.lean`：`uniform_time_emergence`、`hat_shell`、`flow_conserves`、`uniform_flow`、`lapse_reparam`
+  - `CFT/Quantum/SemiclassicalExamples.lean`：`hat_flow_point`、`uniform_flow_exists`、`uniform_family_exists`、`uniform_factor`
+  - `CFT/Quantum/SemiclassicalClock.lean`：`orbit_clock`
+  - `CFT/Quantum/UniformActionWdw.lean`：`uniform_action`、`wdw_from_action`
+
+## VII　内部空間とゼロモード（8 件）
+
+- **VII.1**（完（連言）磁荷の量子化、YM 一様場、'tHooft 分解
+  - `CFT/Unification/MonopoleBundleChern.lean`：`dirac_quantization`、`chern_eq_two_q`
+  - `CFT/Unification/MagneticChargeQuantizationAssembly.lean`：`magnetic_charge_quantization`
+- **VII.3**（完（連言）SU(2) 単独で独立な超電荷 Y を作れない障害
+  - `CFT/Unification/N1ObstructionBreaking.lean`：`center_pure_trivial`、`no_mixing`
+  - `CFT/Unification/HyperchargeObstructionAssembly.lean`：`hypercharge_left_obstruction`
+  - `CFT/Unification/HyperchargeCommutantAssembly.lean`：`hypercharge_obstruction_so4`
+- **VII.4**（完（連言）S⁹ の楕円体変形（ℝ¹⁰ = ℍ ⊕ ℝ⁶、半軸 a が 4 方向、c が 6 方向、ρ = a/c）
+  - `CFT/Quantum/VII4Headline.lean`：`vii4_expansion`、`vii4_round`、`vii4_local_min`
+  - `CFT/Quantum/EllipsoidIntrinsic.lean`：`mu_eq`
+  - `CFT/Quantum/EllipsoidMuExpand.lean`：`mu_expand`
+  - `CFT/Quantum/EllipsoidLamExpand.lean`：`Lam_expand`
+  - `CFT/Quantum/EllipsoidScale.lean`：`Lam_cm`
+  - `CFT/Quantum/EllipsoidLower.lean`：`lower`
+  - `CFT/Quantum/EllipsoidSphereModel.lean`：`dirac_link`
+  - `CFT/Quantum/EllipsoidQuasiMode.lean`：`Gam_Ws`
+  - `CFT/Foundations/SphereGap.lean`：`gap`
+  - `CFT/Foundations/SphereIntegral.lean`：`int_d`
+- **VII.6**（完（連言）奇数次元の指数は 0
+  - `CFT/Quantum/OddDiracIndexMonopoleZeroMode.lean`：`vii6_odd_dirac_index_zero`
+  - `CFT/Foundations/ClaimReinforcement.lean`：`index_eq_zero_finrank`
+- **VII.7**（完（連言）ゼロモード厳密解、2\|q\| 個、カイラリティ sign(q)
+  - 同じ名前が複数：`zero_mode`
+  - `CFT/Unification/MonopoleDiracGenerations.lean`：`monopole_zero_modes`
+  - `CFT/Quantum/ZeroModeL2Condition.lean`：`zero_mode_L2`
+  - `CFT/Unification/ClaimAssemblyVIIVIII.lean`：`zero_modes_integer_charge`、`zero_modes_half_charge`、`zero_mode_other_not_L2`
+  - `CFT/Quantum/MonopoleZeroModeHeadline.lean`：`vii7_headline`、`vii7_modes_regular`
+  - `CFT/Quantum/MonopoleZeroModeComplete.lean`：`zeroModes_eq_span`
+  - `CFT/Quantum/MonopoleDiracGauge.lean`：`flux_monopole`
+- **VII.8**（完（連言）SO(10) → Pati–Salam、一世代の電荷
+  - `CFT/Unification/S9ToPatiSalam.lean`：`ellipsoid_breaks`、`spinor16_charges`
+  - `CFT/Unification/N1ObstructionBreaking.lean`：`charges_leptons`
+  - `CFT/Unification/ClaimAssemblyVIIVIII.lean`：`ellipsoid_cross_block_zero`
+  - `CFT/Unification/PatiSalamGeneration.lean`：`vii8_headline`、`charge_table_qn`、`color_centralizer`、`BL_unique`、`color_action`
+  - `CFT/Unification/PatiSalamChargeUnique.lean`：`charge_generator_unique`
+  - `CFT/Unification/EllipsoidSymmetryAlgebra.lean`：`sphere_isometry_iff`、`ellipsoid_symmetry_SO`
+  - `CFT/Unification/EllipsoidSymmetryExp.lean`：`mem_stab_iff_exp`
+  - 定義・名前空間など（定理ではない）：`stabEquiv`、`CFT.PatiSalamLie.so6EquivSu4`、`so4EquivSu2Su2`、`CFT.SpinLie.spinHom`、`CFT.SpinorPatiSalam.sixteenEquiv`
+  - `CFT/Unification/SpinorSixteen.lean`：`isClifford_G`、`weight_spaces`
+  - `CFT/Unification/SpinorPatiSalamDecomposition.lean`：`intertwine`
+- **VII.8-C**（完（連言）質量ゼロのカイラルなモード(内部 Dirac 作用素の核)
+  - `CFT/Unification/GaugeStandardEmbedding.lean`：`scal_pos_of_convex`、`ellipsoid_II_pos`、`no_massless_internal`
+  - `CFT/Unification/ClaimAssemblyVIIVIII.lean`：`convex_no_massless_internal`
+  - `CFT/Quantum/EllipsoidMasslessModes.lean`：`vii8c_headline`、`vii8c_S9`、`lichnerowicz_bochner`
+  - `CFT/Quantum/EllipsoidGaussEquation.lean`：`gauss_equation`、`scal_eq`
+- **VII.9**（完（連言）ひねりの電荷 q = 1/2 でゼロモード 1 個
+  - `CFT/Foundations/ClaimAssembly.lean`：`twist_charge_unique_zero_mode`
+  - 同じ名前が複数：`spin_curvature`
+  - `CFT/Unification/GaugeStandardEmbedding.lean`：`twist_charge`、`twist_zero_mode`
+
+## VIII　弦の側との比較（4 件）
+
+- **VIII.2**（🔒）標準埋め込み、α′ 項の消失(Euclid の断面、Ω ∈ so(4))
+  - `CFT/Unification/StandardEmbeddingEOM.lean`：`all_alpha_terms_vanish`
+  - `CFT/Unification/GaugeStandardEmbedding.lean`：`ymH_embed_iff`、`iota_antisymm`
+- **VIII.3**（完（連言）アトラクターとエントロピー
+  - `CFT/Unification/StringAttractorDilaton.lean`：`string_attractor`、`no_attractor_magnetic`、`veff_min`
+  - `CFT/Unification/ClaimAssemblyVIIVIII.lean`：`attractor_entropy_veff`
+- **VIII.5**（完（連言））ℓ*² = α′/4、WZW 準位 k = 1/4
+  - `CFT/Unification/WZWLevelObstruction.lean`：`ell_witten`、`wzw_level`
+  - `CFT/Unification/ClaimAssemblyVIIVIII.lean`：`witten_wzw_level_quarter`
+- **VIII.7**（完（連言）Killing スピノル不存在(超対称性の障害)、帽子の領域だけの仮定で
+  - 同じ名前が複数：`cap_unique`
+  - `CFT/Spherical/SliceGlobalPhases.lean`：`cap_unique_local`
+  - `CFT/Spherical/NoKillingSpinorRegion.lean`：`no_killing_spinor_region`
+
+## IX　場の方程式・熱力学・JT（35 件）
+
+- **IX.0**（完（連言）縮約した作用の第一変分 ⇔ α の五つの方程式(4 次元の全成分と照合)
+  - `CFT/Spherical/ELAlphaMatching.lean`：`el_iff_alpha`
+  - `CFT/Spherical/FourDimensionalMatch.lean`：`full_4d_iff_alpha`、`palais_free`
+  - `CFT/Quantum/ReducedNeckAssembly.lean`：`alpha_iff_el_coefficients_vanish`、`alpha_first_variation_boundary`
+  - `CFT/Quantum/ReducedActionFourDim.lean`：`ix0_headline`、`alpha_iff_four_dim`、`neck_alpha`
+  - `CFT/Quantum/ReducedFirstVariation.lean`：`first_variation_iff_alpha`、`shift_action`
+- **IX.1**（完（単一））電磁気学の第一変分
+  - 同じ名前が複数：`first_variation`
+  - `CFT/Unification/MaxwellFirstVariationSmooth.lean`：`first_variation_smooth`
+- **IX.2**（完（連言）∇·E = ρ、∇×B = J + ∂_tE
+  - `CFT/Unification/MaxwellFromAction.lean`：`gauss`、`ampere`
+  - `CFT/Unification/MaxwellVectorEquations.lean`：`maxwell_gauss_ampere`
+  - `CFT/Unification/MaxwellGaussAmpereSmooth.lean`：`maxwell_gauss_ampere_smooth`
+- **IX.3**（完（連言））Bianchi、Faraday、電荷の保存
+  - `CFT/Unification/MaxwellFromAction.lean`：`bianchi_div`、`faraday`
+  - `CFT/Unification/BianchiFaradayChargeConservation.lean`：`bianchi_faraday_charge_conservation`
+- **IX.4**（完（連言）SU(2) = Q の Yang–Mills の第一変分
+  - `CFT/Unification/YangMillsVariation.lean`：`ym_first_variation`、`u1_projection`
+- **IX.5**（完（連言）電荷と磁荷の区別
+  - 同じ名前が複数：`gauss_integral`
+  - `CFT/Geometry/StrongClaimRangeAssembly.lean`：`ix5_headline_assembly`
+- **IX.6**（完（単一））応力テンソルの保存
+  - `CFT/Foundations/ClaimReinforcement.lean`：`stress_conserved`
+  - `CFT/Unification/MaxwellFromAction.lean`：`stress_divergence`
+  - `CFT/Unification/MaxwellStressConservationSmooth.lean`：`stress_conserved_smooth`
+- **IX.7**（完（単一）荷電した塵の Lorentz 力
+  - `CFT/Foundations/SmoothFunctionDerivations.lean`：`dust_lorentz_smooth`
+  - `CFT/Unification/MaxwellFromAction.lean`：`dust_lorentz`
+- **IX.8**（完（単一）粒子の Euler–Lagrange 方程式
+  - `CFT/Foundations/SmoothFunctionDerivations.lean`：`particle_el_smooth`
+  - `CFT/Unification/MaxwellFromAction.lean`：`particle_el`
+- **IX.9**（完（連言））Hamilton 形式と質量殻
+  - 同じ名前が複数：`hamilton`、`mass_shell`
+- **IX.10**（完（連言）球対称の縮約 S₂、U = 2 − 2ℓ²/Φ
+  - `CFT/Quantum/JTFromReduction.lean`：`reduction_identity`、`potential_from_YM`
+  - `CFT/Quantum/ReducedNeckAssembly.lean`：`spherical_reduction_density`
+  - `CFT/Quantum/SphericalReductionAngleDensity.lean`：`angle_integral_const_density`
+  - `CFT/Quantum/SphericalReductionIntegral.lean`：`ix10_headline`、`reduced_action`、`dens4_eq`
+  - `CFT/Quantum/SphericalJetRealization.lean`：`sphDdh_realized`
+  - `CFT/Quantum/SphericalReductionField.lean`：`spherical_reduction_density_field`
+- **IX.11**（完（連言）首 Φ = ℓ² は厳密な解(AdS₂)、4 次元の Einstein 方程式でも
+  - 同じ名前が複数：`neck_exact`
+  - `CFT/Quantum/JTFromReduction.lean`：`neck_metric_curvature`
+  - `CFT/Spherical/SliceGlobalPhases.lean`：`neck_einstein`
+  - `CFT/Quantum/ReducedNeckAssembly.lean`：`neck_exact_iff`、`neck_solution_einstein`
+  - `CFT/Quantum/NeckExactAssembly.lean`：`neck_exact_solution`
+- **IX.12**（完（連言））JT への展開(余りまで厳密)
+  - `CFT/Quantum/JTFromReduction.lean`：`jt_expansion`、`jt_kinetic`
+- **IX.13**（完（連言））基底のエントロピー S₀ = πℓ²/G = 4π²/g²(ディラトンのない EYM)
+  - `CFT/Quantum/JTFromReduction.lean`：`ground_entropy`
+  - `CFT/Quantum/EntropyTemperatureMagneticAction.lean`：`ground_entropy_from_area_law`、`ground_entropy_nonempty`
+- **IX.14**（🔒）Schwarzian の熱力学(長い首、L/ℓ ≫ 1)
+  - `CFT/Spherical/NeckDilatonEquation.lean`：`jt_neck_solution`、`no_static_dilaton`、`junction_near_boundary`
+  - `CFT/Quantum/JTFromReduction.lean`：`schwarzian_energy`
+  - `CFT/Quantum/ReducedNeckAssembly.lean`：`schwarzian_thermodynamics_normalized`
+  - `CFT/Quantum/LongNeckSchwarzianAssembly.lean`：`junction_two_sided`、`long_neck_schwarzian_assembly`
+- **IX.15**（完（連言））1 ループ
+  - `CFT/Quantum/JTFromReduction.lean`：`delta_roots`、`neck_mode_below_BF`
+  - `CFT/Quantum/NeckDensityPhaseDegreeAssembly.lean`：`ix15_neck_mode_dimension_characterization`
+  - `CFT/Quantum/NeckWModeDimensionAssembly.lean`：`neck_w_mode_mass_dimension`
+- **IX.16**（完（連言）完全流体
+  - `CFT/Unification/RelativisticFluidMHD.lean`：`fluid_euler`
+  - `CFT/Unification/PerfectFluidSmooth.lean`：`fluid_energy_smooth`、`fluid_euler_smooth`
+- **IX.17**（完（連言）帽子は輻射の宇宙(p = ρ/3)、最大の半径は首の半径 ℓ
+  - `CFT/Foundations/HeadlineAssemblyClock.lean`：`ix17_cap_radiation_max_radius_friedmann`
+- **IX.18**（完（単一）Kelvin の循環定理の局所形
+  - `CFT/Foundations/SmoothFunctionDerivations.lean`：`kelvin_smooth`
+  - `CFT/Unification/RelativisticFluidMHD.lean`：`kelvin`
+- **IX.19**（完（単一）理想 MHD の磁束凍結
+  - `CFT/Foundations/SmoothFunctionDerivations.lean`：`flux_freezing_smooth`
+  - `CFT/Unification/RelativisticFluidMHD.lean`：`flux_freezing`
+- **IX.20**（完（単一）ヘリシティの釣り合い
+  - `CFT/Foundations/SmoothFunctionDerivations.lean`：`helicity_balance_smooth`
+  - `CFT/Unification/RelativisticFluidMHD.lean`：`helicity_balance`
+- **IX.21**（完（連言））Hawking 温度、RN の T
+  - `CFT/Quantum/BlackHoleThermodynamics.lean`：`conical_period`、`rn_slope`
+  - `CFT/Quantum/EntropyTemperatureMagneticAction.lean`：`hawking_temperature_conical`、`rn_hawking_temperature`、`rn_extremal_temperature_zero`
+- **IX.22**（完（連言）Euclid の首は H²(曲率 −1/ℓ²)
+  - `CFT/Quantum/BlackHoleThermodynamics.lean`：`euclid_neck_curvature`
+  - `CFT/Geometry/EuclideanNeckHyperbolicCurvature.lean`：`euclidean_neck_gauss_curvature`
+- **IX.23**（完（連言）第一法則と Smarr、極限で T = 0
+  - `CFT/Foundations/ClaimAssembly.lean`：`rn_first_law_smarr_extremal`
+  - `CFT/Quantum/BlackHoleThermodynamics.lean`：`first_law`、`smarr`
+- **IX.24**（完（連言））Euclid 作用(磁荷)
+  - `CFT/Quantum/MagneticChargeThermo.lean`：`maxwell_magnetic`、`magnetic_action`
+  - `CFT/Quantum/EntropyTemperatureMagneticAction.lean`：`magnetic_euclidean_action`
+- **IX.25**（完（連言）Tolman–Ehrenfest
+  - `CFT/Spherical/SliceGlobalPhases.lean`：`christoffel_static`、`static_euler`、`neck_tolman`
+  - `CFT/Quantum/BlackHoleThermodynamics.lean`：`tolman`
+  - `CFT/Quantum/TolmanEhrenfestDerivation.lean`：`neck_tolman_temperature_of_conservation`
+- **IX.26**（完（単一））KMS 条件(有限次元)
+  - `CFT/Quantum/KMSFluctuationDissipation.lean`：`kms`
+- **IX.27**（完（連言）Jüttner 分布の非相対論の極限、Q の座標 m/E
+  - `CFT/Quantum/MagneticChargeThermo.lean`：`juttner_to_maxwell`、`nr_monotone`
+  - `CFT/Quantum/BlackHoleThermodynamics.lean`：`q_coordinate`
+  - `CFT/Quantum/NeckDensityPhaseDegreeAssembly.lean`：`ix27_juttner_dominated_limit_and_q_coordinate`
+  - `CFT/Quantum/JuttnerMaxwell.lean`：`ix27_headline`
+- **IX.28**（完（単一））Planck の積分 π⁴/15、Stefan–Boltzmann
+  - `CFT/Foundations/ClaimAssembly.lean`：`stefan_boltzmann_integral`
+  - `CFT/Quantum/KMSFluctuationDissipation.lean`：`bose_integral`、`stefan_boltzmann`
+- **IX.29**（完（連言）Schwarzian の状態密度と熱力学の整合(厳密な ρ ∝ sinh(2π√(2CE)))
+  - `CFT/Quantum/SchwarzianDensityHeadline.lean`：`ix29_headline`、`mean_energy`
+  - `CFT/Quantum/SchwarzianClassical.lean`：`eom_iff`、`energy`
+  - `CFT/Quantum/SchwarzianEigenfunction.lean`：`psi_eq`
+  - `CFT/Quantum/SchwarzianAmplitude.lean`：`psi_asymptotic`、`gamma_sq`
+  - `CFT/Quantum/SchwarzianStateDensity.lean`：`box_norm`、`ratio_lim`、`mu_eq`、`heat_limit`、`partition`
+  - `CFT/Quantum/SchwarzianLaplace.lean`：`density_laplace`
+  - `CFT/Unification/ConvexWzwDensityBridges.lean`：`ix29_general_energy_temperature`
+  - `CFT/Quantum/BlackHoleThermodynamics.lean`：`laplace_exponent`、`micro_temperature`
+  - `CFT/Quantum/SchwarzianDensityEnsembles.lean`：`micro_exact_deriv`、`coth_eq`、`micro_exact_bound`、`canonical_vs_micro`
+- **IX.30**（完（単一））揺動散逸の関係(有限系、KMS から)
+  - `CFT/Foundations/ClaimAssembly.lean`：`fdt_coth`
+  - `CFT/Quantum/MagneticChargeThermo.lean`：`kms_weights`、`fdt_spectral`
+- **IX.31**（完（連言））焦点を結ぶ定理
+  - `CFT/Quantum/NullFocusing.lean`：`ix31_focusing`、`ix31_nec`、`ix31_nec_diverge`、`ix31_diverge`、`ix31_eym`、`expan_deriv`、`trace_sq_le`、`geodesic_uu`、`flat_cone_sharp`
+  - 定義・名前空間など（定理ではない）：`CFT.NullSplit`
+  - `CFT/Quantum/SecondLawPhaseTransitions.lean`：`focusing`
+  - `CFT/Foundations/RiccatiFocusing.lean`：`raychaudhuri_focusing`
+- **IX.32**（完（連言））Euclid の首の測地線の偏差
+  - `CFT/Spherical/SliceGlobalPhases.lean`：`jacobi_neck`、`lyapunov_neck`
+- **IX.33**（完（連言）相の比較(磁荷の正準集団)と W の凝縮
+  - `CFT/Quantum/MagneticChargeThermo.lean`：`small_branch_preferred`、`heat_capacity_sign`
+  - `CFT/Quantum/SecondLawPhaseTransitions.lean`：`landau`
+  - `CFT/Quantum/NeckDensityPhaseDegreeAssembly.lean`：`ix33_small_branch_preferred_and_stable`、`ix33_landau_global_minima`
+  - `CFT/Quantum/MagneticCanonicalWeights.lean`：`magnetic_action_eq_beta_free_energy`、`ix33_canonical_and_condensation`
+  - `CFT/Quantum/MagneticPhaseSelection.lean`：`ix33_headline`
+- **IX.34**（🔒）はりねずみの次数 = 1、π₂(S²) = ℤ
+  - `CFT/Quantum/MagneticChargeThermo.lean`：`hedgehog_jacobian`、`hedgehog_degree`
+  - `CFT/Quantum/NeckDensityPhaseDegreeAssembly.lean`：`ix34_hedgehog_degree_from_jacobian`
+
+## X　保存則・摂動・形の揺らぎ（21 件）
+
+- **X.1**（完（連言）Noether の定理を作用から一般に
+  - `CFT/Unification/NoetherWkbNeck.lean`：`noether`、`cyclic_from_noether`
+  - 同じ名前が複数：`charge_conservation`
+  - `CFT/Unification/ClaimAssemblyX.lean`：`cyclic_momentum_conserved`
+- **X.2**（完（連言）幾何光学 = HJ = WKB(首の波面)
+  - `CFT/Unification/NoetherWkbNeck.lean`：`wkb_2d`、`neck_eikonal`
+  - `CFT/Unification/ClaimAssemblyX.lean`：`wkb_eikonal_reduction`
+  - `CFT/Quantum/NeckOpticsRays.lean`：`x2_full`、`wave_solves`、`ray_laws`、`ray_family`
+  - `CFT/Quantum/NeckGeometricOptics.lean`：`wkb_expansion`、`wkb_iff`、`eikonal_iff_hj`、`exact_waves`
+- **X.3**（完（連言）ゲージ場 = 接続、力 = 曲率
+  - `CFT/Unification/UnificationConsistencyChecks.lean`：`abelian_gauge_invariance`
+  - `CFT/Foundations/GaugeConnectionCurvature.lean`：`curvature_gaugeTransform`、`curvature_gaugeTransform_smooth`
+  - `CFT/Foundations/GaugeConnectionSU2LeviCivita.lean`：`gauge_field_connection_su2_levi_civita`、`rho_unit_isSU2`、`curvature_su2_valued`
+- **X.4**（完（連言）質量(閉じたダンベルでは Misner–Sharp、ADM は定義されない)
+  - `CFT/Foundations/ClaimAssembly.lean`：`cap_first_law_pressure`
+  - `CFT/Unification/NoetherWkbNeck.lean`：`cap_ms_mass`、`cap_first_law`
+  - `CFT/Unification/UnificationConsistencyChecks.lean`：`weak_discontinuity_no_mass`
+- **X.5**（完（連言）色電荷 Q^a の接合面での保存
+  - `CFT/Unification/NoetherWkbNeck.lean`：`witten_Ftr`、`color_charge_vanishes`
+  - `CFT/Unification/ClaimAssemblyX.lean`：`color_charge_jump_zero`
+  - `CFT/Unification/ColorChargeAssembly.lean`：`color_charge_conserved_at_junction`
+- **X.6**（完（連言）すべての最終定理に非空性(実関数版の最終定理は部分積分で仮定が満たせることを示す
+  - `CFT/Unification/UnificationConsistencyChecks.lean`：`nonempty_cap`
+  - `CFT/Quantum/MagneticChargeThermo.lean`：`nonempty_magnetic`
+  - `CFT/Spherical/NeckDilatonEquation.lean`：`nonempty_window`
+  - `CFT/Junction/RealFunctionJunction.lean`：`rj_color_nonempty`、`rj_slice_nonempty`、`rj_null_witness`
+- **X.7**（数値）くさび(二つの波面のあいだ)の大域的な発展
+  - `CFT/Spherical/OmegaCloseItems.lean`：`oc_raychaudhuri`、`oc_raychaudhuri_sign`、`oc_trapped`
+- **X.8**（完（連言）閉じたダンベルの全エネルギーは 0
+  - `CFT/Junction/RealFunctionClosings.lean`：`rr_ms_constraint`、`rr_closed_total_zero`、`rr_cap_mass`
+  - `CFT/Unification/ClaimAssemblyX.lean`：`closed_density_total_zero`、`cap_equator_eq_neck_mass`
+- **X.9**（完（連言）共通の時計
+  - `CFT/Foundations/HeadlineAssemblyClock.lean`：`x9_common_gaussian_clock`
+- **X.10**（完（連言）随伴 Higgs の候補(表現の同定)
+  - `CFT/Unification/XTenHeadline.lean`：`x10_headline`
+  - `CFT/Unification/DiagonalFifty.lean`：`comb_unique`
+  - `CFT/Unification/PatiSalamFiftyFour.lean`：`theta_bijective`
+  - `CFT/Unification/Ellipsoid54Decomposition.lean`：`ellipsoid54_decomposition`
+- **X.10-B**（完（連言）形の揺らぎの二次の項
+  - `CFT/Unification/SphereShapeCurvatureHeadline.lean`：`x10b_curvature_headline`、`x10b_curvature_S9`、`totAct_rot`、`shapeB_invariant`
+  - `CFT/Unification/SphereShapeHeadline.lean`：`x10b_headline`、`x10b_S9`
+  - `CFT/Unification/SphereConformalCurvature.lean`：`scal_confW`、`total_scal_confW`
+  - `CFT/Unification/SphereShapeVariation.lean`：`round_critical`、`shape_second_variation`、`shape_second_variation_normalized`
+  - `CFT/Unification/SphereIsotropy.lean`：`so_invariant_form`
+  - `CFT/Unification/SphereHarmonics.lean`：`eigen`、`harm2_iff`、`finrank_harm2_ten`
+  - `CFT/Spherical/OpenItemsSplit.lean`：`os_yamabe_factor`、`os_yamabe_l1`、`os_yamabe_l2`、`os_shape_S9`
+  - `CFT/Unification/IdeaChecks.lean`：`id_yamabe_k0`
+  - `CFT/Unification/ClaimAssemblyX10B13.lean`：`yamabe_coefficient_sign_classification`
+- **X.10-C**（完（連言）S⁹ の、軸の長さが二種類(k 本と 10 − k 本、1 ≤ k ≤ 9)の楕円体で、体積で規格化した全スカラー曲率は E/E₀ = 1 + (77/540) tr φ² − (
+  - `CFT/Unification/EllipsoidHeadline.lean`：`x10c_headline`、`ell_energy`
+  - `CFT/Unification/CubicInvariant.lean`：`so_invariant_cubic`
+- **X.10-D**（部（推論欠落）フラックス(ゲージ場)と 4 次元の重力との混合を含む還元で、形の揺らぎの質量の符号と XI.4 のポテンシャルが出るか
+  - `CFT/Quantum/UnstartedLayersAssembly.lean`：`quad_form_pos_iff`、`quartic_potential_minimum`、`flux_shift_threshold`
+- **X.11**（完（連言）帽子の線形摂動(共形平坦・球対称・磁気的な部分)
+  - `CFT/Junction/RealFunctionClosings.lean`：`rr_mode1`、`rr_eta_integrability`、`rr_cos_mode_excluded`
+  - `CFT/Quantum/OmegaQuantumGeometry.lean`：`oq_osc_unique`、`oq_osc_solution`、`oq_fc_over_sin`
+  - `CFT/Unification/ClaimAssemblyX10B13.lean`：`cap_linear_integrability_chi_ode`
+  - `CFT/Quantum/CapLinearizedEquations.lean`：`eymRes_deriv`、`equations_of_linear`、`cap_linear_rigidity`、`x11_headline`
+- **X.11-B**（完（連言）一様な YM の方向(スファレロンの方向、磁気的な実の W の ansatz の外)
+  - `CFT/Spherical/OmegaLastItems.lean`：`ol_ym_energy`、`ol_sphaleron_rate`、`ol_geometry_rigid`
+  - `CFT/Spherical/UniformYangMillsLinearization.lean`：`sphaleron_linearization_coefficient`、`sphaleron_linearized_solution`
+  - `CFT/Quantum/UniformSphaleron.lean`：`x11b_headline`、`cap_uniform`、`barrier_top`、`growth_bounds`
+  - `CFT/Quantum/UniformEinsteinYangMills.lean`：`uniform_eym_iff`
+- **X.11-C**（完（連言）反作用を含む球対称な摂動の方程式の構造
+  - `CFT/Foundations/ClaimAssembly.lean`：`os_backreaction_deriv_ne`
+  - `CFT/Spherical/OpenItemsSplit.lean`：`os_area_linear`、`os_Q_eq`、`os_backreaction`、`os_backreaction_ne`
+- **X.11-D**（数値）反作用を含む摂動は崩壊に向かって成長する(数値)
+  - `CFT/Spherical/DumbbellShapeCircle.lean`：`ds_N_u`
+- **X.11-W**（完（連言）帽子の時間の範囲 \|η\| < π/2 での、極まで C² 級の、背景 W = cos χ のまわりの磁気的な実の W の試験場(背景の計量は固定)
+  - `CFT/Quantum/CapTestField.lean`：`x11w_headline`
+  - `CFT/Quantum/OmegaQuantumGeometry.lean`：`oq_potential_shift`
+  - `CFT/Quantum/NumericCertificationAssembly.lean`：`headline_cap_testfield_spectrum`
+- **X.12**（完（連言）W = r′ はねじれ
+  - `CFT/Unification/BridgeTwistDirac.lean`：`gauge_singlet`、`eps_xsT`、`xs_sq`、`pole_singlet`、`conformal_transfer`、`twist_cancel`、`system_reduce`、`localization`
+  - 同じ名前が複数：`chi_deriv`、`zero_mode`
+  - `CFT/Unification/ClaimAssemblyX10B13.lean`：`twist_zero_mode_residual_localization`
+  - `CFT/Quantum/TwistZeroModes.lean`：`x12_headline`
+  - `CFT/Quantum/TwistDiracReduction.lean`：`twist_dirac_singlet`、`yukawa_zero_iff`
+  - `CFT/Quantum/TwistZeroModesGlobal.lean`：`twist_zero_modes_iff`、`twist_cap_localization`
+  - `CFT/Quantum/TwistDumbbellExample.lean`：`dumbbell_zero_modes`
+- **X.13**（完（連言））首の温度の幾何
+  - `CFT/Unification/BridgeNeckTemperature.lean`：`dilaton_invariant`、`dilaton_grad`、`xi_norm`、`accel_formula`、`accel_identity`、`deser_levin`、`three_classes`、`rindler_lapse`、`unit_observer`、`junction_tan`
+  - `CFT/Quantum/NeckTemperatureSigns.lean`：`neck_temperature_signs`
+  - `CFT/Quantum/NeckKillingSigns.lean`：`neck_killing_signs`
+- **X.14**（完（連言）接合での跳びの診断
+  - `CFT/Junction/RootJunctionJump.lean`：`curvature_jump`、`stress_jump`、`hamC_quadratic`、`junction_two_values`、`no_C2_junction`
+  - `CFT/Geometry/StrongClaimRangeAssembly.lean`：`x14_headline_assembly`
+
+## XI　安定性と弱い重力予想（10 件）
+
+- **XI.1**（完（連言）首の不安定性の時間スケール
+  - `CFT/Quantum/NeckGrowthHeadline.lean`：`xi1_headline`
+  - `CFT/Quantum/NeckGrowthMode.lean`：`neck_mode`
+  - `CFT/Foundations/ShootingInterval.lean`：`shooting_interval`
+- **XI.2**（完（連言）高階補正(F⁴)の符号と穏やかな WGC(アトラクターの形
+  - `CFT/Quantum/BlackHoleThermodynamics.lean`：`mass_function`、`lighter_extremal`
+  - `CFT/Quantum/SchwarzianDensityEnsembles.lean`：`extremal_iff_critical`、`critical_radius`、`extremal_mass`、`extremal_lighter`、`neck_shrinks`
+  - `CFT/Quantum/XINeckWGCAssembly.lean`：`xi2_extremal_lighter_and_neck_shrinks`
+  - `CFT/Quantum/QuarticMaxwellStress.lean`：`stress_from_action`
+  - `CFT/Quantum/QuarticMaxwellBlackHole.lean`：`einstein_iff`、`xi2_headline`
+- **XI.3**（完（連言））宇宙検閲
+  - `CFT/Quantum/SecondLawPhaseTransitions.lean`：`no_trapped_in_cap`
+  - `CFT/Spherical/NeckDilatonEquation.lean`：`front_marginally_trapped`
+  - 同じ名前が複数：`neck_marginal`
+  - `CFT/Quantum/XINeckWGCAssembly.lean`：`xi3_marginal_exactly_at_front_before_collapse`
+  - `CFT/Quantum/XI3MarginalTrappedAssembly.lean`：`xi3_marginal_at_front_and_neck`
+- **XI.4**（完（連言）首を Higgs 場で支える(EYM–Higgs)
+  - `CFT/Spherical/HiggsSupportedNeck.lean`：`neck_rho`、`force_W_zero`、`force_H_zero`、`w_mass_neck`、`planck_condition`、`hardy_neck`、`no_growing_mode`
+  - 同じ名前が複数：`quad_expansion`、`energy_conserved`
+  - `CFT/Quantum/XINeckWGCAssembly.lean`：`xi4_higgs_neck_exact_and_stable`
+  - `CFT/Quantum/HiggsLinearized.lean`：`eqW_linearized`
+  - `CFT/Quantum/NeckModeEnergy.lean`：`hardy_coercive`、`neck_mode_bounded`
+  - `CFT/Quantum/HiggsNeckStability.lean`：`xi4_headline`
+- **XI.5**（完（連言）dyon の首
+  - `CFT/Junction/RealFunctionClosings.lean`：`rr_dyon_bf`
+  - `CFT/Spherical/OmegaCloseItems.lean`：`oc_attractor`、`oc_EB`
+  - `CFT/Quantum/DyonYangMills.lean`：`ym_iff`、`dilaton_effective_potential`
+  - 同じ名前が複数：`neck_iff`
+  - `CFT/Quantum/DyonNeckAttractor.lean`：`xi5_headline`
+- **XI.6**（完（連言）実効的な負の宇宙定数(半径 L、V.7-N)での Hawking–Page 型の比較
+  - `CFT/Spherical/OmegaLastItems.lean`：`ol_hp_sign`、`ol_hp_temperature`
+  - `CFT/Quantum/XINeckWGCAssembly.lean`：`xi6_hawking_page_phase_diagram`
+  - `CFT/Quantum/HawkingPageAction.lean`：`xi6_headline`
+  - `CFT/Quantum/XI6HawkingPageLambda.lean`：`xi6_phase_in_temperature`
+- **XI.7**（完（連言）Higgs を入れたときの帽子と首
+  - `CFT/Junction/RealFunctionClosings.lean`：`rr_higgs_cap_residual`、`rr_higgs_cap_nonzero`
+  - `CFT/Spherical/OmegaCloseItems.lean`：`oc_higgs_vev`、`oc_higgs_sym`
+  - `CFT/Unification/ClaimAssemblyXIXII.lean`：`xi7_higgs_cap_dichotomy`
+  - `CFT/Quantum/HiggsReduction.lean`：`higgs_reduction`
+  - `CFT/Quantum/HiggsCapNeck.lean`：`cap_symmetric_iff`、`cap_with_constant_exists`、`xi7_headline`
+- **XI.7-B**（🔒）Higgs が一様でない帽子 = 単極子の芯
+  - `CFT/Spherical/OmegaLastItems.lean`：`ol_ps_W`、`ol_ps_h`
+  - `CFT/Unification/ClaimAssemblyXIXII.lean`：`xi7b_ps_bogomolny_second_order`、`xi7b_ps_centre_W_limit`
+- **XI.7-C**（完（連言）単極子 = 球面の上の向きの統計力学
+  - `CFT/Foundations/ClaimAssembly.lean`：`id_bogomolny_first`
+  - `CFT/Unification/IdeaChecks.lean`：`id_Z_integral`、`id_bog1`、`id_bog1_form`、`id_bog2`、`id_Z_sinh`
+- **XI.8**（完（連言））WGC のまわりで閉じる部分
+  - `CFT/Unification/WeakGravityWindow.lean`：`wgc_W`、`wgc_monopole`、`wgc_window`、`wgc_window_nonempty`、`wgc_lambda_id`、`wgc_lambda`、`wgc_lambda_eq`、`wgc_lambda_g`、`wgc_fl`
+  - `CFT/Unification/XI8WgcHeadlineAssembly.lean`：`xi8_wgc_headline_assembly`
+  - `CFT/Unification/ClaimAssemblyXIXII.lean`：`xi8_wgc_window_and_bounds`
+
+## XII　極分解と自己双対接続（8 件）
+
+- **XII.1**（完（単一））極分解
+  - `CFT/Foundations/ClaimAssembly.lean`：`polar_exists_unique`
+  - `CFT/Foundations/LorentzPolarDecomposition.lean`：`ch2`、`polar_exists`、`polar_unique`、`boost_from_square`
+- **XII.2**（完（単一））球面と双曲面は頂点(恒等変換 = 静止)だけで交わる
+  - `CFT/Foundations/LorentzPolarDecomposition.lean`：`sphere_meets_hyperboloid`
+  - `CFT/Foundations/SphereHyperboloidDuality.lean`：`det_M`
+- **XII.3**（完（連言）自己双対接続 A = Γ + iK で帽子を書く
+  - `CFT/Quantum/SelfDualUniform.lean`：`xii3_headline`、`proper_time`
+  - `CFT/Quantum/SelfDualCurvature.lean`：`sd_curv`
+  - `CFT/Unification/SelfDualConnection.lean`：`curvature_real`、`norm_c`、`friedmann_selfdual`、`phase_lemma`、`cap_hubble`、`cap_modulus`、`cap_rhs`
+  - `CFT/Unification/ClaimAssemblyXIXII.lean`：`xii3_cap_selfdual_phase_modulus`
+  - `CFT/Unification/SelfDualCapAssembly.lean`：`xii3_cap_selfdual_headline`
+- **XII.4**（完（連言）首は「回転(S²)× ブースト(AdS₂)」
+  - `CFT/Unification/SelfDualConnection.lean`：`neck_extrinsic`
+  - 同じ名前が複数：`neck_constraint`、`constraint_iff`
+  - `CFT/Unification/ActionSpinConnection.lean`：`spin_is_witten`
+  - `CFT/Spherical/SliceGlobalPhases.lean`：`neck_einstein`
+  - `CFT/Unification/ClaimAssemblyXIXII.lean`：`xii4_neck_rotation_boost`
+  - `CFT/Unification/XII4NeckRotationBoostAssembly.lean`：`xii4_neck_rotation_boost_complete`
+  - `CFT/Quantum/NeckSpinConnection.lean`：`xii4_headline`、`neck_lc_iff`、`neckKup_eq`、`neck_R3`
+- **XII.5**（完（連言）共通の時計は共形時間 η
+  - `CFT/Foundations/HeadlineAssemblyClock.lean`：`xii5_common_conformal_clock`
+- **XII.6**（完（連言））テスト B(範囲を帽子と首の厳密解に限定)
+  - `CFT/Unification/SelfDualConnection.lean`：`real_part`、`cap_real_part`
+  - `CFT/Unification/ActionSpinConnection.lean`：`spin_is_witten`
+  - `CFT/Unification/EYMInitialData.lean`：`frw_exact`
+  - `CFT/Spherical/CapNeckConformalAssembly.lean`：`xii6_cap_testB_all_scales`、`xii6_neck_testB`
+- **XII.7**（完（連言）v6 の再現
+  - `CFT/Quantum/SelfDualMassShell.lean`：`xii7_full`、`xii7_headline`
+- **XII.8**（完（連言））テスト C(新しい数を出す)の結論
+  - `CFT/Quantum/FiniteCouplingLevel.lean`：`xii8_headline`、`finite_coupling_coincidence`
+  - `CFT/Foundations/ShootingLevel.lean`：`shooting`
+  - `CFT/Spherical/ConformalFrameOmega.lean`：`quantized`
+  - `CFT/Spherical/OmegaCloseItems.lean`：`oc_well`、`oc_parity`
+  - `CFT/Quantum/NumericCertificationAssembly.lean`：`headline_weak_coupling_no_coincidence`
+
+## XIII　帽子と首の共形の形（13 件）
+
+- **XIII.1**（完（連言）帽子と首は同じ静的宇宙の共形倍(帽子 Ω = ℓ cos η、首 Ω = ℓ/sin u)で、どちらも同じ線形な方程式 □Ω = Ω をみたす(YM の共形不変性)
+  - `CFT/Spherical/ConformalFrameOmega.lean`：`cap_box`、`neck_derivs`、`neck_box`、`neck_coordinate`、`static_general`、`static_general_deriv`
+  - `CFT/Spherical/CapNeckConformalAssembly.lean`：`xiii1_cap_neck_same_box`、`xiii1_neck_static_and_radius`
+- **XIII.2**（完（連言）接合の跳び(X.14)は倍率の 2 階微分の縫い目
+  - `CFT/Foundations/HeadlineAssemblySeamCylinderQuantum.lean`：`headline_seam`
+- **XIII.3**（完（連言）Einstein の ηη 成分を共形の枠で再現
+  - `CFT/Spherical/ConformalFrameOmega.lean`：`eta_neck`、`eta_cap`
+  - `CFT/Spherical/CapNeckConformalAssembly.lean`：`xiii3_cap_iff_neck`
+- **XIII.4**（完（連言）共形平坦(一つの Ω)のままでは、極値球面の r″ を帽子の値から首の値へ連続に移せない
+  - `CFT/Quantum/ConformalFlatHeadline.lean`：`xiii4_headline`
+  - `CFT/Quantum/StaticConformalFlat.lean`：`static_is_neck`
+  - `CFT/Quantum/ExtremalSphereValues.lean`：`extremal_values`
+- **XIII.4-A**（完（連言））定理 A(つなぎ方の一意性)
+  - `CFT/Junction/JunctionUniqueness.lean`：`ju_location`、`ju_C1_auto`、`ju_cap_second`、`ju_jump_fixed`、`ju_theorem_A`
+  - `CFT/Spherical/CapNeckConformalAssembly.lean`：`xiii4A_full`
+- **XIII.4-B**（完（連言）ダンベルの形の定理
+  - `CFT/Spherical/DumbbellShapeHeadline.lean`：`xiii4b_headline`、`clock_unique`、`necks_realized`、`flat_slice`、`slice_exists`、`not_c2`、`direction_iff_disc`、`disc_of_direction`
+  - `CFT/Spherical/DumbbellClockLift.lean`：`solution_iff_clock`
+  - `CFT/Spherical/DumbbellClockSequence.lean`：`clock_to_seq`、`seq_to_clock`、`neck_iff`
+  - `CFT/Spherical/DumbbellClosedSlice.lean`：`closed_slice`
+  - `CFT/Spherical/DumbbellShapeCircle.lean`：`ds_circle_of_flat`、`ds_cap_on_circle`、`ds_neck_on_circle`、`ds_cap_disc`、`ds_slope_disc`、`ds_slope_real`、`ds_branch`
+  - `CFT/Spherical/DumbbellShapeAssembly.lean`：`circle_and_branch`、`cap_reaches_neck_point`、`w_deriv_jump_at_junction`
+  - `CFT/Spherical/DumbbellC1InfiniteSequence.lean`：`dumbbell_c1_infinite_sequence_assembly`、`exists_positions_of_neck_sequence`
+- **XIII.4-C**（完（連言）Weyl 曲率 = 質量 − 磁気の自己エネルギー
+  - `CFT/Spherical/DumbbellShapeCircle.lean`：`ds_weyl_mass`、`ds_mass_u`、`ds_N_u`
+  - `CFT/Spherical/WeylMassMagneticSelfEnergy.lean`：`weyl_eq_three_N_div_r_sq_and_flat_iff`
+- **XIII.4-D**（完（連言）W = r′ は仮定ではなく等号の場合
+  - `CFT/Foundations/ClaimAssembly.lean`：`ds2_bound_saturated`
+  - `CFT/Spherical/DumbbellBogomolnyBound.lean`：`ds2_mass_prime`、`ds2_bogomolny`、`ds2_num`、`ds2_W_ge`、`ds2_saturated`、`ds2_friedmann`
+- **XIII.4-E**（完（連言）首(R = 0、磁場だけ)のユークリッド作用の体積の項は A/(2G)(A は 2 次元の部分の面積)で、C³ 級の四辺形に分けた領域では A = ℓ²(∮k ds + Σ(π −
+  - `CFT/Geometry/NeckActionHeadline.lean`：`xiii4e_headline`
+  - `CFT/Geometry/NeckPolygonAction.lean`：`region_gauss_bonnet`、`volume_action`
+  - `CFT/Spherical/DumbbellBogomolnyBound.lean`：`ds2_neck_action`
+- **XIII.4-G**（完（単一））一般の W では二つの根は消える
+  - `CFT/Foundations/ClaimAssembly.lean`：`rr_general_W_realizable`
+  - `CFT/Junction/RealFunctionClosings.lean`：`rr_general_W_rpp`、`rr_general_W_any`
+- **XIII.5**（数値）滑らかな解は Weyl 曲率を許すと存在する
+  - 同じ名前が複数：`extremal_limit`
+- **XIII.6**（完（連言）ミニ超空間
+  - `CFT/Spherical/ConformalFrameOmega.lean`：`periodic`、`energy_balance`
+  - 同じ名前が複数：`cap_energy`
+  - `CFT/Spherical/CapNeckConformalAssembly.lean`：`xiii6_minisuperspace_general`、`xiii6_energy_nonpos`
+- **XIII.7**（完（連言））量子化(半古典)
+  - `CFT/Spherical/ConformalFrameOmega.lean`：`ground_state`、`quantized`
+  - `CFT/Spherical/SemiclassicalThroatAssembly.lean`：`semiclassical_quantization`
+
+## XIV　静的な解（8 件）
+
+- **XIV.1**（完（単一））静的な喉はない
+  - `CFT/Spherical/StaticSmoothnessMap.lean`：`no_static_throat`
+- **XIV.2**（完（連言）首(円柱)の族
+  - `CFT/Quantum/CylinderNoStatic.lean`：`cylinder_family`、`no_static_cylinder`
+- **XIV.3**（完（単一））静的宇宙 + YM は厳密解
+  - `CFT/Foundations/ClaimReinforcement.lean`：`esu_ym_on_functions`
+  - `CFT/Spherical/StaticSmoothnessMap.lean`：`esu_ym`
+- **XIV.4**（数値）閉じた滑らかな形の列(葉巻)
+  - `CFT/Spherical/StaticSmoothnessMap.lean`：`cylinder_mode`、`esu_ym`、`cylinder_max`
+- **XIV.5**（完（連言））喉(AdS₂ × S²)の中の YM は BF 下限を破る
+  - `CFT/Spherical/StaticSmoothnessMap.lean`：`throat_mode`、`bf_violation`
+  - `CFT/Spherical/SemiclassicalThroatAssembly.lean`：`throat_bf_oscillation`、`throat_mode_antiperiodic`、`throat_mode_zeros`
+- **XIV.6**（数値）BM 列の量子化
+  - `CFT/Spherical/StaticSmoothnessMap.lean`：`throat_mode`、`bf_violation`
+- **XIV.7**（完（連言）二つの n は別物
+  - `CFT/Quantum/TwoQuantumNumbers.lean`：`xiv7_headline`、`lowest_weight`、`levels`、`discrete_unitary`、`minusOne_two_sided`、`principal_unitary`、`principal_casimir`、`neck_killing`、`neck_sl2`、`ym_linearized`、`static_nodes`、`weight_roots`
+  - `CFT/Quantum/TwoQuantumNumbersFull.lean`：`xiv7_full`、`minusOne_principal`、`principal_shift_unitary`、`principal_shift_casimir`、`principal_shift_minusOne`、`static_weight`、`delta_both`、`static_third_deriv`、`neck_ym_from_4d`
+  - `CFT/Quantum/OscillatorSl2.lean`：`quantum_n`、`flip_unitary`
+  - `CFT/Quantum/OscillatorHilbert.lean`：`phi_orthogonal`、`toFun_isometry`
+  - 同じ名前が複数：`static_iff`、`static_solution`
+  - 定義・名前空間など（定理ではない）：`CFT.TwoN`
+  - `CFT/Spherical/OmegaCloseItems.lean`：`oc_discrete_casimir`、`oc_principal`、`oc_node_spacing`
+  - `CFT/Spherical/SemiclassicalThroatAssembly.lean`：`two_n_casimir_separated`
+- **XIV.8**（完（連言）帽子と首の倍率の足し算 Ω = A cos η + B/sin u(AB ≠ 0)は、どの時間帯でも EYM の解にならない
+  - `CFT/Spherical/StaticSmoothnessMap.lean`：`superpos_null`
+  - `CFT/Quantum/OmegaQuantumGeometry.lean`：`oq_M_superpos`、`oq_product`、`oq_no_superposition`
+  - `CFT/Spherical/SemiclassicalThroatAssembly.lean`：`no_superposition_pointwise`
+  - `CFT/Quantum/SuperpositionNoGo.lean`：`xiv8_superposition_headline`、`no_superposition`、`forced_relations`、`violates_null_energy`
+
+## XV　全体の理論（32 件）
+
+- **XV.1**（完（連言）共形の枠の Einstein–Hilbert の密度は √g R = 6Ω² − 6Ω□̂Ω で Ω の 2 次式
+  - `CFT/Quantum/OmegaQuantumGeometry.lean`：`oq_action_quadratic`
+  - `CFT/Spherical/ConformalFrameEHDensity.lean`：`eh_density_conformal_frame`
+  - `CFT/Spherical/ConformalFrameFreeField.lean`：`ym_density_conformal_invariant`、`conformal_frame_separation`、`cap_constraint_coupling`
+  - `CFT/Quantum/ConformalTraceKey.lean`：`trace_equation`
+  - `CFT/Quantum/ConformalFrameTheorem.lean`：`xv1_conformal_frame_headline`、`xv1_conformal_frame_at`
+  - `CFT/Quantum/ConformalFrameKinetic.lean`：`eh_density_negative_kinetic`、`free_field_euler_lagrange`
+- **XV.2**（完（連言）面積半径 r = Ω sin χ は平らな 2 次元の波動方程式 r_ηη = r_χχ の解(トレースの方程式と同値)
+  - `CFT/Quantum/OmegaQuantumGeometry.lean`：`oq_radius_wave`、`oq_cap_dalembert`
+  - `CFT/Quantum/AreaRadiusWaveEquation.lean`：`radius_wave_of_omega`、`cap_radius_wave`
+  - `CFT/Quantum/ConformalTraceKey.lean`：`xv2_area_radius_headline`、`xv2_area_radius_at`、`trace_equation`
+  - `CFT/Quantum/AreaRadiusDAlembert.lean`：`dalembert_general`、`dalembert_pole_iff`
+- **XV.3**（完（連言））両方の極で正則なら F は周期 2π
+  - `CFT/Quantum/OmegaQuantumGeometry.lean`：`oq_periodic`、`oq_antipodal`
+  - `CFT/Spherical/SemiclassicalThroatAssembly.lean`：`periodic_antipodal`
+- **XV.4**（完（連言）一様なモードの量子化(仮定を明示した形)
+  - `CFT/Foundations/HeadlineAssemblySeamCylinderQuantum.lean`：`headline_uniform_mode_quantization`
+- **XV.5**（完（連言）状態と境界条件
+  - `CFT/Quantum/OmegaQuantumGeometry.lean`：`oq_neck_unique`
+  - `CFT/Spherical/OmegaCloseItems.lean`：`oc_invariant_not_regular`
+  - `CFT/Quantum/ClaimAssemblyXV5To9.lean`：`xv5_invariant_regular_zero`
+  - `CFT/Quantum/NeckInvariantConfiguration.lean`：`invariant_omega_eq_neck`、`invariant_regular_omega_eq_zero`、`cap_not_invariant`
+- **XV.6**（完（連言）残るゲージの対称性
+  - `CFT/Quantum/ResidualGauge.lean`：`xv6_headline`
+  - `CFT/Quantum/OmegaQuantumGeometry.lean`：`oq_sl2_bracket`
+  - `CFT/Quantum/ConformalKillingBracket.lean`：`sl2_bracket_relations`
+  - `CFT/Quantum/ConformalKillingAnsatzNecessity.lean`：`conformal_killing_ansatz_necessity_assembly`、`constraintDeterminesW_pointwise_iff`
+- **XV.7**（完（連言）首は sl(2,ℝ) で不変で EYM の方程式をみたすただ一つの非退化な配位(不変性だけでは Ω = 定数/sin χ、W = 定数まで)
+  - `CFT/Quantum/OmegaQuantumGeometry.lean`：`oq_neck_invariant`、`oq_neck_unique`
+  - `CFT/Quantum/ClaimAssemblyXV5To9.lean`：`xv7_neck_unique_and_invariant`
+  - `CFT/Quantum/NeckInvariantConfiguration.lean`：`neck_invariant_all`、`invariant_w_not_forced_zero`
+  - `CFT/Quantum/NeckUniqueOnStrip.lean`：`xv7_headline_strip`、`neck_unique_iff`、`invariant_iff`
+  - `CFT/Quantum/CapOrbitGroup.lean`：`xv7_headline`、`capOrbit_iff`
+  - `CFT/Quantum/NeckKillingFields.lean`：`killing_iff_span`
+  - `CFT/Quantum/CapOrbitSolutions.lean`：`orbit_eym`
+- **XV.8**（完（連言）帽子のまわりの剛性と、一様等方な部分の状態の空間
+  - `CFT/Quantum/CapQuantumStates.lean`：`xv8_local`、`solutions_isotropic`、`canonical_coords`、`opQ_constraint`、`constraint_phases`、`opQ_comm`
+  - `CFT/Quantum/CapPhaseSpace.lean`：`capS_from_action`、`constraints_linearized`
+  - `CFT/Quantum/CapPhaseGauge.lean`：`Cxi_eq_om6`、`constraint_iff_gauge`、`gauge_lagrangian`、`gv_is_mode`
+  - `CFT/Quantum/ConstraintAlgebra.lean`：`slice_constraints`
+  - `CFT/Quantum/PhysicalStateUnique.lean`：`physical_state_unique`、`group_average`
+  - `CFT/Quantum/CapLinearizedEquations.lean`：`cap_linear_rigidity`
+  - `CFT/Quantum/UniformEinsteinYangMills.lean`：`uniform_eym_iff`
+  - `CFT/Quantum/UniformActionWdw.lean`：`uniform_action`、`uniform_hamiltonian`、`wdw_from_action`、`gravity_free_wave_negative`
+  - `CFT/Quantum/UniformModeStates.lean`：`uniform_states`、`clock_solution`
+  - `CFT/Foundations/ConfiningSpectrum.lean`：`confining_spectrum`
+  - `CFT/Foundations/ConfiningDomain.lean`：`domain_symm`
+  - `CFT/Spherical/OmegaLastItems.lean`：`ol_reduced_action`、`ol_gauge_k2`、`ol_gauge_count`
+  - `CFT/Quantum/ClaimAssemblyXV5To9.lean`：`xv8_reduced_density_eq_wave`、`xv8_reduced_density_zero_iff`
+- **XV.9**（完（連言）共形平坦の外の線形の量子化(重力波)
+  - `CFT/Quantum/GravitonHeadline.lean`：`xv9_headline`、`tensor_equation`、`mu_equation`、`gq_orth`
+  - `CFT/Quantum/TensorPerturbation.lean`：`linear_einstein`、`einT_deriv`
+  - `CFT/Quantum/TTTensorSpectrum.lean`：`lapT_spectrum`
+  - `CFT/Quantum/TTTensorReal.lean`：`finrank_eigR`、`exists_orthonormal`
+  - `CFT/Quantum/GravitonFock.lean`：`ccr_same`、`vacuum_iff`
+  - `CFT/Quantum/GravitonModeGeneralSolution.lean`：`oscillator_general_solution`、`mode_equation_iff`
+  - `CFT/Spherical/OpenItemsSplit.lean`：`os_graviton`、`os_graviton_count`
+- **XV.9-I**（完（連言）反転 r → ℓ²/r、a → a r/ℓ の古典的な作用
+  - `CFT/Foundations/ClaimAssembly.lean`：`id_inversion_action_sign`
+  - `CFT/Unification/IdeaChecks.lean`：`id_inv_kinetic`、`id_inv_potential`
+- **XV.9-K**（完（連言）首の側の量子重力の方程式(Kantowski–Sachs 型のミニ超空間 a(t)、r(t)、W(t))
+  - `CFT/Quantum/KantowskiSachsWDW.lean`：`ks_hamiltonian`、`ks_rn`、`ks_hj`、`ks_hj_solves`、`ks_inversion_theta`、`ks_inversion_sigma`、`ks_fold_id`、`ks_fold_le`、`ks_fold_eq`、`ks_inverted`
+- **XV.10**（部（推論欠落）量子重力の本体
+  - `CFT/Quantum/UnstartedLayersAssembly.lean`：`mixing_eigenvalues`、`mixing_gap`、`nonlinear_superposition_defect`
+- **XV.10-T**（完（連言）重力波とゲージ場の混合の選択則
+  - `CFT/Quantum/TensorMixingHeadline.lean`：`xv10t_headline`、`cap_equations`、`parity_solution`
+  - `CFT/Quantum/CoupledTensorModes.lean`：`coupled_equations`、`background_iff`、`tmT_deriv`
+  - `CFT/Quantum/ParityPullback.lean`：`pull_mem`、`dT_pull`
+  - `CFT/Quantum/MixingSelection.lean`：`selection_rule`、`same_numbers`、`lower_index_none`
+  - `CFT/Quantum/GaugePerturbation.lean`：`ymT_deriv`
+  - `CFT/Unification/IdeaChecks.lean`：`id_tt_count`、`id_parity`、`id_even`
+  - `CFT/Unification/MixingLevelEndpointAssembly.lean`：`mixing_selection_assembly`
+- **XV.11**（完（連言）理論の完成・段階 1(作用 → 運動方程式)
+  - `CFT/Spherical/SphericalReducedLagrangianEL.lean`：`cov_density_eq_lag_computed`、`el_W_from_lag`、`el_r_from_lag`、`el_omega_from_lag`、`total_deriv_omega`
+  - `CFT/SphericalTheory.lean`：`spherical_field_equations`
+  - `CFT/Spherical/SphericalCanonicalAction.lean`：`can_el_Om_of`、`can_el_W_of`、`can_el_r_of`
+- **XV.12**（完（連言）理論の完成・段階 2(正準形式と拘束の質量の形、G = 1)
+  - `CFT/Spherical/SphericalCanonicalAction.lean`：`can_mass_identity`、`can_mass_constraint`、`can_F`、`can_ks_match`
+  - `CFT/Unification/CanonicalQuantumFamousAssembly.lean`：`xv12_mass_constraint_defect`、`xv12_mass_eq_iff_combination`
+  - `CFT/Quantum/ConstraintAlgebra.lean`：`xv12_headline`、`chiral_algebra`、`riccati_form`
+  - `CFT/Unification/XV12CanonicalMassAssembly.lean`：`xv12_constraints_iff_mass_eq_and_momentum`
+- **XV.13**（🔒）理論の完成・段階 3(量子の方程式)
+  - `CFT/Quantum/QuantumSphericalWDW.lean`：`qs_kuchar_Lambda`、`qs_kuchar_cross`、`qs_neck_F`、`qs_cap_H`、`qs_cap_Hx`、`qs_dtheta`、`qs_dsigma`、`qs_planewave_flat`、`qs_length_pair`、`qs_length_momentum`
+  - `CFT/Unification/CanonicalQuantumFamousAssembly.lean`：`xv13_mass_variable_constraint`、`xv13_cap_constraints_iff`、`xv13_neck_mixed_deriv`
+- **XV.14**（部（推論欠落）W を含む Wheeler–DeWitt 方程式の一般の解と、演算子の順序・正則化
+  - `CFT/Quantum/UnstartedLayersAssembly.lean`：`ordering_two_values`、`separation_eigenvalue_add`
+- **XV.15**（完（連言））有名な方程式の点検(1)Birkhoff、Schwarzschild、Reissner–Nordström
+  - `CFT/Unification/FamousEquationsCheck.lean`：`fam_birkhoff_u`、`fam_birkhoff_slice`、`fam_rn_mass`
+  - `CFT/Unification/CanonicalQuantumFamousAssembly.lean`：`xv15_birkhoff_slice_mass_F`、`xv15_rn_mass_F`
+  - `CFT/Unification/XV15BirkhoffRNAssembly.lean`：`xv15_slice_mass_const_F`
+- **XV.16**（完（連言））有名な方程式の点検(2)JT 重力
+  - `CFT/Unification/FamousEquationsCheck.lean`：`fam_jt_U0`、`fam_jt_slope`、`fam_jt_coeff`、`fam_jt_S0`、`fam_jt_Wmass`、`fam_no_real_dim`
+  - `CFT/Unification/CanonicalQuantumFamousAssembly.lean`：`xv16_jt_density_expansion`
+  - `CFT/Unification/JTNeckAssembly.lean`：`xv16_jt_neck_assembly`
+- **XV.17**（完（連言）有名な方程式の点検(3)熱力学
+  - `CFT/Unification/FamousEquationsCheck.lean`：`fam_hawking_slope`、`fam_schw_T`、`fam_extremal_T`、`fam_first_law`
+  - `CFT/Unification/CanonicalQuantumFamousAssembly.lean`：`xv17_rn_first_law_from_slope`、`xv17_schwarzschild_temperature_from_slope`
+  - `CFT/Unification/XV17ThermodynamicsAssembly.lean`：`xv17_first_law_deriv_assembly`、`xv17_schwarzschild_first_law`
+- **XV.18**（完（連言）有名な方程式の点検(4)S³ の上の YM の Hagedorn 温度
+  - `CFT/Foundations/ClaimReinforcement.lean`：`hagedorn_unique`、`hagedorn_below`、`hagedorn_above`
+  - `CFT/Unification/FamousEquationsCheck.lean`：`fam_hagedorn`
+  - `CFT/Quantum/S3YangMillsPartitionFunction.lean`：`partition_function_tsum`
+- **XV.19**（完（連言）体積一定の条件
+  - `CFT/Quantum/FermionDiracSpectrum.lean`：`vol_cap`、`vol_total`、`vol_neck_length`、`vol_static_cap`、`vol_no_neck`
+  - `CFT/Spherical/ClaimAssemblyXV19To28.lean`：`xv19_volume_determines_neck_length_unique`、`xv19_static_multiplier_no_neck`
+  - `CFT/Spherical/XV19VolumeAssembly.lean`：`xv19_volume_headline_assembly`、`xv19_neck_equation_solvable_iff`
+- **XV.20**（完（連言）Dirac 場(1)帽子の上の方程式
+  - `CFT/Quantum/FermionDiracSpectrum.lean`：`fer_free_plus`、`fer_free_minus`、`fer_hedgehog`、`fer_hedgehog_zero`、`fer_triplet`、`fer_j_half`
+  - `CFT/Spherical/ClaimAssemblyXV19To28.lean`：`xv20_hedgehog_zero_iff_and_sign`、`xv20_free_spectrum_pair`、`xv20_j_half_eigenvalues`
+  - `CFT/Quantum/S3DiracHeadline.lean`：`xv20_headline`、`free_spectrum_iff`
+  - `CFT/Quantum/LorentzFrameDirac.lean`：`ldirac_conformal`
+  - `CFT/Quantum/CylinderDiracReduction.lean`：`massless_dirac_iff`
+  - `CFT/Quantum/S3DiracOperator.lean`：`dirac_eq_K`
+  - `CFT/Quantum/S3DiracSpectrum.lean`：`zeroMode_iff_mem_span`
+  - `CFT/Quantum/S3DiracSquare.lean`：`dirac_half_sq`、`xv20_half_levels`
+- **XV.21**（完（連言）Dirac 場(2)作用と 2 次元への縮約
+  - `CFT/Quantum/FermionDiracSpectrum.lean`：`fer_susy_factor`、`fer_cap_partner`、`fer_tower_d1`、`fer_tower_d2`、`fer_tower`、`fer_zero_mode_cap`、`fer_zero_mode_neck`
+  - `CFT/Spherical/ClaimAssemblyXV19To28.lean`：`xv21_cap_partner_tower`、`xv21_tower_zero_iff`
+  - `CFT/Quantum/TwistDiracAction.lean`：`action_sphere_4d`、`density_sph`、`action_density_4d`、`coframe_det`
+  - `CFT/Quantum/TwistDiracAssembly.lean`：`xv21_assembly`、`cap_weyl_iff`、`dumbbell_zero_mode_unique`
+  - `CFT/Quantum/TwistDiracLevels.lean`：`xv21_headline`、`cap_levels_iff`、`cap_mode_unique`、`dumbbell_mass_and_mode`
+  - `CFT/Quantum/TwistDiracSpacetime.lean`：`spacetime_reduction`、`static_conformal`
+  - `CFT/Quantum/CapDiracPartnerAssembly.lean`：`partner_factorizations`、`cap_partner_free`
+- **XV.22**（完（連言）Dirac 場(3)首の上のゼロモードと指数
+  - `CFT/Quantum/NeckReductionHeadline.lean`：`xv22_headline`
+  - `CFT/Quantum/NeckZeroModeHeadline.lean`：`neck_index`
+  - `CFT/Quantum/NeckDiracSplit.lean`：`ldirac_split`
+  - `CFT/Quantum/NeckFrameDirac.lean`：`lconn_neck`
+- **XV.23**（完（連言）Dirac 場(4)反作用を含む整合性
+  - `CFT/Foundations/ClaimAssembly.lean`：`fer_ym_constraint_prop`
+  - `CFT/Quantum/FermionDiracSpectrum.lean`：`fer_constraint_prop`、`fer_ym_conservation`
+- **XV.24**（完（連言）対称性を仮定しない定式化と、断面の形
+  - `CFT/Spherical/GeneralShapeModes.lean`：`gen_unimodular`、`gen_trace_free`、`gen_shear`、`gen_focusing`、`gen_kn_area`、`gen_kn_area_ge`、`gen_kn_round_iff`
+  - `CFT/Spherical/ClaimAssemblyXV19To28.lean`：`xv24_shape_unimodular_shear`、`xv24_shape_trace_free`、`xv24_focusing_equality`
+  - `CFT/Spherical/XV24ShapePolarizationAssembly.lean`：`xv24_shape_parametrization`、`xv24_round_iff_beta_eq_zero`、`xv24_shear_eq_zero_iff`
+- **XV.25**（完（連言）形の変動と体積一定・面積一定
+  - `CFT/Spherical/ShapeFluctuationsAreaVolume.lean`：`sf_volume_rate`、`sf_weight_volume`、`sf_weight_area`、`sf_area_const_rigid`、`sf_quantum_focus`
+- **XV.26**（完（連言）垂直に切った断面積がどこでも一定（r = r₀）の時間対称な初期データ
+  - `CFT/Spherical/ConstantAreaSlices.lean`：`ca_constraint`、`ca_turning`、`ca_neck_fixed`、`ca_soliton_deriv`、`ca_soliton`、`ca_collapse`
+  - `CFT/Quantum/ConstantAreaData.lean`：`xv26_headline`、`slice_constraint`、`periodic_profile`、`area_starts_shrinking`、`profile_data`、`soliton_data`、`constant_area_only_neck`
+  - `CFT/Quantum/ReducedActionFourDim.lean`：`neck_alpha`
+- **XV.27**（完（連言）球対称な EYM–Dirac 系
+  - `CFT/Spherical/SphericalDiracThermoClose.lean`：`sc_number`、`sc_B_u`、`sc_tau_v`、`sc_conservation`
+  - `CFT/Spherical/ClaimAssemblyXV19To28.lean`：`xv27_fermion_number_conservation`、`xv27_dirac_constraint_propagation`
+  - `CFT/Unification/WgcCasimirDiracBridges.lean`：`xv27_tau_coefficient_unique`
+  - `CFT/Spherical/XV27Headline.lean`：`xv27_headline`、`xv27_neck_example`
+  - `CFT/Spherical/EYMDReduction.lean`：`reduction_iff`
+  - `CFT/Spherical/EYMDStress.lean`：`weyl_alone_current`、`current_variation`
+- **XV.28**（完（連言）熱力学(球対称)
+  - `CFT/Spherical/SphericalDiracThermoClose.lean`：`sc_cone`、`sc_cone_flat`、`sc_temperature`、`sc_second_law`
+  - `CFT/Spherical/ClaimAssemblyXV19To28.lean`：`xv28_cone_coefficients`、`xv28_temperature_iff`、`xv28_second_law_area`
+  - `CFT/Spherical/XV28ThermoAssembly.lean`：`xv28_thermodynamics_assembly`、`xv28_smooth_period_unique`
+- **XV.29**（完（連言）球対称な EYM–Dirac の各部門(作用と運動方程式、正準形式、一様な部分の量子の方程式、残る対称性、有名な方程式、Dirac 場、熱力学、ダンベルの形、接合)の見出しの定理を
+  - `CFT/Spherical/SphericalTheoryEntry.lean`：`spherical_theory_entry`

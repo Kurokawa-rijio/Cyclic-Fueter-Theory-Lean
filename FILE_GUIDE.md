@@ -2,9 +2,9 @@
 
 この一覧は `scripts/GenerateFileGuide.py` が現在のモジュール構成から生成する。各行の説明はそのモジュール冒頭のコメントの第1行であり、モジュール自身の主張の要約である。冒頭説明のないモジュールはその旨を明記する。定理数は `theorem` / `lemma` 宣言の字面の数であり、種類分類（定義・計算・部品・主張）ではない。
 
-モジュール総数: 962（冒頭説明なし: 0）
+モジュール総数: 1368（冒頭説明なし: 0）
 
-## Cartan（32 モジュール）
+## Cartan（45 モジュール）
 
 | パス | 冒頭説明（第1行） | 定理・補題数 |
 |---|---|---:|
@@ -12,6 +12,7 @@
 | `CFT/Cartan/BjVanishesOnC2.lean` | α-II.5:まとめ。Bj が C2 枠で 0 になること(Bj_frame)。 | 1 |
 | `CFT/Cartan/BochnerKappaSign.lean` | α-II.4:Bochner 恒等式の各点での帰結 | 3 |
 | `CFT/Cartan/C2FirstStage.lean` | α-II.4 / II.6 の準備:C2 クラス(Ricci の固有値が三つとも異なり、Ric は Codazzi テンソル、 | 68 |
+| `CFT/Cartan/CodazziGeneralSolution.lean` | II.4：Codazzi の方程式と σ₁・σ₂ 一定からなる 1 段目の一次方程式の一般解と、構造式・両立条件。 | 4 |
 | `CFT/Cartan/CoefSplitBj.lean` | α-II.5:Bj_frame の係数の分割(Λ = (λ, α, β, γ, η) の多項式の係数と、Λ だけの恒等式)。検証スクリプト が生成 | 5 |
 | `CFT/Cartan/CoefSplitK0.lean` | α-II.5:K0 の係数の分割(Λ = (λ, α, β, γ, η) の多項式の係数と、Λ だけの恒等式)。検証スクリプト が生成 | 16 |
 | `CFT/Cartan/CoefSplitK1.lean` | α-II.5:K1 の係数の分割(Λ = (λ, α, β, γ, η) の多項式の係数と、Λ だけの恒等式)。検証スクリプト が生成 | 17 |
@@ -22,7 +23,16 @@
 | `CFT/Cartan/FirstStageSolution.lean` | α-II.5:1 段目の解(e₀v, e₁v を e₂v で表す)と単元の補題 | 9 |
 | `CFT/Cartan/MovingFrame.lean` | Cartan の動標構(3 次元、正規直交枠)の代数的な形式化 | 7 |
 | `CFT/Cartan/RankLowerSemicontinuity.lean` | 階数の下半連続性（小行列式による形）。 | 4 |
+| `CFT/Cartan/SecondStageBochnerSign.lean` | II.5 の段 1 の系：Bochner の恒等式 B = 0 から S(λ) ≤ 0（(α, β, γ, η) ≠ 0 なら < 0）。 | 8 |
 | `CFT/Cartan/SecondStageCompatibility.lean` | α-II.5(Z4-3):2 段目の両立条件(rank C ≤ 2)の Lean による証明 | 0 |
+| `CFT/Cartan/SecondStageConditions.lean` | II.5 の段 5：2 段目の両立条件の数え上げ。 | 24 |
+| `CFT/Cartan/SecondStageDensity.lean` | II.5 の段 6：実数の上で、B = 0 の一般の点では階数 12。 | 9 |
+| `CFT/Cartan/SecondStageHeadline.lean` | II.5 の見出し：C2 枠における 2 段目の両立条件と、係数行列の階数 12（`ii5_headline`）。 | 27 |
+| `CFT/Cartan/SecondStageJet.lean` | II.5 の段 1・2a：Bochner の多項式の短い形と、1 段目の解の短い形。 | 2 |
+| `CFT/Cartan/SecondStageJetFrame.lean` | II.5 の段 2b：任意の C2 枠で、e_k v と e_k(e_m B) が短い式で書けること。 | 69 |
+| `CFT/Cartan/SecondStageJetTorsionA.lean` | II.5 の段 2c：体の上で、交換子 [e_k, e_m]v − Σ_x br_x e_x v を 1 段目の解で書いたもの（`Tw`）と、捩れの式の分子 n_i の関係。 | 7 |
+| `CFT/Cartan/SecondStageJetTorsionB.lean` | II.5 の段 2c（続き）：γ、η、λ の行と e₀B の短い式。 | 16 |
+| `CFT/Cartan/SecondStageJetTorsionC.lean` | II.5 の段 2c（まとめ）：n_i = (p, q, r の単項式)·Tw と、L0j = e₀B。 | 35 |
 | `CFT/Cartan/SecondStageRank12.lean` | α-II.5(Z4-3):2 段目の係数行列の階数 12 を Lean で(以前は 検証スクリプト の sympy の計算) | 2 |
 | `CFT/Cartan/SecondStageRank12Near.lean` | 第二段階の係数行列の階数 12 の、零点 x* の近傍への持ち上げ。 | 1 |
 | `CFT/Cartan/SecondStageRank12NearBridge.lean` | 選んだ 12 本の行の E の部分と、係数多項式による一次結合表示との一致。 | 24 |
@@ -33,6 +43,9 @@
 | `CFT/Cartan/SecondStageRank12NearMinorC.lean` | 係数多項式による小行列 minorC と選んだ 12 本の行 selRow。 | 15 |
 | `CFT/Cartan/SecondStageRank12NearSelRow.lean` | x* の近傍で選んだ 12 本の行がすべて零なら E = 0 であること。 | 1 |
 | `CFT/Cartan/SecondStageRank12NearStarForms.lean` | 零点 x* における一次式の系。x* で選んだ 12 本の行がすべて零なら | 4 |
+| `CFT/Cartan/SecondStageRankLocus.lean` | II.5 の段 4：係数行列の階数が 12 になる点の、正確な条件。 | 6 |
+| `CFT/Cartan/SecondStageSystem.lean` | II.5 の段 3（続き）：21 本の式は E について一次で、係数は x だけで決まる（`Sys_affine`）。 | 22 |
+| `CFT/Cartan/SecondStageSystemDefs.lean` | II.5 の段 3：2 段目の 21 本の一次方程式 A(x)E + b(x, f) = 0。 | 6 |
 | `CFT/Cartan/TorsionLeftKernel.lean` | α-II.5:捩れの行だけの左核 4 本(K0〜K3)の恒等式 | 4 |
 | `CFT/Cartan/TorsionRow3.lean` | α-II.5:2 段目の捩れの式が C2 枠で成り立つこと(row3) | 1 |
 | `CFT/Cartan/TorsionRow6.lean` | α-II.5:2 段目の捩れの式が C2 枠で成り立つこと(row6) | 1 |
@@ -41,7 +54,7 @@
 | `CFT/Cartan/TorsionRows7To8.lean` | α-II.5:2 段目の捩れの式が C2 枠で成り立つこと(row7、row8) | 2 |
 | `CFT/Cartan/TorsionRows9To11.lean` | α-II.5:2 段目の捩れの式が C2 枠で成り立つこと(row9〜row11) | 3 |
 
-## Foundations（121 モジュール）
+## Foundations（160 モジュール）
 
 | パス | 冒頭説明（第1行） | 定理・補題数 |
 |---|---|---:|
@@ -69,6 +82,12 @@
 | `CFT/Foundations/ClassicalMechanicsLaws.lean` | 段階 2(質点の力学)の有名方程式 | 8 |
 | `CFT/Foundations/CliffordDiracInputs.lean` | α-VII.4(Z28-d)の入力を定理に置き換える | 18 |
 | `CFT/Foundations/ClosedMassInversionEntry.lean` | 閉じた空間の質量、反転対称性の正確な範囲、球対称な理論の入口 | 20 |
+| `CFT/Foundations/CompactSpectral.lean` | コンパクトな対称作用素のスペクトル定理（実 Hilbert 空間）。 | 2 |
+| `CFT/Foundations/ConfiningDecay.lean` | 閉じ込めの方程式 F″ = pF の L² の解は、微分も含めて指数関数で小さくなる（VI.8-B の道具）。 | 5 |
+| `CFT/Foundations/ConfiningDomain.lean` | 閉じ込めの演算子 H = −d²/dx² + q の最大の定義域の上での対称性。 | 4 |
+| `CFT/Foundations/ConfiningGreen.lean` | 閉じ込めのポテンシャルの Green 関数。 | 12 |
+| `CFT/Foundations/ConfiningOperator.lean` | 閉じ込めの演算子 −d²/dx² + q の逆 T（Green 関数の積分作用素）。q は連続な偶関数で q ≥ 1 + x²。 | 21 |
+| `CFT/Foundations/ConfiningSpectrum.lean` | 閉じ込めの演算子 −d²/dx² + q（q は連続な偶関数、q ≥ 1 + x²）の固有関数。 | 5 |
 | `CFT/Foundations/ContinuumFieldLaws.lean` | 段階 3(静電場)と段階 5(連続体)の有名方程式 | 7 |
 | `CFT/Foundations/ContractedBianchiNormal.lean` | 段階 1・6:縮約した Bianchi 恒等式 ∇^a G_ad = 0(Riemann 正規座標の点で) | 5 |
 | `CFT/Foundations/CurvatureJetAlgebra.lean` | 古典物理の土台 第 0 段:座標成分による曲率の代数 | 9 |
@@ -100,6 +119,8 @@
 | `CFT/Foundations/GaugeConnectionSU2LeviCivita.lean` | ゲージ場は接続、力は曲率：SU(2) の同定と Levi-Civita 接続の一意性。 | 9 |
 | `CFT/Foundations/GaugeCovarianceSmooth.lean` | I.6 の小命題 (b)：ゲージ則 F′ = gFg⁻¹ を、行列値の滑らかな関数の環に当てはめる。 | 4 |
 | `CFT/Foundations/GaugeCurvatureCovariance.lean` | I.6 の小命題 (a)：ゲージ変換で曲率は共役に変わる（F′ = gFg⁻¹）。 | 3 |
+| `CFT/Foundations/GaussOverlap.lean` | 波束の重なりの積分（VI.8-B の道具）。 | 8 |
+| `CFT/Foundations/GaussOverlapInt.lean` | 波束の重なりの積分の値（VI.8-B の道具）。 | 8 |
 | `CFT/Foundations/GeneralCGClosedForm.lean` | 外部依存 C-16（一般スピン合成・一般 CG 係数）の一般 s 最高重み係数の | 21 |
 | `CFT/Foundations/GeneralCGHighestWeight.lean` | 外部依存 C-16（一般スピン合成・一般 CG 係数）の最高重み構成 | 15 |
 | `CFT/Foundations/GeneralCGSecondHighestWeight.lean` | 外部依存 C-16（一般スピン合成・一般 CG 係数）の s = 2 最高重み構成と | 13 |
@@ -116,15 +137,29 @@
 | `CFT/Foundations/HeadlineAssemblyI234.lean` | 巡回 Fueter 係数、四元数の二つの実形、正エネルギー射影の組立て。 | 9 |
 | `CFT/Foundations/HeadlineAssemblySeamCylinderQuantum.lean` | 接合の縫い目、首（円柱）の族、一様なモードの量子化。 | 4 |
 | `CFT/Foundations/HeadlineAssemblyYangMillsMassBackreaction.lean` | Yang–Mills の第一変分、Misner–Sharp 質量、反作用を含む球対称摂動、 | 5 |
+| `CFT/Foundations/HilbertSchmidtOp.lean` | 二乗可積分な核のつくる作用素はコンパクト。 | 7 |
+| `CFT/Foundations/HusimiDensity.lean` | 位相空間の正の密度と二点関数（VI.8 の測度表示の道具）。 | 18 |
+| `CFT/Foundations/HusimiDiff.lean` | ぼかした二点関数と、もとの二点関数の差（積分した形、VI.8 の測度表示の道具）。 | 18 |
+| `CFT/Foundations/HusimiFubini.lean` | 位相空間の密度での b̂ の積分を、ぼかした二点関数で書く（VI.8 の測度表示の道具）。 | 6 |
+| `CFT/Foundations/HusimiGauss.lean` | ぼかしの Gauss 関数と窓の具体形（VI.8 の測度表示の道具）。 | 10 |
+| `CFT/Foundations/HusimiKernel.lean` | 波束で見た位相空間の密度の Fourier 変換（VI.8 の測度表示の道具）。 | 11 |
+| `CFT/Foundations/HusimiMass.lean` | 位相空間の密度の全質量と局所性（VI.8 の測度表示の道具）。 | 5 |
+| `CFT/Foundations/HusimiSmear.lean` | ぼかした二点関数と、もとの二点関数の差（VI.8 の測度表示の道具）。 | 10 |
+| `CFT/Foundations/HypothesisType.lean` | 定理の型から「仮定をみたす例がある」という命題を作る | 20 |
+| `CFT/Foundations/HypothesisTypeBranch.lean` | 枝を選んで一つの仮定を外す命題 | 0 |
 | `CFT/Foundations/InvariantInnerProductUniqueness.lean` | Schur の補題と不変 Hermite 形式の一意性（有限次元）。 | 6 |
 | `CFT/Foundations/LichnerowiczIndexZero.lean` | α-VII.6(Z28-f)の作り直し:奇数次元の指数が 0 であること、丸い S⁹ に零モードがないことを、 | 11 |
 | `CFT/Foundations/LinearCharacteristicStability.lean` | 命題集 `LEAN_GAP_TREES.md` 4-12(線形化作用素の安定性評価)の局所版 | 2 |
+| `CFT/Foundations/LinearOdeGlobal.lean` | 線形の常微分方程式 y′ = A(t)y の、実数全体での解の存在（Volterra の級数）と、 | 9 |
 | `CFT/Foundations/LinearizedGravity.lean` | 段階 6(一般相対論)その 1:線形化重力、重力波、Newton 極限 | 10 |
+| `CFT/Foundations/LipFlow.lean` | 大域 Lipschitz なベクトル場の流れ（常微分方程式の道具）。 | 15 |
 | `CFT/Foundations/LorentzPolarDecomposition.lean` | 新しい柱 1:ローレンツ群 = 回転 × ブースト(極分解) | 11 |
 | `CFT/Foundations/NullFieldNilpotent.lean` | 場が光的(null)であることと、2×2 複素行列の冪零性(命題 Q3) | 9 |
 | `CFT/Foundations/OctonionAlgebra.lean` | 八元数 𝕆 を成分 8 個の構造体として定義し、基本の恒等式を示す(命題 O0) | 14 |
 | `CFT/Foundations/OdeWellPosedness.lean` | 常微分方程式の存在・一意性・連続依存性 | 22 |
 | `CFT/Foundations/OneThingTwoFaces.lean` | I.8 の組立て：量子半球（ユークリッドの面）と相対双曲面（Minkowski の面）は、 | 1 |
+| `CFT/Foundations/OverlapWindow.lean` | 重なりの関数 h（‖h(s)‖ ≤ e^{−k(1−cos s)}）の、窓での積分（VI.8-B の道具）。 | 6 |
+| `CFT/Foundations/PacketSuperposition.lean` | 波束の重ね合わせ Ψ = ∫ψ_η dη に作用素をかけたときの期待値（VI.8-B の道具）。 | 9 |
 | `CFT/Foundations/PeriodicIntegrationByParts.lean` | 命題集 `LEAN_GAP_TREES.md` 3-3（境界項なしの部分積分）の機構部： | 2 |
 | `CFT/Foundations/PerturbationGeneralLevels.lean` | α-VII.4(Z28-d):非縮退準位の二次の摂動公式(一般の有限次元、多準位) | 3 |
 | `CFT/Foundations/Q4BlochSphere.lean` | Q4 第3段: Bloch 球との対応 (CP¹) | 22 |
@@ -137,6 +172,7 @@
 | `CFT/Foundations/Q5GeodesicEquation.lean` | Q5 第3段: CP¹ の Fubini–Study 測地線方程式 (子午線) | 28 |
 | `CFT/Foundations/Q6AngularMomentumSU2.lean` | Q6: 角運動量の合成と SU(2) の表現を四元数で | 33 |
 | `CFT/Foundations/Q6GeneralSpinComposition.lean` | C-16 (外部依存の自前化): Q6 一般スピン合成の次元公式と | 13 |
+| `CFT/Foundations/QuasiModeBound.lean` | 近似の固有ベクトルから、最低固有値を下から押さえる補題（VII.4 の道具）。 | 4 |
 | `CFT/Foundations/QuaternionBasics.lean` | α-I 代数的な起点(Y1〜Y6) | 20 |
 | `CFT/Foundations/QuaternionCommutantSO4.lean` | α-VII.3:障害 N1 の正確な形(so(4) の中の su(2)_L の可換子) | 4 |
 | `CFT/Foundations/QuaternionConventionsNorm.lean` | 四元数の規約とノルムの乗法性。 | 5 |
@@ -144,12 +180,28 @@
 | `CFT/Foundations/RayleighSchrodingerPerturbation.lean` | α-VII.4(Z28-d):二次の摂動公式(Rayleigh–Schrödinger)の形式化 | 4 |
 | `CFT/Foundations/RealFormsQuantumMetric.lean` | 完全化(その2):α-I.3、α-II.1、α-V.1(Z16)、α-I.4、α-I.5 | 13 |
 | `CFT/Foundations/RiccatiFocusing.lean` | Riccati 型微分不等式と焦点 | 16 |
+| `CFT/Foundations/RieszMeasure.lean` | Riesz–Markov の表現定理（局所コンパクト Hausdorff 空間）。 | 13 |
 | `CFT/Foundations/SelfDualTwoForms.lean` | R⁴ = ℍ 上の 2 形式の自己双対・反自己双対への分解と四元数(命題 Q8) | 8 |
+| `CFT/Foundations/ShootingInterval.lean` | 狙い撃ち法の区間版：v″ = p(κ, x)v、v(0) = 1、v′(0) = 0 の解が、κ = k0 では [0, R] のどこかで 0 以下、κ = k1 では [0, R] で正なら、 | 2 |
+| `CFT/Foundations/ShootingLevel.lean` | 狙い撃ち法：パラメータ κ をもつ 2 階の方程式 v″ = p(κ, x)v、v(0) = 1、v′(0) = 0 の、減衰する解の存在。 | 6 |
+| `CFT/Foundations/Sl2Strings.lean` | sl₂ の表現のテンソル積の分解（角運動量の合成） | 26 |
+| `CFT/Foundations/SlopeBound.lean` | 右の傾きの評価から増分の評価（道具）。 | 1 |
 | `CFT/Foundations/SmoothFunctionDerivations.lean` | 橋渡し：抽象的な微分（`Derivation ℤ S S`）の上の定理を、実際の実関数に下ろすための土台。 | 14 |
 | `CFT/Foundations/SmoothFunctionRationalAlgebra.lean` | C^∞ 関数の環 `Sm n` への有理数の作用と定数関数。 | 5 |
 | `CFT/Foundations/SmoothOnOpenSet.lean` | 開集合 U ⊆ ℝⁿ 上の C^∞ 関数の環と、その偏微分。 | 10 |
 | `CFT/Foundations/SpecialRelativityLaws.lean` | 段階 4(特殊相対論)の有名な式 | 6 |
+| `CFT/Foundations/SphereCalculus.lean` | 球面 S^n ⊂ ℝ^{n+1} の上の微分と積分（VII.4 の道具）。 | 29 |
+| `CFT/Foundations/SphereDirac.lean` | 球面の上の Dirac 作用素の代数と、多項式の上のスペクトル（VII.4 の道具）。 | 32 |
+| `CFT/Foundations/SphereGap.lean` | 単位球面の Dirac 作用素の隙間（VII.4 の道具）。 | 22 |
 | `CFT/Foundations/SphereHyperboloidDuality.lean` | 根幹の見直し 2:量子球面と相対双曲面は「隣り合う二つの領域」ではなく「一つのものの二つの顔」 | 9 |
+| `CFT/Foundations/SphereIntegral.lean` | 球面の上の部分積分（VII.4 の道具）。 | 12 |
+| `CFT/Foundations/SphereOperators.lean` | 球面の上の滑らかな関数の空間と、その上の作用素（VII.4 の道具）。 | 45 |
+| `CFT/Foundations/SphereRelative.lean` | 球面の Dirac 作用素の、係数を少し変えたときの隙間（VII.4 の道具）。 | 17 |
+| `CFT/Foundations/SquareFubini.lean` | ∫‖∫h dν‖² ≤ ‖ν‖²·sup_y∫‖h(y,·)‖²（VI.8-B の道具）。 | 2 |
+| `CFT/Foundations/TrigFunctionField.lean` | 三角関数の体と、可換な四つの微分 | 23 |
+| `CFT/Foundations/UniformExpansion.lean` | 一様な 2 次の展開（VII.4 の道具）。 | 16 |
+| `CFT/Foundations/VagueComplex.lean` | 弱い極限の測度：複素数値の連続でコンパクト台の関数（VI.8 の測度表示の道具）。 | 6 |
+| `CFT/Foundations/VagueLimit.lean` | 局所有界な測度の列の、弱い極限の測度（VI.8 の測度表示の道具）。 | 5 |
 | `CFT/Foundations/VariationMethod.lean` | 命題集 `LEAN_GAP_TREES.md` 1-1：変分の方法の固定。 | 14 |
 | `CFT/Foundations/VariationalFundamentalLemma.lean` | 変分法の基本補題と第一変分 | 14 |
 | `CFT/Foundations/VariationalMulticomponent.lean` | 変分法の多成分化と自然境界条件 | 23 |
@@ -178,7 +230,7 @@
 | `CFT/XIII3EtaAssembly.lean` | Einstein の `ηη` 成分の一致（帽子と首） | 1 |
 | `CFT/XV5InvariantAssembly.lean` | 不変な配位と正則性、帽子の非不変性、首の不変性 | 1 |
 
-## Geometry（32 モジュール）
+## Geometry（36 モジュール）
 
 | パス | 冒頭説明（第1行） | 定理・補題数 |
 |---|---|---:|
@@ -202,6 +254,10 @@
 | `CFT/Geometry/HyperbolicCurvature.lean` | α-I.7(Y6)の残り:BPS 方程式の舞台 h = (δ − pp/E²)/m²(AlphaCompleteC)の曲率は −1 | 7 |
 | `CFT/Geometry/MonopoleLangevin.lean` | BPS 単極子(Prasad–Sommerfield 解)と Langevin の常磁性体(命題 Q9) | 7 |
 | `CFT/Geometry/NeckActionGaussBonnet.lean` | 首の Euclid 作用の体積の項と Gauss–Bonnet 公式 | 25 |
+| `CFT/Geometry/NeckActionHeadline.lean` | XIII.4-E（4）：見出しの組立てと例。 | 17 |
+| `CFT/Geometry/NeckGluing.lean` | XIII.4-E（2）：四辺形の辺の貼り合わせ。 | 7 |
+| `CFT/Geometry/NeckPatchGaussBonnet.lean` | XIII.4-E（1）：首のユークリッド化 ds² = ℓ²(dx² + dy²)/sin²y（0 < y < π、曲率 −1/ℓ²）の中の、曲がった四辺形の Gauss–Bonnet の定理。 | 14 |
+| `CFT/Geometry/NeckPolygonAction.lean` | XIII.4-E（3）：首の中の、四辺形に分けた領域の Gauss–Bonnet と、首のユークリッド作用の項。 | 10 |
 | `CFT/Geometry/OpenHemisphereBijection.lean` | α-I.5(Y4)の残り:Q(p) = (m/E, p/E)(AlphaI の qD と同じ向き)は R³ から開いた上半球 | 9 |
 | `CFT/Geometry/PeriodicEigenCodazziAssembly.lean` | 周期軌道・有限次元固有値・Codazzi 形式ジェットの組立て。 | 30 |
 | `CFT/Geometry/QG11LinearWaveEnergy.lean` | QG11 第1段：線形波動エネルギー恒等式（有限モードの層） | 12 |
@@ -301,16 +357,29 @@
 | `CFT/Junction/RootJunctionJump.lean` | 根幹の見直し 1:接合での「跳び」の診断 | 5 |
 | `CFT/Junction/SphericalJunction.lean` | α-III.9(Z23):Gauss–Codazzi 分解と接合の統一(球対称での定式化) | 5 |
 
-## Quantum（337 モジュール）
+## Quantum（602 モジュール）
 
 | パス | 冒頭説明（第1行） | 定理・補題数 |
 |---|---|---:|
+| `CFT/Quantum/AdiabaticMode.lean` | 帽子の上のモードの断熱展開（V.7 の部品） | 5 |
+| `CFT/Quantum/AffineEquivalence.lean` | VI.6 の段 5：同じ行列要素をもつ巡回ベクトルがあれば、表現はユニタリ同値。 | 14 |
+| `CFT/Quantum/AffineGenerators.lean` | VI.6 の段 7a：表現の要請 `Rep` から、自己共役な k̂ = K̂ − K₀ と D̂ が出る。 | 31 |
+| `CFT/Quantum/AffineHeadline.lean` | VI.6 の見出し：物理的内積は要請 (P1)〜(P3) のもとで一意（`vi6_headline`）。既約な表現についての主張である。 | 4 |
+| `CFT/Quantum/AffineNonvanishing.lean` | VI.6 の段 4：P ≠ 0。 | 7 |
+| `CFT/Quantum/AffinePhysicalSpace.lean` | VI.6 の段 7b：K の値で書いた物理的な状態の空間 L²((K₀, ∞), dK) と k̂、および L²(ℝ, du) の上の D̂。 | 23 |
+| `CFT/Quantum/AffineProjection.lean` | VI.6 の段 2：作用素 P = ∫_ℝ B V(u) B du、B = T(1) − T(2)。 | 17 |
 | `CFT/Quantum/AffineQuantizationInnerProduct.lean` | α-VI.6 (Z35):物理的な内積を、実の Dirac 観測量が自己共役になる条件(Ashtekar の reality conditions)から決める | 5 |
+| `CFT/Quantum/AffineReproducing.lean` | VI.6 の段 3：P V(b)T(s) P = c(b, s) P。c は表現によらない。 | 8 |
+| `CFT/Quantum/AffineSemigroupFrullani.lean` | VI.6 の段 1：物理的内積の要請 (P1)(P2) を半群で書いた定義と、作用素の Frullani の積分。 | 8 |
+| `CFT/Quantum/AffineStandard.lean` | VI.6 の段 6a：標準の表現 S を L² の上に作る。 | 17 |
+| `CFT/Quantum/AffineStandardIrreducible.lean` | VI.6 の段 6b：標準の表現 S は既約（要請 (P3)）。 | 9 |
+| `CFT/Quantum/AffineUniqueness.lean` | VI.6 の段 6c：表現と内積の一意性。 | 11 |
 | `CFT/Quantum/AlphaSectorL2Identification.lean` | 位相和・α セクターと L²(ℝ, dK) の同定に向けた一段。 | 31 |
 | `CFT/Quantum/AmbientThroatDerivation.lean` | 外部依存 C-9・B-3 の自前化 | 13 |
 | `CFT/Quantum/AreaRadiusDAlembert.lean` | 鍵 K1（XV.2）：面積半径の波動方程式の一般解（d'Alembert）。 | 17 |
 | `CFT/Quantum/AreaRadiusTraceSolution.lean` | 面積半径 r = Ω sin χ の波動方程式とトレースの方程式の同値、および | 6 |
 | `CFT/Quantum/AreaRadiusWaveEquation.lean` | 面積半径 r = Ωsinχ の波動方程式。 | 3 |
+| `CFT/Quantum/BerryFueterGlobalGauge.lean` | Berry 接続、Fueter 接続、Wigner 接続を ℝ³ 全体の実際の関数の微分として同定する | 118 |
 | `CFT/Quantum/BerryWignerConnectionDerivation.lean` | Berry 接続と Wigner 接続の形の導出：枠から接続係数へ。 | 29 |
 | `CFT/Quantum/BerryWignerFrameCharacterization.lean` | Berry 枠と Wigner ブースト枠の特徴付け：条件から明示式へ。 | 22 |
 | `CFT/Quantum/BerryWignerHeadlineAssembly.lean` | Berry 曲率と Wigner 曲率の非ゲージ同値性の見出しの連言。 | 1 |
@@ -319,17 +388,37 @@
 | `CFT/Quantum/BlackHoleThermodynamics.lean` | α-IX.21〜IX.25、IX.27、IX.29、XI.2:ブラックホールの熱力学と統計 | 19 |
 | `CFT/Quantum/CDClosureSummary.lean` | 命題 4 の区切り：(c, d) の低いモードで確かめられたこと | 15 |
 | `CFT/Quantum/CDSectorPotential.lean` | 命題 4 の続き 3：(c, d) の 18 次元のポテンシャルをこの幾何から導く | 5 |
+| `CFT/Quantum/CanonicalAction.lean` | 鍵 K4（XV.12）：4 次元の Einstein–Yang–Mills の作用から、球対称な正準形式を出す（G = 1）。 | 6 |
 | `CFT/Quantum/CanonicalFormalism.lean` | 命題集 `LEAN_GAP_TREES.md` 1-7（正準形式への移行）： | 9 |
 | `CFT/Quantum/CapArealRadiusExpansionAssembly.lean` | 帽子の面積半径と膨張、波面の上の周辺的な捕捉の組立て。 | 2 |
 | `CFT/Quantum/CapDiracPartnerAssembly.lean` | 帽子と首の 2 次元 Dirac 場の相方作用素の組立て。 | 7 |
+| `CFT/Quantum/CapGegenbauer.lean` | X.11-W（1）：帽子の上のゲージ場のモード φ_n(χ) = sin²χ·C_n^{(2)}(cos χ) と、その完全性。 | 6 |
+| `CFT/Quantum/CapLinearClassification.lean` | 鍵 K1（X.11）：帽子の線形化した方程式の解の分類。摂動はすべてゲージ。 | 8 |
+| `CFT/Quantum/CapLinearizedEquations.lean` | 鍵 K1（X.11）：帽子のまわりで Einstein–Yang–Mills の方程式を線形化し、摂動がすべてゲージであることを示す。 | 24 |
 | `CFT/Quantum/CapOrbitGroup.lean` | 鍵 K1（XV.7）：有限の流れによる帽子の軌道と、XV.7 の組立て。 | 33 |
 | `CFT/Quantum/CapOrbitSolutions.lean` | 鍵 K1（XV.7）：帽子の軌道の配位を、直交する単位ベクトルの組 (m, n) で書く。 | 34 |
+| `CFT/Quantum/CapPhaseGauge.lean` | XV.8 (a)(b) の古典の部分の後半：シンプレクティック形式と、拘束・ゲージの方向の同値。 | 7 |
+| `CFT/Quantum/CapPhaseSpace.lean` | XV.8 (a)(b) の古典の部分：帽子のまわりの、共形平坦・球対称・磁気的な摂動。 | 8 |
+| `CFT/Quantum/CapQuantumStates.lean` | XV.8 (a)(b) の組立て：帽子のまわりの 6 次元の位相空間（`CapPhaseSpace`・`CapPhaseGauge`）の、Dirac の手続きによる量子化。 | 8 |
+| `CFT/Quantum/CapStressHeadline.lean` | V.7：帽子の上の量子応力と反作用（組立て） | 4 |
+| `CFT/Quantum/CapStressLocal.lean` | 保存則と跡：一つの時刻での仮定だけの形（V.7・V.7′ の補強） | 5 |
+| `CFT/Quantum/CapTestField.lean` | X.11-W（2）：帽子の上の Yang–Mills の試験場（磁気的な実の W、背景の計量は固定）の見出し。 | 8 |
+| `CFT/Quantum/CasimirAbel.lean` | S³ の上の共形結合のスカラー場の零点エネルギー（V.7 の部品） | 10 |
 | `CFT/Quantum/ClaimAssemblyXV5To9.lean` | 不変な配位、縮約した作用の密度、重力波のモードの組立て | 5 |
 | `CFT/Quantum/ClosedUniverseSinglets.lean` | 命題 2：閉じた宇宙の拘束 ― 物理的な状態は対称性の群の一重項 | 5 |
+| `CFT/Quantum/CoherentCircle.lean` | 厳密な解の、円の部分（VI.8-B の道具）。 | 18 |
+| `CFT/Quantum/CoherentKernel.lean` | 調和振動子のコヒーレント状態の核（VI.8-B の道具）。 | 9 |
+| `CFT/Quantum/CoherentRay.lean` | 厳密な解の、半直線の部分（VI.8-B の道具）。 | 8 |
+| `CFT/Quantum/CoherentRayBound.lean` | 厳密な解の、半直線の部分の評価（VI.8-B の道具）。 | 4 |
+| `CFT/Quantum/CoherentRayEq.lean` | 厳密な解の、半直線の部分の方程式（VI.8-B の道具）。 | 10 |
+| `CFT/Quantum/CoherentSolution.lean` | 調和振動子の方程式の、任意のエネルギーでの厳密な解（VI.8-B の道具）。 | 6 |
 | `CFT/Quantum/ConformalConstraintsOnStrip.lean` | 鍵 K1（XV.1・XIV.8 の共通部分、段 b）：拘束を実際の関数 Ω(η, χ)、W(η, χ) につなぐ。 | 3 |
+| `CFT/Quantum/ConformalDiracBall.lean` | 鍵 K2（V.1）：質量殻 H³ と量子半球の Dirac 作用素の共形共変性（具体的な作用素で）。 | 19 |
+| `CFT/Quantum/ConformalDiracFrame.lean` | 鍵 K2（V.1 とスピノルの項目の土台）：曲がった空間の Dirac 作用素を正規直交枠から定義し、共形共変性を示す。 | 14 |
 | `CFT/Quantum/ConformalEinsteinComponents.lean` | 鍵 K1（XV.1・XIV.8 の共通部分、段 a）：共形の枠の Einstein テンソルと拘束 N±、M。 | 6 |
+| `CFT/Quantum/ConformalFlatHeadline.lean` | XIII.4：見出しの組立て。共形平坦（計量 Ω²(−dη² + dΩ₃²)、一つの Ω）のままでは、帽子から首へ移れない。 | 5 |
 | `CFT/Quantum/ConformalFrameKinetic.lean` | 鍵 K1（XV.1 の残りの節）：共形の枠の重力の密度の運動項の符号は負。 | 2 |
-| `CFT/Quantum/ConformalFrameTheorem.lean` | 鍵 K1（XV.1 の組立て）：共形の枠では、重力は静的宇宙の上の自由場 Ω、Yang–Mills は Ω と直接結合せず、 | 7 |
+| `CFT/Quantum/ConformalFrameTheorem.lean` | 鍵 K1（XV.1 の組立て）：共形の枠では、重力は静的宇宙の上の自由場 Ω、Yang–Mills は Ω と直接結合せず、 | 8 |
 | `CFT/Quantum/ConformalKillingAngularExclusion.lean` | 球対称でない成分の排除と、局所的な拘束との接続。 | 14 |
 | `CFT/Quantum/ConformalKillingAnsatzAndGraph.lean` | 回転不変性の導出と、拘束のグラフ性質の分解。 | 16 |
 | `CFT/Quantum/ConformalKillingAnsatzNecessity.lean` | アンザッツ保存の必要性と、点ごとの拘束の一意性・存在への帰着。 | 9 |
@@ -337,15 +426,63 @@
 | `CFT/Quantum/ConformalKillingClassification.lean` | 球対称な共形 Killing ベクトル場の分類。 | 13 |
 | `CFT/Quantum/ConformalKillingGaugeAlgebra.lean` | 球対称な共形 Killing ベクトル場と、そのゲージ代数。 | 14 |
 | `CFT/Quantum/ConformalKillingSecondAngular.lean` | 第 2 の角成分を含む分類と、無限小の回転不変性からの導出。 | 19 |
-| `CFT/Quantum/ConformalTraceKey.lean` | 鍵 K1（XV.1・XV.2）：トレースの方程式を実際の関数 Ω(η, χ) につなぐ。 | 10 |
+| `CFT/Quantum/ConformalTrace.lean` | 三つの場（共形結合のスカラー、Dirac、自由なゲージ場）のエネルギー密度と跡のアノマリー（V.7 の部品） | 5 |
+| `CFT/Quantum/ConformalTraceKey.lean` | 鍵 K1（XV.1・XV.2）：トレースの方程式を実際の関数 Ω(η, χ) につなぐ。 | 12 |
 | `CFT/Quantum/ConformalWignerGaugeAssembly.lean` | 共形対応、Wigner 輸送、接続のゲージ同値の組立て | 5 |
+| `CFT/Quantum/ConstantAreaData.lean` | XV.26：断面積が一定（r = r₀）の時間対称な初期データ。 | 10 |
+| `CFT/Quantum/ConstraintAlgebra.lean` | 鍵 K4（XV.12）：球対称な EYM の拘束の代数が閉じること（汎関数としての主張）と、見出しの組立て。 | 32 |
+| `CFT/Quantum/ConstraintJets.lean` | 鍵 K4（XV.12）：球対称な EYM の拘束 H、H_x の変分の計算（多項式の部分）。 | 16 |
+| `CFT/Quantum/ConstraintUniqueness.lean` | 鍵 K3（XV.6）：拘束と Yang–Mills の方程式が、W を Ω から符号を除いて決めること。中心拡大の分裂。 | 19 |
+| `CFT/Quantum/CoupledTensorModes.lean` | 鍵 K3（XV.10-T の線形化）：重力波とゲージ場のテンソルのモードの 2 × 2 の連立方程式と、左右の対称性。 | 17 |
+| `CFT/Quantum/CylinderDiracReduction.lean` | 鍵 K2（XV.20 の帰着）：4 次元の計量 Ω²(−dη² + g_{S³}) の質量のない Dirac 方程式を、ℝ × S³ の上の方程式に帰着する。 | 27 |
+| `CFT/Quantum/CylinderNoStatic.lean` | 首（円柱）の族：2ℓ² < R² では時間の向きに静的な解がない | 4 |
+| `CFT/Quantum/DecayClass.lean` | 多項式 × e^{−j‖f‖} で押さえられる関数の類（VI.8-B の道具）。 | 16 |
 | `CFT/Quantum/DiracDecisionConsequences.lean` | 基本表現ディラック場 1 味・質量ゼロの定義から従う帰結の組立て | 29 |
 | `CFT/Quantum/DiracEigenvalueIdentification.lean` | 単極子のゼロモードと帽子の Dirac 固有値の同定の推論段 | 14 |
 | `CFT/Quantum/DiracEndpointAsymptotics.lean` | α-V.5(Z29)の残り:端点の漸近形の摂動評価(主要項 s^{∓κ} から実際の解へ) | 5 |
 | `CFT/Quantum/DiracFundamentalDecision.lean` | 基本表現のディラック場 1 味、質量ゼロという定義の帰結 | 45 |
+| `CFT/Quantum/DiracLimitPoint.lean` | 鍵 K6（V.5）：端点の Dirac 作用素は limit point（Weyl の交代定理は使わない）。 | 10 |
+| `CFT/Quantum/DiracLimitPointCap.lean` | 鍵 K6（V.5）の見出し：帽子の極での Dirac 作用素は limit point。 | 12 |
+| `CFT/Quantum/DiracMode.lean` | 質量 m の Dirac 場のモードの断熱展開（V.7 の部品） | 8 |
 | `CFT/Quantum/DiracSphereReduction.lean` | 単極子背景での球面上の Dirac 作用素の還元模型。 | 38 |
+| `CFT/Quantum/DiracStressCap.lean` | 質量のない Dirac 場の、帽子の時空の上のエネルギー密度と跡（V.7 の部品） | 20 |
 | `CFT/Quantum/DiracZeroModeAmplitude.lean` | ディラック零モードと振幅：指数の勘定、片側カイラリティの消滅、 | 36 |
+| `CFT/Quantum/DyonNeckAttractor.lean` | 鍵 K1（XI.5、後半）：dyon の首 AdS₂(L) × S²(h) の場の方程式を全部解く。 | 18 |
+| `CFT/Quantum/DyonYangMills.lean` | 鍵 K1（XI.5、前半）：dyon のゲージ場から、場の強さ・Yang–Mills 方程式・ディラトンの方程式を計算する。 | 14 |
 | `CFT/Quantum/EffectiveCouplingMatching.lean` | 実効結合のマッチング：モード和の有限部、スケール定数の地位、 | 34 |
+| `CFT/Quantum/EigenEnergy.lean` | 固有関数の展開の部分和と、残りの直交性（VI.8-B の道具）。 | 14 |
+| `CFT/Quantum/EigenEnergyTail.lean` | 固有関数の展開の部分和は、エネルギーでも収束する（VI.8-B の道具）。 | 10 |
+| `CFT/Quantum/EigenSystem.lean` | h_f = −ε²∂_f² + (1 − f²)² の固有関数の組（VI.8-B の道具）。 | 5 |
+| `CFT/Quantum/EllipsoidArea.lean` | 楕円体の面積と、その 2 次の展開（VII.4 の道具）。 | 2 |
+| `CFT/Quantum/EllipsoidCliffordAlgebra.lean` | 鍵 K2（VII.8-C、1/6）：楕円体の Dirac 作用素のための、一点での線形代数。 | 14 |
+| `CFT/Quantum/EllipsoidCliffordExistence.lean` | 鍵 K2（VII.8-C、3/6）：Clifford の表現があること（見出しの仮定が空虚でないこと）。 | 7 |
+| `CFT/Quantum/EllipsoidCross.lean` | 固有値 λ と −λ の近似の固有スピノルの直交と、ほぼ直交の評価（VII.4 の道具）。 | 11 |
+| `CFT/Quantum/EllipsoidDiracOperator.lean` | 鍵 K2（VII.8-C、5/6）：楕円体 M の内部の Dirac 作用素と、点ごとの Lichnerowicz の等式。 | 23 |
+| `CFT/Quantum/EllipsoidEnergy.lean` | 近似の固有スピノルのエネルギー（VII.4 の道具）：⟨u, KE u⟩ − λ∫w‖u‖² = O(t³)‖s‖²（`J_est`）。 | 2 |
+| `CFT/Quantum/EllipsoidEnergyIntegral.lean` | 2 次の係数 λ₂ を決める積分（VII.4 の道具）。 | 7 |
+| `CFT/Quantum/EllipsoidForm.lean` | 楕円体の上の L² の内積と Dirac 作用素（VII.4 の道具）。 | 12 |
+| `CFT/Quantum/EllipsoidGaussEquation.lean` | 鍵 K2（VII.8-C、4/6）：楕円体の Levi-Civita 接続・Riemann テンソル・スカラー曲率（Gauss 方程式を計算で示す）。 | 12 |
+| `CFT/Quantum/EllipsoidIntrinsic.lean` | 最低固有値 μ を、楕円体の Dirac 作用素 `dirac` だけで書く（VII.4 の道具）。 | 5 |
+| `CFT/Quantum/EllipsoidLamExpand.lean` | 定理（VII.4 の主な部品、`Lam_expand`）：面積で規格化した最低固有値の 2 次の展開。 | 2 |
+| `CFT/Quantum/EllipsoidLower.lean` | 定理（VII.4 の主な部品、`lower`）：楕円体の Dirac 作用素の、最低固有値の下からの評価。 | 3 |
+| `CFT/Quantum/EllipsoidMasslessModes.lean` | 鍵 K2（VII.8-C の見出し、6/6）：凸な楕円体 S^n（n ≥ 2、とくに S⁹）の内部の Dirac 作用素の核は 0。 | 16 |
+| `CFT/Quantum/EllipsoidMoments.lean` | 楕円体の族の球面での平均と展開（VII.4 の道具）。 | 19 |
+| `CFT/Quantum/EllipsoidMuExpand.lean` | 定理（VII.4 の主な部品、`mu_expand`）：最低固有値の 2 次の展開 ‖μ(t) − λ(t)‖ ≤ C‖t‖³、λ(t) = (N − 1)/2 + λ₂t²。 | 3 |
+| `CFT/Quantum/EllipsoidNear.lean` | 近似の固有スピノルと、丸い球の固有スピノルの近さ（VII.4 の道具）。 | 7 |
+| `CFT/Quantum/EllipsoidNormal.lean` | 楕円体の法線の Clifford 積と、球面の上の偶奇（VII.4 の道具）。 | 15 |
+| `CFT/Quantum/EllipsoidPlane.lean` | 近似の固有空間の上の評価（VII.4 の道具）。 | 7 |
+| `CFT/Quantum/EllipsoidPlaneEst.lean` | 近似の固有空間の上の、残りとエネルギーの評価（VII.4 の道具）。 | 4 |
+| `CFT/Quantum/EllipsoidPlaneForm.lean` | 近似の固有空間の上の評価を、L² の内積 B の形にする（VII.4 の道具）。 | 2 |
+| `CFT/Quantum/EllipsoidQuasiMode.lean` | 楕円体の Dirac 作用素の近似の固有スピノル（VII.4 の道具）。 | 21 |
+| `CFT/Quantum/EllipsoidResidual.lean` | 近似の固有スピノルの残り（VII.4 の道具）：‖KE u − λwu‖ = O(t²)‖s‖（`res_est`）。 | 6 |
+| `CFT/Quantum/EllipsoidRoot.lean` | n 乗根の 2 次の展開（VII.4 の道具、`root_expand`）：f = 1 + vt² + O(t³) なら f^{1/n} = 1 + (v/n)t² + O(t³)。 | 4 |
+| `CFT/Quantum/EllipsoidScale.lean` | 面積で規格化した最低固有値は、相似の拡大で変わらない（VII.4 の道具、`Lam_scale`）。 | 9 |
+| `CFT/Quantum/EllipsoidShapeOperator.lean` | 鍵 K2（VII.8-C、2/6）：楕円体 M = {x : ⟨Ax, x⟩ = 1} の単位法線・形作用素・平均曲率と、最大点での 2 階の条件。 | 41 |
+| `CFT/Quantum/EllipsoidSphereModel.lean` | 楕円体の Dirac 作用素を、単位球面の上の作用素として書く（VII.4 の道具）。 | 26 |
+| `CFT/Quantum/EllipsoidUpper.lean` | 楕円体の Dirac 作用素の最低固有値（絶対値）の定義と、上からの評価（VII.4 の道具）。 | 2 |
+| `CFT/Quantum/EllipsoidValues.lean` | 楕円体の Dirac 作用素の近似の固有スピノル：作用素の値（VII.4 の道具）。 | 8 |
+| `CFT/Quantum/EllipsoidWeightBounds.lean` | 面積の密度 w が 1 に近いときの、L² の内積 B と ∫⟨·,·⟩ の比較（VII.4 の道具）。 | 6 |
+| `CFT/Quantum/EllipsoidWeights.lean` | 楕円体の Dirac 作用素の近似の固有スピノル：重みと展開（VII.4 の道具）。 | 13 |
 | `CFT/Quantum/EntropyAreaAssembly.lean` | S 枠 S4：鞍点近似とエントロピー S = β∂_βI − I = A/4G。 | 7 |
 | `CFT/Quantum/EntropyTemperatureMagneticAction.lean` | エントロピー・温度・磁荷の Euclid 作用の組立て。 | 7 |
 | `CFT/Quantum/EuclideanActionBoundary.lean` | S 枠 S2a：静的で球対称な Euclid 計量 f(r)dτ² + dr²/f(r) + r²dΩ² の、r = R の境界の項（GHY 項）の被積分関数。 | 2 |
@@ -355,6 +492,7 @@
 | `CFT/Quantum/EulerPontryaginReality.lean` | Euler・Pontryagin 係数に対する実条件・部門交換対称性・ | 23 |
 | `CFT/Quantum/EulerPontryaginSaddles.lean` | Euler・Pontryagin 係数の鞍点の相対重みとエントロピーの | 27 |
 | `CFT/Quantum/ExtremalLimit.lean` | 9-3 極限（エクストリーマル）極限（温度ゼロの極限の半分） | 5 |
+| `CFT/Quantum/ExtremalSphereValues.lean` | XIII.4（2）：共形平坦な解の、時間対称で W = r′ の切り口の極値球面では、r″ は 0 か −1/ℓ に限る。 | 2 |
 | `CFT/Quantum/ExtremalThroatLength.lean` | 9-3 極限（エクストリーマル）極限の残り：喉の固有距離そのものの発散 | 7 |
 | `CFT/Quantum/F1MultiModeFock.lean` | F1 第2段（計画の段3）：多モードの Fock 空間と正準交換関係 | 17 |
 | `CFT/Quantum/F1ScalarQuantization.lean` | F1: 共形結合した自由スカラー場を ℝ × S³ で量子化（モード分解 → フォック空間） | 26 |
@@ -374,19 +512,32 @@
 | `CFT/Quantum/F7InputsClosure.lean` | C-8（外部定理依存の幾何学内閉鎖）：F7 の入力3点の自前化 | 17 |
 | `CFT/Quantum/F7MeronOneLoop.lean` | F7 第2段（計画の段10）：b₀ = 22/3 を S³ 上のメロンの 1 ループから導く | 18 |
 | `CFT/Quantum/F7RunningCoupling.lean` | F7: 相互作用 — 摂動論と 1 ループの結合定数の走り | 23 |
+| `CFT/Quantum/FRWCurvature.lean` | 計量 a(η)²(−dη² + dΩ₃) の曲率：Levi-Civita の公式から R・Gauss–Bonnet の密度・□ を出す（V.7 の部品） | 11 |
 | `CFT/Quantum/FRWQuantumStress.lean` | α-V.7 (Z31):閉じた FRW の上の量子場の応力と半古典的な反作用(曲率から計算する版) | 14 |
 | `CFT/Quantum/FermionDiracSpectrum.lean` | Dirac 場を含める(4 項目)と、体積一定の条件 | 21 |
 | `CFT/Quantum/FermionTorsionAnomaly.lean` | 命題 3：フェルミオンを入れたとき ― 捩れ、ホルスト項、SU(2) の大域アノマリー | 10 |
+| `CFT/Quantum/FiniteCouplingLevel.lean` | XII.8：一様な YM のハミルトニアン H_K = p²/(4K) + K(1 − f²)²（p = −i d/df）の固有値と、Ω の準位 n + ½。 | 6 |
+| `CFT/Quantum/FiniteWave.lean` | 固有関数の有限和の波（VI.8-B の道具）。 | 9 |
 | `CFT/Quantum/FischerHarmonicDimension.lean` | 外部依存 C-7・B-16 の自前化 | 9 |
 | `CFT/Quantum/FockCompletion.lean` | Fock 空間の完備化 | 18 |
 | `CFT/Quantum/FoldyWouthuysenExact.lean` | α-V.1 (Z17):自由 Dirac 作用素の Foldy–Wouthuysen 変換(厳密) | 1 |
 | `CFT/Quantum/FoldyWouthuysenExpansion.lean` | α-V.1 (Z17):Dirac 方程式から Pauli 方程式へ。Foldy–Wouthuysen の展開の次数を明示する | 18 |
 | `CFT/Quantum/FoldyWouthuysenSecond.lean` | 独立監査の指摘を受けた補強:α-V.1(Z17、Foldy–Wouthuysen) | 5 |
+| `CFT/Quantum/FoldyWouthuysenStaticField.lean` | 静的な外場の中の Foldy–Wouthuysen 変換を、実際の微分作用素の行列で書く | 61 |
+| `CFT/Quantum/FrameEinsteinAttr.lean` | 鍵 K3（XV.9 の線形化）：`FrameEinsteinLinear` の表を引くための simp 集合の宣言。数学の内容はない。 | 0 |
+| `CFT/Quantum/FrameEinsteinLinear.lean` | 鍵 K3（XV.9 の線形化）：帽子の上のテンソルの摂動についての Einstein テンソルの 1 次の項（代数の部分）。 | 153 |
+| `CFT/Quantum/FrameStressLinear.lean` | 鍵 K3（XV.10-T の線形化）：帽子の上のゲージ場の応力テンソルの 1 次の項（代数の部分）。 | 31 |
+| `CFT/Quantum/FrameYangMillsLinear.lean` | 鍵 K3（XV.10-T の線形化）：帽子の上のゲージ場のテンソルの摂動についての Yang–Mills 方程式の 1 次の項（代数の部分）。 | 123 |
 | `CFT/Quantum/FwBetaNeckAssembly.lean` | FW 変換、背景場の β 関数の項、首の量子応力の組立て | 6 |
 | `CFT/Quantum/GaugeCurvature.lean` | F2-5.2 : gauge curvature and flat vacua. | 10 |
 | `CFT/Quantum/GaugeFieldRealization.lean` | 鍵 K1（共通の土台）：磁気の ansatz のゲージ場の微分の表 `ymdA` が、実際の偏微分であること。 | 1 |
 | `CFT/Quantum/GaugeInvariantL0.lean` | 命題 4 の続き 2：l = 0 の 9 次元をゲージ不変に厳密に解く | 6 |
+| `CFT/Quantum/GaugePerturbation.lean` | 鍵 K3（XV.10-T の線形化）：帽子の上の重力波と混ざるゲージ場の摂動の方程式を、Yang–Mills 方程式の微分から導く。 | 18 |
+| `CFT/Quantum/GaussMoments.lean` | はじめの波束の大きさとモーメント（VI.8-B の道具）。 | 7 |
+| `CFT/Quantum/GaussPacket.lean` | はじめの波束 u₀(f) = (πε)^{−1/4}exp(−y²/2ε + iPy/ε)、y = f − c（VI.8-B の道具）。 | 20 |
 | `CFT/Quantum/GeometryRederivation.lean` | 段1〜3の外からの入力に関係する代数・解析の断片を、この幾何（四元数 ℍ と複素四元数 H_ℂ = ℍ ⊗ ℂ）の言葉で確かめる | 11 |
+| `CFT/Quantum/GravitonFock.lean` | 鍵 K3（XV.9 の Fock 空間）：独立な振動子の組の量子化。 | 58 |
+| `CFT/Quantum/GravitonHeadline.lean` | 鍵 K3（XV.9 の見出し）：帽子の幾何（a″ = −a）の上の重力波と、その Fock 空間。 | 14 |
 | `CFT/Quantum/GravitonModeGeneralSolution.lean` | 帽子の上の重力波のモード：方程式の同値、一般解、三つの系列の比較 | 4 |
 | `CFT/Quantum/H1BilocalAction.lean` | H1 ホログラフィー・第2段 (b) (H1-2b) : | 21 |
 | `CFT/Quantum/H1MatterCoupling.lean` | H1 ホログラフィー・第2段 (a) (H1-2a) : | 22 |
@@ -394,45 +545,149 @@
 | `CFT/Quantum/H2WormholeThroat.lean` | H2 トールマン側のユークリッド・ワームホール・第1段 (H2-1) | 18 |
 | `CFT/Quantum/H3CondensationEndpoint.lean` | H3 BR 側の W モードの不安定性・第2段 (a) (H3-2a) | 18 |
 | `CFT/Quantum/H3WModeCondensation.lean` | H3 BR 側の W モードの不安定性（BF 限界の破れ）の行き先・第1段 (H3-1) | 14 |
+| `CFT/Quantum/HawkingPageAction.lean` | 鍵 K5（XI.6）：負の宇宙定数の空間で、自由エネルギーと温度の式を方程式と作用から導く。 | 18 |
 | `CFT/Quantum/HeatKernelA4Derivation.lean` | α-V.7(Z31):a₄ の閉じた導出(Gilkey の公式 + 有限次元の代数) | 10 |
 | `CFT/Quantum/HemisphereDiracHeatKernel.lean` | α-V 量子論(Z14〜Z19, Z29, Z31) | 15 |
+| `CFT/Quantum/HiggsCapNeck.lean` | 鍵 K1（XI.7）：Higgs 場を入れたときの帽子と首。 | 11 |
+| `CFT/Quantum/HiggsLinearized.lean` | 鍵 K1（XI.4）：首 Ω = ℓ/sin χ、W = 0、H = v のまわりの Einstein–Yang–Mills–Higgs の方程式の線形化。 | 13 |
+| `CFT/Quantum/HiggsNeckStability.lean` | 鍵 K1（XI.4）：首を Higgs 場で支える。首が厳密な解のままであること、W と Higgs の揺らぎの方程式、 | 1 |
+| `CFT/Quantum/HiggsReduction.lean` | 鍵 K1（XI.7・XI.4 の土台）：Higgs 場を入れた Einstein–Yang–Mills–Higgs の方程式の全成分と、縮約の無矛盾性。 | 14 |
 | `CFT/Quantum/HjWkbSigmaExistence.lean` | Hamilton–Jacobi の位相と WKB 波動関数：σ の存在。 | 2 |
 | `CFT/Quantum/IdempotentRankTrace.lean` | F2-4.2 : rank of an idempotent = its trace. | 2 |
+| `CFT/Quantum/InitialPacket.lean` | はじめの波束を固有関数の有限和で切ったものの変調エネルギー（VI.8-B の道具）。 | 6 |
+| `CFT/Quantum/InvLocal.lean` | 測度は流れで不変（VI.8）：一般の U の場合。 | 5 |
+| `CFT/Quantum/InvMeasure.lean` | 測度は流れで不変（VI.8）：大域 Lipschitz な場の場合。 | 11 |
 | `CFT/Quantum/JTFromReduction.lean` | α-IX.10〜IX.15:首の量子重力(球対称の縮約 → JT 重力、基底のエントロピー、Schwarzian、1 ループ) | 16 |
+| `CFT/Quantum/JuttnerMaxwell.lean` | 鍵 K5（IX.27）：規格化した 3 次元の Jüttner 分布の、非相対論の極限。 | 17 |
 | `CFT/Quantum/KMSFluctuationDissipation.lean` | α-IX.26 KMS 条件、α-IX.30 揺動散逸の関係(有限系)、α-IX.28 Planck の積分 | 6 |
 | `CFT/Quantum/KantowskiSachsWDW.lean` | 首の側の量子重力の方程式:Kantowski–Sachs 型のミニ超空間 | 10 |
 | `CFT/Quantum/KappaMeronZeroPoint.lean` | 命題 4：背景 f によって変わる零点と、結合を評価するスケール κ | 6 |
 | `CFT/Quantum/LeftInvariantFrame.lean` | 鍵 K1（X.11-B・X.11）：S³ の左不変な枠 e^a を、超球座標 (χ, θ, φ) の実際の関数として作る。 | 21 |
 | `CFT/Quantum/LiftingSteps.lean` | 各点の水準から積分・開集合の水準への持上げ | 3 |
 | `CFT/Quantum/LongNeckSchwarzianAssembly.lean` | 長い首の範囲と Schwarzian 熱力学の組立て | 8 |
+| `CFT/Quantum/LorentzFrameDirac.lean` | 鍵 K2（XV.20 とスピノルの項目の土台）：Lorentz 計量（一般の符号）の正規直交枠の Dirac 作用素と、その共形共変性。 | 10 |
 | `CFT/Quantum/MagneticCanonicalWeights.lean` | 磁荷の正準集団での重みと W の Landau 関数の組立て | 9 |
 | `CFT/Quantum/MagneticChargeThermo.lean` | 独立監査の指摘を受けた作り直し:α-IX.24、IX.27、IX.30、IX.33、IX.34 | 19 |
+| `CFT/Quantum/MagneticPhaseSelection.lean` | 鍵 K5（IX.33）：磁荷を固定した正準集団での枝の選択と、W の凝縮の流れ。G = 1。 | 14 |
+| `CFT/Quantum/MeasureCut.lean` | 半古典極限の測度表示：局所化（VI.8）。 | 8 |
+| `CFT/Quantum/MeasureLimit.lean` | 半古典極限の測度表示（VI.8）。 | 7 |
+| `CFT/Quantum/MeasureMain.lean` | 半古典極限の測度（VI.8）：まとめ。 | 3 |
+| `CFT/Quantum/MeasurePositive.lean` | 正の試験関数（VI.8）。 | 11 |
+| `CFT/Quantum/MeasureSupport.lean` | 極限の測度は拘束面 h = 0 の上にある（VI.8）。 | 2 |
+| `CFT/Quantum/MeasureSymbol.lean` | 半古典極限の測度表示：試験関数の Fourier 変換（VI.8）。 | 13 |
+| `CFT/Quantum/MeronAction.lean` | メロンの背景のまわりの Yang–Mills の作用の二次の変分（V.7′ の部品） | 11 |
+| `CFT/Quantum/MeronFields.lean` | S³ の上の実際の関数での揺らぎ（V.7′ の部品） | 29 |
+| `CFT/Quantum/MeronHeadline.lean` | V.7′：背景 SU(2) 場の揺らぎと、走る結合定数・反作用（組立て） | 3 |
+| `CFT/Quantum/MeronLevels.lean` | S³ の上の実際の関数の空間でのメロンのスペクトル（V.7′ の部品） | 26 |
+| `CFT/Quantum/MeronModeCount.lean` | メロンの重複度の並べ直し（V.7′ の部品） | 9 |
+| `CFT/Quantum/MeronModeSum.lean` | メロンの背景のモードの和と、真空のモードの和の差（V.7′ の部品） | 9 |
+| `CFT/Quantum/MeronSpectrum.lean` | メロンの背景の揺らぎの作用素のスペクトル（V.7′ の部品） | 37 |
 | `CFT/Quantum/MinisuperspaceBoundaryTerms.lean` | α-IV.12 (Z13) の補強:縮約作用の境界項・規格化・Legendre 変換の正則性・超計量 | 15 |
 | `CFT/Quantum/MinisuperspaceEulerLagrange.lean` | 命題集 `LEAN_GAP_TREES.md` 1-2b/c/d（ゲージ Ṅ = 0、N は定数）： | 12 |
 | `CFT/Quantum/MinisuperspaceNeckAction.lean` | α-IV.12 / α-VI.4 の土台:首の縮約作用を 4 次元の作用から導く | 8 |
 | `CFT/Quantum/MinisuperspaceVariation.lean` | 命題集 `LEAN_GAP_TREES.md` 1-2a（demos/Gap12a.lean から取り込み）： | 2 |
+| `CFT/Quantum/MixingSelection.lean` | 鍵 K3（XV.10-T の選択則）：重力波の TT テンソルと同じ量子数をもつゲージ場の摂動は、ちょうど一つ。 | 15 |
 | `CFT/Quantum/ModeTimeEvolution.lean` | 命題集 `LEAN_GAP_TREES.md` 7-3（摂動の時間発展）の単一モード核： | 8 |
+| `CFT/Quantum/ModulatedBounds.lean` | 変調エネルギーの各項の大きさ（VI.8-B の道具）。 | 8 |
+| `CFT/Quantum/ModulatedEnergy.lean` | 四次の振動子の波束が古典の軌道に沿うこと：変調エネルギーの各点の恒等式（VI.8-B の道具）。 | 7 |
+| `CFT/Quantum/ModulatedFlux.lean` | 変調エネルギーの流れの項の微分と、大きさの評価（VI.8-B の道具）。 | 3 |
+| `CFT/Quantum/ModulatedGrowth.lean` | 変調エネルギーの成長の評価（VI.8-B の道具）。 | 7 |
+| `CFT/Quantum/MollEst.lean` | 磨きの評価（VI.8、流れによる不変の道具）。 | 18 |
+| `CFT/Quantum/MollHat.lean` | 磨いた関数は試験関数の Fourier 変換（VI.8、流れによる不変の道具）。 | 10 |
+| `CFT/Quantum/MollInv.lean` | 流れで積分は変わらない（VI.8）。 | 5 |
+| `CFT/Quantum/MollKernel.lean` | 磨きの核（VI.8、流れによる不変の道具）。 | 9 |
+| `CFT/Quantum/MollStep.lean` | 流れにそった b̂ の二次の展開（VI.8、流れによる不変の道具）。 | 4 |
+| `CFT/Quantum/MollTest.lean` | 磨いた関数の、もとの試験関数（VI.8、流れによる不変の道具）。 | 12 |
+| `CFT/Quantum/MomentumSpaceMetrics.lean` | 鍵 K2（V.1 の補足）：開球の二つの計量は、運動量空間の量子計量と質量殻の誘導計量である。 | 2 |
+| `CFT/Quantum/MonopoleDiracBase.lean` | 鍵 K2（VII.7）：S² の単極子の Dirac 方程式で使う関数（部品 1）。 | 28 |
+| `CFT/Quantum/MonopoleDiracGauge.lean` | 鍵 K2（VII.7）：単極子の束の大域的な切断、磁束、Dirac 作用素の二乗（部品 3）。 | 15 |
+| `CFT/Quantum/MonopoleDiracOperator.lean` | 鍵 K2（VII.7）：S² の単極子の Dirac 作用素（部品 2）。枠の Dirac 作用素 `FrameDirac.dirac` から実際に作る。 | 19 |
+| `CFT/Quantum/MonopoleModeAnalysis.lean` | 鍵 K2（VII.7）：成分の方程式の L² の解の完全性（部品 4）。 | 17 |
+| `CFT/Quantum/MonopoleZeroModeComplete.lean` | 鍵 K2（VII.7）：S² の単極子の Dirac 作用素のゼロモードの空間と、その次元（部品 6）。 | 23 |
+| `CFT/Quantum/MonopoleZeroModeHeadline.lean` | 鍵 K2（VII.7）：見出し「ゼロモード厳密解、2‖q‖ 個、カイラリティ sign(q)」（S² の単極子の Dirac 方程式）の組立て。 | 8 |
+| `CFT/Quantum/MonopoleZeroModePoles.lean` | 鍵 K2（VII.7）：ゼロモードのなめらかさと、極での形（部品 5）。 | 8 |
 | `CFT/Quantum/MonopoleZeroModes.lean` | 補強:α-VII.7(Z28-f)単位 S² 上の単極子のゼロモード | 8 |
 | `CFT/Quantum/NeckDensityPhaseDegreeAssembly.lean` | 首の揺らぎ・状態密度・相の比較・はりねずみの次数の組立て | 6 |
+| `CFT/Quantum/NeckDiracSplit.lean` | XV.22（2）：首の 4 次元の Dirac 方程式を、AdS₂ と S² の部分に分ける。 | 4 |
 | `CFT/Quantum/NeckExactAssembly.lean` | 首 Φ = ℓ² の厳密解と 4 次元の Einstein 方程式の組立て | 3 |
 | `CFT/Quantum/NeckFieldSelection.lean` | 鍵 K1（XV.7）：不変性に場の方程式を足すと、首がただ一つに決まる。 | 4 |
+| `CFT/Quantum/NeckFrameDirac.lean` | XV.22（1）：首の 4 次元の Dirac 作用素。 | 4 |
+| `CFT/Quantum/NeckGeometricOptics.lean` | 鍵 K6（X.2）：首 −dt² + cos²(t/ℓ)dz² の上の波、アイコナール方程式、質量ゼロの Hamilton–Jacobi 方程式。 | 17 |
+| `CFT/Quantum/NeckGrowthHeadline.lean` | XI.1（2）：首の不安定性の時間スケール。見出しの組立て。 | 4 |
+| `CFT/Quantum/NeckGrowthMode.lean` | XI.1（1）：首の上の W のゆらぎの、時間とともに増えるモードの存在と増える速さの下限。 | 6 |
 | `CFT/Quantum/NeckInvariantConfiguration.lean` | 不変な配位の分類：生成子の作用から不変性の式を導く | 14 |
 | `CFT/Quantum/NeckKillingFields.lean` | 鍵 K1（XV.7）：帽子のゲージの対称性 = 首 AdS₂ の無限小の等長変換。 | 15 |
+| `CFT/Quantum/NeckKillingSigns.lean` | 首の dilaton が選ぶ Killing ベクトルと温度：温度を仮定しない形 | 3 |
+| `CFT/Quantum/NeckLinearModes.lean` | 鍵 K3（XV.6）：首のまわりの線形化した方程式には、ゲージでない解がある。 | 11 |
+| `CFT/Quantum/NeckModeEnergy.lean` | 鍵 K1（XI.4 の解析の部分）：首の上の揺らぎ ψ_ηη = ψ_χχ − μψ/sin²χ（端で 0）のエネルギー保存と、 | 8 |
+| `CFT/Quantum/NeckModes.lean` | 首 AdS₂ × S² の上の場のモード（V.7-N の部品） | 31 |
+| `CFT/Quantum/NeckOpticsRays.lean` | 鍵 K6（X.2）の仕上げ：首 −dt² + cos²(t/ℓ)dz² の上で、波・アイコナール・Hamilton–Jacobi・光線を一つにつなぐ。 | 8 |
+| `CFT/Quantum/NeckQuantumHeadline.lean` | V.7-N：首の上の量子応力と反作用（組立て） | 4 |
 | `CFT/Quantum/NeckQuantumStress.lean` | α-V.7-N:首 AdS₂ × S² の上の共形場の量子応力とその反作用 | 11 |
+| `CFT/Quantum/NeckReductionHeadline.lean` | XV.22（4）：首の上の Dirac 場の見出し。4 次元の質量のない Dirac 方程式は、球面のゼロモードの上で、 | 4 |
 | `CFT/Quantum/NeckSpinConnection.lean` | 鍵 K1（XII.4）：首は「回転（S²）× ブースト（AdS₂）」。 | 12 |
+| `CFT/Quantum/NeckStress.lean` | 首 AdS₂ × S² の上の共形場の量子応力（V.7-N の部品） | 12 |
+| `CFT/Quantum/NeckStressFields.lean` | 首の上の三つの場の量子応力（V.7-N の部品） | 21 |
+| `CFT/Quantum/NeckTemperatureSigns.lean` | 首の観測者の加速度と温度：温度があるのは A² + B² − C² ≥ 0 のときだけ | 3 |
 | `CFT/Quantum/NeckUniqueOnStrip.lean` | 鍵 K1（XV.7）の訂正：首の一意性を、帯 0 < χ < π の上だけの仮定で述べる。 | 11 |
 | `CFT/Quantum/NeckWDWReducedPhase.lean` | α-VI 重力と量子重力(Z33, Z35, Z37, U21′ 監査) | 9 |
 | `CFT/Quantum/NeckWModeDimensionAssembly.lean` | 首の W モードの無次元質量とスケーリング次元 | 1 |
+| `CFT/Quantum/NeckZeroModeHeadline.lean` | XV.22（3）：首の上のゼロモードと指数の見出し。 | 3 |
 | `CFT/Quantum/NiehYanCouplingIdentification.lean` | Nieh–Yan 型結合の同定：捩れのベクトル部分 v と軸性部分 a の | 26 |
+| `CFT/Quantum/NonemptyVI8.lean` | VI.8 の定理の仮定をみたす例。 | 23 |
 | `CFT/Quantum/NonextremalThroatLength.lean` | 9-3 極限（エクストリーマル）極限の残り：非極端の場合の固有距離の有限性 | 8 |
+| `CFT/Quantum/NullFocusing.lean` | IX.31：焦点を結ぶ定理を、4 次元の計量から導く。 | 14 |
+| `CFT/Quantum/NullSplitDecomposition.lean` | 鍵 A（XV.24）：二重に光的な座標での計量の 2+2 分解。 | 11 |
+| `CFT/Quantum/NullSplitFieldJet.lean` | 計量の場から作る jet：座標の関数としての計量 g(y)、逆行列の場 gi(y) から、偏微分を実際の微分 | 4 |
+| `CFT/Quantum/NullSplitRaychaudhuri.lean` | 鍵 B（XV.24）：ずれのない 2+2 の計量の uu 成分から、拘束（Raychaudhuri の式）を計算する。 | 34 |
 | `CFT/Quantum/NumericCertificationAssembly.lean` | 数値確認に依存していた三つの主張を、証明として閉じる形に置き換える。 | 11 |
 | `CFT/Quantum/OddDiracIndexMonopoleZeroMode.lean` | 奇数次元の Dirac 作用素の指数と、首の上の単極子ゼロモード。 | 17 |
 | `CFT/Quantum/OmegaQuantumGeometry.lean` | 段階 17:残りの命題と、Ω の量子幾何学(α-XV) | 22 |
+| `CFT/Quantum/OscillatorHilbert.lean` | XIV.7：Ω の振動子の準位 φ_n は L²(ℝ) の直交系。 | 20 |
+| `CFT/Quantum/OscillatorSl2.lean` | XIV.7 の量子の n：Ω の振動子 ĥ = −(1/2M)∂² + (M/2)x² の準位 n + ½。 | 24 |
+| `CFT/Quantum/PacketBranch.lean` | 時計 x の窓と、σ = 1 は x が減る枝、σ = −1 は増える枝の二つの枝（VI.8-C の道具）。 | 8 |
+| `CFT/Quantum/PacketChoose.lean` | 波束の選び方（VI.8-B の道具）。 | 1 |
+| `CFT/Quantum/PacketCircle.lean` | x の側の波束 X_η = (πε)^{−1/4}e^{−R²/4ε}a((R/2)e^{−iη}; x)（VI.8-B の道具）。 | 7 |
+| `CFT/Quantum/PacketClock.lean` | VI.8-C：x を時計として読むと、f は古典の軌道の値をとる。 | 4 |
+| `CFT/Quantum/PacketClockLimit.lean` | 位置の密度と Klein–Gordon の流れの、半古典極限（VI.8-C の道具）。 | 6 |
+| `CFT/Quantum/PacketDeriv.lean` | 厳密な解の x 微分と、その二つの部分（VI.8-C の道具）。 | 11 |
+| `CFT/Quantum/PacketEnergy.lean` | はじめの波束の変調エネルギーと、エネルギーの広がり（VI.8-B の道具）。 | 8 |
+| `CFT/Quantum/PacketError.lean` | 誤差 Er は ε^{3/4} 以下の大きさ（VI.8-B の道具）。κ は √ε の大きさなので、Er/κ → 0。 | 3 |
+| `CFT/Quantum/PacketEvolved.lean` | f の側の波束 u_η = Σ_{i∈s}c_ie^{iν_iη}χ_i は、古典の軌道の点 (c(η), P(η)) に集まっている（VI.8-B の道具）。 | 6 |
+| `CFT/Quantum/PacketExpect.lean` | 重ね合わせ Ψ₀ = ∫_{−π}^{π}ψ_ηdη での期待値（VI.8-B・C の道具）。 | 5 |
+| `CFT/Quantum/PacketFamily.lean` | 波束の族 ψ_η と、作用素をかけた族 T_bψ_η（VI.8-B の道具）。 | 17 |
+| `CFT/Quantum/PacketGauss.lean` | Gauss 型の波束は、位相空間の一点に集まった波束（`Loc`）である（VI.8-B の道具）。 | 7 |
+| `CFT/Quantum/PacketKappa.lean` | 重なりの定数 κ は正の実数で、√ε の大きさ（VI.8-B の道具）。 | 4 |
+| `CFT/Quantum/PacketLimit.lean` | 半古典極限：厳密な解の族の W_ε(b) は、古典の軌道に沿った b̂ の積分に収束する（VI.8-B）。 | 7 |
+| `CFT/Quantum/PacketMain.lean` | 厳密な解 Ψ の W_ε(b) と、軌道に沿った積分の差（VI.8-B の道具）。 | 10 |
+| `CFT/Quantum/PacketMult.lean` | 位置の関数 m(x, f) と運動量 −iε∂_x を、集まった波束にかける（VI.8-C の道具）。 | 4 |
+| `CFT/Quantum/PacketObs.lean` | 観測量の期待値：Ψ₀ からΨ への差し替え（VI.8-C の道具）。 | 2 |
+| `CFT/Quantum/PacketObsEst.lean` | 厳密な解での観測量の期待値（VI.8-C の道具）。 | 7 |
+| `CFT/Quantum/PacketOperator.lean` | 位相空間の関数 b に対応する作用素を、集まった波束にかける（VI.8-B の道具）。 | 11 |
+| `CFT/Quantum/PacketOrbit.lean` | 拘束面 h = 0 の上のどの流れも、x = R cos(η − η₀) の形で、VI.8-B の軌道の形になる（VI.8-B の道具）。 | 4 |
+| `CFT/Quantum/PacketOverlap.lean` | 積の波束 ψ_η(x, f) = X_η(x)u_η(f) の内積（VI.8-B の道具）。 | 4 |
+| `CFT/Quantum/PacketPosition.lean` | 二つの波束の積の位置の集中（VI.8-B の道具）。 | 2 |
+| `CFT/Quantum/PacketRay.lean` | 半直線の部分は、x ≥ 0 で指数的に小さい（VI.8-B の道具）。 | 3 |
+| `CFT/Quantum/PacketRayDeriv.lean` | 半直線の部分の x 微分も、x ≥ 0 で指数的に小さい（VI.8-C の道具）。 | 1 |
+| `CFT/Quantum/PacketRayGen.lean` | 固有関数の和 Σg_i(x)χ_i(f) の、x > 0 での大きさ（VI.8-C の道具）。 | 6 |
+| `CFT/Quantum/PacketRayInt.lean` | 半直線の部分の、x > 0 での全体の大きさ（VI.8-B の道具）。 | 4 |
+| `CFT/Quantum/PacketRealize.lean` | VI.8-B：どの古典の宇宙も、Wheeler–DeWitt 方程式の厳密な解の半古典極限として現れる。 | 3 |
+| `CFT/Quantum/PacketShift.lean` | 位相空間の一点に集まった波束と、その平行移動（VI.8-B の道具）。 | 6 |
+| `CFT/Quantum/PacketShiftInt.lean` | 平行移動の評価と、二つの波束の積（VI.8-B の道具）。 | 4 |
+| `CFT/Quantum/PacketSolution.lean` | Ψ = N Σc_iφ_{ν_i}(x)χ_i(f) は、平面全体で C² 級の厳密な解である（VI.8-B の道具）。 | 7 |
+| `CFT/Quantum/PacketSpread.lean` | はじめの波束のエネルギーの広がり（VI.8-B の道具）。 | 6 |
+| `CFT/Quantum/PacketState.lean` | 厳密な解 Ψ = N Σc_iφ_{ν_i}(x)χ_i(f) と、その二つの部分（VI.8-B の道具）。 | 3 |
+| `CFT/Quantum/PacketTest.lean` | 試験関数 b ∈ C_c^∞((x > 0) × ℝ²) は、VI.8-B の記号の条件をみたす（VI.8-B の道具）。 | 5 |
+| `CFT/Quantum/PacketWigDiff.lean` | 小さい部分 Ψ_r を足しても、W_ε(b) はほとんど変わらない（VI.8-B の道具）。 | 3 |
+| `CFT/Quantum/PacketWigner.lean` | 二点関数の積分 W_ε(b) = ∬b(q, y)Ψ(q + εy/2)conjΨ(q − εy/2) は、作用素 T_b の期待値（VI.8-B の道具）。 | 4 |
+| `CFT/Quantum/PacketWindow.lean` | 厳密な解の、位置の密度と Klein–Gordon の流れ（VI.8-C の道具）。 | 9 |
+| `CFT/Quantum/ParityPullback.lean` | 鍵 K3（XV.10-T のパリティ）：S³ の反転 p → p⁻¹ = p̄ の引き戻しは、TT テンソルの二つのヘリシティを入れかえる。 | 31 |
 | `CFT/Quantum/PhysicalBranchAffine.lean` | α-VI.6 (Z35)・α-VI.8 (Z37) の補強:物理的な枝、affine 量子化、停留位相の条件 | 12 |
 | `CFT/Quantum/PhysicalInnerProductAssembly.lean` | 物理的内積の一意性（P1〜P3 のもとで）: 組立て | 3 |
 | `CFT/Quantum/PhysicalInnerProductIntegral.lean` | 5-6 物理的内積の正定値性（積分表示） | 7 |
 | `CFT/Quantum/PhysicalInnerProductStates.lean` | α-VI.6 (Z35) 物理的な内積 / α-VI.8 (Z37) 半古典極限 | 7 |
 | `CFT/Quantum/PhysicalInnerProductUniquenessAssembly.lean` | 物理的内積の一意性：古典的な簡約位相空間から標準実現と条件付き一意性まで。 | 7 |
+| `CFT/Quantum/PhysicalStateUnique.lean` | XV.8 (b) の量子の部分：互いに可換な一次の拘束を位置の演算子 x₁, x₂, x₃ とする表現での、Dirac の手続き。 | 11 |
 | `CFT/Quantum/Q1CanonicalCommutator.lean` | Q1 : 正準交換関係 [x, p] = iħ の i は、ℍ_ℂ の複素構造のどれか | 30 |
 | `CFT/Quantum/Q2SchrodingerLimit.lean` | Q2: シュレディンガー方程式 — ディラック → パウリの先、スピンのない非相対論極限 | 25 |
 | `CFT/Quantum/Q3AprimaAssembly.lean` | Q3:水素原子 ― 第49段(波束上の期待値としての古典対応・第16段: | 8 |
@@ -551,6 +806,8 @@
 | `CFT/Quantum/QuantumStressBackreaction.lean` | α-V.7 (Z31):量子場の応力と重力の反作用(帽子 = 閉じた輻射 FRW) | 5 |
 | `CFT/Quantum/QuantumStressBackreactionAssembly.lean` | 共形場の量子応力と半古典的な反作用の組立て | 1 |
 | `CFT/Quantum/QuantumStressJTZeroModeClassification.lean` | 帽子の量子応力の密度と反作用の枝の分類、首の近くの JT 重力の | 8 |
+| `CFT/Quantum/QuarticMaxwellBlackHole.lean` | 鍵 K1（XI.2、後半）：L = −F²/4 + α(F²)² の作用から、磁荷をもつ静的球対称解を厳密に解く。 | 25 |
+| `CFT/Quantum/QuarticMaxwellStress.lean` | 鍵 K1（XI.2、前半）：L = −F²/4 + α(F²)² の応力を、作用の逆計量による変分から計算する。 | 16 |
 | `CFT/Quantum/R3Assembly.lean` | R3 第5段 : 組立て——繰り込み済み重力子寄与の QG5 への組み込み | 18 |
 | `CFT/Quantum/R3GravitonExcitedLevels.lean` | R3 第2段 : 重力子モードの励起準位と波束への組み込み | 23 |
 | `CFT/Quantum/R3GravitonRenormalized.lean` | R3 第3段 : 重力子零点和の繰り込み——切断に依らない有限な寄与 | 23 |
@@ -566,21 +823,61 @@
 | `CFT/Quantum/ReducedNeckAssembly.lean` | 球対称縮約の組立て：第一変分と α の方程式、縮約作用の密度、 | 6 |
 | `CFT/Quantum/ReducedVariationConverse.lean` | 縮約した作用の第一変分と場の方程式の同値の向きの切り分け | 4 |
 | `CFT/Quantum/ReissnerNordstromTemperature.lean` | 6-2 荷電と極限の場合（`BlackHoleThermodynamics.lean` の IX.21 の当てはめ） | 8 |
+| `CFT/Quantum/ResidualGauge.lean` | 鍵 K3（XV.6）：共形平坦・球対称な計量の族に残る無限小の座標変換の分類と、見出しの組立て。 | 41 |
 | `CFT/Quantum/ReviewFollowups.lean` | 別の視点からの検討で出た命題の候補のうち、この幾何の中で短く示せるもの | 21 |
+| `CFT/Quantum/RotatingNeckCurvature.lean` | 鍵 C の準備（XV.24）：回転する首の形の計量 | 94 |
+| `CFT/Quantum/RotatingNeckGeometry.lean` | 鍵 C の続き（XV.24）：回転する首の断面の面積と丸さ、a = 0 の極限、極限 Kerr–Newman 解との同定。 | 26 |
+| `CFT/Quantum/RotatingNeckHeadline.lean` | XV.24 の組立て：対称性を仮定しない 2+2 分解、断面の形と拘束、回転する首。 | 4 |
+| `CFT/Quantum/RotatingNeckKerrNewman.lean` | 鍵 C（XV.24）：極限 Kerr–Newman の地平線の近くの計量（回転する首）は Einstein–Maxwell の解である。 | 80 |
+| `CFT/Quantum/S3DiracEigenfunctions.lean` | 鍵 K2（XV.20 の固有関数）：S³ の上の Dirac 作用素の、明示の固有関数。 | 33 |
+| `CFT/Quantum/S3DiracHeadline.lean` | 鍵 K2（XV.20 の見出し）：Dirac 場 (1) 帽子の上の方程式。 | 4 |
+| `CFT/Quantum/S3DiracMatrices.lean` | 鍵 K2（XV.20 の代数）：スピノル ⊗ アイソスピン（ℂ² ⊗ ℂ²、Fin 2 × Fin 2 → ℂ）の上の σ_a ⊗ 1 と 1 ⊗ σ_a の成分と恒等式。 | 20 |
+| `CFT/Quantum/S3DiracOperator.lean` | 鍵 K2（XV.20 の作用素）：S³ の上の Dirac 作用素 D_λ の構成。 | 25 |
 | `CFT/Quantum/S3DiracReduction.lean` | α-V.2 (Z18-a):S³ の Dirac 作用素から準位 3/2 − 3λ、3/2 + λ への還元 | 15 |
+| `CFT/Quantum/S3DiracSpectrum.lean` | 鍵 K2（XV.20 のスペクトルの完全性）：S³ の上の Dirac 作用素 D_λ（`S3DiracOperator`）の、なめらかな断面の全体の上での結果。 | 11 |
+| `CFT/Quantum/S3DiracSquare.lean` | 鍵 K2（XV.20 の最後の節）：帽子の Dirac 作用素の 2 乗と、K = 1/2・全角運動量 1/2 の部分の固有値。 | 4 |
+| `CFT/Quantum/S3DiracTotalSpin.lean` | 鍵 K2（XV.20 の j）：全角運動量 G_a = K_a + σ_a/2 + τ_a/2 と D_λ の可換性、一重項の塔 ζ s の j。 | 19 |
+| `CFT/Quantum/S3FrameCalculus.lean` | 鍵 K2（XV.20 の土台）：S³ = 単位四元数の群の上の関数への、左不変な枠 X_a の実際の微分。 | 30 |
+| `CFT/Quantum/S3HaarMean.lean` | 鍵 K2（XV.20 の土台）：S³ の上の不変な積分と部分積分。 | 11 |
+| `CFT/Quantum/S3LaplaceCompleteness.lean` | 鍵 K2（XV.20 の完全性）：S³ の枠の Laplacian の固有値は −n(n + 2) に限る。Peter–Weyl や球面調和関数の完全性は引用しない。 | 20 |
+| `CFT/Quantum/S3LeftFrame.lean` | 鍵 K3（XV.9 の土台）：S³ の左からの回転 Y_a と、関数の重みの空間。 | 39 |
 | `CFT/Quantum/S3YangMillsPartitionFunction.lean` | S³ の上の Yang–Mills 場の 1 粒子分配関数。 | 3 |
 | `CFT/Quantum/S9DiracPerturbation.lean` | α-VII.4(Z28-d):S⁹ の Dirac 作用素の二次摂動(台帳の H(ε) からの導出) | 7 |
+| `CFT/Quantum/ScalarStressCap.lean` | 共形結合のスカラー場の、帽子の時空の上のエネルギー密度（V.7 の部品） | 24 |
+| `CFT/Quantum/ScalarTraceAnomaly.lean` | 共形結合のスカラー場の跡のアノマリー（V.7 の部品） | 6 |
+| `CFT/Quantum/SchwarzianAmplitude.lean` | IX.29 の段 4：固有関数 ψ_s の x → −∞ での振幅。 | 18 |
+| `CFT/Quantum/SchwarzianBoundaryCurve.lean` | IX.14 の段 1：AdS₂ の境界の近くの曲線の外的曲率と Schwarz 微分。 | 20 |
+| `CFT/Quantum/SchwarzianClassical.lean` | IX.29 の段 2：Schwarzian の力学を、1 次元の粒子 H = p²/(2C) + π e^φ に書き直す（古典）。 | 7 |
 | `CFT/Quantum/SchwarzianDensityEnsembles.lean` | 確かめが足りなかった項目を、ダンベルの量子と力学で作り直す | 16 |
+| `CFT/Quantum/SchwarzianDensityHeadline.lean` | 鍵 K5（IX.29 の見出し）：Schwarzian の状態密度 ρ(E) ∝ sinh(2π√(2CE)) と熱力学。 | 7 |
+| `CFT/Quantum/SchwarzianDiskCurve.lean` | IX.14 の段 1′：Euclid の AdS₂ の円板を一周できる曲線の外的曲率。 | 26 |
+| `CFT/Quantum/SchwarzianEigenfunction.lean` | IX.29 の段 3：H = (−∂_x² + e^x)/(2C) の固有関数。 | 12 |
+| `CFT/Quantum/SchwarzianLaplace.lean` | IX.29 の段 1：状態密度 sinh(2π√(2CE)) の Laplace 変換を、鞍点近似を使わずに厳密に計算する。 | 10 |
+| `CFT/Quantum/SchwarzianStateDensity.lean` | IX.29 の段 5：状態密度と分配関数。 | 18 |
 | `CFT/Quantum/SchwarzianThermoJuttnerCore.lean` | Schwarzian 微分、状態密度 ρ(E) ∝ sinh(2π√(2CE)) の熱力学、 | 28 |
 | `CFT/Quantum/SchwarzschildEuclideanAction.lean` | S 枠 S2b：Schwarzschild の Euclid 作用の境界の項は βM/2。 | 4 |
 | `CFT/Quantum/SchwarzschildScalarFlat.lean` | S 枠 S2c：Schwarzschild の Euclid 作用の体積の項は 0（真空でスカラー曲率が 0）。 | 4 |
 | `CFT/Quantum/SchwarzschildTemperature.lean` | 6-1 シュワルツシルト温度の導出（`BlackHoleThermodynamics.lean` の IX.21 の当てはめ） | 4 |
 | `CFT/Quantum/SechFourthIntegral.lean` | α-VI.8 の一部:インスタントンの作用に現れる積分 ∫_ℝ 2 sech⁴ x dx = 8/3 | 16 |
 | `CFT/Quantum/SecondLawPhaseTransitions.lean` | α-IX.31〜IX.34、XI.3:第二法則・エルゴード性・相転移・位相欠陥・捕捉面 | 8 |
+| `CFT/Quantum/SelfDualCurvature.lean` | 鍵 K3（XII.3 の土台）：4 次元の so(3,1) の接続の自己双対の部分と、その曲率・拘束。 | 10 |
+| `CFT/Quantum/SelfDualMassShell.lean` | XII.7：帽子の自己双対接続 A^a = c e^a（c = 1 + iΩ′/Ω、XII.3）の大きさと位相は、質量殻と量子半球の式になる。 | 5 |
+| `CFT/Quantum/SelfDualUniform.lean` | 鍵 K3（XII.3）：自己双対接続 A = Γ + iK で、一様等方な宇宙と帽子を書く。 | 48 |
+| `CFT/Quantum/SemiclassicalClock.lean` | 古典の軌道の実現と、時計 x の読み方（VI.8 の B と C、同じ Ψ で）。 | 2 |
+| `CFT/Quantum/SemiclassicalExamples.lean` | VI.8-A の補い：各点での流れの記号、一様な宇宙の流れの存在、解の族が空でないこと、因数分解。 | 13 |
+| `CFT/Quantum/SemiclassicalFinal.lean` | VI.8 の見出し：半古典極限の測度と、一様な宇宙での例。 | 6 |
+| `CFT/Quantum/SemiclassicalFlow.lean` | VI.8-A（時間の出現）：極限の方程式と古典の流れ。 | 17 |
+| `CFT/Quantum/SemiclassicalLimit.lean` | VI.8-A（時間の出現）の後半：評価と極限。 | 20 |
+| `CFT/Quantum/SemiclassicalMeasure.lean` | 半古典極限は正の測度の Fourier 変換（VI.8）。 | 11 |
+| `CFT/Quantum/SemiclassicalWigner.lean` | VI.8-A（時間の出現）の前半：半古典極限の方程式。 | 18 |
+| `CFT/Quantum/Sl2Multiplicity.lean` | 鍵 K3（XV.9 の土台）：sl(2) の表現の次元の数え上げ（線形代数だけ）。 | 12 |
 | `CFT/Quantum/SphericalJetRealization.lean` | 鍵 K1（共通の土台）：曲率の計算に使う微分の表が、実際の計量の成分の偏微分であること。 | 21 |
 | `CFT/Quantum/SphericalReductionAngleDensity.lean` | 球対称の縮約：角度積分と Φ = R² の形の密度の同定 | 4 |
 | `CFT/Quantum/SphericalReductionDerivation.lean` | 球対称の縮約の導出：体積要素、密度の角度依存性、角度積分、 | 15 |
+| `CFT/Quantum/SphericalReductionField.lean` | 球対称の縮約（Φ = R² の形）を、微分をもつ体の上で述べる | 2 |
 | `CFT/Quantum/SphericalReductionIntegral.lean` | 鍵 K1（IX.10）：球対称の縮約を、実際の関数の 4 重積分として証明する。 | 25 |
+| `CFT/Quantum/SpinConnectionConvention.lean` | スピン接続の符号の約束（K2 の土台の補足、2026-12-23 の独立の検証の指摘による）。 | 9 |
+| `CFT/Quantum/SpinConnectionPullback.lean` | 鍵 K2（V.1 の「スピン接続」の節）：Berry 接続と Wigner 接続は、半球と質量殻の Levi-Civita のスピン接続である。 | 18 |
 | `CFT/Quantum/SpinCurvatureProduct.lean` | 3-2 積計量でのスピノル曲率の恒等式（モデルケース S³ × ℝ） | 14 |
 | `CFT/Quantum/SpinCurvatureS2.lean` | 3-2 積計量でのスピノル曲率の恒等式（S² × ℝ 版：首で使う積計量） | 24 |
 | `CFT/Quantum/SpinCurvatureS3.lean` | 3-1 定曲率でのスピノル曲率の恒等式（S³、丸い球面） | 6 |
@@ -588,18 +885,42 @@
 | `CFT/Quantum/SpinStatisticsLocality.lean` | スピン統計と局所性：交換の符号が一様であること、局所性 | 24 |
 | `CFT/Quantum/Stage1QuantizationRules.lean` | 完成の第 1 段（完全対称）：条件 2（量子化の規則）と条件 4（古典極限）の残りを閉じる | 9 |
 | `CFT/Quantum/Stage4GeometryProofs.lean` | 命題帳 段4（L7・L5・H2・H3）：文献に頼らず、この幾何の中で示す | 11 |
+| `CFT/Quantum/StaticConformalFlat.lean` | XIII.4（1）：静的で共形平坦な磁気の Einstein–Yang–Mills の解は、首 Ω = ±ℓ/sin χ、W = 0 だけである。 | 3 |
 | `CFT/Quantum/StationaryPhaseConditions.lean` | α-VI.8 (Z37):停留位相の定理の適用条件をすべてそろえる | 4 |
 | `CFT/Quantum/SuperpositionNoGo.lean` | 鍵 K1（XIV.8）：帽子と首の倍率の足し算 Ω = A cos η + B/sin χ（AB ≠ 0）は、どの開集合の上でも | 17 |
+| `CFT/Quantum/TTTensorMultiplicity.lean` | 鍵 K3（XV.9 の縮退度）：S³ の上の TT テンソルの固有空間の次元。 | 71 |
+| `CFT/Quantum/TTTensorReal.lean` | 鍵 K3（XV.9 の土台）：実数値の TT テンソルの固有空間の次元。 | 20 |
+| `CFT/Quantum/TTTensorSpectrum.lean` | 鍵 K3（XV.9 の土台）：S³ の上の横波・トレース 0（TT）の対称テンソルの固有値。 | 79 |
+| `CFT/Quantum/TensorMixingHeadline.lean` | 鍵 K3（XV.10-T の見出し）：帽子の幾何の上の、重力波（TT テンソル）とゲージ場の摂動の混合。 | 10 |
+| `CFT/Quantum/TensorPerturbation.lean` | 鍵 K3（XV.9 の線形化）：非等方な応力の摂動がないとき、テンソル（TT）の摂動の方程式を、Einstein 方程式の微分から導く。 | 47 |
 | `CFT/Quantum/ThetaZeroConsequences.lean` | θ = 0 を定義として置くことの帰結の整理。 | 10 |
 | `CFT/Quantum/ThetaZeroDefinition.lean` | θ = 0 を定義として置く場合の帰結 | 8 |
 | `CFT/Quantum/TolmanEhrenfestComponentForm.lean` | 首の Tolman–Ehrenfest 関係を、保存則の成分形の定義から導く。 | 7 |
 | `CFT/Quantum/TolmanEhrenfestDerivation.lean` | Tolman–Ehrenfest 関係 T·N = 一定を、保存則から導く。 | 2 |
 | `CFT/Quantum/TraceAnomalyFRWDensity.lean` | α-V.7 (Z31) の補強:トレースアノマリーと保存則から、閉じた FRW の量子応力のエネルギー密度を決める | 4 |
+| `CFT/Quantum/TwistDirac2D.lean` | 鍵 K2（XV.21）：球対称な Dirac 場は、質量 m = W/r の 2 次元の Dirac 場になる。 | 9 |
+| `CFT/Quantum/TwistDiracAction.lean` | 鍵 K2（XV.21）：4 次元の Dirac 場の作用そのものを 2 次元へ縮約する。 | 7 |
+| `CFT/Quantum/TwistDiracAssembly.lean` | 鍵 K2（XV.21）の組立て：作用の球面積分、帽子の準位と Weyl 方程式、ダンベルのただ一つのゼロモード。 | 9 |
+| `CFT/Quantum/TwistDiracLevels.lean` | 鍵 K2（XV.21）の見出し：縮約した 2 次元の Dirac 場の準位とゼロモード。 | 10 |
+| `CFT/Quantum/TwistDiracPartner.lean` | 鍵 K2（XV.21）：球対称な Dirac 場の縮約。質量 m = W/r の 2 次元の Dirac 方程式。 | 6 |
+| `CFT/Quantum/TwistDiracReduction.lean` | 鍵 K2（X.12）：曲がった断面の上の Dirac–湯川系を、スピンとアイソスピンの一重項の上で縮約する。 | 11 |
+| `CFT/Quantum/TwistDiracSpacetime.lean` | 鍵 K2（XV.21）：4 次元の質量のない Dirac 作用素から、断面の作用素 D_A と 2 次元の Dirac 場へ。 | 21 |
+| `CFT/Quantum/TwistDumbbellExample.lean` | 鍵 K2（X.12）の例：帽子・首・帽子をつないだダンベルの断面は `twist_zero_modes_iff` の仮定をみたす。 | 9 |
+| `CFT/Quantum/TwistZeroModes.lean` | 鍵 K2（X.12）の見出し：ダンベル（W = r′）の一重項のゼロモードをすべて求める。 | 5 |
+| `CFT/Quantum/TwistZeroModesGlobal.lean` | 鍵 K2（X.12）：断面の全体で H(fε, gε) = 0 をみたす場の全体と、二つの帽子への局在。 | 3 |
 | `CFT/Quantum/TwoBetaIdentity.lean` | 二つの β の同一性：鎖の周期と量子化パラメータの分離 | 31 |
+| `CFT/Quantum/TwoQuantumNumbers.lean` | α-XIV.7：二つの n は、同じ sl(2,ℝ) の別の種類の表現に属する。 | 57 |
+| `CFT/Quantum/TwoQuantumNumbersFull.lean` | XIV.7 の仕上げ：二つの n は別物。 | 24 |
+| `CFT/Quantum/UniformActionWdw.lean` | XV.8 (c)：一様等方な部分の Wheeler–DeWitt 方程式を、4 次元の Einstein–Hilbert + Yang–Mills の作用から導く。 | 7 |
 | `CFT/Quantum/UniformEinsteinYangMills.lean` | 鍵 K1（X.11-B）：一様等方な Einstein–Yang–Mills の方程式を、4 次元の全成分から導く。 | 16 |
-| `CFT/Quantum/UniformSphaleron.lean` | 鍵 K1（X.11-B）の組立て：帽子の一様な YM の方向（スファレロンの方向）。 | 8 |
+| `CFT/Quantum/UniformFactorization.lean` | 一様等方な EYM の因数分解。 | 16 |
+| `CFT/Quantum/UniformModeStates.lean` | XV.8 (c)：一様等方な部分（Ω と f）の Wheeler–DeWitt 方程式の状態の空間。 | 8 |
+| `CFT/Quantum/UniformSphaleron.lean` | 鍵 K1（X.11-B）の組立て：帽子の一様な YM の方向（スファレロンの方向）。 | 10 |
 | `CFT/Quantum/UnstartedLayersAssembly.lean` | フラックスを含む還元での形の揺らぎの質量の符号、W を含む | 17 |
 | `CFT/Quantum/V2LevelsAssembly.lean` | 左不変な 4 次元の部分空間の上の Dirac 準位の組立て | 1 |
+| `CFT/Quantum/VII4Headline.lean` | VII.4 の見出し：S⁹ の楕円体変形で、面積で規格化した Dirac 作用素の最低固有値の 2 次の係数は 99/250 > 0。 | 8 |
+| `CFT/Quantum/VectorMode.lean` | 質量 m のベクトル場の縦波と、最小結合のスカラー場のモードの断熱展開（V.7 の部品） | 14 |
+| `CFT/Quantum/VectorStressCap.lean` | 自由なゲージ場（1 本）の、帽子の時空の上のエネルギー密度（V.7 の部品） | 5 |
 | `CFT/Quantum/WDWAffineVariable.lean` | 命題集 `LEAN_GAP_TREES.md` 5-1（作用素の対称性）の残り：a 変数から | 8 |
 | `CFT/Quantum/WDWBoundaryConditions.lean` | 命題集 `LEAN_GAP_TREES.md` 5-8（波動関数の境界条件（特異境界での振る舞い））。 | 10 |
 | `CFT/Quantum/WDWBranchCombination.lean` | 命題集 `LEAN_GAP_TREES.md` 5-8（波動関数の境界条件（特異境界での振る舞い））の残り | 6 |
@@ -643,7 +964,7 @@
 | `CFT/Quantum/ZeroPointProfile.lean` | 命題 4 の続き：背景 f の全域での零点 ― 近似なしの計算でわかったこと | 11 |
 | `CFT/Quantum/ZetaSpectralValues.lean` | ζ の値の定理化（計画の第 2 段） | 22 |
 
-## Spherical（262 モジュール）
+## Spherical（278 モジュール）
 
 | パス | 冒頭説明（第1行） | 定理・補題数 |
 |---|---|---:|
@@ -674,11 +995,23 @@
 | `CFT/Spherical/DumbbellC1GluingEnumeration.lean` | ダンベルの形:円の方程式 `r² + ℓ²r′² = ℓ²` の `C¹` 解の貼り合わせ条件 | 16 |
 | `CFT/Spherical/DumbbellC1InfiniteSequence.lean` | ダンベルの形:円の方程式 `r² + ℓ²r′² = ℓ²` の `C¹` 解の無限列としての | 14 |
 | `CFT/Spherical/DumbbellC1SequenceReconstruction.lean` | ダンベルの形:円の方程式 `r² + ℓ²r′² = ℓ²` の `C¹` 解の列レベルの | 13 |
+| `CFT/Spherical/DumbbellClock.lean` | XIII.4-B の段 1：円の方程式 r² + ℓ²r′² = ℓ² の C¹ 解を、角度 θ の「時計」で書く。 | 8 |
+| `CFT/Spherical/DumbbellClockLift.lean` | XIII.4-B の段 2：円の方程式の C¹ 解は、すべて時計で書ける。 | 14 |
+| `CFT/Spherical/DumbbellClockSequence.lean` | XIII.4-B の段 3：時計と、kπ を離れる時刻の列 b との一対一の対応。 | 21 |
+| `CFT/Spherical/DumbbellClosedSlice.lean` | XIII.4-B の段 4：閉じた切り口。 | 7 |
 | `CFT/Spherical/DumbbellShapeAssembly.lean` | ダンベルの形と有限時間崩壊の組立て（各点の水準）。 | 4 |
 | `CFT/Spherical/DumbbellShapeBasics.lean` | B(ダンベルの基礎):時空の切り口のダンベルの形(傾き・面積・体積・接合部の法線の意味)と、 | 12 |
 | `CFT/Spherical/DumbbellShapeCircle.lean` | ダンベルの形:(r, W) の平面での円と、その包絡線 | 10 |
 | `CFT/Spherical/DumbbellShapeConstraintC1.lean` | ダンベルの形:拘束からの円の導出と、`C¹` 解の部品 | 17 |
+| `CFT/Spherical/DumbbellShapeHeadline.lean` | XIII.4-B の見出し：ダンベルの形の定理（`xiii4b_headline`）。 | 11 |
 | `CFT/Spherical/ELAlphaMatching.lean` | 段階 2(その 2):同期ゲージ N = 1、β = 0 で、作用の Euler–Lagrange の式は α の方程式の一次結合 | 7 |
+| `CFT/Spherical/EYMDCalculus.lean` | XV.27（1）：球対称な EYM–Dirac 系の縮約に使う微分の道具。 | 25 |
+| `CFT/Spherical/EYMDCurvature.lean` | XV.27（2）：計量 g = −2e^ω du dv + r²(dθ² + sin²θ dφ²) の Einstein テンソル（r, ω は (u, v) の一般の関数）。 | 16 |
+| `CFT/Spherical/EYMDDirac.lean` | XV.27（4）：計量 −2e^ω du dv + r²dΩ² の上の、SU(2) の 2 重項の質量のない 4 次元の Dirac 場。 | 32 |
+| `CFT/Spherical/EYMDPropagation.lean` | XV.27（7）：縮約した系の整合性。すべて実際の関数の微分についての主張。 | 21 |
+| `CFT/Spherical/EYMDReduction.lean` | XV.27（6）：4 次元の Einstein–Yang–Mills–Dirac の方程式から 2 次元の系への縮約（全成分の同値）。 | 4 |
+| `CFT/Spherical/EYMDStress.lean` | XV.27（5）：球対称な Dirac 場の応力と SU(2) のカレント。 | 12 |
+| `CFT/Spherical/EYMDYangMills.lean` | XV.27（3）：磁気の ansatz A = W τ₁dθ + W sin θ τ₂dφ + cos θ τ₃dφ（W = W(u, v)）の Yang–Mills の側。 | 10 |
 | `CFT/Spherical/EinsteinTensorSphericalMetrics.lean` | 段階 4 の幾何の入力:球対称な計量の Einstein テンソルを Levi-Civita の公式から計算する | 36 |
 | `CFT/Spherical/FlatLimit.lean` | 命題集 `LEAN_GAP_TREES.md` 9-2（平坦極限）： | 13 |
 | `CFT/Spherical/FourDimensionalMatch.lean` | 段階 2 の補い:縮約した方程式と 4 次元の EYM 方程式の全成分の直接の照合(Palais の対称臨界性を使わない) | 82 |
@@ -695,12 +1028,14 @@
 | `CFT/Spherical/L19eGenReference.lean` | 命題帳 R2（地平線の分類）: R2-D3.4 —— L19e-gen の必要範囲の確定 | 14 |
 | `CFT/Spherical/MinMassFromConstraints.lean` | α-III.7 の合成(評価基準 3-G:質量の下限を定義の書き換えでなく条件から導く) | 1 |
 | `CFT/Spherical/MinisuperspaceAssembly.lean` | ミニ超空間：一様な `Ω` の作用、運動方程式、周期、エネルギー、 | 2 |
+| `CFT/Spherical/NeckCollapseExact.lean` | 首の崩壊：r が 0 に届くこと（方程式は r > 0 のところだけで仮定する） | 7 |
 | `CFT/Spherical/NeckDilatonEquation.lean` | 独立監査の指摘を受けた作り直し:α-IX.14、XI.1、XI.3(首と帽子の動き) | 30 |
 | `CFT/Spherical/NeckInstabilityThreshold.lean` | α-XI.1:首の W の不安定性の時間スケールと長さのしきい値 | 8 |
 | `CFT/Spherical/NeckThroatCollapse.lean` | α-IV.5(Z9-a, b, c):首の喉の有限時間崩壊を本当に証明する(微分不等式を仮定しない版) | 23 |
 | `CFT/Spherical/NoKillingSpinorAssembly.lean` | 帽子の領域だけの仮定での Killing スピノルの不存在：組立て。 | 1 |
 | `CFT/Spherical/NoKillingSpinorCap.lean` | α-VIII.7(Z44):帽子の厳密な崩壊で Killing スピノルの不存在を示す(IV.5 の類を使わない版) | 4 |
 | `CFT/Spherical/NoKillingSpinorCollapse.lean` | α-VIII.7(Z44):崩壊するダンベルは BPS(超対称)でない | 4 |
+| `CFT/Spherical/NoKillingSpinorRegion.lean` | 帽子の Killing スピノルの不存在：曲率の微分を領域の中だけで仮定する | 3 |
 | `CFT/Spherical/NoKillingSpinorSymmetric.lean` | α-VIII.7(Z44)の仮定を分ける:監査の指摘「三つの外部の事実をリテラル `* 0` を含む一つの仮定に | 2 |
 | `CFT/Spherical/NumericEllipsoidBMCore.lean` | 楕円体変形と Bartnik–McKinnon 列・葉巻列の解析的核 | 28 |
 | `CFT/Spherical/NumericWedgeWeylJumpCore.lean` | くさびの捕捉、Weyl 不変量の成長、共形平坦な切り口の跳びについて、 | 18 |
@@ -804,6 +1139,7 @@
 | `CFT/Spherical/SphericalCanonicalAction.lean` | 球対称な EYM の理論の完成に向けて、段階 1・2(G = 1 の単位) | 7 |
 | `CFT/Spherical/SphericalDiracThermoClose.lean` | 球対称な部分を閉じる:Dirac 場を含む整合性と、熱力学 | 8 |
 | `CFT/Spherical/SphericalReducedLagrangianEL.lean` | XV.11 の小命題 (b)(c)(d)：共形ゲージの縮約ラグランジアンから Euler–Lagrange の式を計算する。 | 24 |
+| `CFT/Spherical/SphericalTheoryEntry.lean` | XV.29：球対称な Einstein–Yang–Mills–Dirac の理論の入口。部門ごとの見出しの定理そのものを、一つの定理の連言に束ねる。 | 1 |
 | `CFT/Spherical/Stage1FieldsStability.lean` | 完成の第 1 段（完全対称）：条件 1（場の量子化）の残りと、背景の安定性 A2 第2段・A1-10 を閉じる | 8 |
 | `CFT/Spherical/StaticDumbbellNonexistence.lean` | α-II.9(Z5)⊘:静的ダンベルの不存在(静的方程式の完全な形) | 10 |
 | `CFT/Spherical/StaticSmoothnessMap.lean` | 新しい柱 4:滑らかさの地図 | 8 |
@@ -907,10 +1243,11 @@
 | `CFT/Spherical/XV19VolumeAssembly.lean` | 体積一定の条件の組立て（帽子・首・乗数）。 | 6 |
 | `CFT/Spherical/XV24ShapePolarizationAssembly.lean` | 断面の形の表示の完全性と、丸さ・ずれ・拘束・回転する首の組立て | 6 |
 | `CFT/Spherical/XV25XV26ValidRange.lean` | 体積・面積と形の変動（XV.25）、断面積一定の初期データ（XV.26）の | 29 |
+| `CFT/Spherical/XV27Headline.lean` | XV.27：球対称な Einstein–Yang–Mills–Dirac 系の縮約と整合性（見出しの定理）。 | 7 |
 | `CFT/Spherical/XV28HeadlineAssembly.lean` | 球対称な熱力学の見出しの連言。 | 1 |
 | `CFT/Spherical/XV28ThermoAssembly.lean` | 球対称な熱力学の組立て:地平線近くのユークリッド計量係数、 | 6 |
 
-## Unification（91 モジュール）
+## Unification（160 モジュール）
 
 | パス | 冒頭説明（第1行） | 定理・補題数 |
 |---|---|---:|
@@ -935,10 +1272,20 @@
 | `CFT/Unification/ClaimAssemblyXIXII.lean` | Higgs 場のある帽子と首、単極子の芯、弱重力の窓、 | 6 |
 | `CFT/Unification/ColorChargeAssembly.lean` | Witten 型 ansatz における色電荷の接合面での保存の組立て。 | 1 |
 | `CFT/Unification/ConvexWzwDensityBridges.lean` | 凸な内部空間の Dirac 核、WZW 準位の規約依存性、 | 10 |
+| `CFT/Unification/CubicInvariant.lean` | X.10-C（7）：三次の不変量は一つ。 | 3 |
+| `CFT/Unification/DiagonalFifty.lean` | X.10（3）：対角の su(2) の作用での (3, 3) = 1 + 3 + 5。 | 9 |
 | `CFT/Unification/DomainWallZeroModes.lean` | α-VII.8(Z28-f):カイラリティと domain wall — 壁を横切る座標がどの空間にあるか | 14 |
 | `CFT/Unification/DyonHiggsQuantizationAssembly.lean` | dyon の首、Higgs 場のある帽子と首、縮約した作用とゲージの数え方の組立て | 3 |
 | `CFT/Unification/EYMInitialData.lean` | α-II.1(Z2)の作り直し:ダンベルは SU(2) の Einstein–Yang–Mills(EYM)理論の初期データであり、 | 18 |
 | `CFT/Unification/Ellipsoid54Decomposition.lean` | 楕円体変形の空間（対称トレースレス 54）の線形代数としての分解。 | 37 |
+| `CFT/Unification/EllipsoidCubic.lean` | X.10-C（5）：丸い球面のまわりでの、二次と三次の係数。 | 10 |
+| `CFT/Unification/EllipsoidHeadline.lean` | X.10-C：見出しの組立て。S⁹ の楕円体（k 本の軸の長さが α、10 − k 本の軸の長さが β）の、体積で規格化した全スカラー曲率 | 10 |
+| `CFT/Unification/EllipsoidMoments.lean` | X.10-C（3）：球面の上の、q = Σ_{i ∈ s} ω_i²（軸の組 s の成分の 2 乗の和）と w = 1 + (t − 1)q の積分。 | 16 |
+| `CFT/Unification/EllipsoidMonotone.lean` | X.10-C（4）：楕円体（k 本の軸の長さが等しく、残りの軸の長さも等しい）の、体積で規格化した全スカラー曲率の増減。 | 12 |
+| `CFT/Unification/EllipsoidRicci.lean` | X.10-C（1）：定数の双線形形式 K を単位球面に制限した計量の Ricci 曲率とスカラー曲率（微分の値からの計算）。 | 8 |
+| `CFT/Unification/EllipsoidScalar.lean` | X.10-C（2）：楕円体 x_i = a_i ω_i（ω ∈ Sⁿ）のスカラー曲率と体積の密度。d_i = a_i² > 0 とする。 | 14 |
+| `CFT/Unification/EllipsoidSymmetryAlgebra.lean` | S⁹ の等長群 O(10)、楕円体の線形の対称性 O(4) × O(6)、その Lie 環 | 36 |
+| `CFT/Unification/EllipsoidSymmetryExp.lean` | 楕円体の対称性の群 S(O(4) × O(6)) の Lie 環が stab であること | 6 |
 | `CFT/Unification/EntropyFunctionAttractor.lean` | α-VIII.3(Z41):非線形アトラクター(Sen のエントロピー関数の方法)の比較模型 | 5 |
 | `CFT/Unification/EntropyFunctionCritical.lean` | ディラトンを含むエントロピー関数の臨界点の特徴付け | 13 |
 | `CFT/Unification/FamousEquationsCheck.lean` | 有名な方程式がこの理論から出るかの点検(G = 1 を基本に) | 14 |
@@ -970,8 +1317,46 @@
 | `CFT/Unification/NoetherFromLagrangian.lean` | ラグランジアンから導く Noether の定理 | 1 |
 | `CFT/Unification/NoetherWkbDegreeBridges.lean` | Noether 電荷、WKB の先行次数、はりねずみの次数の橋 | 8 |
 | `CFT/Unification/NoetherWkbNeck.lean` | 独立監査の指摘を受けた作り直し:α-X.1、X.2、X.4、X.5 | 9 |
+| `CFT/Unification/NonemptyA.lean` | 台帳の「完」の定理の仮定をみたす例（I〜V、簡単な値で済むもの） | 74 |
+| `CFT/Unification/NonemptyB.lean` | 台帳の「完」の定理の仮定をみたす例（VI〜VIII、簡単な値で済むもの） | 31 |
+| `CFT/Unification/NonemptyC.lean` | 台帳の「完」の定理の仮定をみたす例（IX・X、簡単な値で済むもの） | 130 |
+| `CFT/Unification/NonemptyD.lean` | 台帳の「完」の定理の仮定をみたす例（XI〜XV、簡単な値で済むもの） | 279 |
+| `CFT/Unification/NonemptyHandA.lean` | 台帳の「完」の定理の仮定をみたす例（I〜V、手で選んだ値） | 74 |
+| `CFT/Unification/NonemptyHandB.lean` | 台帳の「完」の定理の仮定をみたす例（VI〜VIII、手で選んだ値） | 49 |
+| `CFT/Unification/NonemptyHandC.lean` | 台帳の「完」の定理の仮定をみたす例（IX・X、手で選んだ値） | 91 |
+| `CFT/Unification/NonemptyHandD.lean` | 台帳の「完」の定理の仮定をみたす例（XI〜XV、手で選んだ値） | 86 |
+| `CFT/Unification/NonemptyHandE.lean` | 台帳の「完」の定理の仮定をみたす例（XI〜XV の厳密解を使うもの、と I〜V の残り） | 87 |
+| `CFT/Unification/NonemptyHandF.lean` | 台帳の「完」の定理の仮定をみたす例（最後の分：首の厳密解と、面積一定の切り口） | 50 |
+| `CFT/Unification/NonemptyHandG.lean` | 台帳の「完」の定理の仮定をみたす例（XIII.4-B・XV.9・XV.10-T・IX.29、手で作るもの） | 58 |
+| `CFT/Unification/NonemptyHeadlines.lean` | X.6：台帳の「完」の定理の仮定をみたす例（入口） | 0 |
+| `CFT/Unification/NonemptyII5.lean` | II.5 の定理の仮定をみたす例 | 24 |
+| `CFT/Unification/NonemptyIndex.lean` | 索引（`CFT/Index.lean`）にだけ名前が出る定理などの、仮定をみたす例 | 43 |
+| `CFT/Unification/NonemptyIndexHand.lean` | 索引（`CFT/Index.lean`）にだけ名前が出る定理の、仮定をみたす例（手で作るもの） | 26 |
+| `CFT/Unification/NonemptyNew.lean` | 台帳の「完」の定理の仮定をみたす例（XIII.4-B・XV.9・XV.10-T・IX.29、自動で見つかるもの） | 48 |
+| `CFT/Unification/NonemptyRestA.lean` | 台帳の「完」の定理の仮定をみたす例（I〜V、個別に作るもの） | 4 |
+| `CFT/Unification/NonemptyRestB.lean` | 台帳の「完」の定理の仮定をみたす例（VI〜VIII、個別に作るもの） | 4 |
+| `CFT/Unification/NonemptyRestC.lean` | 台帳の「完」の定理の仮定をみたす例（IX・X、個別に作るもの） | 32 |
+| `CFT/Unification/NonemptyRestD.lean` | 台帳の「完」の定理の仮定をみたす例（XI〜XV、個別に作るもの） | 46 |
+| `CFT/Unification/NonemptySelf.lean` | X.6 の行に名前がある定理（帽子・磁気・窓・接合の例の存在）自身の、仮定をみたす例 | 10 |
+| `CFT/Unification/NonemptyShapes.lean` | 台帳の定理を、帽子 a = cos η と首 A = cos t、R = 1 に実際にあてはめる | 10 |
+| `CFT/Unification/NonemptySuperposition.lean` | 倍率の足し算（XIV.8）の見出しの仮定をみたす例：枝ごとに見る | 1 |
+| `CFT/Unification/NonemptyText.lean` | 台帳の「完」の行の本文にだけ名前が出る定理の、仮定をみたす例（自動で見つかるもの） | 98 |
+| `CFT/Unification/NonemptyTextHandA.lean` | 台帳の本文に名前のある定理の仮定をみたす例（Berry–Wigner・帽子と首の貼り合わせ・閉じた切り口・光の前面、手で作るもの） | 51 |
+| `CFT/Unification/NonemptyTextHandB.lean` | 台帳の本文に名前のある定理の仮定をみたす例（ゲージ接続・有限時間でのつぶれ・接合・Lovelock・端点、手で作るもの） | 66 |
+| `CFT/Unification/NonemptyTextHandC.lean` | 台帳の本文に名前のある定理の仮定をみたす例（首の厳密解・2+2 分解・Kerr–Newman の首・最小の質量、手で作るもの） | 64 |
+| `CFT/Unification/NonemptyTextHandD.lean` | 台帳の本文に名前のある定理の仮定をみたす例（Tolman の温度・XI〜XV の組立て・エントロピー関数、手で作るもの） | 39 |
+| `CFT/Unification/NonemptyV7.lean` | V.7 の定理の仮定をみたす例（帽子 a = cos η と、a = e^s） | 46 |
+| `CFT/Unification/NonemptyV7N.lean` | V.7-N の定理の仮定をみたす例 | 19 |
+| `CFT/Unification/NonemptyV7p.lean` | V.7′ の定理の仮定をみたす例 | 30 |
+| `CFT/Unification/NonemptyVI6.lean` | VI.6 の定理の仮定をみたす例（標準の表現 S と、S から S への恒等写像） | 10 |
+| `CFT/Unification/NonemptyVII4.lean` | VII.4 の定理の仮定をみたす例 | 13 |
 | `CFT/Unification/NonemptyYamabeNeckAssembly.lean` | 非空性の証人の値の同定、形の揺らぎの二次係数の整数次数での | 5 |
+| `CFT/Unification/OrthogonalLieIrreducible.lean` | X.10（1）：so(n) の作用での既約性（Lie 環の段）。 | 11 |
+| `CFT/Unification/PatiSalamChargeUnique.lean` | VII.8 の仕上げ：電荷 Q = T₃L + T₃R + (B − L)/2 は選んで入れた式ではなく、条件から決まる。 | 9 |
 | `CFT/Unification/PatiSalamEmbeddingNeckBridges.lean` | 楕円体変形の可換子の特徴付けと電荷の決定、標準埋め込みにおける | 7 |
+| `CFT/Unification/PatiSalamFiftyFour.lean` | X.10（2）：54 の成分と su(2)_L ⊕ su(2)_R ⊕ su(4) の作用。 | 21 |
+| `CFT/Unification/PatiSalamGeneration.lean` | VII.8 の見出し：SO(10) → Pati–Salam と一世代の電荷 | 154 |
+| `CFT/Unification/PatiSalamLieEquiv.lean` | so(6) ≅ su(4)、so(4) ≅ su(2) ⊕ su(2)（実 Lie 環の同型の具体的な構成） | 132 |
 | `CFT/Unification/PerfectFluidAssembly.lean` | 完全流体の連続の式と相対論的 Euler 方程式を一つの定理にまとめる。 | 1 |
 | `CFT/Unification/PerfectFluidSmooth.lean` | 完全流体の連続の式と相対論的 Euler 方程式を、ℝ⁴ 上の C^∞ 関数で述べる。 | 2 |
 | `CFT/Unification/RelativisticFluidMHD.lean` | α-IX.16〜IX.20:流体と磁気流体(作用原理・保存則からの帰結) | 12 |
@@ -982,8 +1367,28 @@
 | `CFT/Unification/SelfDualConnection.lean` | 新しい柱 2:自己双対接続 A = Γ + iK で帽子と首を書き直す(テスト A・B) | 14 |
 | `CFT/Unification/SelfDualFormulasL1.lean` | 命題帳 L1：QG1〜QG7 で新しく出た式を形式化する | 16 |
 | `CFT/Unification/SelfDualPhaseClassification.lean` | Hawking–Page 型の比較の温度による完全な分類と、帽子・首の | 7 |
+| `CFT/Unification/SphereBasics.lean` | 単位球面 S^{N−1} ⊂ ℝ^N の上の微積分の土台（X.10-B）。 | 21 |
+| `CFT/Unification/SphereConformalCurvature.lean` | 共形な計量のスカラー曲率と、その積分（X.10-B の定理 A）。 | 22 |
+| `CFT/Unification/SphereCurvature.lean` | 座標の計量の成分の偏微分から作るスカラー曲率（X.10-B）。 | 10 |
+| `CFT/Unification/SphereDivergence.lean` | 単位球面の上の積分と部分積分（X.10-B）。 | 31 |
+| `CFT/Unification/SphereFirstVariation.lean` | 丸い球面はすべての方向の計量の変分について停留点である（X.10-B）。 | 35 |
+| `CFT/Unification/SphereFrameInvariance.lean` | スカラー曲率が枠の選び方によらないこと（X.10-B）。 | 39 |
+| `CFT/Unification/SphereHarmonicSmooth.lean` | C² の調和関数は滑らか（X.10-B で `Harm` に C³ を仮定しないため）。 | 8 |
+| `CFT/Unification/SphereHarmonics.lean` | 球面調和関数の次数と固有値（X.10-B）。 | 32 |
+| `CFT/Unification/SphereIsotropy.lean` | 楕円体の変形（k = 2）の二次の係数が方向を選ばないこと（X.10-B）。 | 25 |
+| `CFT/Unification/SphereParamVariation.lean` | 積分の第二変分の一般の形（X.10-B）。 | 4 |
+| `CFT/Unification/SphereRadialDeformation.lean` | 単位球面の法線方向の変形（X.10-B）。 | 13 |
+| `CFT/Unification/SphereShapeCurvatureHeadline.lean` | X.10-B の見出し（曲率の形）：球面 Sⁿ の形の揺らぎの二次の項。 | 18 |
+| `CFT/Unification/SphereShapeHeadline.lean` | X.10-B の見出し：球面 Sⁿ の形の揺らぎの二次の項。 | 10 |
+| `CFT/Unification/SphereShapeVariation.lean` | 形の変形の作用の第二変分（X.10-B の定理 B）。 | 31 |
+| `CFT/Unification/SphereStationary.lean` | 丸い球面はすべての方向の計量の変分について停留点である（X.10-B、積分の段）。 | 6 |
+| `CFT/Unification/SphereStereoChart.lean` | 球面の立体射影の座標と、その座標での計量の 2 階までの微分（X.10-B）。 | 32 |
+| `CFT/Unification/SphereYamabe.lean` | 単位球面 Sⁿ の上の山辺の汎関数の第二変分（X.10-B）。 | 15 |
 | `CFT/Unification/SpinConnectionUnique.lean` | II.1 の小命題 (a3)：球対称な 3 次元計量 ds² + r²dΩ² のねじれなしで反対称な接続は一つだけで、 | 2 |
 | `CFT/Unification/SpinFrameDerivatives.lean` | II.1 の小命題 (a2)：`CFT.Action.de`（枠の外微分のジェットの値）が実際の微分であること。 | 1 |
+| `CFT/Unification/SpinLieRepresentation.lean` | Clifford の関係式から作る so(n) のスピノル表現（一般の添字） | 14 |
+| `CFT/Unification/SpinorPatiSalamDecomposition.lean` | 16 = (4, 2, 1) ⊕ (4̄, 1, 2)：スピノル表現の具体的な分解 | 74 |
+| `CFT/Unification/SpinorSixteen.lean` | SO(10) のスピノル表現の具体的な構成（32 次元）と、カイラリティ +1 の 16 次元の重み | 25 |
 | `CFT/Unification/StandardEmbeddingBianchi.lean` | α-VIII.2(Z39, Z40):標準埋め込みで Green–Schwarz の Bianchi 恒等式の右辺が消えること(代数的な部分) | 9 |
 | `CFT/Unification/StandardEmbeddingEOM.lean` | α-VIII.2(Z39, Z40):標準埋め込みで α′ の項が消えることを、作用ではなく運動方程式のレベルで示す | 11 |
 | `CFT/Unification/StringAttractorDilaton.lean` | α-VIII.3(Z41):弦理論の作用でのアトラクター(ディラトンを含む) | 10 |
@@ -997,6 +1402,7 @@
 | `CFT/Unification/WgcCasimirDiracBridges.lean` | 弱重力の条件の電気的な形と磁気的な形の同値、宇宙定数の上限の | 8 |
 | `CFT/Unification/XI8WgcHeadlineAssembly.lean` | 弱重力の条件、首の安定との窓、宇宙定数の上限、 | 1 |
 | `CFT/Unification/XII4NeckRotationBoostAssembly.lean` | 首の回転とブーストへの分解の組立て | 2 |
+| `CFT/Unification/XTenHeadline.lean` | X.10：見出しの組立て。S⁹ の楕円体の変形（10×10 の対称トレースレス行列、54 次元）の、Pati–Salam の部分環のもとでの分解と、随伴 Higgs の候補。 | 7 |
 | `CFT/Unification/XV12CanonicalMassAssembly.lean` | 球対称な EYM の正準形式（G = 1）における拘束の質量の形の組立て。 | 4 |
 | `CFT/Unification/XV12XV13XV15FunctionBridges.lean` | 球対称な EYM の正準形式・量子の拘束・既知の解との照合について、 | 9 |
 | `CFT/Unification/XV15BirkhoffRNAssembly.lean` | Birkhoff・Schwarzschild・Reissner–Nordström の照合の組立て（G = 1）。 | 4 |

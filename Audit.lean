@@ -5519,6 +5519,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Index.X_10_C_curvature_headline
 #print axioms CFT.Index.X_11_W_headline
 #print axioms CFT.Index.XIII_4_E_headline
+#print axioms CFT.Index.VI_8_limit_measure
+#print axioms CFT.Index.VI_8_uniform_measure
+#print axioms CFT.Index.VI_8_orbit_clock
+#print axioms CFT.Index.VI_8_orbit_measure
 #print axioms CFT.BridgeQ.bridgeQ_conserved
 #print axioms CFT.BridgeQ.cap_Q_zero
 #print axioms CFT.BridgeQ.neck_Q
