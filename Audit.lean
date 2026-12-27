@@ -1366,6 +1366,7 @@ import CFT.Unification.StandardEmbeddingEOM
 import CFT.Unification.StringAttractorDilaton
 import CFT.Unification.SymmetricUtiyamaInvariant
 import CFT.Unification.THooftTensor
+import CFT.Unification.TorsionLowOrder
 import CFT.Unification.TorsionYangMills
 import CFT.Unification.TwistZeroModeAssembly
 import CFT.Unification.UnificationConsistencyChecks
@@ -21252,6 +21253,13 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Thooft.n_dot_dn
 #print axioms CFT.Thooft.connection_decomp
 #print axioms CFT.Thooft.thooft_identity
+#print axioms CFT.BdR.OFrame.lowE_split
+#print axioms CFT.BdR.OFrame.ric_symm
+#print axioms CFT.BdR.OFrame.hess_symm
+#print axioms CFT.BdR.OFrame.metricEq_symm
+#print axioms CFT.BdR.OFrame.fluxEq_anti
+#print axioms CFT.BdR.OFrame.lowE_zero_iff
+#print axioms CFT.BdR.OFrame.ymTor_of_eqs
 #print axioms CFT.BdR.OFrame.mE_add
 #print axioms CFT.BdR.OFrame.mE_sub
 #print axioms CFT.BdR.OFrame.mE_mul
