@@ -149,7 +149,7 @@ theorem qq_bound (s : ℝ) : 0 < qq s ∧ qq s < 1 := by
   have h2 : cosh 1 < 2 := by
     rw [cosh_eq]
     have a := exp_one_lt_d9
-    have b : rexp (-1) < 1 := Real.exp_lt_one (by norm_num)
+    have b : rexp (-1) < 1 := lt_of_lt_of_eq (exp_lt_exp.2 (by norm_num : (-1 : ℝ) < 0)) exp_zero
     linarith
   unfold qq
   exact ⟨half_pos (cosh_pos _), by linarith⟩
