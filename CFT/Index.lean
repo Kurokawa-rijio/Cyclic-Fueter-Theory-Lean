@@ -11,6 +11,7 @@ import CFT.Quantum.CapStressHeadline
 import CFT.Quantum.GravitonHeadline
 import CFT.Spherical.DumbbellShapeHeadline
 import CFT.Quantum.AffineHeadline
+import CFT.Quantum.LongNeckHeadline
 import CFT.Cartan.SecondStageHeadline
 import CFT.Quantum.SchwarzianDensityHeadline
 import CFT.Quantum.TensorMixingHeadline
@@ -865,16 +866,16 @@ alias IX_12_jt_kinetic := CFT.JT.jt_kinetic
 /-- IX.13(ダンベル、完（連言）、旧:完(外)):基底のエントロピー S₀ = πℓ²/G = 4π²/g²(ディラトンのない EYM)。運動学:首。作用:EYM。力学:S₀ -/
 alias IX_13_ground_entropy := CFT.JT.ground_entropy
 
-/-- IX.14(ダンベル、部（推論欠落）、旧:完(外)):Schwarzian の熱力学(長い首、L/ℓ ≫ 1)。運動学:首の JT dilaton と接合。作用:JT。力学:対称な dilaton = 永遠のブラックホール、E(β)、S(T) -/
+/-- IX.14(ダンベル、完（連言）、旧:🔒):部品。見出しは `IX_14_headline` -/
 alias IX_14_jt_neck_solution := CFT.FixNeck.jt_neck_solution
 
-/-- IX.14(ダンベル、部（推論欠落）、旧:完(外)):Schwarzian の熱力学(長い首、L/ℓ ≫ 1)。運動学:首の JT dilaton と接合。作用:JT。力学:対称な dilaton = 永遠のブラックホール、E(β)、S(T) -/
+/-- IX.14(ダンベル、完（連言）、旧:🔒):部品。見出しは `IX_14_headline` -/
 alias IX_14_no_static_dilaton := CFT.FixNeck.no_static_dilaton
 
-/-- IX.14(ダンベル、部（推論欠落）、旧:完(外)):Schwarzian の熱力学(長い首、L/ℓ ≫ 1)。運動学:首の JT dilaton と接合。作用:JT。力学:対称な dilaton = 永遠のブラックホール、E(β)、S(T) -/
+/-- IX.14(ダンベル、完（連言）、旧:🔒):部品。見出しは `IX_14_headline` -/
 alias IX_14_junction_near_boundary := CFT.FixNeck.junction_near_boundary
 
-/-- IX.14(ダンベル、部（推論欠落）、旧:完(外)):Schwarzian の熱力学(長い首、L/ℓ ≫ 1)。運動学:首の JT dilaton と接合。作用:JT。力学:対称な dilaton = 永遠のブラックホール、E(β)、S(T) -/
+/-- IX.14(ダンベル、完（連言）、旧:🔒):部品。見出しは `IX_14_headline` -/
 alias IX_14_schwarzian_energy := CFT.JT.schwarzian_energy
 
 /-- IX.15(ダンベル、部（推論欠落）、旧:完(外)):1 ループ:m²ℓ² = −1 < −1/4、Δ = ½ ± i√3/2。運動学:首。作用:W の 2 次の作用。力学:BF 限界を下回る -/
@@ -2318,7 +2319,7 @@ alias IX_10_spherical_reduction_density_phi := CFT.IX10Reduction.spherical_reduc
 /-- IX.10(完（連言）):密度の恒等式を一般の体の上で述べた代表定理 -/
 alias IX_10_spherical_reduction_density_field := CFT.SphericalReductionField.spherical_reduction_density_field
 
-/-- IX.14(部（推論欠落）):代表定理 `CFT.LongNeckSchwarzian.long_neck_schwarzian_assembly`。留保:log Z の形の厳密性と Schwarzian の前提の同定、接合条件の幾何からの導出が型外 -/
+/-- IX.14:旧い組立て（log Z の形と接合の式を入力とした版）。見出しは `IX_14_headline` -/
 alias IX_14_long_neck_schwarzian_assembly := CFT.LongNeckSchwarzian.long_neck_schwarzian_assembly
 
 /-- IX.33(部（推論欠落）):代表定理 `CFT.MagneticCanonical.ix33_canonical_and_condensation`。留保:鞍点支配、Landau 関数の同定、凝縮の力学が型外 -/
@@ -2654,7 +2655,7 @@ alias XIV_4_headline := CFT.NumericEllipsoidBM.xiv4_headline
 /-- XIV.6(数値):喉長の増分の区間評価 `CFT.NumericEllipsoidBM.xiv6_headline`。留保:等差性の導出は含めない -/
 alias XIV_6_headline := CFT.NumericEllipsoidBM.xiv6_headline
 
-/-- IX.14(🔒):Schwarzian 熱力学の組立て `CFT.SchwarzianThermoJuttnerCore.ix14_schwarzian_thermo_assembly`。留保:分配関数の形と係数の同定は含めない -/
+/-- IX.14:旧い組立て（log Z の形と接合の式を入力とした版）。見出しは `IX_14_headline` -/
 alias IX_14_assembly := CFT.SchwarzianThermoJuttnerCore.ix14_schwarzian_thermo_assembly
 
 /-- IX.29:旧い部品 `CFT.SchwarzianThermoJuttnerCore.ix29_density_thermo_assembly`（密度の形を与えた上の熱力学）。見出しは `IX_29_density_headline` -/
@@ -2812,5 +2813,8 @@ alias VI_8_orbit_clock := CFT.WavePacket.orbit_clock
 
 /-- VI.8-B(完（連言）):軌道の極限の測度、全体の質量は π `CFT.Semiclassical.orbit_measure` -/
 alias VI_8_orbit_measure := CFT.Semiclassical.orbit_measure
+
+/-- IX.14(完（連言）):長い首の Schwarzian の熱力学 `CFT.LongNeck.ix14_headline`。log Z は量子化した Schwarzian の理論で定義 -/
+alias IX_14_headline := CFT.LongNeck.ix14_headline
 
 end CFT.Index

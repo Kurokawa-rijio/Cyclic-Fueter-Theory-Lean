@@ -2,7 +2,7 @@
 
 `scripts/GenerateProofIndex.py` が生成する。手で書き換えない。見出しの全文・限定は `docs/CLAIM_STATUS_JA.md`、モジュールの一覧は `FILE_GUIDE.md`。
 
-項目 182：完 167、部 5、🔒 5、数値 5
+項目 182：完 168、部 5、数値 5、🔒 4
 
 ## I　四元数と量子球（8 件）
 
@@ -183,6 +183,7 @@
   - `CFT/Quantum/AffineGenerators.lean`：`khat_sa`、`dhat_sa`
 - **VI.8**（完（連言））半古典極限
   - `CFT/Quantum/SemiclassicalFinal.lean`：`limit_measure_full`、`uniform_measure`、`orbit_measure`、`moving_orbit`、`window_exists`
+  - `CFT/Quantum/MeasureUnique.lean`：`limit_measure_unique`、`measure_unique`
   - `CFT/Quantum/InvLocal.lean`：`flow_invariant`
   - `CFT/Quantum/SemiclassicalLimit.lean`：`time_emergence`
   - `CFT/Quantum/SemiclassicalFlow.lean`：`uniform_time_emergence`、`hat_shell`、`flow_conserves`、`uniform_flow`、`lapse_reparam`
@@ -311,11 +312,10 @@
 - **IX.13**（完（連言））基底のエントロピー S₀ = πℓ²/G = 4π²/g²(ディラトンのない EYM)
   - `CFT/Quantum/JTFromReduction.lean`：`ground_entropy`
   - `CFT/Quantum/EntropyTemperatureMagneticAction.lean`：`ground_entropy_from_area_law`、`ground_entropy_nonempty`
-- **IX.14**（🔒）Schwarzian の熱力学(長い首、L/ℓ ≫ 1)
-  - `CFT/Spherical/NeckDilatonEquation.lean`：`jt_neck_solution`、`no_static_dilaton`、`junction_near_boundary`
-  - `CFT/Quantum/JTFromReduction.lean`：`schwarzian_energy`
-  - `CFT/Quantum/ReducedNeckAssembly.lean`：`schwarzian_thermodynamics_normalized`
-  - `CFT/Quantum/LongNeckSchwarzianAssembly.lean`：`junction_two_sided`、`long_neck_schwarzian_assembly`
+- **IX.14**（完（連言）長い首（L/ℓ ≫ 1）の Schwarzian の熱力学
+  - `CFT/Quantum/LongNeckHeadline.lean`：`ix14_headline`
+  - `CFT/Quantum/NeckEternal.lean`：`neck_embed`、`neck_cover`、`regions`、`neck_meets_all`
+  - `CFT/Quantum/NeckBlackHole.lean`：`rn_neck_limit`
 - **IX.15**（完（連言））1 ループ
   - `CFT/Quantum/JTFromReduction.lean`：`delta_roots`、`neck_mode_below_BF`
   - `CFT/Quantum/NeckDensityPhaseDegreeAssembly.lean`：`ix15_neck_mode_dimension_characterization`
@@ -427,6 +427,7 @@
   - `CFT/Foundations/HeadlineAssemblyClock.lean`：`x9_common_gaussian_clock`
 - **X.10**（完（連言）随伴 Higgs の候補(表現の同定)
   - `CFT/Unification/XTenHeadline.lean`：`x10_headline`
+  - `CFT/Unification/EllipsoidRotation.lean`：`x10_rotation`
   - `CFT/Unification/DiagonalFifty.lean`：`comb_unique`
   - `CFT/Unification/PatiSalamFiftyFour.lean`：`theta_bijective`
   - `CFT/Unification/Ellipsoid54Decomposition.lean`：`ellipsoid54_decomposition`
@@ -604,6 +605,7 @@
   - `CFT/Spherical/DumbbellBogomolnyBound.lean`：`ds2_mass_prime`、`ds2_bogomolny`、`ds2_num`、`ds2_W_ge`、`ds2_saturated`、`ds2_friedmann`
 - **XIII.4-E**（完（連言）首(R = 0、磁場だけ)のユークリッド作用の体積の項は A/(2G)(A は 2 次元の部分の面積)で、C³ 級の四辺形に分けた領域では A = ℓ²(∮k ds + Σ(π −
   - `CFT/Geometry/NeckActionHeadline.lean`：`xiii4e_headline`
+  - `CFT/Geometry/NeckGeodesic.lean`：`xiii4e_geodesic`
   - `CFT/Geometry/NeckPolygonAction.lean`：`region_gauss_bonnet`、`volume_action`
   - `CFT/Spherical/DumbbellBogomolnyBound.lean`：`ds2_neck_action`
 - **XIII.4-G**（完（単一））一般の W では二つの根は消える

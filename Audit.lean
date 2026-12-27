@@ -5556,6 +5556,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Index.VI_8_uniform_measure
 #print axioms CFT.Index.VI_8_orbit_clock
 #print axioms CFT.Index.VI_8_orbit_measure
+#print axioms CFT.Index.IX_14_headline
 #print axioms CFT.BridgeQ.bridgeQ_conserved
 #print axioms CFT.BridgeQ.cap_Q_zero
 #print axioms CFT.BridgeQ.neck_Q
@@ -19532,6 +19533,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonemptyIX14.onH
 #print axioms CFT.NonemptyIX14.exCover
 #print axioms CFT.NonemptyIX14.exRegions
+#print axioms CFT.NonemptyIX14.exMeets
 #print axioms CFT.NonemptyIX14.exRN
 #print axioms CFT.NonemptyIndex.nv_NullSplit_raychaudhuri
 #print axioms CFT.NonemptyIndex.nv_NullSplit_constraint_uu

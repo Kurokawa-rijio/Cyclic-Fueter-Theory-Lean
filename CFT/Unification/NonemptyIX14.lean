@@ -45,13 +45,16 @@ theorem exHeadline : hyp% CFT.LongNeck.ix14_headline := by
 theorem exEmbed : hyp% CFT.NeckBH.neck_embed :=
   ⟨fun s => s, fun s => 2 * s, 1, 2, 1, hasDerivAt_id 1, ((hasDerivAt_id (1 : ℝ)).const_mul 2).congr_deriv (mul_one 2), trivial⟩
 
-theorem onH : OnH 0 1 0 := by
+/-- 右の外側の点 -/
+theorem onH : OnH 0 (5 / 4) (3 / 4) := by
   unfold OnH
   norm_num
 
-theorem exCover : hyp% CFT.NeckBH.neck_cover := ⟨0, 1, 0, onH, by norm_num, one_pos, trivial⟩
+theorem exCover : hyp% CFT.NeckBH.neck_cover := ⟨0, 5 / 4, 3 / 4, onH, by norm_num, by norm_num, trivial⟩
 
-theorem exRegions : hyp% CFT.NeckBH.regions := ⟨0, 1, 0, onH, by norm_num, trivial⟩
+theorem exRegions : hyp% CFT.NeckBH.regions := ⟨0, 5 / 4, 3 / 4, onH, by norm_num, trivial⟩
+
+theorem exMeets : hyp% CFT.NeckBH.neck_meets_all := trivial
 
 theorem exRN : hyp% CFT.NeckBH.rn_neck_limit := ⟨1, one_pos, 2, 1, by norm_num, trivial⟩
 
