@@ -8,6 +8,7 @@
     H         :B_bd = 0
     Bianchi   :(dH)_abcd + c₃ (P_abcd(A) − P_abcd(Ω)) = 0、P = tr F∧F の成分
     ゲージ場  :Σ_a (∇_aF)_ab − 2 Σ_a (∂_aφ) F_ab + s Σ_ax H_abx F_ax = 0
+  c₁, c₂, c₃ は任意とする(作用から出る場合は c₁ = 2c₂、c₃ = 2c₂/s。この比は計算で確かめたもので、Lean にはない)。
   G, B は TorsionLowOrder.lean、Φ = R + 4∇²φ − 4(∂φ)² − (s²/3)H_abcH_abc。s = 1/2 がふつうの正規化。
 
   定理:
@@ -24,8 +25,10 @@
       変分したときの寄与が低次の方程式に比例すること(Bergshoeff–de Roo の補題の変分の部分)は入力。
       ここで証明したのは、その核になる恒等式(TorsionYangMills.lean の ymTor_eq)と、それから従う (1)
     * どちらの符号の接続が A に入るかは H の符号の約束による(ここでは Ω_{−s})
-    * viii2_dumbbell の (3) のとおり、帽子と首は低次の方程式の解ではない。ゲージ場の方程式は、U が調和なことから
+    * viii2_dumbbell の (3) のとおり、帽子と首は低次の方程式の解ではなく、したがって HetEqs の
+      全体の解でもない。(1) はどの枠のどの接続でも成り立つ代数で、ダンベルに固有なのは (2) と (3) である。ゲージ場の方程式は、U が調和なことから
       成り立つ(ConformalFlatYangMills.lean)。接合面は扱わない
+    * ディラトンの方程式は (1) の両辺にそのまま現れるだけで、ゲージ場の方程式を導くのには使わない
 -/
 import CFT.Unification.DumbbellMetric
 import CFT.Unification.GaugeStandardEmbedding

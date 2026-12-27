@@ -12,6 +12,7 @@ import CFT.Quantum.GravitonHeadline
 import CFT.Spherical.DumbbellShapeHeadline
 import CFT.Quantum.AffineHeadline
 import CFT.Quantum.LongNeckHeadline
+import CFT.Unification.StandardEmbeddingHeadline
 import CFT.Cartan.SecondStageHeadline
 import CFT.Quantum.SchwarzianDensityHeadline
 import CFT.Quantum.TensorMixingHeadline
@@ -740,13 +741,13 @@ alias VII_9_twist_zero_mode := CFT.FixGauge.twist_zero_mode
 
 /-! ## α-VIII 弦理論との接点 -/
 
-/-- VIII.2(一般、部（推論欠落）、旧:完(外)):標準埋め込み、α′ 項の消失(Euclid の断面、Ω ∈ so(4))。運動学:Euclid 化したダンベルのスピン接続。作用:ヘテロティックの O(α′) の作用。力学:4 つの場の方程式で α′ 項が消える -/
+/-- VIII.2(一般、完（連言）、旧:🔒):部品。見出しは `VIII_2_headline` -/
 alias VIII_2_all_alpha_terms_vanish := CFT.EmbeddingEOM.all_alpha_terms_vanish
 
-/-- VIII.2(一般、部（推論欠落）、旧:完(外)):標準埋め込み、α′ 項の消失(Euclid の断面、Ω ∈ so(4))。運動学:Euclid 化したダンベルのスピン接続。作用:ヘテロティックの O(α′) の作用。力学:4 つの場の方程式で α′ 項が消える -/
+/-- VIII.2(一般、完（連言）、旧:🔒):部品。見出しは `VIII_2_headline` -/
 alias VIII_2_ymH_embed_iff := CFT.FixGauge.ymH_embed_iff
 
-/-- VIII.2(一般、部（推論欠落）、旧:完(外)):標準埋め込み、α′ 項の消失(Euclid の断面、Ω ∈ so(4))。運動学:Euclid 化したダンベルのスピン接続。作用:ヘテロティックの O(α′) の作用。力学:4 つの場の方程式で α′ 項が消える -/
+/-- VIII.2(一般、完（連言）、旧:🔒):部品。見出しは `VIII_2_headline` -/
 alias VIII_2_iota_antisymm := CFT.FixGauge.iota_antisymm
 
 /-- VIII.3(ダンベル、部（推論欠落）、旧:完(外)):アトラクターとエントロピー。運動学:首(磁荷)。作用:Einstein–ディラトン–Maxwell(a = 1)。力学:磁荷だけではディラトンが逃げる -/
@@ -2391,7 +2392,7 @@ alias VII_4_ellipsoid_coeff_strict_local_min := CFT.BetaNeckEllipsoidClassificat
 /-- VII.8(部（推論欠落）):代表定理 `CFT.PatiSalamEmbeddingNeck.vii8_pati_salam_generation_assembly`。留保:電荷の形と重みと粒子の対応の同定が入力 -/
 alias VII_8_vii8_pati_salam_generation_assembly := CFT.PatiSalamEmbeddingNeck.vii8_pati_salam_generation_assembly
 
-/-- VIII.2(部（推論欠落）):代表定理 `CFT.PatiSalamEmbeddingNeck.viii2_standard_embedding_eom_iff`。留保:作用の形と Ω の方程式が低次から従う段の導出が入力 -/
+/-- VIII.2:旧い組立て（低次の方程式を文字のまま入力とした版）。見出しは `VIII_2_headline` -/
 alias VIII_2_viii2_standard_embedding_eom_iff := CFT.PatiSalamEmbeddingNeck.viii2_standard_embedding_eom_iff
 
 /-- IX.15(部（推論欠落）):代表定理 `CFT.PatiSalamEmbeddingNeck.ix15_neck_dimension_assembly`。留保:線形化から AdS₂ 質量を読む同定と行列式の計算が入力 -/
@@ -2816,5 +2817,11 @@ alias VI_8_orbit_measure := CFT.Semiclassical.orbit_measure
 
 /-- IX.14(完（連言）):長い首の Schwarzian の熱力学 `CFT.LongNeck.ix14_headline`。log Z は量子化した Schwarzian の理論で定義 -/
 alias IX_14_headline := CFT.LongNeck.ix14_headline
+
+/-- VIII.2(完（連言）):標準埋め込みで O(α′) の方程式の全体が α′ 項のない方程式と同値 `CFT.BdR.viii2_headline`。方程式は出発点に置いた形で、作用からの導出と Ω の変分の寄与は含めない -/
+alias VIII_2_headline := CFT.BdR.viii2_headline
+
+/-- VIII.2(完（連言）):Euclid 化した帽子と首での α′ 項の消失とゲージ場の方程式 `CFT.BdR.viii2_dumbbell` -/
+alias VIII_2_dumbbell := CFT.BdR.viii2_dumbbell
 
 end CFT.Index

@@ -4,7 +4,8 @@ import CFT.Unification.StandardEmbeddingHeadline
 /-!
 # VIII.2 の代表定理の仮定をみたす例
 
-首の枠(半径 1、実際の C^∞ 関数)、H = 0、s = 1/2。
+首の枠(半径 1、実際の C^∞ 関数)、H = 0、s = 1/2。定理の仮定をみたす例であって、方程式の解の例ではない
+(首は Ricci テンソルが 0 でないので、`viii2_headline` の同値の両辺はどちらも成り立たない)。H ≠ 0 の例でもない。
 -/
 
 namespace CFT.NonemptyVIII2
