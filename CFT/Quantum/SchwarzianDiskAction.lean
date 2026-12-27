@@ -364,7 +364,7 @@ theorem circle_action {β G2 : ℝ} (hβ : 0 < β) (hG : G2 ≠ 0) (φ0 φr : �
   have z1 : ∀ t : ℝ, HasDerivAt (fun _ : ℝ => (0 : ℝ)) ((fun _ : ℝ => (0 : ℝ)) t) t := fun t => hasDerivAt_const t _
   have hs : ∀ ε t : ℝ, ε ^ 2 * (fun _ : ℝ => (0 : ℝ)) t ^ 2 < 1 := fun ε t => by norm_num
   refine ⟨fun ε hε u => ?_, fun φ => ?_⟩
-  · have := (disk_curve hε z0 z1 (hT ε) (hs ε u)).1
+  · have := (disk_curve (u := u) hε z0 z1 (hT ε) (hs ε u)).1
     rw [hr] at this
     rw [this, Real.sqrt_sq (inv_pos.mpr hε).le, one_div]
   · have hT' : ∀ ε t : ℝ, HasDerivAt ((fun (_ : ℝ) (u : ℝ) => 2 * π / β * u) ε)
