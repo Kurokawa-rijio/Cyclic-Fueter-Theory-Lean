@@ -12,6 +12,7 @@
   範囲：σ は 2 階まで連続に微分できる。φ_r は定数。作用の符号と係数、バルクの項、位相の項（S₀）、停留点であることは含まない。
 -/
 import CFT.Quantum.SchwarzianDiskCurve
+import Mathlib.MeasureTheory.Integral.FundThmCalculus
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 
 namespace CFT.SchwDisk
@@ -55,10 +56,9 @@ theorem adv_zero (σ σ1 : ℝ → ℝ) (v : ℝ) : adv σ σ1 v (0, 0) = ∫ u 
 /-! ### 閉じた曲線 -/
 
 theorem ww_le_one (ε : ℝ) (σ σ1 : ℝ → ℝ) (u : ℝ) : ww ε σ σ1 u ≤ 1 := by
-  unfold ww
-  rw [Real.sqrt_le_one_iff]
-  have : 0 ≤ ε ^ 2 * σ1 u ^ 2 * (qq ε σ u)⁻¹ ^ 2 := by positivity
-  linarith
+  have h : 0 ≤ ε ^ 2 * σ1 u ^ 2 * (qq ε σ u)⁻¹ ^ 2 := by positivity
+  calc ww ε σ σ1 u ≤ √1 := Real.sqrt_le_sqrt (by linarith)
+    _ = 1 := Real.sqrt_one
 
 theorem le_ww {ε M u : ℝ} (hM : |σ1 u| ≤ M) : √(1 - ε ^ 2 * M ^ 2) ≤ ww ε σ σ1 u := by
   unfold ww
@@ -86,7 +86,8 @@ theorem closing {β ε M : ℝ} (hβ : 0 < β) (h : Continuous σ) (h1 : Continu
     have : √(1 - ε ^ 2 * M ^ 2) = rexp (Real.log (1 - ε ^ 2 * M ^ 2) / 2) := by
       rw [← Real.log_sqrt k0.le, Real.exp_log (Real.sqrt_pos.mpr k0)]
     rw [this, ← Real.exp_add, hC, neg_add_cancel, Real.exp_zero]
-  have cf : Continuous fun c => adv σ σ1 β (ε, c) := (cont_adv h h1 β).comp (by fun_prop)
+  have cp : Continuous fun c : ℝ => ((ε, c) : ℝ × ℝ) := by fun_prop
+  have cf : Continuous fun c => adv σ σ1 β (ε, c) := (cont_adv h h1 β).comp cp
   have ci : ∀ c : ℝ, Continuous fun u => rexp (σ u + c) * ww ε (fun t => σ t + c) σ1 u := fun c =>
     (Real.continuous_exp.comp (h.add continuous_const)).mul ((cont_ww h h1).comp (by fun_prop : Continuous fun u : ℝ => (((ε, c), u) : (ℝ × ℝ) × ℝ)))
   have ce : Continuous fun u => rexp (σ u) := Real.continuous_exp.comp h
@@ -218,7 +219,6 @@ theorem sch_tan (h0 : ∀ t, HasDerivAt σ (σ1 t) t) (h1 : ∀ t, HasDerivAt σ
     refine ((Real.hasDerivAt_tan ht).comp t ((hθ t).div_const 2)).congr_deriv ?_
     rw [Real.tan_eq_sin_div_cos]
     field_simp
-    linear_combination (-(rexp (σ t))) * Real.sin_sq_add_cos_sq (θ t / 2)
   have d2 : ∀ t, cos (θ t / 2) ≠ 0 → HasDerivAt (fun s => rexp (σ s) * (1 + tan (θ s / 2) ^ 2) / 2)
       (rexp (σ t) * (1 + tan (θ t / 2) ^ 2) / 2 * (σ1 t + rexp (σ t) * tan (θ t / 2))) t := fun t ht => by
     refine (((h0 t).exp.mul (((d1 t ht).pow 2).const_add 1)).div_const 2).congr_deriv ?_
@@ -232,9 +232,10 @@ theorem sch_tan (h0 : ∀ t, HasDerivAt σ (σ1 t) t) (h1 : ∀ t, HasDerivAt σ
   have e1 : deriv (fun t => tan (θ t / 2)) =ᶠ[𝓝 u] fun s => rexp (σ s) * (1 + tan (θ s / 2) ^ 2) / 2 := ev.mono fun t ht => (d1 t ht).deriv
   have e2 : deriv (deriv fun t => tan (θ t / 2)) =ᶠ[𝓝 u] fun s => rexp (σ s) * (1 + tan (θ s / 2) ^ 2) / 2 * (σ1 s + rexp (σ s) * tan (θ s / 2)) := by
     filter_upwards [e1.eventually_nhds, ev] with t ht hc
-    exact ht.deriv_eq.trans (d2 t hc).deriv
+    exact (Filter.EventuallyEq.deriv_eq ht).trans (d2 t hc).deriv
   unfold sch
   rw [e2.deriv_eq, d3.deriv, e2.self_of_nhds, e1.self_of_nhds]
+  beta_reduce
   unfold sg
   have p1 : rexp (σ u) ≠ 0 := (Real.exp_pos _).ne'
   have p2 : 1 + tan (θ u / 2) ^ 2 ≠ 0 := by positivity
@@ -322,8 +323,6 @@ theorem disk_action_limit {M : ℝ} (φr β : ℝ) (h0 : ∀ t, HasDerivAt σ (�
   have a := (disk_curve (σ := fun s => σ s + c ε) hε0 (fun t => (h0 t).add_const (c ε)) h1 (hT ε) (small_pt hM hs u)).1
   have b := Kd_sub_one (σ := fun s => σ s + c ε) hε0 (fun t => (h0 t).add_const (c ε)) h1 (hT ε) (small_pt hM hs u)
   rw [a, Real.sqrt_sq (inv_pos.mpr hε0).le, ← b]
-  have := hε0.ne'
-  field_simp
   ring
 
 /-- θ = 2πu/β（σ = log(2π/β)）での値：2π²φ_r/β -/
