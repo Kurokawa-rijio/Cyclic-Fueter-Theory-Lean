@@ -810,6 +810,7 @@ import CFT.Quantum.S9DiracPerturbation
 import CFT.Quantum.ScalarStressCap
 import CFT.Quantum.ScalarTraceAnomaly
 import CFT.Quantum.SchwarzianAmplitude
+import CFT.Quantum.SchwarzianBoundaryCurve
 import CFT.Quantum.SchwarzianClassical
 import CFT.Quantum.SchwarzianDensityEnsembles
 import CFT.Quantum.SchwarzianDensityHeadline
@@ -13149,6 +13150,26 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SchwEigen.psi_asymptotic
 #print axioms CFT.SchwEigen.gamma_sq
 #print axioms CFT.SchwEigen.amplitude_inv
+#print axioms CFT.SchwBdy.met_inv
+#print axioms CFT.SchwBdy.pd_met
+#print axioms CFT.SchwBdy.Gam_table
+#print axioms CFT.SchwBdy.normal_spec
+#print axioms CFT.SchwBdy.Kext_formula
+#print axioms CFT.SchwBdy.cc_pos
+#print axioms CFT.SchwBdy.cc_sq
+#print axioms CFT.SchwBdy.euclid_speed
+#print axioms CFT.SchwBdy.hasDerivAt_Z
+#print axioms CFT.SchwBdy.length_condition
+#print axioms CFT.SchwBdy.hasDerivAt_cc
+#print axioms CFT.SchwBdy.Kext_exact
+#print axioms CFT.SchwBdy.curve_form
+#print axioms CFT.SchwBdy.Kext_sub_one
+#print axioms CFT.SchwBdy.cc_tendsto
+#print axioms CFT.SchwBdy.kk_tendsto
+#print axioms CFT.SchwBdy.small_eventually
+#print axioms CFT.SchwBdy.Kext_limit
+#print axioms CFT.SchwBdy.boundary_action_limit
+#print axioms CFT.SchwBdy.example_horocycle
 #print axioms CFT.SchwClassical.sch_exp
 #print axioms CFT.SchwClassical.lagrangian
 #print axioms CFT.SchwClassical.eom_iff

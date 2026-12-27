@@ -807,6 +807,7 @@ import CFT.Quantum.S9DiracPerturbation
 import CFT.Quantum.ScalarStressCap
 import CFT.Quantum.ScalarTraceAnomaly
 import CFT.Quantum.SchwarzianAmplitude
+import CFT.Quantum.SchwarzianBoundaryCurve
 import CFT.Quantum.SchwarzianClassical
 import CFT.Quantum.SchwarzianDensityEnsembles
 import CFT.Quantum.SchwarzianDensityHeadline
