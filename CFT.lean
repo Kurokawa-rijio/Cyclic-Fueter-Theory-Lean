@@ -812,6 +812,7 @@ import CFT.Quantum.SchwarzianBoundaryCurve
 import CFT.Quantum.SchwarzianClassical
 import CFT.Quantum.SchwarzianDensityEnsembles
 import CFT.Quantum.SchwarzianDensityHeadline
+import CFT.Quantum.SchwarzianDiskAction
 import CFT.Quantum.SchwarzianDiskCurve
 import CFT.Quantum.SchwarzianDiskLimit
 import CFT.Quantum.SchwarzianEigenfunction
