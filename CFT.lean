@@ -526,6 +526,7 @@ import CFT.Quantum.KantowskiSachsWDW
 import CFT.Quantum.KappaMeronZeroPoint
 import CFT.Quantum.LeftInvariantFrame
 import CFT.Quantum.LiftingSteps
+import CFT.Quantum.LongNeckHeadline
 import CFT.Quantum.LongNeckSchwarzianAssembly
 import CFT.Quantum.LorentzFrameDirac
 import CFT.Quantum.MagneticCanonicalWeights

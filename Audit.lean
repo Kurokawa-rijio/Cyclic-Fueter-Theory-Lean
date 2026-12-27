@@ -529,6 +529,7 @@ import CFT.Quantum.KantowskiSachsWDW
 import CFT.Quantum.KappaMeronZeroPoint
 import CFT.Quantum.LeftInvariantFrame
 import CFT.Quantum.LiftingSteps
+import CFT.Quantum.LongNeckHeadline
 import CFT.Quantum.LongNeckSchwarzianAssembly
 import CFT.Quantum.LorentzFrameDirac
 import CFT.Quantum.MagneticCanonicalWeights
@@ -9466,6 +9467,15 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.LiftingSteps.juttner_bound_integrable
 #print axioms CFT.LiftingSteps.juttner_integral_to_maxwell
 #print axioms CFT.LiftingSteps.no_superposition_open
+#print axioms CFT.LongNeck.density_expansion
+#print axioms CFT.LongNeck.log_Zs
+#print axioms CFT.LongNeck.Zs_pos
+#print axioms CFT.LongNeck.log_Z
+#print axioms CFT.LongNeck.energy_Z
+#print axioms CFT.LongNeck.Sq_eq
+#print axioms CFT.LongNeck.Sq_deriv
+#print axioms CFT.LongNeck.semiclassical
+#print axioms CFT.LongNeck.ix14_headline
 #print axioms CFT.LongNeckSchwarzian.junction_two_sided
 #print axioms CFT.LongNeckSchwarzian.junction_small_of_long_neck
 #print axioms CFT.LongNeckSchwarzian.junction_tendsto_zero
