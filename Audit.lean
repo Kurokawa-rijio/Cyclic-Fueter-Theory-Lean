@@ -1242,6 +1242,7 @@ import CFT.Unification.EllipsoidHeadline
 import CFT.Unification.EllipsoidMoments
 import CFT.Unification.EllipsoidMonotone
 import CFT.Unification.EllipsoidRicci
+import CFT.Unification.EllipsoidRotation
 import CFT.Unification.EllipsoidScalar
 import CFT.Unification.EllipsoidSymmetryAlgebra
 import CFT.Unification.EllipsoidSymmetryExp
@@ -21177,6 +21178,18 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.IXYM.Fau_diag
 #print axioms CFT.IXYM.ym_first_variation
 #print axioms CFT.IXYM.u1_projection
+#print axioms CFT.SphereVar.CFT.OrthLie.ellipsoid_harm_unique
+#print axioms CFT.SphereVar.CFT.OrthLie.up_injective
+#print axioms CFT.SphereVar.CFT.OrthLie.up_mul
+#print axioms CFT.SphereVar.CFT.OrthLie.x10_rotation
+#print axioms CFT.SphereVar.CFT.OrthLie.x10_rotation_nonempty
+#print axioms CFT.SphereVar.conj_st
+#print axioms CFT.SphereVar.mv_ip
+#print axioms CFT.SphereVar.rot_deriv
+#print axioms CFT.SphereVar.rot_harm
+#print axioms CFT.SphereVar.rot_mul
+#print axioms CFT.SphereVar.rot_quad
+#print axioms CFT.SphereVar.skew_curve
 #print axioms CFT.VII1Assembly.magnetic_ym_thooft_assembly
 #print axioms CFT.XIII3EtaAssembly.xiii3_eta_component_full
 #print axioms CFT.XV5InvariantAssembly.xv5_invariant_regular_cap_neck

@@ -1239,6 +1239,7 @@ import CFT.Unification.EllipsoidHeadline
 import CFT.Unification.EllipsoidMoments
 import CFT.Unification.EllipsoidMonotone
 import CFT.Unification.EllipsoidRicci
+import CFT.Unification.EllipsoidRotation
 import CFT.Unification.EllipsoidScalar
 import CFT.Unification.EllipsoidSymmetryAlgebra
 import CFT.Unification.EllipsoidSymmetryExp

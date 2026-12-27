@@ -134,7 +134,7 @@ theorem geo_volume_eq {F E V F' E' V' : Type} [Fintype F] [Fintype E] [Fintype V
 
 /-! ### 例：四辺とも測地線の四辺形 -/
 
-/-- 上の辺の高さ θ(s) = arcsin(½cosh(sin s)) と、その微分（定義） -/
+/-- 上の辺は y = π/2 + th(s)、th(s) = arcsin(½cosh(sin s))。その微分 th1、th2（定義） -/
 noncomputable def qq (s : ℝ) : ℝ := cosh (sin s) / 2
 noncomputable def q1 (s : ℝ) : ℝ := sinh (sin s) * cos s / 2
 noncomputable def q2 (s : ℝ) : ℝ := (cosh (sin s) * cos s * cos s + sinh (sin s) * -sin s) / 2
