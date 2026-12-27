@@ -120,4 +120,3 @@ theorem window_exists {R x0 w : ℝ} (hx : x0 ∈ Ioo 0 R) (hw : 0 < w) : ∃ χ
     exact h1.trans r3
 
 end CFT.Semiclassical
-

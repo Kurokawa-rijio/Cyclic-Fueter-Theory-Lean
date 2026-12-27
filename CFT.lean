@@ -595,6 +595,7 @@ import CFT.Quantum.NeckWDWReducedPhase
 import CFT.Quantum.NeckWModeDimensionAssembly
 import CFT.Quantum.NeckZeroModeHeadline
 import CFT.Quantum.NiehYanCouplingIdentification
+import CFT.Quantum.NonemptyVI8
 import CFT.Quantum.NonextremalThroatLength
 import CFT.Quantum.NullFocusing
 import CFT.Quantum.NullSplitDecomposition

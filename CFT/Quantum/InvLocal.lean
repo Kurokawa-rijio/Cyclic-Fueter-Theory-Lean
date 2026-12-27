@@ -43,16 +43,18 @@ theorem Xh_lip (hU : ∀ n : ℕ, ContDiff ℝ n U') (hs : HasCompactSupport U')
     { toFun := vel e G
       map_add' := fun P P' => by
         unfold vel
-        rw [← neg_add, ← Finset.sum_add_distrib]
-        congr 1
+        rw [← neg_add]
+        refine congrArg Neg.neg ?_
+        rw [← Finset.sum_add_distrib]
         refine Finset.sum_congr rfl fun A _ => ?_
         rw [← Finset.sum_add_distrib]
         refine Finset.sum_congr rfl fun B _ => ?_
         rw [ContinuousLinearMap.add_apply, mul_add, add_smul]
       map_smul' := fun c P => by
         unfold vel
-        rw [smul_neg, Finset.smul_sum]
-        congr 1
+        rw [smul_neg]
+        refine congrArg Neg.neg ?_
+        rw [Finset.smul_sum]
         refine Finset.sum_congr rfl fun A _ => ?_
         rw [Finset.smul_sum]
         refine Finset.sum_congr rfl fun B _ => ?_
@@ -104,6 +106,7 @@ theorem flow_invariant (hO : IsOpen O) (hU : ∀ n : ℕ, ContDiffOn ℝ n U O)
     have d := gd z hz' t m
     have f : fderiv ℝ U' (γ z t).1 = fderiv ℝ U (γ z t).1 := Filter.EventuallyEq.fderiv_eq (by filter_upwards [o1.mem_nhds (o2 (gK z hz' t m))] with q h using o4 q h)
     have e1 : Xh e G U' (γ z t) = (vel e G (γ z t).2, (1 / 2 : ℝ) • fderiv ℝ U (γ z t).1) := by unfold Xh; rw [f]
+    show HasDerivWithinAt (γ z) (Xh e G U' (γ z t)) (Ici t) t
     rw [e1]
     exact d.mono_of_mem_nhdsWithin (mem_of_superset (Icc_mem_nhdsGE ht.2) (Icc_subset_Icc_left ht.1))
   have im : (fun z => γ z T) '' A = S T '' A := image_congr fun z hz' => eq z hz' ⟨hT, le_rfl⟩

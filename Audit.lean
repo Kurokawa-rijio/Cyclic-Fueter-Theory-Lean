@@ -598,6 +598,7 @@ import CFT.Quantum.NeckWDWReducedPhase
 import CFT.Quantum.NeckWModeDimensionAssembly
 import CFT.Quantum.NeckZeroModeHeadline
 import CFT.Quantum.NiehYanCouplingIdentification
+import CFT.Quantum.NonemptyVI8
 import CFT.Quantum.NonextremalThroatLength
 import CFT.Quantum.NullFocusing
 import CFT.Quantum.NullSplitDecomposition
@@ -10184,6 +10185,29 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NiehYanCoupling.factor_kappa_relation
 #print axioms CFT.NiehYanCoupling.selfdual_minimal_no_solution
 #print axioms CFT.NiehYanCoupling.selfdual_ny_not_real
+#print axioms CFT.NonemptyVI8.haar2
+#print axioms CFT.NonemptyVI8.O1_open
+#print axioms CFT.NonemptyVI8.O1_mem
+#print axioms CFT.NonemptyVI8.test1
+#print axioms CFT.NonemptyVI8.fam1
+#print axioms CFT.NonemptyVI8.nv_time_emergence
+#print axioms CFT.NonemptyVI8.nv_uniform_time_emergence
+#print axioms CFT.NonemptyVI8.nv_hat_shell
+#print axioms CFT.NonemptyVI8.nv_hat_flow_point
+#print axioms CFT.NonemptyVI8.nv_limit_measure_full
+#print axioms CFT.NonemptyVI8.nv_uniform_measure
+#print axioms CFT.NonemptyVI8.nv_uniform_family_exists
+#print axioms CFT.NonemptyVI8.nv_uniform_flow_exists
+#print axioms CFT.NonemptyVI8.nv_moving_orbit
+#print axioms CFT.NonemptyVI8.nv_window_exists
+#print axioms CFT.NonemptyVI8.U2_dif
+#print axioms CFT.NonemptyVI8.nv_flow_conserves
+#print axioms CFT.NonemptyVI8.nv_uniform_flow
+#print axioms CFT.NonemptyVI8.nv_uniform_factor
+#print axioms CFT.NonemptyVI8.nv_lapse_reparam
+#print axioms CFT.NonemptyVI8.nv_orbit_clock
+#print axioms CFT.NonemptyVI8.nv_orbit_measure
+#print axioms CFT.NonemptyVI8.nv_flow_invariant
 #print axioms CFT.NonextremalThroat.model_sqrt_integral
 #print axioms CFT.NonextremalThroat.nonextremal_sqrt_rnF
 #print axioms CFT.NonextremalThroat.nonextremal_properLength_integrand
