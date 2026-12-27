@@ -1326,6 +1326,7 @@ import CFT.Unification.NonemptyV7N
 import CFT.Unification.NonemptyV7p
 import CFT.Unification.NonemptyVI6
 import CFT.Unification.NonemptyVII4
+import CFT.Unification.NonemptyVIII2
 import CFT.Unification.NonemptyYamabeNeckAssembly
 import CFT.Unification.OrthogonalLieIrreducible
 import CFT.Unification.PatiSalamChargeUnique
@@ -1367,6 +1368,7 @@ import CFT.Unification.SpinorPatiSalamDecomposition
 import CFT.Unification.SpinorSixteen
 import CFT.Unification.StandardEmbeddingBianchi
 import CFT.Unification.StandardEmbeddingEOM
+import CFT.Unification.StandardEmbeddingHeadline
 import CFT.Unification.StringAttractorDilaton
 import CFT.Unification.SymmetricUtiyamaInvariant
 import CFT.Unification.THooftTensor
@@ -20385,6 +20387,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonemptyVII4.nv_gap
 #print axioms CFT.NonemptyVII4.nv_int_d
 #print axioms CFT.NonemptyVII4.nv_Gam_Ws
+#print axioms CFT.NonemptyVIII2.alt0
+#print axioms CFT.NonemptyVIII2.exHeadline
 #print axioms CFT.NonemptyYamabeNeck.nonempty_color_explicit_witness
 #print axioms CFT.NonemptyYamabeNeck.nonempty_slice_explicit_witness
 #print axioms CFT.NonemptyYamabeNeck.yamabe_nat_degree_classification
@@ -21331,6 +21335,17 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.EmbeddingEOM.stress_embed
 #print axioms CFT.EmbeddingEOM.metric_alpha_cancel
 #print axioms CFT.EmbeddingEOM.all_alpha_terms_vanish
+#print axioms CFT.BdR.OFrame.gCurv_mOm
+#print axioms CFT.BdR.OFrame.gYM_mOm
+#print axioms CFT.BdR.OFrame.eM_iota
+#print axioms CFT.BdR.OFrame.gCurv_iota
+#print axioms CFT.BdR.OFrame.gYM_iota
+#print axioms CFT.BdR.OFrame.gStress_iota
+#print axioms CFT.BdR.OFrame.gSq_iota
+#print axioms CFT.BdR.OFrame.gPont_iota
+#print axioms CFT.BdR.viii2_headline
+#print axioms CFT.BdR.embedded_spin_connection
+#print axioms CFT.BdR.viii2_dumbbell
 #print axioms CFT.StringAttractor.fD_deriv_w
 #print axioms CFT.StringAttractor.dw_du
 #print axioms CFT.StringAttractor.string_attractor

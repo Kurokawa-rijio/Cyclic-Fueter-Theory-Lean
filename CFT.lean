@@ -1323,6 +1323,7 @@ import CFT.Unification.NonemptyV7N
 import CFT.Unification.NonemptyV7p
 import CFT.Unification.NonemptyVI6
 import CFT.Unification.NonemptyVII4
+import CFT.Unification.NonemptyVIII2
 import CFT.Unification.NonemptyYamabeNeckAssembly
 import CFT.Unification.OrthogonalLieIrreducible
 import CFT.Unification.PatiSalamChargeUnique
@@ -1364,6 +1365,7 @@ import CFT.Unification.SpinorPatiSalamDecomposition
 import CFT.Unification.SpinorSixteen
 import CFT.Unification.StandardEmbeddingBianchi
 import CFT.Unification.StandardEmbeddingEOM
+import CFT.Unification.StandardEmbeddingHeadline
 import CFT.Unification.StringAttractorDilaton
 import CFT.Unification.SymmetricUtiyamaInvariant
 import CFT.Unification.THooftTensor
