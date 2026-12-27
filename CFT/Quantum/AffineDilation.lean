@@ -115,6 +115,6 @@ theorem phys_model_dhat_nonempty : hyp% phys_model_dhat :=
 theorem dhat_formula_nonempty : hyp% dhat_formula := by
   obtain ⟨U, -, a2, -, -⟩ := phys_model S_irred 0
   exact ⟨L2R, inferInstance, inferInstance, inferInstance, S, 0, U, a2, 1, fun _ => 0, contDiff_const, HasCompactSupport.zero,
-    by rw [tsupport_eq_empty_iff.2 rfl]; exact empty_subset _, 0, by rw [map_zero]; exact Lp.coeFn_zero _ _ _, trivial⟩
+    (closure_minimal (fun x hx => absurd rfl hx) isClosed_empty).trans (empty_subset _), 0, by rw [map_zero]; exact Lp.coeFn_zero _ _ _, trivial⟩
 
 end CFT.PhysInner
