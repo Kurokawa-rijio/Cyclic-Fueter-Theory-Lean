@@ -10,8 +10,6 @@
 -/
 import CFT.Geometry.NeckActionHeadline
 import CFT.Foundations.HypothesisType
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 namespace CFT.NeckPatch
 
