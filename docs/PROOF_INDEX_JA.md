@@ -789,6 +789,7 @@
   - `CFT/Quantum/NeckDiracSplit.lean`：`ldirac_split`
   - `CFT/Quantum/NeckFrameDirac.lean`：`lconn_neck`
   - `CFT/Quantum/NeckHedgehogGauge.lean`：`xv22_hedgehog_gauge`、`hedA_pull`、`gauge_cov`
+  - `CFT/Quantum/NeckHedgehogDirac.lean`：`xv22_dirac_corr`、`dirac_corr`
 - **XV.23**（完（連言）Dirac 場(4)反作用を含む整合性
   - `CFT/Foundations/ClaimAssembly.lean`：`fer_ym_constraint_prop`
   - `CFT/Quantum/FermionDiracSpectrum.lean`：`fer_constraint_prop`、`fer_ym_conservation`
