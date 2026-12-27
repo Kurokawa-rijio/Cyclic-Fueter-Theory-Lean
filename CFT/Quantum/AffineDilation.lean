@@ -3,7 +3,8 @@
 
   (P1)〜(P3) をみたす 0 でない表現を L²((K₀, ∞), dK) に移すユニタリ U（`phys_model`）のもとで、コンパクトな台をもつ (K₀, ∞) の上の C¹ 級の ψ に対し
       D̂ψ = iħ((K − K₀)ψ′ + ½ψ)
-  （`phys_model_dhat`）。D̂ は V(u) = e^{−iuD̂/ħ} の生成子として定めた自己共役作用素 `dhat`。
+  （`phys_model_dhat`）。D̂ は V(u) = e^{−iuD̂/ħ} の生成子として定めた作用素 `dhat`（ħ ≠ 0 で自己共役、`dhat_sa`）。
+  D̂ の定義域の全体と、この ψ の全体が芯であることは述べない。
   証明：K = K₀ + e^u、f(u) = e^{u/2}ψ(K₀ + e^u) で L²(ℝ, du) に移すと V は平行移動で、f′ = e^{u/2}((K − K₀)ψ′ + ½ψ)。
 -/
 import CFT.Quantum.AffineHeadline
@@ -48,7 +49,7 @@ theorem to_shift (U : H ≃ₗᵢ[ℂ] HK K0)
   rw [h1, h2, h3, h4, show ee K0 u - K0 = rexp u from add_sub_cancel_left _ _,
     show K0 + rexp w * rexp u = ee K0 (u + w) by unfold ee; rw [Real.exp_add, mul_comm], ← mul_assoc, ← Complex.ofReal_mul, ← Real.exp_add, add_div]
 
-/-- 定理（重）：D̂ψ = iħ((K − K₀)ψ′ + ½ψ) -/
+/-- 定理（重）：台がコンパクトで (K₀, ∞) に入る C¹ 級の ψ について D̂ψ = iħ((K − K₀)ψ′ + ½ψ) -/
 theorem dhat_formula (U : H ≃ₗᵢ[ℂ] HK K0)
     (hV : ∀ w x, U (R.V w x) =ᵐ[volume.restrict (Ioi K0)] fun K => ((rexp (w / 2) : ℝ) : ℂ) * U x (K0 + rexp w * (K - K0))) (hb : ℝ)
     {ψ : ℝ → ℂ} (h1 : ContDiff ℝ 1 ψ) (h2 : HasCompactSupport ψ) (h3 : tsupport ψ ⊆ Ioi K0) {x : H} (hx : U x =ᵐ[volume.restrict (Ioi K0)] ψ) :

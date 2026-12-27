@@ -109,7 +109,7 @@ theorem on_ext (hc : 0 < c) (hl : 0 < l) {z w : Pt} (h : On c l z) (h' : On c l 
   have b0 := h'.b.ne'
   have ea : z.a = w.a := by
     refine mul_right_cancel₀ b0 ?_
-    rw [← s'.1, ← hp, ← hT, ← s.1, hb]
+    rw [s'.1, ← hp, ← hT, ← s.1, hb]
   have eb : z.pb = w.pb := by
     refine mul_left_cancel₀ (pow_ne_zero 2 b0) ?_
     rw [s'.2.1, ← hD, ← hT, ← s.2.1, hb]
