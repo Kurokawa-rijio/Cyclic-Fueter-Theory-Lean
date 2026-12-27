@@ -572,6 +572,7 @@ import CFT.Quantum.MonopoleZeroModeComplete
 import CFT.Quantum.MonopoleZeroModeHeadline
 import CFT.Quantum.MonopoleZeroModePoles
 import CFT.Quantum.MonopoleZeroModes
+import CFT.Quantum.NeckBlackHole
 import CFT.Quantum.NeckDensityPhaseDegreeAssembly
 import CFT.Quantum.NeckDiracSplit
 import CFT.Quantum.NeckExactAssembly
@@ -9962,6 +9963,20 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.AlphaCompleteD.other_chirality_empty
 #print axioms CFT.AlphaCompleteD.exponent_condition
 #print axioms CFT.AlphaCompleteD.one_generation_from_twist
+#print axioms CFT.NeckBH.fRN_scaled
+#print axioms CFT.NeckBH.scaled_tendsto
+#print axioms CFT.NeckBH.rn_neck_limit
+#print axioms CFT.NeckBH.D_eq
+#print axioms CFT.NeckBH.hasDerivAt_eta
+#print axioms CFT.NeckBH.neck_chart
+#print axioms CFT.NeckBH.rn_to_chart
+#print axioms CFT.NeckBH.rn_to_disk
+#print axioms CFT.NeckBH.boundary_coupling
+#print axioms CFT.NeckBH.TRN_eq
+#print axioms CFT.NeckBH.rn_thermo
+#print axioms CFT.NeckBH.rn_schwarzian
+#print axioms CFT.NeckBH.junction_from_length
+#print axioms CFT.NeckBH.long_neck
 #print axioms CFT.IXAssembly.ix15_neck_mode_dimension_characterization
 #print axioms CFT.IXAssembly.ix27_juttner_dominated_limit_and_q_coordinate
 #print axioms CFT.IXAssembly.ix29_exact_density_thermodynamics_at_saddle
@@ -13246,6 +13261,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SchwDisk.mI_exact
 #print axioms CFT.SchwDisk.schwarzian_from_disk
 #print axioms CFT.SchwDisk.disk_saddle
+#print axioms CFT.SchwDisk.circle_action
 #print axioms CFT.SchwDisk.phi_h_limit
 #print axioms CFT.SchwDisk.poincare_same
 #print axioms CFT.SchwDisk.dg_inv
