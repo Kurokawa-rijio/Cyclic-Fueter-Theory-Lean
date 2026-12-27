@@ -301,7 +301,7 @@ theorem junction_from_length {l uc L : ℝ} (hl : l ≠ 0) (h0 : 0 < uc) (h1 : u
     rw [r]
     have s' := s.ne'
     field_simp
-    linear_combination l * Real.sin_sq_add_cos_sq u
+    linear_combination l * sin u ^ 2 * Real.sin_sq_add_cos_sq u
   have ci : ContinuousOn (fun u => l / sin u) (Set.uIcc uc (π / 2)) :=
     continuousOn_const.div Real.continuous_sin.continuousOn fun u hu => (pos u hu).ne'
   have i := intervalIntegral.integral_eq_sub_of_hasDerivAt d ci.intervalIntegrable
@@ -337,7 +337,7 @@ theorem long_neck {l β : ℝ} (hl : 0 < l) (hβ : 0 < β) :
       exact tendsto_const_nhds.div_atTop (a.const_mul_atTop (by positivity))
     · filter_upwards [eventually_gt_atTop (0 : ℝ)] with L hL
       have := sp L hL
-      show 0 < _
+      show (0 : ℝ) < β / (2 * π * sinh (L / l))
       positivity
 
 end CFT.NeckBH
