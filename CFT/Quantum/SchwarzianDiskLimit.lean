@@ -30,13 +30,20 @@ theorem cont_qqinv (h : Continuous σ) : Continuous fun p : (ℝ × ℝ) × ℝ 
 
 theorem cont_ww (h : Continuous σ) (h1 : Continuous σ1) :
     Continuous fun p : (ℝ × ℝ) × ℝ => ww p.1.1 (fun t => σ t + p.1.2) σ1 p.2 := by
-  have a := cont_qqinv h
+  have a := (cont_qqinv h).pow 2
   have b : Continuous fun p : (ℝ × ℝ) × ℝ => p.1.1 ^ 2 * σ1 p.2 ^ 2 := by fun_prop
-  exact (continuous_const.sub (b.mul (a.pow 2))).sqrt
+  have d : Continuous fun p : (ℝ × ℝ) × ℝ => 1 - p.1.1 ^ 2 * σ1 p.2 ^ 2 * (qq p.1.1 (fun t => σ t + p.1.2) p.2)⁻¹ ^ 2 :=
+    continuous_const.sub (b.mul a)
+  unfold ww
+  exact d.sqrt
 
 theorem cont_ww_u (h : Continuous σ) (h1 : Continuous σ1) (ε c : ℝ) : Continuous fun u => ww ε (fun t => σ t + c) σ1 u := by
-  have ip : Continuous fun u : ℝ => (((ε, c), u) : (ℝ × ℝ) × ℝ) := by fun_prop
-  exact (cont_ww h h1).comp ip
+  have a : Continuous fun u => (qq ε (fun t => σ t + c) u)⁻¹ := by
+    refine Continuous.inv₀ ?_ fun u => (qq_pos _ _ _).ne'
+    unfold qq
+    fun_prop
+  have b : Continuous fun u => ε ^ 2 * σ1 u ^ 2 := by fun_prop
+  exact (continuous_const.sub (b.mul (a.pow 2))).sqrt
 
 theorem cont_integrand (h : Continuous σ) (h1 : Continuous σ1) (ε c : ℝ) :
     Continuous fun u => rexp (σ u + c) * ww ε (fun t => σ t + c) σ1 u := by
