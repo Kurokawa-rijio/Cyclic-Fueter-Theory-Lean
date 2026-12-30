@@ -257,6 +257,7 @@ theorem split_limit (c c' : Fin 3 → ℂ) {θ θ' : ℝ} (hne : ee θ θ' ≠ 1
   have n := Nz_z c c' M hF x p 1 θ θ'
   have m := (k.mul n).mono_left (nhdsWithin_le_nhds (s := Set.Iio 1))
   refine ⟨m.congr' (ev.mono fun ζ h => (split_reg c c' h.1 h.2 θ θ' F hx p).symm), m.congr' (ev.mono fun ζ h => ?_)⟩
+  beta_reduce
   rw [← reg_commute c c' h.1 h.2 θ θ' F hx p, split_reg c c' h.1 h.2 θ θ' F hx p]
 
 /-! ### ならした極限 -/

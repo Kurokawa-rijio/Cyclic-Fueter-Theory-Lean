@@ -14,7 +14,7 @@ import CFT.Quantum.NeckSeries
 
 set_option maxHeartbeats 1000000
 
-namespace CFT.MBridge -- 再
+namespace CFT.MBridge -- 再+
 
 open Finset CFT.VertM CFT.NeckS
 
