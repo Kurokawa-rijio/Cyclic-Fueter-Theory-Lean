@@ -2,7 +2,7 @@
 
 `scripts/GenerateProofIndex.py` が生成する。手で書き換えない。見出しの全文・限定は `docs/CLAIM_STATUS_JA.md`、モジュールの一覧は `FILE_GUIDE.md`。
 
-項目 182：完 170、部 5、数値 5、🔒 2
+項目 182：完 171、部 5、数値 5、🔒 1
 
 ## I　四元数と量子球（8 件）
 
@@ -538,12 +538,9 @@
   - `CFT/Unification/ClaimAssemblyXIXII.lean`：`xi7_higgs_cap_dichotomy`
   - `CFT/Quantum/HiggsReduction.lean`：`higgs_reduction`
   - `CFT/Quantum/HiggsCapNeck.lean`：`cap_symmetric_iff`、`cap_with_constant_exists`、`xi7_headline`
-- **XI.7-B**（🔒）Higgs が一様でない帽子 = 単極子の芯
-  - `CFT/Quantum/MonopoleField.lean`：`bogomolny`
-  - `CFT/Quantum/MonopoleYangMills.lean`：`higgs_equation`、`yang_mills`
-  - `CFT/Quantum/MonopoleEnergy.lean`：`energy_eq`、`flux_tendsto`
-  - `CFT/Spherical/OmegaLastItems.lean`：`ol_ps_W`、`ol_ps_h`
-  - `CFT/Unification/ClaimAssemblyXIXII.lean`：`xi7b_ps_bogomolny_second_order`、`xi7b_ps_centre_W_limit`
+- **XI.7-B**（完（連言）Higgs が一様でない帽子 = 単極子の芯
+  - `CFT/Quantum/MonopoleHeadline.lean`：`xi7b_headline`
+  - `CFT/Quantum/MonopoleSmooth.lean`：`hedgehog_smooth`
 - **XI.7-C**（完（連言）単極子 = 球面の上の向きの統計力学
   - `CFT/Foundations/ClaimAssembly.lean`：`id_bogomolny_first`
   - `CFT/Unification/IdeaChecks.lean`：`id_Z_integral`、`id_bog1`、`id_bog1_form`、`id_bog2`、`id_Z_sinh`

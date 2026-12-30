@@ -9,7 +9,7 @@
     |f| ≤ M r e^{−r/2}、|g| ≤ M/ρ²          ⇒  |w| ≤ C_L M r√r e^{−r/2}、|k| ≤ C_L M r/(yρ)
   で、P、Q は (A) の、w、k は (L) の解になる(solA, solL)。定数 C_A = 600000、C_L = 400 は最良ではない。
 
-  断り:線形化した方程式の r > 0 での一つの解。一意性や r → 0 での境界の値は、ここでは述べていない。重力を入れた解の存在はまだ示していない。
+  断り:線形化した方程式の r > 0 での一つの解。一意性や r → 0 での境界の値は、ここでは述べていない。重力を入れた解の存在はこのファイルでは示していない(`MonopoleGravity`)。
 -/
 import CFT.Quantum.MonopoleBounds
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
