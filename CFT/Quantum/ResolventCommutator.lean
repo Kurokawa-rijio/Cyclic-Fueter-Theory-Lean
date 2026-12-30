@@ -9,6 +9,7 @@
   （`commutator_iff`。k̂ の対称性は使わない。V(u) の生成子 A は D̂ = −iħA なので、[A, R] = R(1 − R) と書く。）
 -/
 import CFT.Quantum.SemigroupGenerator
+import Mathlib.Data.Complex.ExponentialBounds
 
 open MeasureTheory Set Real Filter Topology
 
@@ -36,7 +37,7 @@ theorem gen_scale {a : ℝ} (ha : 0 < a) {x y : H} (h : Gen T x y) : Gen (fun t 
     · have k : Tendsto (fun t : ℝ => a * t) (𝓝 0) (𝓝 (a * 0)) := (continuous_const.mul continuous_id).tendsto 0
       rw [mul_zero] at k
       exact k.mono_left nhdsWithin_le_nhds
-    · filter_upwards [self_mem_nhdsWithin] with t ht using mul_pos ha ht
+    · filter_upwards [self_mem_nhdsWithin] with t ht using mul_pos ha (mem_Ioi.1 ht)
   refine (Tendsto.const_smul (h.comp m) (a : ℂ)).congr fun t => ?_
   show (a : ℂ) • (((a * t)⁻¹ : ℝ) : ℂ) • (x - T (a * t) x) = ((t⁻¹ : ℝ) : ℂ) • (x - T (a * t) x)
   rw [smul_smul, ← Complex.ofReal_mul, mul_inv, mul_inv_cancel_left₀ ha.ne']
@@ -100,7 +101,8 @@ theorem mobius_small (hc : InfComm (resL hT) V) {u : ℝ} (hu : u ∈ Icc (-(1 /
         rw [ye, inner_sub_left, inner_add_left, inner_smul_left, Complex.conj_ofReal, ug_adj hV (-u) q, neg_neg, ug_mul hV, add_neg_cancel, ug_zero hV]
       rw [e]
       refine ((l1.add (l3.mul l2)).sub_const _).congr_deriv ?_
-      rw [Ry, inner_sub_left, inner_add_left, inner_smul_left, Complex.conj_ofReal, inner_sub_left, inner_sub_left]
+      rw [Ry]
+      simp only [inner_sub_left, inner_add_left, inner_smul_left, Complex.conj_ofReal]
       ring
     set C := 2 * ‖q‖ + 3 * ‖p‖
     have C0 : 0 ≤ C := by positivity

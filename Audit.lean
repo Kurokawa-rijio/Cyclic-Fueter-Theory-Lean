@@ -527,6 +527,7 @@ import CFT.Quantum.HiggsCapNeck
 import CFT.Quantum.HiggsLinearized
 import CFT.Quantum.HiggsNeckStability
 import CFT.Quantum.HiggsReduction
+import CFT.Quantum.HilleYosida
 import CFT.Quantum.HjWkbSigmaExistence
 import CFT.Quantum.HomogeneousWave
 import CFT.Quantum.HopfDegree
@@ -589,9 +590,11 @@ import CFT.Quantum.MomentumSpaceMetrics
 import CFT.Quantum.MonopoleDiracBase
 import CFT.Quantum.MonopoleDiracGauge
 import CFT.Quantum.MonopoleDiracOperator
+import CFT.Quantum.MonopoleEnergy
 import CFT.Quantum.MonopoleField
 import CFT.Quantum.MonopoleModeAnalysis
 import CFT.Quantum.MonopoleProfile
+import CFT.Quantum.MonopoleYangMills
 import CFT.Quantum.MonopoleZeroModeComplete
 import CFT.Quantum.MonopoleZeroModeHeadline
 import CFT.Quantum.MonopoleZeroModePoles
@@ -891,6 +894,7 @@ import CFT.Quantum.Stage1QuantizationRules
 import CFT.Quantum.Stage4GeometryProofs
 import CFT.Quantum.StaticConformalFlat
 import CFT.Quantum.StationaryPhaseConditions
+import CFT.Quantum.StoneGenerators
 import CFT.Quantum.SuperpositionNoGo
 import CFT.Quantum.TTTensorMultiplicity
 import CFT.Quantum.TTTensorReal
@@ -9534,6 +9538,43 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.HiggsConf.hUp_eq
 #print axioms CFT.HiggsConf.higgs_residual
 #print axioms CFT.HiggsConf.higgs_reduction
+#print axioms CFT.PhysInner.nsq_deriv
+#print axioms CFT.PhysInner.macc_le
+#print axioms CFT.PhysInner.macc_inj
+#print axioms CFT.PhysInner.Js_spec
+#print axioms CFT.PhysInner.Js_eq
+#print axioms CFT.PhysInner.Js_le
+#print axioms CFT.PhysInner.Js_sub
+#print axioms CFT.PhysInner.Js_comm
+#print axioms CFT.PhysInner.Bs_apply
+#print axioms CFT.PhysInner.Bs_dom
+#print axioms CFT.PhysInner.Bs_comm
+#print axioms CFT.PhysInner.Bs_diss
+#print axioms CFT.PhysInner.Bs_dom_le
+#print axioms CFT.PhysInner.Ex_zero
+#print axioms CFT.PhysInner.Ex_add
+#print axioms CFT.PhysInner.Ex_comm
+#print axioms CFT.PhysInner.ev_deriv
+#print axioms CFT.PhysInner.Ex_deriv
+#print axioms CFT.PhysInner.Ex_deriv'
+#print axioms CFT.PhysInner.Ex_le
+#print axioms CFT.PhysInner.Ex_cmp
+#print axioms CFT.PhysInner.Ex_lip
+#print axioms CFT.PhysInner.Ex_taylor
+#print axioms CFT.PhysInner.lam_pos
+#print axioms CFT.PhysInner.Bn_diss
+#print axioms CFT.PhysInner.Bn_dom_le
+#print axioms CFT.PhysInner.Jn_lim
+#print axioms CFT.PhysInner.Bn_lim
+#print axioms CFT.PhysInner.En_cauchy
+#print axioms CFT.PhysInner.En_lim
+#print axioms CFT.PhysInner.WA_lim
+#print axioms CFT.PhysInner.WA_le
+#print axioms CFT.PhysInner.WA_lip
+#print axioms CFT.PhysInner.WA_cs
+#print axioms CFT.PhysInner.WA_taylor
+#print axioms CFT.PhysInner.WA_gen
+#print axioms CFT.PhysInner.hille_yosida
 #print axioms CFT.HjWkbSigma.exists_sigma
 #print axioms CFT.HjWkbSigma.hj_wkb_wdw_with_sigma_exists
 #print axioms CFT.HomWave.ser_summable
@@ -10203,6 +10244,25 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.MonopoleDirac.DA_comp
 #print axioms CFT.MonopoleDirac.monopole_eq_zero_iff
 #print axioms CFT.MonopoleDirac.DA_congr
+#print axioms CFT.PsMonopole.psW_proP
+#print axioms CFT.PsMonopole.radE_hasDerivAt
+#print axioms CFT.PsMonopole.flux_fun_tendsto
+#print axioms CFT.PsMonopole.radE_nonneg
+#print axioms CFT.PsMonopole.radE_integral
+#print axioms CFT.PsMonopole.eDen_dphi
+#print axioms CFT.PsMonopole.eDen_eq
+#print axioms CFT.PsMonopole.rsq_norm
+#print axioms CFT.PsMonopole.ball_toReal
+#print axioms CFT.PsMonopole.energy_eq
+#print axioms CFT.PsMonopole.eDen_integrable
+#print axioms CFT.PsMonopole.flux_point
+#print axioms CFT.PsMonopole.flux_eq
+#print axioms CFT.PsMonopole.flux_tendsto
+#print axioms CFT.PsMonopole.higgs_norm
+#print axioms CFT.PsMonopole.higgs_dir
+#print axioms CFT.PsMonopole.radius_tendsto
+#print axioms CFT.PsMonopole.higgs_far
+#print axioms CFT.PsMonopole.psW_far
 #print axioms CFT.PsMonopole.G_hasDerivAt
 #print axioms CFT.PsMonopole.G_deriv_contDiff
 #print axioms CFT.PsMonopole.E3_deriv_contDiff
@@ -10279,6 +10339,22 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PsMonopole.ps_bounds
 #print axioms CFT.PsMonopole.psW_tendsto
 #print axioms CFT.PsMonopole.psh_tendsto
+#print axioms CFT.PsMonopole.alF_hasDerivAt
+#print axioms CFT.PsMonopole.beF_hasDerivAt
+#print axioms CFT.PsMonopole.al_be
+#print axioms CFT.PsMonopole.al_be_deriv
+#print axioms CFT.PsMonopole.idJ1
+#print axioms CFT.PsMonopole.idJ2
+#print axioms CFT.PsMonopole.dphi_eq
+#print axioms CFT.PsMonopole.coord_line
+#print axioms CFT.PsMonopole.dphi_differentiable
+#print axioms CFT.PsMonopole.pd_dphi
+#print axioms CFT.PsMonopole.fieldF_antisymm
+#print axioms CFT.PsMonopole.fieldF_magB
+#print axioms CFT.PsMonopole.fieldF_eq
+#print axioms CFT.PsMonopole.pd_fieldF
+#print axioms CFT.PsMonopole.higgs_equation
+#print axioms CFT.PsMonopole.yang_mills
 #print axioms CFT.MonopoleDirac.fin_two_cases
 #print axioms CFT.MonopoleDirac.sgn_zero
 #print axioms CFT.MonopoleDirac.sgn_one
@@ -14361,6 +14437,17 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Semi.Cmin_ge
 #print axioms CFT.Semi.support_condition
 #print axioms CFT.Semi.stationary_point
+#print axioms CFT.PhysInner.sa_sym
+#print axioms CFT.PhysInner.sa_mem
+#print axioms CFT.PhysInner.bound_acc
+#print axioms CFT.PhysInner.sa_range
+#print axioms CFT.PhysInner.sa_macc
+#print axioms CFT.PhysInner.sa_semi
+#print axioms CFT.PhysInner.symm_lim
+#print axioms CFT.PhysInner.stone_T
+#print axioms CFT.PhysInner.iso_of_gen
+#print axioms CFT.PhysInner.group_of_two
+#print axioms CFT.PhysInner.stone_V
 #print axioms CFT.Superposition.supO_C2
 #print axioms CFT.Superposition.supO_partials
 #print axioms CFT.Superposition.rel_M
