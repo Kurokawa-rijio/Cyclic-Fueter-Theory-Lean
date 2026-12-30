@@ -111,7 +111,7 @@ theorem ac_int {g h : ℝ → ℂ} {a b : ℝ} (hg : IntegrableOn g (Set.Icc a b
   rw [Measure.restrict_restrict mS, inter_eq_left.2 sub, hS, lintegral_biUnion_finset pd fun i _ => measurableSet_Ioo] at L
   have one : ∀ i ∈ range n, ENNReal.ofReal ‖h (v i) - h (u i)‖ ≤ ∫⁻ t in Set.Ioo (u i) (v i), (‖g t‖₊ : ENNReal) := fun i hi => by
     obtain ⟨p1, p2, p3⟩ := huv i (mem_range.1 hi)
-    rw [H _ _ p1 p2 p3, intervalIntegral.integral_of_le p2, ofReal_norm_eq_coe_nnnorm, restrict_congr_set Ioo_ae_eq_Ioc]
+    rw [H _ _ p1 p2 p3, intervalIntegral.integral_of_le p2, ofReal_norm_eq_coe_nnnorm, Measure.restrict_congr_set Ioo_ae_eq_Ioc]
     exact ennnorm_integral_le_lintegral_ennnorm _
   have fin2 := (sum_le_sum one).trans_lt L
   rw [← ENNReal.ofReal_sum_of_nonneg fun i _ => norm_nonneg _] at fin2
@@ -184,7 +184,7 @@ theorem prim_deriv {g : ℝ → ℂ} {a b : ℝ} (hg : IntegrableOn g (Set.Icc a
     rw [setAverage_eq, Real.volume_Icc, ENNReal.toReal_ofReal (sub_nonneg.2 hpq.le), integral_Icc_eq_integral_Ioc, intervalIntegral.integral_of_le hpq.le]
     congr 1
     refine setIntegral_congr_fun measurableSet_Ioc fun y hy => ?_
-    exact indicator_of_mem ⟨hp.1.trans hy.1.le, hy.2.trans hq.2⟩ g
+    exact indicator_of_mem (show y ∈ Set.Icc a b from ⟨hp.1.trans hy.1.le, hy.2.trans hq.2⟩) g
   have a1 : a ∈ Set.Icc a b := ⟨le_rfl, xI.1.trans xI.2⟩
   refine K.congr' ?_
   filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds (Ioo_mem_nhds hxI.1 hxI.2)] with t ht htI
@@ -346,7 +346,7 @@ theorem ac_ftc {f g : ℝ → ℂ} {a b : ℝ} (hab : a ≤ b) (h : ACOn f a b) 
     rw [sub_sub_sub_comm]
     exact norm_sub_le _ _) (by
       filter_upwards [hd, prim_deriv hg] with x h1 h2 hx
-      exact ((h1 hx).sub (h2 hx)).congr_deriv (sub_self _))
+      exact (HasDerivAt.sub (h1 hx) (h2 hx)).congr_deriv (sub_self _))
   beta_reduce at k
   rw [intervalIntegral.integral_same, sub_zero] at k
   rw [← k]
