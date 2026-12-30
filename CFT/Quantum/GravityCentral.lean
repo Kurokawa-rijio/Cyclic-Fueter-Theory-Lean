@@ -7,8 +7,14 @@
   ΛH に αρ″ を足した拘束の係数 p = iπλ/ħ、q = −iπαμ/ħ、λμ = ħ/π を入れると c = 3 − 24πα/ħ（`central_alpha`）。
   仮定をみたす具体的な作用素が、無限変数の多項式の上にある（`model`）。
 
-  範囲：p, q, λμ の値は、場の交換関係からモードへ移す計算（手計算）によるもので、その移しかえは Lean では示していない。
-  相互作用 U は入れていない。代数だけで、内積・物理的状態は扱わない。
+  範囲と約束：
+  - 場からモードへ：P_ρ ∓ X′ = λ Σ j_n e^{∓inx}、P_X ∓ ρ′ = −μ Σ k_n e^{∓inx}（二つめに負号がつく）、円の長さ 2π。
+    p, q, λμ の値はこの約束での手計算によるもので、その移しかえは Lean では示していない。
+    `central_alpha` は λμ = ħ/π を仮定した算術だけである。
+  - Lean で扱うのは片方の向き（カイラリティ）だけ。反対の向きと、両者が交換することは示していない。
+  - s = −pq は L_0 の定数の選び方で、m に比例する項だけに効き、c には効かない。
+  - 「3」は、三つの場すべてに同じ順序（番号の大きいほうを右）を使ったときの値である。
+  - 相互作用 U、ゴースト、内積、物理的状態は扱わない。
 -/
 import CFT.Quantum.Virasoro
 import Mathlib.Algebra.MvPolynomial.PDeriv
@@ -361,7 +367,7 @@ theorem op_fin (A B : Fin 3) (f : MvPolynomial (Fin 3 × ℕ) ℂ) : ∃ N : ℤ
   simp only [op, if_pos hl0, LinearMap.smul_apply, Derivation.coeFn_coe]
   rw [MvPolynomial.pderiv_eq_zero_of_not_mem_vars this, smul_zero]
 
-/-- 仮定 `Grav` をみたす具体的な作用素（空でないこと） -/
+/-- 仮定 `Grav` をみたす具体的な作用素（空でないこと）。番号 0 の作用素はすべて 0 にとってある -/
 theorem model : Grav (op 0 1) (op 1 0) (op 2 2) := by
   have z : ∀ m n : ℤ, (if m + n = 0 ∧ ((0 < m ∧ True) ∨ (m < 0 ∧ True)) then (m : ℂ) else 0)
       = if m + n = 0 then (m : ℂ) else 0 := fun m n => by
