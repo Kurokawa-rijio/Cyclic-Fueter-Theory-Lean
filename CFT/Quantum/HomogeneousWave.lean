@@ -173,7 +173,9 @@ theorem arg_X (l : ℝ) {h : ℝ} (hh : h ≠ 0) (m W ρ : ℝ) {X : ℝ} (hX : 
   refine k.congr_deriv ?_
   unfold Upot
   have e : X = √(2 * X) ^ 2 / 2 := by rw [q]; ring
-  generalize √(2 * X) = s at *
+  have hs' := hs.ne'
+  clear k d hX q
+  generalize √(2 * X) = s at hs' hs e ⊢
   subst e
   field_simp
   ring

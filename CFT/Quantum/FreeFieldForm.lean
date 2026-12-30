@@ -81,6 +81,7 @@ theorem rhoF_deriv {z : Fld} (hz : ∀ k, C3 (z k)) {x : ℝ} (hL : 0 < z 0 x) (
   refine h.congr_deriv ?_
   have := hr.ne'
   field_simp
+  ring
 
 theorem pRho_deriv {z : Fld} (hz : ∀ k, C3 (z k)) (x : ℝ) :
     HasDerivAt (pRho z) (deriv (z 0) x * z 3 x + z 0 x * deriv (z 3) x) x :=
