@@ -551,6 +551,7 @@ import CFT.Quantum.MagneticCanonicalWeights
 import CFT.Quantum.MagneticChargeThermo
 import CFT.Quantum.MagneticPhaseSelection
 import CFT.Quantum.MassAction
+import CFT.Quantum.MassActionSolve
 import CFT.Quantum.MeasureCut
 import CFT.Quantum.MeasureLimit
 import CFT.Quantum.MeasureMain
@@ -1331,6 +1332,7 @@ import CFT.Unification.NonemptyIX14
 import CFT.Unification.NonemptyIX34
 import CFT.Unification.NonemptyIndex
 import CFT.Unification.NonemptyIndexHand
+import CFT.Unification.NonemptyMassAction
 import CFT.Unification.NonemptyNew
 import CFT.Unification.NonemptyRestA
 import CFT.Unification.NonemptyRestB
