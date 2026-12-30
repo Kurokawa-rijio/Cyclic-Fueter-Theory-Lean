@@ -405,6 +405,7 @@ import CFT.Quantum.CoupledTensorModes
 import CFT.Quantum.CylinderDiracReduction
 import CFT.Quantum.CylinderNoStatic
 import CFT.Quantum.DecayClass
+import CFT.Quantum.DilationCore
 import CFT.Quantum.DiracDecisionConsequences
 import CFT.Quantum.DiracEigenvalueIdentification
 import CFT.Quantum.DiracEndpointAsymptotics
@@ -525,6 +526,8 @@ import CFT.Quantum.HiggsNeckStability
 import CFT.Quantum.HiggsReduction
 import CFT.Quantum.HjWkbSigmaExistence
 import CFT.Quantum.HomogeneousWave
+import CFT.Quantum.HopfLift
+import CFT.Quantum.HopfSquareNull
 import CFT.Quantum.IdempotentRankTrace
 import CFT.Quantum.InitialPacket
 import CFT.Quantum.InvLocal
@@ -7455,6 +7458,28 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ModEnergy.Dm.V1
 #print axioms CFT.ModEnergy.poly_exp'
 #print axioms CFT.ModEnergy.Dm.two
+#print axioms CFT.PhysInner.V_right_deriv
+#print axioms CFT.PhysInner.gen_pyth
+#print axioms CFT.PhysInner.core_of_inv
+#print axioms CFT.PhysInner.smD_gen
+#print axioms CFT.PhysInner.smD_inv
+#print axioms CFT.PhysInner.smD_orth
+#print axioms CFT.PhysInner.dhat_core
+#print axioms CFT.PhysInner.wK_pos
+#print axioms CFT.PhysInner.wK_ne
+#print axioms CFT.PhysInner.wK_cont
+#print axioms CFT.PhysInner.wK_sq
+#print axioms CFT.PhysInner.int_functional
+#print axioms CFT.PhysInner.int_tendsto
+#print axioms CFT.PhysInner.int_ii
+#print axioms CFT.PhysInner.uIcc_sub
+#print axioms CFT.PhysInner.int_congr
+#print axioms CFT.PhysInner.smooth_form
+#print axioms CFT.PhysInner.gen_form
+#print axioms CFT.PhysInner.gen_of_form
+#print axioms CFT.PhysInner.dhat_domain
+#print axioms CFT.PhysInner.vi6_dhat_core
+#print axioms CFT.PhysInner.vi6_dhat_core_nonempty
 #print axioms CFT.DiracDecisionConsequences.chiral_angle_unique_mod_pi
 #print axioms CFT.DiracDecisionConsequences.thetaPhase_ne_zero_all_chiral
 #print axioms CFT.DiracDecisionConsequences.thetaPhase_periodic
@@ -9469,6 +9494,17 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.HomWave.arg_rho
 #print axioms CFT.HomWave.arg_X
 #print axioms CFT.HomWave.homogeneous_headline
+#print axioms CFT.HopfDeg.IsS2.norm
+#print axioms CFT.HopfDeg.sphere_iff
+#print axioms CFT.HopfDeg.one_sub_ne
+#print axioms CFT.HopfDeg.rot_norm
+#print axioms CFT.HopfDeg.rot_mul
+#print axioms CFT.HopfDeg.rot_self
+#print axioms CFT.HopfDeg.continuousOn_rot
+#print axioms CFT.HopfDeg.frac_mem
+#print axioms CFT.HopfDeg.exists_lift
+#print axioms CFT.HopfDeg.exists_approx
+#print axioms CFT.HopfDeg.null_rel
 #print axioms CFT.Quantum.IdempotentRankTrace.finrank_range_eq_trace_of_idempotent
 #print axioms CFT.Quantum.IdempotentRankTrace.rank_eq_trace_of_idempotent
 #print axioms CFT.ModEnergy.W_le
