@@ -556,6 +556,7 @@ import CFT.Quantum.HopfLift
 import CFT.Quantum.HopfSmoothLift
 import CFT.Quantum.HopfSquareNull
 import CFT.Quantum.IdempotentRankTrace
+import CFT.Quantum.ImaginaryCharge
 import CFT.Quantum.InfinitesimalCounterexample
 import CFT.Quantum.InitialPacket
 import CFT.Quantum.InvLocal
@@ -10100,6 +10101,12 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.HopfDeg.null_rel
 #print axioms CFT.Quantum.IdempotentRankTrace.finrank_range_eq_trace_of_idempotent
 #print axioms CFT.Quantum.IdempotentRankTrace.rank_eq_trace_of_idempotent
+#print axioms CFT.ImagCharge.weight_c
+#print axioms CFT.ImagCharge.gam_ch
+#print axioms CFT.ImagCharge.aC_I
+#print axioms CFT.ImagCharge.re_gam
+#print axioms CFT.ImagCharge.imaginary_pairs
+#print axioms CFT.ImagCharge.opposite_unbounded
 #print axioms CFT.PhysInner.mulM_mem
 #print axioms CFT.PhysInner.mulM_coe
 #print axioms CFT.PhysInner.mulM_le
