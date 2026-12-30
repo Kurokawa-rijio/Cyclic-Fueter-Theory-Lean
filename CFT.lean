@@ -374,6 +374,7 @@ import CFT.Quantum.CapStressLocal
 import CFT.Quantum.CapTestField
 import CFT.Quantum.CartesianCurvature
 import CFT.Quantum.CartesianGaugeHiggs
+import CFT.Quantum.CartesianScalarAlgebra
 import CFT.Quantum.CasimirAbel
 import CFT.Quantum.ClaimAssemblyXV5To9
 import CFT.Quantum.ClassicalOrbits
