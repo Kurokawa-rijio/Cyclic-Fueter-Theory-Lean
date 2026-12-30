@@ -316,6 +316,27 @@ theorem tempered_not_finite [Nontrivial E] : ∃ ν : Measure (E × (E →L[ℝ]
     haveI : NoncompactSpace (Vn E) := NormedSpace.noncompactSpace ℝ (Vn E)
     exact measure_univ_of_isAddLeftInvariant _
 
+theorem finite_int_nonempty : hyp% finite_int :=
+  ⟨ℝ, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, volume, inferInstance, univ, Measure.dirac 0, fun _ => 0,
+    fun _ _ _ => measure_lt_top _ _, Test.zero _, trivial⟩
+
+/-- ν₁ = ν₂ = 点測度。b̂1(0, 0) = (∫β)² ≠ 0 -/
+theorem int_auto_nonempty : hyp% int_auto := by
+  let χ : ContDiffBump (0 : ℝ) := ⟨1, 2, one_pos, one_lt_two⟩
+  have tb : Test (univ : Set ℝ) (b1 volume 0 χ) := b1_test χ (subset_univ _)
+  refine ⟨ℝ, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, volume, inferInstance, univ, Measure.dirac 0, Measure.dirac 0,
+    fun b hb => finite_int (fun _ _ _ => measure_lt_top _ _) hb, fun _ _ => rfl, ⟨_, tb, ?_⟩, fun _ => 0, Test.zero _, trivial⟩
+  rw [integral_dirac' _ _ (hat_cont tb).stronglyMeasurable]
+  show hat volume (b1 volume 0 χ) 0 0 ≠ 0
+  rw [b1_hat, χ.one_of_mem_closedBall (mem_closedBall_self zero_le_one), one_mul]
+  exact Complex.ofReal_ne_zero.2 (pow_ne_zero 2 fun h => J_pos (μ := volume) (P0 := (0 : ℝ →L[ℝ] ℝ)) (by rw [J_real, h, Complex.ofReal_zero]))
+
+theorem int_needed_nonempty : hyp% int_needed :=
+  ⟨ℝ, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, volume, inferInstance, univ, univ_nonempty, trivial⟩
+
+theorem tempered_not_finite_nonempty : hyp% tempered_not_finite :=
+  ⟨ℝ, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, volume, inferInstance, inferInstance, trivial⟩
+
 /-- 有限でない測度 dP の例 -/
 theorem measure_unique_int_nonempty : hyp% measure_unique_int := by
   obtain ⟨ν, i, -⟩ := tempered_not_finite (E := ℝ) (μ := volume)

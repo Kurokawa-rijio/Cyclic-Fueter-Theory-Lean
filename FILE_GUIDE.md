@@ -2,7 +2,7 @@
 
 この一覧は `scripts/GenerateFileGuide.py` が現在のモジュール構成から生成する。各行の説明はそのモジュール冒頭のコメントの第1行であり、モジュール自身の主張の要約である。冒頭説明のないモジュールはその旨を明記する。定理数は `theorem` / `lemma` 宣言の字面の数であり、種類分類（定義・計算・部品・主張）ではない。
 
-モジュール総数: 1436（冒頭説明なし: 0）
+モジュール総数: 1437（冒頭説明なし: 0）
 
 ## Cartan（45 モジュール）
 
@@ -360,7 +360,7 @@
 | `CFT/Junction/RootJunctionJump.lean` | 根幹の見直し 1:接合での「跳び」の診断 | 5 |
 | `CFT/Junction/SphericalJunction.lean` | α-III.9(Z23):Gauss–Codazzi 分解と接合の統一(球対称での定式化) | 5 |
 
-## Quantum（654 モジュール）
+## Quantum（655 モジュール）
 
 | パス | 冒頭説明（第1行） | 定理・補題数 |
 |---|---|---:|
@@ -601,7 +601,7 @@
 | `CFT/Quantum/MeasurePositive.lean` | 正の試験関数（VI.8）。 | 11 |
 | `CFT/Quantum/MeasureSupport.lean` | 極限の測度は拘束面 h = 0 の上にある（VI.8）。 | 2 |
 | `CFT/Quantum/MeasureSymbol.lean` | 半古典極限の測度表示：試験関数の Fourier 変換（VI.8）。 | 13 |
-| `CFT/Quantum/MeasureTempered.lean` | 極限の測度の一意性：有限の条件を可積分の条件に弱め、載る条件を外したときの測度の全体を決める（VI.8）。 | 19 |
+| `CFT/Quantum/MeasureTempered.lean` | 極限の測度の一意性：有限の条件を可積分の条件に弱め、載る条件を外したときの測度の全体を決める（VI.8）。 | 23 |
 | `CFT/Quantum/MeasureUnique.lean` | 極限の測度は一つ（VI.8）。 | 9 |
 | `CFT/Quantum/MeronAction.lean` | メロンの背景のまわりの Yang–Mills の作用の二次の変分（V.7′ の部品） | 11 |
 | `CFT/Quantum/MeronFields.lean` | S³ の上の実際の関数での揺らぎ（V.7′ の部品） | 29 |
@@ -633,6 +633,7 @@
 | `CFT/Quantum/MonopoleDiracOperator.lean` | 鍵 K2（VII.7）：S² の単極子の Dirac 作用素（部品 2）。枠の Dirac 作用素 `FrameDirac.dirac` から実際に作る。 | 19 |
 | `CFT/Quantum/MonopoleEnergy.lean` | XI.7-B の 3 段目:Prasad–Sommerfield 解のエネルギー 4π と、遠方での磁場の流束 | 19 |
 | `CFT/Quantum/MonopoleField.lean` | XI.7-B の 2 段目:Prasad–Sommerfield 解を ℝ³ の場として書く(中心でも滑らか) | 29 |
+| `CFT/Quantum/MonopoleFixedPoint.lean` | XI.7-B の重力の部分、4 段目:小さい結合での不動点の存在 | 43 |
 | `CFT/Quantum/MonopoleGravityLinear.lean` | XI.7-B の重力の部分、1 段目:Prasad–Sommerfield 解のまわりの線形化の、具体的な基本解 | 18 |
 | `CFT/Quantum/MonopoleGreen.lean` | XI.7-B の重力の部分、2 段目:線形化した方程式を解く積分の式と、その重みつきの評価 | 56 |
 | `CFT/Quantum/MonopoleModeAnalysis.lean` | 鍵 K2（VII.7）：成分の方程式の L² の解の完全性（部品 4）。 | 17 |
