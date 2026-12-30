@@ -44,6 +44,7 @@ import CFT.Cartan.TorsionRows0To2
 import CFT.Cartan.TorsionRows4To5
 import CFT.Cartan.TorsionRows7To8
 import CFT.Cartan.TorsionRows9To11
+import CFT.Foundations.AbsContFtc
 import CFT.Foundations.AnalysisUpgradeApplications
 import CFT.Foundations.AnalysisUpgradeCommon
 import CFT.Foundations.BerryWignerConnections

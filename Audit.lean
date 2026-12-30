@@ -46,6 +46,7 @@ import CFT.Cartan.TorsionRows0To2
 import CFT.Cartan.TorsionRows4To5
 import CFT.Cartan.TorsionRows7To8
 import CFT.Cartan.TorsionRows9To11
+import CFT.Foundations.AbsContFtc
 import CFT.Foundations.AnalysisUpgradeApplications
 import CFT.Foundations.AnalysisUpgradeCommon
 import CFT.Foundations.Basic
@@ -1969,6 +1970,15 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Cartan.C2.row9
 #print axioms CFT.Cartan.C2.row10
 #print axioms CFT.Cartan.C2.row11
+#print axioms CFT.AbsCont.ac_comb
+#print axioms CFT.AbsCont.ac_id
+#print axioms CFT.AbsCont.ac_cont
+#print axioms CFT.AbsCont.ac_mul
+#print axioms CFT.AbsCont.ac_int
+#print axioms CFT.AbsCont.ac_diff
+#print axioms CFT.AbsCont.prim_deriv
+#print axioms CFT.AbsCont.ac_const
+#print axioms CFT.AbsCont.ac_ftc
 #print axioms CFT.AnalysisUpgradeApp.coordCLM_apply
 #print axioms CFT.AnalysisUpgradeApp.truncOp_apply
 #print axioms CFT.AnalysisUpgradeApp.truncOp_apply_coord
