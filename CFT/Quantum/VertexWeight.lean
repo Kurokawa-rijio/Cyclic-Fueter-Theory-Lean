@@ -299,7 +299,7 @@ theorem f5 (x : ℂ) {h P : ℂ} (hh : h ≠ 0) (hP : P ≠ 0) :
   have e : 4 * P ^ 2 * (h / (2 * P)) = 2 * P * h := by
     field_simp
     ring
-  rw [e, div_eq_div_iff (mul_ne_zero (mul_ne_zero two_ne_zero hP) hh) (mul_ne_zero four_ne_zero hP)]
+  rw [e, div_eq_div_iff (mul_ne_zero (mul_ne_zero (by norm_num : (2 : ℂ) ≠ 0) hP) hh) (mul_ne_zero (by norm_num : (4 : ℂ) ≠ 0) hP)]
   ring
 
 /-- 指数関数の成分 e^{aρ + kX + κφ} の電荷を入れた重みは、重みの式の左辺の半分 -/
