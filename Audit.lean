@@ -19288,6 +19288,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonemptyD.nv_XV28Assembly_xv28_smooth_period_unique
 #print axioms CFT.FreeFieldExamples.neck_free
 #print axioms CFT.FreeFieldExamples.at_zero
+#print axioms CFT.FreeFieldExamples.cap_free
 #print axioms CFT.NonemptyHandA.szz
 #print axioms CFT.NonemptyHandA.sxx
 #print axioms CFT.NonemptyHandA.szx

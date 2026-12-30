@@ -6,9 +6,11 @@
     H_x = P_X X′ + P_ρ ρ′ − P_ρ′ + P_W W′、
     U = (e^{2ρ}/√(2X))(−½ + ℓ²(1 − W²)²/(4X))。
   運動項には r も Λ も残らず、微分を含まない U だけが相互作用になる。
-  変換は正準（P_Λδ Λ + P_rδ r = P_ρδρ + P_XδX）で、(0, ∞)² と ℝ × (0, ∞) の間の全単射。X は正に限られる。
+  運動項には、位置の 2 階微分の 1 次の項 X″ も含める。
+  変換は、点ごとの 1-形式の一致 P_ΛδΛ + P_rδr = P_ρδρ + P_XδX の意味で正準（x の微分を含まない変換）。
+  位置の変数 (Λ, r) と (ρ, X) は、(0, ∞)² と ℝ × (0, ∞) の間で一対一。X は正に限られる。
   範囲：実の W だけの磁気的な部分、r > 0（極 r = 0 は含めない）。量子化は扱わない。
-  この書き換えは、2 次元のディラトン重力で知られている方法にあたる。
+  2 次元のディラトン重力で、変数を取り直して自由場にする方法（Cangemi–Jackiw–Zwiebach 1995、hep-th/9505161 など）と同じ種類の書き換え。
 -/
 import CFT.Quantum.ConstraintAlgebra
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
@@ -147,7 +149,7 @@ theorem range_iff (ρ X : ℝ) :
       simp only
       rw [← e, ← h1, show Real.log L + Real.log r / 2 - Real.log r / 2 = Real.log L by ring, Real.exp_log hL]
 
-/-- 見出し：場 z が C³ 級なら、Λ, r > 0 の点で、拘束の組は自由場の形の組と同じ。変換は正準で、値域は X > 0 -/
+/-- 見出し：場 z が C³ 級なら、Λ, r > 0 の点で、ΛH と H_x は自由場の形に等しい。変換は点ごとの 1-形式を保ち、値域は X > 0 -/
 theorem free_field_headline {l : ℝ} (hl : l ≠ 0) :
     (∀ {z : Fld}, (∀ k, C3 (z k)) → ∀ {x : ℝ}, 0 < z 0 x → 0 < z 1 x →
       z 0 x * Hd l z x = -pRho z x * pX z x - deriv (XF z) x * deriv (rhoF z) x + deriv (deriv (XF z)) x

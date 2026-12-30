@@ -1,5 +1,5 @@
 /-
-  `FreeFieldForm` と `HomogeneousWave` の定理の仮定をみたす例（仮定が空でないことの確認）。
+  `FreeFieldForm` の仮定をみたす例（首と帽子）と、`HomogeneousWave` の値の計算。
 -/
 import CFT.Quantum.HomogeneousWave
 
@@ -16,8 +16,21 @@ theorem neck_free {l : ℝ} (hl : 0 < l) :
   field_simp
   norm_num
 
-/-- r = 0 での値は有限で、W² = 1 なら 1 -/
+/-- W = 1 のとき、Λ を固定して r = 0 とした値は 1 -/
 theorem at_zero (l h m L : ℝ) : bB (L ^ 2 * ((0 : ℝ) ^ 2 - 2 * m * 0 + l ^ 2 * (1 - 1 ^ 2) ^ 2) / (4 * h ^ 2)) = 1 := by
   simp [bB_zero]
+
+/-- 帽子の切り口 Λ = ℓ、r = ℓ sin x、W = cos x（0 < x < π）は仮定をみたす -/
+theorem cap_free {l x : ℝ} (hl : 0 < l) (h0 : 0 < x) (h1 : x < Real.pi) :
+    (∀ k, C3 (capZ l k)) ∧ 0 < capZ l 0 x ∧ 0 < capZ l 1 x := by
+  refine ⟨fun k => ?_, by simpa [capZ] using hl, ?_⟩
+  · fin_cases k
+    · exact contDiff_const
+    · exact contDiff_const.mul Real.contDiff_sin
+    · exact Real.contDiff_cos
+    · exact contDiff_const
+    · exact contDiff_const
+    · exact contDiff_const
+  · simpa [capZ] using mul_pos hl (Real.sin_pos_of_pos_of_lt_pi h0 h1)
 
 end CFT.FreeFieldExamples
