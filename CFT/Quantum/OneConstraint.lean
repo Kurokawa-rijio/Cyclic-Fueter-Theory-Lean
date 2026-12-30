@@ -54,7 +54,7 @@ theorem neck_background {l : ℝ} (hl : 0 < l) (t x : ℝ) :
     HF l (fun _ _ => l ^ 2 / 2) (fun t _ => 3 / 2 * Real.log l - Real.log (Real.cosh t)) (fun _ _ => 0) t x = 0 ∧
     PF l (fun _ _ => l ^ 2 / 2) (fun t _ => 3 / 2 * Real.log l - Real.log (Real.cosh t)) (fun _ _ => 0) t x = 0 := by
   unfold HF PF
-  simp only [deriv_const, U_neck hl]
+  simp only [deriv_const, deriv_const', U_neck hl]
   constructor <;> ring
 
 /-- 帽子の形の変数（定義） -/
@@ -119,7 +119,7 @@ theorem cap_reduction {l : ℝ} {a : ℝ → ℝ} {a1 t x : ℝ} (ha : HasDerivA
   have := h0.ne'
   constructor
   · field_simp
-    linear_combination (a t ^ 2) * hsc * 2
+    linear_combination (16 * a t ^ 3 * Real.sin x) * hsc
   · field_simp
     ring
 
@@ -263,11 +263,8 @@ theorem et_d {σ l ρ : ℝ} (hσ : σ = 1 ∨ σ = -1) (hl : 0 < l) (h : Real.e
     unfold ff
     rw [eg]
     have : (l + l) / (2 * l ^ 2 * √l) = 1 / √l ^ 3 := by
-      nth_rewrite 1 [← hs2]
-      nth_rewrite 2 [← hs2]
-      nth_rewrite 3 [← hs2]
-      field_simp
-      ring
+      rw [div_eq_div_iff (by positivity) (by positivity)]
+      linear_combination (2 * l * √l) * hs2
     rw [this]
     ring
   have hσ0 : σ ≠ 0 := by rcases hσ with rfl | rfl <;> norm_num
@@ -327,6 +324,7 @@ theorem neck_exact {N : ℕ} {hb σ l : ℝ} (hh : hb ≠ 0) (hσ : σ = 1 ∨ �
     rw [Complex.ofReal_zero, mul_zero, zero_div, Complex.exp_zero, one_mul]
     push_cast
     field_simp
+    ring
   have op : ∀ᶠ ρ' in 𝓝 ρ, Real.exp (2 * ρ') < l ^ 3 :=
     (by fun_prop : Continuous fun ρ' : ℝ => Real.exp (2 * ρ')).continuousAt.eventually_lt continuousAt_const hρ
   have dP : HasDerivAt (fun ρ' => Complex.I / hb * ∏ i, NeckG.Psi hb (w i) (w1 i) (et σ l ρ') (q i))
