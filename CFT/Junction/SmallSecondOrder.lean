@@ -6,7 +6,7 @@
   の解を、e も変数に含めて作る。未知の関数を g = ξ'' にとると、右辺は e² の因子を通してしか g に
   よらないので、e が小さければ縮小写像になる。解は (e, s) について連続で、e = 0 でも連続(g(0, s) = h(s))。
 
-  定理 exists_small:h ≥ 0 が有界、N が連続で、s ≥ T で 0、箱 0 ≤ x, y ≤ R の上で有界・リプシッツ、
+  定理 exists_small:T ≥ 1、h ≥ 0 が有界、s ≤ 0 で h = 0 かつ N(e, s, 0, 0) = 0、N が連続で、s ≥ T で 0、箱 0 ≤ x, y ≤ R の上で有界・リプシッツ、
   −Bh ≤ N なら、ある e₀ > 0 があって、|e| ≤ e₀ で解があり、h/2 ≤ g ≤ C + 1。
 -/
 import Mathlib.Topology.ContinuousMap.Bounded.Basic

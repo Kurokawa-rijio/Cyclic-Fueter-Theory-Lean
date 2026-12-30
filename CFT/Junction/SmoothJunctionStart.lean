@@ -9,8 +9,8 @@
   定理 exists_start:T ≥ 1 ごとに e₀ > 0 があり、|e| ≤ e₀、s ≤ T でこの式の解がある。
     * s ≤ 0 では厳密な首(ξ = 0、ω = 0)
     * (e, s) について連続(e = 0 も含む)。e を止めると s < T で C^∞
-    * ξ'' は S²/2 以上、2 以下。r > 1/2
-  定理 start_constr:この (r, W) は、Λ = e(dl = e ds)として SmoothJunctionLinear の拘束 Constr をみたす。
+    * ξ'' は S²/2 以上、2 以下。r ≥ 1/2
+  定理 start_constr:e ≠ 0 なら、この (r, W) は、Λ = e(dl = e ds)として SmoothJunctionLinear の拘束 Constr をみたす。
 
   断り:帽子の側へのつなぎはまだ示していない。時間発展は扱わない。
 -/
