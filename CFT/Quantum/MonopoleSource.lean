@@ -440,7 +440,7 @@ theorem cl_gR : Cl R 1 3 (-3) 0 gR :=
 
 theorem cl_gN : Cl R 1 0 0 0 gN :=
   (Cl.const 1).sub ((((cl_tM.mul (Cl.rinv 1)).smul 2).eps.weak.eps).mono
-    (by push_cast; omega) (by omega) (by push_cast; omega))
+    (by omega) (by omega) (by omega))
 
 /-- N ≥ 1/2 -/
 theorem gN_ge {ε : ℝ} {v : Fin 5 → ℝ} (hε : Adm R ε) (hr : 0 < r) (hv : ∀ i, |v i| ≤ R) :
@@ -469,31 +469,31 @@ theorem cl_gNi : Cl R 1 0 0 0 (fun ε r v => (gN ε r v)⁻¹) :=
 theorem cl_mass : Cl R 1 2 (-6) 0 mass :=
   ((((cl_gN.mul (cl_gW1.mul cl_gW1)).mono (by omega) (by omega) (by omega)).add
     ((((cl_gU.mul cl_gU).mul (Cl.rinv 2)).smul (1 / 2)).mono
-      (by push_cast; omega) (by omega) (by push_cast; omega))).add
+      (by omega) (by omega) (by omega))).add
     (((cl_gN.mul ((cl_gR.mul cl_gR).mul (Cl.rinv 2))).smul (1 / 2)).mono
-      (by push_cast; omega) (by omega) (by push_cast; omega))).add
+      (by omega) (by omega) (by omega))).add
     (((cl_gW.mul cl_gW).mul (cl_gH.mul cl_gH)).mono (by omega) (by omega) (by omega))
 
 theorem cl_pee : Cl R 0 0 (-4) 0 pee :=
   (((((cl_tM.mul (Cl.rinv 2)).smul 2).mono (a' := 0) (b' := -4) (c' := 0)
-      (by push_cast; omega) (by omega) (by push_cast; omega)).sub
+      (by omega) (by omega) (by omega)).sub
     (((cl_mass.weak.mul (Cl.rinv 1)).smul 2).mono
-      (by push_cast; omega) (by omega) (by push_cast; omega))).mul cl_gNi.weak).add
+      (by omega) (by omega) (by omega))).mul cl_gNi.weak).add
     ((((cl_gW1.mul cl_gW1).mul (Cl.rinv 1)).smul 2).weak.mono
-      (by push_cast; omega) (by omega) (by push_cast; omega) |>.add
+      (by omega) (by omega) (by omega) |>.add
     (((cl_gR.mul cl_gR).mul (Cl.rinv 3)).weak.mono
-      (by push_cast; omega) (by omega) (by push_cast; omega)))
+      (by omega) (by omega) (by omega)))
 
 theorem cl_gG : Cl R 0 2 (-4) 0 gG :=
   (((cl_tM.mul (Cl.rinv 1)).smul 2).mul cl_gNi.weak).mono
-    (by push_cast; omega) (by omega) (by push_cast; omega)
+    (by omega) (by omega) (by omega)
 
 /-- F' の式の残りの評価 -/
 theorem cl_src1 : Cl R 0 1 0 1 src1 :=
   ((((cl_tK.mul cl_tP).mono (a' := 1) (b' := 0) (c' := 1) (by omega) (by omega) (by omega)).add
-    (((cl_tW.mul cl_tQ).mul (Cl.rinv 2)).mono (by push_cast; omega) (by omega) (by push_cast; omega))).sub
+    (((cl_tW.mul cl_tQ).mul (Cl.rinv 2)).mono (by omega) (by omega) (by omega))).sub
     ((cl_gG.mul ((cl_gW.weak.mul cl_gU.weak).mul (Cl.rinv 2))).mono
-      (by push_cast; omega) (by omega) (by push_cast; omega))).add
+      (by omega) (by omega) (by omega))).add
     ((cl_gG.mul (cl_gW.weak.mul (cl_gH.weak.mul cl_gH.weak))).mono (by omega) (by omega) (by omega)) |>.sub
     ((cl_pee.mul cl_gW1.weak).mono (by omega) (by omega) (by omega))
 
