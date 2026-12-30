@@ -456,6 +456,7 @@ import CFT.Quantum.EllipsoidValues
 import CFT.Quantum.EllipsoidWeightBounds
 import CFT.Quantum.EllipsoidWeights
 import CFT.Quantum.EntropyAreaAssembly
+import CFT.Quantum.EntropyPole
 import CFT.Quantum.EntropyTemperatureMagneticAction
 import CFT.Quantum.EuclideanActionBoundary
 import CFT.Quantum.EulerPontryaginCanonical
@@ -629,6 +630,7 @@ import CFT.Quantum.NeckTemperatureSigns
 import CFT.Quantum.NeckUniqueOnStrip
 import CFT.Quantum.NeckWDWReducedPhase
 import CFT.Quantum.NeckWModeDimensionAssembly
+import CFT.Quantum.NeckWave
 import CFT.Quantum.NeckZeroModeHeadline
 import CFT.Quantum.NiehYanCouplingIdentification
 import CFT.Quantum.NonclosableIntertwiner
@@ -8167,6 +8169,13 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.GHY.schwarzschild_entropy_eq
 #print axioms CFT.GHY.schwarzschild_entropy_area
 #print axioms CFT.GHY.rn_entropy_area
+#print axioms CFT.EntropyPole.weight_iff
+#print axioms CFT.EntropyPole.alpha_iff
+#print axioms CFT.EntropyPole.exact_exponent
+#print axioms CFT.EntropyPole.pole
+#print axioms CFT.EntropyPole.blow_up
+#print axioms CFT.EntropyPole.classical_limit
+#print axioms CFT.EntropyPole.area_form
 #print axioms CFT.ThermoAssembly.ground_entropy_from_area_law
 #print axioms CFT.ThermoAssembly.ground_entropy_nonempty
 #print axioms CFT.ThermoAssembly.hawking_temperature_conical
@@ -10746,6 +10755,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.AlphaVI.constraint_conserved
 #print axioms CFT.AlphaVI.instanton_action
 #print axioms CFT.NeckWModeAssembly.neck_w_mode_mass_dimension
+#print axioms CFT.NeckWave.neck_free_momentum
+#print axioms CFT.NeckWave.neck_wave
 #print axioms CFT.NeckDirac.ldirac_doublet
 #print axioms CFT.NeckDirac.chir_disj
 #print axioms CFT.NeckDirac.neck_index

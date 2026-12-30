@@ -453,6 +453,7 @@ import CFT.Quantum.EllipsoidValues
 import CFT.Quantum.EllipsoidWeightBounds
 import CFT.Quantum.EllipsoidWeights
 import CFT.Quantum.EntropyAreaAssembly
+import CFT.Quantum.EntropyPole
 import CFT.Quantum.EntropyTemperatureMagneticAction
 import CFT.Quantum.EuclideanActionBoundary
 import CFT.Quantum.EulerPontryaginCanonical
@@ -626,6 +627,7 @@ import CFT.Quantum.NeckTemperatureSigns
 import CFT.Quantum.NeckUniqueOnStrip
 import CFT.Quantum.NeckWDWReducedPhase
 import CFT.Quantum.NeckWModeDimensionAssembly
+import CFT.Quantum.NeckWave
 import CFT.Quantum.NeckZeroModeHeadline
 import CFT.Quantum.NiehYanCouplingIdentification
 import CFT.Quantum.NonclosableIntertwiner
