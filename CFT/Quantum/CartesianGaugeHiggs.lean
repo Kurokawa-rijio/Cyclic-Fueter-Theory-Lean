@@ -223,7 +223,8 @@ theorem vol_eq (T F : ℝ → ℝ) (X : P4) : vol (gM T F) X = √(T (rh X) * (1
   generalize T (rh X) = t
   generalize F (rh X) = m
   unfold rh
-  simp [dl]; ring
+  simp [dl]
+  left; ring
 
 /-! ### 二つの方程式の左辺 -/
 
