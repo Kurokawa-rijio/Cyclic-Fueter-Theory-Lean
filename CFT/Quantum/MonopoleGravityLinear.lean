@@ -63,7 +63,7 @@ theorem wL_deriv (hr : r ≠ 0) :
   have hc := cs r
   rw [psW_eq hr, psh_eq hr, wL, kL, ← sub_eq_zero]
   refine Eq.trans ?_ (mul_eq_zero_of_left hc (-(r ^ 2 / Real.sinh r ^ 3)))
-  field_simp; ring
+  field_simp; linear_combination (-(r ^ 3 * Real.sinh r ^ 7)) * hc
 
 theorem kL_deriv (hr : r ≠ 0) :
     HasDerivAt kL (-(2 * psW r / r ^ 2 * wL r)) r := by
@@ -74,7 +74,7 @@ theorem kL_deriv (hr : r ≠ 0) :
   have hc := cs r
   rw [psW_eq hr, wL, ← sub_eq_zero]
   refine Eq.trans ?_ (mul_eq_zero_of_left hc (1 / Real.sinh r ^ 2))
-  field_simp; ring
+  field_simp; linear_combination (r ^ 2 * Real.sinh r ^ 5) * hc
 
 theorem wC_deriv (hr : r ≠ 0) :
     HasDerivAt wC (-(psh r * wC r) - psW r * kC r) r := by
@@ -85,7 +85,7 @@ theorem wC_deriv (hr : r ≠ 0) :
   have hc := cs r
   rw [psW_eq hr, psh_eq hr, wC, kC, ← sub_eq_zero]
   refine Eq.trans ?_ (mul_eq_zero_of_left hc (-(r / Real.sinh r ^ 3)))
-  field_simp; ring
+  field_simp; linear_combination (-(r ^ 2 * Real.sinh r ^ 7)) * hc
 
 theorem kC_deriv (hr : r ≠ 0) :
     HasDerivAt kC (-(2 * psW r / r ^ 2 * wC r)) r := by
@@ -104,7 +104,7 @@ theorem pL_deriv (hr : r ≠ 0) :
   have hc := cs r
   rw [psW_eq hr, psh_eq hr, pL, qL, ← sub_eq_zero]
   refine Eq.trans ?_ (mul_eq_zero_of_left hc (-(1 / (Real.sinh r * r))))
-  field_simp; ring
+  field_simp; linear_combination (-(r ^ 5 * Real.sinh r ^ 5)) * hc
 
 theorem qL_deriv (hr : r ≠ 0) : HasDerivAt qL (psW r * pL r) r := by
   have hs := sinh_ne hr
@@ -114,7 +114,7 @@ theorem qL_deriv (hr : r ≠ 0) : HasDerivAt qL (psW r * pL r) r := by
   have hc := cs r
   rw [psW_eq hr, pL, ← sub_eq_zero]
   refine Eq.trans ?_ (mul_eq_zero_of_left hc (-(r / Real.sinh r ^ 2)))
-  field_simp; ring
+  field_simp; linear_combination (-(r ^ 2 * Real.sinh r ^ 2)) * hc
 
 theorem pC_deriv (hr : r ≠ 0) :
     HasDerivAt pC (psh r * pC r + 2 * psW r / r ^ 2 * qC r) r := by
@@ -132,7 +132,7 @@ theorem qC_deriv (hr : r ≠ 0) : HasDerivAt qC (psW r * pC r) r := by
   have hc := cs r
   rw [psW_eq hr, pC, ← sub_eq_zero]
   refine Eq.trans ?_ (mul_eq_zero_of_left hc (1 / Real.sinh r ^ 2))
-  field_simp; ring
+  field_simp; linear_combination (r * Real.sinh r ^ 2) * hc
 
 /-- 行列式は W -/
 theorem det_fund (hr : r ≠ 0) : wL r * kC r - wC r * kL r = psW r := by
@@ -140,7 +140,7 @@ theorem det_fund (hr : r ≠ 0) : wL r * kC r - wC r * kL r = psW r := by
   have hc := cs r
   rw [psW_eq hr, wL, wC, kL, kC, ← sub_eq_zero]
   refine Eq.trans ?_ (mul_eq_zero_of_left hc (r / Real.sinh r ^ 3))
-  field_simp; ring
+  field_simp; linear_combination (r * Real.sinh r ^ 2) * hc
 
 /-! ### 互いに逆行列 -/
 
@@ -149,7 +149,7 @@ theorem inv_ww (hr : r ≠ 0) : wL r * pC r + wC r * pL r = 1 := by
   have hc := cs r
   rw [wL, wC, pL, pC, ← sub_eq_zero]
   refine Eq.trans ?_ (mul_eq_zero_of_left hc (1 / Real.sinh r ^ 2))
-  field_simp; ring
+  field_simp; linear_combination (r * Real.sinh r) * hc
 
 theorem inv_wk (hr : r ≠ 0) : wL r * qC r + wC r * qL r = 0 := by
   have hs := sinh_ne hr
@@ -166,7 +166,7 @@ theorem inv_kk (hr : r ≠ 0) : kL r * qC r + kC r * qL r = 1 := by
   have hc := cs r
   rw [kL, kC, qL, qC, ← sub_eq_zero]
   refine Eq.trans ?_ (mul_eq_zero_of_left hc (1 / Real.sinh r ^ 2))
-  field_simp; ring
+  field_simp; linear_combination (Real.sinh r) * hc
 
 /-! ### 定数変化法 -/
 
