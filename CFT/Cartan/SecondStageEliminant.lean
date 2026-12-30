@@ -79,25 +79,25 @@ def Q2 (g : A → A) : Prop := ∃ a b c, ∀ t, g t = a + b * t + c * t ^ 2
 theorem Q2.add {g g' : A → A} (h : Q2 g) (h' : Q2 g') : Q2 fun t => g t + g' t := by
   obtain ⟨a, b, c, h⟩ := h
   obtain ⟨a', b', c', h'⟩ := h'
-  exact ⟨a + a', b + b', c + c', fun t => by rw [h, h']; ring⟩
+  exact ⟨a + a', b + b', c + c', fun t => by beta_reduce; rw [h, h']; ring⟩
 
 theorem Q2.sub {g g' : A → A} (h : Q2 g) (h' : Q2 g') : Q2 fun t => g t - g' t := by
   obtain ⟨a, b, c, h⟩ := h
   obtain ⟨a', b', c', h'⟩ := h'
-  exact ⟨a - a', b - b', c - c', fun t => by rw [h, h']; ring⟩
+  exact ⟨a - a', b - b', c - c', fun t => by beta_reduce; rw [h, h']; ring⟩
 
 theorem Q2.cm {g : A → A} (k : A) (h : Q2 g) : Q2 fun t => k * g t := by
   obtain ⟨a, b, c, h⟩ := h
-  exact ⟨k * a, k * b, k * c, fun t => by rw [h]; ring⟩
+  exact ⟨k * a, k * b, k * c, fun t => by beta_reduce; rw [h]; ring⟩
 
 theorem Af.mul {g g' : A → A} (h : Af g) (h' : Af g') : Q2 fun t => g t * g' t := by
   obtain ⟨a, b, h⟩ := h
   obtain ⟨a', b', h'⟩ := h'
-  exact ⟨a * a', a * b' + b * a', b * b', fun t => by rw [h, h']; ring⟩
+  exact ⟨a * a', a * b' + b * a', b * b', fun t => by beta_reduce; rw [h, h']; ring⟩
 
 theorem Af.q {g : A → A} (h : Af g) : Q2 g := by
   obtain ⟨a, b, h⟩ := h
-  exact ⟨a, b, 0, fun t => by rw [h]; ring⟩
+  exact ⟨a, b, 0, fun t => by beta_reduce; rw [h]; ring⟩
 
 theorem Q2.sum7 {g : Fin 7 → A → A} (h : ∀ v, Q2 (g v)) : Q2 fun t => ∑ v, g v t := by
   have e : (fun t => ∑ v, g v t) = fun t => g 0 t + g 1 t + g 2 t + g 3 t + g 4 t + g 5 t + g 6 t := funext fun t => Fin.sum_univ_seven _
@@ -146,7 +146,7 @@ theorem DX_q (P : Pt A) (a b : Fin 4 → A) (k m : Fin 3) (v : Fin 7) : Q2 fun t
 theorem Rw_q (P : Pt A) (a b : Fin 4 → A) (k m : Fin 3) : Q2 fun t => Rw (ln P a b t) (fun _ _ => 0) k m := by
   refine Q2.sum7 (g := fun v t => dGB (ln P a b t) (X (ln P a b t) k) v * X (ln P a b t) m v + GB (ln P a b t) v * DX (ln P a b t) (X (ln P a b t) k) (fun _ => 0) m v)
     fun v => Q2.add ?_ ?_
-  · refine Af.mul ⟨_, _, fun t => ?_⟩ (X_af P a b m v)
+  · refine Af.mul ⟨dGB P (fun i => X (lv P a) k i) v, dGB P (fun i => X (lv P b) k i - X (sf P 0 0 0 0) k i) v, fun t => ?_⟩ (X_af P a b m v)
     beta_reduce
     rw [X_fun]
     exact (dGB_sf P _ _ _ _ _ v).trans (dGB_lin P _ _ t v)
@@ -275,10 +275,11 @@ theorem elim1 {p q r : K} (hp : p ≠ 0) (hq : q ≠ 0) (hr : r ≠ 0) {R0 R2 g3
     (h2 : R2 + (g3 * c0 + g4 * c1 + g5 * c2 + g6 * c3) = 0)
     (h3 : T3 + (a0 - -(p⁻¹^2*r^2)*c2) = 0) (h4 : T4 + (a1 - p⁻¹*q*c3) = 0) (h5 : T5 + (a2 - -(r⁻¹*p)*c0) = 0) (h6 : T6 + (a3 - q⁻¹*r*c1) = 0) :
     p * R0 - r * R2 + p*p⁻¹^2*r^2 * g3 * T5 - q * g4 * T6 + r⁻¹*p^2 * g5 * T3 - p*q⁻¹*r * g6 * T4 = 0 := by
-  rw [eq_neg_of_add_eq_zero_left h0, eq_neg_of_add_eq_zero_left h2, eq_neg_of_add_eq_zero_left h3, eq_neg_of_add_eq_zero_left h4,
-    eq_neg_of_add_eq_zero_left h5, eq_neg_of_add_eq_zero_left h6]
-  field_simp
-  ring
+  have hP := mul_inv_cancel₀ hp
+  have hQ := mul_inv_cancel₀ hq
+  have hR := mul_inv_cancel₀ hr
+  linear_combination p * h0 - r * h2 + p*p⁻¹^2*r^2 * g3 * h5 - q * g4 * h6 + r⁻¹*p^2 * g5 * h3 - p*q⁻¹*r * g6 * h4
+    - (r * c0 * g3 + r * c2 * g5) * ((p*p⁻¹ + 1) * (r*r⁻¹) * hP + hR) - q * a3 * g4 * hP - r * c1 * g4 * hQ - r * c3 * g6 * ((q*q⁻¹) * hP + hQ)
 
 /-- 計算（中）：C₂ では E が消える -/
 theorem elim2 {p q r : K} (hp : p ≠ 0) (hq : q ≠ 0) (hr : r ≠ 0) {R1 R2 g3 g4 g5 g6 T3 T4 T5 T6 b0 b1 b2 b3 c0 c1 c2 c3 : K}
@@ -286,10 +287,12 @@ theorem elim2 {p q r : K} (hp : p ≠ 0) (hq : q ≠ 0) (hr : r ≠ 0) {R1 R2 g3
     (h2 : R2 + (g3 * c0 + g4 * c1 + g5 * c2 + g6 * c3) = 0)
     (h3 : T3 + (b0 - p⁻¹*r*c3) = 0) (h4 : T4 + (b1 - p⁻¹^2*q^2*c2) = 0) (h5 : T5 + (b2 - -(q⁻¹*p)*c1) = 0) (h6 : T6 + (b3 - -(r⁻¹*q)*c0) = 0) :
     p * R1 + q * R2 - r * g3 * T6 - p⁻¹*q^2 * g4 * T5 + q⁻¹*p^2 * g5 * T4 + r⁻¹*q*p * g6 * T3 = 0 := by
-  rw [eq_neg_of_add_eq_zero_left h1, eq_neg_of_add_eq_zero_left h2, eq_neg_of_add_eq_zero_left h3, eq_neg_of_add_eq_zero_left h4,
-    eq_neg_of_add_eq_zero_left h5, eq_neg_of_add_eq_zero_left h6]
-  field_simp
-  ring
+  have hP := mul_inv_cancel₀ hp
+  have hQ := mul_inv_cancel₀ hq
+  have hR := mul_inv_cancel₀ hr
+  linear_combination p * h1 + q * h2 - r * g3 * h6 - p⁻¹*q^2 * g4 * h5 + q⁻¹*p^2 * g5 * h4 + r⁻¹*q*p * g6 * h3
+    - r * b3 * g3 * hP + q * c0 * g3 * hR - p⁻¹*q^2 * b2 * g4 * hP + q * c1 * g4 * ((q*q⁻¹) * hP + hQ)
+    + q * c2 * g5 * ((p*p⁻¹ + 1) * (q*q⁻¹) * hP + hQ) + q * c3 * g6 * ((r*r⁻¹) * hP + hR)
 
 variable [CharZero K] [Algebra ℚ K]
 

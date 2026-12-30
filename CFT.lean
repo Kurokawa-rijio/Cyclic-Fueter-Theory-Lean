@@ -19,6 +19,7 @@ import CFT.Cartan.SecondStageCompatibility
 import CFT.Cartan.SecondStageConditions
 import CFT.Cartan.SecondStageDensity
 import CFT.Cartan.SecondStageEliminant
+import CFT.Cartan.SecondStageGeneric
 import CFT.Cartan.SecondStageHeadline
 import CFT.Cartan.SecondStageJet
 import CFT.Cartan.SecondStageJetFrame
@@ -371,6 +372,7 @@ import CFT.Quantum.CapQuantumStates
 import CFT.Quantum.CapStressHeadline
 import CFT.Quantum.CapStressLocal
 import CFT.Quantum.CapTestField
+import CFT.Quantum.CartesianCurvature
 import CFT.Quantum.CasimirAbel
 import CFT.Quantum.ClaimAssemblyXV5To9
 import CFT.Quantum.ClassicalOrbits

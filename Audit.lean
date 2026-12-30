@@ -21,6 +21,7 @@ import CFT.Cartan.SecondStageCompatibility
 import CFT.Cartan.SecondStageConditions
 import CFT.Cartan.SecondStageDensity
 import CFT.Cartan.SecondStageEliminant
+import CFT.Cartan.SecondStageGeneric
 import CFT.Cartan.SecondStageHeadline
 import CFT.Cartan.SecondStageJet
 import CFT.Cartan.SecondStageJetFrame
@@ -374,6 +375,7 @@ import CFT.Quantum.CapQuantumStates
 import CFT.Quantum.CapStressHeadline
 import CFT.Quantum.CapStressLocal
 import CFT.Quantum.CapTestField
+import CFT.Quantum.CartesianCurvature
 import CFT.Quantum.CasimirAbel
 import CFT.Quantum.ClaimAssemblyXV5To9
 import CFT.Quantum.ClassicalOrbits
@@ -1745,6 +1747,54 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Cartan.Jet.Cc1_zero
 #print axioms CFT.Cartan.Jet.Cc2_zero
 #print axioms CFT.Cartan.Jet.eliminant_zero
+#print axioms CFT.Cartan.Jet.T02_map
+#print axioms CFT.Cartan.Jet.T12_map
+#print axioms CFT.Cartan.Jet.Cc1_map
+#print axioms CFT.Cartan.Jet.Cc2_map
+#print axioms CFT.Cartan.Jet.sf_map
+#print axioms CFT.Cartan.Jet.Lm_map
+#print axioms CFT.Cartan.Jet.M0_map
+#print axioms CFT.Cartan.Jet.M1_map
+#print axioms CFT.Cartan.Jet.M2_map
+#print axioms CFT.Cartan.Jet.M3_map
+#print axioms CFT.Cartan.Jet.Dd_map
+#print axioms CFT.Cartan.Jet.gs_map
+#print axioms CFT.Cartan.Jet.FF_map
+#print axioms CFT.Cartan.Jet.BB_map
+#print axioms CFT.Cartan.Jet.eliminant_star
+#print axioms CFT.Cartan.Jet.pt_cast
+#print axioms CFT.Cartan.Jet.star_real
+#print axioms CFT.Cartan.Jet.UP_eval
+#print axioms CFT.Cartan.Jet.D_eval
+#print axioms CFT.Cartan.Jet.F_eval
+#print axioms CFT.Cartan.Jet.B_eval
+#print axioms CFT.Cartan.Jet.RP.poly
+#print axioms CFT.Cartan.Jet.RP.const
+#print axioms CFT.Cartan.Jet.RP.add
+#print axioms CFT.Cartan.Jet.RP.mul
+#print axioms CFT.Cartan.Jet.RP.sub
+#print axioms CFT.Cartan.Jet.RP.inv
+#print axioms CFT.Cartan.Jet.RP.finite
+#print axioms CFT.Cartan.Jet.RP.mv
+#print axioms CFT.Cartan.Jet.vec_RP
+#print axioms CFT.Cartan.Jet.kp_pos
+#print axioms CFT.Cartan.Jet.BjX_shift
+#print axioms CFT.Cartan.Jet.zl_0
+#print axioms CFT.Cartan.Jet.zl_1
+#print axioms CFT.Cartan.Jet.sR_B
+#print axioms CFT.Cartan.Jet.cv_end
+#print axioms CFT.Cartan.Jet.cv_B
+#print axioms CFT.Cartan.Jet.zl_RP
+#print axioms CFT.Cartan.Jet.cv_RP
+#print axioms CFT.Cartan.Jet.vec_cont
+#print axioms CFT.Cartan.Jet.ev_cont
+#print axioms CFT.Cartan.Jet.D_cont
+#print axioms CFT.Cartan.Jet.F_cont
+#print axioms CFT.Cartan.Jet.B_cont
+#print axioms CFT.Cartan.Jet.Dist_open
+#print axioms CFT.Cartan.Jet.GenU_open
+#print axioms CFT.Cartan.Jet.bad_dense
+#print axioms CFT.Cartan.Jet.ii5_generic
 #print axioms CFT.Cartan.Jet.X_map
 #print axioms CFT.Cartan.Jet.DX_map
 #print axioms CFT.Cartan.Jet.GB_map
@@ -7203,6 +7253,30 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.CapGeg.coeff_sol
 #print axioms CFT.CapGeg.mode_test
 #print axioms CFT.CapGeg.x11w_headline
+#print axioms CFT.MonopoleCartesian.Gr.pd
+#print axioms CFT.MonopoleCartesian.Gr.congr
+#print axioms CFT.MonopoleCartesian.Gr.const
+#print axioms CFT.MonopoleCartesian.Gr.add
+#print axioms CFT.MonopoleCartesian.Gr.neg
+#print axioms CFT.MonopoleCartesian.Gr.mul
+#print axioms CFT.MonopoleCartesian.rh_nonneg
+#print axioms CFT.MonopoleCartesian.Gr.coord
+#print axioms CFT.MonopoleCartesian.Gr.rh
+#print axioms CFT.MonopoleCartesian.Gr.rad
+#print axioms CFT.MonopoleCartesian.s4
+#print axioms CFT.MonopoleCartesian.ginv_gM
+#print axioms CFT.MonopoleCartesian.gr_tt
+#print axioms CFT.MonopoleCartesian.gr_xx
+#print axioms CFT.MonopoleCartesian.gr_x
+#print axioms CFT.MonopoleCartesian.gr_ij
+#print axioms CFT.MonopoleCartesian.gr_0j
+#print axioms CFT.MonopoleCartesian.gr_i0
+#print axioms CFT.MonopoleCartesian.contr
+#print axioms CFT.MonopoleCartesian.dl_comm
+#print axioms CFT.MonopoleCartesian.chr_gM
+#print axioms CFT.MonopoleCartesian.d_chT
+#print axioms CFT.MonopoleCartesian.ric_table
+#print axioms CFT.MonopoleCartesian.ric_gM
 #print axioms CFT.CasimirAbel.cube_choose
 #print axioms CFT.CasimirAbel.hasSum_cube
 #print axioms CFT.CasimirAbel.sum_cosh
