@@ -937,6 +937,7 @@ import CFT.Quantum.V2LevelsAssembly
 import CFT.Quantum.VII4Headline
 import CFT.Quantum.VectorMode
 import CFT.Quantum.VectorStressCap
+import CFT.Quantum.Virasoro
 import CFT.Quantum.WDWAffineVariable
 import CFT.Quantum.WDWBoundaryConditions
 import CFT.Quantum.WDWBranchCombination
@@ -15214,6 +15215,23 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.VectorStressCap.sub_int
 #print axioms CFT.VectorStressCap.reg_lim
 #print axioms CFT.VectorStressCap.vector_energy
+#print axioms CFT.Vir.No_symm
+#print axioms CFT.Vir.prod_eq
+#print axioms CFT.Vir.No_supp
+#print axioms CFT.Vir.No_supp_smul
+#print axioms CFT.Vir.L_apply
+#print axioms CFT.Vir.triple
+#print axioms CFT.Vir.No_comm
+#print axioms CFT.Vir.L_a
+#print axioms CFT.Vir.D_symm
+#print axioms CFT.Vir.D_eq
+#print axioms CFT.Vir.L_prod
+#print axioms CFT.Vir.L_No_le
+#print axioms CFT.Vir.L_No
+#print axioms CFT.Vir.rs
+#print axioms CFT.Vir.D_supp
+#print axioms CFT.Vir.D_sum
+#print axioms CFT.Vir.virasoro
 #print axioms CFT.WDWAffine.log_integral_subst
 #print axioms CFT.WDWAffine.log_integral_subst_complex
 #print axioms CFT.WDWAffine.weighted_inner_subst

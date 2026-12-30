@@ -934,6 +934,7 @@ import CFT.Quantum.V2LevelsAssembly
 import CFT.Quantum.VII4Headline
 import CFT.Quantum.VectorMode
 import CFT.Quantum.VectorStressCap
+import CFT.Quantum.Virasoro
 import CFT.Quantum.WDWAffineVariable
 import CFT.Quantum.WDWBoundaryConditions
 import CFT.Quantum.WDWBranchCombination
