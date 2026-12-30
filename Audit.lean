@@ -358,6 +358,7 @@ import CFT.Quantum.CDClosureSummary
 import CFT.Quantum.CDSectorPotential
 import CFT.Quantum.CanonicalAction
 import CFT.Quantum.CanonicalFormalism
+import CFT.Quantum.CanonicalModes
 import CFT.Quantum.CapArealRadiusExpansionAssembly
 import CFT.Quantum.CapDiracPartnerAssembly
 import CFT.Quantum.CapGegenbauer
@@ -821,6 +822,7 @@ import CFT.Quantum.QG8YMEnergy
 import CFT.Quantum.QG9TensorMixing
 import CFT.Quantum.QuantizationPhaseU2
 import CFT.Quantum.QuantizationUnitsStage2
+import CFT.Quantum.QuantumPotential
 import CFT.Quantum.QuantumSphericalWDW
 import CFT.Quantum.QuantumStressBackreaction
 import CFT.Quantum.QuantumStressBackreactionAssembly
@@ -937,6 +939,7 @@ import CFT.Quantum.TwistZeroModesGlobal
 import CFT.Quantum.TwoBetaIdentity
 import CFT.Quantum.TwoQuantumNumbers
 import CFT.Quantum.TwoQuantumNumbersFull
+import CFT.Quantum.TwoSided
 import CFT.Quantum.UniformActionWdw
 import CFT.Quantum.UniformEinsteinYangMills
 import CFT.Quantum.UniformFactorization
@@ -6962,6 +6965,23 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Mini.dH_db
 #print axioms CFT.Mini.euler_iff_canonical
 #print axioms CFT.Mini.lagrangian_iff_canonical
+#print axioms CFT.CanM.lc_comm
+#print axioms CFT.CanM.smul_two
+#print axioms CFT.CanM.sig
+#print axioms CFT.CanM.jk_can
+#print axioms CFT.CanM.jj_can
+#print axioms CFT.CanM.kk_can
+#print axioms CFT.CanM.jw_can
+#print axioms CFT.CanM.kw_can
+#print axioms CFT.CanM.ww_can
+#print axioms CFT.CanM.opposite
+#print axioms CFT.CanM.split
+#print axioms CFT.CanM.mode_quad
+#print axioms CFT.CanM.mode_lin
+#print axioms CFT.CanM.lc_U
+#print axioms CFT.CanM.charge_j
+#print axioms CFT.CanM.charge_k
+#print axioms CFT.CanM.charge_w
 #print axioms CFT.CapExpansion.cap_areal_radius_expansion_ratios
 #print axioms CFT.CapExpansion.xi3_marginally_trapped_front_before_collapse
 #print axioms CFT.CapDiracPartner.cot_deriv
@@ -13384,6 +13404,64 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.QZ.matching_scale
 #print axioms CFT.QZ.deltaS_two_betas
 #print axioms CFT.QZ.deltaS_if_equal
+#print axioms CFT.QPot.bb_eq
+#print axioms CFT.QPot.bb_re
+#print axioms CFT.QPot.bb_norm
+#print axioms CFT.QPot.bb_cont
+#print axioms CFT.QPot.one_sub_norm
+#print axioms CFT.QPot.one_sub_ne
+#print axioms CFT.QPot.qq_mul
+#print axioms CFT.QPot.qq_norm
+#print axioms CFT.QPot.qq_cont
+#print axioms CFT.QPot.aa_cont
+#print axioms CFT.QPot.aa_norm
+#print axioms CFT.QPot.adm_const
+#print axioms CFT.QPot.expc
+#print axioms CFT.QPot.Adm.bdd
+#print axioms CFT.QPot.Adm.bmul
+#print axioms CFT.QPot.ker_cont
+#print axioms CFT.QPot.ker_norm
+#print axioms CFT.QPot.J_int
+#print axioms CFT.QPot.or_d
+#print axioms CFT.QPot.J_rho
+#print axioms CFT.QPot.J_X
+#print axioms CFT.QPot.tt_cont
+#print axioms CFT.QPot.tt_norm
+#print axioms CFT.QPot.Adm.amul
+#print axioms CFT.QPot.Adm.tmul
+#print axioms CFT.QPot.rel_a
+#print axioms CFT.QPot.rel_t
+#print axioms CFT.QPot.re_d
+#print axioms CFT.QPot.JR_rho
+#print axioms CFT.QPot.JR_X
+#print axioms CFT.QPot.relR_a
+#print axioms CFT.QPot.relR_t
+#print axioms CFT.QPot.adm0
+#print axioms CFT.QPot.adm1
+#print axioms CFT.QPot.admt
+#print axioms CFT.QPot.admtt
+#print axioms CFT.QPot.Uv_rho
+#print axioms CFT.QPot.Uv_X
+#print axioms CFT.QPot.Ur_X
+#print axioms CFT.QPot.Q0_d
+#print axioms CFT.QPot.Q0_dd
+#print axioms CFT.QPot.Q2_d
+#print axioms CFT.QPot.Uv_phi
+#print axioms CFT.QPot.Uv_phi2
+#print axioms CFT.QPot.quantum_weight
+#print axioms CFT.QPot.K_ne
+#print axioms CFT.QPot.aa00
+#print axioms CFT.QPot.J00_const
+#print axioms CFT.QPot.inv_sqrt_d
+#print axioms CFT.QPot.J00_b
+#print axioms CFT.QPot.qq_lim
+#print axioms CFT.QPot.J_lim
+#print axioms CFT.QPot.tt_lim
+#print axioms CFT.QPot.tt_le_one
+#print axioms CFT.QPot.J00_zero
+#print axioms CFT.QPot.classical_value
+#print axioms CFT.QPot.classical_limit
+#print axioms CFT.QPot.quantum_potential_headline
 #print axioms CFT.QS.qs_kuchar_Lambda
 #print axioms CFT.QS.qs_kuchar_cross
 #print axioms CFT.QS.qs_neck_F
@@ -15378,6 +15456,67 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.TwoN.principal_shift_minusOne
 #print axioms CFT.TwoN.delta_both
 #print axioms CFT.TwoN.static_third_deriv
+#print axioms CFT.TwoS.Nd_X
+#print axioms CFT.TwoS.Nd_C
+#print axioms CFT.TwoS.Nd_yy
+#print axioms CFT.TwoS.Nd_E
+#print axioms CFT.TwoS.mN_mono
+#print axioms CFT.TwoS.mN_mul
+#print axioms CFT.TwoS.sg_Nd
+#print axioms CFT.TwoS.La_Nd
+#print axioms CFT.TwoS.vo_Nd
+#print axioms CFT.TwoS.bl_single
+#print axioms CFT.TwoS.bl0_single
+#print axioms CFT.TwoS.ext2
+#print axioms CFT.TwoS.fin2
+#print axioms CFT.TwoS.JL_s
+#print axioms CFT.TwoS.JRt_s
+#print axioms CFT.TwoS.JL_comm
+#print axioms CFT.TwoS.JRt_comm
+#print axioms CFT.TwoS.JL_JR
+#print axioms CFT.TwoS.mo_fin
+#print axioms CFT.TwoS.JL_fin
+#print axioms CFT.TwoS.JRt_fin
+#print axioms CFT.TwoS.delta
+#print axioms CFT.TwoS.gravL
+#print axioms CFT.TwoS.gravR
+#print axioms CFT.TwoS.W2_s
+#print axioms CFT.TwoS.mo_vo
+#print axioms CFT.TwoS.JL_W
+#print axioms CFT.TwoS.JR_W
+#print axioms CFT.TwoS.vertL
+#print axioms CFT.TwoS.vertR
+#print axioms CFT.TwoS.L0_a
+#print axioms CFT.TwoS.T0_eq
+#print axioms CFT.TwoS.T0_bp
+#print axioms CFT.TwoS.T0_bm
+#print axioms CFT.TwoS.T0_w
+#print axioms CFT.TwoS.j_eq
+#print axioms CFT.TwoS.k_eq
+#print axioms CFT.TwoS.T0_j
+#print axioms CFT.TwoS.T0_k
+#print axioms CFT.TwoS.L0_vac
+#print axioms CFT.TwoS.T0_vac
+#print axioms CFT.TwoS.G2_s
+#print axioms CFT.TwoS.G2_W
+#print axioms CFT.TwoS.XL_s
+#print axioms CFT.TwoS.XR_s
+#print axioms CFT.TwoS.mo_neg
+#print axioms CFT.TwoS.XL_eq
+#print axioms CFT.TwoS.XR_eq
+#print axioms CFT.TwoS.mo_X0
+#print axioms CFT.TwoS.XL0_JL
+#print axioms CFT.TwoS.XR0_JR
+#print axioms CFT.TwoS.XL_JR
+#print axioms CFT.TwoS.XR_JL
+#print axioms CFT.TwoS.TL_XL
+#print axioms CFT.TwoS.TR_XR
+#print axioms CFT.TwoS.mo_one
+#print axioms CFT.TwoS.mo_zero
+#print axioms CFT.TwoS.T0_diff
+#print axioms CFT.TwoS.W2_ne
+#print axioms CFT.TwoS.two_sided_model
+#print axioms CFT.TwoS.two_sided_closure
 #print axioms CFT.UniformEYM.ymFsq_uniform
 #print axioms CFT.UniformEYM.dens_eq
 #print axioms CFT.UniformEYM.sphere_volume
