@@ -401,8 +401,8 @@ theorem infinitesimal_not_enough {hb : ℝ} (h0 : hb ≠ 0) : ∃ k D : L2R →�
       filter_upwards [Lp.coeFn_sub v y, hv, hy] with u a1 a2 a3
       rw [a1, Pi.sub_apply, a2, a3, kap_leib hg]
       ring)
-    have p1 : genP TK 1 ⟨f, genP_mem G1⟩ = y := (genP_eq _ G1).trans (one_smul _ _)
-    have p2 : genP tr (-(Complex.I * hb)) ⟨f, genP_mem G2⟩ = -(Complex.I * hb) • z := genP_eq _ G2
+    have p1 : genP TK 1 ⟨f, genP_mem G1⟩ = y := (genP_eq' G1 _).trans (one_smul _ _)
+    have p2 : genP tr (-(Complex.I * hb)) ⟨f, genP_mem G2⟩ = -(Complex.I * hb) • z := genP_eq' G2 _
     have mz : -(Complex.I * hb) • z ∈ (genP TK 1).domain := (genP TK 1).domain.smul_mem _ (genP_mem G3)
     have my : y ∈ (genP tr (-(Complex.I * hb))).domain := genP_mem G4
     refine ⟨genP_mem G1, genP_mem G2, p2 ▸ mz, p1 ▸ my, ?_, ?_, ?_⟩
@@ -412,10 +412,10 @@ theorem infinitesimal_not_enough {hb : ℝ} (h0 : hb ≠ 0) : ∃ k D : L2R →�
       exact D0.smul_mem _ ⟨_, cd, hz⟩
     · have q1 : ∀ w (hw : w = y) (m : w ∈ (genP tr (-(Complex.I * hb))).domain), genP tr (-(Complex.I * hb)) ⟨w, m⟩ = -(Complex.I * hb) • (v - y) := by
         rintro w rfl m
-        exact genP_eq _ G4
+        exact genP_eq' G4 _
       have q2 : ∀ w (hw : w = -(Complex.I * hb) • z) (m : w ∈ (genP TK 1).domain), genP TK 1 ⟨w, m⟩ = -(Complex.I * hb) • v := by
         rintro w rfl m
-        exact (genP_eq _ (G3.smul _)).trans (one_smul _ _)
+        exact (genP_eq' (G3.smul _) _).trans (one_smul _ _)
       rw [q1 _ p1, q2 _ p2, p1, smul_sub, sub_sub_cancel_left, neg_smul, neg_neg]
   · rintro ⟨R, h1, h2⟩
     refine not_intComm ?_

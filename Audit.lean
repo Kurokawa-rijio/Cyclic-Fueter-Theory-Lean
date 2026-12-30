@@ -14479,6 +14479,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PhysInner.iso_of_gen
 #print axioms CFT.PhysInner.group_of_two
 #print axioms CFT.PhysInner.stone_V
+#print axioms CFT.PhysInner.genP_eq'
 #print axioms CFT.PhysInner.gen_ker_zero
 #print axioms CFT.PhysInner.genT_sa
 #print axioms CFT.PhysInner.genV_sa

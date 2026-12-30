@@ -20,6 +20,10 @@ namespace CFT.PhysInner
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
 
+/-- `genP_eq` の、元と所属を分けて書いた形 -/
+theorem genP_eq' {W : ℝ → H →L[ℂ] H} {c : ℂ} {x y : H} (h : Gen W x y) (m : x ∈ (genP W c).domain) : genP W c ⟨x, m⟩ = c • y :=
+  genP_eq (c := c) ⟨x, m⟩ h
+
 /-! ### 生成子の自己共役性（交換関係を使わない） -/
 
 /-- 補題（中）：T(t) → 0 なら生成子の核は 0 -/
@@ -34,7 +38,7 @@ theorem genT_sa [CompleteSpace H] {T : ℝ → H →L[ℂ] H} (hT : Cs T) (sy : 
   have r : ∀ z, ∃ x : (genP T 1).domain, genP T 1 x + (1 : ℂ) • (x : H) = z := fun z => by
     obtain ⟨x, y, h, e⟩ := gen_range hT z
     refine ⟨⟨x, genP_mem h⟩, ?_⟩
-    rw [genP_eq _ h, one_smul, one_smul]
+    rw [genP_eq' h, one_smul, one_smul]
     exact e
   refine sa_of_range (gen_dense hT 1) (fun x y => ?_) 1 r (by rw [map_one]; exact r)
   obtain ⟨a, ha, ea⟩ := genP_spec x
@@ -51,7 +55,7 @@ theorem genV_sa [CompleteSpace H] {V : ℝ → H →L[ℂ] H} (hV : Ug V) {hb : 
     ring
   · obtain ⟨x, y, h, e⟩ := gen_range (ug_cs hV) ((-(Complex.I * hb))⁻¹ • z)
     refine ⟨⟨x, genP_mem h⟩, ?_⟩
-    rw [genP_eq _ h]
+    rw [genP_eq' h]
     show -(Complex.I * hb) • y + -(Complex.I * hb) • x = z
     rw [← smul_add, e, smul_smul, mul_inv_cancel₀ (neg_ne_zero.mpr c0), one_smul]
   · obtain ⟨x, y, h, e⟩ := gen_range (ug_cs (ug_neg hV)) ((Complex.I * hb)⁻¹ • z)
@@ -59,7 +63,7 @@ theorem genV_sa [CompleteSpace H] {V : ℝ → H →L[ℂ] H} (hV : Ug V) {hb : 
       have k := ug_gen_neg (ug_neg hV) h
       simpa only [neg_neg] using k
     refine ⟨⟨x, genP_mem h'⟩, ?_⟩
-    rw [genP_eq _ h', map_neg, map_mul, Complex.conj_I, Complex.conj_ofReal, neg_mul, neg_neg]
+    rw [genP_eq' h', map_neg, map_mul, Complex.conj_I, Complex.conj_ofReal, neg_mul, neg_neg]
     show -(Complex.I * hb) • (-y) + (Complex.I * hb) • x = z
     rw [neg_smul_neg, ← smul_add, e, smul_smul, mul_inv_cancel₀ c0, one_smul]
 
@@ -83,7 +87,7 @@ def OpIrred (k D : H →ₗ.[ℂ] H) : Prop := ∀ B : H →L[ℂ] H, CommOp B k
 theorem genP_iff {W : ℝ → H →L[ℂ] H} {c : ℂ} (hc : c ≠ 0) {x y : H} : Gen W x y ↔ ∃ m : x ∈ (genP W c).domain, genP W c ⟨x, m⟩ = c • y := by
   constructor
   · intro h
-    exact ⟨genP_mem h, genP_eq _ h⟩
+    exact ⟨genP_mem h, genP_eq' h _⟩
   · rintro ⟨m, h⟩
     obtain ⟨y', g, e⟩ := genP_spec ⟨x, m⟩
     have q : y' = y := by
@@ -153,7 +157,7 @@ theorem opComm_iff {hb : ℝ} (h0 : hb ≠ 0) {T V : ℝ → H →L[ℂ] H} (hT 
   · intro h x y g
     obtain ⟨m, e⟩ := h _ (resL_isRes hT) ⟨x, genP_mem g⟩
     refine (genP_iff c0).2 ⟨m, ?_⟩
-    rw [genP_eq _ g, ContinuousLinearMap.map_smul, sub_eq_iff_eq_add] at e
+    rw [genP_eq' g, ContinuousLinearMap.map_smul, sub_eq_iff_eq_add] at e
     rw [e, smul_add, add_comm]
   · intro h R hR x
     have eR := res_unique hT hR (resL_isRes hT)
@@ -203,7 +207,7 @@ theorem commOp_gen {W : ℝ → H →L[ℂ] H} {c : ℂ} (hc : c ≠ 0) {B : H �
   · intro h x y g
     obtain ⟨m, e⟩ := h ⟨x, genP_mem g⟩
     refine (genP_iff hc).2 ⟨m, ?_⟩
-    rw [e, genP_eq _ g, ContinuousLinearMap.map_smul]
+    rw [e, genP_eq' g, ContinuousLinearMap.map_smul]
   · intro h x
     obtain ⟨y, g, e⟩ := genP_spec x
     obtain ⟨m, q⟩ := (genP_iff hc).1 (h _ _ g)
@@ -328,7 +332,8 @@ theorem S_ker (x : (khat S).domain) (h : khat S x = 0) : x = 0 := Subtype.ext (k
 
 theorem vi6_stone_nonempty : hyp% vi6_stone :=
   ⟨⟨L2R, inferInstance, inferInstance, inferInstance, khat S, dhat S 1, khat_sa S, dhat_sa S one_ne_zero, S_pos, S_ker, 1, one_ne_zero, trivial⟩,
-    ⟨L2R, inferInstance, inferInstance, inferInstance, khat S, dhat S 1, khat_sa S, dhat_sa S one_ne_zero, S_pos, S_ker, 1, one_ne_zero, S, S, rfl, rfl, rfl, rfl, trivial⟩⟩
+    ⟨L2R, inferInstance, inferInstance, inferInstance, khat S, dhat S 1, khat_sa S, dhat_sa S one_ne_zero, S_pos, S_ker, 1, one_ne_zero, S, S, rfl, rfl, rfl, rfl, 0, le_rfl, trivial⟩,
+    ⟨L2R, inferInstance, inferInstance, inferInstance, khat S, dhat S 1, khat_sa S, dhat_sa S one_ne_zero, S_pos, S_ker, 1, one_ne_zero, S, S, rfl, rfl, rfl, rfl, 0, trivial⟩⟩
 
 theorem irred_iff_nonempty : hyp% irred_iff := ⟨L2R, inferInstance, inferInstance, inferInstance, S, 1, one_ne_zero, trivial⟩
 
