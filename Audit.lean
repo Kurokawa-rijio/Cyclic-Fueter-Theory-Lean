@@ -334,6 +334,7 @@ import CFT.Junction.RealFunctionJunction
 import CFT.Junction.RootJunctionJump
 import CFT.Junction.SmallSecondOrder
 import CFT.Junction.SmoothJunctionLinear
+import CFT.Junction.SmoothJunctionStart
 import CFT.Junction.SphericalJunction
 import CFT.Quantum.AdiabaticMode
 import CFT.Quantum.AffineDilation
@@ -6749,6 +6750,41 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SmoothJunction.linY_of_b_zero
 #print axioms CFT.SmoothJunction.linY_pos_of_b_zero
 #print axioms CFT.SmoothJunction.shoot
+#print axioms CFT.SmoothJunction.st_nonneg
+#print axioms CFT.SmoothJunction.st_le
+#print axioms CFT.SmoothJunction.st_zero
+#print axioms CFT.SmoothJunction.st_one
+#print axioms CFT.SmoothJunction.st_continuous
+#print axioms CFT.SmoothJunction.st_contDiff
+#print axioms CFT.SmoothJunction.glue_mono
+#print axioms CFT.SmoothJunction.st_mono
+#print axioms CFT.SmoothJunction.om_hasDeriv
+#print axioms CFT.SmoothJunction.om_continuous
+#print axioms CFT.SmoothJunction.om_contDiff
+#print axioms CFT.SmoothJunction.om_zero
+#print axioms CFT.SmoothJunction.om_nonneg
+#print axioms CFT.SmoothJunction.om_le
+#print axioms CFT.SmoothJunction.LB.add
+#print axioms CFT.SmoothJunction.LB.mul
+#print axioms CFT.SmoothJunction.LB.const
+#print axioms CFT.SmoothJunction.LB.fst
+#print axioms CFT.SmoothJunction.LB.snd
+#print axioms CFT.SmoothJunction.rr_ge
+#print axioms CFT.SmoothJunction.rr_le
+#print axioms CFT.SmoothJunction.rr_eq
+#print axioms CFT.SmoothJunction.LB.inv
+#print axioms CFT.SmoothJunction.aa_nonneg
+#print axioms CFT.SmoothJunction.aa_le
+#print axioms CFT.SmoothJunction.aa_eq
+#print axioms CFT.SmoothJunction.om_sq_le
+#print axioms CFT.SmoothJunction.N0_LB
+#print axioms CFT.SmoothJunction.NN_LB
+#print axioms CFT.SmoothJunction.N0_lower
+#print axioms CFT.SmoothJunction.NN_continuous
+#print axioms CFT.SmoothJunction.rhs_eq
+#print axioms CFT.SmoothJunction.exists_start
+#print axioms CFT.SmoothJunction.start_smooth
+#print axioms CFT.SmoothJunction.start_constr
 #print axioms CFT.Junction.classify_null
 #print axioms CFT.Junction.weak_second_derivative
 #print axioms CFT.Junction.shell_density
