@@ -15510,6 +15510,17 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.TwoS.sg_Nd
 #print axioms CFT.TwoS.La_Nd
 #print axioms CFT.TwoS.vo_Nd
+#print axioms CFT.TwoS.tm_tp
+#print axioms CFT.TwoS.tp_addl
+#print axioms CFT.TwoS.tp_addr
+#print axioms CFT.TwoS.tp_smull
+#print axioms CFT.TwoS.tp_smulr
+#print axioms CFT.TwoS.tp_zerol
+#print axioms CFT.TwoS.tp_zeror
+#print axioms CFT.TwoS.tp_subl
+#print axioms CFT.TwoS.tp_subr
+#print axioms CFT.TwoS.tp_negr
+#print axioms CFT.TwoS.tp_ind
 #print axioms CFT.TwoS.bl_single
 #print axioms CFT.TwoS.bl0_single
 #print axioms CFT.TwoS.ext2

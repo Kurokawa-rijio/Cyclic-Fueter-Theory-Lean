@@ -248,8 +248,9 @@ theorem rel_a (c v ρ : ℝ) {X : ℝ} (hX : 0 < X) {m : ℝ → ℂ} (h : Adm m
   have i1 := (J_int c v ρ hX (h.amul c v).bmul).const_mul (v : ℂ)
   have i2 := (J_int c v ρ hX h).const_mul (2 : ℂ)
   have i3 := (J_int c v ρ hX h.bmul).const_mul (((c : ℂ) - 24) / 12 * v)
+  have i23 : Integrable fun y => 2 * (m y * ker c v ρ X y) + ((c - 24) / 12 * v) * (bb y * m y * ker c v ρ X y) := i2.add i3
   unfold J
-  rw [integral_congr_ae (Eventually.of_forall e), integral_add i1 (i2.add i3), integral_add i2 i3, integral_mul_left,
+  rw [integral_congr_ae (Eventually.of_forall e), integral_add i1 i23, integral_add i2 i3, integral_mul_left,
     integral_mul_left, integral_mul_left]
 
 theorem rel_t (c v ρ : ℝ) {X : ℝ} (hX : 0 < X) {m : ℝ → ℂ} (h : Adm m) :
@@ -399,8 +400,8 @@ theorem quantum_weight (c hb l ρ φ : ℝ) {X : ℝ} (hX : 0 < X) :
   have e2 : (fun p => deriv (fun s => Uv c v l ρ X s) p) = fun φ =>
       (-(2 * φ) + φ ^ 3 / l ^ 2) * JR c v m1 ρ X + ρ * (6 * φ / l ^ 2 * JR c v (mt v) ρ X) :=
     funext fun p => (Uv_phi c v l ρ X p).deriv
-  have c1 : hb / (4 * Real.pi) = v / 2 := by rw [hv]; field_simp; ring
-  have c2 : (c - 24) * hb / (24 * Real.pi) = (c - 24) / 12 * v := by rw [hv]; field_simp; ring
+  have c1 : hb / (4 * Real.pi) = v / 2 := by rw [hv]; ring
+  have c2 : (c - 24) * hb / (24 * Real.pi) = (c - 24) / 12 * v := by rw [hv]; ring
   unfold EntropyPole.WeightEq Uq
   rw [← hv, c1, c2, e1.deriv_eq, e2, (Uv_rho c v l ρ φ hX).deriv, (Uv_X c v l ρ φ hX).deriv, (Ur_X c v l ρ φ hX).deriv,
     (Uv_phi2 c v l ρ X φ).deriv]
@@ -435,7 +436,7 @@ theorem aa00 (y : ℝ) : aa 0 0 y = 2 := by unfold aa; simp
 theorem J00_const (z : ℂ) (ρ : ℝ) {X : ℝ} (hX : 0 < X) :
     J 0 0 (fun _ => z) ρ X = z * cexp (2 * ρ) * K * (((√X)⁻¹ : ℝ) : ℂ) := by
   have hs := Real.sq_sqrt hX.le
-  have e : ∀ y : ℝ, z * ker 0 0 ρ X y = z * cexp (2 * ρ) * (fun y : ℝ => cexp (-bb y)) (√X * y) := fun y => by
+  have e : ∀ y : ℝ, z * ker 0 0 ρ X y = z * cexp (2 * ρ) * cexp (-bb (√X * y)) := fun y => by
     unfold ker
     rw [aa00]
     have : bb (√X * y) = bb y * X := by
@@ -443,11 +444,12 @@ theorem J00_const (z : ℂ) (ρ : ℝ) {X : ℝ} (hX : 0 < X) :
       have h : ((√X : ℝ) : ℂ) ^ 2 = (X : ℂ) := by exact_mod_cast hs
       push_cast
       linear_combination (1 + I) * (y : ℂ) ^ 2 * h
-    beta_reduce
     rw [this, sub_eq_add_neg, Complex.exp_add]
     ring
+  have hc : ∫ x : ℝ, cexp (-bb (√X * x)) = |(√X)⁻¹| • ∫ y : ℝ, cexp (-bb y) :=
+    Measure.integral_comp_mul_left (fun y : ℝ => cexp (-bb y)) (√X)
   unfold J
-  rw [integral_congr_ae (Eventually.of_forall e), integral_mul_left, Measure.integral_comp_mul_left,
+  rw [integral_congr_ae (Eventually.of_forall e), integral_mul_left, hc,
     abs_of_nonneg (inv_nonneg.mpr (Real.sqrt_nonneg X)), real_smul]
   unfold K
   ring
@@ -458,6 +460,7 @@ theorem inv_sqrt_d {X : ℝ} (hX : 0 < X) : HasDerivAt (fun x => (√x)⁻¹) (-
   refine ((Real.hasDerivAt_sqrt hX.ne').inv h0).congr_deriv ?_
   rw [hs]
   field_simp
+  ring
 
 theorem J00_b (z : ℂ) (ρ : ℝ) {X : ℝ} (hX : 0 < X) :
     J 0 0 (fun y => bb y * z) ρ X = z * cexp (2 * ρ) * K * (((√X)⁻¹ / (2 * X) : ℝ) : ℂ) := by
@@ -567,7 +570,9 @@ theorem classical_limit (c l ρ φ : ℝ) (hl : l ≠ 0) {X : ℝ} (hX : 0 < X) 
     · have := ((continuous_id.div_const (2 * Real.pi)).tendsto (0 : ℝ)).mono_left (nhdsWithin_le_nhds (s := Set.Ioi 0))
       simpa using this
     · filter_upwards [self_mem_nhdsWithin] with hb h
-      exact div_pos h (by positivity)
+      have h' : 0 < hb := h
+      show 0 < hb / (2 * Real.pi)
+      positivity
   exact lv.comp hv
 
 /-- まとめ：物質が W だけ（c = 1）のとき、α = −23ħ/(24π) で重みの式をみたし、ħ → 0 で古典の U に戻る U がある -/

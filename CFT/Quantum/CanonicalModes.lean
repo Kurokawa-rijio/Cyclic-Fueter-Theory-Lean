@@ -96,6 +96,7 @@ theorem jk_can (h : Can hb P d) {lam mu : ℂ} (hh : hb ≠ 0) (hl : lam * mu = 
       ring
     rw [this, hi, hs]
     field_simp
+    ring
   · simp only [if_neg h0]
     ring
 
@@ -144,6 +145,7 @@ theorem ww_can (h : Can hb P d) {nu : ℂ} (hh : hb ≠ 0) (hn : nu * nu = hb / 
       ring
     rw [this, hi, hs, h2_sq]
     field_simp
+    ring
   · simp only [if_neg h0]
     ring
 
@@ -198,8 +200,8 @@ theorem mode_quad {lam mu nu : ℂ} (hl : lam * mu = hb / Real.pi) (hn : nu * nu
   have e2 : (2 * Real.pi : ℂ) * (1 / 2 * (nu * nu)) = hb * (1 / 2) := by rw [hn]; field_simp; ring
   simp only [smul_mul_assoc, mul_smul_comm, smul_smul, smul_add]
   congr 1
-  · congr 1; linear_combination e1
-  · congr 1; linear_combination e2
+  · congr 1 <;> linear_combination e1
+  · congr 1 <;> linear_combination e2
 
 /-- 一次の部分の係数：e^{−iσnx} の微分は −iσn 倍なので、−(σ/2)(J′ + αK′) の 2π 倍は ħn(p j + q k) -/
 theorem mode_lin {lam mu al : ℂ} (hh : hb ≠ 0) {σ : ℤ} (hσ : σ = 1 ∨ σ = -1) (n : ℤ) (j k : Module.End ℂ V) :
@@ -207,18 +209,18 @@ theorem mode_lin {lam mu al : ℂ} (hh : hb ≠ 0) {σ : ℤ} (hσ : σ = 1 ∨ 
       = (hb * n) • ((Complex.I * Real.pi * lam / hb) • j + (-(Complex.I * Real.pi * al * mu / hb)) • k) := by
   have hs : (σ : ℂ) * σ = 1 := by rcases hσ with rfl | rfl <;> norm_num
   have e1 : (2 * Real.pi : ℂ) * (-(σ / 2) * (-(Complex.I * σ * n) * lam)) = hb * n * (Complex.I * Real.pi * lam / hb) := by
-    have : hb * n * (Complex.I * Real.pi * lam / hb) = n * (Complex.I * Real.pi * lam) := by field_simp
+    have : hb * n * (Complex.I * Real.pi * lam / hb) = n * (Complex.I * Real.pi * lam) := by field_simp; ring
     rw [this]
     linear_combination (Real.pi * Complex.I * n * lam) * hs
   have e2 : (2 * Real.pi : ℂ) * (-(σ / 2) * (al * (-(Complex.I * σ * n) * -mu)))
       = hb * n * -(Complex.I * Real.pi * al * mu / hb) := by
-    have : hb * n * -(Complex.I * Real.pi * al * mu / hb) = -(n * (Complex.I * Real.pi * al * mu)) := by field_simp
+    have : hb * n * -(Complex.I * Real.pi * al * mu / hb) = -(n * (Complex.I * Real.pi * al * mu)) := by field_simp; ring
     rw [this]
     linear_combination (-(Real.pi * Complex.I * n * al * mu)) * hs
   simp only [smul_smul, smul_add]
   congr 1
-  · congr 1; linear_combination e1
-  · congr 1; linear_combination e2
+  · congr 1 <;> linear_combination e1
+  · congr 1 <;> linear_combination e2
 
 /-! ### 相互作用との交換関係 -/
 
@@ -233,8 +235,8 @@ theorem lc_U (h : CU hb P d U e) (i j : Fin 3) (σ : ℤ) (s : ℂ) (n r : ℤ) 
     lc P d i j σ s n * U (-(σ * r)) = U (-(σ * r)) * lc P d i j σ s n
       + (-(Complex.I * hb * e i / (2 * Real.pi))) • U (-(σ * (r + n))) := by
   unfold lc
-  rw [add_mul, smul_mul_assoc, smul_mul_assoc, h.p, h.d, show -(σ * r) + -(σ * n) = -(σ * (r + n)) by ring, mul_add,
-    mul_smul_comm, mul_smul_comm]
+  rw [add_mul, smul_mul_assoc, smul_mul_assoc, h.p, h.d, show -(σ * r) + -(σ * n) = -(σ * (r + n)) by ring]
+  simp only [mul_add, mul_smul_comm, smul_add]
   module
 
 /-- [j_n, U] の係数は −iħe_1/(2πλ)。U の番号は e^{−iσrx} の係数を r とする -/

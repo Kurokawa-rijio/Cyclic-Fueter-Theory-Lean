@@ -25,7 +25,7 @@ noncomputable def Nd : Derivation ℂ R R := MvPolynomial.mkDerivation ℂ fun i
 
 theorem Nd_X (i : Fin 3 × ℕ) : Nd (MvPolynomial.X i) = (i.2 : ℂ) • MvPolynomial.X i := MvPolynomial.mkDerivation_X _ _ _
 
-theorem Nd_C (r : ℂ) : Nd (MvPolynomial.C r) = 0 := MvPolynomial.mkDerivation_C _ _
+theorem Nd_C (r : ℂ) : Nd (MvPolynomial.C r) = 0 := MvPolynomial.derivation_C _ _
 
 theorem Nd_yy (c : Fin 3 → ℂ) (n : ℕ) : Nd (yy c n) = (n : ℂ) • yy c n := by
   unfold yy
@@ -78,7 +78,7 @@ theorem mN_mono (d : ℕ) (r : R) : mN (Polynomial.monomial d r) = Polynomial.mo
 theorem mN_mul (n : ℕ) (r : R) (g : Polynomial R) : mN (g * Polynomial.monomial n r)
     = mN g * Polynomial.monomial n r + g * Polynomial.monomial n (Nd r + (n : ℂ) • r) := by
   induction g using Polynomial.induction_on' with
-  | h_add p q hp hq => rw [add_mul, map_add, hp, hq, map_add, add_mul, add_mul]; abel
+  | h_add p q hp hq => rw [add_mul, mN.map_add, mN.map_add, hp, hq]; ring
   | h_monomial d x =>
     rw [Polynomial.monomial_mul_monomial, mN_mono, mN_mono, Polynomial.monomial_mul_monomial,
       Polynomial.monomial_mul_monomial, ← map_add, Derivation.leibniz, smul_eq_mul, smul_eq_mul]
@@ -109,7 +109,8 @@ theorem sg_Nd (c : Fin 3 → ℂ) (f : R) : sg c (Nd f) = mN (sg c f) := by
       map_sub, mN_mul, mN_mul, Nd_C, zero_add, Nd_X, h0, add_zero]
     have h1 : ∀ (d : ℕ) (r : R), Polynomial.monomial d ((l.2 : ℂ) • r) = (l.2 : ℂ) • Polynomial.monomial d r :=
       fun d r => (Polynomial.smul_monomial _ _ _).symm
-    rw [h1, h1, ← smul_sub, mul_smul_comm, mul_smul_comm, mul_smul_comm, mul_sub, smul_sub]
+    rw [h1, h1]
+    simp only [Algebra.smul_def]
     ring
 
 theorem La_Nd (c : Fin 3 → ℂ) (s : ℤ) (g : Polynomial R) :
@@ -127,8 +128,35 @@ theorem vo_Nd (c' c : Fin 3 → ℂ) (s : ℤ) (f : R) : Nd (vo c' c s f) = vo c
 
 /-! ### 左右の作用素 -/
 
+/-- 左右のテンソル積（定義） -/
+def T2 : Type := R ⊗[ℂ] R
+
+noncomputable instance : AddCommGroup T2 := inferInstanceAs (AddCommGroup (R ⊗[ℂ] R))
+noncomputable instance : Module ℂ T2 := inferInstanceAs (Module ℂ (R ⊗[ℂ] R))
+
+/-- 純テンソル（定義） -/
+noncomputable def tp (f g : R) : T2 := f ⊗ₜ[ℂ] g
+
+@[inherit_doc] local infixl:100 " ⊠ " => tp
+
+/-- 作用素のテンソル積（定義） -/
+noncomputable def tm (F G : Module.End ℂ R) : Module.End ℂ T2 := TensorProduct.map F G
+
+theorem tm_tp (F G : Module.End ℂ R) (f g : R) : tm F G (f ⊠ g) = F f ⊠ G g := TensorProduct.map_tmul F G f g
+theorem tp_addl (f f' g : R) : (f + f') ⊠ g = f ⊠ g + f' ⊠ g := TensorProduct.add_tmul f f' g
+theorem tp_addr (f g g' : R) : f ⊠ (g + g') = f ⊠ g + f ⊠ g' := TensorProduct.tmul_add f g g'
+theorem tp_smull (r : ℂ) (f g : R) : (r • f) ⊠ g = r • (f ⊠ g) := (TensorProduct.smul_tmul' r f g).symm
+theorem tp_smulr (r : ℂ) (f g : R) : f ⊠ (r • g) = r • (f ⊠ g) := TensorProduct.tmul_smul r f g
+theorem tp_zerol (g : R) : (0 : R) ⊠ g = 0 := TensorProduct.zero_tmul R g
+theorem tp_zeror (f : R) : f ⊠ (0 : R) = 0 := TensorProduct.tmul_zero R f
+theorem tp_subl (f f' g : R) : (f - f') ⊠ g = f ⊠ g - f' ⊠ g := TensorProduct.sub_tmul f f' g
+theorem tp_subr (f g g' : R) : f ⊠ (g - g') = f ⊠ g - f ⊠ g' := TensorProduct.tmul_sub f g g'
+theorem tp_negr (f g : R) : f ⊠ (-g) = -(f ⊠ g) := TensorProduct.tmul_neg f g
+
+theorem tp_ind {C : T2 → Prop} (x : T2) (h0 : C 0) (h1 : ∀ f g, C (f ⊠ g)) (h2 : ∀ x y, C x → C y → C (x + y)) : C x :=
+  TensorProduct.induction_on (motive := C) x h0 h1 h2
+
 /-- 空間（略記） -/
-abbrev T2 := R ⊗[ℂ] R
 abbrev S2 := ℤ →₀ T2
 
 /-- t ごとの作用素を並べ、t を δ だけずらす（定義） -/
@@ -145,16 +173,15 @@ theorem bl0_single (F : ℤ → Module.End ℂ T2) (t : ℤ) (x : T2) :
     bl 0 F (Finsupp.single t x) = Finsupp.single t (F t x) := by rw [bl_single, add_zero]
 
 /-- 純テンソルで等しければ等しい -/
-theorem ext2 {F G : Module.End ℂ S2} (h : ∀ t f g, F (Finsupp.single t (f ⊗ₜ g)) = G (Finsupp.single t (f ⊗ₜ g))) :
+theorem ext2 {F G : Module.End ℂ S2} (h : ∀ t f g, F (Finsupp.single t (f ⊠ g)) = G (Finsupp.single t (f ⊠ g))) :
     F = G := by
   refine Finsupp.lhom_ext fun t x => ?_
-  induction x using TensorProduct.induction_on with
-  | zero => rw [Finsupp.single_zero, map_zero, map_zero]
-  | tmul f g => exact h t f g
-  | add x y hx hy => rw [Finsupp.single_add, map_add, map_add, hx, hy]
+  refine tp_ind x ?_ (h t) fun x y hx hy => ?_
+  · rw [Finsupp.single_zero, map_zero, map_zero]
+  · rw [Finsupp.single_add, map_add, map_add, hx, hy]
 
 theorem fin2 (F : ℤ → Module.End ℂ S2)
-    (hF : ∀ t f g, ∃ N : ℤ, ∀ l, N ≤ l → F l (Finsupp.single t (f ⊗ₜ g)) = 0) (v : S2) :
+    (hF : ∀ t f g, ∃ N : ℤ, ∀ l, N ≤ l → F l (Finsupp.single t (f ⊠ g)) = 0) (v : S2) :
     ∃ N : ℤ, ∀ l, N ≤ l → F l v = 0 := by
   have add : ∀ x y : S2, (∃ N : ℤ, ∀ l, N ≤ l → F l x = 0) → (∃ N : ℤ, ∀ l, N ≤ l → F l y = 0) →
       ∃ N : ℤ, ∀ l, N ≤ l → F l (x + y) = 0 := by
@@ -165,25 +192,24 @@ theorem fin2 (F : ℤ → Module.End ℂ S2)
   | h0 => exact ⟨0, fun l _ => map_zero _⟩
   | hadd f g hf hg => exact add _ _ hf hg
   | hsingle t x =>
-    induction x using TensorProduct.induction_on with
-    | zero => exact ⟨0, fun l _ => by rw [Finsupp.single_zero, map_zero]⟩
-    | tmul f g => exact hF t f g
-    | add x y hx hy => rw [Finsupp.single_add]; exact add _ _ hx hy
+    refine tp_ind x ⟨0, fun l _ => by rw [Finsupp.single_zero, map_zero]⟩ (hF t) fun x y hx hy => ?_
+    rw [Finsupp.single_add]
+    exact add _ _ hx hy
 
 /-- 左右の振動子（定義） -/
-noncomputable def JL (a b : Fin 3) (q : ℂ) (m : ℤ) : Module.End ℂ S2 := bl 0 fun t => TensorProduct.map (mo a b (t * q) m) 1
-noncomputable def JRt (a b : Fin 3) (q : ℂ) (m : ℤ) : Module.End ℂ S2 := bl 0 fun t => TensorProduct.map 1 (mo a b (t * q) m)
+noncomputable def JL (a b : Fin 3) (q : ℂ) (m : ℤ) : Module.End ℂ S2 := bl 0 fun t => tm (mo a b (t * q) m) 1
+noncomputable def JRt (a b : Fin 3) (q : ℂ) (m : ℤ) : Module.End ℂ S2 := bl 0 fun t => tm 1 (mo a b (t * q) m)
 
 theorem JL_s (a b : Fin 3) (q : ℂ) (m t : ℤ) (f g : R) :
-    JL a b q m (Finsupp.single t (f ⊗ₜ g)) = Finsupp.single t (mo a b (t * q) m f ⊗ₜ g) := by
+    JL a b q m (Finsupp.single t (f ⊠ g)) = Finsupp.single t (mo a b (t * q) m f ⊠ g) := by
   unfold JL
-  rw [bl0_single, TensorProduct.map_tmul]
+  rw [bl0_single, tm_tp]
   rfl
 
 theorem JRt_s (a b : Fin 3) (q : ℂ) (m t : ℤ) (f g : R) :
-    JRt a b q m (Finsupp.single t (f ⊗ₜ g)) = Finsupp.single t (f ⊗ₜ mo a b (t * q) m g) := by
+    JRt a b q m (Finsupp.single t (f ⊠ g)) = Finsupp.single t (f ⊠ mo a b (t * q) m g) := by
   unfold JRt
-  rw [bl0_single, TensorProduct.map_tmul]
+  rw [bl0_single, tm_tp]
   rfl
 
 theorem JL_comm (a b c d : Fin 3) (q q' : ℂ) (m n : ℤ) : JL a b q m * JL c d q' n = JL c d q' n * JL a b q m
@@ -191,7 +217,7 @@ theorem JL_comm (a b c d : Fin 3) (q q' : ℂ) (m n : ℤ) : JL a b q m * JL c d
   refine ext2 fun t f g => ?_
   have := LinearMap.congr_fun (mo_comm a b c d (t * q) (t * q') m n) f
   simp only [LinearMap.mul_apply, LinearMap.add_apply, LinearMap.smul_apply, LinearMap.one_apply] at this ⊢
-  rw [JL_s, JL_s, JL_s, JL_s, this, TensorProduct.add_tmul, ← TensorProduct.smul_tmul', Finsupp.single_add,
+  rw [JL_s, JL_s, JL_s, JL_s, this, tp_addl, tp_smull, Finsupp.single_add,
     Finsupp.smul_single]
 
 theorem JRt_comm (a b c d : Fin 3) (q q' : ℂ) (m n : ℤ) : JRt a b q m * JRt c d q' n = JRt c d q' n * JRt a b q m
@@ -199,7 +225,7 @@ theorem JRt_comm (a b c d : Fin 3) (q q' : ℂ) (m n : ℤ) : JRt a b q m * JRt 
   refine ext2 fun t f g => ?_
   have := LinearMap.congr_fun (mo_comm a b c d (t * q) (t * q') m n) g
   simp only [LinearMap.mul_apply, LinearMap.add_apply, LinearMap.smul_apply, LinearMap.one_apply] at this ⊢
-  rw [JRt_s, JRt_s, JRt_s, JRt_s, this, TensorProduct.tmul_add, TensorProduct.tmul_smul, Finsupp.single_add,
+  rw [JRt_s, JRt_s, JRt_s, JRt_s, this, tp_addr, tp_smulr, Finsupp.single_add,
     Finsupp.smul_single]
 
 theorem JL_JR (a b c d : Fin 3) (q q' : ℂ) (m n : ℤ) : JL a b q m * JRt c d q' n = JRt c d q' n * JL a b q m := by
@@ -214,12 +240,12 @@ theorem mo_fin (a b : Fin 3) (z : ℂ) (f : R) : ∃ N : ℤ, ∀ l, N ≤ l →
 theorem JL_fin (a b : Fin 3) (q : ℂ) (v : S2) : ∃ N : ℤ, ∀ l, N ≤ l → JL a b q l v = 0 :=
   fin2 _ (fun t f g => by
     obtain ⟨N, hN⟩ := mo_fin a b (t * q) f
-    exact ⟨N, fun l hl => by rw [JL_s, hN l hl, TensorProduct.zero_tmul, Finsupp.single_zero]⟩) v
+    exact ⟨N, fun l hl => by rw [JL_s, hN l hl, tp_zerol, Finsupp.single_zero]⟩) v
 
 theorem JRt_fin (a b : Fin 3) (q : ℂ) (v : S2) : ∃ N : ℤ, ∀ l, N ≤ l → JRt a b q l v = 0 :=
   fin2 _ (fun t f g => by
     obtain ⟨N, hN⟩ := mo_fin a b (t * q) g
-    exact ⟨N, fun l hl => by rw [JRt_s, hN l hl, TensorProduct.tmul_zero, Finsupp.single_zero]⟩) v
+    exact ⟨N, fun l hl => by rw [JRt_s, hN l hl, tp_zeror, Finsupp.single_zero]⟩) v
 
 theorem delta (m n : ℤ) : (if m + n = 0 ∧ ((0 < m ∧ True) ∨ (m < 0 ∧ True)) then (m : ℂ) else 0)
     = if m + n = 0 then (m : ℂ) else 0 := by
@@ -249,12 +275,12 @@ theorem gravR (A B D : ℂ) : Grav (JRt 0 1 A) (JRt 1 0 B) (JRt 2 2 D) := by
   · rw [JRt_comm, ← delta]; simp
 
 /-- U_{s,t}（定義） -/
-noncomputable def W2 (c' c : Fin 3 → ℂ) (s r : ℤ) : Module.End ℂ S2 := bl 1 fun _ => TensorProduct.map (vo c' c s) (vo c' c r)
+noncomputable def W2 (c' c : Fin 3 → ℂ) (s r : ℤ) : Module.End ℂ S2 := bl 1 fun _ => tm (vo c' c s) (vo c' c r)
 
 theorem W2_s (c' c : Fin 3 → ℂ) (s r t : ℤ) (f g : R) :
-    W2 c' c s r (Finsupp.single t (f ⊗ₜ g)) = Finsupp.single (t + 1) (vo c' c s f ⊗ₜ vo c' c r g) := by
+    W2 c' c s r (Finsupp.single t (f ⊠ g)) = Finsupp.single (t + 1) (vo c' c s f ⊠ vo c' c r g) := by
   unfold W2
-  rw [bl_single, TensorProduct.map_tmul]
+  rw [bl_single, tm_tp]
 
 theorem mo_vo (c' c : Fin 3 → ℂ) (a b : Fin 3) (hab : c' a = c b) (n s t : ℤ) (f : R) :
     mo a b (((t + 1 : ℤ) : ℂ) * c b) n (vo c' c s f) = vo c' c s (mo a b (t * c b) n f) + c b • vo c' c (s + n) f := by
@@ -271,14 +297,14 @@ theorem JL_W (c' c : Fin 3 → ℂ) (a b : Fin 3) (hab : c' a = c b) (n s r : �
     JL a b (c b) n * W2 c' c s r = W2 c' c s r * JL a b (c b) n + c b • W2 c' c (s + n) r := by
   refine ext2 fun t f g => ?_
   simp only [LinearMap.mul_apply, LinearMap.add_apply, LinearMap.smul_apply]
-  rw [W2_s, JL_s, JL_s, W2_s, W2_s, mo_vo c' c a b hab, TensorProduct.add_tmul, ← TensorProduct.smul_tmul',
+  rw [W2_s, JL_s, JL_s, W2_s, W2_s, mo_vo c' c a b hab, tp_addl, tp_smull,
     Finsupp.single_add, Finsupp.smul_single]
 
 theorem JR_W (c' c : Fin 3 → ℂ) (a b : Fin 3) (hab : c' a = c b) (n s r : ℤ) :
     JRt a b (c b) n * W2 c' c s r = W2 c' c s r * JRt a b (c b) n + c b • W2 c' c s (r + n) := by
   refine ext2 fun t f g => ?_
   simp only [LinearMap.mul_apply, LinearMap.add_apply, LinearMap.smul_apply]
-  rw [W2_s, JRt_s, JRt_s, W2_s, W2_s, mo_vo c' c a b hab, TensorProduct.tmul_add, TensorProduct.tmul_smul,
+  rw [W2_s, JRt_s, JRt_s, W2_s, W2_s, mo_vo c' c a b hab, tp_addr, tp_smulr,
     Finsupp.single_add, Finsupp.smul_single]
 
 theorem vertL (A B D : ℂ) (r : ℤ) :
@@ -286,14 +312,14 @@ theorem vertL (A B D : ℂ) (r : ℤ) :
   refine ⟨fun n s => JL_W ![A, B, D] ![B, A, D] 0 1 rfl n s r, fun n s => JL_W ![A, B, D] ![B, A, D] 1 0 rfl n s r,
     fun n s => JL_W ![A, B, D] ![B, A, D] 2 2 rfl n s r, fun v => fin2 _ (fun t f g => ?_) v⟩
   obtain ⟨N, hN⟩ := vo_fin ![A, B, D] ![B, A, D] f
-  exact ⟨N, fun s hs => by rw [W2_s, hN s hs, TensorProduct.zero_tmul, Finsupp.single_zero]⟩
+  exact ⟨N, fun s hs => by rw [W2_s, hN s hs, tp_zerol, Finsupp.single_zero]⟩
 
 theorem vertR (A B D : ℂ) (s : ℤ) :
     GVert (JRt 0 1 A) (JRt 1 0 B) (JRt 2 2 D) (fun r => W2 ![A, B, D] ![B, A, D] s r) A B D := by
   refine ⟨fun n r => JR_W ![A, B, D] ![B, A, D] 0 1 rfl n s r, fun n r => JR_W ![A, B, D] ![B, A, D] 1 0 rfl n s r,
     fun n r => JR_W ![A, B, D] ![B, A, D] 2 2 rfl n s r, fun v => fin2 _ (fun t f g => ?_) v⟩
   obtain ⟨N, hN⟩ := vo_fin ![A, B, D] ![B, A, D] g
-  exact ⟨N, fun r hr => by rw [W2_s, hN r hr, TensorProduct.tmul_zero, Finsupp.single_zero]⟩
+  exact ⟨N, fun r hr => by rw [W2_s, hN r hr, tp_zeror, Finsupp.single_zero]⟩
 
 /-! ### T_0 -/
 
@@ -389,36 +415,36 @@ theorem T0_vac (h : Grav j k w) (p q c : ℂ) (v : V) (x y z : ℂ) (hj : j 0 v 
 /-! ### T_0 − T'_0 は次数の差 -/
 
 /-- 次数の差（定義） -/
-noncomputable def G2 : Module.End ℂ S2 := bl 0 fun _ => TensorProduct.map Nd.toLinearMap 1 - TensorProduct.map 1 Nd.toLinearMap
+noncomputable def G2 : Module.End ℂ S2 := bl 0 fun _ => tm Nd.toLinearMap 1 - tm 1 Nd.toLinearMap
 
-theorem G2_s (t : ℤ) (f g : R) : G2 (Finsupp.single t (f ⊗ₜ g)) = Finsupp.single t (Nd f ⊗ₜ g - f ⊗ₜ Nd g) := by
+theorem G2_s (t : ℤ) (f g : R) : G2 (Finsupp.single t (f ⊠ g)) = Finsupp.single t (Nd f ⊠ g - f ⊠ Nd g) := by
   unfold G2
-  rw [bl0_single, LinearMap.sub_apply, TensorProduct.map_tmul, TensorProduct.map_tmul]
+  rw [bl0_single, LinearMap.sub_apply, tm_tp, tm_tp]
   rfl
 
 theorem G2_W (c' c : Fin 3 → ℂ) (s r : ℤ) : G2 * W2 c' c s r - W2 c' c s r * G2 = ((r : ℂ) - s) • W2 c' c s r := by
   refine ext2 fun t f g => ?_
   simp only [LinearMap.sub_apply, LinearMap.mul_apply, LinearMap.smul_apply]
-  rw [W2_s, G2_s, G2_s, Finsupp.single_sub, map_sub, W2_s, W2_s, vo_Nd, vo_Nd, TensorProduct.sub_tmul,
-    TensorProduct.tmul_sub, ← TensorProduct.smul_tmul', TensorProduct.tmul_smul, ← Finsupp.single_sub,
+  rw [W2_s, G2_s, G2_s, Finsupp.single_sub, map_sub, W2_s, W2_s, vo_Nd, vo_Nd, tp_subl,
+    tp_subr, tp_smull, tp_smulr, ← Finsupp.single_sub,
     ← Finsupp.single_sub, Finsupp.smul_single]
   congr 1
   module
 
 /-- 左の x_i をかける（定義）、右の x_i をかける（定義） -/
-noncomputable def XL (i : Fin 3 × ℕ) : Module.End ℂ S2 := bl 0 fun _ => TensorProduct.map (LinearMap.mulLeft ℂ (MvPolynomial.X i)) 1
-noncomputable def XR (i : Fin 3 × ℕ) : Module.End ℂ S2 := bl 0 fun _ => TensorProduct.map 1 (LinearMap.mulLeft ℂ (MvPolynomial.X i))
+noncomputable def XL (i : Fin 3 × ℕ) : Module.End ℂ S2 := bl 0 fun _ => tm (LinearMap.mulLeft ℂ (MvPolynomial.X i)) 1
+noncomputable def XR (i : Fin 3 × ℕ) : Module.End ℂ S2 := bl 0 fun _ => tm 1 (LinearMap.mulLeft ℂ (MvPolynomial.X i))
 
 theorem XL_s (i : Fin 3 × ℕ) (t : ℤ) (f g : R) :
-    XL i (Finsupp.single t (f ⊗ₜ g)) = Finsupp.single t ((MvPolynomial.X i * f) ⊗ₜ g) := by
+    XL i (Finsupp.single t (f ⊠ g)) = Finsupp.single t ((MvPolynomial.X i * f) ⊠ g) := by
   unfold XL
-  rw [bl0_single, TensorProduct.map_tmul]
+  rw [bl0_single, tm_tp]
   rfl
 
 theorem XR_s (i : Fin 3 × ℕ) (t : ℤ) (f g : R) :
-    XR i (Finsupp.single t (f ⊗ₜ g)) = Finsupp.single t (f ⊗ₜ (MvPolynomial.X i * g)) := by
+    XR i (Finsupp.single t (f ⊠ g)) = Finsupp.single t (f ⊠ (MvPolynomial.X i * g)) := by
   unfold XR
-  rw [bl0_single, TensorProduct.map_tmul]
+  rw [bl0_single, tm_tp]
   rfl
 
 theorem mo_neg (a b : Fin 3) (z : ℂ) {n : ℕ} (hn : 0 < n) (f : R) : mo a b z (-(n : ℤ)) f = MvPolynomial.X (a, n) * f := by
@@ -527,33 +553,33 @@ theorem T0_diff (A B D p q c : ℂ) : T (gravL A B D) p q c 0 - T (gravR A B D) 
     simp only [LinearMap.mul_apply, LinearMap.add_apply, LinearMap.smul_apply] at e1 e2
     rw [LinearMap.sub_apply, LinearMap.sub_apply, map_sub, e1, ← e2]
     abel
-  have h1 : ∀ t : ℤ, (T (gravL A B D) p q c 0 - T (gravR A B D) p q c 0) (Finsupp.single t ((1 : R) ⊗ₜ (1 : R))) = 0 := by
+  have h1 : ∀ t : ℤ, (T (gravL A B D) p q c 0 - T (gravR A B D) p q c 0) (Finsupp.single t ((1 : R) ⊠ (1 : R))) = 0 := by
     intro t
-    have zL : ∀ a b x, JL a b x 0 (Finsupp.single t ((1 : R) ⊗ₜ[ℂ] (1 : R))) = ((t : ℂ) * x) • Finsupp.single t ((1 : R) ⊗ₜ[ℂ] (1 : R)) :=
-      fun a b x => by rw [JL_s, mo_zero, ← TensorProduct.smul_tmul', Finsupp.smul_single]
-    have zR : ∀ a b x, JRt a b x 0 (Finsupp.single t ((1 : R) ⊗ₜ[ℂ] (1 : R))) = ((t : ℂ) * x) • Finsupp.single t ((1 : R) ⊗ₜ[ℂ] (1 : R)) :=
-      fun a b x => by rw [JRt_s, mo_zero, TensorProduct.tmul_smul, Finsupp.smul_single]
-    have pL : ∀ a b x, ∀ l : ℤ, 0 < l → JL a b x l (Finsupp.single t ((1 : R) ⊗ₜ[ℂ] (1 : R))) = 0 :=
-      fun a b x l hl => by rw [JL_s, mo_one a b _ hl, TensorProduct.zero_tmul, Finsupp.single_zero]
-    have pR : ∀ a b x, ∀ l : ℤ, 0 < l → JRt a b x l (Finsupp.single t ((1 : R) ⊗ₜ[ℂ] (1 : R))) = 0 :=
-      fun a b x l hl => by rw [JRt_s, mo_one a b _ hl, TensorProduct.tmul_zero, Finsupp.single_zero]
+    have zL : ∀ a b x, JL a b x 0 (Finsupp.single t ((1 : R) ⊠ (1 : R))) = ((t : ℂ) * x) • Finsupp.single t ((1 : R) ⊠ (1 : R)) :=
+      fun a b x => by rw [JL_s, mo_zero, tp_smull, Finsupp.smul_single]
+    have zR : ∀ a b x, JRt a b x 0 (Finsupp.single t ((1 : R) ⊠ (1 : R))) = ((t : ℂ) * x) • Finsupp.single t ((1 : R) ⊠ (1 : R)) :=
+      fun a b x => by rw [JRt_s, mo_zero, tp_smulr, Finsupp.smul_single]
+    have pL : ∀ a b x, ∀ l : ℤ, 0 < l → JL a b x l (Finsupp.single t ((1 : R) ⊠ (1 : R))) = 0 :=
+      fun a b x l hl => by rw [JL_s, mo_one a b _ hl, tp_zerol, Finsupp.single_zero]
+    have pR : ∀ a b x, ∀ l : ℤ, 0 < l → JRt a b x l (Finsupp.single t ((1 : R) ⊠ (1 : R))) = 0 :=
+      fun a b x l hl => by rw [JRt_s, mo_one a b _ hl, tp_zeror, Finsupp.single_zero]
     rw [LinearMap.sub_apply, T0_vac (gravL A B D) p q c _ _ _ _ (zL 0 1 A) (zL 1 0 B) (zL 2 2 D) (pL 0 1 A) (pL 1 0 B) (pL 2 2 D),
       T0_vac (gravR A B D) p q c _ _ _ _ (zR 0 1 A) (zR 1 0 B) (zR 2 2 D) (pR 0 1 A) (pR 1 0 B) (pR 2 2 D), sub_self]
-  have h2 : ∀ (t : ℤ) (g : R), (T (gravL A B D) p q c 0 - T (gravR A B D) p q c 0) (Finsupp.single t ((1 : R) ⊗ₜ g))
-      = Finsupp.single t (-((1 : R) ⊗ₜ[ℂ] Nd g)) := by
+  have h2 : ∀ (t : ℤ) (g : R), (T (gravL A B D) p q c 0 - T (gravR A B D) p q c 0) (Finsupp.single t ((1 : R) ⊠ g))
+      = Finsupp.single t (-((1 : R) ⊠ Nd g)) := by
     intro t g
     induction g using MvPolynomial.induction_on with
     | h_C r =>
       have : (MvPolynomial.C r : R) = r • 1 := by rw [MvPolynomial.smul_eq_C_mul, mul_one]
-      rw [Nd_C, this, TensorProduct.tmul_smul, ← Finsupp.smul_single, map_smul, h1, smul_zero, TensorProduct.tmul_zero,
+      rw [Nd_C, this, tp_smulr, ← Finsupp.smul_single, map_smul, h1, smul_zero, tp_zeror,
         neg_zero, Finsupp.single_zero]
     | h_add x y hx hy =>
-      rw [TensorProduct.tmul_add, Finsupp.single_add, map_add, hx, hy, map_add, TensorProduct.tmul_add, neg_add,
+      rw [tp_addr, Finsupp.single_add, map_add, hx, hy, map_add, tp_addr, neg_add,
         Finsupp.single_add]
     | h_X x i hx =>
       rw [mul_comm x, ← XR_s, hR, hx, XR_s, Derivation.leibniz, Nd_X, Finsupp.smul_single, smul_eq_mul, smul_eq_mul,
-        mul_smul_comm, TensorProduct.tmul_add, TensorProduct.tmul_smul, mul_comm x, ← TensorProduct.tmul_neg]
-      rw [XR_s, ← Finsupp.single_sub, mul_neg, TensorProduct.tmul_neg]
+        mul_smul_comm, tp_addr, tp_smulr, mul_comm x, ← tp_negr]
+      rw [XR_s, ← Finsupp.single_sub, mul_neg, tp_negr]
       congr 1
       abel
   refine ext2 fun t f g => ?_
@@ -561,29 +587,30 @@ theorem T0_diff (A B D p q c : ℂ) : T (gravL A B D) p q c 0 - T (gravR A B D) 
   induction f using MvPolynomial.induction_on with
   | h_C r =>
     have : (MvPolynomial.C r : R) = r • 1 := by rw [MvPolynomial.smul_eq_C_mul, mul_one]
-    rw [Nd_C, this, ← TensorProduct.smul_tmul', ← Finsupp.smul_single, map_smul, h2, TensorProduct.zero_tmul, zero_sub,
-      ← TensorProduct.smul_tmul', Finsupp.smul_single, smul_neg]
+    rw [Nd_C, this, tp_smull, ← Finsupp.smul_single, map_smul, h2, tp_zerol, zero_sub,
+      tp_smull, Finsupp.smul_single, smul_neg]
   | h_add x y hx hy =>
-    rw [TensorProduct.add_tmul, Finsupp.single_add, map_add, hx, hy, map_add, TensorProduct.add_tmul,
-      TensorProduct.add_tmul, ← Finsupp.single_add]
+    rw [tp_addl, Finsupp.single_add, map_add, hx, hy, map_add, tp_addl,
+      tp_addl, ← Finsupp.single_add]
     congr 1
     abel
   | h_X x i hx =>
     rw [mul_comm x, ← XL_s, hL, hx, Finsupp.single_sub, map_sub, XL_s, XL_s, XL_s, Derivation.leibniz, Nd_X,
-      Finsupp.smul_single, smul_eq_mul, smul_eq_mul, mul_smul_comm, TensorProduct.add_tmul,
-      ← TensorProduct.smul_tmul', mul_comm x, ← Finsupp.single_sub, ← Finsupp.single_add]
+      Finsupp.smul_single, smul_eq_mul, smul_eq_mul, mul_smul_comm, tp_addl,
+      tp_smull, mul_comm x, ← Finsupp.single_sub, ← Finsupp.single_add]
     congr 1
     abel
 
 theorem W2_ne (c' c : Fin 3 → ℂ) : W2 c' c 0 0 ≠ 0 := by
   intro h
-  have h1 := LinearMap.congr_fun h (Finsupp.single 0 ((1 : R) ⊗ₜ (1 : R)))
+  have h1 := LinearMap.congr_fun h (Finsupp.single 0 ((1 : R) ⊠ (1 : R)))
   have h2 : vo c' c 0 1 = 1 := by
     rw [vo_apply, map_one, show (1 : Polynomial R) = Polynomial.monomial 0 1 from rfl, La_mono]
     simp [E, e]
   rw [W2_s, h2, LinearMap.zero_apply] at h1
   have h3 := Finsupp.single_eq_zero.mp h1
-  have h4 := congrArg (TensorProduct.lift (LinearMap.mul ℂ R)) h3
+  have h4 : TensorProduct.lift (LinearMap.mul ℂ R) ((1 : R) ⊗ₜ[ℂ] (1 : R)) = TensorProduct.lift (LinearMap.mul ℂ R) 0 :=
+    congrArg (TensorProduct.lift (LinearMap.mul ℂ R)) h3
   rw [TensorProduct.lift.tmul, map_zero, LinearMap.mul_apply', one_mul] at h4
   exact one_ne_zero h4
 
