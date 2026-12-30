@@ -21,12 +21,14 @@
   `neck_exact` は、特性線 X = ℓ²/2 の上だけの等式で、r ≠ ℓ では (X − ℓ²/2) に比例する余りが出る。
   円の長さ 1 で正規化したモードを使い、x について積分した ΛH だけを課す。各点の拘束、∫H_x、αρ″ の補正、U の量子補正は含まない。
   e^{2ρ} < ℓ³ は η = 0 の片側だけで、f⁻¹ は η = 0 で発散する。
-  `cap_exact` は変数分離の恒等式で、ψ は 2 階微分できるとし、ψ の存在は示さない。M は任意だが、物理の値は 3π/2（`cap_mass`）。
+  `cap_exact` は変数分離の恒等式で、ψ は 2 階微分できるとする。M は任意だが、物理の値は 3π/2（`cap_mass`）。
+  任意の初期値で、すべての a で滑らかな解 ψ がある（`cap_state`）。a → ∞ で減る解だけを選ぶ条件（量子化条件）は課していない。
   帽子の m = 1 は、重力も動かすとゲージの方向にあたる。帽子と首の状態を一つの波動関数としてつなぐことは示していない。
 -/
 import CFT.Quantum.NeckGauss
 import CFT.Quantum.CapModes
 import CFT.Quantum.FreeFieldForm
+import CFT.Foundations.LinearOdeGlobal
 import Mathlib.Analysis.SpecialFunctions.Arsinh
 
 set_option maxHeartbeats 1000000
@@ -481,6 +483,26 @@ theorem cap_exact {N : ℕ} {hb : ℝ} (hh : 0 < hb) (l M : ℝ) (m : Fin N → 
     exact Finset.sum_congr rfl fun i _ => by rw [e2]; ring
   rw [e3, h]
   ring
+
+/-- XV.13 の部品（C1）：帽子の量子の拘束をすべての a, q でみたす、0 でない状態がある。W の部分は Gauss 状態 -/
+theorem cap_state {N : ℕ} {hb M : ℝ} (hh : 0 < hb) (hM : M ≠ 0) (l : ℝ) (m : Fin N → ℕ) (hm : ∀ i, 1 ≤ m i) (c d : ℝ) :
+    ∃ ψ ψ1 : ℝ → ℝ, (∀ a, HasDerivAt ψ (ψ1 a) a) ∧ Differentiable ℝ ψ1 ∧ ψ 0 = c ∧ ψ1 0 = d ∧
+      ∀ a q, WDWc hb l M m (fun a q => ψ a * CapM.G hb (fun i => √(CapM.om2 (m i))) q) a q = 0 := by
+  obtain ⟨ψ, ψ1, hs, h0, h1⟩ := LinearOde.second_order_global
+    (q := fun a => -(2 * M / hb ^ 2) * (M / 2 * (l ^ 2 - a ^ 2) + hb / 2 * ∑ i, √(CapM.om2 (m i)))) (by fun_prop) 0 c d
+  refine ⟨ψ, ψ1, fun a => (hs a).1, fun a => (hs a).2.differentiableAt, h0, h1, fun a q => ?_⟩
+  have e1 : deriv ψ = ψ1 := funext fun a => (hs a).1.deriv
+  have h := cap_exact hh l M m hm ψ a q
+  simp only at h
+  rw [h, e1, (hs a).2.deriv]
+  have hb0 := hh.ne'
+  have e : hb ^ 2 / (2 * M) * (-(2 * M / hb ^ 2) * (M / 2 * (l ^ 2 - a ^ 2) + hb / 2 * ∑ i, √(CapM.om2 (m i))) * ψ a)
+      = -((M / 2 * (l ^ 2 - a ^ 2) + hb / 2 * ∑ i, √(CapM.om2 (m i))) * ψ a) := by
+    have : hb ^ 2 / (2 * M) * (2 * M / hb ^ 2) = 1 := by
+      rw [div_mul_div_comm, mul_comm (hb ^ 2)]
+      exact div_self (by positivity)
+    linear_combination (-((M / 2 * (l ^ 2 - a ^ 2) + hb / 2 * ∑ i, √(CapM.om2 (m i))) * ψ a)) * this
+  rw [e, neg_add_cancel, zero_mul]
 
 /-- 帽子のまわりの U + ℓ²W′² の 2 次の係数は、`CapModes` の作用素 (3cos²x − 1)/sin²x と同じ（W = cos x + d、ℓ² を単位に） -/
 theorem cap_expand {l a x : ℝ} (hx : Real.sin x ≠ 0) (d : ℝ) :

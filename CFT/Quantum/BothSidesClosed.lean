@@ -200,7 +200,8 @@ theorem hasF_S2 : HasF S2 := by
   rw [LinearMap.comp_apply, Finsupp.lapply_apply, Finsupp.single_eq_same, hf]
 
 theorem hasF_Ext : HasF Ext :=
-  ⟨(CliffordAlgebra.lift (0 : QuadraticForm ℂ M0) (A := ℂ) ⟨0, fun m => by simp⟩).toLinearMap, 1, map_one _⟩
+  ⟨(CliffordAlgebra.lift (0 : QuadraticForm ℂ M0) (A := ℂ) ⟨0, fun m => by simp⟩).toLinearMap, 1,
+    map_one (CliffordAlgebra.lift (0 : QuadraticForm ℂ M0) (A := ℂ) ⟨0, fun m => by simp⟩)⟩
 
 /-- XV.13 の部品：場から作った左右両方の拘束が、α = −23ħ/(24π) で、余分な項なしに同時に閉じる空間がある（U = 0） -/
 theorem both_closed {hb lam mu nu : ℂ} (hh : hb ≠ 0) (hl : lam * mu = hb / Real.pi) (hn : nu * nu = hb / (2 * Real.pi)) :

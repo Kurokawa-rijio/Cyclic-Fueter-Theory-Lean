@@ -11824,6 +11824,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.OneC.neck_state
 #print axioms CFT.OneC.cap_mass
 #print axioms CFT.OneC.cap_exact
+#print axioms CFT.OneC.cap_state
 #print axioms CFT.OneC.cap_expand
 #print axioms CFT.NeckOrbit.Kc_iB
 #print axioms CFT.NeckOrbit.hn_zero
