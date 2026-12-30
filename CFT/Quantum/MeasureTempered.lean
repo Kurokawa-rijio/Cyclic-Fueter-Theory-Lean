@@ -9,7 +9,7 @@
   （2）「O × E* に載る」を外すと、m(b) = ∫b̂ dν′ をみたす ν′ の全体は、O × E* への制限がただ一つの ν に等しいものの全体（`limit_measure_class`）。
       b̂ は O × E* の外で 0 なので、外に何を足しても m は変わらない。条件なしで ν′ がただ一つになるのは O = E のときだけ（`carrier_needed`）。
 -/
-import CFT.Quantum.MeasureUnique
+import CFT.Quantum.FlowInvOpen
 
 namespace CFT.Semiclassical
 
@@ -107,9 +107,11 @@ theorem gν_fin (hO : IsOpen O) (hi : ∀ b, Test O b → Integrable (fun p : E 
     gν μ P0 ν (K ×ˢ univ) < ⊤ := by
   refine hK.induction_on (p := fun s => gν μ P0 ν (s ×ˢ univ) < ⊤) ?_ (fun s t hst ht => (measure_mono (prod_mono hst Subset.rfl)).trans_lt ht)
     (fun s t hs ht => ?_) fun q hq => ?_
-  · rw [empty_prod, measure_empty]
+  · beta_reduce
+    rw [empty_prod, measure_empty]
     exact ENNReal.zero_lt_top
-  · rw [union_prod]
+  · beta_reduce at hs ht ⊢
+    rw [union_prod]
     exact (measure_union_le _ _).trans_lt (ENNReal.add_lt_top.2 ⟨hs, ht⟩)
   · obtain ⟨r, r0, hr⟩ := Metric.isOpen_iff.1 hO q (hKO hq)
     let χ : ContDiffBump q := ⟨r / 3, r / 2, by positivity, by linarith⟩
@@ -121,6 +123,7 @@ theorem gν_fin (hO : IsOpen O) (hi : ∀ b, Test O b → Integrable (fun p : E 
     rw [withDensity_apply _ mS]
     refine lt_of_le_of_lt ?_ i.2
     refine (setLIntegral_mono' mS fun p hp => ?_).trans (setLIntegral_le_lintegral _ _)
+    show ((gg μ P0 p : NNReal) : ENNReal) ≤ (‖hat μ (b1 μ P0 χ) p.1 p.2‖₊ : ENNReal)
     rw [b1_hat, χ.one_of_mem_closedBall hp.1, one_mul]
     refine ENNReal.coe_le_coe.2 (NNReal.coe_le_coe.1 ?_)
     rw [coe_nnnorm, Complex.norm_real, Real.norm_of_nonneg (sq_nonneg _), gg_coe]
@@ -190,10 +193,10 @@ variable {ι : Type} [Fintype ι] {e : ι → E} {G : ι → ι → ℝ} {U : E 
     「すべての b̂ が ν′ で可積分で m(b) = ∫b̂ dν′」⇔「ν′ の O × E* への制限が ν」。とくに O × E* に載る ν′ は ν だけ。有限性は仮定しない -/
 theorem limit_measure_class (hO : IsOpen O) (hG : ∀ A B, G A B = G B A) (hU : ∀ n : ℕ, ContDiffOn ℝ n U O) (h : Family μ O e G U ε Ψ)
     {φ : ℕ → ℕ} (hφ : StrictMono φ) {m : (E × E → ℂ) → ℂ} (hm : ∀ b, Test O b → Tendsto (fun k => wig μ (ε (φ k) / 2) (Ψ (φ k)) b) atTop (𝓝 (m b))) :
-    ∃ ν : Measure (E × (E →L[ℝ] ℝ)), ((∀ K, IsCompact K → K ⊆ O → ν (K ×ˢ univ) < ⊤) ∧ (∀ᵐ p ∂ν, p.1 ∈ O ∧ sym e G U p.1 p.2 = 0) ∧ FlowInv O e G U ν) ∧
+    ∃ ν : Measure (E × (E →L[ℝ] ℝ)), ((∀ K, IsCompact K → K ⊆ O → ν (K ×ˢ univ) < ⊤) ∧ (∀ᵐ p ∂ν, p.1 ∈ O ∧ sym e G U p.1 p.2 = 0) ∧ FlowInvO O e G U ν) ∧
       ∀ ν' : Measure (E × (E →L[ℝ] ℝ)),
         (∀ b, Test O b → Integrable (fun p : E × (E →L[ℝ] ℝ) => hat μ b p.1 p.2) ν' ∧ m b = ∫ p, hat μ b p.1 p.2 ∂ν') ↔ ν'.restrict (O ×ˢ univ) = ν := by
-  obtain ⟨ν, h1, h2, h3, h4⟩ := limit_measure_full hO hG hU h hφ hm
+  obtain ⟨ν, ⟨h1, h2, h3, h4⟩, -⟩ := limit_measure_open hO hG hU h hφ hm
   refine ⟨ν, ⟨h1, h3, h4⟩, fun ν' => ⟨fun r => ?_, fun r b hb => ?_⟩⟩
   · refine measure_unique_int (μ := μ) hO (fun b hb => (hat_restrict hb ν').1.2 (r b hb).1) (fun b hb => (h2 b hb).1) ?_ (h3.mono fun _ hp => hp.1)
       fun b hb => (hat_restrict hb ν').2.trans ((r b hb).2.symm.trans (h2 b hb).2)
@@ -212,7 +215,10 @@ theorem carrier_needed (hO : IsOpen O) (ho : ∀ᵐ p ∂ν, p.1 ∈ O) (hi : �
     obtain ⟨q, hq⟩ := (ne_univ_iff_exists_not_mem O).1 hn
     have mO : MeasurableSet (O ×ˢ (univ : Set (E →L[ℝ] ℝ))) := hO.measurableSet.prod MeasurableSet.univ
     have r : (ν + Measure.dirac (q, (0 : E →L[ℝ] ℝ))).restrict (O ×ˢ univ) = ν.restrict (O ×ˢ univ) := by
-      rw [Measure.restrict_add, Measure.restrict_dirac' mO, if_neg fun k => hq k.1, add_zero]
+      have z0 : (Measure.dirac (q, (0 : E →L[ℝ] ℝ))).restrict (O ×ˢ univ) = 0 := by
+        rw [Measure.restrict_eq_zero, Measure.dirac_apply' _ mO]
+        exact indicator_of_not_mem (fun k => hq k.1) _
+      rw [Measure.restrict_add, z0, add_zero]
     have k := h (ν + Measure.dirac (q, 0)) fun b hb => by
       have a := hat_restrict (μ := μ) hb (ν + Measure.dirac (q, (0 : E →L[ℝ] ℝ)))
       have c := hat_restrict (μ := μ) hb ν
@@ -257,5 +263,16 @@ theorem measure_unique_int_nonempty : hyp% measure_unique_int := by
     (integrable_const (hat volume b 0 0)).congr (ae_eq_dirac' (hat_cont hb).measurable).symm
   exact ⟨ℝ, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, volume, inferInstance, univ, Measure.dirac 0, Measure.dirac 0, isOpen_univ,
     i, i, Eventually.of_forall fun _ => mem_univ _, Eventually.of_forall fun _ => mem_univ _, fun _ _ => rfl, trivial⟩
+
+theorem carrier_needed_nonempty : hyp% carrier_needed := by
+  have i : ∀ b, Test (univ : Set ℝ) b → Integrable (fun p : ℝ × (ℝ →L[ℝ] ℝ) => hat volume b p.1 p.2) (Measure.dirac 0) := fun b hb =>
+    (integrable_const (hat volume b 0 0)).congr (ae_eq_dirac' (hat_cont hb).measurable).symm
+  exact ⟨ℝ, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, volume, inferInstance, univ, Measure.dirac 0, isOpen_univ,
+    Eventually.of_forall fun _ => mem_univ _, i, trivial⟩
+
+open CFT.NonemptyVI8 in
+theorem limit_measure_class_nonempty : hyp% limit_measure_class := by
+  obtain ⟨ε, Ψ, φ, m, h, hφ, hm⟩ := fam1
+  exact ⟨ℝ × ℝ, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, volume, haar2, O1, Fin 2, inferInstance, e2, G2, U2, ε, Ψ, O1_open, G2_symm, fun n => U2_smooth n _, h, φ, hφ, m, hm, trivial⟩
 
 end CFT.Semiclassical
