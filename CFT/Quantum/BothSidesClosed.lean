@@ -90,51 +90,45 @@ theorem modes_lf (P d : Fin 3 → ℤ → Module.End ℂ V1) (lam mu nu : ℂ) (
   · unfold kk; rw [lc_lf, lf_smul]
   · unfold ww; rw [lc_lf, lf_smul]
 
-/-- 空間：重力と W の左右の振動子 ⊗ 左のゴースト ⊗ 右のゴースト（略記） -/
-abbrev Vtot := (S2 ⊗[ℂ] Ext) ⊗[ℂ] Ext
+/-- 左右両方の拘束が、余分な項なしに同時に閉じる場の係数が V の上にある（定義） -/
+def Closed (V : Type*) [AddCommGroup V] [Module ℂ V] (hb lam mu nu : ℂ) : Prop :=
+  ∃ (P d : Fin 3 → ℤ → Module.End ℂ V) (b c b' c' : ℤ → Module.End ℂ V), Can hb P d ∧
+    ∃ (g : Grav (jj P d lam 1) (kk P d mu 1) (ww P d nu 1)) (g' : Grav (jj P d lam (-1)) (kk P d mu (-1)) (ww P d nu (-1)))
+      (h : BC b c) (h' : BC b' c'),
+      let p := Complex.I * Real.pi * lam / hb
+      let q := -(Complex.I * Real.pi * (-(23 * hb / (24 * Real.pi))) * mu / hb)
+      (∀ m n : ℤ, TT g h p q m * TT g h p q n = TT g h p q n * TT g h p q m + ((m : ℂ) - n) • TT g h p q (m + n)) ∧
+      (∀ m n : ℤ, TT g' h' p q m * TT g' h' p q n = TT g' h' p q n * TT g' h' p q m + ((m : ℂ) - n) • TT g' h' p q (m + n)) ∧
+      ∀ m n : ℤ, TT g h p q m * TT g' h' p q n = TT g' h' p q n * TT g h p q m
 
-/-- XV.13 の部品：場から作った左右両方の拘束が、α = −23ħ/(24π) で、余分な項なしに同時に閉じる（U = 0） -/
-theorem both_closed {hb lam mu nu : ℂ} (hh : hb ≠ 0) (hl : lam * mu = hb / Real.pi) (hn : nu * nu = hb / (2 * Real.pi)) :
-    ∃ (P d : Fin 3 → ℤ → Module.End ℂ Vtot) (b c b' c' : ℤ → Module.End ℂ Vtot), Can hb P d ∧
-      ∃ (g : Grav (jj P d lam 1) (kk P d mu 1) (ww P d nu 1)) (g' : Grav (jj P d lam (-1)) (kk P d mu (-1)) (ww P d nu (-1)))
-        (h : BC b c) (h' : BC b' c'),
-        let p := Complex.I * Real.pi * lam / hb
-        let q := -(Complex.I * Real.pi * (-(23 * hb / (24 * Real.pi))) * mu / hb)
-        (∀ m n : ℤ, TT g h p q m * TT g h p q n = TT g h p q n * TT g h p q m + ((m : ℂ) - n) • TT g h p q (m + n)) ∧
-        (∀ m n : ℤ, TT g' h' p q m * TT g' h' p q n = TT g' h' p q n * TT g' h' p q m + ((m : ℂ) - n) • TT g' h' p q (m + n)) ∧
-        ∀ m n : ℤ, TT g h p q m * TT g' h' p q n = TT g' h' p q n * TT g h p q m := by
+/-- 一般の形：交換する左右の組 X, Y と、ゴーストの組があれば、(V0 ⊗ E) ⊗ E の上で閉じる -/
+theorem closed_gen {V0 E : Type*} [AddCommGroup V0] [Module ℂ V0] [AddCommGroup E] [Module ℂ E] {hb lam mu nu : ℂ}
+    (hh : hb ≠ 0) (hl : lam * mu = hb / Real.pi) (hn : nu * nu = hb / (2 * Real.pi)) {X Y : Fin 3 → ℤ → Module.End ℂ V0}
+    (tX : FieldR.Tri X) (tY : FieldR.Tri Y) (gX : Grav (X 1) (X 0) (X 2)) (gY : Grav (Y 1) (Y 0) (Y 2))
+    (cc : ∀ a b m n, X a m * Y b n = Y b n * X a m) {bM cM : ℤ → Module.End ℂ E} (gh : BC bM cM) :
+    Closed ((V0 ⊗[ℂ] E) ⊗[ℂ] E) hb lam mu nu := by
   have hpi : (Real.pi : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr Real.pi_ne_zero
   have hlm : lam * mu ≠ 0 := by rw [hl]; exact div_ne_zero hh hpi
   have hnn : nu * nu ≠ 0 := by rw [hn]; exact div_ne_zero hh (mul_ne_zero two_ne_zero hpi)
-  obtain ⟨X, hX⟩ : ∃ X : Fin 3 → ℤ → Module.End ℂ S2, X = ![JL 1 0 1, JL 0 1 1, JL 2 2 1] := ⟨_, rfl⟩
-  obtain ⟨Y, hY⟩ : ∃ Y : Fin 3 → ℤ → Module.End ℂ S2, Y = ![JRt 1 0 1, JRt 0 1 1, JRt 2 2 1] := ⟨_, rfl⟩
-  have cc : ∀ a b m n, X a m * Y b n = Y b n * X a m := by
-    intro a b m n
-    rw [hX, hY]
-    fin_cases a <;> fin_cases b <;> exact JL_JR _ _ _ _ _ _ _ _
-  have tX : FieldR.Tri X := by rw [hX]; exact FieldR.tri_of (gravL 1 1 1)
-  have tY : FieldR.Tri Y := by rw [hY]; exact FieldR.tri_of (gravR 1 1 1)
-  have gX : Grav (X 1) (X 0) (X 2) := by rw [hX]; exact gravL 1 1 1
-  have gY : Grav (Y 1) (Y 0) (Y 2) := by rw [hY]; exact gravR 1 1 1
   obtain ⟨⟨a1, a2, a3⟩, ⟨b1, b2, b3⟩⟩ := FieldR.back (left_ne_zero_of_mul hlm) (right_ne_zero_of_mul hlm)
     (left_ne_zero_of_mul hnn) X Y
-  have hcan := can_lf (V2 := Ext) (can_lf (V2 := Ext) (FieldR.can_real hl hn tX tY cc))
-  obtain ⟨P, hP⟩ : ∃ P, P = FieldR.Pr lam mu nu X Y := ⟨_, rfl⟩
-  obtain ⟨d, hd⟩ : ∃ d, d = FieldR.dr lam mu nu X Y := ⟨_, rfl⟩
-  rw [← hP, ← hd] at a1 a2 a3 b1 b2 b3 hcan
-  have ml : ∀ σ, _ := fun σ => modes_lf (V1 := S2) (V2 := Ext) P d lam mu nu σ
-  have mm : ∀ σ, _ := fun σ => modes_lf (V1 := S2 ⊗[ℂ] Ext) (V2 := Ext) (fun i n => lf (P i n)) (fun i n => lf (d i n)) lam mu nu σ
+  have hcan := can_lf (V2 := E) (can_lf (V2 := E) (FieldR.can_real hl hn tX tY cc))
+  generalize FieldR.Pr lam mu nu X Y = P at a1 a2 a3 b1 b2 b3 hcan
+  generalize FieldR.dr lam mu nu X Y = d at a1 a2 a3 b1 b2 b3 hcan
+  have ml := fun σ => modes_lf (V1 := V0) (V2 := E) P d lam mu nu σ
+  have mm := fun σ => modes_lf (V1 := V0 ⊗[ℂ] E) (V2 := E) (fun i n => lf (P i n)) (fun i n => lf (d i n)) lam mu nu σ
   refine ⟨fun i n => lf (lf (P i n)), fun i n => lf (lf (d i n)), fun n => lf (rf (bM n)), fun n => lf (rf (cM n)),
     fun n => rf (bM n), fun n => rf (cM n), hcan, ?_⟩
   rw [(mm 1).1, (mm 1).2.1, (mm 1).2.2, (mm (-1)).1, (mm (-1)).2.1, (mm (-1)).2.2, (ml 1).1, (ml 1).2.1, (ml 1).2.2,
     (ml (-1)).1, (ml (-1)).2.1, (ml (-1)).2.2, a1, a2, a3, b1, b2, b3]
-  have G1 := (full_model (full_model gX ghost_model).1 ghost_model).1
-  have G2 := (full_model (full_model gY ghost_model).1 ghost_model).1
-  have H1 : BC (V := Vtot) (fun n => lf (rf (bM n))) (fun n => lf (rf (cM n))) := bc_lf (full_model gX ghost_model).2.1
-  have H2 : BC (V := Vtot) (fun n => rf (bM n)) (fun n => rf (cM n)) := (full_model (full_model gX ghost_model).1 ghost_model).2.1
+  have G1 := (full_model (full_model gX gh).1 gh).1
+  have G2 := (full_model (full_model gY gh).1 gh).1
+  have H1 : BC (V := (V0 ⊗[ℂ] E) ⊗[ℂ] E) (fun n => lf (rf (bM n))) (fun n => lf (rf (cM n))) := bc_lf (full_model gX gh).2.1
+  have H2 : BC (V := (V0 ⊗[ℂ] E) ⊗[ℂ] E) (fun n => rf (bM n)) (fun n => rf (cM n)) := (full_model (full_model gX gh).1 gh).2.1
   have hc26 := central_alpha (hb := hb) (lam := lam) (mu := mu) (al := -(23 * hb / (24 * Real.pi))) hh hl
   have h26 := hc26.1.trans (hc26.2 rfl)
-  have ab : ∀ (A : Module.End ℂ S2) (B : Module.End ℂ Ext), (lf (rf B) * lf (lf A) : Module.End ℂ Vtot) = lf (lf A) * lf (rf B) :=
+  have ab : ∀ (A : Module.End ℂ V0) (B : Module.End ℂ E),
+      (lf (rf B) * lf (lf A) : Module.End ℂ ((V0 ⊗[ℂ] E) ⊗[ℂ] E)) = lf (lf A) * lf (rf B) :=
     fun A B => by rw [lf_mul, lf_mul, lf_rf]
   refine ⟨G1, G2, H1, H2, fun m n => ?_, fun m n => ?_, fun m n => ?_⟩
   · refine anomaly_free G1 H1 ?_ h26 m n
@@ -146,11 +140,23 @@ theorem both_closed {hb lam mu nu : ℂ} (hh : hb ≠ 0) (hl : lam * mu = hb / R
     simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx
     rcases hx with rfl | rfl | rfl <;> exact ⟨lf_rf _ _, lf_rf _ _⟩
   · refine TT_comm G1 H1 G2 H2 ?_ _ _ _ _ m n
-    have key : ∀ a b m n, (lf (lf (X a m)) * lf (lf (Y b n)) : Module.End ℂ Vtot) = lf (lf (Y b n)) * lf (lf (X a m)) :=
-      fun a b m n => by rw [lf_mul, lf_mul, lf_mul, lf_mul, cc]
+    have key : ∀ a b m n, (lf (lf (X a m)) * lf (lf (Y b n)) : Module.End ℂ ((V0 ⊗[ℂ] E) ⊗[ℂ] E))
+        = lf (lf (Y b n)) * lf (lf (X a m)) := fun a b m n => by rw [lf_mul, lf_mul, lf_mul, lf_mul, cc]
     intro x hx y hy m n
     simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx hy
-    rcases hx with rfl | rfl | rfl | rfl | rfl <;> rcases hy with rfl | rfl | rfl | rfl | rfl <;>
-      first | exact key _ _ _ _ | exact ab _ _ | exact (lf_rf _ _).symm
+    rcases hx with rfl | rfl | rfl | rfl | rfl <;> rcases hy with rfl | rfl | rfl | rfl | rfl
+    all_goals first | exact key _ _ _ _ | exact ab _ _ | exact (lf_rf _ _).symm
+
+/-- XV.13 の部品：場から作った左右両方の拘束が、α = −23ħ/(24π) で、余分な項なしに同時に閉じる空間がある（U = 0） -/
+theorem both_closed {hb lam mu nu : ℂ} (hh : hb ≠ 0) (hl : lam * mu = hb / Real.pi) (hn : nu * nu = hb / (2 * Real.pi)) :
+    ∃ (V : Type) (_ : AddCommGroup V) (_ : Module ℂ V), Closed V hb lam mu nu := by
+  have cc : ∀ a b m n, (![JL 1 0 1, JL 0 1 1, JL 2 2 1] : Fin 3 → ℤ → Module.End ℂ S2) a m
+      * (![JRt 1 0 1, JRt 0 1 1, JRt 2 2 1] : Fin 3 → ℤ → Module.End ℂ S2) b n
+      = (![JRt 1 0 1, JRt 0 1 1, JRt 2 2 1] : Fin 3 → ℤ → Module.End ℂ S2) b n
+        * (![JL 1 0 1, JL 0 1 1, JL 2 2 1] : Fin 3 → ℤ → Module.End ℂ S2) a m := by
+    intro a b m n
+    fin_cases a <;> fin_cases b <;> exact JL_JR _ _ _ _ _ _ _ _
+  exact ⟨_, _, _, closed_gen (V0 := S2) (E := Ext) hh hl hn (FieldR.tri_of (gravL 1 1 1)) (FieldR.tri_of (gravR 1 1 1))
+    (gravL 1 1 1) (gravR 1 1 1) cc ghost_model⟩
 
 end CFT.BothC

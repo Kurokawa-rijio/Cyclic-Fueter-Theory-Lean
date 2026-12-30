@@ -256,7 +256,9 @@ theorem norm_conserved {hb : ℝ} (hh : 0 < hb) {Ω2 : ℝ → ℝ} {w w1 : ℝ 
   rw [e]
   refine ⟨(integrable_exp_neg_mul_sq hb0).const_mul _, ?_⟩
   rw [MeasureTheory.integral_mul_left, integral_gaussian]
-  have h5 : Real.pi / (c / ‖w η‖ ^ 2 / hb) = Real.pi * hb / c * ‖w η‖ ^ 2 := by field_simp
+  have h5 : Real.pi / (c / ‖w η‖ ^ 2 / hb) = Real.pi * hb / c * ‖w η‖ ^ 2 := by
+    field_simp
+    ring
   rw [h5, Real.sqrt_mul (by positivity), Real.sqrt_sq hn.le, ← hN']
   ring
 

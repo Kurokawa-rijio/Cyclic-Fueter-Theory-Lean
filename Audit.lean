@@ -7047,6 +7047,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.BothC.can_lf
 #print axioms CFT.BothC.lc_lf
 #print axioms CFT.BothC.modes_lf
+#print axioms CFT.BothC.closed_gen
 #print axioms CFT.BothC.both_closed
 #print axioms CFT.CDClosure.ghor_denom_pos
 #print axioms CFT.CDClosure.ghor_from_blocks
