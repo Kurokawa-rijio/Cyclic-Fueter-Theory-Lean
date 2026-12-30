@@ -99,7 +99,9 @@ theorem exists_angle {G : ℝ → X → ℂ}
             G ((k + 1 : ℕ) / n * z.1) z.2 / G ((k : ℕ) / n * z.1) z.2) (Icc (0 : ℝ) 1 ×ˢ univ) :=
           (hsub (k + 1) hk).div (hsub k hk'.le) fun z hz => hne _ (frac_mem hn1 hk'.le hz.1) _
         refine ContinuousOn.add (fun z hz => ?_) i1
-        exact (Complex.continuousAt_arg (hslit k hk' _ hz.1 _)).comp_continuousWithinAt (hq z hz)
+        exact ContinuousAt.comp_continuousWithinAt (g := Complex.arg)
+          (f := fun z : ℝ × X => G ((k + 1 : ℕ) / n * z.1) z.2 / G ((k : ℕ) / n * z.1) z.2) (x := z)
+          (Complex.continuousAt_arg (hslit k hk' z.1 hz.1 z.2)) (hq z hz)
       · intro t ht x
         have h1 := hS _ (frac_mem hn1 hk ht) x
         have h2 := hS _ (frac_mem hn1 hk'.le ht) x
@@ -237,7 +239,7 @@ theorem eq_em_of_toC {q : ℍ[ℝ]} (h : q * qi = qi * q) {θ : ℝ}
 /-- [0, 1] への射影 -/
 noncomputable def pj (x : ℝ) : Icc (0 : ℝ) 1 := projIcc 0 1 zero_le_one x
 
-theorem continuous_pj : Continuous pj := continuous_projIcc
+theorem continuous_pj : Continuous pj := continuous_projIcc (h := zero_le_one)
 
 theorem pj_of_mem {x : ℝ} (h : x ∈ Icc (0 : ℝ) 1) : (pj x : ℝ) = x := by
   rw [pj, projIcc_of_mem _ h]
@@ -386,7 +388,7 @@ theorem angle_unique {g : ℝ → ℝ → ℍ[ℝ]} (ho : ∀ x y, Out x y → g
       ((w.2 : ℝ), w.1)))).continuousOn
     (fun y _ x => toC_norm (huc x y) (hun x y))
     (fun x => by show toC (u x 0) = 1; rw [hu1 x 0 (Or.inr (Or.inl le_rfl)), hC1])
-  have hψ : ∀ y ∈ Icc (0 : ℝ) 1, ∀ x, u x y = em (ψ y x) :=
+  have hψ : ∀ y ∈ Icc (0 : ℝ) 1, ∀ x : Icc (0 : ℝ) 1, u x y = em (ψ y x) :=
     fun y hy x => eq_em_of_toC (huc x y) (p2 y hy x)
   -- y = 1 での偏角は x によらず 0
   have h1 : ψ 1 ⟨1, hI1⟩ = 0 := by
@@ -420,6 +422,7 @@ theorem angle_unique {g : ℝ → ℝ → ℍ[ℝ]} (ho : ∀ x y, Out x y → g
       rw [← a, ← a', ← hψ y hy]
       show Q 1 y * ((Q 1 y)⁻¹ * Q' 1 y) = Q' 1 y
       rw [← mul_assoc, mul_inv_cancel₀ (hne 1 y), one_mul]
+    show em (θ y + ψ y ⟨1, hI1⟩ - θ' y) = 1
     rw [sub_eq_add_neg, em_add, em_add, h5, ← em_add, add_neg_cancel, em_zero]
 
 /-- 族の偏角の終点は、2π の整数倍 -/
