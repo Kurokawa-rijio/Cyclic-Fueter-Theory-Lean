@@ -13,7 +13,7 @@
     * exists_gravitating:ε₀ > 0 と K があって、0 < ε < ε₀、α² = ε² のとき、r > 0 で RadialEYMH の解 (W, h, m, σ) があり
         N ≥ 1/2(地平線がない)、
         |W − W₀| ≤ K ε² r√r e^{−r/2}、|h − h₀| ≤ K ε² r/(√(r(1 + r)) (1 + r))、|m| ≤ K ε² r²/(1 + r)²、
-        σ → 1(r → ∞)
+        σ → 1(r → ∞)、中心の近くの粗い評価 Rough(|W'| ≤ C√r、|h'| ≤ C/√r、σ ≥ σ₀ > 0)
     * Near.limits:上の評価から、r → 0 で W → 1、h → 0、m/r → 0、r → ∞ で W → 0、h → 1
 
   断り:動径の方程式は定義として置いた(4 次元の方程式との対応は MonopoleFourDim と MonopoleEinstein)。中心での滑らかさはまだ示していない。
@@ -415,10 +415,58 @@ theorem Near.limits {δ : ℝ} {W h m : ℝ → ℝ} (H : Near δ W h m) (hδ : 
     rw [div_le_div_iff₀ (by positivity) (by linarith)]
     nlinarith
 
+/-- 中心の近くの粗い評価と、σ の下からの評価 -/
+structure Rough (W1 h1 σ : ℝ → ℝ) : Prop where
+  ex : ∃ C, 0 ≤ C ∧ ∀ r, 0 < r → r < 1 → |W1 r| ≤ C * √r ∧ |h1 r| * √r ≤ C
+  low : ∃ σ₀, 0 < σ₀ ∧ ∀ r, 0 < r → σ₀ ≤ σ r
+
+theorem rough_of_good {R ε : ℝ} {V : Fin 5 → ℝ → ℝ} (hε : Adm R ε) (hV : Good R V) :
+    Rough (sW1 ε V) (fun r => sR ε V r / r ^ 2) (sS ε V) := by
+  constructor
+  · obtain ⟨C1, h1, H1⟩ := (cl_gW1 (R := R)).bd
+    obtain ⟨C2, h2, H2⟩ := (cl_gR (R := R)).bd
+    refine ⟨2 * C1 + C2, by positivity, fun r hr hr1 => ⟨?_, ?_⟩⟩
+    · have a1 := (H1 ε r _ _ 0 hε hr (at_bd hV hr) (at_bd hV hr) (by simp)).1
+      have e : wz 1 2 1 r = √r * (1 + r) * ee r := by
+        have e1 : zz r ^ (2 : ℤ) = 1 + r := by
+          have e2 : (2 : ℤ) = ((2 : ℕ) : ℤ) := rfl
+          rw [e2, zpow_natCast, zz_sq hr]
+        rw [wz, e1, zpow_one, pow_one, xx]
+      rw [e] at a1
+      have hx := sqrt_nonneg r
+      have he := ee_le hr
+      have he0 := ee_pos r
+      have a2 : √r * (1 + r) * ee r ≤ √r * 2 * 1 := by gcongr; linarith
+      calc |sW1 ε V r| ≤ C1 * (√r * (1 + r) * ee r) := a1
+        _ ≤ C1 * (√r * 2 * 1) := mul_le_mul_of_nonneg_left a2 h1
+        _ ≤ (2 * C1 + C2) * √r := by nlinarith [mul_nonneg h2 hx]
+    · have a1 := (H2 ε r _ _ 0 hε hr (at_bd hV hr) (at_bd hV hr) (by simp)).1
+      have hx := xx_pos hr
+      have hz := one_le_zz hr
+      have a2 : wz 3 (-3) 0 r ≤ xx r ^ 3 := by
+        have h := wz_nat (r := r) 3 3 0
+        refine (le_of_eq h).trans ?_
+        rw [pow_zero, mul_one]
+        exact div_le_self (by positivity) (one_le_pow₀ hz)
+      have e : r ^ 2 = xx r ^ 4 := by nth_rewrite 1 [← xx_sq hr]; ring
+      show |sR ε V r / r ^ 2| * xx r ≤ _
+      rw [abs_div, abs_of_pos (pow_pos hr 2), e, div_mul_eq_mul_div, div_le_iff₀ (by positivity)]
+      calc |sR ε V r| * xx r ≤ C2 * wz 3 (-3) 0 r * xx r := mul_le_mul_of_nonneg_right a1 hx.le
+        _ ≤ C2 * xx r ^ 3 * xx r := by gcongr
+        _ ≤ (2 * C1 + C2) * xx r ^ 4 := by nlinarith [mul_nonneg h1 (pow_pos hx 4).le]
+  · obtain ⟨c, hc0, hc⟩ := sig_int hε hV
+    refine ⟨exp (-(ε ^ 2 * c)), exp_pos _, fun r hr => exp_le_exp.mpr ?_⟩
+    have a1 := (abs_le.mp (hc r hr).2).2
+    have a2 : c * (1 / (1 + r)) ≤ c := by
+      refine mul_le_of_le_one_right hc0 ?_
+      rw [div_le_one (by linarith)]; linarith
+    have a3 := mul_le_mul_of_nonneg_left (a1.trans a2) (sq_nonneg ε)
+    linarith
+
 /-- 小さい結合で、重力を入れた単極子の動径の方程式の解がある -/
 theorem exists_gravitating : ∃ ε₀ K : ℝ, 0 < ε₀ ∧ 0 ≤ K ∧ ∀ ε, 0 < ε → ε < ε₀ →
     ∃ W W1 h h1 m σ : ℝ → ℝ, RadialEYMH (ε ^ 2) W W1 h h1 m σ ∧ Near (K * ε ^ 2) W h m ∧
-      (∀ r, 0 < r → 1 / 2 ≤ 1 - 2 * m r / r) ∧ Tendsto σ atTop (𝓝 1) := by
+      (∀ r, 0 < r → 1 / 2 ≤ 1 - 2 * m r / r) ∧ Tendsto σ atTop (𝓝 1) ∧ Rough W1 h1 σ := by
   obtain ⟨R, ε₀, h0, hfix⟩ := exists_fix
   obtain ⟨C, H⟩ := exists_con R
   have hC := H.C0
@@ -435,7 +483,7 @@ theorem exists_gravitating : ∃ ε₀ K : ℝ, 0 < ε₀ ∧ 0 ≤ K ∧ ∀ ε
     rw [abs_mul, abs_mul, abs_of_pos he, abs_of_pos hw]
     calc ε * (w * |x|) ≤ ε * (w * ((800000000 * C + |R|) * ε)) := by gcongr
       _ = _ := by ring
-  refine ⟨_, _, _, _, _, _, radial_of_fix H hε hV hf, ⟨?_, ?_, ?_⟩, ?_, sS_tendsto hε hV⟩
+  refine ⟨_, _, _, _, _, _, radial_of_fix H hε hV hf, ⟨?_, ?_, ?_⟩, ?_, sS_tendsto hε hV, rough_of_good hε hV⟩
   · intro r hr
     have h1 := hgen _ _ (wz_pos hr 3 0 1) (hsm 0 (by decide) r hr)
     rw [w301 hr] at h1

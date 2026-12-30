@@ -624,6 +624,7 @@ import CFT.Quantum.NeckGrowthHeadline
 import CFT.Quantum.NeckGrowthMode
 import CFT.Quantum.NeckHedgehogBijection
 import CFT.Quantum.NeckHedgehogDirac
+import CFT.Quantum.NeckHedgehogFields
 import CFT.Quantum.NeckHedgehogGauge
 import CFT.Quantum.NeckInvariantConfiguration
 import CFT.Quantum.NeckKillingFields
@@ -10508,6 +10509,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PsMonopole.radial_of_fix
 #print axioms CFT.PsMonopole.lim_of_bound
 #print axioms CFT.PsMonopole.Near.limits
+#print axioms CFT.PsMonopole.rough_of_good
 #print axioms CFT.PsMonopole.exists_gravitating
 #print axioms CFT.PsMonopole.cs
 #print axioms CFT.PsMonopole.wL_deriv
@@ -10875,6 +10877,34 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NeckDirac.neck_radial
 #print axioms CFT.NeckDirac.xv22_dirac_corr
 #print axioms CFT.NeckDirac.xv22_dirac_corr_nonempty
+#print axioms CFT.NeckDirac.rr3
+#print axioms CFT.NeckDirac.nr_sq
+#print axioms CFT.NeckDirac.off_pos
+#print axioms CFT.NeckDirac.polar
+#print axioms CFT.NeckDirac.polar_inv
+#print axioms CFT.NeckDirac.az_unique
+#print axioms CFT.NeckDirac.az_one
+#print axioms CFT.NeckDirac.az_two
+#print axioms CFT.NeckDirac.rho_mem
+#print axioms CFT.NeckDirac.Sn_rho
+#print axioms CFT.NeckDirac.per_int
+#print axioms CFT.NeckDirac.UB_eq
+#print axioms CFT.NeckDirac.UF_UB
+#print axioms CFT.NeckDirac.UB_unique
+#print axioms CFT.NeckDirac.off_open
+#print axioms CFT.NeckDirac.nr_diff
+#print axioms CFT.NeckDirac.UB_diff_at
+#print axioms CFT.NeckDirac.arg_diff
+#print axioms CFT.NeckDirac.zx_diff
+#print axioms CFT.NeckDirac.UB_diff
+#print axioms CFT.NeckDirac.str_open
+#print axioms CFT.NeckDirac.dirac_zero_iff
+#print axioms CFT.NeckDirac.xv22_field_corr
+#print axioms CFT.NeckDirac.isoR_cont
+#print axioms CFT.NeckDirac.gL_cont
+#print axioms CFT.NeckDirac.cC_cont
+#print axioms CFT.NeckDirac.xv22_axis
+#print axioms CFT.NeckDirac.xv22_axis_nonempty
 #print axioms CFT.NeckDirac.half_facts
 #print axioms CFT.NeckDirac.half_deriv
 #print axioms CFT.NeckDirac.m2

@@ -18,7 +18,7 @@ import CFT.Quantum.MonopoleGravity
 namespace CFT.MonopoleFourDim
 
 open Real Set Filter Topology CFT.DiagonalMetricCurvature CFT.YMAnsatz
-open CFT.PsMonopole (RadialEYMH Near exists_gravitating)
+open CFT.PsMonopole (RadialEYMH Near Rough exists_gravitating)
 
 /-! ### Einstein テンソルの表(QuarticMaxwellBlackHole の einSph_static と同じもの) -/
 
@@ -378,10 +378,10 @@ end
 theorem exists_gravitating_four_dim : ∃ ε₀ K : ℝ, 0 < ε₀ ∧ 0 ≤ K ∧ ∀ ε, 0 < ε → ε < ε₀ →
     ∃ W W1 h h1 m σ : ℝ → ℝ, RadialEYMH (ε ^ 2) W W1 h h1 m σ ∧
       (∀ r, 0 < r → EYMH4 (ε ^ 2) (lap m σ) (rad m) W h r) ∧ Near (K * ε ^ 2) W h m ∧
-      (∀ r, 0 < r → 1 / 2 ≤ nn m r ∧ 0 < σ r) ∧ Tendsto σ atTop (𝓝 1) := by
+      (∀ r, 0 < r → 1 / 2 ≤ nn m r ∧ 0 < σ r) ∧ Tendsto σ atTop (𝓝 1) ∧ Rough W1 h1 σ := by
   obtain ⟨ε₀, K, h0, hK, H⟩ := exists_gravitating
   refine ⟨ε₀, K, h0, hK, fun ε he he1 => ?_⟩
-  obtain ⟨W, W1, h, h1, m, σ, a1, a2, a3, a4⟩ := H ε he he1
-  exact ⟨W, W1, h, h1, m, σ, a1, fun r hr => four_dim_of_radial a1 hr, a2, fun r hr => ⟨a3 r hr, a1.σpos r hr⟩, a4⟩
+  obtain ⟨W, W1, h, h1, m, σ, a1, a2, a3, a4, a5⟩ := H ε he he1
+  exact ⟨W, W1, h, h1, m, σ, a1, fun r hr => four_dim_of_radial a1 hr, a2, fun r hr => ⟨a3 r hr, a1.σpos r hr⟩, a4, a5⟩
 
 end CFT.MonopoleFourDim
