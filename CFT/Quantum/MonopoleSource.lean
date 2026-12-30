@@ -79,14 +79,14 @@ theorem wz_mono (hr : 0 < r) {a b a' b' : ℤ} {c c' : ℕ} (ha : a' ≤ a) (hc 
   obtain ⟨n, rfl⟩ : ∃ n : ℕ, a = a' + n := ⟨(a - a').toNat, by omega⟩
   obtain ⟨m, rfl⟩ : ∃ m : ℕ, c = c' + m := ⟨c - c', by omega⟩
   have h1 : xx r ^ (n : ℤ) ≤ zz r ^ (n : ℤ) := by
-    rw [zpow_natCast, zpow_natCast]; exact pow_le_pow_left hX.le (xx_le_zz r) n
+    rw [zpow_natCast, zpow_natCast]; exact pow_le_pow_left₀ hX.le (xx_le_zz r) n
   have h2 : zz r ^ ((n : ℤ) + b - b') ≤ zz r ^ (8 * m : ℤ) :=
     zpow_le_zpow_right₀ (one_le_zz hr) (by push_cast at h; omega)
   have h3 : zz r ^ (8 * m : ℤ) * ee r ^ m ≤ 4096 ^ m := by
     have e : zz r ^ (8 * m : ℤ) * ee r ^ m = (zz r ^ 8 * ee r) ^ m := by
       rw [mul_pow, ← pow_mul, ← zpow_natCast (zz r) (8 * m)]; push_cast; rfl
     rw [e]
-    exact pow_le_pow_left (by positivity) (zz8 hr) m
+    exact pow_le_pow_left₀ (by positivity) (zz8 hr) m
   have h4 : 0 < wz a' b' c' r := wz_pos hr _ _ _
   have e1 : wz (a' + n) b (c' + m) r
       = wz a' b' c' r * (xx r ^ (n : ℤ) * zz r ^ (b - b') * ee r ^ m) := by
