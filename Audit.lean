@@ -594,6 +594,7 @@ import CFT.Quantum.MonopoleDiracGauge
 import CFT.Quantum.MonopoleDiracOperator
 import CFT.Quantum.MonopoleEnergy
 import CFT.Quantum.MonopoleField
+import CFT.Quantum.MonopoleGravityLinear
 import CFT.Quantum.MonopoleModeAnalysis
 import CFT.Quantum.MonopoleProfile
 import CFT.Quantum.MonopoleYangMills
@@ -10334,6 +10335,24 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PsMonopole.covD_eq
 #print axioms CFT.PsMonopole.magB_eq
 #print axioms CFT.PsMonopole.bogomolny
+#print axioms CFT.PsMonopole.cs
+#print axioms CFT.PsMonopole.wL_deriv
+#print axioms CFT.PsMonopole.kL_deriv
+#print axioms CFT.PsMonopole.wC_deriv
+#print axioms CFT.PsMonopole.kC_deriv
+#print axioms CFT.PsMonopole.pL_deriv
+#print axioms CFT.PsMonopole.qL_deriv
+#print axioms CFT.PsMonopole.pC_deriv
+#print axioms CFT.PsMonopole.qC_deriv
+#print axioms CFT.PsMonopole.det_fund
+#print axioms CFT.PsMonopole.inv_ww
+#print axioms CFT.PsMonopole.inv_wk
+#print axioms CFT.PsMonopole.inv_kw
+#print axioms CFT.PsMonopole.inv_kk
+#print axioms CFT.PsMonopole.solve_L
+#print axioms CFT.PsMonopole.solve_A
+#print axioms CFT.PsMonopole.first_order_F
+#print axioms CFT.PsMonopole.first_order_K
 #print axioms CFT.MonopoleDirac.Fw_deriv
 #print axioms CFT.MonopoleDirac.flux_div
 #print axioms CFT.MonopoleDirac.em_class
