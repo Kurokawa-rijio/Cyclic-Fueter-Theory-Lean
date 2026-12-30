@@ -95,11 +95,11 @@ theorem linY_continuous (ha : Continuous fun q : ℝ × ℝ => a q.1 q.2) (hb : 
     (Real.continuous_exp.comp hA.neg).mul hb
   have k : Continuous fun z : (ℝ × ℝ) × ℝ => (z.1.1, z.2) :=
     (continuous_fst.comp continuous_fst).prod_mk continuous_snd
-  have h : Continuous (Function.uncurry fun (q : ℝ × ℝ) (s : ℝ) => Real.exp (-A q.1 s) * b q.1 s) :=
-    Continuous.comp (g := fun q : ℝ × ℝ => Real.exp (-A q.1 q.2) * b q.1 q.2) g k
-  have hI : Continuous fun q : ℝ × ℝ => ∫ s in t1..q.2, Real.exp (-A q.1 s) * b q.1 s :=
-    intervalIntegral.continuous_parametric_intervalIntegral_of_continuous
-      (f := fun (q : ℝ × ℝ) (s : ℝ) => Real.exp (-A q.1 s) * b q.1 s) h continuous_snd
+  obtain ⟨G, hG⟩ : ∃ G : ℝ → ℝ → ℝ, ∀ p s, G p s = Real.exp (-A p s) * b p s := ⟨_, fun _ _ => rfl⟩
+  simp only [← hG] at g ⊢
+  have h : Continuous (Function.uncurry fun (q : ℝ × ℝ) (s : ℝ) => G q.1 s) := g.comp k
+  have hI : Continuous fun q : ℝ × ℝ => ∫ s in t1..q.2, G q.1 s :=
+    intervalIntegral.continuous_parametric_intervalIntegral_of_continuous h continuous_snd
   exact (Real.continuous_exp.comp hA).mul (continuous_const.add hI)
 
 theorem linY_start (p : ℝ) : linY a b t1 y1 p t1 = y1 := by simp [linY, linA]
