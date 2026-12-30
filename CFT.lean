@@ -329,6 +329,7 @@ import CFT.Junction.NullShellJunction
 import CFT.Junction.RealFunctionClosings
 import CFT.Junction.RealFunctionJunction
 import CFT.Junction.RootJunctionJump
+import CFT.Junction.SmallSecondOrder
 import CFT.Junction.SmoothJunctionLinear
 import CFT.Junction.SphericalJunction
 import CFT.Quantum.AdiabaticMode

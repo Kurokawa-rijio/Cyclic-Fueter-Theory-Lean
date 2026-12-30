@@ -332,6 +332,7 @@ import CFT.Junction.NullShellJunction
 import CFT.Junction.RealFunctionClosings
 import CFT.Junction.RealFunctionJunction
 import CFT.Junction.RootJunctionJump
+import CFT.Junction.SmallSecondOrder
 import CFT.Junction.SmoothJunctionLinear
 import CFT.Junction.SphericalJunction
 import CFT.Quantum.AdiabaticMode
@@ -6725,6 +6726,17 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.RootJunction.hamC_quadratic
 #print axioms CFT.RootJunction.junction_two_values
 #print axioms CFT.RootJunction.no_C2_junction
+#print axioms CFT.SmoothJunction.I1_continuous
+#print axioms CFT.SmoothJunction.I2_continuous
+#print axioms CFT.SmoothJunction.slice
+#print axioms CFT.SmoothJunction.I1_hasDeriv
+#print axioms CFT.SmoothJunction.I2_hasDeriv
+#print axioms CFT.SmoothJunction.I1_zero
+#print axioms CFT.SmoothJunction.I2_zero
+#print axioms CFT.SmoothJunction.I1_nonneg
+#print axioms CFT.SmoothJunction.I1_sub
+#print axioms CFT.SmoothJunction.I2_sub
+#print axioms CFT.SmoothJunction.exists_small
 #print axioms CFT.SmoothJunction.constr_of_linear
 #print axioms CFT.SmoothJunction.linA_continuous
 #print axioms CFT.SmoothJunction.linY_continuous
