@@ -176,9 +176,9 @@ theorem bl0_single (F : ℤ → Module.End ℂ T2) (t : ℤ) (x : T2) :
 theorem ext2 {F G : Module.End ℂ S2} (h : ∀ t f g, F (Finsupp.single t (f ⊠ g)) = G (Finsupp.single t (f ⊠ g))) :
     F = G := by
   refine Finsupp.lhom_ext fun t x => ?_
-  refine tp_ind x ?_ (h t) fun x y hx hy => ?_
-  · rw [Finsupp.single_zero, map_zero, map_zero]
-  · rw [Finsupp.single_add, map_add, map_add, hx, hy]
+  refine tp_ind (C := fun x => F (Finsupp.single t x) = G (Finsupp.single t x)) x ?_ (h t) fun x y hx hy => ?_
+  · beta_reduce; rw [Finsupp.single_zero, map_zero, map_zero]
+  · beta_reduce at hx hy ⊢; rw [Finsupp.single_add, map_add, map_add, hx, hy]
 
 theorem fin2 (F : ℤ → Module.End ℂ S2)
     (hF : ∀ t f g, ∃ N : ℤ, ∀ l, N ≤ l → F l (Finsupp.single t (f ⊠ g)) = 0) (v : S2) :
@@ -192,7 +192,8 @@ theorem fin2 (F : ℤ → Module.End ℂ S2)
   | h0 => exact ⟨0, fun l _ => map_zero _⟩
   | hadd f g hf hg => exact add _ _ hf hg
   | hsingle t x =>
-    refine tp_ind x ⟨0, fun l _ => by rw [Finsupp.single_zero, map_zero]⟩ (hF t) fun x y hx hy => ?_
+    refine tp_ind (C := fun x => ∃ N : ℤ, ∀ l, N ≤ l → F l (Finsupp.single t x) = 0) x ⟨0, fun l _ => by rw [Finsupp.single_zero, map_zero]⟩ (hF t) fun x y hx hy => ?_
+    beta_reduce at hx hy ⊢
     rw [Finsupp.single_add]
     exact add _ _ hx hy
 
@@ -383,6 +384,18 @@ theorem T0_k (h : Grav j k w) (p q c : ℂ) (m : ℤ) : T h p q c 0 * k m = k m 
   rw [T0_bp, T0_bm]
   module
 
+theorem T0_jn (h : Grav j k w) (p q c : ℂ) (n : ℕ) :
+    T h p q c 0 * j (-(n : ℤ)) = j (-(n : ℤ)) * T h p q c 0 + (n : ℂ) • j (-(n : ℤ)) := by
+  rw [T0_j]; push_cast; module
+
+theorem T0_kn (h : Grav j k w) (p q c : ℂ) (n : ℕ) :
+    T h p q c 0 * k (-(n : ℤ)) = k (-(n : ℤ)) * T h p q c 0 + (n : ℂ) • k (-(n : ℤ)) := by
+  rw [T0_k]; push_cast; module
+
+theorem T0_wn (h : Grav j k w) (p q c : ℂ) (n : ℕ) :
+    T h p q c 0 * w (-(n : ℤ)) = w (-(n : ℤ)) * T h p q c 0 + (n : ℂ) • w (-(n : ℤ)) := by
+  rw [T0_w]; push_cast; module
+
 /-- 真空の上の L_0 -/
 theorem L0_vac {a : ℤ → Module.End ℂ V} (h : Osc a) (v : V) (z : ℂ) (h0 : a 0 v = z • v) (hp : ∀ l, 0 < l → a l v = 0) :
     L h 0 v = (z ^ 2 / 2) • v := by
@@ -425,10 +438,8 @@ theorem G2_s (t : ℤ) (f g : R) : G2 (Finsupp.single t (f ⊠ g)) = Finsupp.sin
 theorem G2_W (c' c : Fin 3 → ℂ) (s r : ℤ) : G2 * W2 c' c s r - W2 c' c s r * G2 = ((r : ℂ) - s) • W2 c' c s r := by
   refine ext2 fun t f g => ?_
   simp only [LinearMap.sub_apply, LinearMap.mul_apply, LinearMap.smul_apply]
-  rw [W2_s, G2_s, G2_s, Finsupp.single_sub, map_sub, W2_s, W2_s, vo_Nd, vo_Nd, tp_subl,
-    tp_subr, tp_smull, tp_smulr, ← Finsupp.single_sub,
-    ← Finsupp.single_sub, Finsupp.smul_single]
-  congr 1
+  rw [W2_s, G2_s, G2_s, Finsupp.single_sub (a := t), map_sub, W2_s, W2_s, vo_Nd, vo_Nd]
+  simp only [tp_subl, tp_subr, tp_smull, tp_smulr, Finsupp.single_sub, ← Finsupp.smul_single]
   module
 
 /-- 左の x_i をかける（定義）、右の x_i をかける（定義） -/
@@ -497,16 +508,15 @@ theorem TL_XL (A B D p q c : ℂ) (i : Fin 3 × ℕ) :
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · rw [T_commute (gravL A B D) p q c (XL (a, 0)) (XL0_JL a 0 1 A) (XL0_JL a 1 0 B) (XL0_JL a 2 2 D) 0]
     simp
-  · have hc : ((-(n : ℤ) : ℤ) : ℂ) = -(n : ℂ) := by push_cast; rfl
-    fin_cases a
-    · have := T0_j (gravL A B D) p q c (-(n : ℤ))
-      rw [hc, neg_smul, sub_neg_eq_add, ← XL_eq 0 1 A hn] at this
+  · fin_cases a
+    · have := T0_jn (gravL A B D) p q c n
+      rw [← XL_eq 0 1 A hn] at this
       exact this
-    · have := T0_k (gravL A B D) p q c (-(n : ℤ))
-      rw [hc, neg_smul, sub_neg_eq_add, ← XL_eq 1 0 B hn] at this
+    · have := T0_kn (gravL A B D) p q c n
+      rw [← XL_eq 1 0 B hn] at this
       exact this
-    · have := T0_w (gravL A B D) p q c (-(n : ℤ))
-      rw [hc, neg_smul, sub_neg_eq_add, ← XL_eq 2 2 D hn] at this
+    · have := T0_wn (gravL A B D) p q c n
+      rw [← XL_eq 2 2 D hn] at this
       exact this
 
 theorem TR_XR (A B D p q c : ℂ) (i : Fin 3 × ℕ) :
@@ -515,16 +525,15 @@ theorem TR_XR (A B D p q c : ℂ) (i : Fin 3 × ℕ) :
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · rw [T_commute (gravR A B D) p q c (XR (a, 0)) (XR0_JR a 0 1 A) (XR0_JR a 1 0 B) (XR0_JR a 2 2 D) 0]
     simp
-  · have hc : ((-(n : ℤ) : ℤ) : ℂ) = -(n : ℂ) := by push_cast; rfl
-    fin_cases a
-    · have := T0_j (gravR A B D) p q c (-(n : ℤ))
-      rw [hc, neg_smul, sub_neg_eq_add, ← XR_eq 0 1 A hn] at this
+  · fin_cases a
+    · have := T0_jn (gravR A B D) p q c n
+      rw [← XR_eq 0 1 A hn] at this
       exact this
-    · have := T0_k (gravR A B D) p q c (-(n : ℤ))
-      rw [hc, neg_smul, sub_neg_eq_add, ← XR_eq 1 0 B hn] at this
+    · have := T0_kn (gravR A B D) p q c n
+      rw [← XR_eq 1 0 B hn] at this
       exact this
-    · have := T0_w (gravR A B D) p q c (-(n : ℤ))
-      rw [hc, neg_smul, sub_neg_eq_add, ← XR_eq 2 2 D hn] at this
+    · have := T0_wn (gravR A B D) p q c n
+      rw [← XR_eq 2 2 D hn] at this
       exact this
 
 theorem mo_one (a b : Fin 3) (z : ℂ) {l : ℤ} (hl : 0 < l) : mo a b z l (1 : R) = 0 := by
@@ -581,7 +590,6 @@ theorem T0_diff (A B D p q c : ℂ) : T (gravL A B D) p q c 0 - T (gravR A B D) 
         mul_smul_comm, tp_addr, tp_smulr, mul_comm x, ← tp_negr]
       rw [XR_s, ← Finsupp.single_sub, mul_neg, tp_negr]
       congr 1
-      abel
   refine ext2 fun t f g => ?_
   rw [G2_s]
   induction f using MvPolynomial.induction_on with

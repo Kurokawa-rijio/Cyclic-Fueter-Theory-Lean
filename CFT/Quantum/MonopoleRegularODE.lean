@@ -10,6 +10,7 @@
     * decay:|f| ≤ K s^θ(c + 2θ > 0)なら |g| ≤ K s^θ/(c + 2θ)
     * reg:f が C^k なら、g(0) = f(0)/c とおいて g も C^k
     * gain:f = f₀ + s f₁ で f₀ が C^{k+1}、f₁ が C^k なら、g は C^{k+1}(1 階上がる)
+  g についての仮定は、s > 0 で方程式をみたすこと(Sol)、同次の解を含まないこと(Van)、reg と gain では g(0) = f(0)/c。
 -/
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.Calculus.MeanValue

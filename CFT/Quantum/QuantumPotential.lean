@@ -450,7 +450,7 @@ theorem J00_const (z : ℂ) (ρ : ℝ) {X : ℝ} (hX : 0 < X) :
     Measure.integral_comp_mul_left (fun y : ℝ => cexp (-bb y)) (√X)
   unfold J
   rw [integral_congr_ae (Eventually.of_forall e), integral_mul_left, hc,
-    abs_of_nonneg (inv_nonneg.mpr (Real.sqrt_nonneg X)), real_smul]
+    _root_.abs_of_nonneg (inv_nonneg.mpr (Real.sqrt_nonneg X)), real_smul]
   unfold K
   ring
 

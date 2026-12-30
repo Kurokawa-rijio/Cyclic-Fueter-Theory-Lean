@@ -2,7 +2,7 @@
 
 この一覧は `scripts/GenerateFileGuide.py` が現在のモジュール構成から生成する。各行の説明はそのモジュール冒頭のコメントの第1行であり、モジュール自身の主張の要約である。冒頭説明のないモジュールはその旨を明記する。定理数は `theorem` / `lemma` 宣言の字面の数であり、種類分類（定義・計算・部品・主張）ではない。
 
-モジュール総数: 1437（冒頭説明なし: 0）
+モジュール総数: 1452（冒頭説明なし: 0）
 
 ## Cartan（45 モジュール）
 
@@ -360,7 +360,7 @@
 | `CFT/Junction/RootJunctionJump.lean` | 根幹の見直し 1:接合での「跳び」の診断 | 5 |
 | `CFT/Junction/SphericalJunction.lean` | α-III.9(Z23):Gauss–Codazzi 分解と接合の統一(球対称での定式化) | 5 |
 
-## Quantum（655 モジュール）
+## Quantum（670 モジュール）
 
 | パス | 冒頭説明（第1行） | 定理・補題数 |
 |---|---|---:|
@@ -394,6 +394,7 @@
 | `CFT/Quantum/CDSectorPotential.lean` | 命題 4 の続き 3：(c, d) の 18 次元のポテンシャルをこの幾何から導く | 5 |
 | `CFT/Quantum/CanonicalAction.lean` | 鍵 K4（XV.12）：4 次元の Einstein–Yang–Mills の作用から、球対称な正準形式を出す（G = 1）。 | 6 |
 | `CFT/Quantum/CanonicalFormalism.lean` | 命題集 `LEAN_GAP_TREES.md` 1-7（正準形式への移行）： | 9 |
+| `CFT/Quantum/CanonicalModes.lean` | XV.13 の部品（B）：場 X, ρ, φ と運動量の Fourier 係数から、拘束のモード j, k, w を作る。 | 17 |
 | `CFT/Quantum/CapArealRadiusExpansionAssembly.lean` | 帽子の面積半径と膨張、波面の上の周辺的な捕捉の組立て。 | 2 |
 | `CFT/Quantum/CapDiracPartnerAssembly.lean` | 帽子と首の 2 次元 Dirac 場の相方作用素の組立て。 | 7 |
 | `CFT/Quantum/CapGegenbauer.lean` | X.11-W（1）：帽子の上のゲージ場のモード φ_n(χ) = sin²χ·C_n^{(2)}(cos χ) と、その完全性。 | 6 |
@@ -628,16 +629,23 @@
 | `CFT/Quantum/MollTest.lean` | 磨いた関数の、もとの試験関数（VI.8、流れによる不変の道具）。 | 12 |
 | `CFT/Quantum/MomentumSpaceMetrics.lean` | 鍵 K2（V.1 の補足）：開球の二つの計量は、運動量空間の量子計量と質量殻の誘導計量である。 | 2 |
 | `CFT/Quantum/MonopoleBounds.lean` | XI.7-B の重力の部分、2 段目の準備:基本解の大きさの評価(r > 0) | 27 |
+| `CFT/Quantum/MonopoleCentre.lean` | XI.7-B の重力の部分、7 段目:中心での滑らかさ(s = r² の方程式の系) | 36 |
+| `CFT/Quantum/MonopoleCentreBounds.lean` | XI.7-B の重力の部分、7 段目の続き:動径の方程式の解から、中心の系 Sys の仮定を出す | 33 |
 | `CFT/Quantum/MonopoleDiracBase.lean` | 鍵 K2（VII.7）：S² の単極子の Dirac 方程式で使う関数（部品 1）。 | 28 |
 | `CFT/Quantum/MonopoleDiracGauge.lean` | 鍵 K2（VII.7）：単極子の束の大域的な切断、磁束、Dirac 作用素の二乗（部品 3）。 | 15 |
 | `CFT/Quantum/MonopoleDiracOperator.lean` | 鍵 K2（VII.7）：S² の単極子の Dirac 作用素（部品 2）。枠の Dirac 作用素 `FrameDirac.dirac` から実際に作る。 | 19 |
+| `CFT/Quantum/MonopoleEinstein.lean` | XI.7-B の重力の部分、6 段目の後半:Einstein の 16 成分と、4 次元の方程式の解の存在 | 16 |
 | `CFT/Quantum/MonopoleEnergy.lean` | XI.7-B の 3 段目:Prasad–Sommerfield 解のエネルギー 4π と、遠方での磁場の流束 | 19 |
 | `CFT/Quantum/MonopoleField.lean` | XI.7-B の 2 段目:Prasad–Sommerfield 解を ℝ³ の場として書く(中心でも滑らか) | 29 |
 | `CFT/Quantum/MonopoleFixedPoint.lean` | XI.7-B の重力の部分、4 段目:小さい結合での不動点の存在 | 43 |
+| `CFT/Quantum/MonopoleFourDim.lean` | XI.7-B の重力の部分、6 段目:動径の方程式の解は、4 次元の Einstein–Yang–Mills–Higgs の方程式の全成分をみたす | 10 |
+| `CFT/Quantum/MonopoleGravity.lean` | XI.7-B の重力の部分、5 段目:小さい結合で、重力を入れた単極子の動径の方程式の解がある | 20 |
 | `CFT/Quantum/MonopoleGravityLinear.lean` | XI.7-B の重力の部分、1 段目:Prasad–Sommerfield 解のまわりの線形化の、具体的な基本解 | 18 |
 | `CFT/Quantum/MonopoleGreen.lean` | XI.7-B の重力の部分、2 段目:線形化した方程式を解く積分の式と、その重みつきの評価 | 56 |
 | `CFT/Quantum/MonopoleModeAnalysis.lean` | 鍵 K2（VII.7）：成分の方程式の L² の解の完全性（部品 4）。 | 17 |
 | `CFT/Quantum/MonopoleProfile.lean` | XI.7-B の 1 段目:Prasad–Sommerfield 解の動径関数 W = x/sinh x、h = coth x − 1/x の、中心と遠方 | 30 |
+| `CFT/Quantum/MonopoleRegularODE.lean` | XI.7-B の重力の部分、7 段目の準備:s = 0 に特異点をもつ 1 階の方程式の解の滑らかさ | 6 |
+| `CFT/Quantum/MonopoleSmooth.lean` | XI.7-B の重力の部分、7 段目の結論:重力を入れた単極子は、中心でも滑らか | 14 |
 | `CFT/Quantum/MonopoleSource.lean` | XI.7-B の重力の部分、3 段目:重力から来る源の評価 | 49 |
 | `CFT/Quantum/MonopoleYangMills.lean` | XI.7-B の 2 段目の続き:Prasad–Sommerfield 解は 2 階の Yang–Mills–Higgs の方程式をみたす | 16 |
 | `CFT/Quantum/MonopoleZeroModeComplete.lean` | 鍵 K2（VII.7）：S² の単極子の Dirac 作用素のゼロモードの空間と、その次元（部品 6）。 | 23 |
@@ -654,8 +662,11 @@
 | `CFT/Quantum/NeckGeometricOptics.lean` | 鍵 K6（X.2）：首 −dt² + cos²(t/ℓ)dz² の上の波、アイコナール方程式、質量ゼロの Hamilton–Jacobi 方程式。 | 17 |
 | `CFT/Quantum/NeckGrowthHeadline.lean` | XI.1（2）：首の不安定性の時間スケール。見出しの組立て。 | 4 |
 | `CFT/Quantum/NeckGrowthMode.lean` | XI.1（1）：首の上の W のゆらぎの、時間とともに増えるモードの存在と増える速さの下限。 | 6 |
+| `CFT/Quantum/NeckHedgehogBijection.lean` | XV.22（7）：場の変換 U は各点で全単射で、φ について一価、成分の 2 乗の和を 2 倍にする。 | 16 |
 | `CFT/Quantum/NeckHedgehogDirac.lean` | XV.22（6）：ヘッジホッグの場の中の Dirac 作用素（直交座標の枠）と、一方向の単極子の場の中の Dirac 作用素（球面の枠）の対応。 | 39 |
+| `CFT/Quantum/NeckHedgehogFields.lean` | XV.22（8）：U による場の対応と、ゼロモードの空間の対応。 | 31 |
 | `CFT/Quantum/NeckHedgehogGauge.lean` | XV.22（5）：ヘッジホッグの場と、一方向の単極子 A³ = cos θ dφ をつなぐゲージ変換。 | 21 |
+| `CFT/Quantum/NeckHedgehogModes.lean` | XV.22（9）：球面のゼロモードは、直交座標の枠では ε と (x̂·σ)ε。 | 7 |
 | `CFT/Quantum/NeckInvariantConfiguration.lean` | 不変な配位の分類：生成子の作用から不変性の式を導く | 14 |
 | `CFT/Quantum/NeckKillingFields.lean` | 鍵 K1（XV.7）：帽子のゲージの対称性 = 首 AdS₂ の無限小の等長変換。 | 15 |
 | `CFT/Quantum/NeckKillingSigns.lean` | 首の dilaton が選ぶ Killing ベクトルと温度：温度を仮定しない形 | 3 |
@@ -850,6 +861,7 @@
 | `CFT/Quantum/QG9TensorMixing.lean` | QG9・QG11′：物質と重力子を乗せたミニ超空間と、テンソル部門の 2×2 の混合 | 8 |
 | `CFT/Quantum/QuantizationPhaseU2.lean` | 命題 1：量子化の位相の正体 ― ケイリー変換と π₁(U(2)) = ℤ の指標 | 8 |
 | `CFT/Quantum/QuantizationUnitsStage2.lean` | 命題帳 段2（QG15・QG5b・L2・QG17・QG19）：量子化条件の単位合わせと、一様モードの零点 | 12 |
+| `CFT/Quantum/QuantumPotential.lean` | XV.13 の部品（B）：実際の相互作用 U（W² と W⁴ の部分も含む）の量子補正を、ħ について厳密に作る。 | 58 |
 | `CFT/Quantum/QuantumSphericalWDW.lean` | 理論の完成・段階 3:球対称な部分の Wheeler–DeWitt 方程式(G = 1) | 10 |
 | `CFT/Quantum/QuantumStressBackreaction.lean` | α-V.7 (Z31):量子場の応力と重力の反作用(帽子 = 閉じた輻射 FRW) | 5 |
 | `CFT/Quantum/QuantumStressBackreactionAssembly.lean` | 共形場の量子応力と半古典的な反作用の組立て | 1 |
@@ -966,6 +978,7 @@
 | `CFT/Quantum/TwoBetaIdentity.lean` | 二つの β の同一性：鎖の周期と量子化パラメータの分離 | 31 |
 | `CFT/Quantum/TwoQuantumNumbers.lean` | α-XIV.7：二つの n は、同じ sl(2,ℝ) の別の種類の表現に属する。 | 57 |
 | `CFT/Quantum/TwoQuantumNumbersFull.lean` | XIV.7 の仕上げ：二つの n は別物。 | 24 |
+| `CFT/Quantum/TwoSided.lean` | XV.13 の部品（B）：左右両方の向きをもつ具体的な作用素。 | 72 |
 | `CFT/Quantum/UniformActionWdw.lean` | XV.8 (c)：一様等方な部分の Wheeler–DeWitt 方程式を、4 次元の Einstein–Hilbert + Yang–Mills の作用から導く。 | 7 |
 | `CFT/Quantum/UniformEinsteinYangMills.lean` | 鍵 K1（X.11-B）：一様等方な Einstein–Yang–Mills の方程式を、4 次元の全成分から導く。 | 16 |
 | `CFT/Quantum/UniformFactorization.lean` | 一様等方な EYM の因数分解。 | 16 |
@@ -976,6 +989,8 @@
 | `CFT/Quantum/VII4Headline.lean` | VII.4 の見出し：S⁹ の楕円体変形で、面積で規格化した Dirac 作用素の最低固有値の 2 次の係数は 99/250 > 0。 | 8 |
 | `CFT/Quantum/VectorMode.lean` | 質量 m のベクトル場の縦波と、最小結合のスカラー場のモードの断熱展開（V.7 の部品） | 14 |
 | `CFT/Quantum/VectorStressCap.lean` | 自由なゲージ場（1 本）の、帽子の時空の上のエネルギー密度（V.7 の部品） | 5 |
+| `CFT/Quantum/VertexModel.lean` | XV.13 の部品（B）：`VertexWeight` の仮定をみたす具体的な作用素。 | 23 |
+| `CFT/Quantum/VertexWeight.lean` | XV.13 の部品（B）：相互作用 U の「重みの式」を、無限個のモードの代数から導く。 | 25 |
 | `CFT/Quantum/Virasoro.lean` | XV.13 の部品（B）：無限個の振動子から作った L_n の交換関係と、中心項。 | 18 |
 | `CFT/Quantum/WDWAffineVariable.lean` | 命題集 `LEAN_GAP_TREES.md` 5-1（作用素の対称性）の残り：a 変数から | 8 |
 | `CFT/Quantum/WDWBoundaryConditions.lean` | 命題集 `LEAN_GAP_TREES.md` 5-8（波動関数の境界条件（特異境界での振る舞い））。 | 10 |
