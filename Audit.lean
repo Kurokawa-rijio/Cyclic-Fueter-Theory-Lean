@@ -10924,6 +10924,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PsMonopole.mass_at_zero
 #print axioms CFT.PsMonopole.mass_zero
 #print axioms CFT.PsMonopole.fix_explicit
+#print axioms CFT.PsMonopole.near_of_fix
 #print axioms CFT.PsMonopole.exists_explicit
 #print axioms CFT.MonopoleCartesian.exists_solution_explicit
 #print axioms CFT.PsMonopole.G_hasDerivAt
