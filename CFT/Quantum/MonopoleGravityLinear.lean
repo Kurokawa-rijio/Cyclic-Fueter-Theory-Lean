@@ -17,11 +17,14 @@
     * inv_ww など:二組の基本解は互いに逆行列
     * solve_L, solve_A:定数変化法。積分した係数から (L) と (A) の解ができる
     * first_order_F, first_order_K:重力を入れた動径の方程式を F = W' + Wh、K = r²h' − (1 − W²) で書くと、
-      (A) と同じ主要部に、重力から来る項 s₁、s₂ を足した 1 階の方程式になる
+      F' = hF + (W/r²)K + s₁、K' = 2WF + s₂ になる(s₁、s₂ は重力から来る項)。
+      p = F、q = K/2、s = s₁、t = s₂/2 とおくと (A) と同じ形。ただし、ここの W、h は重力を入れた未知関数で、
+      (A) の係数は平坦な解なので、その差は 2 次の項として別に扱う
 
   断り:ここにあるのは線形化の解の公式と、方程式の書きかえだけ。重力を入れた解の存在はまだ示していない。
   動径の方程式 (Nσ W')' = σ(W(W² − 1)/r² + W h²)、(r² Nσ h')' = 2σ W² h は、計量
-  −Nσ² dt² + dr²/N + r² dΩ² のものとして仮定の形で置いた(4 次元の方程式からの導出は、ここにはない)。
+  −Nσ² dt² + dr²/N + r² dΩ² のもの(静的、電場なし、ゲージ結合 1、Higgs のポテンシャル 0)として仮定の形で置いた。
+  4 次元の方程式からの導出と、N、σ を決める Einstein の方程式は、ここにはない。
 -/
 import CFT.Quantum.MonopoleProfile
 
@@ -63,7 +66,7 @@ theorem wL_deriv (hr : r ≠ 0) :
   have hc := cs r
   rw [psW_eq hr, psh_eq hr, wL, kL, ← sub_eq_zero]
   refine Eq.trans ?_ (mul_eq_zero_of_left hc (-(r ^ 2 / Real.sinh r ^ 3)))
-  field_simp; ring
+  field_simp; linear_combination (-(r ^ 3 * Real.sinh r ^ 7)) * hc
 
 theorem kL_deriv (hr : r ≠ 0) :
     HasDerivAt kL (-(2 * psW r / r ^ 2 * wL r)) r := by
@@ -74,7 +77,7 @@ theorem kL_deriv (hr : r ≠ 0) :
   have hc := cs r
   rw [psW_eq hr, wL, ← sub_eq_zero]
   refine Eq.trans ?_ (mul_eq_zero_of_left hc (1 / Real.sinh r ^ 2))
-  field_simp; ring
+  field_simp; linear_combination (r ^ 2 * Real.sinh r ^ 5) * hc
 
 theorem wC_deriv (hr : r ≠ 0) :
     HasDerivAt wC (-(psh r * wC r) - psW r * kC r) r := by
@@ -85,7 +88,7 @@ theorem wC_deriv (hr : r ≠ 0) :
   have hc := cs r
   rw [psW_eq hr, psh_eq hr, wC, kC, ← sub_eq_zero]
   refine Eq.trans ?_ (mul_eq_zero_of_left hc (-(r / Real.sinh r ^ 3)))
-  field_simp; ring
+  field_simp; linear_combination (-(r ^ 2 * Real.sinh r ^ 7)) * hc
 
 theorem kC_deriv (hr : r ≠ 0) :
     HasDerivAt kC (-(2 * psW r / r ^ 2 * wC r)) r := by
@@ -104,7 +107,7 @@ theorem pL_deriv (hr : r ≠ 0) :
   have hc := cs r
   rw [psW_eq hr, psh_eq hr, pL, qL, ← sub_eq_zero]
   refine Eq.trans ?_ (mul_eq_zero_of_left hc (-(1 / (Real.sinh r * r))))
-  field_simp; ring
+  field_simp; linear_combination (-(r ^ 5 * Real.sinh r ^ 5)) * hc
 
 theorem qL_deriv (hr : r ≠ 0) : HasDerivAt qL (psW r * pL r) r := by
   have hs := sinh_ne hr
@@ -114,7 +117,7 @@ theorem qL_deriv (hr : r ≠ 0) : HasDerivAt qL (psW r * pL r) r := by
   have hc := cs r
   rw [psW_eq hr, pL, ← sub_eq_zero]
   refine Eq.trans ?_ (mul_eq_zero_of_left hc (-(r / Real.sinh r ^ 2)))
-  field_simp; ring
+  field_simp; linear_combination (-(r ^ 2 * Real.sinh r ^ 2)) * hc
 
 theorem pC_deriv (hr : r ≠ 0) :
     HasDerivAt pC (psh r * pC r + 2 * psW r / r ^ 2 * qC r) r := by
@@ -132,7 +135,7 @@ theorem qC_deriv (hr : r ≠ 0) : HasDerivAt qC (psW r * pC r) r := by
   have hc := cs r
   rw [psW_eq hr, pC, ← sub_eq_zero]
   refine Eq.trans ?_ (mul_eq_zero_of_left hc (1 / Real.sinh r ^ 2))
-  field_simp; ring
+  field_simp; linear_combination (r * Real.sinh r ^ 2) * hc
 
 /-- 行列式は W -/
 theorem det_fund (hr : r ≠ 0) : wL r * kC r - wC r * kL r = psW r := by
@@ -140,7 +143,7 @@ theorem det_fund (hr : r ≠ 0) : wL r * kC r - wC r * kL r = psW r := by
   have hc := cs r
   rw [psW_eq hr, wL, wC, kL, kC, ← sub_eq_zero]
   refine Eq.trans ?_ (mul_eq_zero_of_left hc (r / Real.sinh r ^ 3))
-  field_simp; ring
+  field_simp; linear_combination (r * Real.sinh r ^ 2) * hc
 
 /-! ### 互いに逆行列 -/
 
@@ -149,7 +152,7 @@ theorem inv_ww (hr : r ≠ 0) : wL r * pC r + wC r * pL r = 1 := by
   have hc := cs r
   rw [wL, wC, pL, pC, ← sub_eq_zero]
   refine Eq.trans ?_ (mul_eq_zero_of_left hc (1 / Real.sinh r ^ 2))
-  field_simp; ring
+  field_simp; linear_combination (r * Real.sinh r) * hc
 
 theorem inv_wk (hr : r ≠ 0) : wL r * qC r + wC r * qL r = 0 := by
   have hs := sinh_ne hr
@@ -166,7 +169,7 @@ theorem inv_kk (hr : r ≠ 0) : kL r * qC r + kC r * qL r = 1 := by
   have hc := cs r
   rw [kL, kC, qL, qC, ← sub_eq_zero]
   refine Eq.trans ?_ (mul_eq_zero_of_left hc (1 / Real.sinh r ^ 2))
-  field_simp; ring
+  field_simp; linear_combination (Real.sinh r) * hc
 
 /-! ### 定数変化法 -/
 
@@ -233,7 +236,7 @@ theorem first_order_F (hr : r ≠ 0) {N σ W W1 h : ℝ → ℝ} {N1 σ1 W2 h1 :
     rw [sub_eq_zero.mp key.symm]; exact e1
 
 /-- (r² Nσ h')' = 2σ W² h を K = r²h' − (1 − W²) で書くと K' = 2WF + s₂、
-    s₂ = 2W²h (1/N − 1) − (N'/N + σ'/σ) r² h' -/
+    s₂ = 2W²h (1/N − 1) − (N'/N + σ'/σ) r² h'。q には r² h' を入れて使う(型の上では任意の微分可能な関数) -/
 theorem first_order_K {N σ W q h : ℝ → ℝ} {N1 σ1 W1 q1 : ℝ}
     (hN0 : N r ≠ 0) (hσ0 : σ r ≠ 0) (hN : HasDerivAt N N1 r) (hσ : HasDerivAt σ σ1 r)
     (hW : HasDerivAt W W1 r) (hq : HasDerivAt q q1 r) :

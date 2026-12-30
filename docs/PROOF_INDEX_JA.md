@@ -538,6 +538,9 @@
   - `CFT/Quantum/HiggsReduction.lean`：`higgs_reduction`
   - `CFT/Quantum/HiggsCapNeck.lean`：`cap_symmetric_iff`、`cap_with_constant_exists`、`xi7_headline`
 - **XI.7-B**（🔒）Higgs が一様でない帽子 = 単極子の芯
+  - `CFT/Quantum/MonopoleField.lean`：`bogomolny`
+  - `CFT/Quantum/MonopoleYangMills.lean`：`higgs_equation`、`yang_mills`
+  - `CFT/Quantum/MonopoleEnergy.lean`：`energy_eq`、`flux_tendsto`
   - `CFT/Spherical/OmegaLastItems.lean`：`ol_ps_W`、`ol_ps_h`
   - `CFT/Unification/ClaimAssemblyXIXII.lean`：`xi7b_ps_bogomolny_second_order`、`xi7b_ps_centre_W_limit`
 - **XI.7-C**（完（連言）単極子 = 球面の上の向きの統計力学

@@ -1356,10 +1356,10 @@ alias XI_7_oc_higgs_vev := CFT.OC.oc_higgs_vev
 /-- XI.7(ダンベル、部（推論欠落）、旧:完):Higgs を入れたときの帽子と首:W = cos χ は Higgs の質量項があると解でない(残差 −Ω²m²h² cos χ)。Higgs が真空の値 h = v にとどまる一様な解は W = 0 を要求する(首は h = v のまま厳密解)。帽子が残るのは対称な相 h ≡ 0 のときで、ポテンシャル λv⁴/4 が宇宙定数として加わる。運動学:帽子・首。作用:EYM + 随伴 Higgs。力学:首は残り、帽子は対称な相でだけ残る -/
 alias XI_7_oc_higgs_sym := CFT.OC.oc_higgs_sym
 
-/-- XI.7-B(ダンベル、部（推論欠落）、旧:完(外)):Higgs が一様でない帽子 = 単極子の芯:平坦な極限の厳密解(Prasad–Sommerfield)W = x/sinh x、h = coth x − 1/x は Bogomolny の方程式 W′ = −Wh、h′ = (1 − W²)/x² をみたす。中心で W = 1、h = 0(帽子の極、対称な相)、遠方で W = 0、h = 1(首の値):帽子の値と首の値を滑らかにつなぐ。重力を入れた解の存在と、臨界で極限 RN の喉になることは外部(Breitenlohner–Forgács–Maison 1992)。運動学:帽子・首。作用:EYM + 随伴 Higgs。力学:滑らかなつなぎ方の実例(単極子) -/
+/-- XI.7-B(ダンベル、部（推論欠落）、旧:完(外)):Higgs が一様でない帽子 = 単極子の芯:平坦な極限の厳密解(Prasad–Sommerfield)W = x/sinh x、h = coth x − 1/x は Bogomolny の方程式 W′ = −Wh、h′ = (1 − W²)/x² をみたす。中心で W = 1、h = 0(帽子の極、対称な相)、遠方で W = 0、h = 1(首の値):帽子の値と首の値を滑らかにつなぐ。重力の結合が十分小さいときの重力入りの解の存在は文献にあり(Oliynyk 2006)、ここでは未証明。Higgs の自己結合が小さい場合に臨界の結合で外側が極限 RN になることは、文献の数値計算による。運動学:帽子・首。作用:EYM + 随伴 Higgs。力学:滑らかなつなぎ方の実例(単極子) -/
 alias XI_7B_ol_ps_W := CFT.OL.ol_ps_W
 
-/-- XI.7-B(ダンベル、部（推論欠落）、旧:完(外)):Higgs が一様でない帽子 = 単極子の芯:平坦な極限の厳密解(Prasad–Sommerfield)W = x/sinh x、h = coth x − 1/x は Bogomolny の方程式 W′ = −Wh、h′ = (1 − W²)/x² をみたす。中心で W = 1、h = 0(帽子の極、対称な相)、遠方で W = 0、h = 1(首の値):帽子の値と首の値を滑らかにつなぐ。重力を入れた解の存在と、臨界で極限 RN の喉になることは外部(Breitenlohner–Forgács–Maison 1992)。運動学:帽子・首。作用:EYM + 随伴 Higgs。力学:滑らかなつなぎ方の実例(単極子) -/
+/-- XI.7-B(ダンベル、部（推論欠落）、旧:完(外)):Higgs が一様でない帽子 = 単極子の芯:平坦な極限の厳密解(Prasad–Sommerfield)W = x/sinh x、h = coth x − 1/x は Bogomolny の方程式 W′ = −Wh、h′ = (1 − W²)/x² をみたす。中心で W = 1、h = 0(帽子の極、対称な相)、遠方で W = 0、h = 1(首の値):帽子の値と首の値を滑らかにつなぐ。重力の結合が十分小さいときの重力入りの解の存在は文献にあり(Oliynyk 2006)、ここでは未証明。Higgs の自己結合が小さい場合に臨界の結合で外側が極限 RN になることは、文献の数値計算による。運動学:帽子・首。作用:EYM + 随伴 Higgs。力学:滑らかなつなぎ方の実例(単極子) -/
 alias XI_7B_ol_ps_h := CFT.OL.ol_ps_h
 
 /-- XI.7-C(ダンベル、部品完、旧:完):単極子 = 球面の上の向きの統計力学:Z = sinh x / x は分配関数 ½∫_{−1}^{1} e^{xu} du。Prasad–Sommerfield 解は W = 1/Z、h = (ln Z)′(Langevin 関数 = 向きの平均)。Bogomolny の方程式の一本 W′ = −W h は恒等式になり、もう一本は Z Z″ − Z′² = (Z² − 1)/x² と同値。運動学:単極子の芯。作用:YM + Higgs(BPS)。力学:W は分配関数の逆数、Higgs は向きの平均 -/

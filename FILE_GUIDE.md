@@ -2,7 +2,7 @@
 
 この一覧は `scripts/GenerateFileGuide.py` が現在のモジュール構成から生成する。各行の説明はそのモジュール冒頭のコメントの第1行であり、モジュール自身の主張の要約である。冒頭説明のないモジュールはその旨を明記する。定理数は `theorem` / `lemma` 宣言の字面の数であり、種類分類（定義・計算・部品・主張）ではない。
 
-モジュール総数: 1427（冒頭説明なし: 0）
+モジュール総数: 1432（冒頭説明なし: 0）
 
 ## Cartan（45 モジュール）
 
@@ -360,7 +360,7 @@
 | `CFT/Junction/RootJunctionJump.lean` | 根幹の見直し 1:接合での「跳び」の診断 | 5 |
 | `CFT/Junction/SphericalJunction.lean` | α-III.9(Z23):Gauss–Codazzi 分解と接合の統一(球対称での定式化) | 5 |
 
-## Quantum（645 モジュール）
+## Quantum（650 モジュール）
 
 | パス | 冒頭説明（第1行） | 定理・補題数 |
 |---|---|---:|
@@ -492,6 +492,7 @@
 | `CFT/Quantum/EllipsoidWeightBounds.lean` | 面積の密度 w が 1 に近いときの、L² の内積 B と ∫⟨·,·⟩ の比較（VII.4 の道具）。 | 6 |
 | `CFT/Quantum/EllipsoidWeights.lean` | 楕円体の Dirac 作用素の近似の固有スピノル：重みと展開（VII.4 の道具）。 | 13 |
 | `CFT/Quantum/EntropyAreaAssembly.lean` | S 枠 S4：鞍点近似とエントロピー S = β∂_βI − I = A/4G。 | 7 |
+| `CFT/Quantum/EntropyPole.lean` | XV.13 の部品（B）：相互作用 U の補正を、指数関数の成分ごとに、ħ について厳密に解く。 | 7 |
 | `CFT/Quantum/EntropyTemperatureMagneticAction.lean` | エントロピー・温度・磁荷の Euclid 作用の組立て。 | 7 |
 | `CFT/Quantum/EuclideanActionBoundary.lean` | S 枠 S2a：静的で球対称な Euclid 計量 f(r)dτ² + dr²/f(r) + r²dΩ² の、r = R の境界の項（GHY 項）の被積分関数。 | 2 |
 | `CFT/Quantum/EulerPontryaginCanonical.lean` | Euler・Pontryagin 係数の正準構造への反映の判定核。 | 29 |
@@ -592,13 +593,14 @@
 | `CFT/Quantum/MagneticChargeThermo.lean` | 独立監査の指摘を受けた作り直し:α-IX.24、IX.27、IX.30、IX.33、IX.34 | 19 |
 | `CFT/Quantum/MagneticPhaseSelection.lean` | 鍵 K5（IX.33）：磁荷を固定した正準集団での枝の選択と、W の凝縮の流れ。G = 1。 | 14 |
 | `CFT/Quantum/MassAction.lean` | XV.13 の部品（A）：W を定数で止めた部分の、拘束の汎関数としての解 S_m。 | 6 |
-| `CFT/Quantum/MassActionSolve.lean` | XV.13 の部品（A）：S_m と拘束の関係、一階の形の量子の方程式の解。説明は `MassAction` の冒頭。 | 7 |
+| `CFT/Quantum/MassActionSolve.lean` | XV.13 の部品（A）：S_m と拘束の関係、一階の形の量子の方程式の解。説明は `MassAction` の冒頭。 | 9 |
 | `CFT/Quantum/MeasureCut.lean` | 半古典極限の測度表示：局所化（VI.8）。 | 8 |
 | `CFT/Quantum/MeasureLimit.lean` | 半古典極限の測度表示（VI.8）。 | 7 |
 | `CFT/Quantum/MeasureMain.lean` | 半古典極限の測度（VI.8）：まとめ。 | 3 |
 | `CFT/Quantum/MeasurePositive.lean` | 正の試験関数（VI.8）。 | 11 |
 | `CFT/Quantum/MeasureSupport.lean` | 極限の測度は拘束面 h = 0 の上にある（VI.8）。 | 2 |
 | `CFT/Quantum/MeasureSymbol.lean` | 半古典極限の測度表示：試験関数の Fourier 変換（VI.8）。 | 13 |
+| `CFT/Quantum/MeasureTempered.lean` | 極限の測度の一意性の、二つの条件を外す（VI.8）。 | 14 |
 | `CFT/Quantum/MeasureUnique.lean` | 極限の測度は一つ（VI.8）。 | 9 |
 | `CFT/Quantum/MeronAction.lean` | メロンの背景のまわりの Yang–Mills の作用の二次の変分（V.7′ の部品） | 11 |
 | `CFT/Quantum/MeronFields.lean` | S³ の上の実際の関数での揺らぎ（V.7′ の部品） | 29 |
@@ -624,11 +626,13 @@
 | `CFT/Quantum/MollStep.lean` | 流れにそった b̂ の二次の展開（VI.8、流れによる不変の道具）。 | 4 |
 | `CFT/Quantum/MollTest.lean` | 磨いた関数の、もとの試験関数（VI.8、流れによる不変の道具）。 | 12 |
 | `CFT/Quantum/MomentumSpaceMetrics.lean` | 鍵 K2（V.1 の補足）：開球の二つの計量は、運動量空間の量子計量と質量殻の誘導計量である。 | 2 |
+| `CFT/Quantum/MonopoleBounds.lean` | XI.7-B の重力の部分、2 段目の準備:基本解の大きさの評価(r > 0) | 27 |
 | `CFT/Quantum/MonopoleDiracBase.lean` | 鍵 K2（VII.7）：S² の単極子の Dirac 方程式で使う関数（部品 1）。 | 28 |
 | `CFT/Quantum/MonopoleDiracGauge.lean` | 鍵 K2（VII.7）：単極子の束の大域的な切断、磁束、Dirac 作用素の二乗（部品 3）。 | 15 |
 | `CFT/Quantum/MonopoleDiracOperator.lean` | 鍵 K2（VII.7）：S² の単極子の Dirac 作用素（部品 2）。枠の Dirac 作用素 `FrameDirac.dirac` から実際に作る。 | 19 |
 | `CFT/Quantum/MonopoleEnergy.lean` | XI.7-B の 3 段目:Prasad–Sommerfield 解のエネルギー 4π と、遠方での磁場の流束 | 19 |
 | `CFT/Quantum/MonopoleField.lean` | XI.7-B の 2 段目:Prasad–Sommerfield 解を ℝ³ の場として書く(中心でも滑らか) | 29 |
+| `CFT/Quantum/MonopoleGravityLinear.lean` | XI.7-B の重力の部分、1 段目:Prasad–Sommerfield 解のまわりの線形化の、具体的な基本解 | 18 |
 | `CFT/Quantum/MonopoleModeAnalysis.lean` | 鍵 K2（VII.7）：成分の方程式の L² の解の完全性（部品 4）。 | 17 |
 | `CFT/Quantum/MonopoleProfile.lean` | XI.7-B の 1 段目:Prasad–Sommerfield 解の動径関数 W = x/sinh x、h = coth x − 1/x の、中心と遠方 | 30 |
 | `CFT/Quantum/MonopoleYangMills.lean` | XI.7-B の 2 段目の続き:Prasad–Sommerfield 解は 2 階の Yang–Mills–Higgs の方程式をみたす | 16 |
@@ -665,6 +669,7 @@
 | `CFT/Quantum/NeckUniqueOnStrip.lean` | 鍵 K1（XV.7）の訂正：首の一意性を、帯 0 < χ < π の上だけの仮定で述べる。 | 11 |
 | `CFT/Quantum/NeckWDWReducedPhase.lean` | α-VI 重力と量子重力(Z33, Z35, Z37, U21′ 監査) | 9 |
 | `CFT/Quantum/NeckWModeDimensionAssembly.lean` | 首の W モードの無次元質量とスケーリング次元 | 1 |
+| `CFT/Quantum/NeckWave.lean` | XV.13 の部品（A）：首 r = ℓ、W = 0、P_Λ = 0 での、古典の拘束と、x によらない部分の量子の解。 | 2 |
 | `CFT/Quantum/NeckZeroModeHeadline.lean` | XV.22（3）：首の上のゼロモードと指数の見出し。 | 3 |
 | `CFT/Quantum/NiehYanCouplingIdentification.lean` | Nieh–Yan 型結合の同定：捩れのベクトル部分 v と軸性部分 a の | 26 |
 | `CFT/Quantum/NonclosableIntertwiner.lean` | VI.6：可閉でない絡作用素では、内積は一意でない（反例）。 | 19 |
@@ -1386,7 +1391,7 @@
 | `CFT/Unification/NonemptyIX34.lean` | IX.34 の代表定理の仮定をみたす例 | 3 |
 | `CFT/Unification/NonemptyIndex.lean` | 索引（`CFT/Index.lean`）にだけ名前が出る定理などの、仮定をみたす例 | 43 |
 | `CFT/Unification/NonemptyIndexHand.lean` | 索引（`CFT/Index.lean`）にだけ名前が出る定理の、仮定をみたす例（手で作るもの） | 26 |
-| `CFT/Unification/NonemptyMassAction.lean` | `MassAction`・`MassActionSolve` の仮定をみたす例。r は 2 から 4 へ動き、m = 3/2、q₂ = 0 なので、 | 3 |
+| `CFT/Unification/NonemptyMassAction.lean` | `MassAction`・`MassActionSolve` の仮定をみたす例。 | 5 |
 | `CFT/Unification/NonemptyNew.lean` | 台帳の「完」の定理の仮定をみたす例（XIII.4-B・XV.9・XV.10-T・IX.29、自動で見つかるもの） | 48 |
 | `CFT/Unification/NonemptyRestA.lean` | 台帳の「完」の定理の仮定をみたす例（I〜V、個別に作るもの） | 4 |
 | `CFT/Unification/NonemptyRestB.lean` | 台帳の「完」の定理の仮定をみたす例（VI〜VIII、個別に作るもの） | 4 |
