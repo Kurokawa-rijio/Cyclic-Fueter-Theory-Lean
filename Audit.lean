@@ -15566,6 +15566,9 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.TwoS.k_eq
 #print axioms CFT.TwoS.T0_j
 #print axioms CFT.TwoS.T0_k
+#print axioms CFT.TwoS.T0_jn
+#print axioms CFT.TwoS.T0_kn
+#print axioms CFT.TwoS.T0_wn
 #print axioms CFT.TwoS.L0_vac
 #print axioms CFT.TwoS.T0_vac
 #print axioms CFT.TwoS.G2_s
