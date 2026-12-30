@@ -6,7 +6,7 @@
     s > 0:動径の方程式を s = r² の形に直し(rad_of)、点ごとの代数(all_zero)を使う
     s = 0:五つの係数は s について [0, ∞) で連続なので、極限で 0
 
-  断り:s = 0 での微分は片側の微分。動径の方程式の解であることは仮定に置き、解の存在は、ここでは使わない。
+  断り:s = 0 での微分は片側の微分。動径の方程式の解であることは仮定に置き、解の存在はここでは使わない。
 -/
 import CFT.Quantum.CartesianScalarAlgebra
 import CFT.Quantum.MonopoleSmooth

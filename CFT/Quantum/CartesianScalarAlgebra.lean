@@ -113,16 +113,16 @@ def ft : ℝ := 3 * j.fa s + s * j.fb s - 2 * j.M * s * (j.fa s + s * j.fb s)
 def cY : ℝ := 2 * j.u1 s - j.v s + j.U * (j.S * j.n s * j.p s + s * j.v s) - j.H * (j.S * j.A s)
 /-- Higgs の係数 -/
 def cH : ℝ := 2 * j.ah1 s + 4 * j.bh s + 2 * s * j.bh1 s + 2 * j.U * (j.S * j.A s)
-/-- Einstein(δ_ij) -/
+/-- Einstein(Ricci の形、δ_ij の係数) -/
 noncomputable def cA (k z : ℝ) : ℝ :=
   4 * j.M + 4 * s * j.M1 - j.a s k z - s * j.c s k + 2 * j.M * s * (2 * j.M + j.a s k z + s * j.c s k)
     - 2 * al * (j.fa s - 1 / 4 * j.ft s + j.A s ^ 2)
-/-- Einstein(x_i x_j) -/
+/-- Einstein(Ricci の形、x_i x_j の係数) -/
 noncomputable def cB (k z : ℝ) : ℝ :=
   3 * j.c s k - 4 * j.M1 - 2 * j.a1 s k z - 4 * j.M ^ 2 - 2 * j.M * s * j.c s k - j.a s k z ^ 2
       + s * j.a s k z * j.c s k
     - 2 * al * (j.fb s - 1 / 4 * (2 * j.M * k) * j.ft s + j.B * (2 * j.A s + s * j.B))
-/-- Einstein(tt) -/
+/-- Einstein(Ricci の形、tt) -/
 noncomputable def c0 (k z : ℝ) : ℝ :=
   3 * j.b s + 2 * s * j.b1 s + s * j.b s * (2 * j.M - j.a s k z + s * j.c s k) - 2 * al * (1 / 4 * j.T s * j.ft s)
 

@@ -2,7 +2,7 @@
 
 この一覧は `scripts/GenerateFileGuide.py` が現在のモジュール構成から生成する。各行の説明はそのモジュール冒頭のコメントの第1行であり、モジュール自身の主張の要約である。冒頭説明のないモジュールはその旨を明記する。定理数は `theorem` / `lemma` 宣言の字面の数であり、種類分類（定義・計算・部品・主張）ではない。
 
-モジュール総数: 1469（冒頭説明なし: 0）
+モジュール総数: 1474（冒頭説明なし: 0）
 
 ## Cartan（47 モジュール）
 
@@ -362,7 +362,7 @@
 | `CFT/Junction/RootJunctionJump.lean` | 根幹の見直し 1:接合での「跳び」の診断 | 5 |
 | `CFT/Junction/SphericalJunction.lean` | α-III.9(Z23):Gauss–Codazzi 分解と接合の統一(球対称での定式化) | 5 |
 
-## Quantum（684 モジュール）
+## Quantum（689 モジュール）
 
 | パス | 冒頭説明（第1行） | 定理・補題数 |
 |---|---|---:|
@@ -392,6 +392,7 @@
 | `CFT/Quantum/BerryWignerLorentzAction.lean` | Berry 枠と Wigner ブースト枠の特徴付け条件の、Lorentz 群の作用からの導出。 | 30 |
 | `CFT/Quantum/BetaNeckEllipsoidClassification.lean` | β 関数の項の密度の分類、帽子の反作用の比の閾値、首の反作用の | 7 |
 | `CFT/Quantum/BlackHoleThermodynamics.lean` | α-IX.21〜IX.25、IX.27、IX.29、XI.2:ブラックホールの熱力学と統計 | 19 |
+| `CFT/Quantum/BothSidesClosed.lean` | XV.13 の部品（B）：左右両方の拘束が、一つの空間の上で、余分な項なしに同時に閉じること（U = 0）。 | 11 |
 | `CFT/Quantum/CDClosureSummary.lean` | 命題 4 の区切り：(c, d) の低いモードで確かめられたこと | 15 |
 | `CFT/Quantum/CDSectorPotential.lean` | 命題 4 の続き 3：(c, d) の 18 次元のポテンシャルをこの幾何から導く | 5 |
 | `CFT/Quantum/CanonicalAction.lean` | 鍵 K4（XV.12）：4 次元の Einstein–Yang–Mills の作用から、球対称な正準形式を出す（G = 1）。 | 6 |
@@ -412,7 +413,10 @@
 | `CFT/Quantum/CapStressLocal.lean` | 保存則と跡：一つの時刻での仮定だけの形（V.7・V.7′ の補強） | 5 |
 | `CFT/Quantum/CapTestField.lean` | X.11-W（2）：帽子の上の Yang–Mills の試験場（磁気的な実の W、背景の計量は固定）の見出し。 | 8 |
 | `CFT/Quantum/CartesianCurvature.lean` | XI.7-B の補い、1 段目:直交座標の 4 次元の計量と、球対称で静的な場合の曲率 | 26 |
-| `CFT/Quantum/CartesianGaugeHiggs.lean` | XI.7-B の補い、2 段目:直交座標でのゲージ場と Higgs 場(応力、Yang–Mills と Higgs の方程式の左辺) | 15 |
+| `CFT/Quantum/CartesianGaugeHiggs.lean` | XI.7-B の補い、2 段目:直交座標でのゲージ場と Higgs 場(応力、Yang–Mills と Higgs の方程式の両辺) | 15 |
+| `CFT/Quantum/CartesianRadialIdentities.lean` | XI.7-B の補い、3 段目の B:直交座標の方程式の係数は、中心 ρ = 0 も含めて 0 | 23 |
+| `CFT/Quantum/CartesianScalarAlgebra.lean` | XI.7-B の補い、3 段目の A:直交座標の方程式の係数が、動径の方程式から 0 になること(点ごとの代数) | 1 |
+| `CFT/Quantum/CartesianSolution.lean` | XI.7-B の補い、4 段目:重力を入れた単極子は、直交座標で、中心も含むすべての点で 4 次元の方程式をみたす | 13 |
 | `CFT/Quantum/CasimirAbel.lean` | S³ の上の共形結合のスカラー場の零点エネルギー（V.7 の部品） | 10 |
 | `CFT/Quantum/ClaimAssemblyXV5To9.lean` | 不変な配位、縮約した作用の密度、重力波のモードの組立て | 5 |
 | `CFT/Quantum/ClassicalOrbits.lean` | VI.6：(K, T) は古典の軌道を一つずつ分ける。K > K₀ の部分の簡約位相空間は、(K, T) で半平面と一対一。 | 15 |
@@ -533,7 +537,7 @@
 | `CFT/Quantum/FRWQuantumStress.lean` | α-V.7 (Z31):閉じた FRW の上の量子場の応力と半古典的な反作用(曲率から計算する版) | 14 |
 | `CFT/Quantum/FermionDiracSpectrum.lean` | Dirac 場を含める(4 項目)と、体積一定の条件 | 21 |
 | `CFT/Quantum/FermionTorsionAnomaly.lean` | 命題 3：フェルミオンを入れたとき ― 捩れ、ホルスト項、SU(2) の大域アノマリー | 10 |
-| `CFT/Quantum/FieldRealization.lean` | XV.13 の部品（B）：一つの正準交換関係から、左右両方の拘束が出る具体例。 | 9 |
+| `CFT/Quantum/FieldRealization.lean` | XV.13 の部品（B）：左右の振動子から正準交換関係をみたす場の係数を作り、左右両方の拘束を得る具体例。 | 9 |
 | `CFT/Quantum/FiniteCouplingLevel.lean` | XII.8：一様な YM のハミルトニアン H_K = p²/(4K) + K(1 − f²)²（p = −i d/df）の固有値と、Ω の準位 n + ½。 | 6 |
 | `CFT/Quantum/FiniteWave.lean` | 固有関数の有限和の波（VI.8-B の道具）。 | 9 |
 | `CFT/Quantum/FischerHarmonicDimension.lean` | 外部依存 C-7・B-16 の自前化 | 9 |
@@ -556,7 +560,7 @@
 | `CFT/Quantum/GaussMoments.lean` | はじめの波束の大きさとモーメント（VI.8-B の道具）。 | 7 |
 | `CFT/Quantum/GaussPacket.lean` | はじめの波束 u₀(f) = (πε)^{−1/4}exp(−y²/2ε + iPy/ε)、y = f − c（VI.8-B の道具）。 | 20 |
 | `CFT/Quantum/GeometryRederivation.lean` | 段1〜3の外からの入力に関係する代数・解析の断片を、この幾何（四元数 ℍ と複素四元数 H_ℂ = ℍ ⊗ ℂ）の言葉で確かめる | 11 |
-| `CFT/Quantum/GhostCentral.lean` | XV.13 の部品（B）：ゴースト b, c の中心電荷 −26 と、全体の余分な項が 0 になること。 | 34 |
+| `CFT/Quantum/GhostCentral.lean` | XV.13 の部品（B）：ゴースト b, c の中心電荷 −26 と、片方の向き・U = 0 で余分な項が 0 になること。 | 34 |
 | `CFT/Quantum/GravitonFock.lean` | 鍵 K3（XV.9 の Fock 空間）：独立な振動子の組の量子化。 | 58 |
 | `CFT/Quantum/GravitonHeadline.lean` | 鍵 K3（XV.9 の見出し）：帽子の幾何（a″ = −a）の上の重力波と、その Fock 空間。 | 14 |
 | `CFT/Quantum/GravitonModeGeneralSolution.lean` | 帽子の上の重力波のモード：方程式の同値、一般解、三つの系列の比較 | 4 |
@@ -670,7 +674,7 @@
 | `CFT/Quantum/NeckExactAssembly.lean` | 首 Φ = ℓ² の厳密解と 4 次元の Einstein 方程式の組立て | 3 |
 | `CFT/Quantum/NeckFieldSelection.lean` | 鍵 K1（XV.7）：不変性に場の方程式を足すと、首がただ一つに決まる。 | 4 |
 | `CFT/Quantum/NeckFrameDirac.lean` | XV.22（1）：首の 4 次元の Dirac 作用素。 | 4 |
-| `CFT/Quantum/NeckGauss.lean` | XV.13 の部品（C1）：首の上の W の、時間とともに変わる Gauss 状態。 | 4 |
+| `CFT/Quantum/NeckGauss.lean` | XV.13 の部品（C1）：首の上の W の、時間とともに変わる Gauss 状態。 | 6 |
 | `CFT/Quantum/NeckGeometricOptics.lean` | 鍵 K6（X.2）：首 −dt² + cos²(t/ℓ)dz² の上の波、アイコナール方程式、質量ゼロの Hamilton–Jacobi 方程式。 | 17 |
 | `CFT/Quantum/NeckGrowthHeadline.lean` | XI.1（2）：首の不安定性の時間スケール。見出しの組立て。 | 4 |
 | `CFT/Quantum/NeckGrowthMode.lean` | XI.1（1）：首の上の W のゆらぎの、時間とともに増えるモードの存在と増える速さの下限。 | 6 |
@@ -712,6 +716,7 @@
 | `CFT/Quantum/NumericCertificationAssembly.lean` | 数値確認に依存していた三つの主張を、証明として閉じる形に置き換える。 | 11 |
 | `CFT/Quantum/OddDiracIndexMonopoleZeroMode.lean` | 奇数次元の Dirac 作用素の指数と、首の上の単極子ゼロモード。 | 17 |
 | `CFT/Quantum/OmegaQuantumGeometry.lean` | 段階 17:残りの命題と、Ω の量子幾何学(α-XV) | 22 |
+| `CFT/Quantum/OneConstraint.lean` | XV.13 の部品（C1）：帽子と首を、同じ一つの拘束から出す。 | 18 |
 | `CFT/Quantum/OrbitInvariants.lean` | VI.6：首の古典の軌道の全部（K = K₀ を含む）と、簡約したシンプレクティック形式。 | 16 |
 | `CFT/Quantum/OrbitPlane.lean` | VI.6：首の軌道の空間は平面 ℂ に同相（K = K₀ を含む）。 | 17 |
 | `CFT/Quantum/OrbitReduced.lean` | VI.6：首の軌道の空間の接空間と、簡約したシンプレクティック形式 σ。 | 17 |
@@ -1447,7 +1452,7 @@
 | `CFT/Unification/NonemptyVI6.lean` | VI.6 の定理の仮定をみたす例（標準の表現 S と、S から S への恒等写像） | 10 |
 | `CFT/Unification/NonemptyVII4.lean` | VII.4 の定理の仮定をみたす例 | 13 |
 | `CFT/Unification/NonemptyVIII2.lean` | VIII.2 の代表定理の仮定をみたす例 | 9 |
-| `CFT/Unification/NonemptyXI7B.lean` | XI.7-B の代表定理の仮定をみたす例 | 2 |
+| `CFT/Unification/NonemptyXI7B.lean` | XI.7-B の代表定理の仮定をみたす例 | 4 |
 | `CFT/Unification/NonemptyYamabeNeckAssembly.lean` | 非空性の証人の値の同定、形の揺らぎの二次係数の整数次数での | 5 |
 | `CFT/Unification/OrthogonalLieIrreducible.lean` | X.10（1）：so(n) の作用での既約性（Lie 環の段）。 | 11 |
 | `CFT/Unification/PatiSalamChargeUnique.lean` | VII.8 の仕上げ：電荷 Q = T₃L + T₃R + (B − L)/2 は選んで入れた式ではなく、条件から決まる。 | 9 |
