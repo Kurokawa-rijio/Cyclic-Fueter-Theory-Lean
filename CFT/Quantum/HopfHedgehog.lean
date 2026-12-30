@@ -466,4 +466,4 @@ theorem gen_flux :
 
 end flux
 
-end CFT.HopfDeg
+end CFT.HopfDeg -- IX.34
