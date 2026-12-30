@@ -18,7 +18,7 @@ open MeasureTheory Set Real Filter Topology
 namespace CFT.PhysInner
 
 /-- u の大きい所で 0 の元（定義） -/
-def D1 : Submodule ℂ L2R where
+noncomputable def D1 : Submodule ℂ L2R where
   carrier := {f | ∃ M : ℝ, ∀ᵐ u : ℝ, M < u → f u = 0}
   zero_mem' := ⟨0, by
     filter_upwards [Lp.coeFn_zero ℂ 2 (volume : Measure ℝ)] with u h _
@@ -36,7 +36,7 @@ def D1 : Submodule ℂ L2R where
     rw [h2, Pi.smul_apply, h1 hu, smul_zero]
 
 /-- 実解析的な代表をもつ元（定義） -/
-def D2 : Submodule ℂ L2R where
+noncomputable def D2 : Submodule ℂ L2R where
   carrier := {f | ∃ g : ℝ → ℂ, (∀ u, AnalyticAt ℝ g u) ∧ f =ᵐ[volume] g}
   zero_mem' := ⟨0, fun _ => analyticAt_const, Lp.coeFn_zero ℂ 2 _⟩
   add_mem' := by
@@ -212,7 +212,7 @@ theorem nonclosable_example : ∃ J : L2R →ₗ.[ℂ] L2R, Dense (J.domain : Se
 /-! ### 仮定をみたす例：J = 恒等写像 -/
 
 /-- 恒等写像（定義） -/
-def J1 : L2R →ₗ.[ℂ] L2R := ⟨⊤, (⊤ : Submodule ℂ L2R).subtype⟩
+noncomputable def J1 : L2R →ₗ.[ℂ] L2R := ⟨⊤, (⊤ : Submodule ℂ L2R).subtype⟩
 
 theorem J1_closed : J1.IsClosed := by
   have e : (J1.graph : Set (L2R × L2R)) = {p | p.1 = p.2} := by
