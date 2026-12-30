@@ -2,7 +2,7 @@
 
 `scripts/GenerateProofIndex.py` が生成する。手で書き換えない。見出しの全文・限定は `docs/CLAIM_STATUS_JA.md`、モジュールの一覧は `FILE_GUIDE.md`。
 
-項目 182：完 169、部 5、数値 5、🔒 3
+項目 182：完 170、部 5、数値 5、🔒 2
 
 ## I　四元数と量子球（8 件）
 
@@ -178,6 +178,8 @@
 - **VI.6**（完（連言）物理的内積(P1〜P3 のもとで一意)
   - `CFT/Quantum/AffineHeadline.lean`：`vi6_headline`、`half_plane`
   - `CFT/Quantum/AffineDilation.lean`：`phys_model_dhat`
+  - `CFT/Quantum/DilationCore.lean`：`vi6_dhat_core`
+  - `CFT/Quantum/DilationDomain.lean`：`vi6_dhat_domain`
   - `CFT/Quantum/ClassicalOrbits.lean`：`vi6_orbits`
   - `CFT/Quantum/AffineUniqueness.lean`：`classification`、`inner_unique`
   - `CFT/Quantum/AffinePhysicalSpace.lean`：`phys_model`
@@ -390,9 +392,9 @@
   - `CFT/Quantum/NeckDensityPhaseDegreeAssembly.lean`：`ix33_small_branch_preferred_and_stable`、`ix33_landau_global_minima`
   - `CFT/Quantum/MagneticCanonicalWeights.lean`：`magnetic_action_eq_beta_free_energy`、`ix33_canonical_and_condensation`
   - `CFT/Quantum/MagneticPhaseSelection.lean`：`ix33_headline`
-- **IX.34**（🔒）はりねずみの次数 = 1、π₂(S²) = ℤ
-  - `CFT/Quantum/MagneticChargeThermo.lean`：`hedgehog_jacobian`、`hedgehog_degree`
-  - `CFT/Quantum/NeckDensityPhaseDegreeAssembly.lean`：`ix34_hedgehog_degree_from_jacobian`
+- **IX.34**（完（連言）はりねずみ n̂ = x̂ の次数 = 1、π₂(S²) = ℤ
+  - `CFT/Quantum/PiTwoHeadline.lean`：`ix34_headline`
+  - `CFT/Quantum/HopfHedgehog.lean`：`curv_eq`
 
 ## X　保存則・摂動・形の揺らぎ（21 件）
 
