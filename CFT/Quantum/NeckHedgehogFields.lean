@@ -498,3 +498,4 @@ theorem xv22_axis_nonempty : hyp% xv22_axis := by
   · exact one_ne_zero (congrFun h 0)
 
 end CFT.NeckDirac
+

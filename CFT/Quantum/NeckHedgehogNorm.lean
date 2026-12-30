@@ -147,3 +147,4 @@ theorem xv22_norm {l : ℝ} (hl : 0 < l) (Ψ : ℝ × (Fin 3 → ℝ) → V2 × 
 theorem xv22_norm_nonempty : hyp% xv22_norm := ⟨1, one_pos, fun _ => 0, 0, trivial⟩
 
 end CFT.NeckDirac
+

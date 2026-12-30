@@ -155,4 +155,3 @@ theorem xv22_sphere_modes {ρ : ℝ} (hρ : ρ ∈ Ioo 0 π) (η : ℝ) (Ψ : �
 theorem xv22_sphere_modes_nonempty : hyp% xv22_sphere_modes := ⟨1, ⟨one_pos, by linarith [pi_gt_three]⟩, 0, fun z => md 1 0 0 1 z.2, trivial⟩
 
 end CFT.NeckDirac
-

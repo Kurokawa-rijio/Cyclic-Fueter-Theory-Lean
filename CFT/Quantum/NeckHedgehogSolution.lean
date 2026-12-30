@@ -42,7 +42,7 @@ theorem cC_singlet (w l κ q f f1 : ℝ) (x : Fin 3 → ℝ) :
   have t1 : ∑ a, gL a ((x a / nr x) • q • ((f1 : ℂ) • e2)) = ((q : ℂ) * (f1 : ℂ)) • xe x := by
     rw [← sum_xhat, Finset.smul_sum]
     refine Finset.sum_congr rfl fun a _ => ?_
-    rw [map_smul, map_smul, gL_smul, ← Complex.coe_smul q, smul_smul, smul_comm]
+    rw [_root_.map_smul, _root_.map_smul, gL_smul, ← Complex.coe_smul q, smul_smul, smul_comm]
   have t3 : ∑ a, (x a / nr x) • gL a ((f : ℂ) • e2) = (f : ℂ) • xe x := by
     rw [← sum_xhat, Finset.smul_sum]
     refine Finset.sum_congr rfl fun a _ => ?_
@@ -96,7 +96,9 @@ theorem radial_solution {l : ℝ} (hl : 0 < l) {W f : ℝ → ℝ} {f1 : ℝ} {z
     have z : s / l * (l / (l / S) / s * f1 + F * ((1 - w) / s)) + (-(l * c) / S ^ 2 / (l / S) ^ 2 / 2 - 1 / l) * F = (S * f1 - (w + c / 2) * F) / l := by
       have q1 : l / (l / S) = S := by field_simp
       have q2 : -(l * c) / S ^ 2 / (l / S) ^ 2 = -c / l := by field_simp; ring
-      have q3 : s / l * (S / s * f1 + F * ((1 - w) / s)) = (S * f1 + F * (1 - w)) / l := by field_simp
+      have q3 : s / l * (S / s * f1 + F * ((1 - w) / s)) = (S * f1 + F * (1 - w)) / l := by
+        have h1 : S / s * f1 + F * ((1 - w) / s) = (S * f1 + F * (1 - w)) / s := by ring
+        rw [h1, div_mul_div_comm, mul_comm l s, mul_div_mul_left _ _ s1]
       rw [q1, q2, q3]
       ring
     beta_reduce
@@ -116,8 +118,9 @@ theorem Ps_smooth : ContDiffOn ℝ 1 Ps {z | z.2 ≠ 0} := by
   have n : ContDiffAt ℝ 1 (fun z : ℝ × (Fin 3 → ℝ) => nr z.2) z := q.sqrt q0
   have a : ContDiffAt ℝ 1 (fun z : ℝ × (Fin 3 → ℝ) => sin (2 * arctan (nr z.2))) z := (contDiffAt_const.mul n.arctan).sin
   have r : ContDiffAt ℝ 1 (fun z : ℝ × (Fin 3 → ℝ) => √(sin (2 * arctan (nr z.2)))) z := a.sqrt (sin_pos_of_mem_Ioo (rho_mem s0)).ne'
-  have r' : ContDiffAt ℝ 1 (fun z : ℝ × (Fin 3 → ℝ) => ((√(sin (2 * arctan (nr z.2))) : ℝ) : ℂ)) z := Complex.ofRealCLM.contDiff.contDiffAt.comp z r
-  exact ((r'.smul contDiffAt_const).prod contDiffAt_const).contDiffWithinAt
+  have r' : ContDiffAt ℝ 1 (fun z : ℝ × (Fin 3 → ℝ) => ((√(sin (2 * arctan (nr z.2))) : ℝ) : ℂ) • e2) z :=
+    ContDiffAt.comp (g := fun t : ℝ => ((t : ℝ) : ℂ) • e2) z (ContinuousLinearMap.smulRight Complex.ofRealCLM e2).contDiff.contDiffAt r
+  exact (r'.prod contDiffAt_const).contDiffWithinAt
 
 theorem Ps_ne {z : ℝ × (Fin 3 → ℝ)} (hz : z.2 ≠ 0) : Ps z ≠ 0 := by
   intro h
@@ -144,7 +147,12 @@ theorem xv22_solution {l : ℝ} (hl : 0 < l) :
   have s0 := (neck_radial one_pos hy.1).1
   have o := (polar_inv (φ := φ) s0 hy.2 η).1
   have k : Ps (η, Xs (Sn ρ) θ φ) = 0 := Ut_inj h
-  exact Ps_ne (fun e => o (by rw [e]; norm_num)) k
+  have o' : Off (η, Xs (Sn ρ) θ φ) := o
+  refine Ps_ne (fun e => o' ?_) k
+  have e' : Xs (Sn ρ) θ φ = 0 := e
+  show Xs (Sn ρ) θ φ 0 ^ 2 + Xs (Sn ρ) θ φ 1 ^ 2 = 0
+  rw [e']
+  norm_num
 
 theorem radial_solution_nonempty : hyp% radial_solution := by
   have h : (fun _ => 1 : Fin 3 → ℝ) ≠ 0 := fun h => one_ne_zero (congrFun h 0)
@@ -158,6 +166,9 @@ theorem radial_solution_nonempty : hyp% radial_solution := by
   field_simp
   ring
 
-theorem xv22_solution_nonempty : hyp% xv22_solution := ⟨1, one_pos, trivial⟩
+theorem xv22_solution_nonempty : hyp% xv22_solution := by
+  have m : (1 : ℝ) < π := by linarith [pi_gt_three]
+  exact ⟨⟨1, one_pos, trivial⟩, ⟨1, one_pos, (0, fun _ => 1), fun h => one_ne_zero (congrFun h 0), trivial⟩,
+    ⟨1, one_pos, ((0, 1), (1, 0)), ⟨⟨one_pos, m⟩, ⟨one_pos, m⟩⟩, trivial⟩⟩
 
 end CFT.NeckDirac
