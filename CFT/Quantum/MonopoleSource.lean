@@ -7,17 +7,19 @@
     w̃ = X³e v₀、k̃ = X Z⁻³ v₁、p̃ = X²e v₂、q̃ = X⁴Z⁻⁴ v₃、m̃ = X⁴Z⁻⁴ v₄
   と書く。このとき
     mass  = N W'² + (1 − W²)²/(2r²) + N (r²h')²/(2r²) + W²h²(m̃' = mass)
-    src1  = s₁/ε²(F' = hF + W K/r² + … を h₀、W₀ の線形の部分と残りに分けたときの残り)
-    src2  = 同じく K'/2 の残り
+    src1  = [F' − (h₀F + W₀K/r²)]/ε² = k̃p̃ + w̃q̃/r² + s₁/ε²
+    src2  = [K'/2 − W₀F]/ε² = w̃p̃ + s₂/(2ε²)
+  (s₁、s₂ は MonopoleGravityLinear の重力の項。割った後の方程式は p̃' = h₀p̃ + W₀q̃/r² + ε src1、(q̃/2)' = W₀p̃ + ε src2)
   の大きさと、v についての Lipschitz の評価を示す。
 
   定理:
     * cl_mass:|mass| ≤ C r/ρ³、差は C ε r/ρ³ |v − v'|
     * cl_src1:|src1| ≤ C √r e、差は C √r e |v − v'|
     * cl_src2:|src2| ≤ C X³Z⁻⁷、差は C X³Z⁻⁷ |v − v'|
-  C は R だけによる(ε、r によらない)。条件は 0 < ε ≤ 1、εR ≤ 1。
+  C は R だけによる(ε、r によらない)。条件は 0 < ε ≤ 1、εR ≤ 1。|v − v'| は成分の差の最大値。
 
-  断り:源の評価だけ。重力を入れた解の存在はまだ示していない。
+  断り:mass と pee(N'/N + σ'/σ)は、Einstein の方程式の m'、σ'/σ の式を定義に書き込んだもので、4 次元からは導いていない
+  (α² = 4πG、ゲージ結合 1、Higgs の遠方の値 1)。源の評価だけ。重力を入れた解の存在はまだ示していない。
 -/
 import CFT.Quantum.MonopoleGreen
 
