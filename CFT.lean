@@ -617,6 +617,7 @@ import CFT.Quantum.NeckFrameDirac
 import CFT.Quantum.NeckGeometricOptics
 import CFT.Quantum.NeckGrowthHeadline
 import CFT.Quantum.NeckGrowthMode
+import CFT.Quantum.NeckHedgehogBijection
 import CFT.Quantum.NeckHedgehogDirac
 import CFT.Quantum.NeckHedgehogGauge
 import CFT.Quantum.NeckInvariantConfiguration

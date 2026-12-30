@@ -620,6 +620,7 @@ import CFT.Quantum.NeckFrameDirac
 import CFT.Quantum.NeckGeometricOptics
 import CFT.Quantum.NeckGrowthHeadline
 import CFT.Quantum.NeckGrowthMode
+import CFT.Quantum.NeckHedgehogBijection
 import CFT.Quantum.NeckHedgehogDirac
 import CFT.Quantum.NeckHedgehogGauge
 import CFT.Quantum.NeckInvariantConfiguration
@@ -10790,6 +10791,22 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NeckGrowth.sol_zero
 #print axioms CFT.NeckGrowth.sol_even
 #print axioms CFT.NeckGrowth.neck_mode
+#print axioms CFT.NeckDirac.J_Ji
+#print axioms CFT.NeckDirac.J_sub
+#print axioms CFT.NeckDirac.Ji_J
+#print axioms CFT.NeckDirac.rt_rt
+#print axioms CFT.NeckDirac.Ut_Ui
+#print axioms CFT.NeckDirac.Ui_Ut
+#print axioms CFT.NeckDirac.Ut_bijective
+#print axioms CFT.NeckDirac.gV_period
+#print axioms CFT.NeckDirac.Ut_period
+#print axioms CFT.NeckDirac.Ut_period_int
+#print axioms CFT.NeckDirac.Ui_period_int
+#print axioms CFT.NeckDirac.Xs_period
+#print axioms CFT.NeckDirac.UF_period
+#print axioms CFT.NeckDirac.fs_tr
+#print axioms CFT.NeckDirac.fs_unitary
+#print axioms CFT.NeckDirac.Ut_norm
 #print axioms CFT.NeckDirac.J_add
 #print axioms CFT.NeckDirac.J_smul
 #print axioms CFT.NeckDirac.gD_J
