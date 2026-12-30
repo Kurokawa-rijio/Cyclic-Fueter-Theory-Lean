@@ -12,7 +12,8 @@
     * exists_smooth_gravitating:小さい結合で、4 次元の方程式の全成分をみたし、中心で滑らかな解がある
 
   断り:4 次元の方程式 EYMH4 は、ゲージ A³ = cos θ dφ の形で、r > 0、sin θ ≠ 0 の点で述べている。ヘッジホッグのゲージとは
-  回転 R_z(φ)R_y(θ)R_z(π/2) で移りあう(このゲージ変換は Lean では示していない)。
+  回転 R_z(φ)R_y(θ)R_z(π/2) で移りあう。このゲージ変換と、g_ij、g_tt が −Nσ²dt² + dr²/N + r²dΩ² の直交座標の形であることは、
+  Lean では示していない(記号計算では確かめた)。ヘッジホッグの形の場が中心や軸の上で方程式をみたすことも、定理としては述べていない。
 -/
 import CFT.Quantum.MonopoleCentreBounds
 import CFT.Quantum.MonopoleField

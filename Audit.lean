@@ -606,6 +606,7 @@ import CFT.Quantum.MonopoleFourDim
 import CFT.Quantum.MonopoleGravity
 import CFT.Quantum.MonopoleGravityLinear
 import CFT.Quantum.MonopoleGreen
+import CFT.Quantum.MonopoleHeadline
 import CFT.Quantum.MonopoleModeAnalysis
 import CFT.Quantum.MonopoleProfile
 import CFT.Quantum.MonopoleRegularODE
@@ -1387,6 +1388,7 @@ import CFT.Unification.NonemptyV7p
 import CFT.Unification.NonemptyVI6
 import CFT.Unification.NonemptyVII4
 import CFT.Unification.NonemptyVIII2
+import CFT.Unification.NonemptyXI7B
 import CFT.Unification.NonemptyYamabeNeckAssembly
 import CFT.Unification.OrthogonalLieIrreducible
 import CFT.Unification.PatiSalamChargeUnique
@@ -10679,6 +10681,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PsMonopole.bdQ
 #print axioms CFT.PsMonopole.bdW
 #print axioms CFT.PsMonopole.bdK
+#print axioms CFT.MonopoleCentre.xi7b_headline
 #print axioms CFT.MonopoleDirac.Fw_deriv
 #print axioms CFT.MonopoleDirac.flux_div
 #print axioms CFT.MonopoleDirac.em_class
@@ -21631,6 +21634,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonemptyVIII2.neckPt
 #print axioms CFT.NonemptyVIII2.exCapMetric
 #print axioms CFT.NonemptyVIII2.exNeckMetric
+#print axioms CFT.NonemptyXI7B.exHeadline
+#print axioms CFT.NonemptyXI7B.exSmooth
 #print axioms CFT.NonemptyYamabeNeck.nonempty_color_explicit_witness
 #print axioms CFT.NonemptyYamabeNeck.nonempty_slice_explicit_witness
 #print axioms CFT.NonemptyYamabeNeck.yamabe_nat_degree_classification
