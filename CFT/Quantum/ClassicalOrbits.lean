@@ -9,8 +9,8 @@
       b = B + r cos θ、p_a = 2cr sin θ、a = 4cτr sin θ/b、p_b = −8c²τr cos θ/b、 B = C/(8c²)、r² = B² − l²
     全時間で存在する（`orbit_solution`）
   * 二つの点が同じ軌道の上にあること ⇔ (K, T) が等しいこと。(K, T) の値は半平面 K > K₀、T ∈ ℝ の全体（`vi6_orbits`）
-  断り：K = K₀（b = ℓ、p_a = 0）は含まない。そこでは T が定まらず、軌道は (a, p_b) の楕円。T = 0 の軌道は a ≡ 0 で、計量は退化する。
-  一対一は集合としてで、位相・シンプレクティック構造の同型は述べない。
+  K = K₀（b = ℓ、p_a = 0。そこでは T が定まらず、軌道は (a, p_b) の楕円）を含む分類と、軌道の空間の位相・シンプレクティック形式は
+  `OrbitInvariants`・`OrbitPlane`・`OrbitReduced`。T = 0 の軌道は a ≡ 0 で、計量は退化する。
 -/
 import CFT.Quantum.AffineHeadline
 import CFT.Foundations.HypothesisType

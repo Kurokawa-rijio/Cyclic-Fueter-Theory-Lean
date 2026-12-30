@@ -4,11 +4,10 @@
   P = p_a/2c、Q = p_b/2c とおく。拘束面 H = 0、b > 0 の全体で定まる三つの不変量
       B = (P² + b² + ℓ²)/(2b) = K/(8c²)、 S = (ab)² + (bQ)²、 J = ab·P − bQ(b − B)
   は流れで保存し、J² = S(B² − ℓ²)、B ≥ ℓ、S ≥ 0 をみたす。K > K₀（B > ℓ）では J = 4cT(B² − ℓ²)、S = 16c²T²(B² − ℓ²)。
-  T が定まらない K = K₀（b = ℓ、p_a = 0）では S = ℓ²(a² + Q²)、J = 0 で、軌道は周期 2πℓ の楕円。
+  T が定まらない K = K₀（b = ℓ、p_a = 0）では S = ℓ²(a² + Q²)、J = 0 で、軌道は周期 2πℓ の楕円（S = 0 では 1 点）。
   * 面の二点が全時間の解で結ばれる ⇔ (B, S, J) が等しい（`same_orbit_iff`）。値の全体は {B ≥ ℓ、S ≥ 0、J² = S(B² − ℓ²)}（`inv_range`）
   * 面の接ベクトルの上で ω = da∧dp_a + db∧dp_b は（`symp_forms`）
       S·B·ω = c dS∧dJ、 J·ω = c dS∧dB、 (B² − ℓ²)·ω = 2c dJ∧dB、 K > K₀ では ω = dT∧dK
-    つまり {S, J}、{S, B}、{J, B} が閉じた関係になり、J² = S(B² − ℓ²) が不変式。
 -/
 import CFT.Quantum.ClassicalOrbits
 

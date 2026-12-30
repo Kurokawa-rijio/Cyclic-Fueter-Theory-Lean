@@ -633,6 +633,7 @@ import CFT.Quantum.OddDiracIndexMonopoleZeroMode
 import CFT.Quantum.OmegaQuantumGeometry
 import CFT.Quantum.OrbitInvariants
 import CFT.Quantum.OrbitPlane
+import CFT.Quantum.OrbitReduced
 import CFT.Quantum.OscillatorHilbert
 import CFT.Quantum.OscillatorSl2
 import CFT.Quantum.PacketBranch
@@ -10748,6 +10749,22 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NeckOrbit.symp_forms_nonempty
 #print axioms CFT.NeckOrbit.orbit_plane_nonempty
 #print axioms CFT.NeckOrbit.symp_nondeg_nonempty
+#print axioms CFT.NeckOrbit.lin_dh
+#print axioms CFT.NeckOrbit.lin_dU
+#print axioms CFT.NeckOrbit.lin_dV
+#print axioms CFT.NeckOrbit.lin_symp
+#print axioms CFT.NeckOrbit.surf_of_hn
+#print axioms CFT.NeckOrbit.base_out
+#print axioms CFT.NeckOrbit.lin_deriv
+#print axioms CFT.NeckOrbit.tangent_curve
+#print axioms CFT.NeckOrbit.reduced_area
+#print axioms CFT.NeckOrbit.flow_symp
+#print axioms CFT.NeckOrbit.reduced_tangent
+#print axioms CFT.NeckOrbit.orb_kt
+#print axioms CFT.NeckOrbit.half_plane_homeo
+#print axioms CFT.NeckOrbit.tangent_curve_nonempty
+#print axioms CFT.NeckOrbit.reduced_tangent_nonempty
+#print axioms CFT.NeckOrbit.half_plane_homeo_nonempty
 #print axioms CFT.TwoN.Osc.poly_gauss_integrable
 #print axioms CFT.TwoN.Osc.conj_eval
 #print axioms CFT.TwoN.Osc.gauss_sq

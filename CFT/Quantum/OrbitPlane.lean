@@ -7,7 +7,9 @@
   * 二点が同じ軌道の上 ⇔ w が等しい。w は ℂ の全体をとる。軌道の空間 {H = 0、b > 0}/軌道 ≃ₜ ℂ（`orbit_plane`）
   * K > K₀ では w = ρ(1 + 4icT)²。w = 0 は平衡点 (a, b, p_a, p_b) = (0, ℓ, 0, 0) だけ
   * 拘束 dh = 0 の接ベクトルの上で |w|·B·ω = (c/2) d(Im w)∧d(Re w)（`symp_plane`）。平衡点の外では ω は 0 でない（`symp_nondeg`）。
-    つまり ω は w ≠ 0 で滑らかな面積形式、w = 0 で 1/|w| の錐の形（ζ² = w とおくと ζ の平面の普通の面積形式を ζ ~ −ζ で割ったもの）。
+  接空間・簡約した面積形式・(K, T) の半平面は `OrbitReduced`。
+  注記（ここでは定理にしない）：ζ² = w、ζ = ξ + iη とおくと ρ = ξ²、ω = (2c/√(ℓ² + ξ²)) dη∧dξ で、ζ の平面では滑らかで 0 にならない。
+  軌道の空間はそれを ζ ~ −ζ で割ったもので、w = 0 は錐の点。
 -/
 import CFT.Quantum.OrbitInvariants
 import Mathlib.Topology.Maps.Proper.Basic
@@ -372,7 +374,7 @@ theorem symp_nondeg (hc : 0 < c) (hl : 0 < l) {z : Pt} (h : Surf c l z) (h0 : z 
       positivity
     exact ⟨_, _, v1, v2, sp, fin _ _ v1 v2 sp⟩
 
-/-! ### 仮定をみたす例（c = ℓ = 1、K = K₀ の点 (1, 1, 0, 0) と、K > K₀ の点） -/
+/-! ### 仮定をみたす例（c = ℓ = 1、K = K₀ の点 (1, 1, 0, 0)。K > K₀ の点があることは `vi6_orbits`） -/
 
 theorem surf_base (a q : ℝ) : Surf 1 1 ⟨a, 1, 0, q⟩ := by
   refine ⟨one_pos, ?_⟩
@@ -380,15 +382,24 @@ theorem surf_base (a q : ℝ) : Surf 1 1 ⟨a, 1, 0, q⟩ := by
   unfold Hfun
   simp
 
+/-- (1, 1, 0, 0) と (0, 1, 0, 2)：K = K₀ の楕円の 1/4 周 -/
 theorem same_orbit_iff_nonempty : hyp% same_orbit_iff :=
-  ⟨1, 1, one_pos, one_pos, ⟨1, 1, 0, 0⟩, ⟨1, 1, 0, 0⟩, surf_base 1 0, surf_base 1 0, trivial⟩
+  ⟨1, 1, one_pos, one_pos, ⟨1, 1, 0, 0⟩, ⟨0, 1, 0, 2⟩, surf_base 1 0, surf_base 0 2, trivial⟩
 
+/-- 点 (0, 2, 0, 0)（K = 10 > 8 = K₀）で、b と p_b の方向の二つの曲線。ω = 1 -/
 theorem symp_forms_nonempty : hyp% symp_forms := by
-  refine ⟨1, 1, one_pos, one_pos, fun t => ⟨1 + t, 1, 0, 0⟩, fun t => ⟨1, 1, 0, 0 + t⟩, ⟨1, 0, 0, 0⟩, ⟨0, 0, 0, 1⟩,
-    ⟨(hasDerivAt_id' _).const_add 1, hasDerivAt_const _ _, hasDerivAt_const _ _, hasDerivAt_const _ _⟩,
+  have s : ∀ b q : ℝ, 0 < b → Surf 1 1 ⟨0, b, 0, q⟩ := fun b q hb => by
+    refine ⟨hb, ?_⟩
+    show Hfun 0 b 0 q 1 1 = 0
+    unfold Hfun
+    simp
+  have o : ∀ᶠ t in 𝓝 (0 : ℝ), 0 < 2 + t :=
+    (continuous_const.add continuous_id).continuousAt.eventually (lt_mem_nhds (by norm_num))
+  refine ⟨1, 1, one_pos, one_pos, fun t => ⟨0, 2 + t, 0, 0⟩, fun t => ⟨0, 2, 0, 0 + t⟩, ⟨0, 1, 0, 0⟩, ⟨0, 0, 0, 1⟩,
+    ⟨hasDerivAt_const _ _, (hasDerivAt_id' _).const_add 2, hasDerivAt_const _ _, hasDerivAt_const _ _⟩,
     ⟨hasDerivAt_const _ _, hasDerivAt_const _ _, hasDerivAt_const _ _, (hasDerivAt_id' _).const_add 0⟩,
-    Eventually.of_forall fun t => surf_base (1 + t) 0, Eventually.of_forall fun t => surf_base 1 (0 + t), ?_, trivial⟩
-  show (⟨1, 1, 0, 0 + 0⟩ : Pt) = ⟨1 + 0, 1, 0, 0⟩
+    o.mono fun t ht => s _ _ ht, Eventually.of_forall fun t => s 2 (0 + t) two_pos, ?_, trivial⟩
+  show (⟨0, 2, 0, 0 + 0⟩ : Pt) = ⟨0, 2 + 0, 0, 0⟩
   rw [add_zero, add_zero]
 
 theorem orbit_plane_nonempty : hyp% orbit_plane := ⟨1, 1, one_pos, one_pos, trivial⟩
