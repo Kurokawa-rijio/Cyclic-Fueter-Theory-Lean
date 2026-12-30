@@ -111,8 +111,8 @@ theorem improve_commute {a b : ℤ → Module.End ℂ V} (h : Osc a) (h' : Osc b
   have e2 : a m * L h' n = L h' n * a m := L_commute h' (a m) (fun l => hab m l) n
   have e3 : L h m * L h' n = L h' n * L h m := L_commute h' (L h m) e1 n
   simp only [add_mul, mul_add, smul_mul_assoc, mul_smul_comm]
-  rw [e1, e2, e3, hab, smul_comm (q * (m : ℂ))]
-  abel
+  rw [e1, e2, e3, hab]
+  module
 
 /-! ### 光錐の組 -/
 
@@ -159,11 +159,15 @@ theorem Grav.fin2 (h : Grav j k w) (v : V) : ∃ N : ℤ, ∀ l, N ≤ l → j l
   obtain ⟨M, hM⟩ := h.fink v
   exact ⟨max N M, fun l hl => ⟨hN l (le_trans (le_max_left _ _) hl), hM l (le_trans (le_max_right _ _) hl)⟩⟩
 
+theorem smul_sq_mul (c : ℂ) (A B : Module.End ℂ V) : (c • A) * (c • B) = (c * c) • (A * B) := by
+  rw [smul_mul_assoc, mul_smul_comm, smul_smul]
+
 theorem osc_bp (h : Grav j k w) : Osc (bp j k) := by
   constructor
   · intro m n
     unfold bp
-    simp only [smul_mul_assoc, mul_smul_comm, smul_smul, h2_sq, add_mul, mul_add]
+    rw [smul_sq_mul, smul_sq_mul, h2_sq]
+    simp only [add_mul, mul_add]
     rw [h.jj m n, h.kk m n, h.jk m n, h.kj m n]
     module
   · intro v
@@ -177,7 +181,8 @@ theorem osc_bm (h : Grav j k w) : Osc (bm j k) := by
   constructor
   · intro m n
     unfold bm
-    simp only [smul_mul_assoc, mul_smul_comm, smul_smul, ih_sq, sub_mul, mul_sub]
+    rw [smul_sq_mul, smul_sq_mul, ih_sq]
+    simp only [sub_mul, mul_sub]
     rw [h.jj m n, h.kk m n, h.jk m n, h.kj m n]
     module
   · intro v
@@ -187,7 +192,7 @@ theorem osc_bm (h : Grav j k w) : Osc (bm j k) := by
 theorem bp_bm (h : Grav j k w) (m n : ℤ) : bp j k m * bm j k n = bm j k n * bp j k m := by
   unfold bp bm
   simp only [smul_mul_assoc, mul_smul_comm, add_mul, mul_add, sub_mul, mul_sub]
-  rw [h.jj m n, h.kk m n, h.jk m n, h.kj m n, smul_comm h2]
+  rw [h.jj m n, h.kk m n, h.jk m n, h.kj m n]
   module
 
 theorem bp_w (h : Grav j k w) (m n : ℤ) : bp j k m * w n = w n * bp j k m := by
@@ -209,7 +214,8 @@ theorem L_lightcone (h : Grav j k w) (n : ℤ) (v : V) :
     (L (osc_bp h) n + L (osc_bm h) n) v = ∑ᶠ l, NoJK j k (n - l) l v := by
   have key : ∀ r l : ℤ, bp j k r * bp j k l + bm j k r * bm j k l = j r * k l + k r * j l := fun r l => by
     unfold bp bm
-    simp only [smul_mul_assoc, mul_smul_comm, smul_smul, h2_sq, ih_sq, add_mul, mul_add, sub_mul, mul_sub]
+    rw [smul_sq_mul, smul_sq_mul, h2_sq, ih_sq]
+    simp only [add_mul, mul_add, sub_mul, mul_sub]
     module
   have pt : ∀ l, (1 / 2 : ℂ) • (No (bp j k) (n - l) l v + No (bm j k) (n - l) l v) = NoJK j k (n - l) l v := fun l => by
     unfold No NoJK
@@ -237,8 +243,10 @@ theorem gravity_central (h : Grav j k w) (p q : ℂ) (m n : ℤ) :
   have hw := isVir_improve h.ww 0
   have h1 := isVir_add hp hm (improve_commute (osc_bp h) (osc_bm h) (bp_bm h) _ _)
   have h2' := isVir_add h1 hw (fun m n => by
-    show (_ + _) * _ = _ * (_ + _)
-    rw [add_mul, mul_add, improve_commute (osc_bp h) h.ww (bp_w h), improve_commute (osc_bm h) h.ww (bm_w h)])
+    have c1 := improve_commute (osc_bp h) h.ww (bp_w h) (h2 * (p + q)) 0 m n
+    have c2 := improve_commute (osc_bm h) h.ww (bm_w h) (Complex.I * h2 * (q - p)) 0 m n
+    beta_reduce
+    rw [add_mul, mul_add, c1, c2])
   have h3 := isVir_shift h2' (-(p * q))
   have eT : (fun n : ℤ => L (osc_bp h) n + (h2 * (p + q) * n) • bp j k n
       + (L (osc_bm h) n + (Complex.I * h2 * (q - p) * n) • bm j k n) + (L h.ww n + ((0 : ℂ) * n) • w n)
@@ -298,7 +306,7 @@ theorem op_comm (A B C D : Fin 3) (m n : ℤ) : op A B m * op C D n = op C D n *
     ring
   · subst hn; rw [if_neg (by omega)]; simp [op]
   · simp only [op, if_neg (not_lt.mpr hm.le), if_pos hm, if_pos hn, LinearMap.mulLeft_apply, LinearMap.smul_apply,
-      Derivation.toLinearMap_eq_coe, Derivation.coeFn_coe, Derivation.leibniz, MvPolynomial.pderiv_X, smul_eq_mul]
+      Derivation.coeFn_coe, Derivation.leibniz, MvPolynomial.pderiv_X, smul_eq_mul]
     by_cases hc : m + n = 0 ∧ A = D
     · have : (-m).toNat = n.toNat := by omega
       have hmn : (m : ℂ) = -n := by
@@ -317,7 +325,7 @@ theorem op_comm (A B C D : Fin 3) (m n : ℤ) : op A B m * op C D n = op C D n *
   · subst hm; rw [if_neg (by omega)]; simp [op]
   · subst hm; rw [if_neg (by omega)]; simp [op]
   · simp only [op, if_neg (not_lt.mpr hn.le), if_pos hm, if_pos hn, LinearMap.mulLeft_apply, LinearMap.smul_apply,
-      Derivation.toLinearMap_eq_coe, Derivation.coeFn_coe, Derivation.leibniz, MvPolynomial.pderiv_X, smul_eq_mul]
+      Derivation.coeFn_coe, Derivation.leibniz, MvPolynomial.pderiv_X, smul_eq_mul]
     by_cases hc : m + n = 0 ∧ B = C
     · have : (-n).toNat = m.toNat := by omega
       rw [if_pos ⟨hc.1, Or.inl ⟨hm, hc.2⟩⟩, this, hc.2, Pi.single_eq_same]
@@ -330,8 +338,8 @@ theorem op_comm (A B C D : Fin 3) (m n : ℤ) : op A B m * op C D n = op C D n *
       simp only [mul_zero, add_zero, zero_smul, mul_smul_comm]
   · subst hn; rw [if_neg (by omega)]; simp [op]
   · rw [if_neg (by omega), zero_smul, add_zero]
-    simp only [op, if_pos hm, if_pos hn, LinearMap.smul_apply, Derivation.toLinearMap_eq_coe, Derivation.coeFn_coe,
-      map_smul]
+    simp only [op, if_pos hm, if_pos hn, LinearMap.smul_apply, Derivation.coeFn_coe,
+      Derivation.map_smul]
     rw [smul_comm]
     congr 2
     have : ⁅MvPolynomial.pderiv (R := ℂ) (B, m.toNat), MvPolynomial.pderiv (D, n.toNat)⁆ = 0 := by
@@ -350,7 +358,7 @@ theorem op_fin (A B : Fin 3) (f : MvPolynomial (Fin 3 × ℕ) ℂ) : ∃ N : ℤ
   have : (B, l.toNat) ∉ f.vars := fun hm => by
     have : l.toNat ≤ f.vars.sup fun i => i.2 := Finset.le_sup (f := fun i : Fin 3 × ℕ => i.2) hm
     omega
-  simp only [op, if_pos hl0, LinearMap.smul_apply, Derivation.toLinearMap_eq_coe, Derivation.coeFn_coe]
+  simp only [op, if_pos hl0, LinearMap.smul_apply, Derivation.coeFn_coe]
   rw [MvPolynomial.pderiv_eq_zero_of_not_mem_vars this, smul_zero]
 
 /-- 仮定 `Grav` をみたす具体的な作用素（空でないこと） -/

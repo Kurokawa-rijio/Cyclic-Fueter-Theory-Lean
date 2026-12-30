@@ -9351,6 +9351,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.GravC.h2_sq
 #print axioms CFT.GravC.Grav.kj
 #print axioms CFT.GravC.Grav.fin2
+#print axioms CFT.GravC.smul_sq_mul
 #print axioms CFT.GravC.osc_bp
 #print axioms CFT.GravC.ih_sq
 #print axioms CFT.GravC.osc_bm
