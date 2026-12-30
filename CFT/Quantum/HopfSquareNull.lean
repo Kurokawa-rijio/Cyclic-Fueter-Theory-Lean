@@ -45,7 +45,8 @@ theorem exists_approx (hE : finrank ℝ E ≤ 2) {q : E → ℍ[ℝ]} (hq : Cont
       _ ≤ ‖g x - q x‖ + ‖v‖ := norm_sub_le _ _
       _ < 1 / 2 := by linarith
   · refine hv1 ⟨(x, -s), ?_⟩
-    have h : g x = s • 1 + v := by rw [← hs]; abel
+    have hs' : g x - v = s • 1 := hs
+    have h : g x = s • 1 + v := by rw [← hs']; abel
     show g x + (-s) • (1 : ℍ[ℝ]) = v
     rw [h, neg_smul]; abel
 
