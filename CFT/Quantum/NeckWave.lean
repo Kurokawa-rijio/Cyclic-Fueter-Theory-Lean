@@ -1,20 +1,24 @@
 /-
   XV.13 の部品（A）：首 r = ℓ、W = 0、P_Λ = 0 での、古典の拘束と、x によらない部分の量子の解。
 
-  * `neck_free_momentum`：首では、P_r がどんな C³ 級の関数でも拘束 H = H_x = 0 がみたされる。P_r は拘束から決まらない。
-  * `neck_wave`：x によらない部分で W を定数 0 とした方程式（`HomogeneousWave`）の、質量 m = ℓ の解は
-    Ψ = B(Λ²(r − ℓ)²/(4ħ²))（Λ, r > 0）で、首 r = ℓ での値は 1、r についての微分は 0。
+  * `neck_free_momentum`：首（Λ = 1）では、P_r がどんな C³ 級の関数でも拘束 H = H_x = 0 がみたされる。
+    一つの時刻の拘束だけでは P_r は決まらない、という主張で、時間発展は扱わない（運動方程式では P_r は Λ の変化率と結びつく）。
+    P_r が時間の切り方によらない物理的な自由度だという主張でもない。
+  * `neck_wave`：x によらない部分で W を定数 0 とした方程式（`HomogeneousWave`）の、解の一つ Ψ_m の
+    m = ℓ の場合は B(Λ²(r − ℓ)²/(4ħ²))（Λ, r > 0）。B(0) = 1 という規格化で首 r = ℓ での値は 1、Λ を固定した r の微分は 0。
+    方程式の解であることは `homogeneous_headline`。
   範囲：W の量子の揺れは落としてある。x による部分と、帽子は含まない。
 -/
 import CFT.Quantum.HomogeneousWave
 
-namespace CFT.NeckWave -- 再
+namespace CFT.NeckWave
 
 open CFT.Canon CFT.FreeField CFT.HomWave CFT.XV12CanonicalMass
 
 /-- 首の場。P_r だけ任意の関数 f（定義） -/
 def neckP (l : ℝ) (f : ℝ → ℝ) : Fld := fun k x => ![1, l, 0, 0, f x, 0] k
 
+/-- 首では、P_r が任意の C³ 級の関数でも H = H_x = 0 -/
 theorem neck_free_momentum {l : ℝ} (hl : l ≠ 0) {f : ℝ → ℝ} (hf : C3 f) :
     (∀ k, C3 (neckP l f k)) ∧ ∀ x, Hd l (neckP l f) x = 0 ∧ Kd (neckP l f) x = 0 := by
   have e0 : neckP l f 0 = fun _ => 1 := rfl
@@ -43,6 +47,7 @@ theorem neck_free_momentum {l : ℝ} (hl : l ≠ 0) {f : ℝ → ℝ} (hf : C3 f
       rw [e0, e1, e2, e3, e4, e5]
       simp
 
+/-- m = ℓ、W = 0 の Ψ_m の形と、首での値と微分 -/
 theorem neck_wave {l h : ℝ} (hh : h ≠ 0) :
     (∀ {L r : ℝ}, 0 < L → 0 < r →
       psi l h l 0 (Real.log L + Real.log r / 2) (r ^ 2 / 2) = bB (L ^ 2 * (r - l) ^ 2 / (4 * h ^ 2))) ∧

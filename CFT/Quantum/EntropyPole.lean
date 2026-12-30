@@ -4,14 +4,15 @@
   入力（ここでは導かない）：自由場 (ρ, X, φ) の量子の拘束が閉じるために U がみたすべき式
     (∂_ρ + α∂_X)U + (ħ/4π)(2∂_ρ∂_X − ∂_φ²)U = 2U
   と、中心電荷の式 2 + c_m − 24πα/ħ（c_m は W などの物質の分）。どちらも、いまは数値と数式処理で確かめた段階。
-  結果：全体の中心電荷を 26 とすると α = (c_m − 24)ħ/(24π)。U = e^{k_ρρ − bX} の成分は、u = ħb/(2π) とおくと、u ≠ 1 で
+  符号が負の場も含めて、すべてのモードで n > 0 を消滅演算子とする正規順序を選んでいる（別の選び方では、2 と重みの式が変わる）。
+  結果：全体の中心電荷を 26 とすると α = (c_m − 24)ħ/(24π)。W（φ）によらない成分 U = e^{k_ρρ − bX}（κ = 0）は、u = ħb/(2π) とおくと、u ≠ 1 で
     k_ρ = 2 + (c_m/12)·u/(1 − u)。
   * 古典の値 k_ρ = 2 からのずれは、物質の分 c_m に比例する。c_m = 0 なら補正はない。
   * ħ → 0（b は固定）で k_ρ → 2。
-  * c_m > 0 なら、u → 1 で k_ρ → ∞。u = 1、c_m ≠ 0 では、この形の解はない。
+  * c_m > 0 なら、下から u → 1 とすると k_ρ → +∞。u = 1、c_m ≠ 0 では、κ = 0 のこの形の解はない。
   * X = r²/2 では e^{−bX} = e^{−u·A/(4ħ)}、A = 4πr²（G = 1）。u = 1 の成分は e^{−A/(4ħ)}。
-  範囲：指数関数の一つの成分だけ。実際の U は X のべきで、b の連続な重ね合わせ。その和の収束と、
-  U の 2 次以上は扱わない。A/(4ħ) と熱力学のエントロピーの関係は、この定理の中身ではない。
+  範囲：指数関数の一つの成分だけ。実際の U は X のべきで、すべての b > 0 の重ね合わせなので、c_m ≠ 0 では
+  u = 1 の極を必ず含む。重ね合わせの意味づけと収束、W² と W⁴ の部分（∂_φ² が効く）、U の 2 次以上は扱わない。A/(4ħ) と熱力学のエントロピーの関係は、この定理の中身ではない。
 -/
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
@@ -72,7 +73,7 @@ theorem alpha_iff {h : ℝ} (hh : h ≠ 0) (c α : ℝ) :
     field_simp
     ring
 
-/-- 厳密な指数：u ≠ 1 なら、解は a = 2 + (c/12)·u/(1 − u) のときに限る -/
+/-- 厳密な指数（κ = 0）：u ≠ 1 なら、解は a = 2 + (c/12)·u/(1 − u) のときに限る -/
 theorem exact_exponent {h : ℝ} (hh : h ≠ 0) (c a ρ X φ : ℝ) {u : ℝ} (hu : u ≠ 1) :
     WeightEq ((c - 24) * h / (24 * Real.pi)) h (ex a (-(2 * Real.pi * u / h)) 0) ρ X φ ↔
       a = 2 + c / 12 * (u / (1 - u)) := by
@@ -99,7 +100,7 @@ theorem exact_exponent {h : ℝ} (hh : h ≠ 0) (c a ρ X φ : ℝ) {u : ℝ} (h
     rw [H, this]
     ring
 
-/-- u = 1 では、c ≠ 0 なら解はなく、c = 0 ならすべての a が解 -/
+/-- u = 1、κ = 0 では、c ≠ 0 なら解はなく、c = 0 ならすべての a が解 -/
 theorem pole {h : ℝ} (hh : h ≠ 0) (c a ρ X φ : ℝ) :
     WeightEq ((c - 24) * h / (24 * Real.pi)) h (ex a (-(2 * Real.pi / h)) 0) ρ X φ ↔ c = 0 := by
   rw [weight_iff]
@@ -111,7 +112,7 @@ theorem pole {h : ℝ} (hh : h ≠ 0) (c a ρ X φ : ℝ) :
   rw [e]
   constructor <;> intro H <;> linarith
 
-/-- u → 1 で k_ρ は発散する（c > 0） -/
+/-- 下から u → 1 とすると k_ρ → +∞（c > 0） -/
 theorem blow_up {c : ℝ} (hc : 0 < c) : Tendsto (fun u : ℝ => 2 + c / 12 * (u / (1 - u))) (𝓝[<] 1) atTop := by
   have h1 : Tendsto (fun u : ℝ => 1 - u) (𝓝[<] 1) (𝓝[>] 0) := by
     refine tendsto_nhdsWithin_iff.mpr ⟨?_, ?_⟩
