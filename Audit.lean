@@ -405,6 +405,7 @@ import CFT.Quantum.CoupledTensorModes
 import CFT.Quantum.CylinderDiracReduction
 import CFT.Quantum.CylinderNoStatic
 import CFT.Quantum.DecayClass
+import CFT.Quantum.DilationCore
 import CFT.Quantum.DiracDecisionConsequences
 import CFT.Quantum.DiracEigenvalueIdentification
 import CFT.Quantum.DiracEndpointAsymptotics
@@ -7455,6 +7456,13 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ModEnergy.Dm.V1
 #print axioms CFT.ModEnergy.poly_exp'
 #print axioms CFT.ModEnergy.Dm.two
+#print axioms CFT.PhysInner.V_right_deriv
+#print axioms CFT.PhysInner.gen_pyth
+#print axioms CFT.PhysInner.core_of_inv
+#print axioms CFT.PhysInner.smD_gen
+#print axioms CFT.PhysInner.smD_inv
+#print axioms CFT.PhysInner.smD_orth
+#print axioms CFT.PhysInner.dhat_core
 #print axioms CFT.DiracDecisionConsequences.chiral_angle_unique_mod_pi
 #print axioms CFT.DiracDecisionConsequences.thetaPhase_ne_zero_all_chiral
 #print axioms CFT.DiracDecisionConsequences.thetaPhase_periodic
