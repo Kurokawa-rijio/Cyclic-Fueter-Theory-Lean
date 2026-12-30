@@ -6,9 +6,10 @@
   * u = iy、u′ = iy′（y, y′ は実数）では Re γ = (yy′/24)(1/(1+y²) + 1/(1+y′²))（`re_gam`）。
   * よって y, y′ が同じ符号なら Re γ ≥ 0 で、`double_limit` が使える：虚軸の同じ側にある成分は、どの二つでも、
     ならした積が減衰をはずした有限の極限をもち、二つの順序で一致する（`imaginary_pairs`）。
-  * 反対の側の対では Re γ ≤ 0 で、下に有界でない（`opposite_unbounded`）。
-  範囲：成分の対ごと、W によらない部分だけ。y と y′ について積分した U 全体の積の収束は、ここでは示していない。
-  片側だけを使う U は、X < 0 では実数の関数とは限らない。
+  * 反対の側の対では Re γ ≤ 0 で、下に有界でない（`opposite_unbounded`）。十分条件が使えないことだけを示し、発散は示さない。
+  範囲：成分の対ごと、W によらない部分だけ。y と y′ について積分した U 全体の積の収束は従わない：Re γ ≥ 0 でも、
+  |1 − e^{i(θ−θ′)}| > 1 の所では係数が y, y′ とともに増大しうる。
+  片側だけを使う U は、X > 0 でも一般に実数でない。実部をとると反対の側が入る（この二つは、ここでは示していない）。
 -/
 import CFT.Quantum.PointSplit
 
@@ -108,7 +109,7 @@ theorem imaginary_pairs {hb : ℝ} (hh : hb ≠ 0) {lam mu : ℂ} (hl : lam * mu
   obtain ⟨L, -, h1, h2⟩ := double_limit _ _ h hφ hφ' hF hx p
   exact ⟨L, h1, h2⟩
 
-/-- 反対の側の対では、Re γ は下に有界でない -/
+/-- 反対の側の対では、Re γ は下に有界でない（発散の証明ではない） -/
 theorem opposite_unbounded {hb : ℝ} (hh : hb ≠ 0) {lam mu : ℂ} (hl : lam * mu = hb / Real.pi) (C : ℝ) :
     ∃ y y' : ℝ, 0 < y ∧ y' < 0 ∧ (gam (ch hb lam mu (Complex.I * y)) (ch hb lam mu (Complex.I * y'))).re < C := by
   refine ⟨1, -(48 * (|C| + 1)), one_pos, by have := abs_nonneg C; linarith, ?_⟩
