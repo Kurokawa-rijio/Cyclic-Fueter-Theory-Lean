@@ -11,6 +11,7 @@
   電荷は複素数でよいので、`QuantumPotential` の積分路の上の成分も含む。
   範囲：切断 N と減衰 ζ をつけた作用素についての等式。N → ∞、ζ → 1 では、θ = θ′ の近くで積そのものが特異になりうる。
   交換子は切断によらず 0 だが、切断をはずした U を作用素として作ることは、ここでは示していない。
+  切断した T は閉じず、減衰つきの U は 1 次の式をみたさない。g⁰・g¹・g² を同じ作用素で同時に示してはいない。
 -/
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Algebra.BigOperators.Fin
@@ -54,7 +55,7 @@ noncomputable def uU (N : ℕ) (ζ : ℂ) (c : Fin 3 → ℂ) (θ : ℝ) : Ix N 
   | Sum.inr _ => 0
 noncomputable def vU (N : ℕ) (ζ : ℂ) (c : Fin 3 → ℂ) (θ : ℝ) : Ix N → ℂ
   | Sum.inl (s, a, n) => -(![c 0, c 1, c 2] a * (ζ ^ (n.val + 1) * ph (!s) θ ^ (n.val + 1)))
-  | Sum.inr a => c a
+  | Sum.inr a => -c a
 
 /-- 切断と減衰をつけた U の成分（定義） -/
 noncomputable def U (N : ℕ) (ζ : ℂ) (c : Fin 3 → ℂ) (θ : ℝ) := Wo (uU N ζ c θ) (vU N ζ c θ)

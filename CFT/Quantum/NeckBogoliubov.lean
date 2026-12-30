@@ -8,7 +8,8 @@
   * η → +∞ では αe^{−ikη} + βe^{ikη} に近づき、|α|² − |β|² = 1、
       |β|² = cosh²(√3π/2)/sinh²(πk)。
   * はじめの真空で、あとの粒子の数の作用素の期待値にあたる係数は |β|² である（`number_created`）。
-  範囲：W の揺れの 2 次まで（重力の揺れは止める）。k は一つずつ扱う。
+  範囲：W の揺れの 2 次まで（重力の揺れは止める）。k は一つずつ、cos kx と sin kx の実モードについて扱う
+  （e^{ikx} で書けば b_k = αa_k + β̄a†_{−k} と、k と −k の対になる）。`number_created` は真空の成分の係数で、内積は使っていない。
 -/
 import CFT.Quantum.NeckSeries
 import Mathlib.Analysis.Calculus.MeanValue

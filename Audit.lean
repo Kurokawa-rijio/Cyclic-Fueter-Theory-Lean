@@ -496,6 +496,7 @@ import CFT.Quantum.FRWCurvature
 import CFT.Quantum.FRWQuantumStress
 import CFT.Quantum.FermionDiracSpectrum
 import CFT.Quantum.FermionTorsionAnomaly
+import CFT.Quantum.FieldRealization
 import CFT.Quantum.FiniteCouplingLevel
 import CFT.Quantum.FiniteWave
 import CFT.Quantum.FischerHarmonicDimension
@@ -518,6 +519,7 @@ import CFT.Quantum.GaugePerturbation
 import CFT.Quantum.GaussMoments
 import CFT.Quantum.GaussPacket
 import CFT.Quantum.GeometryRederivation
+import CFT.Quantum.GhostCentral
 import CFT.Quantum.GravitonFock
 import CFT.Quantum.GravitonHeadline
 import CFT.Quantum.GravitonModeGeneralSolution
@@ -631,6 +633,7 @@ import CFT.Quantum.NeckEternal
 import CFT.Quantum.NeckExactAssembly
 import CFT.Quantum.NeckFieldSelection
 import CFT.Quantum.NeckFrameDirac
+import CFT.Quantum.NeckGauss
 import CFT.Quantum.NeckGeometricOptics
 import CFT.Quantum.NeckGrowthHeadline
 import CFT.Quantum.NeckGrowthMode
@@ -8920,6 +8923,15 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.FermionTA.center_path
 #print axioms CFT.FermionTA.parity_shift
 #print axioms CFT.FermionTA.no_physical_state
+#print axioms CFT.FieldR.tri_of
+#print axioms CFT.FieldR.st_st
+#print axioms CFT.FieldR.st_inv
+#print axioms CFT.FieldR.st_sw
+#print axioms CFT.FieldR.dl
+#print axioms CFT.FieldR.plus_plus
+#print axioms CFT.FieldR.can_real
+#print axioms CFT.FieldR.back
+#print axioms CFT.FieldR.both_sides
 #print axioms CFT.FiniteCoupling.pk_cont
 #print axioms CFT.FiniteCoupling.neg_at_one
 #print axioms CFT.FiniteCoupling.pos_at_small
@@ -9454,6 +9466,40 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.GeoRe.zeta_scaling
 #print axioms CFT.GeoRe.euler_integral_algebra
 #print axioms CFT.GeoRe.potential_comparison
+#print axioms CFT.Ghost.Nb_eq
+#print axioms CFT.Ghost.Nb_supp
+#print axioms CFT.Ghost.Nb_supp'
+#print axioms CFT.Ghost.Lg_apply
+#print axioms CFT.Ghost.Nb_b
+#print axioms CFT.Ghost.Nb_c
+#print axioms CFT.Ghost.single_supp
+#print axioms CFT.Ghost.Lg_b
+#print axioms CFT.Ghost.Lg_c
+#print axioms CFT.Ghost.Dg_eq
+#print axioms CFT.Ghost.Lg_Nb
+#print axioms CFT.Ghost.rs2
+#print axioms CFT.Ghost.rs3
+#print axioms CFT.Ghost.Dg_supp
+#print axioms CFT.Ghost.Dg_sum
+#print axioms CFT.Ghost.ghost_central
+#print axioms CFT.Ghost.Lg_commute
+#print axioms CFT.Ghost.anomaly_free
+#print axioms CFT.Ghost.We_We
+#print axioms CFT.Ghost.Ke_Ke
+#print axioms CFT.Ghost.Ke_We
+#print axioms CFT.Ghost.We_Ke
+#print axioms CFT.Ghost.Ke_fin
+#print axioms CFT.Ghost.ghost_model
+#print axioms CFT.Ghost.lf_mul
+#print axioms CFT.Ghost.rf_mul
+#print axioms CFT.Ghost.lf_rf
+#print axioms CFT.Ghost.lf_add
+#print axioms CFT.Ghost.rf_neg_add
+#print axioms CFT.Ghost.rf_neg
+#print axioms CFT.Ghost.fin_t
+#print axioms CFT.Ghost.fin_l
+#print axioms CFT.Ghost.fin_r
+#print axioms CFT.Ghost.full_model
 #print axioms CFT.GravFock.ann_add'
 #print axioms CFT.GravFock.ann_smul'
 #print axioms CFT.GravFock.ann_sub'
@@ -11095,6 +11141,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NeckDirac.gN_deriv
 #print axioms CFT.NeckDirac.strc_neck
 #print axioms CFT.NeckDirac.lconn_neck
+#print axioms CFT.NeckG.gauss_solves
+#print axioms CFT.NeckG.gauss_width
+#print axioms CFT.NeckG.width_pos
+#print axioms CFT.NeckG.neck_gauss
 #print axioms CFT.NeckOptics.pw_deriv
 #print axioms CFT.NeckOptics.pw_deriv2
 #print axioms CFT.NeckOptics.cos_deriv
