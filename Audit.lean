@@ -527,6 +527,7 @@ import CFT.Quantum.HiggsReduction
 import CFT.Quantum.HjWkbSigmaExistence
 import CFT.Quantum.HomogeneousWave
 import CFT.Quantum.HopfDegree
+import CFT.Quantum.HopfDegreeAlgebra
 import CFT.Quantum.HopfLift
 import CFT.Quantum.HopfSquareNull
 import CFT.Quantum.IdempotentRankTrace
@@ -9519,6 +9520,20 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.HopfDeg.exists_deg
 #print axioms CFT.HopfDeg.deg_homotopy
 #print axioms CFT.HopfDeg.deg_unique
+#print axioms CFT.HopfDeg.em_int
+#print axioms CFT.HopfDeg.continuous_cat
+#print axioms CFT.HopfDeg.deg_cat
+#print axioms CFT.HopfDeg.conj_sphere
+#print axioms CFT.HopfDeg.ne_zero_of_norm
+#print axioms CFT.HopfDeg.deg_zero_null
+#print axioms CFT.HopfDeg.gp_norm
+#print axioms CFT.HopfDeg.continuous_gp
+#print axioms CFT.HopfDeg.gq_norm
+#print axioms CFT.HopfDeg.continuous_gq
+#print axioms CFT.HopfDeg.gq_side
+#print axioms CFT.HopfDeg.gq_end
+#print axioms CFT.HopfDeg.gen_isSq
+#print axioms CFT.HopfDeg.gen_deg
 #print axioms CFT.HopfDeg.IsS2.norm
 #print axioms CFT.HopfDeg.sphere_iff
 #print axioms CFT.HopfDeg.one_sub_ne
