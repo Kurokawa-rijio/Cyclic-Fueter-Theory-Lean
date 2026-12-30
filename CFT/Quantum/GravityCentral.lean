@@ -245,8 +245,7 @@ theorem gravity_central (h : Grav j k w) (p q : ℂ) (m n : ℤ) :
   have h2' := isVir_add h1 hw (fun m n => by
     have c1 := improve_commute (osc_bp h) h.ww (bp_w h) (h2 * (p + q)) 0 m n
     have c2 := improve_commute (osc_bm h) h.ww (bm_w h) (Complex.I * h2 * (q - p)) 0 m n
-    beta_reduce
-    rw [add_mul, mul_add, c1, c2])
+    exact (Commute.add_left (show Commute _ _ from c1) (show Commute _ _ from c2)).eq)
   have h3 := isVir_shift h2' (-(p * q))
   have eT : (fun n : ℤ => L (osc_bp h) n + (h2 * (p + q) * n) • bp j k n
       + (L (osc_bm h) n + (Complex.I * h2 * (q - p) * n) • bm j k n) + (L h.ww n + ((0 : ℂ) * n) • w n)
@@ -342,7 +341,7 @@ theorem op_comm (A B C D : Fin 3) (m n : ℤ) : op A B m * op C D n = op C D n *
       Derivation.map_smul]
     rw [smul_comm]
     congr 2
-    have : ⁅MvPolynomial.pderiv (R := ℂ) (B, m.toNat), MvPolynomial.pderiv (D, n.toNat)⁆ = 0 := by
+    have : ⁅MvPolynomial.pderiv (R := ℂ) (B, m.toNat), MvPolynomial.pderiv (R := ℂ) (D, n.toNat)⁆ = 0 := by
       apply MvPolynomial.derivation_ext
       intro i
       rw [Derivation.commutator_apply]
