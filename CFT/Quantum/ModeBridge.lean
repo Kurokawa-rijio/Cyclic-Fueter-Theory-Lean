@@ -5,8 +5,8 @@
   評価して w^s（|w| = 1）をかけて足しあわせると、すべての s についての和が収束して
     Σ_s w^s (U_s f)(x) = exp(Σ_n y_n(x) w^{−n}/n) · f(x_{i,n} − c′_i w^n)
   になる（`vo_gen`）。左右を合わせると、`PointSplit` の U(θ)（ζ = 1）と一致する（`bridge`）。
-  したがって、`VertexWeight`・`TwoSided` の g¹ の式（モードごと）と、`PointSplit` の g² の式（θ ごと）は、
-  同じ状態（多項式）の上の、同じ作用素についての式である。
+  つまり、`VertexWeight`・`TwoSided` の g¹ の式に出る U と、`PointSplit` の g² の式に出る U は、多項式の状態への作用が一致する。
+  範囲：一つの U の作用だけ。積 UU′ をモードの和で書くこと、違う電荷とゴーストを含む共通の空間は、ここでは示していない。
 -/
 import CFT.Quantum.VertexModel
 import CFT.Quantum.PointSplit

@@ -6,11 +6,15 @@
     γ = A₁B₂ + A₂B₁ + D₁D₂、N_ζ は掛け算の順序によらない。よって、ζ < 1 では厳密に交換する（`reg_commute`）。
   * θ ≠ θ′（2π の整数倍を除く）なら、電荷によらず ζ → 1 の極限が存在し、二つの順序で一致する（`split_limit`）。
   * Re γ > −½ なら、θ について連続関数 φ をかけて積分したものも ζ → 1 で収束し、極限は二つの順序で一致する
-    （`smeared_limit`）。とくに各モード φ = e^{irθ} で [U_r, U′(θ′)] → 0：拘束の g² の項は、切断と減衰をはずしても 0。
+    （`smeared_limit`）。θ と θ′ の両方をならしても同じ（`double_limit`）。交換子は ζ < 1 ですでに 0 なので、新しい内容は
+    「積そのものが有限の極限をもつ」こと。
+  * W によらない成分 e^{aρ − bX}、a = 2 + u/(12(1−u))、u = ħb/2π（c = 26、重み 1）では、0 ≤ u ≤ 6/25 の範囲の
+    どの二つでも Re γ > −½ がみたされる（`window`）。g¹ と g² の条件が同時に成り立つ範囲は空ではない。
   * Re γ が小さい成分では、この積分は絶対収束しない。a = 2 の成分 e^{2ρ − bX} では |…|^{2γ} = e^{(b+b′)δ}、
     δ = (ħ/π)ln(1/|…|) で、X を X − δ にずらすのと同じ（`shift`）。b の重ね合わせは X > δ のときだけ収束し（`shift_iff`）、
     X = r²/2 では 4πr² > 8ħ ln(1/|…|) と同じである（`area_bound`、G = 1）。
-  範囲：x と p の関数としての等式。積分路を複素にずらした実際の U 全体の積は、ここでは作っていない。
+  範囲：x と p の関数としての等式。Re γ > −½ の成分の対に限る。すべての b を重ね合わせた実際の U の積は含まない。
+  `shift` の a = 2 は古典の値で、c = 26 では b ≠ 0 のとき重み 1 ではない。b は正の実数だけを扱う。
 -/
 import CFT.Quantum.UCommute
 import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
@@ -365,8 +369,10 @@ theorem Kz_bound (γ : ℂ) {ζ : ℝ} (h0 : 0 ≤ ζ) (h1 : ζ ≤ 1) (θ' : �
 /-- XV.13 の部品：Re γ > −½ なら、ならした積は、減衰をはずした極限をもち、二つの順序で一致する。g² の項は 0 -/
 theorem smeared_limit (c c' : Fin 3 → ℂ) (hγ : -(1 / 2) < (gam c c').re) {φ : ℝ → ℂ} (hφ : Continuous φ) (θ' : ℝ) {F : St → ℂ}
     (hF : Continuous F) {M : ℕ} {x : Xs} (hx : Fs M x) (p : Fin 3 → ℂ) :
-    ∃ L : ℂ, Tendsto (fun ζ => ∫ s in (0 : ℝ)..(2 * Real.pi), φ (θ' + s) * Uz c ζ (θ' + s) (Uz c' ζ θ' F) (x, p)) (𝓝[<] 1) (𝓝 L) ∧
-      Tendsto (fun ζ => ∫ s in (0 : ℝ)..(2 * Real.pi), φ (θ' + s) * Uz c' ζ θ' (Uz c ζ (θ' + s) F) (x, p)) (𝓝[<] 1) (𝓝 L) := by
+    Tendsto (fun ζ => ∫ s in (0 : ℝ)..(2 * Real.pi), φ (θ' + s) * Uz c ζ (θ' + s) (Uz c' ζ θ' F) (x, p)) (𝓝[<] 1)
+        (𝓝 (∫ s in (0 : ℝ)..(2 * Real.pi), φ (θ' + s) * (Kz (gam c c') 1 (θ' + s) θ' * Nz c c' M F x p 1 (θ' + s) θ'))) ∧
+      Tendsto (fun ζ => ∫ s in (0 : ℝ)..(2 * Real.pi), φ (θ' + s) * Uz c' ζ θ' (Uz c ζ (θ' + s) F) (x, p)) (𝓝[<] 1)
+        (𝓝 (∫ s in (0 : ℝ)..(2 * Real.pi), φ (θ' + s) * (Kz (gam c c') 1 (θ' + s) θ' * Nz c c' M F x p 1 (θ' + s) θ'))) := by
   have tp : (0 : ℝ) ≤ 2 * Real.pi := by positivity
   have ev := ev1
   have cN := Nz_zs c c' M hF x p θ'
@@ -405,13 +411,138 @@ theorem smeared_limit (c c' : Fin 3 → ℂ) (hγ : -(1 / 2) < (gam c c').re) {�
       have k := Kz_z (gam c c') 1 (θ' + s) θ' hk
       have n := Nz_z c c' M hF x p 1 (θ' + s) θ'
       exact ((k.mul n).const_mul _).mono_left nhdsWithin_le_nhds
-  refine ⟨_, lim.congr' (ev.mono fun ζ h => ?_), lim.congr' (ev.mono fun ζ h => ?_)⟩
+  refine ⟨lim.congr' (ev.mono fun ζ h => ?_), lim.congr' (ev.mono fun ζ h => ?_)⟩
   · exact intervalIntegral.integral_congr fun s _ => by
       beta_reduce
       rw [split_reg c c' h.1 h.2 (θ' + s) θ' F hx p]
   · exact intervalIntegral.integral_congr fun s _ => by
       beta_reduce
       rw [← reg_commute c c' h.1 h.2 (θ' + s) θ' F hx p, split_reg c c' h.1 h.2 (θ' + s) θ' F hx p]
+
+/-- θ と θ′ の両方をならしても、減衰をはずした極限があり、二つの順序で一致する -/
+theorem double_limit (c c' : Fin 3 → ℂ) (hγ : -(1 / 2) < (gam c c').re) {φ φ' : ℝ → ℂ} (hφ : Continuous φ) (hφ' : Continuous φ')
+    {F : St → ℂ} (hF : Continuous F) {M : ℕ} {x : Xs} (hx : Fs M x) (p : Fin 3 → ℂ) :
+    ∃ L : ℂ, L = ∫ t in (0 : ℝ)..(2 * Real.pi), φ' t * ∫ s in (0 : ℝ)..(2 * Real.pi), φ (t + s) * (Kz (gam c c') 1 (t + s) t * Nz c c' M F x p 1 (t + s) t) ∧
+      Tendsto (fun ζ => ∫ t in (0 : ℝ)..(2 * Real.pi), φ' t * ∫ s in (0 : ℝ)..(2 * Real.pi), φ (t + s) * Uz c ζ (t + s) (Uz c' ζ t F) (x, p))
+        (𝓝[<] 1) (𝓝 L) ∧
+      Tendsto (fun ζ => ∫ t in (0 : ℝ)..(2 * Real.pi), φ' t * ∫ s in (0 : ℝ)..(2 * Real.pi), φ (t + s) * Uz c' ζ t (Uz c ζ (t + s) F) (x, p))
+        (𝓝[<] 1) (𝓝 L) := by
+  have tp : (0 : ℝ) ≤ 2 * Real.pi := by positivity
+  have cJ : Continuous fun q : ℝ × ℝ × ℝ => φ (q.2.1 + q.2.2) * Nz c c' M F x p q.1 (q.2.1 + q.2.2) q.2.1 := by
+    have h1 : Continuous fun q : ℝ × ℝ × ℝ => q.2.1 + q.2.2 := by fun_prop
+    have h2 : Continuous fun q : ℝ × ℝ × ℝ => (q.1, q.2.1 + q.2.2, q.2.1) := by fun_prop
+    exact (hφ.comp h1).mul (Continuous.comp (f := fun q : ℝ × ℝ × ℝ => (q.1, q.2.1 + q.2.2, q.2.1))
+      (g := fun q : ℝ × ℝ × ℝ => Nz c c' M F x p q.1 q.2.1 q.2.2) (Nz_cont c c' M hF x p) h2)
+  obtain ⟨C, hC⟩ := (isCompact_Icc.prod ((isCompact_Icc (a := (0 : ℝ)) (b := 2 * Real.pi)).prod (isCompact_Icc (a := (0 : ℝ))
+    (b := 2 * Real.pi))) (s := Set.Icc (0 : ℝ) 1)).exists_bound_of_continuousOn cJ.continuousOn
+  obtain ⟨C', hC'⟩ := (isCompact_Icc (a := (0 : ℝ)) (b := 2 * Real.pi)).exists_bound_of_continuousOn hφ'.continuousOn
+  have C'0 : 0 ≤ C' := (norm_nonneg _).trans (hC' 0 ⟨le_rfl, tp⟩)
+  have h2p : ∀ᵐ s : ℝ, s ≠ 2 * Real.pi := by simp [MeasureTheory.ae_iff, MeasureTheory.measure_singleton]
+  have bI := (bd_int (r := 2 * (gam c c').re) (by linarith)).mul_const C
+  obtain ⟨B, hB⟩ : ∃ B, B = ∫ s in (0 : ℝ)..(2 * Real.pi), bd (2 * (gam c c').re) s * C := ⟨_, rfl⟩
+  have eq1 : ∀ {ζ : ℝ}, 0 ≤ ζ → ζ < 1 → ∀ t : ℝ, (∫ s in (0 : ℝ)..(2 * Real.pi), φ (t + s) * Uz c ζ (t + s) (Uz c' ζ t F) (x, p))
+      = ∫ s in (0 : ℝ)..(2 * Real.pi), φ (t + s) * (Kz (gam c c') ζ (t + s) t * Nz c c' M F x p ζ (t + s) t) := fun {ζ} a b t =>
+    intervalIntegral.integral_congr fun s _ => by
+      beta_reduce
+      rw [split_reg c c' a b (t + s) t F hx p]
+  have eq2 : ∀ {ζ : ℝ}, 0 ≤ ζ → ζ < 1 → ∀ t : ℝ, (∫ s in (0 : ℝ)..(2 * Real.pi), φ (t + s) * Uz c' ζ t (Uz c ζ (t + s) F) (x, p))
+      = ∫ s in (0 : ℝ)..(2 * Real.pi), φ (t + s) * Uz c ζ (t + s) (Uz c' ζ t F) (x, p) := fun {ζ} a b t =>
+    intervalIntegral.integral_congr fun s _ => by
+      beta_reduce
+      rw [reg_commute c c' a b (t + s) t F hx p]
+  have bdd : ∀ {ζ : ℝ}, 0 ≤ ζ → ζ < 1 → ∀ t ∈ Set.Icc 0 (2 * Real.pi),
+      ‖∫ s in (0 : ℝ)..(2 * Real.pi), φ (t + s) * (Kz (gam c c') ζ (t + s) t * Nz c c' M F x p ζ (t + s) t)‖ ≤ B := fun {ζ} a b t ht => by
+    rw [hB]
+    refine intervalIntegral.norm_integral_le_of_norm_le tp ?_ bI
+    filter_upwards [h2p] with s hs2 hs
+    have hs' : s ∈ Set.Ioo 0 (2 * Real.pi) := ⟨hs.1, lt_of_le_of_ne hs.2 hs2⟩
+    have b1 := Kz_bound (gam c c') a b.le t hs'
+    have b2 := hC (ζ, t, s) ⟨⟨a, b.le⟩, ht, ⟨hs.1.le, hs.2⟩⟩
+    rw [mul_left_comm, norm_mul]
+    exact mul_le_mul b1 b2 (norm_nonneg _) ((norm_nonneg _).trans b1)
+  have lim : Tendsto (fun ζ => ∫ t in (0 : ℝ)..(2 * Real.pi), φ' t * ∫ s in (0 : ℝ)..(2 * Real.pi), φ (t + s) * Uz c ζ (t + s) (Uz c' ζ t F) (x, p))
+      (𝓝[<] 1) (𝓝 (∫ t in (0 : ℝ)..(2 * Real.pi), φ' t * ∫ s in (0 : ℝ)..(2 * Real.pi),
+        φ (t + s) * (Kz (gam c c') 1 (t + s) t * Nz c c' M F x p 1 (t + s) t))) := by
+    refine intervalIntegral.tendsto_integral_filter_of_dominated_convergence (fun _ => C' * B) ?_ ?_ intervalIntegrable_const ?_
+    · filter_upwards [ev1] with ζ h
+      refine Continuous.aestronglyMeasurable (hφ'.mul ?_)
+      have e := funext (eq1 h.1 h.2)
+      rw [e]
+      refine intervalIntegral.continuous_parametric_intervalIntegral_of_continuous' ?_ _ _
+      have k : Continuous fun q : ℝ × ℝ => Kz (gam c c') ζ (q.1 + q.2) q.1 := by
+        have e2 : (fun q : ℝ × ℝ => Kz (gam c c') ζ (q.1 + q.2) q.1) = fun q : ℝ × ℝ => Kz (gam c c') ζ (0 + q.2) 0 := funext fun q => by
+          unfold Kz ee
+          rw [show q.1 - (q.1 + q.2) = 0 - (0 + q.2) by ring]
+        rw [e2]
+        exact (Kz_s (gam c c') ζ 0 fun θ => ne_reg h.1 h.2 θ 0).comp continuous_snd
+      have n : Continuous fun q : ℝ × ℝ => φ (q.1 + q.2) * Nz c c' M F x p ζ (q.1 + q.2) q.1 :=
+        Continuous.comp (f := fun q : ℝ × ℝ => (ζ, q.1, q.2)) (g := fun q : ℝ × ℝ × ℝ => φ (q.2.1 + q.2.2) * Nz c c' M F x p q.1 (q.2.1 + q.2.2) q.2.1)
+          cJ (by fun_prop)
+      refine (k.mul n).congr fun q => ?_
+      ring
+    · filter_upwards [ev1] with ζ h
+      refine Eventually.of_forall fun t ht => ?_
+      rw [Set.uIoc_of_le tp] at ht
+      have ht' : t ∈ Set.Icc 0 (2 * Real.pi) := ⟨ht.1.le, ht.2⟩
+      rw [norm_mul, eq1 h.1 h.2 t]
+      exact mul_le_mul (hC' t ht') (bdd h.1 h.2 t ht') (norm_nonneg _) C'0
+    · exact Eventually.of_forall fun t _ => (smeared_limit c c' hγ hφ t hF hx p).1.const_mul _
+  refine ⟨_, rfl, lim, lim.congr' (ev1.mono fun ζ h => ?_)⟩
+  exact intervalIntegral.integral_congr fun t _ => by
+    beta_reduce
+    rw [eq2 h.1 h.2 t]
+
+/-- c = 26 で重み 1 の成分（W によらない部分）の ρ の指数（定義）。u = ħb/(2π) -/
+noncomputable def au (u : ℝ) : ℝ := 2 + u / (12 * (1 - u))
+
+/-- g¹ の条件（重み 1）と g² の条件（Re γ > −½）は、0 ≤ u, u′ ≤ 6/25 の範囲で同時に成り立つ -/
+theorem window {hb u u' : ℝ} (hh : hb ≠ 0) (h0 : 0 ≤ u) (h1 : u ≤ 6 / 25) (h0' : 0 ≤ u') (h1' : u' ≤ 6 / 25) {lam mu : ℂ}
+    (hl : lam * mu = hb / Real.pi) :
+    au u + -(23 * hb / (24 * Real.pi)) * -(2 * Real.pi * u / hb) + hb / (4 * Real.pi) * (2 * au u * -(2 * Real.pi * u / hb)) = 2 ∧
+    let A : ℝ → ℂ := fun u => -(Complex.I * hb * au u / (2 * Real.pi * lam))
+    let B : ℝ → ℂ := fun u => Complex.I * hb * ((-(2 * Real.pi * u / hb) : ℝ) : ℂ) / (2 * Real.pi * mu)
+    gam ![A u, B u, 0] ![A u', B u', 0] = ((-((au u * u' + au u' * u) / 2) : ℝ) : ℂ) ∧
+      -(1 / 2) < (gam ![A u, B u, 0] ![A u', B u', 0]).re := by
+  have hpi := Real.pi_ne_zero
+  have hpc : (Real.pi : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hpi
+  have hhc : (hb : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hh
+  have d : (0 : ℝ) < 1 - u := by linarith
+  have ab : ∀ {v : ℝ}, 0 ≤ v → v ≤ 6 / 25 → 2 ≤ au v ∧ au v ≤ 2 + 1 / 38 := fun {v} a b => by
+    have hv : (0 : ℝ) < 1 - v := by linarith
+    unfold au
+    constructor
+    · have : 0 ≤ v / (12 * (1 - v)) := by positivity
+      linarith
+    · have : v / (12 * (1 - v)) ≤ 1 / 38 := by
+        rw [div_le_div_iff₀ (by positivity) (by norm_num)]
+        linarith
+      linarith
+  constructor
+  · unfold au
+    have := d.ne'
+    field_simp
+    ring
+  · intro A B
+    have e : gam ![A u, B u, 0] ![A u', B u', 0] = ((-((au u * u' + au u' * u) / 2) : ℝ) : ℂ) := by
+      show A u * B u' + B u * A u' + 0 * 0 = _
+      have e1 : ∀ v v' : ℝ, A v * B v' = ((-(au v * v' / 2) : ℝ) : ℂ) := fun v v' => by
+        show -(Complex.I * hb * au v / (2 * Real.pi * lam)) * (Complex.I * hb * ((-(2 * Real.pi * v' / hb) : ℝ) : ℂ) / (2 * Real.pi * mu)) = _
+        have : -(Complex.I * hb * au v / (2 * Real.pi * lam)) * (Complex.I * hb * ((-(2 * Real.pi * v' / hb) : ℝ) : ℂ) / (2 * Real.pi * mu))
+            = -(Complex.I * Complex.I) * hb ^ 2 * au v * ((-(2 * Real.pi * v' / hb) : ℝ) : ℂ) / (4 * Real.pi ^ 2 * (lam * mu)) := by
+          simp only [div_eq_mul_inv, mul_inv]
+          ring
+        rw [this, hl, Complex.I_mul_I]
+        push_cast
+        field_simp
+        ring
+      rw [mul_comm (B u), e1, e1]
+      push_cast
+      ring
+    refine ⟨e, ?_⟩
+    rw [e, Complex.ofReal_re]
+    have k := ab h0 h1
+    have k' := ab h0' h1'
+    nlinarith [mul_le_mul k.2 h1' h0' (by linarith [k.1]), mul_le_mul k'.2 h1 h0 (by linarith [k'.1])]
 
 /-! ### 実際の U の成分：X のずれ -/
 

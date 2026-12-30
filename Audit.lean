@@ -12392,6 +12392,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PSplit.bd_int
 #print axioms CFT.PSplit.Kz_bound
 #print axioms CFT.PSplit.smeared_limit
+#print axioms CFT.PSplit.double_limit
+#print axioms CFT.PSplit.window
 #print axioms CFT.PSplit.shift
 #print axioms CFT.PSplit.shift_iff
 #print axioms CFT.PSplit.area_bound
