@@ -17,10 +17,12 @@ import CFT.Cartan.FirstStageSolution
 import CFT.Cartan.MovingFrame
 import CFT.Cartan.RankLowerSemicontinuity
 import CFT.Cartan.SecondStageBochnerSign
+import CFT.Cartan.SecondStageChainRule
 import CFT.Cartan.SecondStageCompatibility
 import CFT.Cartan.SecondStageConditions
 import CFT.Cartan.SecondStageDensity
 import CFT.Cartan.SecondStageEliminant
+import CFT.Cartan.SecondStageExactlyTwo
 import CFT.Cartan.SecondStageGeneric
 import CFT.Cartan.SecondStageHeadline
 import CFT.Cartan.SecondStageJet
@@ -1690,6 +1692,21 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Cartan.Jet.schur_pos
 #print axioms CFT.Cartan.Jet.Bj_point
 #print axioms CFT.Cartan.Jet.c2_not_nonneg
+#print axioms CFT.Cartan.Jet.d_mul
+#print axioms CFT.Cartan.Jet.d_ofNat
+#print axioms CFT.Cartan.Jet.d_half
+#print axioms CFT.Cartan.Jet.d_p2
+#print axioms CFT.Cartan.Jet.d_p3
+#print axioms CFT.Cartan.Jet.d_p4
+#print axioms CFT.Cartan.Jet.d_inv
+#print axioms CFT.Cartan.Jet.chain_B
+#print axioms CFT.Cartan.Jet.chain_GB
+#print axioms CFT.Cartan.Jet.chain_X
+#print axioms CFT.Cartan.Jet.chain_Lw
+#print axioms CFT.Cartan.Jet.chain_first_stage
+#print axioms CFT.Cartan.Jet.cE_B
+#print axioms CFT.Cartan.Jet.chain_example
+#print axioms CFT.Cartan.Jet.chain_X_nonempty
 #print axioms CFT.Cartan.Jet.li_sub
 #print axioms CFT.Cartan.Jet.rank_le_two
 #print axioms CFT.Cartan.Jet.dcan
@@ -1757,6 +1774,25 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Cartan.Jet.Cc1_zero
 #print axioms CFT.Cartan.Jet.Cc2_zero
 #print axioms CFT.Cartan.Jet.eliminant_zero
+#print axioms CFT.Cartan.Jet.id1
+#print axioms CFT.Cartan.Jet.id2
+#print axioms CFT.Cartan.Jet.dt_w1
+#print axioms CFT.Cartan.Jet.dt_w2
+#print axioms CFT.Cartan.Jet.res6_dep
+#print axioms CFT.Cartan.Jet.cramer3
+#print axioms CFT.Cartan.Jet.fl_pt
+#print axioms CFT.Cartan.Jet.fl_L
+#print axioms CFT.Cartan.Jet.w1_val
+#print axioms CFT.Cartan.Jet.w2_val
+#print axioms CFT.Cartan.Jet.mem_LK_of
+#print axioms CFT.Cartan.Jet.w1_mem
+#print axioms CFT.Cartan.Jet.w2_mem
+#print axioms CFT.Cartan.Jet.C12_li
+#print axioms CFT.Cartan.Jet.cond_rank_eq
+#print axioms CFT.Cartan.Jet.ii5_exactly_two
+#print axioms CFT.Cartan.Jet.xstar_D
+#print axioms CFT.Cartan.Jet.cond_rank_eq_nonempty
+#print axioms CFT.Cartan.Jet.C12_li_nonempty
 #print axioms CFT.Cartan.Jet.T02_map
 #print axioms CFT.Cartan.Jet.T12_map
 #print axioms CFT.Cartan.Jet.Cc1_map

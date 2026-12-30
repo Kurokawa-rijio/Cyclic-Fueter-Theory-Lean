@@ -15,10 +15,12 @@ import CFT.Cartan.FirstStageSolution
 import CFT.Cartan.MovingFrame
 import CFT.Cartan.RankLowerSemicontinuity
 import CFT.Cartan.SecondStageBochnerSign
+import CFT.Cartan.SecondStageChainRule
 import CFT.Cartan.SecondStageCompatibility
 import CFT.Cartan.SecondStageConditions
 import CFT.Cartan.SecondStageDensity
 import CFT.Cartan.SecondStageEliminant
+import CFT.Cartan.SecondStageExactlyTwo
 import CFT.Cartan.SecondStageGeneric
 import CFT.Cartan.SecondStageHeadline
 import CFT.Cartan.SecondStageJet
