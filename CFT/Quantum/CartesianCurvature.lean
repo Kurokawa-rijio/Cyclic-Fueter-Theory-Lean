@@ -95,7 +95,7 @@ def sv (u : Fin 3 → ℝ) : Fin 4 → ℝ := Fin.cases 0 u
 theorem Gr.coord (i : Fin 3) (X : P4) : Gr (fun Y => Y i.succ) (sv fun k => dl k i) X := by
   refine ⟨ContinuousLinearMap.proj i.succ, hasFDerivAt_apply i.succ X, fun μ => ?_⟩
   refine Fin.cases ?_ (fun k => ?_) μ
-  · simp
+  · simp [Pi.single_apply, Fin.succ_ne_zero i]
   · simp [dl, Pi.single_apply, eq_comm]
 
 theorem Gr.rh (X : P4) : Gr rh (sv fun k => 2 * X k.succ) X := by
@@ -108,7 +108,8 @@ theorem Gr.rh (X : P4) : Gr rh (sv fun k => 2 * X k.succ) X := by
   refine h'.congr fun μ => ?_
   refine Fin.cases ?_ (fun k => ?_) μ
   · simp
-  · fin_cases k <;> simp [dl] <;> ring
+  · simp only [sv_succ]
+    fin_cases k <;> simp [dl] <;> ring
 
 /-- [0, ∞) の上の関数 φ から作った φ(|x|²) -/
 theorem Gr.rad {φ : ℝ → ℝ} {φ1 : ℝ} (X : P4) (h : HasDerivWithinAt φ φ1 (Ici 0) (CFT.MonopoleCartesian.rh X)) :
@@ -250,6 +251,103 @@ theorem chr_gM (G : Geo T F M T1 F1 M1 a1 b1 c1) (X : P4) (l a b : Fin 4) :
       rw [dl_comm x a, dl_comm x b, dl_comm b a]; ring
     simp only [e, ← Finset.mul_sum, h]
     linear_combination X l.succ * dl a b * hF
+
+/-! ### Ricci テンソル -/
+
+/-- Christoffel 記号の微分の表 ∂_e Γ^l_ab -/
+noncomputable def dchT (M a c M1 a1 b b1 c1 : ℝ → ℝ) (X : P4) : Fin 4 → Fin 4 → Fin 4 → Fin 4 → ℝ :=
+  Fin.cases (fun _ _ _ => 0) fun e =>
+    Fin.cases (Fin.cases (Fin.cases 0 fun j => dl e j * a (rh X) + X j.succ * (a1 (rh X) * (2 * X e.succ)))
+        fun i => Fin.cases (dl e i * a (rh X) + X i.succ * (a1 (rh X) * (2 * X e.succ))) fun _ => 0)
+      fun k => Fin.cases (Fin.cases (dl e k * b (rh X) + X k.succ * (b1 (rh X) * (2 * X e.succ))) fun _ => 0)
+        fun i => Fin.cases 0 fun j =>
+          (dl e k * M (rh X) + X k.succ * (M1 (rh X) * (2 * X e.succ))) * (2 * dl i j)
+            + (dl e k * (X i.succ * X j.succ * c (rh X))
+              + X k.succ * ((dl e i * X j.succ + dl e j * X i.succ) * c (rh X)
+                + X i.succ * X j.succ * (c1 (rh X) * (2 * X e.succ))))
+
+theorem d_chT {a b c : ℝ → ℝ} (X : P4) (hM : HasDerivWithinAt M (M1 (rh X)) (Ici 0) (rh X))
+    (ha : HasDerivWithinAt a (a1 (rh X)) (Ici 0) (rh X)) (hb : HasDerivWithinAt b (b1 (rh X)) (Ici 0) (rh X))
+    (hc : HasDerivWithinAt c (c1 (rh X)) (Ici 0) (rh X)) (e l i j : Fin 4) :
+    pd4 e (fun Y => chT M a b c Y l i j) X = dchT M a c M1 a1 b b1 c1 X e l i j := by
+  have z : ∀ e, pd4 e (fun _ => (0 : ℝ)) X = 0 := fun e => (Gr.const 0 X).pd e
+  refine Fin.cases ?_ (fun l => ?_) l <;> refine Fin.cases ?_ (fun i => ?_) i <;> refine Fin.cases ?_ (fun j => ?_) j
+  · refine (z e).trans ?_
+    refine Fin.cases ?_ (fun e => ?_) e <;> rfl
+  · refine ((gr_x X ha j).pd e).trans ?_
+    refine Fin.cases ?_ (fun e => ?_) e <;> rfl
+  · refine ((gr_x X ha i).pd e).trans ?_
+    refine Fin.cases ?_ (fun e => ?_) e <;> rfl
+  · refine (z e).trans ?_
+    refine Fin.cases ?_ (fun e => ?_) e <;> rfl
+  · refine ((gr_x X hb l).pd e).trans ?_
+    refine Fin.cases ?_ (fun e => ?_) e <;> rfl
+  · refine (z e).trans ?_
+    refine Fin.cases ?_ (fun e => ?_) e <;> rfl
+  · refine (z e).trans ?_
+    refine Fin.cases ?_ (fun e => ?_) e <;> rfl
+  · have h := ((gr_x X hM l).mul (Gr.const (2 * dl i j) X)).add ((Gr.coord l X).mul (gr_xx X hc i j))
+    have e1 : (fun Y : P4 => chT M a b c Y l.succ i.succ j.succ)
+        = fun Y => Y l.succ * M (rh Y) * (2 * dl i j) + Y l.succ * (Y i.succ * Y j.succ * c (rh Y)) := by
+      funext Y
+      show Y l.succ * (2 * M (rh Y) * dl i j + c (rh Y) * (Y i.succ * Y j.succ)) = _
+      ring
+    rw [e1, h.pd]
+    refine Fin.cases ?_ (fun e => ?_) e
+    · simp only [sv_zero, mul_zero, add_zero]; rfl
+    · simp only [sv_succ, dchT, Fin.cases_succ]; ring
+
+/-- Ricci テンソルの表 -/
+noncomputable def ricT (M a c M1 a1 b b1 : ℝ → ℝ) (X : P4) : Fin 4 → Fin 4 → ℝ :=
+  Fin.cases (Fin.cases (3 * b (rh X) + 2 * rh X * b1 (rh X)
+      + rh X * b (rh X) * (2 * M (rh X) - a (rh X) + rh X * c (rh X))) fun _ => 0)
+    fun i => Fin.cases 0 fun j =>
+      (4 * M (rh X) + 4 * rh X * M1 (rh X) - a (rh X) - rh X * c (rh X)
+          + 2 * M (rh X) * rh X * (2 * M (rh X) + a (rh X) + rh X * c (rh X))) * dl i j
+        + (3 * c (rh X) - 4 * M1 (rh X) - 2 * a1 (rh X) - 4 * M (rh X) ^ 2 - 2 * M (rh X) * rh X * c (rh X)
+          - a (rh X) ^ 2 + rh X * a (rh X) * c (rh X)) * (X i.succ * X j.succ)
+
+theorem ric_table (M a b c M1 a1 b1 c1 : ℝ → ℝ) (X : P4) (i j : Fin 4) :
+    ricciOf (chT M a b c X) (dchT M a c M1 a1 b b1 c1 X) i j = ricT M a c M1 a1 b b1 X i j := by
+  unfold ricciOf
+  simp only [s4]
+  refine Fin.cases ?_ (fun i => ?_) i <;> refine Fin.cases ?_ (fun j => ?_) j <;>
+    simp only [chT, dchT, ricT, Fin.cases_zero, Fin.cases_succ, zero_mul, mul_zero, add_zero, zero_add, sub_zero,
+      zero_sub, neg_zero, Finset.sum_const_zero]
+  · generalize M (rh X) = q
+    generalize a (rh X) = a
+    generalize b (rh X) = b
+    generalize c (rh X) = c
+    generalize b1 (rh X) = b1
+    unfold rh
+    simp [Fin.sum_univ_three, dl]; ring
+  · generalize M (rh X) = q
+    generalize a (rh X) = a
+    generalize b (rh X) = b
+    generalize c (rh X) = c
+    generalize M1 (rh X) = q1
+    generalize a1 (rh X) = a1
+    generalize c1 (rh X) = c1
+    unfold rh
+    fin_cases i <;> fin_cases j <;> simp [Fin.sum_univ_three, dl] <;> ring
+
+/-- Ricci テンソルの計算(中心と軸の上も含む) -/
+theorem ric_gM (G : Geo T F M T1 F1 M1 a1 b1 c1) (X : P4) (i j : Fin 4) :
+    ric (gM T F) X i j = ricT M (fun t => T1 t * (T t)⁻¹) (fun t => (1 - 2 * t * M t) * F1 t) M1 a1
+      (fun t => (1 - 2 * t * M t) * T1 t) b1 X i j := by
+  have e : ∀ Y, chr (gM T F) Y = chT M (fun t => T1 t * (T t)⁻¹) (fun t => (1 - 2 * t * M t) * T1 t)
+      (fun t => (1 - 2 * t * M t) * F1 t) Y := fun Y => by
+    funext l a b; exact chr_gM G Y l a b
+  have r := rh_nonneg X
+  unfold ric
+  simp only [e]
+  have e2 : (fun e l a b => pd4 e (fun Y => chT M (fun t => T1 t * (T t)⁻¹) (fun t => (1 - 2 * t * M t) * T1 t)
+      (fun t => (1 - 2 * t * M t) * F1 t) Y l a b) X) = dchT M (fun t => T1 t * (T t)⁻¹)
+        (fun t => (1 - 2 * t * M t) * F1 t) M1 a1 (fun t => (1 - 2 * t * M t) * T1 t) b1 c1 X := by
+    funext e l a b
+    exact d_chT X (G.dM _ r) (G.da _ r) (G.db _ r) (G.dc _ r) e l a b
+  rw [e2]
+  exact ric_table M _ _ _ M1 a1 b1 c1 X i j
 
 end curv
 

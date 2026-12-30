@@ -7251,6 +7251,9 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.MonopoleCartesian.contr
 #print axioms CFT.MonopoleCartesian.dl_comm
 #print axioms CFT.MonopoleCartesian.chr_gM
+#print axioms CFT.MonopoleCartesian.d_chT
+#print axioms CFT.MonopoleCartesian.ric_table
+#print axioms CFT.MonopoleCartesian.ric_gM
 #print axioms CFT.CasimirAbel.cube_choose
 #print axioms CFT.CasimirAbel.hasSum_cube
 #print axioms CFT.CasimirAbel.sum_cosh
