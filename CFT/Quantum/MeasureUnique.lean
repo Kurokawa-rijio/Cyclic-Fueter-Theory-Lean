@@ -2,7 +2,7 @@
   極限の測度は一つ（VI.8）。
 
   位相空間 E × E* の上の測度 ν で、K × E*（K ⊂ O はコンパクト）の上で有限、q ∈ O の上に載るものは、
-  試験関数 b ∈ C_c^∞(O × E) の Fourier 変換の積分 ∫b̂ dν だけで決まる（`measure_unique`）。
+  試験関数 b ∈ C_c^∞(O × E) の Fourier 変換の積分 ∫b̂ dν だけで決まる（`measure_unique`）。有限の条件は可積分の条件に弱められる（`MeasureTempered`）。
   だから、半古典極限 m を m(b) = ∫b̂ dν と書く、上の二つの条件をみたす測度 ν は、m ごとにただ一つ（`limit_measure_unique`。
   部分列が違えば m と ν は違いうる）。
   証明：Lipschitz でコンパクトな台の w に対し、磨いた関数 w_δ は b̂ の形（`sm_hat`）で、∫w_δ dν → c₀∫w dν。

@@ -1,13 +1,14 @@
 /-
-  極限の測度の一意性の、二つの条件を外す（VI.8）。
+  極限の測度の一意性：有限の条件を可積分の条件に弱め、載る条件を外したときの測度の全体を決める（VI.8）。
 
   `measure_unique` は、測度 ν が K × E*（K ⊂ O はコンパクト）の上で有限、O × E* の上に載る、という二つの条件を使う。
-  （1）「K × E* で有限」は「すべての試験関数 b で b̂ が ν で可積分」（m(b) = ∫b̂ dν に意味がある、という条件）に弱められる（`measure_unique_int`）。
+  （1）「K × E* で有限」は「すべての試験関数 b で b̂ が ν で可積分」に弱められる（`measure_unique_int`）。
       W の Fourier 変換 g(P) = (Re J(P))² ≥ 0 をかけると、gν は K × E* で有限で、g·b̂ はまた試験関数（y についての畳み込み W ⋆ b）の Fourier 変換。
       だから gν₁ = gν₂。g は中心 P₀ の近くで正で、P₀ を動かした可算個の g で E* を覆う。
-      条件は本当に弱い：q = 0 の上の dP は、K × E* で無限大だが、すべての b̂ が可積分（`tempered_not_finite`）。
-  （2）「O × E* に載る」を外すと、m(b) = ∫b̂ dν′ をみたす ν′ の全体は、O × E* への制限がただ一つの ν に等しいものの全体（`limit_measure_class`）。
-      b̂ は O × E* の外で 0 なので、外に何を足しても m は変わらない。条件なしで ν′ がただ一つになるのは O = E のときだけ（`carrier_needed`）。
+      有限なら可積分（`finite_int`）で、逆は成り立たない：q = 0 の上の dP は K × E* で無限大だが、すべての b̂ が可積分（`tempered_not_finite`、O = E の例）。
+      可積分の条件は、m = ∫b̂ dν が 0 でなければ自動的に成り立つ（`int_auto`）。m = 0 のときは要る（積分できないとき積分を 0 とする約束のため。`int_needed`）。
+  （2）「O × E* に載る」は外せない。m(b) = ∫b̂ dν′ をみたす ν′ の全体は、O × E* への制限がただ一つの ν に等しいものの全体（`limit_measure_class`）。
+      b̂ は O × E* の外で 0 なので、外に何を足しても m は変わらない。載る条件だけを外しても一意なのは O = E のときだけ（`carrier_needed`）。
 -/
 import CFT.Quantum.FlowInvOpen
 
@@ -235,6 +236,63 @@ theorem carrier_needed (hO : IsOpen O) (ho : ∀ᵐ p ∂ν, p.1 ∈ O) (hi : �
   · rintro rfl ν' h
     exact measure_unique_int (μ := μ) hO (fun b hb => (h b hb).1) hi (Eventually.of_forall fun _ => mem_univ _) ho fun b hb => (h b hb).2
 
+/-! ### 可積分の条件 -/
+
+/-- 補題（中）：K × E* で有限なら、すべての b̂ が可積分 -/
+theorem finite_int (hf : ∀ K, IsCompact K → K ⊆ O → ν (K ×ˢ univ) < ⊤) (hb : Test O b) :
+    Integrable (fun p : E × (E →L[ℝ] ℝ) => hat μ b p.1 p.2) ν := by
+  have k1 : IsCompact (Prod.fst '' tsupport b) := hb.cpt.isCompact.image continuous_fst
+  have k2 : Prod.fst '' tsupport b ⊆ O := by
+    rintro _ ⟨p, hp, rfl⟩
+    exact (hb.sub hp).1
+  obtain ⟨M, -, hM⟩ := hat_bd (μ := μ) hb
+  have i : IntegrableOn (fun p : E × (E →L[ℝ] ℝ) => hat μ b p.1 p.2) ((Prod.fst '' tsupport b) ×ˢ univ) ν :=
+    Measure.integrableOn_of_bounded (hf _ k1 k2).ne (hat_cont hb).aestronglyMeasurable (M := M) (Eventually.of_forall fun p => hM p.1 p.2)
+  refine (integrableOn_iff_integrable_of_support_subset fun p hp => ?_).1 i
+  by_contra hn
+  refine hp ?_
+  show hat μ b p.1 p.2 = 0
+  unfold hat
+  refine (integral_congr_ae (Eventually.of_forall fun y => ?_)).trans (integral_zero _ _)
+  show b (p.1, y) * _ = 0
+  rw [image_eq_zero_of_nmem_tsupport fun h => hn ⟨⟨_, h, rfl⟩, mem_univ _⟩, zero_mul]
+
+/-- 定理（中）：m(b) = ∫b̂ dν が 0 でなければ、同じ m を表す ν′ ですべての b̂ は自動的に可積分 -/
+theorem int_auto (hi : ∀ b, Test O b → Integrable (fun p : E × (E →L[ℝ] ℝ) => hat μ b p.1 p.2) ν₁)
+    (heq : ∀ b, Test O b → ∫ p, hat μ b p.1 p.2 ∂ν₂ = ∫ p, hat μ b p.1 p.2 ∂ν₁) (h0 : ∃ b, Test O b ∧ ∫ p, hat μ b p.1 p.2 ∂ν₁ ≠ 0) :
+    ∀ b, Test O b → Integrable (fun p : E × (E →L[ℝ] ℝ) => hat μ b p.1 p.2) ν₂ := by
+  intro u hu
+  by_contra nu
+  obtain ⟨v, hv, v0⟩ := h0
+  have mu : ∫ p, hat μ u p.1 p.2 ∂ν₁ = 0 := (heq u hu).symm.trans (integral_undef nu)
+  have iv : Integrable (fun p : E × (E →L[ℝ] ℝ) => hat μ v p.1 p.2) ν₂ := by
+    by_contra nv
+    exact v0 ((heq v hv).symm.trans (integral_undef nv))
+  have a : (fun p : E × (E →L[ℝ] ℝ) => hat μ (fun p => u p + v p) p.1 p.2) = fun p => hat μ u p.1 p.2 + hat μ v p.1 p.2 :=
+    funext fun p => hat_add hu hv p.1 p.2
+  have nw : ¬Integrable (fun p : E × (E →L[ℝ] ℝ) => hat μ (fun p => u p + v p) p.1 p.2) ν₂ := fun h => nu (by
+    rw [a] at h
+    refine (h.sub iv).congr (Eventually.of_forall fun p => ?_)
+    show hat μ u p.1 p.2 + hat μ v p.1 p.2 - hat μ v p.1 p.2 = _
+    rw [add_sub_cancel_right])
+  have mw := (heq _ (hu.add hv)).symm.trans (integral_undef nw)
+  rw [a, integral_add (hi u hu) (hi v hv), mu, zero_add] at mw
+  exact v0 mw
+
+/-- 補題（中）：可積分の条件がないと、0 でない測度が m = 0 を表す（積分できないとき積分を 0 とする約束のため） -/
+theorem int_needed (hO : O.Nonempty) : ∃ ν : Measure (E × (E →L[ℝ] ℝ)), (∀ᵐ p ∂ν, p.1 ∈ O) ∧ ν ≠ 0 ∧ ∀ b : E × E → ℂ, ∫ p, hat μ b p.1 p.2 ∂ν = 0 := by
+  obtain ⟨q, hq⟩ := hO
+  refine ⟨(⊤ : ENNReal) • Measure.dirac (q, 0), ?_, fun h => ?_, fun b => ?_⟩
+  · have a : ∀ᵐ p ∂(Measure.dirac (q, (0 : E →L[ℝ] ℝ))), p.1 ∈ O := by
+      refine ae_iff.2 ?_
+      have z := Measure.dirac_apply (q, (0 : E →L[ℝ] ℝ)) {p : E × (E →L[ℝ] ℝ) | ¬p.1 ∈ O}
+      rw [z]
+      exact indicator_of_not_mem (fun k => k hq) _
+    exact (Measure.smul_absolutelyContinuous).ae_le a
+  · have t := congrArg (fun ν : Measure (E × (E →L[ℝ] ℝ)) => ν univ) h
+    simp at t
+  · rw [integral_smul_measure, ENNReal.top_toReal, zero_smul]
+
 /-! ### 例 -/
 
 /-- 定理（中）：q = 0 の上の dP は、すべての b̂ が可積分だが、0 ∈ K なら K × E* で無限大。だから可積分の条件は有限の条件より本当に弱い -/
@@ -258,10 +316,10 @@ theorem tempered_not_finite [Nontrivial E] : ∃ ν : Measure (E × (E →L[ℝ]
     haveI : NoncompactSpace (Vn E) := NormedSpace.noncompactSpace ℝ (Vn E)
     exact measure_univ_of_isAddLeftInvariant _
 
+/-- 有限でない測度 dP の例 -/
 theorem measure_unique_int_nonempty : hyp% measure_unique_int := by
-  have i : ∀ b, Test (univ : Set ℝ) b → Integrable (fun p : ℝ × (ℝ →L[ℝ] ℝ) => hat volume b p.1 p.2) (Measure.dirac 0) := fun b hb =>
-    (integrable_const (hat volume b 0 0)).congr (ae_eq_dirac' (hat_cont hb).measurable).symm
-  exact ⟨ℝ, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, volume, inferInstance, univ, Measure.dirac 0, Measure.dirac 0, isOpen_univ,
+  obtain ⟨ν, i, -⟩ := tempered_not_finite (E := ℝ) (μ := volume)
+  exact ⟨ℝ, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, volume, inferInstance, univ, ν, ν, isOpen_univ,
     i, i, Eventually.of_forall fun _ => mem_univ _, Eventually.of_forall fun _ => mem_univ _, fun _ _ => rfl, trivial⟩
 
 theorem carrier_needed_nonempty : hyp% carrier_needed := by

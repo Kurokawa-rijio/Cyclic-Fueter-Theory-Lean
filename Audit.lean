@@ -9961,6 +9961,9 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Semiclassical.hat_restrict
 #print axioms CFT.Semiclassical.limit_measure_class
 #print axioms CFT.Semiclassical.carrier_needed
+#print axioms CFT.Semiclassical.finite_int
+#print axioms CFT.Semiclassical.int_auto
+#print axioms CFT.Semiclassical.int_needed
 #print axioms CFT.Semiclassical.tempered_not_finite
 #print axioms CFT.Semiclassical.measure_unique_int_nonempty
 #print axioms CFT.Semiclassical.carrier_needed_nonempty
