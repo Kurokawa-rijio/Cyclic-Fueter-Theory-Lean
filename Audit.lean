@@ -365,6 +365,7 @@ import CFT.Quantum.CapDiracPartnerAssembly
 import CFT.Quantum.CapGegenbauer
 import CFT.Quantum.CapLinearClassification
 import CFT.Quantum.CapLinearizedEquations
+import CFT.Quantum.CapModes
 import CFT.Quantum.CapOrbitGroup
 import CFT.Quantum.CapOrbitSolutions
 import CFT.Quantum.CapPhaseGauge
@@ -620,6 +621,7 @@ import CFT.Quantum.MonopoleZeroModeHeadline
 import CFT.Quantum.MonopoleZeroModePoles
 import CFT.Quantum.MonopoleZeroModes
 import CFT.Quantum.NeckBlackHole
+import CFT.Quantum.NeckBogoliubov
 import CFT.Quantum.NeckDensityPhaseDegreeAssembly
 import CFT.Quantum.NeckDiracSplit
 import CFT.Quantum.NeckEternal
@@ -646,6 +648,7 @@ import CFT.Quantum.NeckOpticsRays
 import CFT.Quantum.NeckQuantumHeadline
 import CFT.Quantum.NeckQuantumStress
 import CFT.Quantum.NeckReductionHeadline
+import CFT.Quantum.NeckSeries
 import CFT.Quantum.NeckSpinConnection
 import CFT.Quantum.NeckStress
 import CFT.Quantum.NeckStressFields
@@ -7073,6 +7076,26 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.CapLinear.cap_linear_rigidity
 #print axioms CFT.CapLinear.amplitude_excluded
 #print axioms CFT.CapLinear.x11_headline
+#print axioms CFT.CapM.cap_background
+#print axioms CFT.CapM.sn_d
+#print axioms CFT.CapM.cn_d
+#print axioms CFT.CapM.cot_d
+#print axioms CFT.CapM.un_d
+#print axioms CFT.CapM.un1_d
+#print axioms CFT.CapM.yp_rec
+#print axioms CFT.CapM.yp_cont
+#print axioms CFT.CapM.mode_eq
+#print axioms CFT.CapM.sin_ne
+#print axioms CFT.CapM.omega_ge
+#print axioms CFT.CapM.mode_eigen
+#print axioms CFT.CapM.mode_ends
+#print axioms CFT.CapM.mode_ne
+#print axioms CFT.CapM.int_c
+#print axioms CFT.CapM.orth_pow
+#print axioms CFT.CapM.orth_poly
+#print axioms CFT.CapM.mode_complete
+#print axioms CFT.CapM.G_d
+#print axioms CFT.CapM.gauss_state
 #print axioms CFT.NeckIsometry.rot_0
 #print axioms CFT.NeckIsometry.rot_1
 #print axioms CFT.NeckIsometry.rot_2
@@ -10920,6 +10943,44 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NeckBH.rn_free_energy
 #print axioms CFT.NeckBH.junction_from_length
 #print axioms CFT.NeckBH.long_neck
+#print axioms CFT.NeckB.Wd_pos
+#print axioms CFT.NeckB.Wd_lt
+#print axioms CFT.NeckB.Wd_abs
+#print axioms CFT.NeckB.Wd_zero
+#print axioms CFT.NeckB.Wd_d
+#print axioms CFT.NeckB.sech
+#print axioms CFT.NeckB.or_d
+#print axioms CFT.NeckB.ex_d
+#print axioms CFT.NeckB.f_d
+#print axioms CFT.NeckB.g_d
+#print axioms CFT.NeckB.f_zero
+#print axioms CFT.NeckB.g_zero
+#print axioms CFT.NeckB.Wd_lim
+#print axioms CFT.NeckB.F0_lim
+#print axioms CFT.NeckB.H_lim
+#print axioms CFT.NeckB.ex_norm
+#print axioms CFT.NeckB.ke
+#print axioms CFT.NeckB.small
+#print axioms CFT.NeckB.f_bot
+#print axioms CFT.NeckB.g_bot
+#print axioms CFT.NeckB.conj_d
+#print axioms CFT.NeckB.wron
+#print axioms CFT.NeckB.Vn_eq
+#print axioms CFT.NeckB.Vn_even
+#print axioms CFT.NeckB.Vn_conj
+#print axioms CFT.NeckB.fd
+#print axioms CFT.NeckB.gd
+#print axioms CFT.NeckB.fcd
+#print axioms CFT.NeckB.gcd'
+#print axioms CFT.NeckB.wron_value
+#print axioms CFT.NeckB.gam_one
+#print axioms CFT.NeckB.gam_half
+#print axioms CFT.NeckB.cosh_prod
+#print axioms CFT.NeckB.AB_norm
+#print axioms CFT.NeckB.unique_sol
+#print axioms CFT.NeckB.neck_bogoliubov
+#print axioms CFT.NeckB.number_created
+#print axioms CFT.NeckB.neck_force
 #print axioms CFT.IXAssembly.ix15_neck_mode_dimension_characterization
 #print axioms CFT.IXAssembly.ix27_juttner_dominated_limit_and_q_coordinate
 #print axioms CFT.IXAssembly.ix29_exact_density_thermodynamics_at_saddle
@@ -11219,6 +11280,49 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NeckDirac.fS_deriv
 #print axioms CFT.NeckDirac.d2_iff
 #print axioms CFT.NeckDirac.xv22_headline
+#print axioms CFT.NeckS.nn
+#print axioms CFT.NeckS.PG.der
+#print axioms CFT.NeckS.geo
+#print axioms CFT.NeckS.S_sum
+#print axioms CFT.NeckS.S_deriv
+#print axioms CFT.NeckS.S_mul
+#print axioms CFT.NeckS.PG.nmul
+#print axioms CFT.NeckS.w_dc
+#print axioms CFT.NeckS.S_zero
+#print axioms CFT.NeckS.ge_re
+#print axioms CFT.NeckS.ne0
+#print axioms CFT.NeckS.n1
+#print axioms CFT.NeckS.ratio
+#print axioms CFT.NeckS.tc_le
+#print axioms CFT.NeckS.tc_le'
+#print axioms CFT.NeckS.tc_pg
+#print axioms CFT.NeckS.tc_rec
+#print axioms CFT.NeckS.k1
+#print axioms CFT.NeckS.re1
+#print axioms CFT.NeckS.tc_shift
+#print axioms CFT.NeckS.F0_d
+#print axioms CFT.NeckS.F1_d
+#print axioms CFT.NeckS.PG.sub
+#print axioms CFT.NeckS.hs
+#print axioms CFT.NeckS.hcongr
+#print axioms CFT.NeckS.hyper
+#print axioms CFT.NeckS.ladder_up
+#print axioms CFT.NeckS.ladder_down
+#print axioms CFT.NeckS.half
+#print axioms CFT.NeckS.B_up
+#print axioms CFT.NeckS.B_down
+#print axioms CFT.NeckS.AB_rec
+#print axioms CFT.NeckS.re_n
+#print axioms CFT.NeckS.AB_prod
+#print axioms CFT.NeckS.A_near
+#print axioms CFT.NeckS.norm_big
+#print axioms CFT.NeckS.A_lim
+#print axioms CFT.NeckS.inv_n
+#print axioms CFT.NeckS.AB_lim
+#print axioms CFT.NeckS.mu_sq
+#print axioms CFT.NeckS.qk_fac
+#print axioms CFT.NeckS.fin_alg
+#print axioms CFT.NeckS.center_product
 #print axioms CFT.NeckSpin.antisymm_symm_zero
 #print axioms CFT.NeckSpin.lc_unique
 #print axioms CFT.NeckSpin.dNeckE_eq

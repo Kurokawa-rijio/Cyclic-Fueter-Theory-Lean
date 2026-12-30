@@ -362,6 +362,7 @@ import CFT.Quantum.CapDiracPartnerAssembly
 import CFT.Quantum.CapGegenbauer
 import CFT.Quantum.CapLinearClassification
 import CFT.Quantum.CapLinearizedEquations
+import CFT.Quantum.CapModes
 import CFT.Quantum.CapOrbitGroup
 import CFT.Quantum.CapOrbitSolutions
 import CFT.Quantum.CapPhaseGauge
@@ -617,6 +618,7 @@ import CFT.Quantum.MonopoleZeroModeHeadline
 import CFT.Quantum.MonopoleZeroModePoles
 import CFT.Quantum.MonopoleZeroModes
 import CFT.Quantum.NeckBlackHole
+import CFT.Quantum.NeckBogoliubov
 import CFT.Quantum.NeckDensityPhaseDegreeAssembly
 import CFT.Quantum.NeckDiracSplit
 import CFT.Quantum.NeckEternal
@@ -643,6 +645,7 @@ import CFT.Quantum.NeckOpticsRays
 import CFT.Quantum.NeckQuantumHeadline
 import CFT.Quantum.NeckQuantumStress
 import CFT.Quantum.NeckReductionHeadline
+import CFT.Quantum.NeckSeries
 import CFT.Quantum.NeckSpinConnection
 import CFT.Quantum.NeckStress
 import CFT.Quantum.NeckStressFields
