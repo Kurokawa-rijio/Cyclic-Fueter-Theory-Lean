@@ -34,8 +34,8 @@ theorem exists_solution_explicit {ε : ℝ} (he : 0 < ε) (he1 : ε < 1 / 10 ^ 1
   exact ⟨W, W1, h, h1, m, σ, U, H, M, S, a1, fun r hr => four_dim_of_radial a1 hr, a2, a3, ⟨l.2.1, l.2.2, a4⟩, a6,
     fun X => cart_of_radial a6 a1 X, cart_smooth a6⟩
 
-/-- 0 < ε < 10⁻¹⁶ のすべてで、4 次元の方程式の全成分をみたす滑らかな単極子があり、それは半径 9ε の重みつきの球の中の
-    ただ一つの解である -/
+/-- 0 < ε < 10⁻¹⁶ のすべてで、4 次元の方程式の全成分をみたす滑らかな単極子があり、それは半径 9ε の重みつきの球の中で、
+    σ → 1 となる動径の方程式のただ一つの解である -/
 theorem exists_unique_explicit {ε : ℝ} (he : 0 < ε) (he1 : ε < 1 / 10 ^ 16) :
     ∃ W W1 h h1 m σ U H M S : ℝ → ℝ, RadialEYMH (ε ^ 2) W W1 h h1 m σ
       ∧ (∀ r, 0 < r → EYMH4 (ε ^ 2) (lap m σ) (rad m) W h r)
