@@ -592,6 +592,7 @@ import CFT.Quantum.MollStep
 import CFT.Quantum.MollTest
 import CFT.Quantum.MomentumSpaceMetrics
 import CFT.Quantum.MonopoleBounds
+import CFT.Quantum.MonopoleCentre
 import CFT.Quantum.MonopoleDiracBase
 import CFT.Quantum.MonopoleDiracGauge
 import CFT.Quantum.MonopoleDiracOperator
@@ -10312,6 +10313,42 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PsMonopole.bd_pL
 #print axioms CFT.PsMonopole.bd_qL
 #print axioms CFT.PsMonopole.bd_pC
+#print axioms CFT.MonopoleCentre.OO.add
+#print axioms CFT.MonopoleCentre.OO.neg
+#print axioms CFT.MonopoleCentre.OO.sub
+#print axioms CFT.MonopoleCentre.OO.mono
+#print axioms CFT.MonopoleCentre.OO.mul
+#print axioms CFT.MonopoleCentre.OO.const
+#print axioms CFT.MonopoleCentre.OO.id
+#print axioms CFT.MonopoleCentre.OO.smul
+#print axioms CFT.MonopoleCentre.OO.congr
+#print axioms CFT.MonopoleCentre.OO.div
+#print axioms CFT.MonopoleCentre.OO.tendsto
+#print axioms CFT.MonopoleCentre.OO.van
+#print axioms CFT.MonopoleCentre.cont_smul
+#print axioms CFT.MonopoleCentre.OO.of_cont
+#print axioms CFT.MonopoleCentre.s_B0
+#print axioms CFT.MonopoleCentre.s_B1
+#print axioms CFT.MonopoleCentre.s_e0
+#print axioms CFT.MonopoleCentre.s_e1
+#print axioms CFT.MonopoleCentre.s_F0
+#print axioms CFT.MonopoleCentre.s_G0
+#print axioms CFT.MonopoleCentre.s_pn
+#print axioms CFT.MonopoleCentre.s_F1
+#print axioms CFT.MonopoleCentre.s_G1
+#print axioms CFT.MonopoleCentre.OO.pow
+#print axioms CFT.MonopoleCentre.OO.mul0
+#print axioms CFT.MonopoleCentre.b_B0
+#print axioms CFT.MonopoleCentre.id0
+#print axioms CFT.MonopoleCentre.b_B1
+#print axioms CFT.MonopoleCentre.b_e1
+#print axioms CFT.MonopoleCentre.b_F0
+#print axioms CFT.MonopoleCentre.b_G0
+#print axioms CFT.MonopoleCentre.b_F1
+#print axioms CFT.MonopoleCentre.b_G1
+#print axioms CFT.MonopoleCentre.ext_deriv
+#print axioms CFT.MonopoleCentre.cont_of_sol
+#print axioms CFT.MonopoleCentre.Sys.reg
 #print axioms CFT.MonopoleDirac.em_add_left
 #print axioms CFT.MonopoleDirac.em_add_right
 #print axioms CFT.MonopoleDirac.em_zero_left
