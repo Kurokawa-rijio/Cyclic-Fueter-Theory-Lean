@@ -144,8 +144,37 @@ theorem closed_gen {V0 E : Type*} [AddCommGroup V0] [Module ℂ V0] [AddCommGrou
         = lf (lf (Y b n)) * lf (lf (X a m)) := fun a b m n => by rw [lf_mul, lf_mul, lf_mul, lf_mul, cc]
     intro x hx y hy m n
     simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx hy
-    rcases hx with rfl | rfl | rfl | rfl | rfl <;> rcases hy with rfl | rfl | rfl | rfl | rfl
-    all_goals first | exact key _ _ _ _ | exact ab _ _ | exact (lf_rf _ _).symm
+    rcases hx with rfl | rfl | rfl | rfl | rfl
+    · rcases hy with rfl | rfl | rfl | rfl | rfl
+      · exact key 1 1 m n
+      · exact key 1 0 m n
+      · exact key 1 2 m n
+      · exact (lf_rf _ (bM n)).symm
+      · exact (lf_rf _ (cM n)).symm
+    · rcases hy with rfl | rfl | rfl | rfl | rfl
+      · exact key 0 1 m n
+      · exact key 0 0 m n
+      · exact key 0 2 m n
+      · exact (lf_rf _ (bM n)).symm
+      · exact (lf_rf _ (cM n)).symm
+    · rcases hy with rfl | rfl | rfl | rfl | rfl
+      · exact key 2 1 m n
+      · exact key 2 0 m n
+      · exact key 2 2 m n
+      · exact (lf_rf _ (bM n)).symm
+      · exact (lf_rf _ (cM n)).symm
+    · rcases hy with rfl | rfl | rfl | rfl | rfl
+      · exact ab (Y 1 n) (bM m)
+      · exact ab (Y 0 n) (bM m)
+      · exact ab (Y 2 n) (bM m)
+      · exact (lf_rf _ (bM n)).symm
+      · exact (lf_rf _ (cM n)).symm
+    · rcases hy with rfl | rfl | rfl | rfl | rfl
+      · exact ab (Y 1 n) (cM m)
+      · exact ab (Y 0 n) (cM m)
+      · exact ab (Y 2 n) (cM m)
+      · exact (lf_rf _ (bM n)).symm
+      · exact (lf_rf _ (cM n)).symm
 
 /-- XV.13 の部品：場から作った左右両方の拘束が、α = −23ħ/(24π) で、余分な項なしに同時に閉じる空間がある（U = 0） -/
 theorem both_closed {hb lam mu nu : ℂ} (hh : hb ≠ 0) (hl : lam * mu = hb / Real.pi) (hn : nu * nu = hb / (2 * Real.pi)) :

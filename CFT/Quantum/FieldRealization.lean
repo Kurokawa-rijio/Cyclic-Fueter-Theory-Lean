@@ -12,7 +12,7 @@ import CFT.Quantum.TwoSided
 
 set_option maxHeartbeats 1000000
 
-namespace CFT.FieldR -- 再+
+namespace CFT.FieldR -- 再++
 
 open CFT.Vir CFT.GravC CFT.CanM CFT.ConA CFT.VertW CFT.TwoS
 
