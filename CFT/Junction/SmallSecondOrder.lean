@@ -176,9 +176,8 @@ theorem exists_small {h : ℝ → ℝ} {N : ℝ → ℝ → ℝ → ℝ → ℝ}
     have q4 := mul_le_mul_of_nonneg_right q1 a0
     constructor <;> nlinarith
   let Φ : S → S := fun u => ⟨BoundedContinuousFunction.ofNormedAddCommGroup (F u) (Fc u) (C + 1) fun q => by
-      have := Fb u q
-      have h' := h0 q.2
-      rw [Real.norm_eq_abs, abs_of_nonneg (by linarith [this.1])]; exact this.2,
+      rw [Real.norm_eq_abs, abs_of_nonneg ((div_nonneg (h0 q.2) zero_le_two).trans (Fb u q).1)]
+      exact (Fb u q).2,
     fun q => le_trans (div_nonneg (h0 q.2) zero_le_two) (Fb u q).1, fun q => (Fb u q).2, fun q hq => Fz u q hq⟩
   have Φe : ∀ u q, (Φ u).1 q = F u q := fun _ _ => rfl
   haveI : CompleteSpace S := Scl.completeSpace_coe
