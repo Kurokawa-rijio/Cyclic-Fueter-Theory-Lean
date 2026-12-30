@@ -456,6 +456,7 @@ import CFT.Quantum.EllipsoidValues
 import CFT.Quantum.EllipsoidWeightBounds
 import CFT.Quantum.EllipsoidWeights
 import CFT.Quantum.EntropyAreaAssembly
+import CFT.Quantum.EntropyPole
 import CFT.Quantum.EntropyTemperatureMagneticAction
 import CFT.Quantum.EuclideanActionBoundary
 import CFT.Quantum.EulerPontryaginCanonical
@@ -594,6 +595,7 @@ import CFT.Quantum.MonopoleDiracGauge
 import CFT.Quantum.MonopoleDiracOperator
 import CFT.Quantum.MonopoleEnergy
 import CFT.Quantum.MonopoleField
+import CFT.Quantum.MonopoleGravityLinear
 import CFT.Quantum.MonopoleModeAnalysis
 import CFT.Quantum.MonopoleProfile
 import CFT.Quantum.MonopoleYangMills
@@ -630,6 +632,7 @@ import CFT.Quantum.NeckTemperatureSigns
 import CFT.Quantum.NeckUniqueOnStrip
 import CFT.Quantum.NeckWDWReducedPhase
 import CFT.Quantum.NeckWModeDimensionAssembly
+import CFT.Quantum.NeckWave
 import CFT.Quantum.NeckZeroModeHeadline
 import CFT.Quantum.NiehYanCouplingIdentification
 import CFT.Quantum.NonclosableIntertwiner
@@ -8168,6 +8171,13 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.GHY.schwarzschild_entropy_eq
 #print axioms CFT.GHY.schwarzschild_entropy_area
 #print axioms CFT.GHY.rn_entropy_area
+#print axioms CFT.EntropyPole.weight_iff
+#print axioms CFT.EntropyPole.alpha_iff
+#print axioms CFT.EntropyPole.exact_exponent
+#print axioms CFT.EntropyPole.pole
+#print axioms CFT.EntropyPole.blow_up
+#print axioms CFT.EntropyPole.classical_limit
+#print axioms CFT.EntropyPole.area_form
 #print axioms CFT.ThermoAssembly.ground_entropy_from_area_law
 #print axioms CFT.ThermoAssembly.ground_entropy_nonempty
 #print axioms CFT.ThermoAssembly.hawking_temperature_conical
@@ -9890,7 +9900,9 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.MassAct.mass_line
 #print axioms CFT.MassAct.HK_const
 #print axioms CFT.MassAct.classical_iff
+#print axioms CFT.MassAct.mass_unique
 #print axioms CFT.MassAct.quantum_solution
+#print axioms CFT.MassAct.line_ratio
 #print axioms CFT.MassAct.quantum_rigid
 #print axioms CFT.Semiclassical.cut
 #print axioms CFT.Semiclassical.cutF_cc
@@ -10338,6 +10350,24 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PsMonopole.covD_eq
 #print axioms CFT.PsMonopole.magB_eq
 #print axioms CFT.PsMonopole.bogomolny
+#print axioms CFT.PsMonopole.cs
+#print axioms CFT.PsMonopole.wL_deriv
+#print axioms CFT.PsMonopole.kL_deriv
+#print axioms CFT.PsMonopole.wC_deriv
+#print axioms CFT.PsMonopole.kC_deriv
+#print axioms CFT.PsMonopole.pL_deriv
+#print axioms CFT.PsMonopole.qL_deriv
+#print axioms CFT.PsMonopole.pC_deriv
+#print axioms CFT.PsMonopole.qC_deriv
+#print axioms CFT.PsMonopole.det_fund
+#print axioms CFT.PsMonopole.inv_ww
+#print axioms CFT.PsMonopole.inv_wk
+#print axioms CFT.PsMonopole.inv_kw
+#print axioms CFT.PsMonopole.inv_kk
+#print axioms CFT.PsMonopole.solve_L
+#print axioms CFT.PsMonopole.solve_A
+#print axioms CFT.PsMonopole.first_order_F
+#print axioms CFT.PsMonopole.first_order_K
 #print axioms CFT.MonopoleDirac.Fw_deriv
 #print axioms CFT.MonopoleDirac.flux_div
 #print axioms CFT.MonopoleDirac.em_class
@@ -10759,6 +10789,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.AlphaVI.constraint_conserved
 #print axioms CFT.AlphaVI.instanton_action
 #print axioms CFT.NeckWModeAssembly.neck_w_mode_mass_dimension
+#print axioms CFT.NeckWave.neck_free_momentum
+#print axioms CFT.NeckWave.neck_wave
 #print axioms CFT.NeckDirac.ldirac_doublet
 #print axioms CFT.NeckDirac.chir_disj
 #print axioms CFT.NeckDirac.neck_index
@@ -20351,6 +20383,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.MassActExamples.hz_deriv
 #print axioms CFT.MassActExamples.hz_dom
 #print axioms CFT.MassActExamples.crosses_horizon
+#print axioms CFT.MassActExamples.fz_deriv
+#print axioms CFT.MassActExamples.flat_example
 #print axioms CFT.NonemptyNew.nv_SchwEigen_psi_eq
 #print axioms CFT.NonemptyNew.nv_SchwEigen_psi_asymptotic
 #print axioms CFT.NonemptyNew.nv_SchwEigen_gamma_sq

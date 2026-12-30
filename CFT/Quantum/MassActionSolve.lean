@@ -7,7 +7,7 @@ import Mathlib.Analysis.Complex.RealDeriv
 
 set_option maxHeartbeats 1000000
 
-namespace CFT.MassAct
+namespace CFT.MassAct -- 再
 
 open Set Filter Topology MeasureTheory CFT.Canon CFT.XV12CanonicalMass
 open scoped ContDiff
@@ -149,9 +149,26 @@ theorem classical_iff {l W x0 x1 : ℝ} {z : Fld} (hz : ∀ k, C3 (z k)) (hW : z
       rw [show deriv (fun s => wF m q z s / z 0 s) x = _ from d3]
       exact jetK h0.ne' w0.ne' w2
 
+/-- 質量 m は一つに決まる：同じ点で同じ P_Λ を与える m は等しい -/
+theorem mass_unique {m m' q : ℝ} {z : Fld} {x : ℝ} (h0 : 0 < z 0 x) (h1 : 0 < z 1 x)
+    (p : 0 < Pj m q (z 0 x) (z 1 x) (deriv (z 1) x)) (p' : 0 < Pj m' q (z 0 x) (z 1 x) (deriv (z 1) x))
+    (h : gL m q z x = gL m' q z x) : m = m' := by
+  have e : wF m q z x = wF m' q z x := by
+    unfold gL at h
+    exact (div_left_inj' h0.ne').1 h
+  have e2 : Pj m q (z 0 x) (z 1 x) (deriv (z 1) x) = Pj m' q (z 0 x) (z 1 x) (deriv (z 1) x) := by
+    have := congrArg (fun t => t ^ 2) e
+    simpa only [wF, Real.sq_sqrt p.le, Real.sq_sqrt p'.le] using this
+  have e3 : (2 * z 0 x ^ 2 * z 1 x) * (m - m') = 0 := by
+    unfold Pj kj at e2
+    linear_combination e2
+  have := (mul_eq_zero.1 e3).resolve_left (by positivity)
+  linarith
+
 /-! ### 量子：一階の形の方程式 -/
 
-/-- 一階の形の方程式（定義）：定義域の各点とすべての変分で dΨ = (i/ħ)(∫Σ(δS_m/δq)δq dx)Ψ -/
+/-- 一階の形の方程式（定義）：定義域の各点とすべての変分で dΨ = (i/ħ)(∫Σ(δS_m/δq)δq dx)Ψ。
+    変分は 6 成分すべてにとるので、Ψ が W と運動量の内部での変化によらないことも含む -/
 def FirstOrder (m q h x0 x1 : ℝ) (Ψ : Fld → ℂ) : Prop :=
   ∀ z, Dom m q x0 x1 z → ∀ δ, IsTest x0 x1 δ →
     HasDerivAt (fun e : ℝ => Ψ (fun k x => z k x + e * δ k x))
@@ -170,52 +187,64 @@ theorem quantum_solution {m q x0 x1 : ℝ} (h01 : x0 ≤ x1) (h : ℝ) : FirstOr
   unfold wave
   ring
 
-/-- 解の値の比は決まる：線分 z + eδ（0 ≤ e ≤ 1）が定義域に入れば Ψ(z + δ) = e^{i(S_m(z + δ) − S_m(z))/ħ}Ψ(z) -/
-theorem quantum_rigid {m q h x0 x1 : ℝ} (h01 : x0 ≤ x1) {Ψ : Fld → ℂ} (H : FirstOrder m q h x0 x1 Ψ) {z δ : Fld}
-    (hδ : IsTest x0 x1 δ) (hD : ∀ e ∈ Icc (0 : ℝ) 1, Dom m q x0 x1 (fun k x => z k x + e * δ k x)) :
+/-- 線分の上での微分から値の比を出す（一般の Ψ, S） -/
+theorem line_ratio {h : ℝ} (Ψ : Fld → ℂ) (S : Fld → ℝ) (z δ : Fld) (J : ℝ → ℝ)
+    (hΨ : ∀ e0 ∈ Icc (0 : ℝ) 1, HasDerivAt (fun e : ℝ => Ψ (fun k x => (z k x + e0 * δ k x) + e * δ k x))
+      (Complex.I / h * (J e0 : ℂ) * Ψ (fun k x => z k x + e0 * δ k x)) 0)
+    (hS : ∀ e0 ∈ Icc (0 : ℝ) 1, HasDerivAt (fun e : ℝ => S (fun k x => (z k x + e0 * δ k x) + e * δ k x)) (J e0) 0) :
     Ψ (fun k x => z k x + δ k x)
-      = Complex.exp (Complex.I / h * ((Sm m q x0 x1 (fun k x => z k x + δ k x) - Sm m q x0 x1 z : ℝ) : ℂ)) * Ψ z := by
-  let c : ℝ → Fld := fun e k x => z k x + e * δ k x
-  let φ : ℝ → ℂ := fun e => Ψ (c e) * Complex.exp (-(Complex.I / h * (Sm m q x0 x1 (c e) : ℂ)))
-  have sh : ∀ e0 e : ℝ, (fun k x => c e0 k x + (e - e0) * δ k x) = c e := fun e0 e => by
+      = Complex.exp (Complex.I / h * ((S (fun k x => z k x + δ k x) - S z : ℝ) : ℂ)) * Ψ z := by
+  have sh : ∀ e0 e : ℝ, (fun (k : Fin 6) (x : ℝ) => (z k x + e0 * δ k x) + (e - e0) * δ k x)
+      = fun k x => z k x + e * δ k x := fun e0 e => by
     funext k x
-    simp only [c]
     ring
-  have hφ : ∀ e0 ∈ Icc (0 : ℝ) 1, HasDerivAt φ 0 e0 := by
-    intro e0 he
-    have D := hD e0 he
-    have s0 : HasDerivAt (fun e : ℝ => e - e0) 1 e0 := (hasDerivAt_id e0).sub_const e0
-    have a1 : HasDerivAt (fun e : ℝ => Ψ (fun k x => c e0 k x + e * δ k x))
-        (Complex.I / h * ((∫ x in x0..x1, ∑ k, gS m q (c e0) k x * δ k x : ℝ) : ℂ) * Ψ (c e0)) (e0 - e0) := by
-      rw [sub_self]; exact H _ D δ hδ
-    have a2 : HasDerivAt (fun e : ℝ => Sm m q x0 x1 (fun k x => c e0 k x + e * δ k x))
-        (∫ x in x0..x1, ∑ k, gS m q (c e0) k x * δ k x) (e0 - e0) := by
-      rw [sub_self]; exact (sm_grad h01 D).var δ hδ
-    have b1 := HasDerivAt.scomp (h := fun e : ℝ => e - e0) e0 a1 s0
-    have b2 := HasDerivAt.scomp (h := fun e : ℝ => e - e0) e0 a2 s0
-    have f1 : (fun e : ℝ => Ψ (fun k x => c e0 k x + e * δ k x)) ∘ (fun e : ℝ => e - e0) = fun e => Ψ (c e) :=
-      funext fun e => congrArg Ψ (sh e0 e)
-    have f2 : (fun e : ℝ => Sm m q x0 x1 (fun k x => c e0 k x + e * δ k x)) ∘ (fun e : ℝ => e - e0)
-        = fun e => Sm m q x0 x1 (c e) := funext fun e => congrArg (Sm m q x0 x1) (sh e0 e)
-    rw [f1] at b1
-    rw [f2] at b2
-    have k := b1.mul ((b2.ofReal_comp.const_mul (Complex.I / h)).neg.cexp)
+  have s0 : ∀ e0 : ℝ, HasDerivAt (fun e : ℝ => e - e0) 1 e0 := fun e0 => (hasDerivAt_id e0).sub_const e0
+  have b1 : ∀ e0 ∈ Icc (0 : ℝ) 1, HasDerivAt (fun e : ℝ => Ψ (fun k x => z k x + e * δ k x))
+      (Complex.I / h * (J e0 : ℂ) * Ψ (fun k x => z k x + e0 * δ k x)) e0 := fun e0 he => by
+    have a := hΨ e0 he
+    have a' : HasDerivAt (fun e : ℝ => Ψ (fun k x => (z k x + e0 * δ k x) + e * δ k x))
+      (Complex.I / h * (J e0 : ℂ) * Ψ (fun k x => z k x + e0 * δ k x)) (e0 - e0) := by rw [sub_self]; exact a
+    have b := HasDerivAt.scomp (h := fun e : ℝ => e - e0) e0 a' (s0 e0)
+    rw [one_smul] at b
+    refine b.congr_of_eventuallyEq (Eventually.of_forall fun e => ?_)
+    simp only [Function.comp_apply]
+    rw [sh e0 e]
+  have b2 : ∀ e0 ∈ Icc (0 : ℝ) 1, HasDerivAt (fun e : ℝ => S (fun k x => z k x + e * δ k x)) (J e0) e0 :=
+    fun e0 he => by
+    have a := hS e0 he
+    have a' : HasDerivAt (fun e : ℝ => S (fun k x => (z k x + e0 * δ k x) + e * δ k x)) (J e0) (e0 - e0) := by
+      rw [sub_self]; exact a
+    have b := HasDerivAt.scomp (h := fun e : ℝ => e - e0) e0 a' (s0 e0)
+    rw [one_smul] at b
+    refine b.congr_of_eventuallyEq (Eventually.of_forall fun e => ?_)
+    simp only [Function.comp_apply]
+    rw [sh e0 e]
+  have hφ : ∀ e0 ∈ Icc (0 : ℝ) 1, HasDerivAt (fun e : ℝ => Ψ (fun k x => z k x + e * δ k x)
+      * Complex.exp (-(Complex.I / h * (S (fun k x => z k x + e * δ k x) : ℂ)))) 0 e0 := fun e0 he => by
+    have k := (b1 e0 he).mul (((b2 e0 he).ofReal_comp.const_mul (Complex.I / h)).neg.cexp)
     refine k.congr_deriv ?_
-    simp only [one_smul]
-    push_cast
     ring
-  have con := constant_of_has_deriv_right_zero (f := φ) (a := 0) (b := 1)
+  have con := constant_of_has_deriv_right_zero (a := 0) (b := 1)
     (fun e he => (hφ e he).continuousAt.continuousWithinAt)
     (fun e he => (hφ e ⟨he.1, he.2.le⟩).hasDerivWithinAt) 1 ⟨zero_le_one, le_rfl⟩
-  have c0 : c 0 = z := by funext k x; simp [c]
-  have c1 : c 1 = fun k x => z k x + δ k x := by funext k x; simp [c]
-  simp only [φ] at con
+  have c0 : (fun (k : Fin 6) (x : ℝ) => z k x + (0 : ℝ) * δ k x) = z := by funext k x; ring
+  have c1 : (fun (k : Fin 6) (x : ℝ) => z k x + (1 : ℝ) * δ k x) = fun k x => z k x + δ k x := by funext k x; ring
+  simp only at con
   rw [c0, c1] at con
-  have ne := Complex.exp_ne_zero (-(Complex.I / h * (Sm m q x0 x1 (fun k x => z k x + δ k x) : ℂ)))
+  have ne := Complex.exp_ne_zero (-(Complex.I / h * (S (fun k x => z k x + δ k x) : ℂ)))
   apply mul_right_cancel₀ ne
   rw [con, mul_right_comm, ← Complex.exp_add, mul_comm (Ψ z)]
   congr 2
   push_cast
   ring
+
+/-- 解の値の比は決まる：線分 z + eδ（0 ≤ e ≤ 1）が定義域に入れば Ψ(z + δ) = e^{i(S_m(z + δ) − S_m(z))/ħ}Ψ(z) -/
+theorem quantum_rigid {m q h x0 x1 : ℝ} (h01 : x0 ≤ x1) {Ψ : Fld → ℂ} (H : FirstOrder m q h x0 x1 Ψ) {z δ : Fld}
+    (hδ : IsTest x0 x1 δ) (hD : ∀ e ∈ Icc (0 : ℝ) 1, Dom m q x0 x1 (fun k x => z k x + e * δ k x)) :
+    Ψ (fun k x => z k x + δ k x)
+      = Complex.exp (Complex.I / h * ((Sm m q x0 x1 (fun k x => z k x + δ k x) - Sm m q x0 x1 z : ℝ) : ℂ)) * Ψ z :=
+  line_ratio Ψ (Sm m q x0 x1) z δ
+    (fun e0 => ∫ x in x0..x1, ∑ k, gS m q (fun k x => z k x + e0 * δ k x) k x * δ k x)
+    (fun e0 he => H _ (hD e0 he) δ hδ) (fun e0 he => (sm_grad h01 (hD e0 he)).var δ hδ)
 
 end CFT.MassAct
