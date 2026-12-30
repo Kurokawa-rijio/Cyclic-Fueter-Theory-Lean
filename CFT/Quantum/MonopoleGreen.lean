@@ -14,6 +14,7 @@
 import CFT.Quantum.MonopoleBounds
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import Mathlib.MeasureTheory.Integral.FundThmCalculus
+import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 namespace CFT.PsMonopole
 
@@ -282,7 +283,7 @@ theorem cmpY_deriv (hr : 0 < r) :
   have h := (yy_hasDerivAt hr).inv hy
   simp only [one_div]
   convert h using 1
-  field_simp; ring
+  ring
 
 theorem cmpY_ge (hr : 0 < r) : 1 / (r * (1 + r)) ≤ (1 + 2 * r) / (2 * yy r ^ 3) := by
   have hy := yy_pos hr
@@ -295,5 +296,336 @@ theorem cmpY_tendsto : Tendsto (fun x => 1 / yy x) atTop (𝓝 0) := by
     refine tendsto_atTop_mono' _ ?_ tendsto_id
     filter_upwards [eventually_gt_atTop 0] with x hx using yy_ge hx
   simpa using tendsto_inv_atTop_zero.comp h
+
+/-! ### 源の積分 -/
+
+theorem cont_of_deriv {f f' : ℝ → ℝ} (h : ∀ x, 0 < x → HasDerivAt f (f' x) x) : ContinuousOn f (Ioi 0) :=
+  fun x hx => (h x hx).continuousAt.continuousWithinAt
+
+theorem cwL : ContinuousOn wL (Ioi 0) := cont_of_deriv fun _ hx => wL_deriv (ne_of_gt hx)
+theorem ckL : ContinuousOn kL (Ioi 0) := cont_of_deriv fun _ hx => kL_deriv (ne_of_gt hx)
+theorem cwC : ContinuousOn wC (Ioi 0) := cont_of_deriv fun _ hx => wC_deriv (ne_of_gt hx)
+theorem ckC : ContinuousOn kC (Ioi 0) := cont_of_deriv fun _ hx => kC_deriv (ne_of_gt hx)
+theorem cpL : ContinuousOn pL (Ioi 0) := cont_of_deriv fun _ hx => pL_deriv (ne_of_gt hx)
+theorem cqL : ContinuousOn qL (Ioi 0) := cont_of_deriv fun _ hx => qL_deriv (ne_of_gt hx)
+theorem cpC : ContinuousOn pC (Ioi 0) := cont_of_deriv fun _ hx => pC_deriv (ne_of_gt hx)
+theorem cqC : ContinuousOn qC (Ioi 0) := cont_of_deriv fun _ hx => qC_deriv (ne_of_gt hx)
+
+/-- |a s + b t| の評価 -/
+theorem abs_pair {a b s t A B S T : ℝ} (ha : |a| ≤ A) (hb : |b| ≤ B) (hs : |s| ≤ S) (ht : |t| ≤ T) :
+    |a * s + b * t| ≤ A * S + B * T := by
+  refine (abs_add _ _).trans ?_
+  rw [abs_mul, abs_mul]
+  have hA := (abs_nonneg a).trans ha
+  have hB := (abs_nonneg b).trans hb
+  gcongr
+
+/-- (A) の遠方側の被積分関数 -/
+theorem ptA_tail (hr : 0 < r) {M s t : ℝ} (hM : 0 ≤ M) (hs : |s| ≤ M * (√r * ee r))
+    (ht : |t| ≤ M * (r ^ 2 / (yy r * (1 + r) ^ 3))) :
+    |wC r * s + kC r * t| ≤ 3 * M * cmpA' r := by
+  have h := abs_pair (bd_wC hr) (bd_kC hr) hs ht
+  rw [ee_sq] at h
+  have hx : 0 < √r := sqrt_pos.mpr hr
+  have hy := yy_pos hr
+  have he := ee_pos r
+  have hxy := sqrt_le_yy hr
+  have h1 : 2 * (1 + r) ^ 2 * ee r ^ 2 / r * (M * (√r * ee r)) = M * (2 * ((1 + r) ^ 2 * ee r ^ 3 / √r)) := by
+    have hr2 : √r * √r = r := mul_self_sqrt hr.le
+    rw [div_mul_eq_mul_div, mul_div_assoc', mul_div_assoc', div_eq_div_iff hr.ne' hx.ne']
+    linear_combination (2 * (1 + r) ^ 2 * ee r ^ 3 * M) * hr2
+  have h2 : 4 * (1 + r) ^ 2 * (ee r ^ 2) ^ 2 / r ^ 2 * (M * (r ^ 2 / (yy r * (1 + r) ^ 3)))
+      ≤ M * (4 * ((1 + r) ^ 2 * ee r ^ 3 / √r)) := by
+    have e1 : 4 * (1 + r) ^ 2 * (ee r ^ 2) ^ 2 / r ^ 2 * (M * (r ^ 2 / (yy r * (1 + r) ^ 3)))
+        = M * (4 * (ee r ^ 4 / (yy r * (1 + r)))) := by field_simp; ring
+    rw [e1]
+    have e2 : ee r ^ 4 ≤ (1 + r) ^ 2 * ee r ^ 3 := by
+      have e3 : ee r ^ 4 ≤ ee r ^ 3 := pow_le_pow_of_le_one he.le (ee_le hr) (by norm_num)
+      have e4 : (1 : ℝ) ≤ (1 + r) ^ 2 := by nlinarith
+      nlinarith [pow_pos he 3]
+    have e5 : √r ≤ yy r * (1 + r) := by nlinarith
+    gcongr
+  have h3 := mul_le_mul_of_nonneg_left (cmpA_ge hr) (show 0 ≤ 3 * M by positivity)
+  calc _ ≤ _ := h
+    _ ≤ M * (2 * ((1 + r) ^ 2 * ee r ^ 3 / √r)) + M * (4 * ((1 + r) ^ 2 * ee r ^ 3 / √r)) :=
+        add_le_add h1.le h2
+    _ = 3 * M * (2 * ((1 + r) ^ 2 * ee r ^ 3 / √r)) := by ring
+    _ ≤ _ := h3
+
+/-- (A) の原点側の被積分関数 -/
+theorem ptA_head (hr : 0 < r) {M s t : ℝ} (hM : 0 ≤ M) (hs : |s| ≤ M * (√r * ee r))
+    (ht : |t| ≤ M * (r ^ 2 / (yy r * (1 + r) ^ 3))) :
+    |wL r * s + kL r * t| ≤ 6000 * M * (3 * r ^ 2 / (1 + r) ^ 4) := by
+  have h := abs_pair (bd_wL hr) (bd_kL hr) hs ht
+  rw [ee_sq] at h
+  have hx : 0 < √r := sqrt_pos.mpr hr
+  have hy := yy_pos hr
+  have he := ee_pos r
+  have h1 : 4 * r ^ 2 * ee r ^ 2 * (M * (√r * ee r)) ≤ M * (16384 * (r ^ 2 / (1 + r) ^ 4)) := by
+    have e1 : √r * ee r ^ 3 ≤ 4096 * (1 / (1 + r) ^ 4) := by
+      rw [mul_one_div, le_div_iff₀ (by positivity)]
+      have e2 := rho_ee6 hr
+      have e3 : √r * ee r ^ 3 * (1 + r) ^ 4 ≤ (1 + r) ^ 2 * ee r ^ 3 * (1 + r) ^ 4 := by
+        have e4 : √r ≤ (1 + r) ^ 2 := by nlinarith [sqrt_le_rho hr]
+        gcongr
+      nlinarith
+    calc 4 * r ^ 2 * ee r ^ 2 * (M * (√r * ee r)) = 4 * r ^ 2 * M * (√r * ee r ^ 3) := by ring
+      _ ≤ 4 * r ^ 2 * M * (4096 * (1 / (1 + r) ^ 4)) := by gcongr
+      _ = _ := by ring
+  have h2 : 2 * r / (1 + r) * (M * (r ^ 2 / (yy r * (1 + r) ^ 3))) ≤ M * (2 * (r ^ 2 / (1 + r) ^ 4)) := by
+    have e1 : 2 * r / (1 + r) * (M * (r ^ 2 / (yy r * (1 + r) ^ 3)))
+        = M * (2 * (r ^ 2 / (1 + r) ^ 4)) * (r / yy r) := by field_simp; ring
+    rw [e1]
+    exact mul_le_of_le_one_right (by positivity) ((div_le_one hy).mpr (yy_ge hr))
+  calc _ ≤ _ := h
+    _ ≤ M * (16384 * (r ^ 2 / (1 + r) ^ 4)) + M * (2 * (r ^ 2 / (1 + r) ^ 4)) := add_le_add h1 h2
+    _ = 16386 * (M * (r ^ 2 / (1 + r) ^ 4)) := by ring
+    _ ≤ 18000 * (M * (r ^ 2 / (1 + r) ^ 4)) :=
+        mul_le_mul_of_nonneg_right (by norm_num) (by positivity)
+    _ = _ := by ring
+
+/-- (L) の遠方側の被積分関数 -/
+theorem ptL_tail (hr : 0 < r) {M f g : ℝ} (hM : 0 ≤ M) (hf : |f| ≤ M * (r * ee r))
+    (hg : |g| ≤ M * (1 / (1 + r) ^ 2)) :
+    |pC r * f + qC r * g| ≤ 33 * M * ((1 + 2 * r) / (2 * yy r ^ 3)) := by
+  have h := abs_pair (bd_pC hr) (bd_qC hr) hf hg
+  rw [ee_sq] at h
+  have he := ee_pos r
+  have h1 : 2 * (1 + r) * ee r ^ 2 / r ^ 2 * (M * (r * ee r)) ≤ M * (32 * (1 / (r * (1 + r)))) := by
+    have e1 : 2 * (1 + r) * ee r ^ 2 / r ^ 2 * (M * (r * ee r))
+        = M * (2 * ((1 + r) ^ 2 * ee r * ee r ^ 2) * (1 / (r * (1 + r)))) := by field_simp; ring
+    have e2 : (1 + r) ^ 2 * ee r * ee r ^ 2 ≤ 16 * 1 := by
+      have e3 := rho_ee hr
+      have e4 : ee r ^ 2 ≤ 1 := pow_le_one₀ he.le (ee_le hr)
+      gcongr
+    rw [e1]
+    have e5 : 2 * ((1 + r) ^ 2 * ee r * ee r ^ 2) ≤ 32 := by linarith
+    gcongr
+  have h2 : (1 + r) / r * (M * (1 / (1 + r) ^ 2)) = M * (1 / (r * (1 + r))) := by field_simp; ring
+  calc _ ≤ _ := h
+    _ ≤ M * (32 * (1 / (r * (1 + r)))) + M * (1 / (r * (1 + r))) := add_le_add h1 h2.le
+    _ = 33 * M * (1 / (r * (1 + r))) := by ring
+    _ ≤ _ := mul_le_mul_of_nonneg_left (cmpY_ge hr) (by positivity)
+
+/-- (L) の原点側の被積分関数 -/
+theorem ptL_head (hr : 0 < r) {M f g : ℝ} (hM : 0 ≤ M) (hf : |f| ≤ M * (r * ee r))
+    (hg : |g| ≤ M * (1 / (1 + r) ^ 2)) :
+    |pL r * f + qL r * g| ≤ 24 * M * cmpL' r := by
+  have h := abs_pair (bd_pL hr) (bd_qL hr) hf hg
+  rw [ee_inv] at h
+  have he := ee_pos r
+  have h1 : 4 * r * (1 / ee r ^ 2) / (1 + r) ^ 2 * (M * (r * ee r))
+      = M * (4 * (r ^ 2 / (1 + r) ^ 2 * (1 / ee r))) := by field_simp; ring
+  have h2 : 2 * r ^ 2 / (1 + r) * (M * (1 / (1 + r) ^ 2)) ≤ M * (2 * (r ^ 2 / (1 + r) ^ 2 * (1 / ee r))) := by
+    have e1 : 2 * r ^ 2 / (1 + r) * (M * (1 / (1 + r) ^ 2))
+        = M * (2 * (r ^ 2 / (1 + r) ^ 2 * (1 / (1 + r)))) := by field_simp; ring
+    have e2 : 1 / (1 + r) ≤ 1 / ee r :=
+      one_div_le_one_div_of_le he ((ee_le hr).trans (by linarith))
+    rw [e1]; gcongr
+  have h3 := mul_le_mul_of_nonneg_left (cmpL_ge hr) (show 0 ≤ 6 * M by positivity)
+  calc _ ≤ _ := h
+    _ ≤ M * (4 * (r ^ 2 / (1 + r) ^ 2 * (1 / ee r))) + M * (2 * (r ^ 2 / (1 + r) ^ 2 * (1 / ee r))) :=
+        add_le_add h1.le h2
+    _ = 6 * M * (r ^ 2 / (1 + r) ^ 2 * (1 / ee r)) := by ring
+    _ ≤ 6 * M * (4 * cmpL' r) := h3
+    _ = _ := by ring
+
+/-! ### 積分の式 -/
+
+/-- (A) の遠方側の係数 -/
+noncomputable def aA (s t : ℝ → ℝ) (r : ℝ) : ℝ := -∫ x in Ioi r, (wC x * s x + kC x * t x)
+/-- (A) の原点側の係数 -/
+noncomputable def bA (s t : ℝ → ℝ) (r : ℝ) : ℝ := ∫ x in (0 : ℝ)..r, (wL x * s x + kL x * t x)
+/-- (L) の遠方側の係数 -/
+noncomputable def aL (f g : ℝ → ℝ) (r : ℝ) : ℝ := -∫ x in Ioi r, (pC x * f x + qC x * g x)
+/-- (L) の原点側の係数 -/
+noncomputable def bL (f g : ℝ → ℝ) (r : ℝ) : ℝ := ∫ x in (0 : ℝ)..r, (pL x * f x + qL x * g x)
+
+/-- (A) の解 -/
+noncomputable def opP (s t : ℝ → ℝ) (r : ℝ) : ℝ := aA s t r * pL r + bA s t r * pC r
+noncomputable def opQ (s t : ℝ → ℝ) (r : ℝ) : ℝ := aA s t r * qL r + bA s t r * qC r
+/-- (L) の解 -/
+noncomputable def opW (f g : ℝ → ℝ) (r : ℝ) : ℝ := aL f g r * wL r + bL f g r * wC r
+noncomputable def opK (f g : ℝ → ℝ) (r : ℝ) : ℝ := aL f g r * kL r + bL f g r * kC r
+
+/-- (A) の源の条件 -/
+structure SrcA (M : ℝ) (s t : ℝ → ℝ) : Prop where
+  M0 : 0 ≤ M
+  cs : ContinuousOn s (Ioi 0)
+  ct : ContinuousOn t (Ioi 0)
+  bs : ∀ r, 0 < r → |s r| ≤ M * (√r * ee r)
+  bt : ∀ r, 0 < r → |t r| ≤ M * (r ^ 2 / (yy r * (1 + r) ^ 3))
+
+/-- (L) の源の条件 -/
+structure SrcL (M : ℝ) (f g : ℝ → ℝ) : Prop where
+  M0 : 0 ≤ M
+  cf : ContinuousOn f (Ioi 0)
+  cg : ContinuousOn g (Ioi 0)
+  bf : ∀ r, 0 < r → |f r| ≤ M * (r * ee r)
+  bg : ∀ r, 0 < r → |g r| ≤ M * (1 / (1 + r) ^ 2)
+
+variable {M : ℝ} {s t f g : ℝ → ℝ}
+
+theorem SrcA.tail (H : SrcA M s t) (hr : 0 < r) :
+    IntegrableOn (fun x => wC x * s x + kC x * t x) (Ioi r) ∧ |aA s t r| ≤ 3 * M * cmpA r := by
+  have h := tail_int (φ := fun x => wC x * s x + kC x * t x) (ψ := fun x => 3 * M * cmpA' x)
+    (Ψ := fun x => 3 * M * cmpA x) ((cwC.mul H.cs).add (ckC.mul H.ct))
+    (fun x hx => by simpa using (cmpA_deriv hx).const_mul (3 * M))
+    (fun x hx => ptA_tail hx H.M0 (H.bs x hx) (H.bt x hx))
+    (by simpa using cmpA_tendsto.const_mul (3 * M)) hr
+  refine ⟨h.1, ?_⟩
+  rw [aA, abs_neg]; exact h.2
+
+theorem SrcA.head (H : SrcA M s t) (hr : 0 < r) :
+    IntervalIntegrable (fun x => wL x * s x + kL x * t x) volume 0 r ∧
+      |bA s t r| ≤ 6000 * M * (r ^ 3 / (1 + r) ^ 3) :=
+  head_int (φ := fun x => wL x * s x + kL x * t x) (ψ := fun x => 6000 * M * (3 * x ^ 2 / (1 + x) ^ 4))
+    (Ψ := fun x => 6000 * M * (x ^ 3 / (1 + x) ^ 3)) ((cwL.mul H.cs).add (ckL.mul H.ct))
+    (fun x hx => ((cube_deriv hx).const_mul (6000 * M)).continuousAt.continuousWithinAt)
+    (fun x hx => (cube_deriv hx.le).const_mul (6000 * M))
+    (fun x hx => ptA_head hx H.M0 (H.bs x hx) (H.bt x hx)) (by simp) hr
+
+theorem SrcL.tail (H : SrcL M f g) (hr : 0 < r) :
+    IntegrableOn (fun x => pC x * f x + qC x * g x) (Ioi r) ∧ |aL f g r| ≤ 33 * M * (1 / yy r) := by
+  have h := tail_int (φ := fun x => pC x * f x + qC x * g x)
+    (ψ := fun x => 33 * M * ((1 + 2 * x) / (2 * yy x ^ 3)))
+    (Ψ := fun x => 33 * M * (1 / yy x)) ((cpC.mul H.cf).add (cqC.mul H.cg))
+    (fun x hx => by
+      have h := (cmpY_deriv hx).const_mul (33 * M)
+      rwa [mul_neg] at h)
+    (fun x hx => ptL_tail hx H.M0 (H.bf x hx) (H.bg x hx))
+    (by simpa using cmpY_tendsto.const_mul (33 * M)) hr
+  refine ⟨h.1, ?_⟩
+  rw [aL, abs_neg]; exact h.2
+
+theorem SrcL.head (H : SrcL M f g) (hr : 0 < r) :
+    IntervalIntegrable (fun x => pL x * f x + qL x * g x) volume 0 r ∧
+      |bL f g r| ≤ 24 * M * cmpL r :=
+  head_int (φ := fun x => pL x * f x + qL x * g x) (ψ := fun x => 24 * M * cmpL' x)
+    (Ψ := fun x => 24 * M * cmpL x) ((cpL.mul H.cf).add (cqL.mul H.cg))
+    (fun x hx => ((cmpL_deriv hx).const_mul (24 * M)).continuousAt.continuousWithinAt)
+    (fun x hx => (cmpL_deriv hx.le).const_mul (24 * M))
+    (fun x hx => ptL_head hx H.M0 (H.bf x hx) (H.bg x hx)) (by simp [cmpL]) hr
+
+/-- opP、opQ は (A) の解 -/
+theorem solA (H : SrcA M s t) (hr : 0 < r) :
+    HasDerivAt (opP s t) (psh r * opP s t r + 2 * psW r / r ^ 2 * opQ s t r + s r) r ∧
+    HasDerivAt (opQ s t) (psW r * opP s t r + t r) r :=
+  solve_A hr.ne'
+    (tail_deriv ((cwC.mul H.cs).add (ckC.mul H.ct)) (fun _ hx => (H.tail hx).1) hr)
+    (head_deriv ((cwL.mul H.cs).add (ckL.mul H.ct)) (fun _ hx => (H.head hx).1) hr)
+
+/-- opW、opK は (L) の解 -/
+theorem solL (H : SrcL M f g) (hr : 0 < r) :
+    HasDerivAt (opW f g) (-(psh r * opW f g r) - psW r * opK f g r + f r) r ∧
+    HasDerivAt (opK f g) (-(2 * psW r / r ^ 2 * opW f g r) + g r) r :=
+  solve_L hr.ne'
+    (tail_deriv ((cpC.mul H.cf).add (cqC.mul H.cg)) (fun _ hx => (H.tail hx).1) hr)
+    (head_deriv ((cpL.mul H.cf).add (cqL.mul H.cg)) (fun _ hx => (H.head hx).1) hr)
+
+/-- |P| ≤ C M r e^{−r/2} -/
+theorem bdP (H : SrcA M s t) (hr : 0 < r) : |opP s t r| ≤ 600000 * M * (r * ee r) := by
+  have hM := H.M0
+  have he := ee_pos r
+  have ha : |aA s t r| ≤ 72 * M * ((1 + r) ^ 2 * ee r ^ 3) := (H.tail hr).2.trans <| by
+    have h := mul_le_mul_of_nonneg_left (cmpA_le hr) (show 0 ≤ 3 * M by positivity)
+    linarith
+  have h := abs_pair ha (H.head hr).2 (bd_pL hr) (bd_pC hr)
+  rw [ee_inv, ee_sq] at h
+  have h1 : 72 * M * ((1 + r) ^ 2 * ee r ^ 3) * (4 * r * (1 / ee r ^ 2) / (1 + r) ^ 2)
+      = 288 * (M * (r * ee r)) := by field_simp; ring
+  have h2 : 6000 * M * (r ^ 3 / (1 + r) ^ 3) * (2 * (1 + r) * ee r ^ 2 / r ^ 2)
+      ≤ 12000 * (M * (r * ee r)) := by
+    have e1 : 6000 * M * (r ^ 3 / (1 + r) ^ 3) * (2 * (1 + r) * ee r ^ 2 / r ^ 2)
+        = 12000 * (M * (r * ee r)) * (ee r / (1 + r) ^ 2) := by field_simp; ring
+    rw [e1]
+    refine mul_le_of_le_one_right (by positivity) ((div_le_one (by positivity)).mpr ?_)
+    exact (ee_le hr).trans (by nlinarith)
+  have h3 : 0 ≤ M * (r * ee r) := by positivity
+  calc _ ≤ _ := h
+    _ ≤ 288 * (M * (r * ee r)) + 12000 * (M * (r * ee r)) := add_le_add h1.le h2
+    _ ≤ _ := by linarith
+
+/-- |Q| ≤ C M r²/ρ² -/
+theorem bdQ (H : SrcA M s t) (hr : 0 < r) : |opQ s t r| ≤ 600000 * M * (r ^ 2 / (1 + r) ^ 2) := by
+  have hM := H.M0
+  have he := ee_pos r
+  have ha : |aA s t r| ≤ 72 * M * ((1 + r) ^ 2 * ee r ^ 3) := (H.tail hr).2.trans <| by
+    have h := mul_le_mul_of_nonneg_left (cmpA_le hr) (show 0 ≤ 3 * M by positivity)
+    linarith
+  have h := abs_pair ha (H.head hr).2 (bd_qL hr) (bd_qC hr)
+  have h1 : 72 * M * ((1 + r) ^ 2 * ee r ^ 3) * (2 * r ^ 2 / (1 + r))
+      ≤ 589824 * (M * (r ^ 2 / (1 + r) ^ 2)) := by
+    have e1 : 72 * M * ((1 + r) ^ 2 * ee r ^ 3) * (2 * r ^ 2 / (1 + r))
+        = 144 * (M * (r ^ 2 / (1 + r) ^ 2)) * ((1 + r) ^ 3 * ee r ^ 3) := by field_simp; ring
+    have e2 : (1 + r) ^ 3 * ee r ^ 3 ≤ 4096 := by
+      refine le_trans ?_ (rho_ee6 hr)
+      exact mul_le_mul_of_nonneg_right
+        (pow_le_pow_right₀ (by linarith) (by norm_num)) (pow_pos he 3).le
+    calc _ = _ := e1
+      _ ≤ 144 * (M * (r ^ 2 / (1 + r) ^ 2)) * 4096 := by gcongr
+      _ = _ := by ring
+  have h2 : 6000 * M * (r ^ 3 / (1 + r) ^ 3) * ((1 + r) / r) = 6000 * (M * (r ^ 2 / (1 + r) ^ 2)) := by
+    field_simp; ring
+  have h3 : 0 ≤ M * (r ^ 2 / (1 + r) ^ 2) := by positivity
+  calc _ ≤ _ := h
+    _ ≤ 589824 * (M * (r ^ 2 / (1 + r) ^ 2)) + 6000 * (M * (r ^ 2 / (1 + r) ^ 2)) := add_le_add h1 h2.le
+    _ ≤ _ := by linarith
+
+/-- |w| ≤ C M r√r e^{−r/2} -/
+theorem bdW (H : SrcL M f g) (hr : 0 < r) : |opW f g r| ≤ 400 * M * (r * √r * ee r) := by
+  have hM := H.M0
+  have he := ee_pos r
+  have hy := yy_pos hr
+  have hx : 0 < √r := sqrt_pos.mpr hr
+  have hr2 : √r * √r = r := mul_self_sqrt hr.le
+  have h := abs_pair (H.tail hr).2 (H.head hr).2 (bd_wL hr) (bd_wC hr)
+  rw [ee_sq] at h
+  have h1 : 33 * M * (1 / yy r) * (4 * r ^ 2 * ee r ^ 2) ≤ 132 * (M * (r * √r * ee r)) := by
+    have e1 : r / yy r ≤ √r := by
+      rw [div_le_iff₀ hy]
+      calc r = √r * √r := hr2.symm
+        _ ≤ √r * yy r := mul_le_mul_of_nonneg_left (sqrt_le_yy hr) hx.le
+    have e2 : ee r ^ 2 ≤ ee r := by nlinarith [ee_le hr]
+    calc 33 * M * (1 / yy r) * (4 * r ^ 2 * ee r ^ 2) = 132 * (M * (r * (r / yy r) * ee r ^ 2)) := by ring
+      _ ≤ _ := by gcongr
+  have h2 : 24 * M * cmpL r * (2 * (1 + r) ^ 2 * ee r ^ 2 / r) ≤ 48 * (M * (r * √r * ee r)) := by
+    have e1 : 24 * M * cmpL r * (2 * (1 + r) ^ 2 * ee r ^ 2 / r) = 48 * (M * (r * (r / (1 + r)) * ee r)) := by
+      rw [cmpL]; field_simp; ring
+    have e2 : r / (1 + r) ≤ √r := by
+      rw [div_le_iff₀ (by linarith)]
+      calc r = √r * √r := hr2.symm
+        _ ≤ √r * (1 + r) := mul_le_mul_of_nonneg_left (sqrt_le_rho hr) hx.le
+    rw [e1]; gcongr
+  have h3 : 0 ≤ M * (r * √r * ee r) := by positivity
+  calc _ ≤ _ := h
+    _ ≤ 132 * (M * (r * √r * ee r)) + 48 * (M * (r * √r * ee r)) := add_le_add h1 h2
+    _ ≤ _ := by linarith
+
+/-- |k| ≤ C M r/(yρ) -/
+theorem bdK (H : SrcL M f g) (hr : 0 < r) : |opK f g r| ≤ 400 * M * (r / (yy r * (1 + r))) := by
+  have hM := H.M0
+  have he := ee_pos r
+  have hy := yy_pos hr
+  have h := abs_pair (H.tail hr).2 (H.head hr).2 (bd_kL hr) (bd_kC hr)
+  rw [ee_sq] at h
+  have h1 : 33 * M * (1 / yy r) * (2 * r / (1 + r)) = 66 * (M * (r / (yy r * (1 + r)))) := by
+    field_simp; ring
+  have h2 : 24 * M * cmpL r * (4 * (1 + r) ^ 2 * (ee r ^ 2) ^ 2 / r ^ 2)
+      ≤ 96 * (M * (r / (yy r * (1 + r)))) := by
+    have e1 : 24 * M * cmpL r * (4 * (1 + r) ^ 2 * (ee r ^ 2) ^ 2 / r ^ 2)
+        = 96 * (M * (r / (yy r * (1 + r)))) * (yy r * ee r ^ 3) := by
+      rw [cmpL]; field_simp; ring
+    have e2 : yy r * ee r ^ 3 ≤ 1 := by
+      have e3 : ee r ^ 3 ≤ ee r ^ 2 := pow_le_pow_of_le_one he.le (ee_le hr) (by norm_num)
+      have e4 := yy_le hr
+      calc yy r * ee r ^ 3 ≤ (1 + r) * ee r ^ 2 := by gcongr
+        _ ≤ 1 := rho_ee2 r
+    rw [e1]
+    exact mul_le_of_le_one_right (by positivity) e2
+  have h3 : 0 ≤ M * (r / (yy r * (1 + r))) := by positivity
+  calc _ ≤ _ := h
+    _ ≤ 66 * (M * (r / (yy r * (1 + r)))) + 96 * (M * (r / (yy r * (1 + r)))) := add_le_add h1.le h2
+    _ ≤ _ := by linarith
 
 end CFT.PsMonopole
