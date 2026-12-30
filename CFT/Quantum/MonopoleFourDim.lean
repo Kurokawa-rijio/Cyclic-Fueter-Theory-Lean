@@ -4,8 +4,8 @@
   計量 −L²dt² + A²dr² + r²(dθ² + sin²θ dφ²)、L = √N σ、A = 1/√N、N = 1 − 2m/r、
   ゲージ場 A¹ = W dθ、A² = W sin θ dφ、A³ = cos θ dφ、Higgs 場 Φ^a = h δ^a_3(ヘッジホッグをゲージ変換した形)について、
     Einstein 16 成分   G_ij = 2α²(T^YM_ij + T^Φ_ij)(α² = 4πG)
-    Yang–Mills 12 成分 ∂_i(√(−g)F^{a ij}) + ε A F = √(−g) g^jj ε_abc Φ^b D_jΦ^c
-    Higgs 3 成分       ∂_i(√(−g)D^iΦ^a) + ε A DΦ = 0
+    Yang–Mills 12 成分 ∂_i(√(−g)F^{a ij}) + ε_abc A^b_i √(−g)F^{c ij} = √(−g) g^jj ε_abc Φ^b D_jΦ^c
+    Higgs 3 成分       ∂_i(√(−g)D^iΦ^a) + ε_abc A^b_i √(−g)D^iΦ^c = 0
   を実際の微分(deriv)で書いたものを EYMH4 とする。ゲージ結合 1、Higgs のポテンシャル 0。
   Einstein テンソル(einsteinOf、sphJet)、場の強さ(ymF)、応力(ymT)、Yang–Mills の左辺(DyonNeck.ymRes)は、リポジトリの
   既存の定義を使う。einG は DyonNeckAttractor の einG、Higgs の側の phi、covD、kinT、tPhi は HiggsReduction の定義と同じ形で
@@ -78,7 +78,7 @@ noncomputable def curH (N A R W H Hr s c : ℝ) (a : Fin 3) (j : Fin 4) : ℝ :=
 noncomputable def hUpS (N A R W H Hr s c : ℝ) (a : Fin 3) (i : Fin 4) : ℝ :=
   N * A * R ^ 2 * s * ((sphH N A R s i)⁻¹ * covD W H Hr s c a i)
 
-/-- Higgs の方程式の左辺(実際の微分) -/
+/-- Higgs の方程式の左辺(実際の微分)。場と計量は t と φ によらないので、微分は r と θ の向きだけ -/
 noncomputable def hRes (N A R W H : ℝ → ℝ) (r θ : ℝ) (a : Fin 3) : ℝ :=
   deriv (fun y => hUpS (N y) (A y) (R y) (W y) (H y) (deriv H y) (sin θ) (cos θ) a 1) r
     + deriv (fun t => hUpS (N r) (A r) (R r) (W r) (H r) (deriv H r) (sin t) (cos t) a 2) θ
@@ -90,7 +90,7 @@ noncomputable def stress (N A R W W1 H H1 s c : ℝ) (i j : Fin 4) : ℝ :=
   ymT (diagMetric (sphH N A R s)) (diagInv (sphH N A R s)) (ymF W 0 W1 s c) i j
     + tPhi (diagMetric (sphH N A R s)) (diagInv (sphH N A R s)) W H H1 s c i j
 
-/-- 点 r での 4 次元の Einstein–Yang–Mills–Higgs の方程式の全成分 -/
+/-- 点 r での 4 次元の Einstein–Yang–Mills–Higgs の方程式の全成分。N, A ≠ 0 で場が微分可能なときに意味をもつ -/
 def EYMH4 (α2 : ℝ) (N A W H : ℝ → ℝ) (r : ℝ) : Prop :=
   ∀ θ, sin θ ≠ 0 →
     (∀ i j, einG N A (fun y => y) r (sin θ) (cos θ) i j

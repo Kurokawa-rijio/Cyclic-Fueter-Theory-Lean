@@ -602,6 +602,7 @@ import CFT.Quantum.MonopoleGravityLinear
 import CFT.Quantum.MonopoleGreen
 import CFT.Quantum.MonopoleModeAnalysis
 import CFT.Quantum.MonopoleProfile
+import CFT.Quantum.MonopoleRegularODE
 import CFT.Quantum.MonopoleSource
 import CFT.Quantum.MonopoleYangMills
 import CFT.Quantum.MonopoleZeroModeComplete
@@ -942,6 +943,8 @@ import CFT.Quantum.V2LevelsAssembly
 import CFT.Quantum.VII4Headline
 import CFT.Quantum.VectorMode
 import CFT.Quantum.VectorStressCap
+import CFT.Quantum.VertexModel
+import CFT.Quantum.VertexWeight
 import CFT.Quantum.Virasoro
 import CFT.Quantum.WDWAffineVariable
 import CFT.Quantum.WDWBoundaryConditions

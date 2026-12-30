@@ -7,7 +7,8 @@
 
   定理:
     * four_dim_of_radial:RadialEYMH の解は、すべての r > 0 と sin θ ≠ 0 で EYMH4 の全成分をみたす
-    * exists_gravitating_four_dim:小さい結合で、EYMH4 の解があり、平坦な単極子に O(ε²) で近い
+    * exists_gravitating_four_dim:小さい結合で、RadialEYMH と EYMH4 の両方をみたす解があり、W、h、m は平坦な単極子に
+      O(ε²) で近い(RadialEYMH が W、h、m、σ の微分可能性を保証する。EYMH4 は deriv で書いてあり、それだけでは保証しない)
 
   断り:逆向きは述べていない。r = 0 と極 sin θ = 0 を除いた点での方程式。中心での滑らかさはまだ示していない。
 -/
@@ -17,7 +18,7 @@ import CFT.Quantum.MonopoleGravity
 namespace CFT.MonopoleFourDim
 
 open Real Set Filter Topology CFT.DiagonalMetricCurvature CFT.YMAnsatz
-open CFT.PsMonopole (RadialEYMH Near exists_gravitating)
+open CFT.PsMonopole (RadialEYMH Near Rough exists_gravitating)
 
 /-! ### Einstein テンソルの表(QuarticMaxwellBlackHole の einSph_static と同じもの) -/
 
@@ -375,11 +376,12 @@ end
 
 /-- 小さい結合での、4 次元の Einstein–Yang–Mills–Higgs の方程式の解 -/
 theorem exists_gravitating_four_dim : ∃ ε₀ K : ℝ, 0 < ε₀ ∧ 0 ≤ K ∧ ∀ ε, 0 < ε → ε < ε₀ →
-    ∃ W h m σ : ℝ → ℝ, (∀ r, 0 < r → EYMH4 (ε ^ 2) (lap m σ) (rad m) W h r) ∧ Near (K * ε ^ 2) W h m ∧
-      (∀ r, 0 < r → 1 / 2 ≤ nn m r ∧ 0 < σ r) ∧ Tendsto σ atTop (𝓝 1) := by
+    ∃ W W1 h h1 m σ : ℝ → ℝ, RadialEYMH (ε ^ 2) W W1 h h1 m σ ∧
+      (∀ r, 0 < r → EYMH4 (ε ^ 2) (lap m σ) (rad m) W h r) ∧ Near (K * ε ^ 2) W h m ∧
+      (∀ r, 0 < r → 1 / 2 ≤ nn m r ∧ 0 < σ r) ∧ Tendsto σ atTop (𝓝 1) ∧ Rough W1 h1 σ := by
   obtain ⟨ε₀, K, h0, hK, H⟩ := exists_gravitating
   refine ⟨ε₀, K, h0, hK, fun ε he he1 => ?_⟩
-  obtain ⟨W, W1, h, h1, m, σ, a1, a2, a3, a4⟩ := H ε he he1
-  exact ⟨W, h, m, σ, fun r hr => four_dim_of_radial a1 hr, a2, fun r hr => ⟨a3 r hr, a1.σpos r hr⟩, a4⟩
+  obtain ⟨W, W1, h, h1, m, σ, a1, a2, a3, a4, a5⟩ := H ε he he1
+  exact ⟨W, W1, h, h1, m, σ, a1, fun r hr => four_dim_of_radial a1 hr, a2, fun r hr => ⟨a3 r hr, a1.σpos r hr⟩, a4, a5⟩
 
 end CFT.MonopoleFourDim

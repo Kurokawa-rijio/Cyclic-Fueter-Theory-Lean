@@ -605,6 +605,7 @@ import CFT.Quantum.MonopoleGravityLinear
 import CFT.Quantum.MonopoleGreen
 import CFT.Quantum.MonopoleModeAnalysis
 import CFT.Quantum.MonopoleProfile
+import CFT.Quantum.MonopoleRegularODE
 import CFT.Quantum.MonopoleSource
 import CFT.Quantum.MonopoleYangMills
 import CFT.Quantum.MonopoleZeroModeComplete
@@ -945,6 +946,8 @@ import CFT.Quantum.V2LevelsAssembly
 import CFT.Quantum.VII4Headline
 import CFT.Quantum.VectorMode
 import CFT.Quantum.VectorStressCap
+import CFT.Quantum.VertexModel
+import CFT.Quantum.VertexWeight
 import CFT.Quantum.Virasoro
 import CFT.Quantum.WDWAffineVariable
 import CFT.Quantum.WDWBoundaryConditions
@@ -10506,6 +10509,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PsMonopole.radial_of_fix
 #print axioms CFT.PsMonopole.lim_of_bound
 #print axioms CFT.PsMonopole.Near.limits
+#print axioms CFT.PsMonopole.rough_of_good
 #print axioms CFT.PsMonopole.exists_gravitating
 #print axioms CFT.PsMonopole.cs
 #print axioms CFT.PsMonopole.wL_deriv
@@ -10628,6 +10632,12 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PsMonopole.ps_bounds
 #print axioms CFT.PsMonopole.psW_tendsto
 #print axioms CFT.PsMonopole.psh_tendsto
+#print axioms CFT.SingularODE.decay_aux
+#print axioms CFT.SingularODE.decay
+#print axioms CFT.SingularODE.reg_zero
+#print axioms CFT.SingularODE.gain_of
+#print axioms CFT.SingularODE.reg
+#print axioms CFT.SingularODE.gain
 #print axioms CFT.PsMonopole.xx_pos
 #print axioms CFT.PsMonopole.zz_pos
 #print axioms CFT.PsMonopole.xx_sq
@@ -15433,6 +15443,52 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.VectorStressCap.sub_int
 #print axioms CFT.VectorStressCap.reg_lim
 #print axioms CFT.VectorStressCap.vector_energy
+#print axioms CFT.VertM.E_neg
+#print axioms CFT.VertM.E_rec
+#print axioms CFT.VertM.yy_deriv
+#print axioms CFT.VertM.E_deriv
+#print axioms CFT.VertM.La_mono
+#print axioms CFT.VertM.La_shift
+#print axioms CFT.VertM.mD_mono
+#print axioms CFT.VertM.mD_mul
+#print axioms CFT.VertM.sg_deriv
+#print axioms CFT.VertM.La_deriv
+#print axioms CFT.VertM.vo_apply
+#print axioms CFT.VertM.vo_op
+#print axioms CFT.VertM.vo_fin
+#print axioms CFT.VertM.J_single
+#print axioms CFT.VertM.Ux_single
+#print axioms CFT.VertM.fin_ext
+#print axioms CFT.VertM.J_fin
+#print axioms CFT.VertM.mo_comm
+#print axioms CFT.VertM.J_comm
+#print axioms CFT.VertM.J_Ux
+#print axioms CFT.VertM.grav_model
+#print axioms CFT.VertM.Ux_ne
+#print axioms CFT.VertM.vertex_model
+#print axioms CFT.VertW.cr_symm
+#print axioms CFT.VertW.left_O
+#print axioms CFT.VertW.right_O
+#print axioms CFT.VertW.No_U_le
+#print axioms CFT.VertW.No_U
+#print axioms CFT.VertW.O_supp
+#print axioms CFT.VertW.cr_supp
+#print axioms CFT.VertW.cr_sum
+#print axioms CFT.VertW.L_U
+#print axioms CFT.VertW.vert_bp
+#print axioms CFT.VertW.vert_bm
+#print axioms CFT.VertW.T_U
+#print axioms CFT.VertW.closure_eq
+#print axioms CFT.VertW.closure_iff
+#print axioms CFT.VertW.T_commute
+#print axioms CFT.VertW.left_right
+#print axioms CFT.VertW.f1
+#print axioms CFT.VertW.f2
+#print axioms CFT.VertW.f3
+#print axioms CFT.VertW.f4
+#print axioms CFT.VertW.f5
+#print axioms CFT.VertW.wt_value
+#print axioms CFT.VertW.weight_from_modes
 #print axioms CFT.Vir.lin_finsum
 #print axioms CFT.Vir.No_symm
 #print axioms CFT.Vir.prod_eq
