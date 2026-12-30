@@ -313,7 +313,7 @@ theorem Sys.reg (S : Sys al U H M w z) (k : ℕ) : ContDiffOn ℝ k U (Ici 0) �
   have nne : ∀ s ∈ Ici (0 : ℝ), pn s (M s) ≠ 0 := fun s hs => by
     have := S.np s hs
     intro h; rw [h] at this; norm_num at this
-  have nne' : ∀ s ∈ Ioi (0 : ℝ), pn s (M s) ≠ 0 := fun s hs => nne s (le_of_lt hs)
+  have nne' : ∀ s ∈ Ioi (0 : ℝ), pn s (M s) ≠ 0 := fun s hs => nne s (Ioi_subset_Ici_self hs)
   have vM : Van 3 M := S.bM.van (by norm_num)
   have vw : Van 5 w := S.bw.van (by norm_num)
   have vz : Van 5 z := S.bz.van (by norm_num)

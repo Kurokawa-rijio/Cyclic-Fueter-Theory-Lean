@@ -594,6 +594,7 @@ import CFT.Quantum.MollTest
 import CFT.Quantum.MomentumSpaceMetrics
 import CFT.Quantum.MonopoleBounds
 import CFT.Quantum.MonopoleCentre
+import CFT.Quantum.MonopoleCentreBounds
 import CFT.Quantum.MonopoleDiracBase
 import CFT.Quantum.MonopoleDiracGauge
 import CFT.Quantum.MonopoleDiracOperator
@@ -628,6 +629,7 @@ import CFT.Quantum.NeckHedgehogBijection
 import CFT.Quantum.NeckHedgehogDirac
 import CFT.Quantum.NeckHedgehogFields
 import CFT.Quantum.NeckHedgehogGauge
+import CFT.Quantum.NeckHedgehogModes
 import CFT.Quantum.NeckInvariantConfiguration
 import CFT.Quantum.NeckKillingFields
 import CFT.Quantum.NeckKillingSigns
@@ -10369,6 +10371,39 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.MonopoleCentre.ext_deriv
 #print axioms CFT.MonopoleCentre.cont_of_sol
 #print axioms CFT.MonopoleCentre.Sys.reg
+#print axioms CFT.MonopoleCentre.F_split
+#print axioms CFT.MonopoleCentre.G_split
+#print axioms CFT.MonopoleCentre.e_split
+#print axioms CFT.MonopoleCentre.alg_E
+#print axioms CFT.MonopoleCentre.alg_S
+#print axioms CFT.MonopoleCentre.alg_N
+#print axioms CFT.MonopoleCentre.alg_W2
+#print axioms CFT.MonopoleCentre.alg_H2
+#print axioms CFT.MonopoleCentre.W_of
+#print axioms CFT.MonopoleCentre.h_of
+#print axioms CFT.MonopoleCentre.W1_of
+#print axioms CFT.MonopoleCentre.h1_of
+#print axioms CFT.MonopoleCentre.n_of
+#print axioms CFT.MonopoleCentre.d_sq
+#print axioms CFT.MonopoleCentre.comp_sq
+#print axioms CFT.MonopoleCentre.raw_np
+#print axioms CFT.MonopoleCentre.raw_dU
+#print axioms CFT.MonopoleCentre.raw_dH
+#print axioms CFT.MonopoleCentre.raw_E
+#print axioms CFT.MonopoleCentre.raw_eM
+#print axioms CFT.MonopoleCentre.raw_ew
+#print axioms CFT.MonopoleCentre.raw_ez
+#print axioms CFT.MonopoleCentre.bdd_lim
+#print axioms CFT.MonopoleCentre.OO.sq
+#print axioms CFT.MonopoleCentre.b_BB
+#print axioms CFT.MonopoleCentre.b_Fn
+#print axioms CFT.MonopoleCentre.b_Gn
+#print axioms CFT.MonopoleCentre.b_En
+#print axioms CFT.MonopoleCentre.ex_pos
+#print axioms CFT.MonopoleCentre.ex_zero
+#print axioms CFT.MonopoleCentre.ex_ev
+#print axioms CFT.MonopoleCentre.ex_cont
+#print axioms CFT.MonopoleCentre.ex_OO
 #print axioms CFT.MonopoleDirac.em_add_left
 #print axioms CFT.MonopoleDirac.em_add_right
 #print axioms CFT.MonopoleDirac.em_zero_left
@@ -10937,6 +10972,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NeckDirac.rr3
 #print axioms CFT.NeckDirac.nr_sq
 #print axioms CFT.NeckDirac.off_pos
+#print axioms CFT.NeckDirac.acos_lt_pi
 #print axioms CFT.NeckDirac.polar
 #print axioms CFT.NeckDirac.polar_inv
 #print axioms CFT.NeckDirac.az_unique
@@ -10961,6 +10997,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NeckDirac.gL_cont
 #print axioms CFT.NeckDirac.cC_cont
 #print axioms CFT.NeckDirac.xv22_axis
+#print axioms CFT.NeckDirac.Dc_zero
+#print axioms CFT.NeckDirac.xv22_field_corr_nonempty
 #print axioms CFT.NeckDirac.xv22_axis_nonempty
 #print axioms CFT.NeckDirac.half_facts
 #print axioms CFT.NeckDirac.half_deriv
@@ -10983,6 +11021,13 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NeckDirac.northV
 #print axioms CFT.NeckDirac.xv22_hedgehog_gauge
 #print axioms CFT.NeckDirac.xv22_hedgehog_gauge_nonempty
+#print axioms CFT.NeckDirac.rt_csmul
+#print axioms CFT.NeckDirac.rt_singlet
+#print axioms CFT.NeckDirac.rt_md
+#print axioms CFT.NeckDirac.Ut_md
+#print axioms CFT.NeckDirac.zm_const
+#print axioms CFT.NeckDirac.xv22_sphere_modes
+#print axioms CFT.NeckDirac.xv22_sphere_modes_nonempty
 #print axioms CFT.NeckInvariant.deltaOmega_xi0
 #print axioms CFT.NeckInvariant.deltaOmega_xi1
 #print axioms CFT.NeckInvariant.deltaOmega_xi2
