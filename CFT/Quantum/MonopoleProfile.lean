@@ -16,7 +16,7 @@
     * ps_bounds:x > 0 で 0 < W < 1、0 < h < 1、1 − 1/x < h
 
   断り:平坦な空間で Higgs のポテンシャルが 0 のとき(BPS の極限)の動径関数だけを扱う。3 次元の場としての滑らかさと
-  場の方程式は次の段(MonopoleField)。重力は入っていない。
+  1 階の Bogomolny の方程式は次の段(MonopoleField)。重力は入っていない。
 -/
 import Mathlib.Analysis.Analytic.OfScalars
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series

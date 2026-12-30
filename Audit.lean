@@ -593,6 +593,7 @@ import CFT.Quantum.MonopoleDiracOperator
 import CFT.Quantum.MonopoleField
 import CFT.Quantum.MonopoleModeAnalysis
 import CFT.Quantum.MonopoleProfile
+import CFT.Quantum.MonopoleYangMills
 import CFT.Quantum.MonopoleZeroModeComplete
 import CFT.Quantum.MonopoleZeroModeHeadline
 import CFT.Quantum.MonopoleZeroModePoles
@@ -10317,6 +10318,22 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PsMonopole.ps_bounds
 #print axioms CFT.PsMonopole.psW_tendsto
 #print axioms CFT.PsMonopole.psh_tendsto
+#print axioms CFT.PsMonopole.alF_hasDerivAt
+#print axioms CFT.PsMonopole.beF_hasDerivAt
+#print axioms CFT.PsMonopole.al_be
+#print axioms CFT.PsMonopole.al_be_deriv
+#print axioms CFT.PsMonopole.idJ1
+#print axioms CFT.PsMonopole.idJ2
+#print axioms CFT.PsMonopole.dphi_eq
+#print axioms CFT.PsMonopole.coord_line
+#print axioms CFT.PsMonopole.dphi_differentiable
+#print axioms CFT.PsMonopole.pd_dphi
+#print axioms CFT.PsMonopole.fieldF_antisymm
+#print axioms CFT.PsMonopole.fieldF_magB
+#print axioms CFT.PsMonopole.fieldF_eq
+#print axioms CFT.PsMonopole.pd_fieldF
+#print axioms CFT.PsMonopole.higgs_equation
+#print axioms CFT.PsMonopole.yang_mills
 #print axioms CFT.MonopoleDirac.fin_two_cases
 #print axioms CFT.MonopoleDirac.sgn_zero
 #print axioms CFT.MonopoleDirac.sgn_one

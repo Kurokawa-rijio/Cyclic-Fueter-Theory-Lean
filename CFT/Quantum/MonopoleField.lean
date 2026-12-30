@@ -10,13 +10,14 @@
     * gauA_contDiff, higgs_contDiff:場は原点も含めて ℝ³ 全体で C^∞
     * proP_eq, proQ_eq:W と h との関係
     * id1, id2:動径関数の恒等式(s ≥ 0)
+    * covD_eq, magB_eq:Dφ と B の具体的な形
     * bogomolny:B_i^a = −(D_i φ)^a が ℝ³ のすべての点で成り立つ
         F_ij^a = ∂_i A_j^a − ∂_j A_i^a + ε_abc A_i^b A_j^c、B_i = (1/2) ε_ijk F_jk、
         (D_i φ)^a = ∂_i φ^a + ε_abc A_i^b φ^c
       (φ を −φ に変えれば B = +Dφ)
 
   断り:平坦な ℝ³、時間によらない場、Higgs のポテンシャルが 0(BPS の極限)、結合定数と Higgs の遠方の値は 1。
-  2 階の場の方程式とエネルギーは次の段。重力はまだ入っていない。
+  2 階の場の方程式は次の段(MonopoleYangMills)。重力はまだ入っていない。
 -/
 import CFT.Quantum.MonopoleProfile
 import Mathlib.Analysis.Calculus.LineDeriv.Basic
@@ -154,7 +155,7 @@ theorem numN_zero {s : ℝ} (hs : 0 ≤ s) : numN s = 0 := by
     exact (hpos t ht').symm
   · exact hpos s h0
 
-/-- 2P' + P² + 2Q' + PQ = 0(h' = (1 − W²)/r² にあたる) -/
+/-- 2P' + P² + 2Q' + PQ = 0(id1 と合わせると h' = (1 − W²)/r² にあたる) -/
 theorem id2 {s : ℝ} (hs : 0 ≤ s) :
     2 * proP1 s + proP s ^ 2 + 2 * proQ1 s + proP s * proQ s = 0 := by
   have h := (T_pos hs).ne'
@@ -226,7 +227,7 @@ theorem higgs_contDiff (a : Fin 3) : ContDiff ℝ ∞ (higgs a) := by
   have h : ContDiff ℝ ∞ (fun x : Fin 3 → ℝ => x a) := contDiff_apply ℝ ℝ a
   exact h.mul (contDiff_iff_contDiffAt.mpr proQ_smooth)
 
-/-- 座標の偏微分 -/
+/-- 1 次式 Σ c_j x_j の、e_i の向きの直線に沿った微分 -/
 theorem pd_line (i : Fin 3) (x : Fin 3 → ℝ) (c : Fin 3 → ℝ) :
     HasDerivAt (fun t : ℝ => ∑ j, c j * (x + t • ev i) j) (c i) 0 := by
   have h : ∀ j, HasDerivAt (fun t : ℝ => c j * (x + t • ev i) j)
