@@ -427,3 +427,4 @@ theorem infinitesimal_not_enough {hb : ℝ} (h0 : hb ≠ 0) : ∃ k D : L2R →�
 theorem infinitesimal_not_enough_nonempty : hyp% infinitesimal_not_enough := ⟨1, one_ne_zero, trivial⟩
 
 end CFT.PhysInner
+
