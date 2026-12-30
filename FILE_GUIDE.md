@@ -2,9 +2,9 @@
 
 この一覧は `scripts/GenerateFileGuide.py` が現在のモジュール構成から生成する。各行の説明はそのモジュール冒頭のコメントの第1行であり、モジュール自身の主張の要約である。冒頭説明のないモジュールはその旨を明記する。定理数は `theorem` / `lemma` 宣言の字面の数であり、種類分類（定義・計算・部品・主張）ではない。
 
-モジュール総数: 1482（冒頭説明なし: 0）
+モジュール総数: 1485（冒頭説明なし: 0）
 
-## Cartan（49 モジュール）
+## Cartan（50 モジュール）
 
 | パス | 冒頭説明（第1行） | 定理・補題数 |
 |---|---|---:|
@@ -24,12 +24,13 @@
 | `CFT/Cartan/MovingFrame.lean` | Cartan の動標構(3 次元、正規直交枠)の代数的な形式化 | 7 |
 | `CFT/Cartan/RankLowerSemicontinuity.lean` | 階数の下半連続性（小行列式による形）。 | 4 |
 | `CFT/Cartan/SecondStageBochnerSign.lean` | II.5 の段 1 の系：Bochner の恒等式 B = 0 から S(λ) ≤ 0（(α, β, γ, η) ≠ 0 なら < 0）。 | 8 |
-| `CFT/Cartan/SecondStageChainRule.lean` | II.5（10 の二つめ）：C2 枠を仮定しない連鎖律。 | 43 |
+| `CFT/Cartan/SecondStageChainRule.lean` | II.5（10 の二つめ）：C2 枠を仮定しない連鎖律。 | 45 |
 | `CFT/Cartan/SecondStageCompatibility.lean` | α-II.5(Z4-3):2 段目の両立条件(rank C ≤ 2)の Lean による証明 | 0 |
 | `CFT/Cartan/SecondStageConditions.lean` | II.5 の段 5：2 段目の両立条件の数え上げ。 | 24 |
 | `CFT/Cartan/SecondStageDensity.lean` | II.5 の段 6：実数の上で、B = 0 の一般の点では階数 12。 | 9 |
 | `CFT/Cartan/SecondStageEliminant.lean` | II.5・II.4（一般の点を通る C2 枠はない、1）：2 段目の式から E と f を消去した、点 x だけの式。 | 34 |
 | `CFT/Cartan/SecondStageExactlyTwo.lean` | II.5（10 の一つめ）：一般の点では、独立な両立条件はちょうど 2 本。 | 19 |
+| `CFT/Cartan/SecondStageExhaust.lean` | II.5（10 の三つめ）：2 階までの条件（下の (a)〜(c)、`SecondStage`）が E を縛る式は、21 本で尽くされる。 | 28 |
 | `CFT/Cartan/SecondStageGeneric.lean` | II.5・II.4（一般の点を通る C2 枠はない、2）：実の点では、一般の点で 2 段目の式が解けない。 | 53 |
 | `CFT/Cartan/SecondStageHeadline.lean` | II.5 の見出し：C2 枠における 2 段目の両立条件と、係数行列の階数 12（`ii5_headline`）。 | 27 |
 | `CFT/Cartan/SecondStageJet.lean` | II.5 の段 1・2a：Bochner の多項式の短い形と、1 段目の解の短い形。 | 2 |
@@ -278,7 +279,7 @@
 | `CFT/Geometry/WarpedSphereCurvature.lean` | 鍵 K1（共通の土台）：2 次元の一般の計量 h_ab と半径 R の球面から作る 4 次元の計量の曲率。 | 14 |
 | `CFT/Geometry/WarpedSurfaceGaussBonnet.lean` | 歪み積曲面（回転面）の Gauss–Bonnet 公式 | 24 |
 
-## Junction（81 モジュール）
+## Junction（82 モジュール）
 
 | パス | 冒頭説明（第1行） | 定理・補題数 |
 |---|---|---:|
@@ -362,9 +363,10 @@
 | `CFT/Junction/RealFunctionClosings.lean` | 未着手・部分の項目を小分けにして閉じる | 21 |
 | `CFT/Junction/RealFunctionJunction.lean` | 接合の最終定理を実関数で証明し直す(RealLine を使わない版) | 20 |
 | `CFT/Junction/RootJunctionJump.lean` | 根幹の見直し 1:接合での「跳び」の診断 | 5 |
+| `CFT/Junction/SmoothJunctionLinear.lean` | 首と帽子の滑らかなつなぎ目、1 段目:拘束を F = (dr/dl)² の一次の式として解く | 11 |
 | `CFT/Junction/SphericalJunction.lean` | α-III.9(Z23):Gauss–Codazzi 分解と接合の統一(球対称での定式化) | 5 |
 
-## Quantum（695 モジュール）
+## Quantum（696 モジュール）
 
 | パス | 冒頭説明（第1行） | 定理・補題数 |
 |---|---|---:|
@@ -592,6 +594,7 @@
 | `CFT/Quantum/HopfSmoothLift.lean` | IX.34 の 5 段目(前半):C² 級の正方形 g の、C² 級の持ち上げ Q | 2 |
 | `CFT/Quantum/HopfSquareNull.lean` | IX.34 の 2 段目:S³ の中では、2 次元以下の媒介変数の族を、値 1 の点を止めたまま 1 につぶせる(π₂(S³) = 0 の中身) | 2 |
 | `CFT/Quantum/IdempotentRankTrace.lean` | F2-4.2 : rank of an idempotent = its trace. | 2 |
+| `CFT/Quantum/ImaginaryCharge.lean` | XV.13 の部品（B）：b を虚軸に取った U の成分の積。 | 6 |
 | `CFT/Quantum/InfinitesimalCounterexample.lean` | VI.6：稠密な定義域の上の無限小の交換関係だけでは、積分した形は出ない（反例）。 | 29 |
 | `CFT/Quantum/InitialPacket.lean` | はじめの波束を固有関数の有限和で切ったものの変調エネルギー（VI.8-B の道具）。 | 6 |
 | `CFT/Quantum/InvLocal.lean` | 測度は流れで不変（VI.8）：一般の U の場合。 | 5 |
@@ -1435,7 +1438,7 @@
 | `CFT/Unification/NonemptyHandF.lean` | 台帳の「完」の定理の仮定をみたす例（最後の分：首の厳密解と、面積一定の切り口） | 50 |
 | `CFT/Unification/NonemptyHandG.lean` | 台帳の「完」の定理の仮定をみたす例（XIII.4-B・XV.9・XV.10-T・IX.29、手で作るもの） | 58 |
 | `CFT/Unification/NonemptyHeadlines.lean` | X.6：台帳の「完」の定理の仮定をみたす例（入口） | 0 |
-| `CFT/Unification/NonemptyII5.lean` | II.5 の定理の仮定をみたす例 | 25 |
+| `CFT/Unification/NonemptyII5.lean` | II.5 の定理の仮定をみたす例 | 29 |
 | `CFT/Unification/NonemptyIX14.lean` | IX.14 の定理の仮定をみたす例 | 13 |
 | `CFT/Unification/NonemptyIX34.lean` | IX.34 の代表定理の仮定をみたす例 | 3 |
 | `CFT/Unification/NonemptyIndex.lean` | 索引（`CFT/Index.lean`）にだけ名前が出る定理などの、仮定をみたす例 | 43 |

@@ -331,4 +331,27 @@ theorem chain_X_nonempty : hyp% chain_X :=
   ⟨Polynomial ℚ, inferInstance, inferInstance, Polynomial.derivative', cE, 1, half, 1, 0, by show ((2 : Polynomial ℚ) - 1) * 1 = 1; ring,
     by show ((2 : Polynomial ℚ) - 0) * half = 1; rw [sub_zero]; exact two_mul_half, by show ((1 : Polynomial ℚ) - 0) * 1 = 1; ring, 0, 0, trivial⟩
 
+/-- 例の D は、f = (1, 0, 0, 0) として、1 段目の解の向き k = 2 -/
+theorem cE_hk (v : Fin 7) : (Polynomial.derivative' : Derivation ℚ (Polynomial ℚ) (Polynomial ℚ)) (cE v) = X (pg cE 1 half 1 ![1, 0, 0, 0]) 2 v := by
+  fin_cases v
+  · show Polynomial.derivative (2 : Polynomial ℚ) = 0 * (2 - 0) * (1 - 0) ^ 2
+    rw [Polynomial.derivative_ofNat]
+    ring
+  · show Polynomial.derivative (1 : Polynomial ℚ) = -(0 * (2 - 0) ^ 2 * (1 - 0))
+    rw [Polynomial.derivative_one]
+    ring
+  · show Polynomial.derivative (0 : Polynomial ℚ) = 0 * (2 - 1) * (2 - 0) * (1 - 0)
+    rw [Polynomial.derivative_zero]
+    ring
+  · exact Polynomial.derivative_X
+  · exact Polynomial.derivative_zero
+  · exact Polynomial.derivative_zero
+  · exact Polynomial.derivative_zero
+
+/-- 仮定をみたす例（B = 64t² + 3、D(B) = 128t で、両辺が 0 でない） -/
+theorem chain_first_stage_nonempty : hyp% chain_first_stage :=
+  ⟨Polynomial ℚ, inferInstance, inferInstance, Polynomial.derivative', cE, 1, half, 1, ![1, 0, 0, 0], by show ((2 : Polynomial ℚ) - 1) * 1 = 1; ring,
+    by show ((2 : Polynomial ℚ) - 0) * half = 1; rw [sub_zero]; exact two_mul_half, by show ((1 : Polynomial ℚ) - 0) * 1 = 1; ring, 2, cE_hk,
+    fun _ j => Polynomial.derivative' ((![1, 0, 0, 0] : Fin 4 → Polynomial ℚ) j), fun _ => rfl, trivial⟩
+
 end CFT.Cartan.Jet

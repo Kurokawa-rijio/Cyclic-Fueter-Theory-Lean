@@ -1745,6 +1745,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Cartan.Jet.cE_B
 #print axioms CFT.Cartan.Jet.chain_example
 #print axioms CFT.Cartan.Jet.chain_X_nonempty
+#print axioms CFT.Cartan.Jet.cE_hk
+#print axioms CFT.Cartan.Jet.chain_first_stage_nonempty
 #print axioms CFT.Cartan.Jet.li_sub
 #print axioms CFT.Cartan.Jet.rank_le_two
 #print axioms CFT.Cartan.Jet.dcan

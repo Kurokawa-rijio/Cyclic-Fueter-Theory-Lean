@@ -53,6 +53,9 @@
   - `CFT/Cartan/SecondStageJetFrame.lean`：`e_BB_Lw`、`e_Lw`
   - `CFT/Cartan/BjVanishesOnC2.lean`：`Bj_frame`
   - `CFT/Cartan/SecondStageGeneric.lean`：`ii5_generic`、`GenU_no_solution`
+  - `CFT/Cartan/SecondStageExactlyTwo.lean`：`ii5_exactly_two`
+  - `CFT/Cartan/SecondStageChainRule.lean`：`chain_first_stage`
+  - `CFT/Cartan/SecondStageExhaust.lean`：`c2_iff`、`exhaust_iff`、`second_frame`
 - **II.6**（完（単一））対角型・整列型の非存在
   - `CFT/Geometry/DiagonalClassNonexistence.lean`：`diagonal_class_degenerate`、`flow_s1`
 - **II.9**（完（単一）静的解は首(W ≡ 0)か平坦(W ≡ ±1)のみ
