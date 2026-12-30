@@ -374,6 +374,7 @@ import CFT.Quantum.CapQuantumStates
 import CFT.Quantum.CapStressHeadline
 import CFT.Quantum.CapStressLocal
 import CFT.Quantum.CapTestField
+import CFT.Quantum.CartesianCurvature
 import CFT.Quantum.CasimirAbel
 import CFT.Quantum.ClaimAssemblyXV5To9
 import CFT.Quantum.ClassicalOrbits
@@ -7229,6 +7230,27 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.CapGeg.coeff_sol
 #print axioms CFT.CapGeg.mode_test
 #print axioms CFT.CapGeg.x11w_headline
+#print axioms CFT.MonopoleCartesian.Gr.pd
+#print axioms CFT.MonopoleCartesian.Gr.congr
+#print axioms CFT.MonopoleCartesian.Gr.const
+#print axioms CFT.MonopoleCartesian.Gr.add
+#print axioms CFT.MonopoleCartesian.Gr.neg
+#print axioms CFT.MonopoleCartesian.Gr.mul
+#print axioms CFT.MonopoleCartesian.rh_nonneg
+#print axioms CFT.MonopoleCartesian.Gr.coord
+#print axioms CFT.MonopoleCartesian.Gr.rh
+#print axioms CFT.MonopoleCartesian.Gr.rad
+#print axioms CFT.MonopoleCartesian.s4
+#print axioms CFT.MonopoleCartesian.ginv_gM
+#print axioms CFT.MonopoleCartesian.gr_tt
+#print axioms CFT.MonopoleCartesian.gr_xx
+#print axioms CFT.MonopoleCartesian.gr_x
+#print axioms CFT.MonopoleCartesian.gr_ij
+#print axioms CFT.MonopoleCartesian.gr_0j
+#print axioms CFT.MonopoleCartesian.gr_i0
+#print axioms CFT.MonopoleCartesian.contr
+#print axioms CFT.MonopoleCartesian.dl_comm
+#print axioms CFT.MonopoleCartesian.chr_gM
 #print axioms CFT.CasimirAbel.cube_choose
 #print axioms CFT.CasimirAbel.hasSum_cube
 #print axioms CFT.CasimirAbel.sum_cosh
