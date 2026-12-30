@@ -7053,6 +7053,12 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.BothC.lc_lf
 #print axioms CFT.BothC.modes_lf
 #print axioms CFT.BothC.closed_gen
+#print axioms CFT.BothC.HasF.nontrivial
+#print axioms CFT.BothC.hasF_t
+#print axioms CFT.BothC.hasF_R
+#print axioms CFT.BothC.hasF_T2
+#print axioms CFT.BothC.hasF_S2
+#print axioms CFT.BothC.hasF_Ext
 #print axioms CFT.BothC.both_closed
 #print axioms CFT.CDClosure.ghor_denom_pos
 #print axioms CFT.CDClosure.ghor_from_blocks
@@ -11808,6 +11814,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.OneC.pX_d
 #print axioms CFT.OneC.gS_d
 #print axioms CFT.OneC.hj
+#print axioms CFT.OneC.background_exact
 #print axioms CFT.OneC.yy_pos
 #print axioms CFT.OneC.sech_et
 #print axioms CFT.OneC.et_d

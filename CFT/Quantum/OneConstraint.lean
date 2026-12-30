@@ -1,5 +1,5 @@
 /-
-  XV.13 の部品（C1）：帽子と首を、同じ一つの拘束から出す。
+  XV.13 の部品（C1）：同じ古典の拘束の二つの制限（帽子と首）を、それぞれ量子化する。
 
   場 X = r²/2、ρ = lnΛ + ½ln r、W の拘束
     HF = −Ẋρ̇ − X′ρ′ + X″ + ℓ²Ẇ² + ℓ²W′² + U、  PF = −ρ̇X′ − Ẋρ′ + Ẋ′ + 2ℓ²ẆW′
@@ -11,12 +11,18 @@
     a = ℓcos t なら、すべての点で 0（`cap_background`）。
   量子：同じ拘束を、首では (ρ, X) と W の有限個のモード、帽子では a と W の有限個のモードに制限して P → −iħ∂ とする。
   * S = ±(r − ℓ)√(ℓ³/r − Λ²) は Hamilton–Jacobi 方程式をみたし、首 r = ℓ でも滑らか（`hj`）。
-  * Ψ = e^{iS/ħ} f⁻¹ ΠΨ_i（Ψ_i は `NeckGauss` の Gauss 状態、f = ∂_X S|_{r=ℓ}）は、首の線 r = ℓ の上で、
+  * W の揺れがなければ、Φ = e^{iS/ħ} f⁻¹ は、首の線の上だけでなくすべての r > 0 で、量子の拘束を ħ について厳密にみたす
+    （`background_exact`）。f = ∂_X S|_{r=ℓ}。
+  * Ψ = e^{iS/ħ} f⁻¹ ΠΨ_i（Ψ_i は `NeckGauss` の Gauss 状態）は、首の線 r = ℓ の上で、
     量子の拘束を ħ について余りなしでみたす（`neck_exact`）。
   * 帽子では、Ψ = ψ(a)G(q) に対して拘束がちょうど分かれ、G は `CapModes` の Gauss 状態（`cap_exact`）。
 
   範囲：U は W の揺れの 2 次まで（`U_expand` の 4 次の項を落とす）。重力の揺れは、残した変数のほかは止める。
-  `neck_exact` は線 r = ℓ の上だけの等式で、r ≠ ℓ では成り立たない。帽子と首の状態を一つの波動関数としてつなぐことは示していない。
+  `neck_exact` は、特性線 X = ℓ²/2 の上だけの等式で、r ≠ ℓ では (X − ℓ²/2) に比例する余りが出る。
+  円の長さ 1 で正規化したモードを使い、x について積分した ΛH だけを課す。各点の拘束、∫H_x、αρ″ の補正、U の量子補正は含まない。
+  e^{2ρ} < ℓ³ は η = 0 の片側だけで、f⁻¹ は η = 0 で発散する。
+  `cap_exact` は変数分離の恒等式で、ψ は 2 階微分できるとし、ψ の存在は示さない。M は任意だが、物理の値は 3π/2（`cap_mass`）。
+  帽子の m = 1 は、重力も動かすとゲージの方向にあたる。帽子と首の状態を一つの波動関数としてつなぐことは示していない。
 -/
 import CFT.Quantum.NeckGauss
 import CFT.Quantum.CapModes
@@ -207,6 +213,63 @@ theorem hj {σ l ρ X : ℝ} (hσ : σ * σ = 1) (h : Real.exp (2 * ρ) < l ^ 3)
   rw [e, hσ]
   field_simp
   ring
+
+/-- W の揺れがない部分では、Φ = e^{iS/ħ}/f がすべての X > 0 で厳密な解である -/
+theorem background_exact {hb σ l ρ X : ℝ} (hh : hb ≠ 0) (hσ : σ * σ = 1) (hl : 0 < l) (h : Real.exp (2 * ρ) < l ^ 3) (hX : 0 < X) :
+    let f : ℝ → ℝ := fun ρ => σ * √(l ^ 3 - Real.exp (2 * ρ)) * ((l + l) / (2 * l ^ 2 * √l))
+    let Φ : ℝ → ℝ → ℂ := fun ρ X => Complex.exp (Complex.I * Sn σ l ρ X / hb) * ((1 / f ρ : ℝ) : ℂ)
+    ∃ ΦX : ℝ → ℂ, ∃ D : ℂ, (∀ᶠ ρ' in 𝓝 ρ, HasDerivAt (fun X => Φ ρ' X) (ΦX ρ') X) ∧ HasDerivAt ΦX D ρ ∧
+      (hb : ℂ) ^ 2 * D + (Upot l ρ X 0 : ℂ) * Φ ρ X = 0 := by
+  intro f Φ
+  have hhc : (hb : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hh
+  have hσ0 : σ ≠ 0 := fun h0 => by rw [h0, mul_zero] at hσ; exact zero_ne_one hσ
+  have hsl : 0 < √l := Real.sqrt_pos.mpr hl
+  obtain ⟨c0, hc0⟩ : ∃ c0, c0 = (l + l) / (2 * l ^ 2 * √l) := ⟨_, rfl⟩
+  have hc : c0 ≠ 0 := by rw [hc0]; positivity
+  obtain ⟨p1, hp1⟩ : ∃ p1, p1 = (√(2 * X) + l) / (2 * √(2 * X) ^ 2 * √(√(2 * X))) := ⟨_, rfl⟩
+  have op : ∀ᶠ ρ' in 𝓝 ρ, Real.exp (2 * ρ') < l ^ 3 :=
+    (by fun_prop : Continuous fun ρ' : ℝ => Real.exp (2 * ρ')).continuousAt.eventually_lt continuousAt_const h
+  obtain ⟨Sρ, SX, a1, a2, a3⟩ := hj (σ := σ) hσ h hX
+  have a2' : SX = σ * √(l ^ 3 - Real.exp (2 * ρ)) * p1 := by
+    rw [hp1]; exact a2.unique ((pX_d l hX).const_mul (σ * √(l ^ 3 - Real.exp (2 * ρ))))
+  refine ⟨fun ρ' => Complex.I / hb * ((p1 / c0 : ℝ) : ℂ) * Complex.exp (Complex.I * Sn σ l ρ' X / hb), _, op.mono fun ρ' h' => ?_,
+    ((((a1.ofReal_comp).const_mul Complex.I).div_const (hb : ℂ)).cexp).const_mul (Complex.I / hb * ((p1 / c0 : ℝ) : ℂ)), ?_⟩
+  · have hg : √(l ^ 3 - Real.exp (2 * ρ')) ≠ 0 := (Real.sqrt_pos.mpr (by linarith)).ne'
+    have d := ((((((pX_d l hX).const_mul (σ * √(l ^ 3 - Real.exp (2 * ρ')))).ofReal_comp).const_mul Complex.I).div_const (hb : ℂ)).cexp).mul_const
+      ((1 / f ρ' : ℝ) : ℂ)
+    refine d.congr_deriv ?_
+    rw [← hp1]
+    have e : σ * √(l ^ 3 - Real.exp (2 * ρ')) * p1 * (1 / f ρ') = p1 / c0 := by
+      show σ * √(l ^ 3 - Real.exp (2 * ρ')) * p1 * (1 / (σ * √(l ^ 3 - Real.exp (2 * ρ')) * ((l + l) / (2 * l ^ 2 * √l)))) = p1 / c0
+      rw [← hc0]
+      field_simp
+      ring
+    have e' : ((σ * √(l ^ 3 - Real.exp (2 * ρ')) * p1 : ℝ) : ℂ) * ((1 / f ρ' : ℝ) : ℂ) = ((p1 / c0 : ℝ) : ℂ) := by
+      rw [← Complex.ofReal_mul, e]
+    show Complex.exp (Complex.I * Sn σ l ρ' X / hb) * (Complex.I * ((σ * √(l ^ 3 - Real.exp (2 * ρ')) * p1 : ℝ) : ℂ) / hb) * ((1 / f ρ' : ℝ) : ℂ)
+      = Complex.I / hb * ((p1 / c0 : ℝ) : ℂ) * Complex.exp (Complex.I * Sn σ l ρ' X / hb)
+    rw [← e']
+    ring
+  · have hg : √(l ^ 3 - Real.exp (2 * ρ)) ≠ 0 := (Real.sqrt_pos.mpr (by linarith)).ne'
+    have e : SX * (1 / f ρ) = p1 / c0 := by
+      rw [a2']
+      show σ * √(l ^ 3 - Real.exp (2 * ρ)) * p1 * (1 / (σ * √(l ^ 3 - Real.exp (2 * ρ)) * ((l + l) / (2 * l ^ 2 * √l)))) = p1 / c0
+      rw [← hc0]
+      field_simp
+      ring
+    have e' : ((p1 / c0 : ℝ) : ℂ) = (SX : ℂ) * ((1 / f ρ : ℝ) : ℂ) := by rw [← Complex.ofReal_mul, e]
+    have hU : (Upot l ρ X 0 : ℂ) = (Sρ : ℂ) * SX := by
+      rw [← Complex.ofReal_mul]
+      congr 1
+      linarith
+    have hhi : (hb : ℂ) * (hb : ℂ)⁻¹ = 1 := mul_inv_cancel₀ hhc
+    show (hb : ℂ) ^ 2 * (Complex.I / hb * ((p1 / c0 : ℝ) : ℂ) * (Complex.exp (Complex.I * Sn σ l ρ X / hb) * (Complex.I * (Sρ : ℂ) / hb)))
+      + (Upot l ρ X 0 : ℂ) * (Complex.exp (Complex.I * Sn σ l ρ X / hb) * ((1 / f ρ : ℝ) : ℂ)) = 0
+    rw [e', hU]
+    generalize Complex.exp (Complex.I * Sn σ l ρ X / hb) = E
+    generalize ((1 / f ρ : ℝ) : ℂ) = F
+    linear_combination ((Sρ : ℂ) * SX * E * F * ((hb : ℂ) * (hb : ℂ)⁻¹) ^ 2) * Complex.I_sq
+      - ((Sρ : ℂ) * SX * E * F * ((hb : ℂ) * (hb : ℂ)⁻¹ + 1)) * hhi
 
 /-! ### 首の線の上での量子の拘束 -/
 
