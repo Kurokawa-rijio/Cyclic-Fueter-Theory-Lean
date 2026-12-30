@@ -16,7 +16,8 @@
         σ → 1(r → ∞)
     * Near.limits:上の評価から、r → 0 で W → 1、h → 0、m/r → 0、r → ∞ で W → 0、h → 1
 
-  断り:動径の方程式は定義として置いた(4 次元の方程式からの導出は、ここにはない)。中心での滑らかさはまだ示していない。
+  断り:動径の方程式は定義として置いた(4 次元の方程式との対応は MonopoleFourDim)。中心での滑らかさはまだ示していない。
+  解の一意性、ε についての連続性、W'、h'、σ の平坦な解への近さは述べていない。
   ε₀ はとても小さい数で、臨界の結合については何も言っていない。
 -/
 import CFT.Quantum.MonopoleFixedPoint
@@ -25,7 +26,8 @@ namespace CFT.PsMonopole
 
 open Real Set Filter Topology MeasureTheory
 
-/-- 動径の Einstein–Yang–Mills–Higgs の方程式(r > 0)。W1 = W'、h1 = h' -/
+/-- 動径の Einstein–Yang–Mills–Higgs の方程式(r > 0、静的、電場なし、Higgs のポテンシャル 0)。W1 = W'、h1 = h'。
+    Npos と σpos は方程式ではなく、地平線がないことと時間の向きの条件 -/
 structure RadialEYMH (α2 : ℝ) (W W1 h h1 m σ : ℝ → ℝ) : Prop where
   dW : ∀ r, 0 < r → HasDerivAt W (W1 r) r
   dh : ∀ r, 0 < r → HasDerivAt h (h1 r) r
