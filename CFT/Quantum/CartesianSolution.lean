@@ -224,8 +224,14 @@ theorem cart_core (dU : D2 U U1 U2) (dH : D2 H H1 H2) (dM : D2 M M1 M2) (dS : D2
       simp only [tr4, Fin.sum_univ_four]; ring
     have sc : tr4 (gI (TT M S) M X) (ric (gM (TT M S) (FF M)) X)
         = 2 * al * tr4 (gI (TT M S) M X) (dsq (dT ((J (rh X)).A (rh X)) ((J (rh X)).B) X)) := by
-      have e : ric (gM (TT M S) (FF M)) X = _ := by funext i j; exact hR i j
-      rw [e, lin, tF, tr_g _ _ _ X hT hF]; ring
+      have e : ric (gM (TT M S) (FF M)) X = fun i j =>
+          2 * al * (fsq (gI (TT M S) M X) (fT ((J (rh X)).p (rh X)) ((J (rh X)).q) X) i j
+            - 1 / 4 * (fun i j => gM (TT M S) (FF M) i j X) i j * (J (rh X)).ft (rh X)
+            + dsq (dT ((J (rh X)).A (rh X)) ((J (rh X)).B) X) i j) := by
+        funext i j; exact hR i j
+      rw [e]
+      refine (lin _ (fun i j => gM (TT M S) (FF M) i j X) _ _).trans ?_
+      rw [tF, tr_g _ _ _ X hT hF]; ring
     intro i j
     have e1 : ein (gM (TT M S) (FF M)) X i j = ric (gM (TT M S) (FF M)) X i j
         - 1 / 2 * gM (TT M S) (FF M) i j X * tr4 (ginv (gM (TT M S) (FF M)) X) (ric (gM (TT M S) (FF M)) X) := rfl
