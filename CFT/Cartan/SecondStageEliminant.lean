@@ -58,7 +58,7 @@ def gs (P : Pt A) (i s : A) : Pt A := sf P (i * dt3 (wv P s) (M1 P) (M2 P)) (i *
 /-- 2 次式 a + bs + cs² と a′ + b′s + c′s² の終結式（定義） -/
 def res6 (a b c a' b' c' : A) : A := (a * c' - a' * c) ^ 2 - (a * b' - a' * b) * (b * c' - b' * c)
 
-/-- 消去の結果（定義）：直線の上の C₁、C₂（f₃ の 2 次式）の終結式 -/
+/-- 消去の結果（定義）：直線の上の C₁、C₂（f₃ の 2 次式）を 2 倍したものの終結式（もとの終結式の 16 倍） -/
 def FF (P : Pt A) (i : A) : A :=
   res6 (2 * Cc1 (gs P i 0)) (Cc1 (gs P i 1) - Cc1 (gs P i (-1))) (Cc1 (gs P i 1) + Cc1 (gs P i (-1)) - 2 * Cc1 (gs P i 0))
     (2 * Cc2 (gs P i 0)) (Cc2 (gs P i 1) - Cc2 (gs P i (-1))) (Cc2 (gs P i 1) + Cc2 (gs P i (-1)) - 2 * Cc2 (gs P i 0))

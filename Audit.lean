@@ -1800,8 +1800,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Cartan.Jet.Dist_open
 #print axioms CFT.Cartan.Jet.GenU_open
 #print axioms CFT.Cartan.Jet.bad_dense
+#print axioms CFT.Cartan.Jet.GenU_no_solution
 #print axioms CFT.Cartan.Jet.ii5_generic
 #print axioms CFT.Cartan.Jet.bad_dense_nonempty
+#print axioms CFT.Cartan.Jet.GenU_no_solution_nonempty
 #print axioms CFT.Cartan.Jet.BjX_shift_nonempty
 #print axioms CFT.Cartan.Jet.GenU_star
 #print axioms CFT.Cartan.Jet.X_map

@@ -6,11 +6,11 @@
     だから、x と x* を直線で結び、e = B/κ だけずらすと、t の有理式の曲線 c(t) が B = 0 の上に乗る（`cv`）。c(0) = x、c(1) = x*。
   * D(c(t))、FF(c(t)) は t の有理式で、t = 1 で 0 でないので、零点は有限個（`RP.finite`）。
     よって、どの点 x のどの近くにも、D ≠ 0、FF ≠ 0 の B = 0 の点がある（`bad_dense`）。
-  * `ii5_generic`：λ が相異なる B = 0 の実の点の中で、開かつ稠密な部分の点では、e_k B = 0 と 2 段目の 21 本の式を同時にみたす (f, E) がない。
+  * `ii5_generic`：ℝ⁷ の開集合 U（`GenU`）で、λ が相異なる B = 0 の実の点の中で稠密なものがあり、U の点では、e_k B = 0 と 2 段目の 21 本の式を同時にみたす (f, E) がない。
     だから、その点を通る C2 枠はない。
 
   断り：実の点をもつ C2 枠があるかどうかは、ここでも未解決。(2) は、あるとしても一般の点は通らない、という主張。
-  「点を通る」は、R → ℝ の環準同型 φ での (λ, α, β, γ, η) の値のこと。残りの点（開かつ稠密な部分の補集合）を通る C2 枠があるかどうかは述べていない。
+  「点を通る」は、R → ℝ の環準同型 φ での (λ, α, β, γ, η) の値のこと。U の外の点（D = 0 か FF = 0）を通る C2 枠があるかどうかは述べていない。
 -/
 import CFT.Cartan.SecondStageEliminant
 import CFT.Foundations.HypothesisType
@@ -427,24 +427,30 @@ theorem bad_dense {x : Fin 7 → ℝ} (hx : Dist x) (hB : BjX x = 0) : x ∈ clo
   obtain ⟨t, ⟨⟨a1, a2⟩, a3⟩, a4⟩ := ((infinite_of_mem_nhds (0 : ℝ) U).diff ((rD.finite nD).union (rF.finite nF))).nonempty
   exact ⟨cv x t, a1, ⟨a2, fun e => a4 (Or.inl e), fun e => a4 (Or.inr e)⟩, a2, cv_B a3⟩
 
+/-- 種類：定理（重）。λ が相異なり D ≠ 0、FF ≠ 0 の点では、e_k B = 0（3 本）と 2 段目の 21 本の式を同時にみたす (f, E) がない -/
+theorem GenU_no_solution {x : Fin 7 → ℝ} (hx : x ∈ GenU) :
+    ¬ ∃ (f : Fin 4 → ℝ) (E : Fin 3 → Fin 4 → ℝ), (∀ k, Lw (pt x f) k = 0) ∧ ∀ ρ, Sys x f E ρ = 0 := by
+  obtain ⟨h1, h2, h3⟩ := hx
+  rintro ⟨f, E, hL, hS⟩
+  exact (eliminant_zero h1 hS hL).elim h2 h3
+
 universe u
 
-/-- 種類：定理（重・主、II.5・II.4）。λ が相異なる B = 0 の実の点の中で開かつ稠密な部分 U があって、U の点 x では
+/-- 種類：定理（重・主、II.5・II.4）。ℝ⁷ の開集合 U で、λ が相異なる B = 0 の実の点の中で稠密なものがあって、U の点 x では
     (1) e_k B = 0（3 本）と 2 段目の 21 本の式を同時にみたす (f, E) がない
     (2) どの C2 枠のどの実の点 φ でも、(λ, α, β, γ, η) の値は x ではない（x を通る C2 枠はない） -/
 theorem ii5_generic : ∃ U : Set (Fin 7 → ℝ), IsOpen U ∧
     (∀ x : Fin 7 → ℝ, Dist x → BjX x = 0 → x ∈ closure (U ∩ {y | Dist y ∧ BjX y = 0})) ∧
     ∀ x ∈ U, (¬ ∃ (f : Fin 4 → ℝ) (E : Fin 3 → Fin 4 → ℝ), (∀ k, Lw (pt x f) k = 0) ∧ ∀ ρ, Sys x f E ρ = 0) ∧
       ∀ (R : Type u) [CommRing R] [Algebra ℚ R] (F : Frame R) (lam : Fin 3 → R), C2 F lam → ∀ φ : R →+* ℝ, xv F lam φ ≠ x := by
-  have key : ∀ x ∈ GenU, ¬ ∃ (f : Fin 4 → ℝ) (E : Fin 3 → Fin 4 → ℝ), (∀ k, Lw (pt x f) k = 0) ∧ ∀ ρ, Sys x f E ρ = 0 := by
-    rintro x ⟨h1, h2, h3⟩ ⟨f, E, hL, hS⟩
-    exact (eliminant_zero h1 hS hL).elim h2 h3
-  refine ⟨GenU, GenU_open, fun x hx hB => bad_dense hx hB, fun x hx => ⟨key x hx, fun R _ _ F lam H φ e => ?_⟩⟩
-  exact key x hx ⟨fv F lam φ, Ev F lam φ, fun k => by rw [← e]; exact L_frame H φ k, fun ρ => by rw [← e]; exact Sys_frame H φ ρ⟩
+  refine ⟨GenU, GenU_open, fun x hx hB => bad_dense hx hB, fun x hx => ⟨GenU_no_solution hx, fun R _ _ F lam H φ e => ?_⟩⟩
+  exact GenU_no_solution hx ⟨fv F lam φ, Ev F lam φ, fun k => by rw [← e]; exact L_frame H φ k, fun ρ => by rw [← e]; exact Sys_frame H φ ρ⟩
 
 /-! ### 仮定をみたす例 -/
 
 theorem bad_dense_nonempty : hyp% bad_dense := ⟨sR, star_real.1, sR_B, trivial⟩
+
+theorem GenU_no_solution_nonempty : hyp% GenU_no_solution := ⟨sR, star_real, trivial⟩
 
 theorem BjX_shift_nonempty : hyp% BjX_shift := ⟨sR, 1, trivial⟩
 

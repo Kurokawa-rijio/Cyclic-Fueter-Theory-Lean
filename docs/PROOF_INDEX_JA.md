@@ -50,6 +50,8 @@
 - **II.5**（完（連言）第二段階の両立条件(C2 枠
   - `CFT/Cartan/SecondStageHeadline.lean`：`ii5_headline`
   - `CFT/Cartan/SecondStageJetFrame.lean`：`e_BB_Lw`、`e_Lw`
+  - `CFT/Cartan/SecondStageEliminant.lean`：`eliminant_zero`
+  - `CFT/Cartan/SecondStageGeneric.lean`：`ii5_generic`、`GenU_no_solution`、`bad_dense`
   - `CFT/Cartan/BjVanishesOnC2.lean`：`Bj_frame`
 - **II.6**（完（単一））対角型・整列型の非存在
   - `CFT/Geometry/DiagonalClassNonexistence.lean`：`diagonal_class_degenerate`、`flow_s1`
