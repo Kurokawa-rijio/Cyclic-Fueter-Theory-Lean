@@ -218,13 +218,12 @@ theorem base_form (hc : 0 < c) (hl : 0 < l) {z : Pt} (hb : 0 < z.b) (hB : iB c l
     ring
   have S0 : 0 ≤ iS c z := by unfold iS; positivity
   have eq : z.a ^ 2 + (z.pb / (2 * c)) ^ 2 = (√(iS c z) / l) ^ 2 := by
-    rw [div_pow, Real.sq_sqrt S0, eS]
-    field_simp
+    rw [div_pow (√(iS c z)) l, Real.sq_sqrt S0, eS, mul_div_cancel_left₀ _ (pow_ne_zero 2 hl.ne')]
   have mk : ∀ α, z.a = √(iS c z) / l * cos α → z.pb / (2 * c) = √(iS c z) / l * sin α →
       z = ⟨√(iS c z) / l * cos α, l, 0, 2 * c * (√(iS c z) / l * sin α)⟩ := fun α e1 e2 => by
-    rw [← e1, ← e2, show 2 * c * (z.pb / (2 * c)) = z.pb by field_simp, ← h2]
-    nth_rewrite 2 [← h1]
-    rfl
+    rw [← e1, ← e2, show 2 * c * (z.pb / (2 * c)) = z.pb by field_simp]
+    have e : z = ⟨z.a, z.b, z.pa, z.pb⟩ := rfl
+    exact e.trans (by rw [h1, h2])
   rcases (Real.sqrt_nonneg (iS c z)).lt_or_eq with h | h
   · obtain ⟨α, e1, e2⟩ := circle_angle (div_pos h hl) eq
     exact ⟨α, mk α e1 e2⟩

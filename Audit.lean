@@ -632,6 +632,7 @@ import CFT.Quantum.NumericCertificationAssembly
 import CFT.Quantum.OddDiracIndexMonopoleZeroMode
 import CFT.Quantum.OmegaQuantumGeometry
 import CFT.Quantum.OrbitInvariants
+import CFT.Quantum.OrbitPlane
 import CFT.Quantum.OscillatorHilbert
 import CFT.Quantum.OscillatorSl2
 import CFT.Quantum.PacketBranch
@@ -10725,6 +10726,18 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NeckOrbit.inv_deriv
 #print axioms CFT.NeckOrbit.symp_alg
 #print axioms CFT.NeckOrbit.symp_forms
+#print axioms CFT.NeckOrbit.csq
+#print axioms CFT.NeckOrbit.wm_norm
+#print axioms CFT.NeckOrbit.wm_inj
+#print axioms CFT.NeckOrbit.wm_surj
+#print axioms CFT.NeckOrbit.wm_form
+#print axioms CFT.NeckOrbit.orb_wm
+#print axioms CFT.NeckOrbit.wm_cont
+#print axioms CFT.NeckOrbit.wm_bound
+#print axioms CFT.NeckOrbit.wm_proper
+#print axioms CFT.NeckOrbit.orbit_plane
+#print axioms CFT.NeckOrbit.symp_plane
+#print axioms CFT.NeckOrbit.symp_nondeg
 #print axioms CFT.TwoN.Osc.poly_gauss_integrable
 #print axioms CFT.TwoN.Osc.conj_eval
 #print axioms CFT.TwoN.Osc.gauss_sq
