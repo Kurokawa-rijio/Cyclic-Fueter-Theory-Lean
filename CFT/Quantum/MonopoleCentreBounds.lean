@@ -71,8 +71,11 @@ theorem alg_W2 (hr : r ≠ 0) (hn : pn (r ^ 2) M ≠ 0) :
       = -(2 * U) - r ^ 2 * (F0 al U H + r ^ 2 * F1 al (r ^ 2) U H M w) := by
   rw [F_split al (r ^ 2) U H M w hn]
   unfold enW2
-  rw [alg_N al U H M w z hr, alg_S al U H w z hr, div_eq_iff hn, sub_mul, mul_assoc (r ^ 2),
-    div_mul_cancel₀ _ hn, e_split]
+  rw [alg_N al U H M w z hr, alg_S al U H w z hr, div_eq_iff hn]
+  have e : (-(2 * U) - r ^ 2 * (Fn al (r ^ 2) U H M (r ^ 2 * w) / pn (r ^ 2) M)) * pn (r ^ 2) M
+      = -(2 * U) * pn (r ^ 2) M - r ^ 2 * Fn al (r ^ 2) U H M (r ^ 2 * w) := by
+    field_simp; ring
+  rw [e, e_split]
   unfold Fn En pn; field_simp; ring
 
 set_option maxHeartbeats 1000000 in
@@ -120,7 +123,9 @@ theorem h1_of (hs : 0 < s) : h1 √s = uH h s + √s ^ 2 * uz h h1 s := by
 
 theorem n_of (hs : 0 < s) : nn m √s = pn (√s ^ 2) (uM m s) := by
   have h1 := (sqrt_pos.mpr hs).ne'
-  unfold nn pn uM; field_simp; ring
+  unfold nn pn uM
+  generalize √s = r at *
+  field_simp; ring
 
 theorem d_sq (hs : 0 < s) : HasDerivAt (fun t : ℝ => √t) (1 / (2 * √s)) s := hasDerivAt_sqrt hs.ne'
 
@@ -152,7 +157,7 @@ theorem raw_dH (hs : 0 < s) : HasDerivAt (uH h) (uz h h1 s / 2) s := by
   convert a using 1
   unfold uz uH
   nth_rewrite 3 [← e]
-  field_simp; ring
+  field_simp; left; ring
 
 /-- s での E -/
 theorem raw_E (hs : 0 < s) : enE √s (nn m √s) (W √s) (W1 √s) (h √s) (h1 √s)
@@ -171,6 +176,7 @@ theorem raw_eM : Sol 3 (fun s => al * e0 (uU W s) (uH h s)
   have dm : HasDerivAt m (al * enE √s (nn m √s) (W √s) (W1 √s) (h √s) (h1 √s)) √s := R.mass _ hr
   have a := (comp_sq hs dm).div ((d_sq hs).pow 3) (pow_ne_zero 3 hr')
   convert a using 1
+  beta_reduce
   rw [raw_E R hs]
   unfold uM
   generalize e0 (uU W s) (uH h s) = x0
@@ -194,6 +200,7 @@ theorem raw_ew : Sol 5 (fun s => F0 al (uU W s) (uH h s)
   rw [← n_of hs, ← W_of hs, ← W1_of hs, ← h_of hs, ← h1_of hs] at b
   have c := W1_of (W := W) (W1 := W1) hs
   convert a using 1
+  beta_reduce
   rw [b, c, e]
   generalize F0 al (uU W s) (uH h s) = x0
   generalize F1 al s (uU W s) (uH h s) (uM m s) (uw W W1 s) = x1
@@ -215,6 +222,7 @@ theorem raw_ez : Sol 5 (fun s => G0 al (uU W s) (uH h s) (uM m s)
   rw [← n_of hs, ← W_of hs, ← W1_of hs, ← h_of hs, ← h1_of hs] at b
   have c := h1_of (h := h) (h1 := h1) hs
   convert a using 1
+  beta_reduce
   rw [b, c, e]
   generalize G0 al (uU W s) (uH h s) (uM m s) = x0
   generalize G1 al s (uU W s) (uH h s) (uM m s) (uz h h1 s) = x1
@@ -281,7 +289,9 @@ theorem bdd_lim {f g : ℝ → ℝ} (hd : ∀ s, 0 < s → HasDerivAt f (g s / 2
   have lφ : Tendsto φ (𝓝[>] 0) (𝓝 0) := by
     have h := (continuousAt_rpow_const 0 (1 / 4 : ℝ) (Or.inr (by norm_num))).tendsto
     rw [zero_rpow (by norm_num)] at h
-    simpa using (h.mono_left (nhdsWithin_le_nhds (s := Ioi 0))).const_mul (2 * K)
+    have h2 := (h.mono_left (nhdsWithin_le_nhds (s := Ioi 0))).const_mul (2 * K)
+    rw [mul_zero] at h2
+    exact h2
   refine ⟨_, (lim.sub lφ).congr fun s => ?_⟩
   ring
 

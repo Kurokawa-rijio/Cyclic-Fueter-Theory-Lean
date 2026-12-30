@@ -355,6 +355,7 @@ import CFT.Quantum.CDClosureSummary
 import CFT.Quantum.CDSectorPotential
 import CFT.Quantum.CanonicalAction
 import CFT.Quantum.CanonicalFormalism
+import CFT.Quantum.CanonicalModes
 import CFT.Quantum.CapArealRadiusExpansionAssembly
 import CFT.Quantum.CapDiracPartnerAssembly
 import CFT.Quantum.CapGegenbauer
@@ -820,6 +821,7 @@ import CFT.Quantum.QG8YMEnergy
 import CFT.Quantum.QG9TensorMixing
 import CFT.Quantum.QuantizationPhaseU2
 import CFT.Quantum.QuantizationUnitsStage2
+import CFT.Quantum.QuantumPotential
 import CFT.Quantum.QuantumSphericalWDW
 import CFT.Quantum.QuantumStressBackreaction
 import CFT.Quantum.QuantumStressBackreactionAssembly
@@ -936,6 +938,7 @@ import CFT.Quantum.TwistZeroModesGlobal
 import CFT.Quantum.TwoBetaIdentity
 import CFT.Quantum.TwoQuantumNumbers
 import CFT.Quantum.TwoQuantumNumbersFull
+import CFT.Quantum.TwoSided
 import CFT.Quantum.UniformActionWdw
 import CFT.Quantum.UniformEinsteinYangMills
 import CFT.Quantum.UniformFactorization
