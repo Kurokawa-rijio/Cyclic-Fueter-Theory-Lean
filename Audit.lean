@@ -530,7 +530,10 @@ import CFT.Quantum.HjWkbSigmaExistence
 import CFT.Quantum.HomogeneousWave
 import CFT.Quantum.HopfDegree
 import CFT.Quantum.HopfDegreeAlgebra
+import CFT.Quantum.HopfDegreeIntegral
+import CFT.Quantum.HopfHedgehog
 import CFT.Quantum.HopfLift
+import CFT.Quantum.HopfSmoothLift
 import CFT.Quantum.HopfSquareNull
 import CFT.Quantum.IdempotentRankTrace
 import CFT.Quantum.InitialPacket
@@ -9556,6 +9559,39 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.HopfDeg.gq_end
 #print axioms CFT.HopfDeg.gen_isSq
 #print axioms CFT.HopfDeg.gen_deg
+#print axioms CFT.HopfDeg.triple_eq
+#print axioms CFT.HopfDeg.inner_eq
+#print axioms CFT.HopfDeg.conj_re
+#print axioms CFT.HopfDeg.pointwise
+#print axioms CFT.HopfDeg.comm_velocity
+#print axioms CFT.HopfDeg.hasDerivAt_em
+#print axioms CFT.HopfDeg.integral_congr_open
+#print axioms CFT.HopfDeg.curl_eq
+#print axioms CFT.HopfDeg.deriv_edge
+#print axioms CFT.HopfDeg.degree_integral
+#print axioms CFT.HopfDeg.inv_eq_star
+#print axioms CFT.HopfDeg.genS_comp
+#print axioms CFT.HopfDeg.gen_eq
+#print axioms CFT.HopfDeg.genS_sphere
+#print axioms CFT.HopfDeg.genS_contDiff
+#print axioms CFT.HopfDeg.angle_inj
+#print axioms CFT.HopfDeg.pi_mem
+#print axioms CFT.HopfDeg.genS_inj
+#print axioms CFT.HopfDeg.genS_ne
+#print axioms CFT.HopfDeg.exists_angle01
+#print axioms CFT.HopfDeg.genS_surj
+#print axioms CFT.HopfDeg.gen_bij
+#print axioms CFT.HopfDeg.hedgehog_deg
+#print axioms CFT.HopfDeg.gen_integral
+#print axioms CFT.HopfDeg.hopf_surj
+#print axioms CFT.HopfDeg.hopf_fiber
+#print axioms CFT.HopfDeg.deriv_anti
+#print axioms CFT.HopfDeg.cov_const
+#print axioms CFT.HopfDeg.comm_eq
+#print axioms CFT.HopfDeg.curv_eq
+#print axioms CFT.HopfDeg.flux_eq
+#print axioms CFT.HopfDeg.degLoop_integral
+#print axioms CFT.HopfDeg.degLoop_flux
 #print axioms CFT.HopfDeg.IsS2.norm
 #print axioms CFT.HopfDeg.sphere_iff
 #print axioms CFT.HopfDeg.one_sub_ne
@@ -9565,6 +9601,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.HopfDeg.continuousOn_rot
 #print axioms CFT.HopfDeg.frac_mem
 #print axioms CFT.HopfDeg.exists_lift
+#print axioms CFT.HopfDeg.contDiffOn_rot
+#print axioms CFT.HopfDeg.exists_smooth_lift
 #print axioms CFT.HopfDeg.exists_approx
 #print axioms CFT.HopfDeg.null_rel
 #print axioms CFT.Quantum.IdempotentRankTrace.finrank_range_eq_trace_of_idempotent

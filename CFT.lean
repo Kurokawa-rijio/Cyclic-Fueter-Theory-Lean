@@ -527,7 +527,10 @@ import CFT.Quantum.HjWkbSigmaExistence
 import CFT.Quantum.HomogeneousWave
 import CFT.Quantum.HopfDegree
 import CFT.Quantum.HopfDegreeAlgebra
+import CFT.Quantum.HopfDegreeIntegral
+import CFT.Quantum.HopfHedgehog
 import CFT.Quantum.HopfLift
+import CFT.Quantum.HopfSmoothLift
 import CFT.Quantum.HopfSquareNull
 import CFT.Quantum.IdempotentRankTrace
 import CFT.Quantum.InitialPacket

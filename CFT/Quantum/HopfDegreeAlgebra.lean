@@ -7,7 +7,7 @@
     * gen:g = q i q⁻¹、q = (cos πx − sin πx (i cos πy + j sin πy)) e^{iπx cos πy}(0 ≤ x, y ≤ 1)は次数 1
       (正方形の外へは [0,1] への射影で延ばす。値は i)
 
-  次数は `Deg` の意味。積分 (1/4π)∫ との一致は後の段(HopfDegreeIntegral.lean)。
+  次数は `Deg` の意味。積分 (1/4π)∫ との一致(C² 級のとき)は HopfDegreeIntegral.lean。
 -/
 import CFT.Quantum.HopfDegree
 
