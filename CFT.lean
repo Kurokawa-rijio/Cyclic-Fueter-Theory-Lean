@@ -15,7 +15,6 @@ import CFT.Cartan.FirstStageSolution
 import CFT.Cartan.MovingFrame
 import CFT.Cartan.RankLowerSemicontinuity
 import CFT.Cartan.SecondStageBochnerSign
-import CFT.Cartan.SecondStageChainRule
 import CFT.Cartan.SecondStageCompatibility
 import CFT.Cartan.SecondStageConditions
 import CFT.Cartan.SecondStageDensity

@@ -243,3 +243,4 @@ theorem C12_li_nonempty : hyp% C12_li :=
   ⟨ℚ, inferInstance, inferInstance, inferInstance, xstar, xstar_spec.1, eliminant_star.1, eliminant_star.2, trivial⟩
 
 end CFT.Cartan.Jet
+
