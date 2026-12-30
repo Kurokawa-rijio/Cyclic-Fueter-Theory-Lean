@@ -588,6 +588,7 @@ import CFT.Quantum.MonopoleDiracBase
 import CFT.Quantum.MonopoleDiracGauge
 import CFT.Quantum.MonopoleDiracOperator
 import CFT.Quantum.MonopoleModeAnalysis
+import CFT.Quantum.MonopoleProfile
 import CFT.Quantum.MonopoleZeroModeComplete
 import CFT.Quantum.MonopoleZeroModeHeadline
 import CFT.Quantum.MonopoleZeroModePoles
@@ -10200,6 +10201,34 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.MonopoleDirac.trig_independent
 #print axioms CFT.MonopoleDirac.mode_expansion
 #print axioms CFT.MonopoleDirac.strip_integrable
+#print axioms CFT.PsMonopole.coE_pos
+#print axioms CFT.PsMonopole.coE_radius
+#print axioms CFT.PsMonopole.serE_ball
+#print axioms CFT.PsMonopole.serE_hasSum
+#print axioms CFT.PsMonopole.serE_contDiff
+#print axioms CFT.PsMonopole.serE_zero
+#print axioms CFT.PsMonopole.serE_shift
+#print axioms CFT.PsMonopole.serE_ge
+#print axioms CFT.PsMonopole.sinh_eq
+#print axioms CFT.PsMonopole.T_ge
+#print axioms CFT.PsMonopole.T_pos
+#print axioms CFT.PsMonopole.T_sq_ne
+#print axioms CFT.PsMonopole.T_hasDerivAt
+#print axioms CFT.PsMonopole.T_deriv_contDiff
+#print axioms CFT.PsMonopole.psW_contDiff
+#print axioms CFT.PsMonopole.psh_contDiff
+#print axioms CFT.PsMonopole.sinh_ne
+#print axioms CFT.PsMonopole.psW_eq
+#print axioms CFT.PsMonopole.T_comp
+#print axioms CFT.PsMonopole.T_deriv_eq
+#print axioms CFT.PsMonopole.psh_eq
+#print axioms CFT.PsMonopole.ps_centre
+#print axioms CFT.PsMonopole.psW_deriv
+#print axioms CFT.PsMonopole.psh_deriv
+#print axioms CFT.PsMonopole.psh_hasDerivAt
+#print axioms CFT.PsMonopole.ps_bounds
+#print axioms CFT.PsMonopole.psW_tendsto
+#print axioms CFT.PsMonopole.psh_tendsto
 #print axioms CFT.MonopoleDirac.fin_two_cases
 #print axioms CFT.MonopoleDirac.sgn_zero
 #print axioms CFT.MonopoleDirac.sgn_one
