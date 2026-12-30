@@ -191,8 +191,8 @@ theorem quantum_rigid {m q h x0 x1 : ℝ} (h01 : x0 ≤ x1) {Ψ : Fld → ℂ} (
     have a2 : HasDerivAt (fun e : ℝ => Sm m q x0 x1 (fun k x => c e0 k x + e * δ k x))
         (∫ x in x0..x1, ∑ k, gS m q (c e0) k x * δ k x) (e0 - e0) := by
       rw [sub_self]; exact (sm_grad h01 D).var δ hδ
-    have b1 := a1.scomp e0 s0
-    have b2 := a2.scomp e0 s0
+    have b1 := HasDerivAt.scomp (h := fun e : ℝ => e - e0) e0 a1 s0
+    have b2 := HasDerivAt.scomp (h := fun e : ℝ => e - e0) e0 a2 s0
     have f1 : (fun e : ℝ => Ψ (fun k x => c e0 k x + e * δ k x)) ∘ (fun e : ℝ => e - e0) = fun e => Ψ (c e) :=
       funext fun e => congrArg Ψ (sh e0 e)
     have f2 : (fun e : ℝ => Sm m q x0 x1 (fun k x => c e0 k x + e * δ k x)) ∘ (fun e : ℝ => e - e0)
