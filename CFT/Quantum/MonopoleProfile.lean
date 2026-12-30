@@ -207,8 +207,8 @@ theorem psh_deriv_zero : HasDerivAt psh (1 / 3) 0 := by
     refine (hc.tendsto.mono_left nhdsWithin_le_nhds).congr' ?_
     filter_upwards [self_mem_nhdsWithin] with y hy
     have hy' : y ≠ 0 := hy
-    rw [slope_def_field, ps_centre.2, psh, sub_zero, sub_zero]
-    field_simp; ring
+    rw [slope_def_field, ps_centre.2, psh, sub_zero, sub_zero, eq_div_iff hy']
+    ring
   convert h1 using 1
   have e1 : coE 1 0 = 1 := by simp [coE]
   have e3 : coE 3 0 = 1 / 6 := by simp [coE, Nat.factorial]
