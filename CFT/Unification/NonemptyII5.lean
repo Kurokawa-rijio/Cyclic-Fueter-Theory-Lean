@@ -309,3 +309,4 @@ theorem x0_second : FirstStage (fw w0) (lw w0) ∧ ∃ s, SecondStage (pt x0 f0)
   ⟨(c2_iff H0.u01 H0.u02 H0.u12).1 H0, (exhaust_iff x0_dist f0 E0).2 x0_Sys⟩
 
 end CFT.NonemptyII5
+
