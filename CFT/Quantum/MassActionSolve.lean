@@ -149,9 +149,26 @@ theorem classical_iff {l W x0 x1 : ℝ} {z : Fld} (hz : ∀ k, C3 (z k)) (hW : z
       rw [show deriv (fun s => wF m q z s / z 0 s) x = _ from d3]
       exact jetK h0.ne' w0.ne' w2
 
+/-- 質量 m は一つに決まる：同じ点で同じ P_Λ を与える m は等しい -/
+theorem mass_unique {m m' q : ℝ} {z : Fld} {x : ℝ} (h0 : 0 < z 0 x) (h1 : 0 < z 1 x)
+    (p : 0 < Pj m q (z 0 x) (z 1 x) (deriv (z 1) x)) (p' : 0 < Pj m' q (z 0 x) (z 1 x) (deriv (z 1) x))
+    (h : gL m q z x = gL m' q z x) : m = m' := by
+  have e : wF m q z x = wF m' q z x := by
+    unfold gL at h
+    exact (div_left_inj' h0.ne').1 h
+  have e2 : Pj m q (z 0 x) (z 1 x) (deriv (z 1) x) = Pj m' q (z 0 x) (z 1 x) (deriv (z 1) x) := by
+    have := congrArg (fun t => t ^ 2) e
+    simpa only [wF, Real.sq_sqrt p.le, Real.sq_sqrt p'.le] using this
+  have e3 : (2 * z 0 x ^ 2 * z 1 x) * (m - m') = 0 := by
+    unfold Pj kj at e2
+    linear_combination e2
+  have := (mul_eq_zero.1 e3).resolve_left (by positivity)
+  linarith
+
 /-! ### 量子：一階の形の方程式 -/
 
-/-- 一階の形の方程式（定義）：定義域の各点とすべての変分で dΨ = (i/ħ)(∫Σ(δS_m/δq)δq dx)Ψ -/
+/-- 一階の形の方程式（定義）：定義域の各点とすべての変分で dΨ = (i/ħ)(∫Σ(δS_m/δq)δq dx)Ψ。
+    変分は 6 成分すべてにとるので、Ψ が W と運動量の内部での変化によらないことも含む -/
 def FirstOrder (m q h x0 x1 : ℝ) (Ψ : Fld → ℂ) : Prop :=
   ∀ z, Dom m q x0 x1 z → ∀ δ, IsTest x0 x1 δ →
     HasDerivAt (fun e : ℝ => Ψ (fun k x => z k x + e * δ k x))

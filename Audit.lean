@@ -9889,6 +9889,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.MassAct.mass_line
 #print axioms CFT.MassAct.HK_const
 #print axioms CFT.MassAct.classical_iff
+#print axioms CFT.MassAct.mass_unique
 #print axioms CFT.MassAct.quantum_solution
 #print axioms CFT.MassAct.line_ratio
 #print axioms CFT.MassAct.quantum_rigid
@@ -20337,6 +20338,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.MassActExamples.hz_deriv
 #print axioms CFT.MassActExamples.hz_dom
 #print axioms CFT.MassActExamples.crosses_horizon
+#print axioms CFT.MassActExamples.fz_deriv
+#print axioms CFT.MassActExamples.flat_example
 #print axioms CFT.NonemptyNew.nv_SchwEigen_psi_eq
 #print axioms CFT.NonemptyNew.nv_SchwEigen_psi_asymptotic
 #print axioms CFT.NonemptyNew.nv_SchwEigen_gamma_sq

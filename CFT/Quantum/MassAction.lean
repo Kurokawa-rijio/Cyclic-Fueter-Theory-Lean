@@ -3,15 +3,21 @@
 
   q² = ℓ²(1 − W²)²（ここでは実数 q₂ と書く）、y = r r′、k = r² − 2mr + q₂、w = √(y² − Λ²k) とおき、
     S_m[Λ, r] = ∫ { w − y log((y + w)/Λ) } dx。
-  F_m = 1 − 2m/r + q₂/r² を使う形 r√(r′² − F_mΛ²) − r r′ log((r′ + √(r′² − F_mΛ²))/(Λ√F_m)) との差は、
-  r だけの関数の全微分。この形には 1/F_m も log F_m もないので、F_m = 0 の点を含む区間でも使える。
+  F_m > 0 の所では、F_m = 1 − 2m/r + q₂/r² を使う形 r√(r′² − F_mΛ²) − r r′ log((r′ + √(r′² − F_mΛ²))/(Λ√F_m)) との差は
+  ½ r r′ log k で、r だけの関数の全微分（この一致は Lean では示していない）。この形には 1/F_m も log F_m もないので、
+  下の範囲に入る限り（たとえば r′ > 0）、F_m = 0 の点を含む区間でも使える。
   * `sm_grad`：実際の汎関数の微分（`IsGrad`）は δS_m/δΛ = w/Λ、δS_m/δr = (r(r r′)′ − r y Λ′/Λ − Λ²(r − m))/w。
-  * `classical_iff`：W が定数、P_W = 0、P_Λ > 0、y + ΛP_Λ > 0 のとき、区間の内部で
-    H = H_x = 0 ⇔ ある m で P_Λ = δS_m/δΛ、P_r = δS_m/δr。
-  * `quantum_solution`・`quantum_rigid`：一階の形の方程式 −iħδΨ/δ(Λ, r) = (δS_m/δ(Λ, r))Ψ の解は e^{iS_m/ħ} で、
-    定義域の中の線分で結べる二つの場の間では、値の比が決まる（定数倍を除いて一つ）。
-  範囲：Λ, r > 0、w² > 0、y + w > 0 の場。首 r = ℓ（y = k = 0、w = 0）と極 r = 0 は含まない。区間の端は動かさない。
-  W の量子の揺れは入れていない。二階の拘束そのものの量子化（同じ点での二回の汎関数微分）は扱わない。
+  * `classical_iff`・`mass_unique`：W が定数、P_W = 0、P_Λ > 0、y + ΛP_Λ > 0 のとき、区間の内部で
+    H = H_x = 0 ⇔ ある m で P_Λ = δS_m/δΛ、P_r = δS_m/δr。区間が空でなければ m は一つに決まる。
+  * `quantum_solution`・`quantum_rigid`：一階の形の方程式 −iħδΨ/δ(Λ, r) = (δS_m/δ(Λ, r))Ψ を e^{iS_m/ħ} がみたす。
+    差が滑らかで台が区間の内部にあり、定義域の中の線分で結べる二つの場の間では、解の値の比が決まる。
+    端の近くの場だけによる因子は決まらない。定義域の連結性は示していない。
+  範囲：Λ, r > 0、w² > 0、y + w > 0 の場。k ≥ 0 の所では r′ > 0 に限られる。P_Λ < 0 の枝（−S_m にあたる）、
+  P_Λ = 0 の時間対称な切り口、首 r = ℓ（y = k = 0、w = 0）、帽子（W が定数でなく P_Λ = 0）、極 r = 0 は含まない。
+  y + ΛP_Λ > 0 は、S_m が定義できる範囲に合わせた仮定。
+  一階の形は、枝と m を一つ選び、古典で解いた P = δS_m/δq を演算子に置き換えた式で、二階の拘束 H を量子化した式とは別のもの
+  （同じ点での二回の汎関数微分は扱わない）。異なる m の重ね合わせも含まない。
+  W の量子の揺れは入れていない。W の運動方程式と合うのは W = 0, ±1 のときだけで、ほかの定数 W では拘束の式としてだけ成り立つ。
 -/
 import CFT.Quantum.ConstraintAlgebra
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
@@ -21,7 +27,7 @@ import Mathlib.Analysis.Calculus.MeanValue
 
 set_option maxHeartbeats 1000000
 
-namespace CFT.MassAct -- 再++
+namespace CFT.MassAct
 
 open Set Filter Topology MeasureTheory CFT.Canon CFT.XV12CanonicalMass
 open scoped ContDiff
