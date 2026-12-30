@@ -7,8 +7,10 @@
     (∂_ρ + α∂_X)U + (ħ/4π)(2∂_ρ∂_X − ∂_φ²)U = 2U、  α = (c − 24)ħ/(24π)
   を、すべての ρ, φ と X > 0 で厳密にみたし（`quantum_weight`）、ħ → 0 で、もとの U に戻る（`classical_limit`）。φ = √2ℓW。
 
-  範囲：U の 1 次（重みの式）だけ。解は一通りではなく、積分路の選び方（上にずらすか下にずらすか）で実部は変わらないが、
-  ほかの解（たとえば u = 1 のまわりを回る積分を足したもの）を除く条件は、ここにはない。X > 0 だけを扱う。
+  u = 1 は指数の極（被積分関数の真性特異点）である。積分路を上にずらしても下にずらしても実部は同じ（複素共役による。Lean では示していない）。
+
+  範囲：U の 1 次（重みの式）だけ。解は一意ではない。ħ × 同じ式の解を足せるので、ħ の 1 次の項もこの二つの条件だけでは決まらない。
+  X > 0 だけを扱う。被積分関数の各成分とモードの代数の関係は `ContourComponent` にある。
 -/
 import CFT.Quantum.EntropyPole
 import CFT.Quantum.FreeFieldForm
@@ -575,11 +577,31 @@ theorem classical_limit (c l ρ φ : ℝ) (hl : l ≠ 0) {X : ℝ} (hX : 0 < X) 
       positivity
   exact lv.comp hv
 
-/-- まとめ：物質が W だけ（c = 1）のとき、α = −23ħ/(24π) で重みの式をみたし、ħ → 0 で古典の U に戻る U がある -/
-theorem quantum_potential_headline (l : ℝ) (hl : l ≠ 0) : ∃ U : ℝ → ℝ → ℝ → ℝ → ℝ,
-    (∀ hb ρ X φ, 0 < X → EntropyPole.WeightEq (-(23 * hb / (24 * Real.pi))) hb (U hb) ρ X φ) ∧
-    ∀ ρ X W, 0 < X → Tendsto (fun hb => U hb ρ X (√2 * l * W)) (𝓝[>] 0) (𝓝 (FreeField.Upot l ρ X W)) := by
-  refine ⟨fun hb => Uq 1 hb l, fun hb ρ X φ hX => ?_, fun ρ X W hX => ?_⟩
+/-- 式に現れる微分は、すべて本当の微分である（X > 0） -/
+theorem quantum_differentiable (c hb l ρ φ : ℝ) {X : ℝ} (hX : 0 < X) :
+    DifferentiableAt ℝ (fun s => Uq c hb l s X φ) ρ ∧ DifferentiableAt ℝ (fun s => Uq c hb l ρ s φ) X ∧
+    DifferentiableAt ℝ (fun s => Uq c hb l ρ X s) φ ∧
+    DifferentiableAt ℝ (fun y => deriv (fun s => Uq c hb l s y φ) ρ) X ∧
+    DifferentiableAt ℝ (fun p => deriv (fun s => Uq c hb l ρ X s) p) φ := by
+  have e1 : (fun y => deriv (fun s => Uq c hb l s y φ) ρ) =ᶠ[𝓝 X] fun y => Ur c (hb / (2 * Real.pi)) l ρ y φ :=
+    (eventually_gt_nhds hX).mono fun y hy => (Uv_rho c _ l ρ φ hy).deriv
+  have e2 : (fun p => deriv (fun s => Uq c hb l ρ X s) p) = _ := funext fun p => (Uv_phi c (hb / (2 * Real.pi)) l ρ X p).deriv
+  refine ⟨(Uv_rho c _ l ρ φ hX).differentiableAt, (Uv_X c _ l ρ φ hX).differentiableAt,
+    (Uv_phi c _ l ρ X φ).differentiableAt, ?_, ?_⟩
+  · exact e1.differentiableAt_iff.mpr (Ur_X c _ l ρ φ hX).differentiableAt
+  · rw [e2]
+    exact (Uv_phi2 c _ l ρ X φ).differentiableAt
+
+/-- まとめ：物質が W だけ（c = 1）のとき、`Uq` は α = −23ħ/(24π) の重みの式をみたし、式の微分はすべて存在し、
+    ħ → 0 で古典の U に戻る。解は一意ではない（ħ × 同じ式の解を足せるので、ħ の 1 次の項もこれだけでは決まらない） -/
+theorem quantum_potential_headline (l : ℝ) (hl : l ≠ 0) :
+    (∀ hb ρ X φ, 0 < X → EntropyPole.WeightEq (-(23 * hb / (24 * Real.pi))) hb (Uq 1 hb l) ρ X φ ∧
+      DifferentiableAt ℝ (fun s => Uq 1 hb l s X φ) ρ ∧ DifferentiableAt ℝ (fun s => Uq 1 hb l ρ s φ) X ∧
+      DifferentiableAt ℝ (fun s => Uq 1 hb l ρ X s) φ ∧
+      DifferentiableAt ℝ (fun y => deriv (fun s => Uq 1 hb l s y φ) ρ) X ∧
+      DifferentiableAt ℝ (fun p => deriv (fun s => Uq 1 hb l ρ X s) p) φ) ∧
+    ∀ ρ X W, 0 < X → Tendsto (fun hb => Uq 1 hb l ρ X (√2 * l * W)) (𝓝[>] 0) (𝓝 (FreeField.Upot l ρ X W)) := by
+  refine ⟨fun hb ρ X φ hX => ⟨?_, quantum_differentiable 1 hb l ρ φ hX⟩, fun ρ X W hX => ?_⟩
   · have := quantum_weight 1 hb l ρ φ hX
     rwa [show (1 - 24) * hb / (24 * Real.pi) = -(23 * hb / (24 * Real.pi)) by ring] at this
   · have := classical_limit 1 l ρ (√2 * l * W) hl hX

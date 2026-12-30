@@ -10,8 +10,9 @@
     その係数の 2π 倍は ħ(jk + ½ww) + ħn(p j + q k)、p = iπλ/ħ、q = −iπαμ/ħ（`mode_quad`・`mode_lin`）。
   * [P_i(n), U_s] = −iħe_i U_{s+n}、[d_i(n), U_s] = 0 なら、j, k, w との交換関係の係数は
     A = −iħe_1/(2πλ)、B = iħe_0/(2πμ)、D = −iħe_2/(2√2πν)（`charge_j` など）。
-  これで `GravityCentral` と `VertexWeight` に入れた値は、すべて正準交換関係から出る。
-  範囲：Fourier 係数の間の代数。関数空間での収束は扱わない。
+  `GravityCentral` と `VertexWeight` に入れた値は、正準交換関係 `Can` と、U との交換関係 `CU`（仮定）から出る。
+  範囲：Fourier 係数の間の代数。場から係数への移しかえ（超関数）と、`CU` を `Can` から導くこと、項を足しあわせて T_n を組み立てること
+  （順序と L_0 の定数を含む）は示していない。周期的な場では d_i(0) = 0 だが、`Can` では要求していない。
 -/
 import CFT.Quantum.GravityCentral
 

@@ -404,6 +404,7 @@ import CFT.Quantum.ConstantAreaData
 import CFT.Quantum.ConstraintAlgebra
 import CFT.Quantum.ConstraintJets
 import CFT.Quantum.ConstraintUniqueness
+import CFT.Quantum.ContourComponent
 import CFT.Quantum.CoupledTensorModes
 import CFT.Quantum.CylinderDiracReduction
 import CFT.Quantum.CylinderNoStatic
@@ -7487,6 +7488,9 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Residual.capDom_sub
 #print axioms CFT.Residual.cap_solves
 #print axioms CFT.Residual.constraints_not_enough
+#print axioms CFT.ContC.wt_value_c
+#print axioms CFT.ContC.component_wt
+#print axioms CFT.ContC.component_closes
 #print axioms CFT.Coupled.J1_fl
 #print axioms CFT.Coupled.J1_fsq
 #print axioms CFT.Coupled.J1_tm
@@ -13521,6 +13525,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.QPot.J00_zero
 #print axioms CFT.QPot.classical_value
 #print axioms CFT.QPot.classical_limit
+#print axioms CFT.QPot.quantum_differentiable
 #print axioms CFT.QPot.quantum_potential_headline
 #print axioms CFT.QS.qs_kuchar_Lambda
 #print axioms CFT.QS.qs_kuchar_cross

@@ -401,6 +401,7 @@ import CFT.Quantum.ConstantAreaData
 import CFT.Quantum.ConstraintAlgebra
 import CFT.Quantum.ConstraintJets
 import CFT.Quantum.ConstraintUniqueness
+import CFT.Quantum.ContourComponent
 import CFT.Quantum.CoupledTensorModes
 import CFT.Quantum.CylinderDiracReduction
 import CFT.Quantum.CylinderNoStatic

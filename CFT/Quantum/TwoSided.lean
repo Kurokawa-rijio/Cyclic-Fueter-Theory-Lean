@@ -13,7 +13,7 @@ import Mathlib.Algebra.MvPolynomial.Derivation
 
 set_option maxHeartbeats 1000000
 
-namespace CFT.TwoS
+namespace CFT.TwoS -- 再
 
 open CFT.Vir CFT.GravC CFT.VertW CFT.VertM Finset
 open scoped TensorProduct
