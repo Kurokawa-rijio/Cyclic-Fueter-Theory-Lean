@@ -380,6 +380,7 @@ import CFT.Quantum.CartesianCurvature
 import CFT.Quantum.CartesianGaugeHiggs
 import CFT.Quantum.CartesianRadialIdentities
 import CFT.Quantum.CartesianScalarAlgebra
+import CFT.Quantum.CartesianSolution
 import CFT.Quantum.CasimirAbel
 import CFT.Quantum.ClaimAssemblyXV5To9
 import CFT.Quantum.ClassicalOrbits
@@ -7339,6 +7340,18 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.MonopoleCartesian.ext0
 #print axioms CFT.MonopoleCartesian.coef_zero
 #print axioms CFT.MonopoleCartesian.Jet.all_zero
+#print axioms CFT.MonopoleCartesian.geo_of
+#print axioms CFT.MonopoleCartesian.fT_smul
+#print axioms CFT.MonopoleCartesian.dT_smul
+#print axioms CFT.MonopoleCartesian.tr_g
+#print axioms CFT.MonopoleCartesian.vol_S
+#print axioms CFT.MonopoleCartesian.cart_of_radial
+#print axioms CFT.MonopoleCartesian.hA_eq
+#print axioms CFT.MonopoleCartesian.hP_eq
+#print axioms CFT.MonopoleCartesian.gM_ij
+#print axioms CFT.MonopoleCartesian.gM_tt
+#print axioms CFT.MonopoleCartesian.cart_smooth
+#print axioms CFT.MonopoleCartesian.exists_cartesian
 #print axioms CFT.CasimirAbel.cube_choose
 #print axioms CFT.CasimirAbel.hasSum_cube
 #print axioms CFT.CasimirAbel.sum_cosh

@@ -54,7 +54,8 @@ local notation "J" => jt U U1 U2 H H1 H2 M M1 M2 S S1 S2
 
 variable {s : ℝ}
 
-theorem d_id (s : ℝ) : HasDerivWithinAt (fun t : ℝ => t) 1 (Ici 0) s := hasDerivWithinAt_id' s _
+theorem d_id (s : ℝ) : HasDerivWithinAt (fun t : ℝ => t) 1 (Ici 0) s :=
+  (hasDerivAt_id' s).hasDerivWithinAt
 
 theorem d_n (dM : D2 M M1 M2) (hs : 0 ≤ s) : HasDerivWithinAt (fun t => (J t).n t) ((J s).n1 s) (Ici 0) s :=
   ((((d_id s).const_mul 2).mul (dM.d0 s hs)).const_sub 1).congr_deriv (by simp only [Jet.n1, jt]; ring)
