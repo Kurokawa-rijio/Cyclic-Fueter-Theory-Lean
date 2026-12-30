@@ -210,7 +210,7 @@ theorem gain_of {k : ℕ}
   · subst h; rw [hg0, hf 0 le_rfl]; simp
   · rw [yp s h]
     have hs' := h.ne'
-    field_simp
+    field_simp; ring
 
 /-- f が C^k なら g も C^k -/
 theorem reg (k : ℕ) : ∀ (c : ℝ) (f g : ℝ → ℝ), 0 < c → ContDiffOn ℝ k f (Ici 0) → Sol c f g → Van c g →
