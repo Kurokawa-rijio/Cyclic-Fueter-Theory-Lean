@@ -6,17 +6,25 @@
   r' < 0 の所で F = r_l² > 0 とおき、Y = rF とすると、拘束は Y の一次の式になる:
     Y' = −(2ℓ²W'²/(r r')) Y + r'(1 − ℓ²(1 − W²)²/r²)
 
-  定理:
-    * constr_of_linear:Y = rF がこの式をみたせば、Λ = −r'/√F は拘束をみたす
-    * linY_hasDeriv、linY_continuous:Y' = aY + b の解の公式と、パラメータ λ と x についての連続性
-    * linY_contDiff:a、b が C^∞ なら Y も C^∞
-    * shoot:終点での値は λ について連続なので、値が符号を変えれば、目標の値をちょうどとる λ がある
+  ここで ℓ² = 4πG/g²(G = 1、g はゲージ結合)で、首の半径に等しい。
 
-  断り:つなぎ目の存在はまだ示していない(a、b の具体形と、符号が変わることは次の段)。時間発展は扱わない。
+  定理:
+    * constr_of_linear:Y = rF > 0 がこの式をみたせば、Λ = −r'/√F は拘束をみたす(この向きだけを示す)
+    * linY_hasDeriv、linY_continuous:Y' = aY + b の解の公式と、パラメータ p と x についての連続性
+    * linY_contDiff:p を止めて、a、b が x について C^∞ なら Y も x について C^∞
+    * linY_unique:区間の上で同じ式と同じ初期値をもつ関数は、そこで Y に等しい
+    * linY_of_b_zero、linY_pos_of_b_zero:b = 0 なら Y = e^{∫a}·y₁(幅 → 0 の極限で使う)
+    * shoot:終点での値は λ について連続なので、値が目標をまたげば、目標の値をちょうどとる λ がある
+      (途中で Y > 0 であることは含まない)
+
+  断り:つなぎ目の存在はまだ示していない(a、b の具体形と、値が目標をまたぐことは次の段)。
+  首の端では r' = 0 なので係数 a が発散し、この式だけでは首に届かない。首の近くは長さ l を変数にして
+  別に解く。時間発展は扱わない。
 -/
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.MeasureTheory.Integral.FundThmCalculus
 import Mathlib.Topology.Order.IntermediateValue
@@ -58,6 +66,7 @@ theorem constr_of_linear {l : ℝ} {r r1 W Y : ℝ → ℝ} {W1 : ℝ} {x : ℝ}
   have S2 : √(Y x / r x) ^ 2 = Y x / r x := Real.sq_sqrt F0.le
   unfold Constr
   rw [ep.deriv_eq, dS.deriv, hW.deriv, hrx.deriv]
+  beta_reduce
   have eY : Y x = r x * √(Y x / r x) ^ 2 := by rw [S2]; field_simp
   generalize √(Y x / r x) = s at *
   rw [eY]
@@ -68,42 +77,45 @@ theorem constr_of_linear {l : ℝ} {r r1 W Y : ℝ → ℝ} {W1 : ℝ} {x : ℝ}
 
 /-! ### 一次の式の解 -/
 
-variable (a b : ℝ → ℝ → ℝ) (t1 y1 : ℝ)
+variable {P : Type*} (a b : P → ℝ → ℝ) (t1 y1 : ℝ)
 
 /-- ∫ a -/
-noncomputable def linA (p t : ℝ) : ℝ := ∫ s in t1..t, a p s
+noncomputable def linA (p : P) (t : ℝ) : ℝ := ∫ s in t1..t, a p s
 
 /-- Y' = aY + b、Y(t₁) = y₁ の解(p はパラメータ) -/
-noncomputable def linY (p t : ℝ) : ℝ :=
+noncomputable def linY (p : P) (t : ℝ) : ℝ :=
   Real.exp (linA a t1 p t) * (y1 + ∫ s in t1..t, Real.exp (-linA a t1 p s) * b p s)
 
 variable {a b}
 
-theorem linA_continuous (ha : Continuous fun q : ℝ × ℝ => a q.1 q.2) :
-    Continuous fun q : ℝ × ℝ => linA a t1 q.1 q.2 := by
-  have h : Continuous (Function.uncurry fun (q : ℝ × ℝ) (s : ℝ) => a q.1 s) :=
+theorem linA_continuous [TopologicalSpace P] [FirstCountableTopology P] (ha : Continuous fun q : P × ℝ => a q.1 q.2) :
+    Continuous fun q : P × ℝ => linA a t1 q.1 q.2 := by
+  have h : Continuous (Function.uncurry fun (q : P × ℝ) (s : ℝ) => a q.1 s) :=
     ha.comp ((continuous_fst.comp continuous_fst).prod_mk continuous_snd)
   exact intervalIntegral.continuous_parametric_intervalIntegral_of_continuous h continuous_snd
 
-theorem linY_continuous (ha : Continuous fun q : ℝ × ℝ => a q.1 q.2) (hb : Continuous fun q : ℝ × ℝ => b q.1 q.2) :
-    Continuous fun q : ℝ × ℝ => linY a b t1 y1 q.1 q.2 := by
+theorem linY_continuous [TopologicalSpace P] [FirstCountableTopology P] (ha : Continuous fun q : P × ℝ => a q.1 q.2) (hb : Continuous fun q : P × ℝ => b q.1 q.2) :
+    Continuous fun q : P × ℝ => linY a b t1 y1 q.1 q.2 := by
   have hA := linA_continuous (a := a) t1 ha
-  have g : Continuous fun q : ℝ × ℝ => Real.exp (-linA a t1 q.1 q.2) * b q.1 q.2 :=
-    (Real.continuous_exp.comp hA.neg).mul hb
-  have h : Continuous (Function.uncurry fun (q : ℝ × ℝ) (s : ℝ) => Real.exp (-linA a t1 q.1 s) * b q.1 s) :=
-    g.comp ((continuous_fst.comp continuous_fst).prod_mk continuous_snd)
-  have hI : Continuous fun q : ℝ × ℝ => ∫ s in t1..q.2, Real.exp (-linA a t1 q.1 s) * b q.1 s :=
-    intervalIntegral.continuous_parametric_intervalIntegral_of_continuous
-      (f := fun (q : ℝ × ℝ) (s : ℝ) => Real.exp (-linA a t1 q.1 s) * b q.1 s) h continuous_snd
   unfold linY
+  generalize linA a t1 = A at hA ⊢
+  have g : Continuous fun q : P × ℝ => Real.exp (-A q.1 q.2) * b q.1 q.2 :=
+    (Real.continuous_exp.comp hA.neg).mul hb
+  have k : Continuous fun z : (P × ℝ) × ℝ => (z.1.1, z.2) :=
+    (continuous_fst.comp continuous_fst).prod_mk continuous_snd
+  obtain ⟨G, hG⟩ : ∃ G : P → ℝ → ℝ, ∀ p s, G p s = Real.exp (-A p s) * b p s := ⟨_, fun _ _ => rfl⟩
+  simp only [← hG] at g ⊢
+  have h : Continuous (Function.uncurry fun (q : P × ℝ) (s : ℝ) => G q.1 s) := g.comp k
+  have hI : Continuous fun q : P × ℝ => ∫ s in t1..q.2, G q.1 s :=
+    intervalIntegral.continuous_parametric_intervalIntegral_of_continuous h continuous_snd
   exact (Real.continuous_exp.comp hA).mul (continuous_const.add hI)
 
-theorem linY_start (p : ℝ) : linY a b t1 y1 p t1 = y1 := by simp [linY, linA]
+theorem linY_start (p : P) : linY a b t1 y1 p t1 = y1 := by simp [linY, linA]
 
-theorem linA_hasDeriv {p : ℝ} (ha : Continuous (a p)) (t : ℝ) : HasDerivAt (linA a t1 p) (a p t) t :=
+theorem linA_hasDeriv {p : P} (ha : Continuous (a p)) (t : ℝ) : HasDerivAt (linA a t1 p) (a p t) t :=
   intervalIntegral.integral_hasDerivAt_right (ha.intervalIntegrable _ _) (ha.stronglyMeasurableAtFilter _ _) ha.continuousAt
 
-theorem linY_hasDeriv {p : ℝ} (ha : Continuous (a p)) (hb : Continuous (b p)) (t : ℝ) :
+theorem linY_hasDeriv {p : P} (ha : Continuous (a p)) (hb : Continuous (b p)) (t : ℝ) :
     HasDerivAt (linY a b t1 y1 p) (a p t * linY a b t1 y1 p t + b p t) t := by
   have hA := linA_hasDeriv t1 ha
   have cA : Continuous (linA a t1 p) := continuous_iff_continuousAt.mpr fun t => (hA t).continuousAt
@@ -115,7 +127,7 @@ theorem linY_hasDeriv {p : ℝ} (ha : Continuous (a p)) (hb : Continuous (b p)) 
   unfold linY
   linear_combination b p t * e
 
-theorem linY_contDiff {p : ℝ} (ha : ContDiff ℝ (⊤ : ℕ∞) (a p)) (hb : ContDiff ℝ (⊤ : ℕ∞) (b p)) :
+theorem linY_contDiff {p : P} (ha : ContDiff ℝ (⊤ : ℕ∞) (a p)) (hb : ContDiff ℝ (⊤ : ℕ∞) (b p)) :
     ContDiff ℝ (⊤ : ℕ∞) (linY a b t1 y1 p) := by
   have h := linY_hasDeriv (a := a) (b := b) t1 y1 (p := p) ha.continuous hb.continuous
   refine contDiff_infty.mpr fun n => ?_
@@ -129,8 +141,30 @@ theorem linY_contDiff {p : ℝ} (ha : ContDiff ℝ (⊤ : ℕ∞) (a p)) (hb : C
     rw [e]
     exact ((contDiff_infty.mp ha n).mul ih).add (contDiff_infty.mp hb n)
 
+/-- 区間 [c, d] の上で同じ式をみたし、t₁ で同じ値をとる関数は、そこで linY に等しい -/
+theorem linY_unique {p : P} (ha : Continuous (a p)) (hb : Continuous (b p)) {c d : ℝ} (h1 : t1 ∈ Icc c d)
+    {u : ℝ → ℝ} (hu : ∀ t ∈ Icc c d, HasDerivAt u (a p t * u t + b p t) t) (u1 : u t1 = y1) :
+    ∀ t ∈ Icc c d, u t = linY a b t1 y1 p t := by
+  have hv : ∀ t ∈ Icc c d, HasDerivAt (fun t => Real.exp (-linA a t1 p t) * (u t - linY a b t1 y1 p t)) 0 t := by
+    intro t ht
+    refine ((linA_hasDeriv t1 ha t).neg.exp.mul ((hu t ht).sub (linY_hasDeriv t1 y1 ha hb t))).congr_deriv ?_
+    ring
+  have k := constant_of_has_deriv_right_zero (fun t ht => (hv t ht).continuousAt.continuousWithinAt)
+    (fun t ht => (hv t (Ico_subset_Icc_self ht)).hasDerivWithinAt)
+  intro t ht
+  have e := (k t ht).trans (k t1 h1).symm
+  simp only [linY_start, u1, sub_self, mul_zero] at e
+  have := (mul_eq_zero.mp e).resolve_left (Real.exp_pos _).ne'
+  linarith
+
+theorem linY_of_b_zero {p : P} (hb : ∀ t, b p t = 0) (t : ℝ) :
+    linY a b t1 y1 p t = Real.exp (linA a t1 p t) * y1 := by simp [linY, hb]
+
+theorem linY_pos_of_b_zero {p : P} (hb : ∀ t, b p t = 0) (h : 0 < y1) (t : ℝ) : 0 < linY a b t1 y1 p t := by
+  rw [linY_of_b_zero t1 y1 hb]; exact mul_pos (Real.exp_pos _) h
+
 /-- 終点の値が目標をまたげば、ちょうど目標になるパラメータがある -/
-theorem shoot (ha : Continuous fun q : ℝ × ℝ => a q.1 q.2) (hb : Continuous fun q : ℝ × ℝ => b q.1 q.2)
+theorem shoot {a b : ℝ → ℝ → ℝ} (ha : Continuous fun q : ℝ × ℝ => a q.1 q.2) (hb : Continuous fun q : ℝ × ℝ => b q.1 q.2)
     {p0 p1 t2 y2 : ℝ} (hp : p0 ≤ p1) (h0 : linY a b t1 y1 p0 t2 ≤ y2) (h1 : y2 ≤ linY a b t1 y1 p1 t2) :
     ∃ p ∈ Icc p0 p1, linY a b t1 y1 p t2 = y2 := by
   have c : Continuous fun p => linY a b t1 y1 p t2 :=

@@ -555,6 +555,7 @@ import CFT.Quantum.HopfLift
 import CFT.Quantum.HopfSmoothLift
 import CFT.Quantum.HopfSquareNull
 import CFT.Quantum.IdempotentRankTrace
+import CFT.Quantum.ImaginaryCharge
 import CFT.Quantum.InfinitesimalCounterexample
 import CFT.Quantum.InitialPacket
 import CFT.Quantum.InvLocal
