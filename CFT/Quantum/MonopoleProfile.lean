@@ -41,7 +41,7 @@ theorem coE_radius (k : ℕ) : (FormalMultilinearSeries.ofScalars ℝ (coE k)).r
   refine FormalMultilinearSeries.ofScalars_radius_eq_top_of_tendsto ℝ _
     (Eventually.of_forall fun n => (coE_pos k n).ne') ?_
   refine squeeze_zero (fun n => by positivity) (fun n => ?_)
-    (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ))
+    tendsto_one_div_add_atTop_nhds_zero_nat
   have e : ((2 * (n + 1) + k)! : ℝ) = (2 * n + k + 2) * (2 * n + k + 1) * ((2 * n + k)! : ℝ) := by
     rw [show 2 * (n + 1) + k = (2 * n + k + 1) + 1 by ring, Nat.factorial_succ, Nat.factorial_succ]
     push_cast; ring
@@ -119,7 +119,7 @@ theorem T_ge {s : ℝ} (hs : 0 ≤ s) : 1 + s / 6 ≤ serE 1 s := by
   have h1 := serE_shift 1 s
   have h3 := serE_ge 3 hs
   have e1 : coE 1 0 = 1 := by simp [coE]
-  have e3 : coE 3 0 = 1 / 6 := by simp [coE, Nat.factorial]; norm_num
+  have e3 : coE 3 0 = 1 / 6 := by simp [coE, Nat.factorial]
   rw [e1] at h1
   rw [e3] at h3
   nlinarith
@@ -189,7 +189,7 @@ theorem psW_deriv (x : ℝ) : HasDerivAt psW (-(psW x * psh x)) x := by
   have h := T_sq_ne x
   have h1 := (T_comp x).inv h
   convert h1 using 1
-  rw [psW, psh]; field_simp; ring
+  rw [psW, psh]; ring
 
 /-- x² h' = 1 − W²(すべての x) -/
 theorem psh_deriv (x : ℝ) : x ^ 2 * deriv psh x = 1 - psW x ^ 2 := by
@@ -206,9 +206,11 @@ theorem psh_deriv (x : ℝ) : x ^ 2 * deriv psh x = 1 - psW x ^ 2 := by
       filter_upwards [isOpen_ne.mem_nhds hx] with y hy
       exact psh_eq hy
     rw [h3.deriv_eq, h1.deriv, psW_eq hx]
-    have h4 := Real.cosh_sq x
-    field_simp
-    linear_combination -x ^ 2 * h4
+    have h4 : Real.sinh x * Real.sinh x - Real.cosh x * Real.cosh x = -1 := by
+      have := Real.cosh_sq x
+      nlinarith
+    rw [h4, mul_add, mul_one_div_cancel (pow_ne_zero 2 hx), div_pow]
+    ring
 
 /-- x ≠ 0 での形 h' = (1 − W²)/x² -/
 theorem psh_hasDerivAt {x : ℝ} (hx : x ≠ 0) : HasDerivAt psh ((1 - psW x ^ 2) / x ^ 2) x := by

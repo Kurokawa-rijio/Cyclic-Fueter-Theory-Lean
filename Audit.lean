@@ -553,6 +553,7 @@ import CFT.Quantum.LorentzFrameDirac
 import CFT.Quantum.MagneticCanonicalWeights
 import CFT.Quantum.MagneticChargeThermo
 import CFT.Quantum.MagneticPhaseSelection
+import CFT.Quantum.MassAction
 import CFT.Quantum.MeasureCut
 import CFT.Quantum.MeasureLimit
 import CFT.Quantum.MeasureMain
@@ -9800,6 +9801,12 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PhaseSelection.flow_exists
 #print axioms CFT.PhaseSelection.flow_energy
 #print axioms CFT.PhaseSelection.ix33_headline
+#print axioms CFT.MassAct.eta_line
+#print axioms CFT.MassAct.sj_line
+#print axioms CFT.MassAct.wF_pos
+#print axioms CFT.MassAct.wF_cont
+#print axioms CFT.MassAct.gS_cont
+#print axioms CFT.MassAct.sm_grad
 #print axioms CFT.Semiclassical.cut
 #print axioms CFT.Semiclassical.cutF_cc
 #print axioms CFT.Semiclassical.cutF_NF
