@@ -1,7 +1,7 @@
 /-
   XV.13 の部品（B）：`VertexWeight` の仮定をみたす具体的な作用素。
 
-  空間は ℤ →₀ ℂ[x_{i,n}]（i = 0, 1, 2）。番号 0 の作用素は、ℤ の番号 t ごとの数 z + t·（電荷）をかける。
+  空間は ℤ →₀ ℂ[x_{i,n}]（i = 0, 1, 2）。番号 0 の作用素は、ℤ の番号 t ごとの数 t·（電荷）をかける。
   U_s は「x_{i,n} を x_{i,n} − c_i u^n に置きかえ、u^d の係数に E_{d−s} をかけて足し、t を 1 増やす」作用素で、
   E は exp(Σ_{n>0} y_n z^n/n) の係数である（頂点作用素の代数的な形）。任意の電荷 A, B, D で仮定をみたす（`vertex_model`）。
   範囲：片方の向きだけ。頂点作用素の作り方は、よく知られたものである。
@@ -282,6 +282,9 @@ theorem mo_comm (a b c d : Fin 3) (z z' : ℂ) (m n : ℤ) : mo a b z m * mo c d
   by_cases hm : m = 0
   · subst hm
     simp
+    split_ifs
+    · exact smul_comm _ _ _
+    · rfl
   · by_cases hn : n = 0
     · subst hn
       simp [hm]

@@ -15479,6 +15479,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.VertW.vert_bm
 #print axioms CFT.VertW.T_U
 #print axioms CFT.VertW.closure_eq
+#print axioms CFT.VertW.T_U_zero
+#print axioms CFT.VertW.cross_eq
 #print axioms CFT.VertW.closure_iff
 #print axioms CFT.VertW.T_commute
 #print axioms CFT.VertW.left_right
