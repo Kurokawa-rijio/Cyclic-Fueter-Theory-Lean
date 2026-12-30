@@ -594,6 +594,7 @@ import CFT.Quantum.MonopoleDiracOperator
 import CFT.Quantum.MonopoleEnergy
 import CFT.Quantum.MonopoleField
 import CFT.Quantum.MonopoleGravityLinear
+import CFT.Quantum.MonopoleGreen
 import CFT.Quantum.MonopoleModeAnalysis
 import CFT.Quantum.MonopoleProfile
 import CFT.Quantum.MonopoleYangMills
