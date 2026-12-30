@@ -1,23 +1,31 @@
 /-
-  IX.34 の 6 段目:はりねずみ n̂ = x̂ の次数 1、SU(2)/U(1) = S²、次数 = 磁荷
+  IX.34 の 6 段目:はりねずみ n̂ = x̂ の次数 1、SU(2)/U(1) = S²、次数と磁荷
 
-    * gen_bij:gen は、開いた正方形 0 < x, y < 1 から S²∖{i} への 1 対 1 の対応。つまり、正方形の縁を 1 点 i に
-      つぶしたものが S² である
+    * gen_bij:gen は、開いた正方形 0 < x, y < 1 から S²∖{i} への 1 対 1 の対応。縁では i(gen_isSq.out)、
+      全体で連続(gen_isSq.cont)なので、正方形の縁を 1 点につぶしたものは S² と読める
     * mapDeg:基点 i を保つ連続な f : S² → S² の次数を、f∘gen の次数と定める
-    * hedgehog_deg:はりねずみ(恒等写像 n̂ = x̂)の次数は 1
+    * hedgehog_deg:はりねずみ(恒等写像 n̂ = x̂)の次数は 1(degLoop_gen の言いかえ。S² を 1 回覆うことは
+      gen_bij と gen_integral)
     * gen_integral:(1/4π)∫∫ n̂·(∂_x n̂ × ∂_y n̂) = 1(n̂ = gen の滑らかな式)
     * hopf_surj, hopf_fiber:h(q) = q i q⁻¹ は S³ から S² の上への写像で、h(q) = h(q') ⇔ q' = q e^{−iθ}。
-      S³ = SU(2) と見れば SU(2)/U(1) = S²
+      S³ = SU(2) と見れば、集合として SU(2)/U(1) = S²
     * cov_const, curv_eq:A_v = −(1/2) g ∂_v g は g を共変的に一定に保ち(∂_v g + [A_v, g] = 0)、曲率は
       F_xy = −(1/2) (g·(∂_x g × ∂_y g)) g
     * degLoop_integral, degLoop_flux:π₂(S²) の類の次数を、積分と磁束で書いたもの(C² 級のとき)
     * flux_eq:∫∫ ⟨g, F_xy⟩ dy dx = −2πk(k は次数)
+    * gen_flux:はりねずみの磁束は −2π
 
   磁荷の読み方:su(2) の生成元を g/2 の向きにとると、F_xy の成分は 2⟨g, F_xy⟩ で、全体の磁束は −4πk。
   単位の磁荷を 4π とすれば、磁荷は −k(符号は A の符号の約束による)。
 
-  断り:mapDeg は基点を保つ写像に対して定めた。基点を保たない写像の自由なホモトピーは扱わない。
-  正方形の縁を 1 点につぶす同一視には gen を使う(向きを逆にした同一視では次数の符号が変わる)。
+  断り:
+    * mapDeg は基点を保つ写像に対して定めた。基点を保たない写像の自由なホモトピーは扱わない。合成での積も述べていない
+    * 正方形の縁を 1 点につぶす同一視には gen を使う(向きを逆にした同一視では次数の符号が変わる)。
+      商空間との同相(縁をつぶした正方形、SU(2)/U(1))は、定理としては述べていない
+    * 磁束は、正方形に引き戻した g と、A_v = −(1/2) g ∂_v g についてのもの(g を一定に保つ接続は、ほかに
+      A_v + a_v g の自由度がある)。3 次元の場としての単極子の解、Yang–Mills 方程式は扱わない
+    * 積分と磁束の式は、g が ℝ² 全体で C² 級で S² に値をとる式で書けるとき。どの類にもそのような代表があることは
+      述べていない
 -/
 import CFT.Quantum.PiTwoSphere
 import CFT.Quantum.HopfDegreeIntegral
@@ -289,7 +297,7 @@ theorem hopf_fiber {q q' : ℍ[ℝ]} (hq : ‖q‖ = 1) (hq' : ‖q'‖ = 1) :
   · rintro ⟨θ, rfl⟩
     exact (conj_em q θ).symm
 
-/-! ### 次数 = 磁荷 -/
+/-! ### 次数と磁荷 -/
 
 section flux
 
@@ -447,6 +455,14 @@ theorem degLoop_flux (hg : ContDiff ℝ 2 g) (hS : ∀ z, IsS2 (g z)) (p : Ω^ (
     rw [curv_eq hg hS, real_inner_smul_right, real_inner_self_eq_norm_sq, (hS _).norm]; ring
   simp only [e, intervalIntegral.integral_const_mul]
   rw [degLoop_integral hg hS p hp]; ring
+
+/-- **はりねずみの磁束は −2π** -/
+theorem gen_flux :
+    ∫ x in (0 : ℝ)..1, ∫ y in (0 : ℝ)..1, ⟪genS (x, y), curvA genS (x, y)⟫ = -(2 * Real.pi) := by
+  rw [degLoop_flux genS_contDiff genS_sphere genLoop fun t => ?_, degLoop_gen]
+  · push_cast; ring
+  · show gen (t 0) (t 1) = _
+    rw [gen_eq, pj_of_mem (t 0).2, pj_of_mem (t 1).2]
 
 end flux
 
