@@ -372,7 +372,7 @@ theorem start_constr {g : ℝ → ℝ → ℝ} (gc : Continuous fun q : ℝ × �
   have r0 : 1 - e ^ 2 * x ≠ 0 := by intro k; linarith
   have t1 : (1 - e ^ 2 * x) * (-(e ^ 2 * g e s) / e / e) = -((1 - e ^ 2 * x) * g e s) := by field_simp; ring
   have t2 : (-(e ^ 2 * I1 g e s) / e) ^ 2 = e ^ 2 * I1 g e s ^ 2 := by field_simp; ring
-  have t3 : (-(e * st s) / e) ^ 2 = st s ^ 2 := by field_simp
+  have t3 : (-(e * st s) / e) ^ 2 = st s ^ 2 := by field_simp; ring
   rw [t1, t2, t3, h2]
   field_simp
   ring
