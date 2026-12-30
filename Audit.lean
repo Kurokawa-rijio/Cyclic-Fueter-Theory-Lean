@@ -598,6 +598,7 @@ import CFT.Quantum.MonopoleDiracOperator
 import CFT.Quantum.MonopoleEnergy
 import CFT.Quantum.MonopoleField
 import CFT.Quantum.MonopoleFixedPoint
+import CFT.Quantum.MonopoleFourDim
 import CFT.Quantum.MonopoleGravity
 import CFT.Quantum.MonopoleGravityLinear
 import CFT.Quantum.MonopoleGreen
@@ -10458,6 +10459,13 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PsMonopole.phi_small
 #print axioms CFT.PsMonopole.good_zero
 #print axioms CFT.PsMonopole.exists_fix
+#print axioms CFT.MonopoleFourDim.ymK_static
+#print axioms CFT.MonopoleFourDim.kin_sum
+#print axioms CFT.MonopoleFourDim.stress_eq
+#print axioms CFT.MonopoleFourDim.curH_eq
+#print axioms CFT.MonopoleFourDim.hUpS_eq
+#print axioms CFT.MonopoleFourDim.hRes_zero
+#print axioms CFT.MonopoleFourDim.ym_all
 #print axioms CFT.PsMonopole.flat_solution
 #print axioms CFT.PsMonopole.cl_sig
 #print axioms CFT.PsMonopole.eW
