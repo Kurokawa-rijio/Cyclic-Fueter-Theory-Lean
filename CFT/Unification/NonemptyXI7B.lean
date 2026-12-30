@@ -1,6 +1,7 @@
 import CFT.Foundations.HypothesisType
 import CFT.Quantum.MonopoleHeadline
 import CFT.Quantum.CartesianSolution
+import CFT.Quantum.MonopoleExplicitSolution
 
 /-!
 # XI.7-B の代表定理の仮定をみたす例
@@ -28,5 +29,8 @@ theorem exCartOfRadial : hyp% CFT.MonopoleCartesian.cart_of_radial := by
   obtain ⟨ε₀, K, h0, -, X⟩ := exists_smooth_gravitating
   obtain ⟨W, W1, h, h1, m, σ, U, H, M, S, R, -, -, -, -, a⟩ := X (ε₀ / 2) (by linarith) (by linarith)
   exact ⟨U, H, M, S, W, W1, h, h1, m, σ, (ε₀ / 2) ^ 2, a, R, 0, trivial⟩
+
+theorem exUnique : hyp% CFT.MonopoleCartesian.exists_unique_explicit :=
+  ⟨1 / 10 ^ 17, by norm_num, by norm_num, trivial⟩
 
 end CFT.NonemptyXI7B

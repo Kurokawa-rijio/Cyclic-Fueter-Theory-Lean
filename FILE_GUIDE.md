@@ -2,9 +2,9 @@
 
 この一覧は `scripts/GenerateFileGuide.py` が現在のモジュール構成から生成する。各行の説明はそのモジュール冒頭のコメントの第1行であり、モジュール自身の主張の要約である。冒頭説明のないモジュールはその旨を明記する。定理数は `theorem` / `lemma` 宣言の字面の数であり、種類分類（定義・計算・部品・主張）ではない。
 
-モジュール総数: 1474（冒頭説明なし: 0）
+モジュール総数: 1482（冒頭説明なし: 0）
 
-## Cartan（47 モジュール）
+## Cartan（49 モジュール）
 
 | パス | 冒頭説明（第1行） | 定理・補題数 |
 |---|---|---:|
@@ -24,10 +24,12 @@
 | `CFT/Cartan/MovingFrame.lean` | Cartan の動標構(3 次元、正規直交枠)の代数的な形式化 | 7 |
 | `CFT/Cartan/RankLowerSemicontinuity.lean` | 階数の下半連続性（小行列式による形）。 | 4 |
 | `CFT/Cartan/SecondStageBochnerSign.lean` | II.5 の段 1 の系：Bochner の恒等式 B = 0 から S(λ) ≤ 0（(α, β, γ, η) ≠ 0 なら < 0）。 | 8 |
+| `CFT/Cartan/SecondStageChainRule.lean` | II.5（10 の二つめ）：C2 枠を仮定しない連鎖律。 | 43 |
 | `CFT/Cartan/SecondStageCompatibility.lean` | α-II.5(Z4-3):2 段目の両立条件(rank C ≤ 2)の Lean による証明 | 0 |
 | `CFT/Cartan/SecondStageConditions.lean` | II.5 の段 5：2 段目の両立条件の数え上げ。 | 24 |
 | `CFT/Cartan/SecondStageDensity.lean` | II.5 の段 6：実数の上で、B = 0 の一般の点では階数 12。 | 9 |
 | `CFT/Cartan/SecondStageEliminant.lean` | II.5・II.4（一般の点を通る C2 枠はない、1）：2 段目の式から E と f を消去した、点 x だけの式。 | 34 |
+| `CFT/Cartan/SecondStageExactlyTwo.lean` | II.5（10 の一つめ）：一般の点では、独立な両立条件はちょうど 2 本。 | 19 |
 | `CFT/Cartan/SecondStageGeneric.lean` | II.5・II.4（一般の点を通る C2 枠はない、2）：実の点では、一般の点で 2 段目の式が解けない。 | 53 |
 | `CFT/Cartan/SecondStageHeadline.lean` | II.5 の見出し：C2 枠における 2 段目の両立条件と、係数行列の階数 12（`ii5_headline`）。 | 27 |
 | `CFT/Cartan/SecondStageJet.lean` | II.5 の段 1・2a：Bochner の多項式の短い形と、1 段目の解の短い形。 | 2 |
@@ -362,7 +364,7 @@
 | `CFT/Junction/RootJunctionJump.lean` | 根幹の見直し 1:接合での「跳び」の診断 | 5 |
 | `CFT/Junction/SphericalJunction.lean` | α-III.9(Z23):Gauss–Codazzi 分解と接合の統一(球対称での定式化) | 5 |
 
-## Quantum（689 モジュール）
+## Quantum（695 モジュール）
 
 | パス | 冒頭説明（第1行） | 定理・補題数 |
 |---|---|---:|
@@ -392,7 +394,7 @@
 | `CFT/Quantum/BerryWignerLorentzAction.lean` | Berry 枠と Wigner ブースト枠の特徴付け条件の、Lorentz 群の作用からの導出。 | 30 |
 | `CFT/Quantum/BetaNeckEllipsoidClassification.lean` | β 関数の項の密度の分類、帽子の反作用の比の閾値、首の反作用の | 7 |
 | `CFT/Quantum/BlackHoleThermodynamics.lean` | α-IX.21〜IX.25、IX.27、IX.29、XI.2:ブラックホールの熱力学と統計 | 19 |
-| `CFT/Quantum/BothSidesClosed.lean` | XV.13 の部品（B）：左右両方の拘束が、一つの空間の上で、余分な項なしに同時に閉じること（U = 0）。 | 11 |
+| `CFT/Quantum/BothSidesClosed.lean` | XV.13 の部品（B）：左右両方の拘束が、一つの空間の上で、余分な項なしに同時に閉じること（U = 0）。 | 17 |
 | `CFT/Quantum/CDClosureSummary.lean` | 命題 4 の区切り：(c, d) の低いモードで確かめられたこと | 15 |
 | `CFT/Quantum/CDSectorPotential.lean` | 命題 4 の続き 3：(c, d) の 18 次元のポテンシャルをこの幾何から導く | 5 |
 | `CFT/Quantum/CanonicalAction.lean` | 鍵 K4（XV.12）：4 次元の Einstein–Yang–Mills の作用から、球対称な正準形式を出す（G = 1）。 | 6 |
@@ -629,6 +631,7 @@
 | `CFT/Quantum/MinisuperspaceNeckAction.lean` | α-IV.12 / α-VI.4 の土台:首の縮約作用を 4 次元の作用から導く | 8 |
 | `CFT/Quantum/MinisuperspaceVariation.lean` | 命題集 `LEAN_GAP_TREES.md` 1-2a（demos/Gap12a.lean から取り込み）： | 2 |
 | `CFT/Quantum/MixingSelection.lean` | 鍵 K3（XV.10-T の選択則）：重力波の TT テンソルと同じ量子数をもつゲージ場の摂動は、ちょうど一つ。 | 15 |
+| `CFT/Quantum/ModeBridge.lean` | XV.13 の部品（B）：モードの代数の U_s と、関数の上の U(θ) が同じものであること。 | 17 |
 | `CFT/Quantum/ModeTimeEvolution.lean` | 命題集 `LEAN_GAP_TREES.md` 7-3（摂動の時間発展）の単一モード核： | 8 |
 | `CFT/Quantum/ModulatedBounds.lean` | 変調エネルギーの各項の大きさ（VI.8-B の道具）。 | 8 |
 | `CFT/Quantum/ModulatedEnergy.lean` | 四次の振動子の波束が古典の軌道に沿うこと：変調エネルギーの各点の恒等式（VI.8-B の道具）。 | 7 |
@@ -644,11 +647,14 @@
 | `CFT/Quantum/MonopoleBounds.lean` | XI.7-B の重力の部分、2 段目の準備:基本解の大きさの評価(r > 0) | 27 |
 | `CFT/Quantum/MonopoleCentre.lean` | XI.7-B の重力の部分、7 段目:中心での滑らかさ(s = r² の方程式の系) | 36 |
 | `CFT/Quantum/MonopoleCentreBounds.lean` | XI.7-B の重力の部分、7 段目の続き:動径の方程式の解から、中心の系 Sys の仮定を出す | 33 |
+| `CFT/Quantum/MonopoleConstants.lean` | XI.7-B の補い:評価の定数を具体的な数で書く | 52 |
 | `CFT/Quantum/MonopoleDiracBase.lean` | 鍵 K2（VII.7）：S² の単極子の Dirac 方程式で使う関数（部品 1）。 | 28 |
 | `CFT/Quantum/MonopoleDiracGauge.lean` | 鍵 K2（VII.7）：単極子の束の大域的な切断、磁束、Dirac 作用素の二乗（部品 3）。 | 15 |
 | `CFT/Quantum/MonopoleDiracOperator.lean` | 鍵 K2（VII.7）：S² の単極子の Dirac 作用素（部品 2）。枠の Dirac 作用素 `FrameDirac.dirac` から実際に作る。 | 19 |
 | `CFT/Quantum/MonopoleEinstein.lean` | XI.7-B の重力の部分、6 段目の後半:Einstein の 16 成分と、4 次元の方程式の解の存在 | 16 |
 | `CFT/Quantum/MonopoleEnergy.lean` | XI.7-B の 3 段目:Prasad–Sommerfield 解のエネルギー 4π と、遠方での磁場の流束 | 19 |
+| `CFT/Quantum/MonopoleExplicit.lean` | XI.7-B の補い:重力を入れた動径の方程式の解は、結合 α² = 4πG = ε²、0 < ε < 10⁻¹⁶ のすべてで存在する | 5 |
+| `CFT/Quantum/MonopoleExplicitSolution.lean` | XI.7-B の補い:0 < ε < 10⁻¹⁶ のすべてで、4 次元の方程式の全成分をみたす滑らかな単極子がある | 2 |
 | `CFT/Quantum/MonopoleField.lean` | XI.7-B の 2 段目:Prasad–Sommerfield 解を ℝ³ の場として書く(中心でも滑らか) | 29 |
 | `CFT/Quantum/MonopoleFixedPoint.lean` | XI.7-B の重力の部分、4 段目:小さい結合での不動点の存在 | 43 |
 | `CFT/Quantum/MonopoleFourDim.lean` | XI.7-B の重力の部分、6 段目:動径の方程式の解は、4 次元の Einstein–Yang–Mills–Higgs の方程式の全成分をみたす | 10 |
@@ -661,6 +667,7 @@
 | `CFT/Quantum/MonopoleRegularODE.lean` | XI.7-B の重力の部分、7 段目の準備:s = 0 に特異点をもつ 1 階の方程式の解の滑らかさ | 6 |
 | `CFT/Quantum/MonopoleSmooth.lean` | XI.7-B の重力の部分、7 段目の結論:重力を入れた単極子は、中心でも滑らか | 14 |
 | `CFT/Quantum/MonopoleSource.lean` | XI.7-B の重力の部分、3 段目:重力から来る源の評価 | 49 |
+| `CFT/Quantum/MonopoleUniqueness.lean` | XI.7-B の補い:平坦な解のまわりの、半径が 9ε の重みつきの球の中で、重力を入れた単極子の動径の方程式の解はただ一つ | 23 |
 | `CFT/Quantum/MonopoleYangMills.lean` | XI.7-B の 2 段目の続き:Prasad–Sommerfield 解は 2 階の Yang–Mills–Higgs の方程式をみたす | 16 |
 | `CFT/Quantum/MonopoleZeroModeComplete.lean` | 鍵 K2（VII.7）：S² の単極子の Dirac 作用素のゼロモードの空間と、その次元（部品 6）。 | 23 |
 | `CFT/Quantum/MonopoleZeroModeHeadline.lean` | 鍵 K2（VII.7）：見出し「ゼロモード厳密解、2‖q‖ 個、カイラリティ sign(q)」（S² の単極子の Dirac 方程式）の組立て。 | 8 |
@@ -716,7 +723,7 @@
 | `CFT/Quantum/NumericCertificationAssembly.lean` | 数値確認に依存していた三つの主張を、証明として閉じる形に置き換える。 | 11 |
 | `CFT/Quantum/OddDiracIndexMonopoleZeroMode.lean` | 奇数次元の Dirac 作用素の指数と、首の上の単極子ゼロモード。 | 17 |
 | `CFT/Quantum/OmegaQuantumGeometry.lean` | 段階 17:残りの命題と、Ω の量子幾何学(α-XV) | 22 |
-| `CFT/Quantum/OneConstraint.lean` | XV.13 の部品（C1）：帽子と首を、同じ一つの拘束から出す。 | 18 |
+| `CFT/Quantum/OneConstraint.lean` | XV.13 の部品（C1）：同じ古典の拘束の二つの制限（帽子と首）を、それぞれ量子化する。 | 20 |
 | `CFT/Quantum/OrbitInvariants.lean` | VI.6：首の古典の軌道の全部（K = K₀ を含む）と、簡約したシンプレクティック形式。 | 16 |
 | `CFT/Quantum/OrbitPlane.lean` | VI.6：首の軌道の空間は平面 ℂ に同相（K = K₀ を含む）。 | 17 |
 | `CFT/Quantum/OrbitReduced.lean` | VI.6：首の軌道の空間の接空間と、簡約したシンプレクティック形式 σ。 | 17 |
@@ -767,6 +774,7 @@
 | `CFT/Quantum/PhysicalStateUnique.lean` | XV.8 (b) の量子の部分：互いに可換な一次の拘束を位置の演算子 x₁, x₂, x₃ とする表現での、Dirac の手続き。 | 11 |
 | `CFT/Quantum/PiTwoHeadline.lean` | IX.34 の見出し:はりねずみの次数 = 1、π₂(S²) = ℤ、次数と磁荷 | 1 |
 | `CFT/Quantum/PiTwoSphere.lean` | IX.34 の 4 段目:π₂(S²) ≅ ℤ(Mathlib のホモトピー群で) | 20 |
+| `CFT/Quantum/PointSplit.lean` | XV.13 の部品（B）：モードの切断をはずした U(θ)U(θ′) と、拘束の g² の項。 | 38 |
 | `CFT/Quantum/Q1CanonicalCommutator.lean` | Q1 : 正準交換関係 [x, p] = iħ の i は、ℍ_ℂ の複素構造のどれか | 30 |
 | `CFT/Quantum/Q2SchrodingerLimit.lean` | Q2: シュレディンガー方程式 — ディラック → パウリの先、スピンのない非相対論極限 | 25 |
 | `CFT/Quantum/Q3AprimaAssembly.lean` | Q3:水素原子 ― 第49段(波束上の期待値としての古典対応・第16段: | 8 |
@@ -1452,7 +1460,7 @@
 | `CFT/Unification/NonemptyVI6.lean` | VI.6 の定理の仮定をみたす例（標準の表現 S と、S から S への恒等写像） | 10 |
 | `CFT/Unification/NonemptyVII4.lean` | VII.4 の定理の仮定をみたす例 | 13 |
 | `CFT/Unification/NonemptyVIII2.lean` | VIII.2 の代表定理の仮定をみたす例 | 9 |
-| `CFT/Unification/NonemptyXI7B.lean` | XI.7-B の代表定理の仮定をみたす例 | 4 |
+| `CFT/Unification/NonemptyXI7B.lean` | XI.7-B の代表定理の仮定をみたす例 | 5 |
 | `CFT/Unification/NonemptyYamabeNeckAssembly.lean` | 非空性の証人の値の同定、形の揺らぎの二次係数の整数次数での | 5 |
 | `CFT/Unification/OrthogonalLieIrreducible.lean` | X.10（1）：so(n) の作用での既約性（Lie 環の段）。 | 11 |
 | `CFT/Unification/PatiSalamChargeUnique.lean` | VII.8 の仕上げ：電荷 Q = T₃L + T₃R + (B − L)/2 は選んで入れた式ではなく、条件から決まる。 | 9 |

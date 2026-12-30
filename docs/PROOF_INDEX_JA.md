@@ -544,6 +544,7 @@
   - `CFT/Quantum/MonopoleHeadline.lean`：`xi7b_headline`
   - `CFT/Quantum/MonopoleSmooth.lean`：`hedgehog_smooth`
   - `CFT/Quantum/CartesianSolution.lean`：`exists_cartesian`、`cart_of_radial`
+  - `CFT/Quantum/MonopoleExplicitSolution.lean`：`exists_unique_explicit`
 - **XI.7-C**（完（連言）単極子 = 球面の上の向きの統計力学
   - `CFT/Foundations/ClaimAssembly.lean`：`id_bogomolny_first`
   - `CFT/Unification/IdeaChecks.lean`：`id_Z_integral`、`id_bog1`、`id_bog1_form`、`id_bog2`、`id_Z_sinh`

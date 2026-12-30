@@ -17,7 +17,6 @@ import CFT.Cartan.FirstStageSolution
 import CFT.Cartan.MovingFrame
 import CFT.Cartan.RankLowerSemicontinuity
 import CFT.Cartan.SecondStageBochnerSign
-import CFT.Cartan.SecondStageChainRule
 import CFT.Cartan.SecondStageCompatibility
 import CFT.Cartan.SecondStageConditions
 import CFT.Cartan.SecondStageDensity
@@ -331,6 +330,7 @@ import CFT.Junction.NullShellJunction
 import CFT.Junction.RealFunctionClosings
 import CFT.Junction.RealFunctionJunction
 import CFT.Junction.RootJunctionJump
+import CFT.Junction.SmoothJunctionLinear
 import CFT.Junction.SphericalJunction
 import CFT.Quantum.AdiabaticMode
 import CFT.Quantum.AffineDilation
@@ -1700,49 +1700,6 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Cartan.Jet.schur_pos
 #print axioms CFT.Cartan.Jet.Bj_point
 #print axioms CFT.Cartan.Jet.c2_not_nonneg
-#print axioms CFT.Cartan.Jet.d_mul
-#print axioms CFT.Cartan.Jet.d_ofNat
-#print axioms CFT.Cartan.Jet.d_half
-#print axioms CFT.Cartan.Jet.d_p2
-#print axioms CFT.Cartan.Jet.d_p3
-#print axioms CFT.Cartan.Jet.d_p4
-#print axioms CFT.Cartan.Jet.d_inv
-#print axioms CFT.Cartan.Jet.chain_B
-#print axioms CFT.Cartan.Jet.cGB_0
-#print axioms CFT.Cartan.Jet.cGB_1
-#print axioms CFT.Cartan.Jet.cGB_2
-#print axioms CFT.Cartan.Jet.cGB_3
-#print axioms CFT.Cartan.Jet.cGB_4
-#print axioms CFT.Cartan.Jet.cGB_5
-#print axioms CFT.Cartan.Jet.cGB_6
-#print axioms CFT.Cartan.Jet.chain_GB
-#print axioms CFT.Cartan.Jet.cX_00
-#print axioms CFT.Cartan.Jet.cX_01
-#print axioms CFT.Cartan.Jet.cX_02
-#print axioms CFT.Cartan.Jet.cX_03
-#print axioms CFT.Cartan.Jet.cX_04
-#print axioms CFT.Cartan.Jet.cX_05
-#print axioms CFT.Cartan.Jet.cX_06
-#print axioms CFT.Cartan.Jet.cX_10
-#print axioms CFT.Cartan.Jet.cX_11
-#print axioms CFT.Cartan.Jet.cX_12
-#print axioms CFT.Cartan.Jet.cX_13
-#print axioms CFT.Cartan.Jet.cX_14
-#print axioms CFT.Cartan.Jet.cX_15
-#print axioms CFT.Cartan.Jet.cX_16
-#print axioms CFT.Cartan.Jet.cX_20
-#print axioms CFT.Cartan.Jet.cX_21
-#print axioms CFT.Cartan.Jet.cX_22
-#print axioms CFT.Cartan.Jet.cX_23
-#print axioms CFT.Cartan.Jet.cX_24
-#print axioms CFT.Cartan.Jet.cX_25
-#print axioms CFT.Cartan.Jet.cX_26
-#print axioms CFT.Cartan.Jet.chain_X
-#print axioms CFT.Cartan.Jet.chain_Lw
-#print axioms CFT.Cartan.Jet.chain_first_stage
-#print axioms CFT.Cartan.Jet.cE_B
-#print axioms CFT.Cartan.Jet.chain_example
-#print axioms CFT.Cartan.Jet.chain_X_nonempty
 #print axioms CFT.Cartan.Jet.li_sub
 #print axioms CFT.Cartan.Jet.rank_le_two
 #print axioms CFT.Cartan.Jet.dcan
@@ -5828,6 +5785,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Index.VIII_2_dumbbell
 #print axioms CFT.Index.IX_34_headline
 #print axioms CFT.Index.XI_7B_headline
+#print axioms CFT.Index.XI_7B_explicit
 #print axioms CFT.BridgeQ.bridgeQ_conserved
 #print axioms CFT.BridgeQ.cap_Q_zero
 #print axioms CFT.BridgeQ.neck_Q
@@ -6692,6 +6650,14 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.RootJunction.hamC_quadratic
 #print axioms CFT.RootJunction.junction_two_values
 #print axioms CFT.RootJunction.no_C2_junction
+#print axioms CFT.SmoothJunction.constr_of_linear
+#print axioms CFT.SmoothJunction.linA_continuous
+#print axioms CFT.SmoothJunction.linY_continuous
+#print axioms CFT.SmoothJunction.linY_start
+#print axioms CFT.SmoothJunction.linA_hasDeriv
+#print axioms CFT.SmoothJunction.linY_hasDeriv
+#print axioms CFT.SmoothJunction.linY_contDiff
+#print axioms CFT.SmoothJunction.shoot
 #print axioms CFT.Junction.classify_null
 #print axioms CFT.Junction.weak_second_derivative
 #print axioms CFT.Junction.shell_density
@@ -10934,6 +10900,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PsMonopole.near_of_fix
 #print axioms CFT.PsMonopole.exists_explicit
 #print axioms CFT.MonopoleCartesian.exists_solution_explicit
+#print axioms CFT.MonopoleCartesian.exists_unique_explicit
 #print axioms CFT.PsMonopole.G_hasDerivAt
 #print axioms CFT.PsMonopole.G_deriv_contDiff
 #print axioms CFT.PsMonopole.E3_deriv_contDiff
@@ -11248,6 +11215,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PsMonopole.fix_of_radial
 #print axioms CFT.PsMonopole.ball_of_good
 #print axioms CFT.PsMonopole.sigma_unique
+#print axioms CFT.PsMonopole.unique_of_fix
 #print axioms CFT.PsMonopole.unique_explicit
 #print axioms CFT.PsMonopole.alF_hasDerivAt
 #print axioms CFT.PsMonopole.beF_hasDerivAt
@@ -22251,6 +22219,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonemptyXI7B.exSmooth
 #print axioms CFT.NonemptyXI7B.exCartesian
 #print axioms CFT.NonemptyXI7B.exCartOfRadial
+#print axioms CFT.NonemptyXI7B.exUnique
 #print axioms CFT.NonemptyYamabeNeck.nonempty_color_explicit_witness
 #print axioms CFT.NonemptyYamabeNeck.nonempty_slice_explicit_witness
 #print axioms CFT.NonemptyYamabeNeck.yamabe_nat_degree_classification
