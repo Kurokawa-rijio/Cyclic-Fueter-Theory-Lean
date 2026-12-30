@@ -11,6 +11,7 @@
   断り:最良の定数ではない。X = √r、Z = √(1 + r)、e = e^{−r/2}。
 -/
 import CFT.Quantum.MonopoleFixedPoint
+import Mathlib.Data.Complex.ExponentialBounds
 
 namespace CFT.PsMonopole
 
@@ -36,6 +37,11 @@ theorem le (h : Ce n a b c B L F) (hB : B ≤ B') (hL : L ≤ L') : Ce n a b c B
   have hD0 := D_nonneg hD
   have hε0 := pow_pos hε.pos n
   exact ⟨a1.trans (mul_le_mul_of_nonneg_right hB hw), a2.trans (mul_le_mul_of_nonneg_right hL (by positivity))⟩
+
+/-- 添字を整える -/
+theorem to (h : Ce n a b c B L F) (ha : a = a') (hb : b = b') (hc : c = c') (hB : B ≤ B') (hL : L ≤ L') :
+    Ce n a' b' c' B' L' F := by
+  subst ha hb hc; exact h.le hB hL
 
 theorem add (hF : Ce n a b c B L F) (hG : Ce n a b c B' L' G) :
     Ce n a b c (B + B') (L + L') (fun ε r v => F ε r v + G ε r v) := by
@@ -342,10 +348,10 @@ theorem U0 : Ce n 3 (-3) 0 8 0 (fun _ r _ => 1 - psW r ^ 2) := by
 /-! ### 重力を入れた場と源 -/
 
 theorem ctW : Ce 0 3 0 1 9 1 tW := ((wt 3 0 1).mul (var 0)).le (by norm_num) (by norm_num)
-theorem ctK : Ce 0 1 (-3) 0 9 1 tK := ((wt 1 (-3) 0).mul (var 1)).le (by norm_num) (by norm_num)
+theorem ctK : Ce 0 1 (-3) 0 9 1 tK := ((wt 1 (-3) 0).mul (var 1)).to (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 theorem ctP : Ce 0 2 0 1 9 1 tP := ((wt 2 0 1).mul (var 2)).le (by norm_num) (by norm_num)
-theorem ctQ : Ce 0 4 (-4) 0 9 1 tQ := ((wt 4 (-4) 0).mul (var 3)).le (by norm_num) (by norm_num)
-theorem ctM : Ce 0 4 (-4) 0 9 1 tM := ((wt 4 (-4) 0).mul (var 4)).le (by norm_num) (by norm_num)
+theorem ctQ : Ce 0 4 (-4) 0 9 1 tQ := ((wt 4 (-4) 0).mul (var 3)).to (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+theorem ctM : Ce 0 4 (-4) 0 9 1 tM := ((wt 4 (-4) 0).mul (var 4)).to (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
 theorem cgW : Ce 1 0 3 1 3 1 gW :=
   (W0.add (ctW.eps.m1 (by omega) (by omega) (by omega))).le (by norm_num) (by norm_num)
@@ -388,7 +394,7 @@ theorem cpee : Ce 0 0 (-4) 0 57000 13000 pee :=
     (((((cgW1.mul cgW1).mul (rinv 1)).smul zero_le_two).weak.m8
       (by omega) (by omega) (by omega)).add
     (((cgR.mul cgR).mul (rinv 3)).weak.m1
-      (by omega) (by omega) (by omega)))).le (by norm_num) (by norm_num)
+      (by omega) (by omega) (by omega)))).to (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
 theorem cgG : Ce 0 2 (-4) 0 36 6 gG :=
   ((((ctM.mul (rinv 1)).smul zero_le_two).mul cgNi.weak).m1

@@ -614,6 +614,7 @@ import CFT.Quantum.MonopoleDiracGauge
 import CFT.Quantum.MonopoleDiracOperator
 import CFT.Quantum.MonopoleEinstein
 import CFT.Quantum.MonopoleEnergy
+import CFT.Quantum.MonopoleExplicit
 import CFT.Quantum.MonopoleField
 import CFT.Quantum.MonopoleFixedPoint
 import CFT.Quantum.MonopoleFourDim
@@ -10688,6 +10689,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.MonopoleCentre.ex_OO
 #print axioms CFT.PsMonopole.Adm.ninth
 #print axioms CFT.PsMonopole.Ce.le
+#print axioms CFT.PsMonopole.Ce.to
 #print axioms CFT.PsMonopole.Ce.add
 #print axioms CFT.PsMonopole.Ce.neg
 #print axioms CFT.PsMonopole.Ce.sub
@@ -10834,6 +10836,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PsMonopole.radius_tendsto
 #print axioms CFT.PsMonopole.higgs_far
 #print axioms CFT.PsMonopole.psW_far
+#print axioms CFT.PsMonopole.mass_at_zero
+#print axioms CFT.PsMonopole.mass_zero
+#print axioms CFT.PsMonopole.fix_explicit
+#print axioms CFT.PsMonopole.exists_explicit
 #print axioms CFT.PsMonopole.G_hasDerivAt
 #print axioms CFT.PsMonopole.G_deriv_contDiff
 #print axioms CFT.PsMonopole.E3_deriv_contDiff
