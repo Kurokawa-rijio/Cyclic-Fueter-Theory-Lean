@@ -563,6 +563,7 @@ import CFT.Quantum.MeasureMain
 import CFT.Quantum.MeasurePositive
 import CFT.Quantum.MeasureSupport
 import CFT.Quantum.MeasureSymbol
+import CFT.Quantum.MeasureTempered
 import CFT.Quantum.MeasureUnique
 import CFT.Quantum.MeronAction
 import CFT.Quantum.MeronFields
@@ -9935,6 +9936,20 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Semiclassical.bT_bd
 #print axioms CFT.Semiclassical.bT_decay
 #print axioms CFT.Semiclassical.wig_Wy
+#print axioms CFT.Semiclassical.wc_li
+#print axioms CFT.Semiclassical.cv_test
+#print axioms CFT.Semiclassical.gg_coe
+#print axioms CFT.Semiclassical.gg_meas
+#print axioms CFT.Semiclassical.cv_hat
+#print axioms CFT.Semiclassical.gν_fin
+#print axioms CFT.Semiclassical.gν_eq
+#print axioms CFT.Semiclassical.measure_unique_int
+#print axioms CFT.Semiclassical.hat_off
+#print axioms CFT.Semiclassical.hat_restrict
+#print axioms CFT.Semiclassical.limit_measure_class
+#print axioms CFT.Semiclassical.carrier_needed
+#print axioms CFT.Semiclassical.tempered_not_finite
+#print axioms CFT.Semiclassical.measure_unique_int_nonempty
 #print axioms CFT.Semiclassical.sm_off
 #print axioms CFT.Semiclassical.sm_integral
 #print axioms CFT.Semiclassical.lip_determined
