@@ -10206,6 +10206,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PsMonopole.numN_zero
 #print axioms CFT.PsMonopole.id2
 #print axioms CFT.PsMonopole.rsq_nonneg
+#print axioms CFT.PsMonopole.ev_apply
 #print axioms CFT.PsMonopole.rsq_contDiff
 #print axioms CFT.PsMonopole.proP_smooth
 #print axioms CFT.PsMonopole.proQ_smooth

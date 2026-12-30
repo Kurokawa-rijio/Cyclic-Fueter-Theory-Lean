@@ -19,6 +19,8 @@
   2 階の場の方程式とエネルギーは次の段。重力はまだ入っていない。
 -/
 import CFT.Quantum.MonopoleProfile
+import Mathlib.Analysis.Calculus.LineDeriv.Basic
+import Mathlib.Analysis.Calculus.ContDiff.Basic
 
 namespace CFT.PsMonopole
 
@@ -52,7 +54,8 @@ theorem T_ode {s : ℝ} (hs : 0 < s) :
     ⟨√s, (Real.sqrt_pos.mpr hs).ne', (Real.sq_sqrt hs.le).symm⟩
   have hp : HasDerivAt (fun y : ℝ => y ^ 2) (2 * x) x := by simpa using hasDerivAt_pow 2 x
   have hG : HasDerivAt (fun y => deriv (serE 1) (y ^ 2))
-      (deriv (deriv (serE 1)) (x ^ 2) * (2 * x)) x := (G_hasDerivAt (x ^ 2)).comp x hp
+      (deriv (deriv (serE 1)) (x ^ 2) * (2 * x)) x := 
+    HasDerivAt.comp (h₂ := deriv (serE 1)) x (G_hasDerivAt (x ^ 2)) hp
   have h2 : HasDerivAt (fun y : ℝ => 2 * y) 2 x := by
     simpa using (hasDerivAt_id' x).const_mul (2 : ℝ)
   have h := (T_comp x).add ((hasDerivAt_id' x).mul (h2.mul hG))
@@ -133,7 +136,7 @@ theorem numN_zero {s : ℝ} (hs : 0 ≤ s) : numN s = 0 := by
       generalize deriv (deriv (serE 1)) t = G2 at *
       generalize serE 3 t = E at *
       generalize deriv (serE 3) t = E1 at *
-      linear_combination (-1 : ℝ) * h1 + t * T * h2 - 2 * t * T * h3 + (T - 1 - t * E) * h4
+      linear_combination (-1 : ℝ) * h1 + t * T * h2 - 2 * t * T * h3 + (T + 1 - t * E) * h4
     rcases mul_eq_zero.mp h5 with h6 | h6
     · exact absurd h6 (pow_ne_zero 2 ht.ne')
     · exact h6
@@ -173,9 +176,14 @@ def rsq (x : Fin 3 → ℝ) : ℝ := x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2
 
 theorem rsq_nonneg (x : Fin 3 → ℝ) : 0 ≤ rsq x := by unfold rsq; positivity
 
+/-- 基底ベクトル e_i -/
+def ev (i : Fin 3) : Fin 3 → ℝ := Pi.single i 1
+
+theorem ev_apply (i j : Fin 3) : ev i j = if j = i then 1 else 0 := by simp [ev, Pi.single_apply]
+
 /-- 偏微分 ∂_i f -/
 noncomputable def pd (i : Fin 3) (f : (Fin 3 → ℝ) → ℝ) (x : Fin 3 → ℝ) : ℝ :=
-  fderiv ℝ f x (Pi.single i 1)
+  fderiv ℝ f x (ev i)
 
 /-- A_i^a = Σ_j ε_aij x_j P(r²) -/
 noncomputable def gauA (i a : Fin 3) (x : Fin 3 → ℝ) : ℝ := (∑ j, eps3 a i j * x j) * proP (rsq x)
@@ -196,7 +204,8 @@ noncomputable def covD (A : Fin 3 → Fin 3 → (Fin 3 → ℝ) → ℝ) (φ : F
     (i a : Fin 3) (x : Fin 3 → ℝ) : ℝ :=
   pd i (φ a) x + ∑ b, ∑ c, eps3 a b c * A i b x * φ c x
 
-theorem rsq_contDiff {n : WithTop ℕ∞} : ContDiff ℝ n rsq := by unfold rsq; fun_prop
+theorem rsq_contDiff {n : WithTop ℕ∞} : ContDiff ℝ n rsq :=
+  (((contDiff_apply ℝ ℝ 0).pow 2).add ((contDiff_apply ℝ ℝ 1).pow 2)).add ((contDiff_apply ℝ ℝ 2).pow 2)
 
 theorem proP_smooth (x : Fin 3 → ℝ) : ContDiffAt ℝ ∞ (fun y => proP (rsq y)) x :=
   ((serE_contDiff 3).comp rsq_contDiff).contDiffAt.div
@@ -208,44 +217,45 @@ theorem proQ_smooth (x : Fin 3 → ℝ) : ContDiffAt ℝ ∞ (fun y => proQ (rsq
 
 /-- ゲージ場は ℝ³ 全体で滑らか -/
 theorem gauA_contDiff (i a : Fin 3) : ContDiff ℝ ∞ (gauA i a) := by
-  have h : ContDiff ℝ ∞ (fun x : Fin 3 → ℝ => ∑ j, eps3 a i j * x j) := by fun_prop
+  have h : ContDiff ℝ ∞ (fun x : Fin 3 → ℝ => ∑ j, eps3 a i j * x j) :=
+    ContDiff.sum fun j _ => contDiff_const.mul (contDiff_apply ℝ ℝ j)
   exact h.mul (contDiff_iff_contDiffAt.mpr proP_smooth)
 
 /-- Higgs 場は ℝ³ 全体で滑らか -/
 theorem higgs_contDiff (a : Fin 3) : ContDiff ℝ ∞ (higgs a) := by
-  have h : ContDiff ℝ ∞ (fun x : Fin 3 → ℝ => x a) := by fun_prop
+  have h : ContDiff ℝ ∞ (fun x : Fin 3 → ℝ => x a) := contDiff_apply ℝ ℝ a
   exact h.mul (contDiff_iff_contDiffAt.mpr proQ_smooth)
 
 /-- 座標の偏微分 -/
 theorem pd_line (i : Fin 3) (x : Fin 3 → ℝ) (c : Fin 3 → ℝ) :
-    HasDerivAt (fun t : ℝ => ∑ j, c j * (x + t • Pi.single i (1 : ℝ)) j) (c i) 0 := by
-  have h : ∀ j, HasDerivAt (fun t : ℝ => c j * (x + t • Pi.single i (1 : ℝ)) j)
-      (c j * (Pi.single i (1 : ℝ) : Fin 3 → ℝ) j) 0 := by
+    HasDerivAt (fun t : ℝ => ∑ j, c j * (x + t • ev i) j) (c i) 0 := by
+  have h : ∀ j, HasDerivAt (fun t : ℝ => c j * (x + t • ev i) j)
+      (c j * ev i j) 0 := by
     intro j
-    have h1 : HasDerivAt (fun t : ℝ => x j + t * (Pi.single i (1 : ℝ) : Fin 3 → ℝ) j)
-        (1 * (Pi.single i (1 : ℝ) : Fin 3 → ℝ) j) 0 :=
+    have h1 : HasDerivAt (fun t : ℝ => x j + t * ev i j)
+        (1 * ev i j) 0 :=
       ((hasDerivAt_id' (0 : ℝ)).mul_const _).const_add _
     rw [one_mul] at h1
     exact h1.const_mul (c j)
   have h2 := HasDerivAt.sum fun j (_ : j ∈ Finset.univ) => h j
   convert h2 using 1
-  simp [Pi.single_apply]
+  simp [ev_apply]
 
 /-- 直線に沿った r² の微分 -/
 theorem rsq_line (i : Fin 3) (x : Fin 3 → ℝ) :
-    HasDerivAt (fun t : ℝ => rsq (x + t • Pi.single i (1 : ℝ))) (2 * x i) 0 := by
-  have h : ∀ j, HasDerivAt (fun t : ℝ => (x + t • Pi.single i (1 : ℝ)) j)
-      ((Pi.single i (1 : ℝ) : Fin 3 → ℝ) j) 0 := by
+    HasDerivAt (fun t : ℝ => rsq (x + t • ev i)) (2 * x i) 0 := by
+  have h : ∀ j, HasDerivAt (fun t : ℝ => (x + t • ev i) j)
+      (ev i j) 0 := by
     intro j
-    have h1 : HasDerivAt (fun t : ℝ => x j + t * (Pi.single i (1 : ℝ) : Fin 3 → ℝ) j)
-        (1 * (Pi.single i (1 : ℝ) : Fin 3 → ℝ) j) 0 :=
+    have h1 : HasDerivAt (fun t : ℝ => x j + t * ev i j)
+        (1 * ev i j) 0 :=
       ((hasDerivAt_id' (0 : ℝ)).mul_const _).const_add _
     rw [one_mul] at h1
     exact h1
   have h2 := (((h 0).pow 2).add ((h 1).pow 2)).add ((h 2).pow 2)
   unfold rsq
   convert h2 using 1
-  fin_cases i <;> simp
+  fin_cases i <;> simp [ev_apply]
 
 /-- (1 次式)·F(r²) の偏微分 -/
 theorem pd_rad {F : ℝ → ℝ} {F1 : ℝ} (c : Fin 3 → ℝ) (i : Fin 3) (x : Fin 3 → ℝ)
@@ -253,9 +263,9 @@ theorem pd_rad {F : ℝ → ℝ} {F1 : ℝ} (c : Fin 3 → ℝ) (i : Fin 3) (x :
     (hd : DifferentiableAt ℝ (fun y : Fin 3 → ℝ => (∑ j, c j * y j) * F (rsq y)) x) :
     pd i (fun y => (∑ j, c j * y j) * F (rsq y)) x
       = c i * F (rsq x) + (∑ j, c j * x j) * (F1 * (2 * x i)) := by
-  have e0 : x + (0 : ℝ) • (Pi.single i (1 : ℝ) : Fin 3 → ℝ) = x := by simp
-  have h1 := hd.hasFDerivAt.hasLineDerivAt (Pi.single i (1 : ℝ) : Fin 3 → ℝ)
-  have h2 : HasDerivAt (fun t : ℝ => F (rsq (x + t • Pi.single i (1 : ℝ)))) (F1 * (2 * x i)) 0 := by
+  have e0 : x + (0 : ℝ) • ev i = x := by simp
+  have h1 := hd.hasFDerivAt.hasLineDerivAt ev i
+  have h2 : HasDerivAt (fun t : ℝ => F (rsq (x + t • ev i))) (F1 * (2 * x i)) 0 := by
     refine HasDerivAt.comp (h₂ := F) 0 ?_ (rsq_line i x)
     rw [e0]; exact hF
   have h3 := (pd_line i x c).mul h2
@@ -269,20 +279,20 @@ theorem pd_gauA (k i a : Fin 3) (x : Fin 3 → ℝ) :
     ((gauA_contDiff i a).differentiable (by simp) x)
 
 theorem higgs_eq (a : Fin 3) :
-    higgs a = fun y => (∑ j, (Pi.single a (1 : ℝ) : Fin 3 → ℝ) j * y j) * proQ (rsq y) := by
-  funext y; simp [higgs, Pi.single_apply]
+    higgs a = fun y => (∑ j, ev a j * y j) * proQ (rsq y) := by
+  funext y; simp [higgs, ev_apply]
 
 theorem pd_higgs (k a : Fin 3) (x : Fin 3 → ℝ) :
-    pd k (higgs a) x = (Pi.single a (1 : ℝ) : Fin 3 → ℝ) k * proQ (rsq x)
+    pd k (higgs a) x = ev a k * proQ (rsq x)
       + x a * (proQ1 (rsq x) * (2 * x k)) := by
   have hd := (higgs_contDiff a).differentiable (by simp) x
   rw [higgs_eq] at hd ⊢
   rw [pd_rad _ k x (proQ_hasDerivAt (rsq_nonneg x)) hd]
-  simp [Pi.single_apply]
+  simp [ev_apply]
 
 /-- (D_i φ)^a = δ_ia (1 − r²P)Q + x_i x_a (2Q' + PQ) -/
 theorem covD_eq (i a : Fin 3) (x : Fin 3 → ℝ) :
-    covD gauA higgs i a x = (Pi.single a (1 : ℝ) : Fin 3 → ℝ) i
+    covD gauA higgs i a x = ev a i
         * ((1 - rsq x * proP (rsq x)) * proQ (rsq x))
       + x i * x a * (2 * proQ1 (rsq x) + proP (rsq x) * proQ (rsq x)) := by
   unfold covD
@@ -292,11 +302,11 @@ theorem covD_eq (i a : Fin 3) (x : Fin 3 → ℝ) :
   generalize proQ (rsq x) = Q
   generalize proQ1 (rsq x) = Q1
   unfold rsq
-  fin_cases i <;> fin_cases a <;> simp [eps3, Fin.sum_univ_three] <;> ring
+  fin_cases i <;> fin_cases a <;> simp [eps3, ev_apply, Fin.sum_univ_three] <;> ring
 
 /-- B_i^a = −δ_ia · 2(P + r²P') + x_i x_a (2P' + P²) -/
 theorem magB_eq (i a : Fin 3) (x : Fin 3 → ℝ) :
-    magB gauA i a x = -((Pi.single a (1 : ℝ) : Fin 3 → ℝ) i
+    magB gauA i a x = -(ev a i
         * (2 * (proP (rsq x) + rsq x * proP1 (rsq x))))
       + x i * x a * (2 * proP1 (rsq x) + proP (rsq x) ^ 2) := by
   unfold magB fieldF
@@ -305,7 +315,7 @@ theorem magB_eq (i a : Fin 3) (x : Fin 3 → ℝ) :
   generalize proP (rsq x) = P
   generalize proP1 (rsq x) = P1
   unfold rsq
-  fin_cases i <;> fin_cases a <;> simp [eps3, Fin.sum_univ_three] <;> ring
+  fin_cases i <;> fin_cases a <;> simp [eps3, ev_apply, Fin.sum_univ_three] <;> ring
 
 /-- Bogomolny の方程式 B = −Dφ(ℝ³ のすべての点) -/
 theorem bogomolny (i a : Fin 3) (x : Fin 3 → ℝ) :
@@ -313,6 +323,6 @@ theorem bogomolny (i a : Fin 3) (x : Fin 3 → ℝ) :
   have h1 := id1 (rsq_nonneg x)
   have h2 := id2 (rsq_nonneg x)
   rw [magB_eq, covD_eq]
-  linear_combination -(Pi.single a (1 : ℝ) : Fin 3 → ℝ) i * h1 + x i * x a * h2
+  linear_combination -ev a i * h1 + x i * x a * h2
 
 end CFT.PsMonopole
