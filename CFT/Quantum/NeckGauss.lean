@@ -30,9 +30,9 @@ theorem gauss_solves {hb : ℝ} (hh : hb ≠ 0) {Ω2 : ℝ → ℝ} {w w1 : ℝ 
       HasDerivAt (fun x : ℝ => Complex.I * (w1 η / w η) * x / hb * Psi hb w w1 η x) Pqq q ∧
       Complex.I * hb * Pη = -(hb ^ 2 / 2) * Pqq + (Ω2 η : ℂ) * q ^ 2 / 2 * Psi hb w w1 η q := by
   have hhc : (hb : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hh
-  have cr : Continuous fun s => w1 s / w s :=
-    (continuous_iff_continuousAt.mpr fun s => (h2 s).continuousAt).div
-      (continuous_iff_continuousAt.mpr fun s => (h1 s).continuousAt) h0
+  have cw : Continuous w := continuous_iff_continuousAt.mpr fun s => (h1 s).continuousAt
+  have cw1 : Continuous w1 := continuous_iff_continuousAt.mpr fun s => (h2 s).continuousAt
+  have cr : Continuous fun s => w1 s / w s := cw1.div cw h0
   have dI : HasDerivAt (fun t => ∫ s in (0 : ℝ)..t, w1 s / w s) (w1 η / w η) η :=
     intervalIntegral.integral_hasDerivAt_right (cr.intervalIntegrable _ _) cr.stronglyMeasurable.stronglyMeasurableAtFilter
       cr.continuousAt
@@ -63,8 +63,10 @@ theorem gauss_solves {hb : ℝ} (hh : hb ≠ 0) {Ω2 : ℝ → ℝ} {w w1 : ℝ 
     ring
   rw [e1]
   generalize w1 η / w η = r
-  field_simp
-  linear_combination (-(2 * hb * N * G * q ^ 2 * ((Ω2 η : ℂ) + r ^ 2)) + 2 * hb * N * G * q ^ 2 * r ^ 2) * hI
+  have ht : (hb : ℂ) * (hb : ℂ)⁻¹ = 1 := mul_inv_cancel₀ hhc
+  linear_combination (((-(Ω2 η : ℂ) - r ^ 2) * q ^ 2 / 2 * ((hb : ℂ) * (hb : ℂ)⁻¹)
+      + r ^ 2 * q ^ 2 / 2 * ((hb : ℂ) * (hb : ℂ)⁻¹) ^ 2) * N * G) * hI
+    + ((Complex.I * r * hb / 2 + (Ω2 η : ℂ) * q ^ 2 / 2 - r ^ 2 * q ^ 2 / 2 * ((hb : ℂ) * (hb : ℂ)⁻¹)) * N * G) * ht
 
 /-- |Ψ|² = |N|² exp(−Im(w′/w)q²/ħ) -/
 theorem gauss_width {hb : ℝ} (w w1 : ℝ → ℂ) (η q : ℝ) : ‖Psi hb w w1 η q‖ ^ 2
@@ -170,7 +172,7 @@ theorem neck_gauss {k : ℝ} (hk : 0 ≤ k) : ∃ w w1 : ℝ → ℂ, (∀ η, H
       rw [ha, hb] at hAB
       exact_mod_cast hAB
     -- w = f(−η) + s·i·f(η)、s は a b の符号
-    obtain ⟨s, hs⟩ : ∃ s : ℝ, 0 < s * (a * b) := ⟨a * b, by positivity⟩
+    obtain ⟨s, hs⟩ : ∃ s : ℝ, 0 < s * (a * b) := ⟨a * b, mul_self_pos.mpr hab⟩
     have m1 : ∀ x, HasDerivAt (fun x => f 0 (-x) + (Complex.I * s) * f 0 x) (-g 0 (-x) + (Complex.I * s) * g 0 x) x :=
       fun x => (n1 x).add ((p1 x).const_mul _)
     have m2 : ∀ x, HasDerivAt (fun x => -g 0 (-x) + (Complex.I * s) * g 0 x)

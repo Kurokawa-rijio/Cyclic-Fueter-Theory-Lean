@@ -38,14 +38,14 @@ theorem tri_of {j k w : ℤ → Module.End ℂ V} (h : Grav j k w) : Tri ![k, j,
   intro a b m n
   fin_cases a <;> fin_cases b <;> simp [st]
   · exact h.kk m n
-  · exact h.kj m n
+  · simpa using h.kj m n
   · exact h.kw m n
-  · exact h.jk m n
+  · simpa using h.jk m n
   · exact h.jj m n
   · exact h.jw m n
   · exact (h.kw n m).symm
   · exact (h.jw n m).symm
-  · exact h.ww.comm m n
+  · simpa using h.ww.comm m n
 
 theorem st_st (a b : Fin 3) : st a = st b ↔ a = b := by revert a b; decide
 theorem st_inv (a : Fin 3) : st (st a) = a := by revert a; decide
@@ -120,7 +120,7 @@ theorem back {lam mu nu : ℂ} (h1 : lam ≠ 0) (h2n : mu ≠ 0) (h3 : nu ≠ 0)
   have hh := h2_sq
   have p1 : (1 / (2 * Real.pi) : ℂ) * (Real.pi * lam) = lam / 2 := by field_simp; ring
   have p0 : (1 / (2 * Real.pi) : ℂ) * -(Real.pi * mu) = -(mu / 2) := by field_simp; ring
-  have p2 : (1 / (2 * Real.pi) : ℂ) * (2 * Real.pi * h2 * nu) = h2 * nu := by field_simp
+  have p2 : (1 / (2 * Real.pi) : ℂ) * (2 * Real.pi * h2 * nu) = h2 * nu := by field_simp; ring
   have c1 : lam⁻¹ * (lam / 2) = 1 / 2 := by field_simp
   have c0 : (-mu⁻¹) * -(mu / 2) = 1 / 2 := by field_simp
   have c2 : nu⁻¹ * h2 * (h2 * nu) = 1 / 2 := by

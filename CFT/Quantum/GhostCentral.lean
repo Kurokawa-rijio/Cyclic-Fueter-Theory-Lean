@@ -17,7 +17,7 @@ import Mathlib.LinearAlgebra.TensorProduct.Basic
 
 set_option maxHeartbeats 1000000
 
-namespace CFT.Ghost
+namespace CFT.Ghost -- 再
 
 open Function Finset CFT.Vir CFT.GravC CFT.VertW
 

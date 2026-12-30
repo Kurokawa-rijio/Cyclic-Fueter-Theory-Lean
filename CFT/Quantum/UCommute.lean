@@ -21,7 +21,7 @@ import Mathlib.Tactic
 
 set_option maxHeartbeats 1000000
 
-namespace CFT.UComm -- 再
+namespace CFT.UComm -- 再+
 
 open Finset
 
