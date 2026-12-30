@@ -143,8 +143,10 @@ theorem null_of_degLoop {p : Ω^ (Fin 2) S2 bp} (h : degLoop p = 0) :
   rw [h] at h0
   obtain ⟨K, k1, k2, k3, k4, k5⟩ := deg_zero_null (toSq_isSq p) h0
   refine ⟨⟨⟨⟨fun w => ⟨K w.1 (w.2 0) (w.2 1), k2 _ _ _⟩, ?_⟩, fun t => ?_, fun t => ?_⟩, ?_⟩⟩
-  · refine Continuous.subtype_mk (k1.comp ?_) _
-    fun_prop
+  · have h6 : Continuous fun w : I × (Fin 2 → I) => K w.1 (w.2 0) (w.2 1) :=
+      k1.comp (by fun_prop : Continuous fun w : I × (Fin 2 → I) =>
+        ((w.1 : ℝ), (w.2 0 : ℝ), (w.2 1 : ℝ)))
+    exact h6.subtype_mk _
   · apply Subtype.ext
     show K ((0 : I) : ℝ) (t 0) (t 1) = (p t).1
     rw [show ((0 : I) : ℝ) = 0 from rfl, k4]
