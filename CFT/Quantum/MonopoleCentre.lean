@@ -9,9 +9,9 @@
   となる。どれも SingularODE の形で、右辺の w、z、M のうち微分の階数を下げるものには s がかかっている。
 
   定理:
-    * Sys.smooth:この系の、0 の近くで有界で、同次の解を含まない解は、[0, ∞) の上で C^∞
+    * Sys.reg:この系の、0 の近くで有界な解は、すべての k について [0, ∞) の上で C^k
 
-  断り:動径の方程式からこの系の仮定(Sys)を出すところは MonopoleCentreFields。
+  断り:動径の方程式からこの系の仮定(Sys)を出すところは MonopoleCentreBounds と MonopoleSmooth。
 -/
 import CFT.Quantum.MonopoleRegularODE
 

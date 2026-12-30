@@ -10,7 +10,7 @@
     * exists_gravitating_four_dim:小さい結合で、RadialEYMH と EYMH4 の両方をみたす解があり、W、h、m は平坦な単極子に
       O(ε²) で近い(RadialEYMH が W、h、m、σ の微分可能性を保証する。EYMH4 は deriv で書いてあり、それだけでは保証しない)
 
-  断り:逆向きは述べていない。r = 0 と極 sin θ = 0 を除いた点での方程式。中心での滑らかさはまだ示していない。
+  断り:逆向きは述べていない。r = 0 と極 sin θ = 0 を除いた点での方程式。中心での滑らかさは MonopoleSmooth。
 -/
 import CFT.Quantum.MonopoleFourDim
 import CFT.Quantum.MonopoleGravity
