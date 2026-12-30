@@ -514,6 +514,7 @@ import CFT.Quantum.GeometryRederivation
 import CFT.Quantum.GravitonFock
 import CFT.Quantum.GravitonHeadline
 import CFT.Quantum.GravitonModeGeneralSolution
+import CFT.Quantum.GravityCentral
 import CFT.Quantum.GroundLevelBound
 import CFT.Quantum.H1BilocalAction
 import CFT.Quantum.H1MatterCoupling
@@ -9341,6 +9342,27 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.XV9Graviton.oscillator_unique
 #print axioms CFT.XV9Graviton.oscillator_general_solution
 #print axioms CFT.XV9Graviton.xv9_graviton_general_solution
+#print axioms CFT.GravC.isVir_L
+#print axioms CFT.GravC.isVir_improve
+#print axioms CFT.GravC.isVir_add
+#print axioms CFT.GravC.isVir_shift
+#print axioms CFT.GravC.L_commute
+#print axioms CFT.GravC.improve_commute
+#print axioms CFT.GravC.h2_sq
+#print axioms CFT.GravC.Grav.kj
+#print axioms CFT.GravC.Grav.fin2
+#print axioms CFT.GravC.osc_bp
+#print axioms CFT.GravC.ih_sq
+#print axioms CFT.GravC.osc_bm
+#print axioms CFT.GravC.bp_bm
+#print axioms CFT.GravC.bp_w
+#print axioms CFT.GravC.bm_w
+#print axioms CFT.GravC.L_lightcone
+#print axioms CFT.GravC.gravity_central
+#print axioms CFT.GravC.central_alpha
+#print axioms CFT.GravC.op_comm
+#print axioms CFT.GravC.op_fin
+#print axioms CFT.GravC.model
 #print axioms CFT.GroundLevel.Gq_deriv
 #print axioms CFT.GroundLevel.bern8
 #print axioms CFT.GroundLevel.bern4
@@ -15215,6 +15237,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.VectorStressCap.sub_int
 #print axioms CFT.VectorStressCap.reg_lim
 #print axioms CFT.VectorStressCap.vector_energy
+#print axioms CFT.Vir.lin_finsum
 #print axioms CFT.Vir.No_symm
 #print axioms CFT.Vir.prod_eq
 #print axioms CFT.Vir.No_supp

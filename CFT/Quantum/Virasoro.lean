@@ -26,6 +26,9 @@ open Function Finset
 
 variable {V : Type*} [AddCommGroup V] [Module ℂ V]
 
+theorem lin_finsum (f : Module.End ℂ V) {g : ℤ → V} (hg : (support g).Finite) : f (∑ᶠ k, g k) = ∑ᶠ k, f (g k) :=
+  f.toAddMonoidHom.map_finsum hg
+
 /-- 振動子の関係（定義） -/
 structure Osc (a : ℤ → Module.End ℂ V) : Prop where
   comm : ∀ m n, a m * a n = a n * a m + (if m + n = 0 then (m : ℂ) else 0) • (1 : Module.End ℂ V)
@@ -141,7 +144,7 @@ theorem L_a {a : ℤ → Module.End ℂ V} (h : Osc a) (n m : ℤ) : L h n * a m
     rfl
   simp only [LinearMap.mul_apply, LinearMap.sub_apply, LinearMap.smul_apply]
   rw [L_apply, L_apply, finsum_congr pt, finsum_add_distrib s1 ((s2.union s3).subset (support_add _ _)),
-    finsum_add_distrib s2 s3, e2, e3, map_smul, map_finsum (a m) (No_supp h n v)]
+    finsum_add_distrib s2 s3, e2, e3, map_smul, lin_finsum (a m) (No_supp h n v)]
   module
 
 /-- 中心項の係数（定義） -/
@@ -313,7 +316,7 @@ theorem virasoro {a : ℤ → Module.End ℂ V} (h : Osc a) (m n : ℤ) :
     show -((n : ℂ) - k) • No a (m + n - k) k v + -(((k : ℂ) - m) • No a (m + n - k) k v) = _
     module
   simp only [LinearMap.mul_apply, LinearMap.add_apply, LinearMap.smul_apply, LinearMap.one_apply]
-  rw [L_apply h n v, map_smul, map_finsum (L h m) (No_supp h n v), finsum_congr pt,
+  rw [L_apply h n v, map_smul, lin_finsum (L h m) (No_supp h n v), finsum_congr pt,
     finsum_add_distrib s1 ((s2.union ((s3.union s4).subset (support_add _ _))).subset (support_add _ _)),
     finsum_add_distrib s2 ((s3.union s4).subset (support_add _ _)), finsum_add_distrib s3 s4, t3, t4, D_sum,
     ← add_assoc (∑ᶠ k : ℤ, -((n : ℂ) - k) • No a (m + n - k) k v), t23, L_apply h n (L h m v), L_apply h (m + n) v]
