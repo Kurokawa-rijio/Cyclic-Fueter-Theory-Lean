@@ -554,6 +554,7 @@ import CFT.Quantum.MagneticCanonicalWeights
 import CFT.Quantum.MagneticChargeThermo
 import CFT.Quantum.MagneticPhaseSelection
 import CFT.Quantum.MassAction
+import CFT.Quantum.MassActionSolve
 import CFT.Quantum.MeasureCut
 import CFT.Quantum.MeasureLimit
 import CFT.Quantum.MeasureMain
@@ -1331,6 +1332,7 @@ import CFT.Unification.NonemptyIX14
 import CFT.Unification.NonemptyIX34
 import CFT.Unification.NonemptyIndex
 import CFT.Unification.NonemptyIndexHand
+import CFT.Unification.NonemptyMassAction
 import CFT.Unification.NonemptyNew
 import CFT.Unification.NonemptyRestA
 import CFT.Unification.NonemptyRestB
@@ -9807,6 +9809,13 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.MassAct.wF_cont
 #print axioms CFT.MassAct.gS_cont
 #print axioms CFT.MassAct.sm_grad
+#print axioms CFT.MassAct.jetH
+#print axioms CFT.MassAct.jetK
+#print axioms CFT.MassAct.mass_line
+#print axioms CFT.MassAct.HK_const
+#print axioms CFT.MassAct.classical_iff
+#print axioms CFT.MassAct.quantum_solution
+#print axioms CFT.MassAct.quantum_rigid
 #print axioms CFT.Semiclassical.cut
 #print axioms CFT.Semiclassical.cutF_cc
 #print axioms CFT.Semiclassical.cutF_NF
@@ -20116,6 +20125,9 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonemptyIndexHand.nv_SphericalReductionDerivation_first_variation_boundary_iff_el_reduced
 #print axioms CFT.NonemptyIndexHand.nv_WgcCasimirDirac_xiv7_casimir_ranges_meet_only_at_boundary
 #print axioms CFT.NonemptyIndexHand.nv_XV2526_xv26_headline_assembly
+#print axioms CFT.MassActExamples.hz_deriv
+#print axioms CFT.MassActExamples.hz_dom
+#print axioms CFT.MassActExamples.crosses_horizon
 #print axioms CFT.NonemptyNew.nv_SchwEigen_psi_eq
 #print axioms CFT.NonemptyNew.nv_SchwEigen_psi_asymptotic
 #print axioms CFT.NonemptyNew.nv_SchwEigen_gamma_sq

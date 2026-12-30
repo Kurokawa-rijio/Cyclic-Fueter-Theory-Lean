@@ -93,7 +93,7 @@ theorem eta_line {L r r1 : ℝ → ℝ} {dL dr dr1 t m q w : ℝ} (hL : HasDeriv
   have y0' : 0 < r t * r1 t + √(Pj m q (L t) (r t) (r1 t)) := by rw [← hw]; exact y0
   have b := ((hy.add a).log y0'.ne').sub (hL.log L0.ne')
   refine b.congr_deriv ?_
-  simp only [Pi.add_apply, Pi.mul_apply]
+  try simp only [Pi.add_apply, Pi.mul_apply]
   rw [← hw]
   have e : kj m q (r t) = ((r t * r1 t) ^ 2 - w ^ 2) / L t ^ 2 := by
     rw [w2]; field_simp
@@ -115,7 +115,7 @@ theorem sj_line {L r r1 : ℝ → ℝ} {dL dr dr1 t m q w : ℝ} (hL : HasDerivA
   have w0 : 0 < w := by rw [hw]; exact Real.sqrt_pos.mpr P0
   have w2 : w ^ 2 = (r t * r1 t) ^ 2 - L t ^ 2 * kj m q (r t) := by rw [hw, Real.sq_sqrt P0.le]; rfl
   refine (a.sub ((hr.mul hr1).mul b)).congr_deriv ?_
-  simp only [Pi.mul_apply]
+  try simp only [Pi.mul_apply]
   rw [← hw]
   have e : kj m q (r t) = ((r t * r1 t) ^ 2 - w ^ 2) / L t ^ 2 := by
     rw [w2]; field_simp
