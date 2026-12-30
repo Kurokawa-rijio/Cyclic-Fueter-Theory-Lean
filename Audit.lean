@@ -356,6 +356,7 @@ import CFT.Quantum.BerryWignerHeadlineAssembly
 import CFT.Quantum.BerryWignerLorentzAction
 import CFT.Quantum.BetaNeckEllipsoidClassification
 import CFT.Quantum.BlackHoleThermodynamics
+import CFT.Quantum.BothSidesClosed
 import CFT.Quantum.CDClosureSummary
 import CFT.Quantum.CDSectorPotential
 import CFT.Quantum.CanonicalAction
@@ -7033,6 +7034,16 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Thermo.mass_function
 #print axioms CFT.Thermo.horizon_iff
 #print axioms CFT.Thermo.lighter_extremal
+#print axioms CFT.BothC.TT_comm
+#print axioms CFT.BothC.lf_neg_add
+#print axioms CFT.BothC.lf_neg
+#print axioms CFT.BothC.bc_lf
+#print axioms CFT.BothC.lf_smul
+#print axioms CFT.BothC.lf_addd
+#print axioms CFT.BothC.can_lf
+#print axioms CFT.BothC.lc_lf
+#print axioms CFT.BothC.modes_lf
+#print axioms CFT.BothC.both_closed
 #print axioms CFT.CDClosure.ghor_denom_pos
 #print axioms CFT.CDClosure.ghor_from_blocks
 #print axioms CFT.CDClosure.ghor_values
@@ -11161,6 +11172,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NeckG.gauss_width
 #print axioms CFT.NeckG.width_pos
 #print axioms CFT.NeckG.neck_gauss
+#print axioms CFT.NeckG.N_sq
+#print axioms CFT.NeckG.norm_conserved
 #print axioms CFT.NeckOptics.pw_deriv
 #print axioms CFT.NeckOptics.pw_deriv2
 #print axioms CFT.NeckOptics.cos_deriv

@@ -1,5 +1,5 @@
 /-
-  XV.13 の部品（B）：ゴースト b, c の中心電荷 −26 と、全体の余分な項が 0 になること。
+  XV.13 の部品（B）：ゴースト b, c の中心電荷 −26 と、片方の向き・U = 0 で余分な項が 0 になること。
 
   {b_m, c_n} = δ_{m+n,0}、{b,b} = {c,c} = 0 と、どの v でも十分大きい n で b_n v = c_n v = 0 をみたす作用素（`BC`）から
     L^g_n = Σ_l (n + l) :b_{n−l}c_l:
@@ -9,6 +9,7 @@
   と、余分な項なしで閉じる（`anomaly_free`）。α では α = −23ħ/(24π) にあたる（`central_alpha`）。
   仮定をみたす具体的な作用素が、外積代数の上にある（`ghost_model`、`full_model`）。
   この計算と 26 という数は弦理論でよく知られたもので、新しい結果ではない。
+  左右両方の向きは `BothSidesClosed` にある。
   範囲：U = 0 の代数だけ。BRST 演算子と物理的状態は扱わない。
 -/
 import CFT.Quantum.VertexWeight
@@ -362,7 +363,7 @@ theorem anomaly_free {j k w : ℤ → Module.End ℂ V} (g : Grav j k w) (h : BC
 
 /-! ### 具体的な模型 -/
 
-/-- 外積代数（変数は b と c の、負または 0 の番号）（略記） -/
+/-- 外積代数（変数は b と c の、負または 0 の番号。使わない変数 (true, 0) を一つ含む）（略記） -/
 abbrev M0 := (Bool × ℕ) →₀ ℂ
 abbrev Ext := CliffordAlgebra (0 : QuadraticForm ℂ M0)
 

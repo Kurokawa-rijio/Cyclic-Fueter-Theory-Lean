@@ -5,12 +5,14 @@
     iħ∂_ηΨ = (−(ħ²/2)∂_q² + ½Ω²(η)q²)Ψ、 Ω² = k² − sech²η
   を考える（Ω² は負にもなり、そこでは反転した振動子）。w″ = −Ω²w をみたし Im(w̄w′) > 0 の複素数の解 w があれば、
     Ψ = N(η) exp(i(w′/w)q²/(2ħ))、 N = exp(−½∫w′/w)
-  が解で、いつも積分できる Gauss 関数である（`gauss_solves`、`gauss_width`）。
-  首では、k > 0 で過去の真空に合う w = conj f_k、k = 0 でも別の w がとれる（`neck_gauss`）。
+  が解で（`gauss_solves`）、ħ > 0 なら ∫|Ψ|²dq は有限で、η によらない（`norm_conserved`）。
+  首では、k > 0 で過去の真空に合う w = conj f_k がとれる。k = 0 でも w はとれるが、自然な真空ではなく一つの選び方である（`neck_gauss`）。
+  q は φ = √2ℓW のモードの係数にあたる。
   範囲：モードを一つずつ扱う。W の揺れの 2 次まで（重力の揺れは止める）。
 -/
 import CFT.Quantum.NeckBogoliubov
 import Mathlib.MeasureTheory.Integral.FundThmCalculus
+import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 
 set_option maxHeartbeats 1000000
 
@@ -194,5 +196,68 @@ theorem neck_gauss {k : ℝ} (hk : 0 ≤ k) : ∃ w w1 : ℝ → ℂ, (∀ η, H
       ring
     rw [this]
     linarith
+
+/-- N²w は一定 -/
+theorem N_sq {w w1 : ℝ → ℂ} (h0 : ∀ η, w η ≠ 0) (h1 : ∀ η, HasDerivAt w (w1 η) η) (cw1 : Continuous w1) (η : ℝ) :
+    Complex.exp (-(1 / 2) * ∫ s in (0 : ℝ)..η, w1 s / w s) ^ 2 * w η = w 0 := by
+  have cw : Continuous w := continuous_iff_continuousAt.mpr fun s => (h1 s).continuousAt
+  have cr : Continuous fun s => w1 s / w s := cw1.div cw h0
+  have e : ∀ x, Complex.exp (-(1 / 2) * ∫ s in (0 : ℝ)..x, w1 s / w s) ^ 2 = Complex.exp (-(∫ s in (0 : ℝ)..x, w1 s / w s)) :=
+    fun x => by rw [← Complex.exp_nat_mul]; congr 1; push_cast; ring
+  have d : ∀ x, HasDerivAt (fun x => Complex.exp (-(∫ s in (0 : ℝ)..x, w1 s / w s)) * w x) 0 x := fun x => by
+    have dI : HasDerivAt (fun t => ∫ s in (0 : ℝ)..t, w1 s / w s) (w1 x / w x) x :=
+      intervalIntegral.integral_hasDerivAt_right (cr.intervalIntegrable _ _)
+        cr.stronglyMeasurable.stronglyMeasurableAtFilter cr.continuousAt
+    refine ((HasDerivAt.cexp dI.neg).mul (h1 x)).congr_deriv ?_
+    have := div_mul_cancel₀ (w1 x) (h0 x)
+    linear_combination (-Complex.exp (-(∫ s in (0 : ℝ)..x, w1 s / w s))) * this
+  have := is_const_of_deriv_eq_zero (fun x => (d x).differentiableAt) (fun x => (d x).deriv) η 0
+  beta_reduce at this
+  rw [e, this]
+  simp
+
+/-- XV.13 の部品（C1）：∫|Ψ|²dq は有限で、時間によらない -/
+theorem norm_conserved {hb : ℝ} (hh : 0 < hb) {Ω2 : ℝ → ℝ} {w w1 : ℝ → ℂ} (h1 : ∀ η, HasDerivAt w (w1 η) η)
+    (h2 : ∀ η, HasDerivAt w1 (-(Ω2 η : ℂ) * w η) η) (hp : 0 < (conj (w 0) * w1 0).im) (η : ℝ) :
+    MeasureTheory.Integrable (fun q => ‖Psi hb w w1 η q‖ ^ 2) ∧
+    ∫ q, ‖Psi hb w w1 η q‖ ^ 2 = √(Real.pi * hb / (conj (w 0) * w1 0).im) * ‖w 0‖ := by
+  have hw := width_pos h1 h2 hp
+  have cw1 : Continuous w1 := continuous_iff_continuousAt.mpr fun s => (h2 s).continuousAt
+  have hN := N_sq (fun x => (hw x).1) h1 cw1 η
+  have hN' := congrArg norm hN
+  rw [norm_mul, norm_pow] at hN'
+  have hne := (hw η).1
+  have hn : 0 < ‖w η‖ := norm_pos_iff.mpr hne
+  -- Im(w̄w′) は一定
+  have c1 : ∀ x, HasDerivAt (fun s => conj (w s)) (conj (w1 x)) x := fun x => conj_d (h1 x)
+  have c2 : ∀ x, HasDerivAt (fun s => conj (w1 s)) (-(Ω2 x : ℂ) * conj (w x)) x := fun x => by
+    have := conj_d (h2 x)
+    rwa [map_mul, map_neg, Complex.conj_ofReal] at this
+  have hW := congrArg Complex.im (wron (V := fun x => -(Ω2 x : ℂ)) c1 c2 h1 h2 η 0)
+  have im2 : ∀ a b : ℂ, (conj a * b - conj b * a).im = 2 * (conj a * b).im := fun a b => by
+    simp only [Complex.sub_im, Complex.mul_im, Complex.conj_re, Complex.conj_im]; ring
+  rw [im2, im2] at hW
+  obtain ⟨c, hc⟩ : ∃ c, c = (conj (w 0) * w1 0).im := ⟨_, rfl⟩
+  rw [← hc] at hp hW ⊢
+  have hr : (w1 η / w η).im = c / ‖w η‖ ^ 2 := by
+    have h3 : (conj (w η) * w1 η).im = c := by linarith
+    have h4 : w1 η / w η = (conj (w η) * w1 η) / ((‖w η‖ ^ 2 : ℝ) : ℂ) := by
+      rw [← Complex.normSq_eq_norm_sq, ← Complex.mul_conj]
+      have : conj (w η) ≠ 0 := (map_ne_zero _).mpr hne
+      field_simp
+      ring
+    rw [h4, Complex.div_ofReal_im, h3]
+  have hb0 : 0 < c / ‖w η‖ ^ 2 / hb := by positivity
+  have e : (fun q => ‖Psi hb w w1 η q‖ ^ 2) = fun q =>
+      ‖Complex.exp (-(1 / 2) * ∫ s in (0 : ℝ)..η, w1 s / w s)‖ ^ 2 * Real.exp (-(c / ‖w η‖ ^ 2 / hb) * q ^ 2) := funext fun q => by
+    rw [gauss_width, hr]
+    congr 2
+    ring
+  rw [e]
+  refine ⟨(integrable_exp_neg_mul_sq hb0).const_mul _, ?_⟩
+  rw [MeasureTheory.integral_mul_left, integral_gaussian]
+  have h5 : Real.pi / (c / ‖w η‖ ^ 2 / hb) = Real.pi * hb / c * ‖w η‖ ^ 2 := by field_simp
+  rw [h5, Real.sqrt_mul (by positivity), Real.sqrt_sq hn.le, ← hN']
+  ring
 
 end CFT.NeckG
