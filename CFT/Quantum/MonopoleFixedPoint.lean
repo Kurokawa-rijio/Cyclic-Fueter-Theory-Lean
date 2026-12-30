@@ -16,7 +16,7 @@
 -/
 import CFT.Quantum.MonopoleSource
 import Mathlib.Topology.MetricSpace.Contracting
-import Mathlib.Topology.ContinuousMap.Bounded.Normed
+import Mathlib.Topology.ContinuousMap.Bounded.Basic
 
 namespace CFT.PsMonopole
 
