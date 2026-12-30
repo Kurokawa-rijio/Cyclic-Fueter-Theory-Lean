@@ -219,10 +219,10 @@ theorem J1_closed : J1.IsClosed := by
     ext p
     constructor
     · intro h
-      obtain ⟨x, h1, h2⟩ := LinearPMap.mem_graph_iff.1 h
+      obtain ⟨x, h1, h2⟩ := (LinearPMap.mem_graph_iff _).1 h
       exact h1.symm.trans h2
     · intro h
-      exact LinearPMap.mem_graph_iff.2 ⟨⟨p.1, trivial⟩, rfl, h⟩
+      exact (LinearPMap.mem_graph_iff _).2 ⟨⟨p.1, trivial⟩, rfl, h⟩
   show IsClosed (J1.graph : Set (L2R × L2R))
   rw [e]
   exact isClosed_eq continuous_fst continuous_snd

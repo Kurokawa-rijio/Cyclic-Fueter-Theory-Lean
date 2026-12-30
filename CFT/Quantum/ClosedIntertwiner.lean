@@ -94,9 +94,7 @@ noncomputable def restR : Rep K where
     rfl)
   T_symm t _ x y := R.T_symm _ (abs_nonneg t) x y
   T_le t _ x := R.T_le _ (abs_nonneg t) x
-  T_cont x := by
-    refine ContinuousOn.subtype_mk (f := fun t => R.T |t| x) ?_ _
-    exact (R.T_cont x).comp continuous_abs.continuousOn fun t _ => abs_nonneg t
+  T_cont x := (Continuous.subtype_mk ((R.T_cont x).comp_continuous continuous_abs fun t => abs_nonneg t) _).continuousOn
   T_lim x := by
     refine tendsto_subtype_rng.2 ?_
     exact (R.T_lim x).comp tendsto_abs_atTop_atTop
@@ -195,9 +193,9 @@ theorem closable_core (ir : Irred R) {J J' : H →ₗ.[ℂ] H'} (hJ : J.graph.to
       rw [hJ]
       exact hw
     have m : MapsTo (B.prodMap B') (J.graph : Set (H × H')) (J.graph : Set (H × H')) := fun p hp => by
-      obtain ⟨x, x1, x2⟩ := LinearPMap.mem_graph_iff.1 hp
+      obtain ⟨x, x1, x2⟩ := (LinearPMap.mem_graph_iff _).1 hp
       obtain ⟨m, hm⟩ := hB x
-      refine LinearPMap.mem_graph_iff.2 ⟨⟨B x, m⟩, ?_, ?_⟩
+      refine (LinearPMap.mem_graph_iff _).2 ⟨⟨B x, m⟩, ?_, ?_⟩
       · show B x = B p.1
         rw [x1]
       · show J ⟨B x, m⟩ = B' p.2
@@ -208,7 +206,7 @@ theorem closable_core (ir : Irred R) {J J' : H →ₗ.[ℂ] H'} (hJ : J.graph.to
   have le : J.graph ≤ J'.graph := by
     rw [← hJ]
     exact J.graph.le_topologicalClosure
-  have fx : ∀ (w : W2 H H'), w ∈ G → ∃ x : J'.domain, (x : H) = w.fst ∧ J' x = w.snd := fun w hw => LinearPMap.mem_graph_iff.1 hw
+  have fx : ∀ (w : W2 H H'), w ∈ G → ∃ x : J'.domain, (x : H) = w.fst ∧ J' x = w.snd := fun w hw => (LinearPMap.mem_graph_iff _).1 hw
   have g0 : ∃ w ∈ G, w.fst ≠ 0 := by
     obtain ⟨x, hx⟩ := j0
     refine ⟨e.symm ((x : H), J x), le (J.mem_graph x), fun h0 => hx ?_⟩
@@ -221,7 +219,7 @@ theorem closable_core (ir : Irred R) {J J' : H →ₗ.[ℂ] H'} (hJ : J.graph.to
     have xy : y = x := Subtype.ext (y1.trans w1)
     rw [← w2, ← y2, xy]
   have val' : ∀ x : J.domain, J x = A x := fun x => by
-    obtain ⟨y, y1, y2⟩ := LinearPMap.mem_graph_iff.1 (le (J.mem_graph x))
+    obtain ⟨y, y1, y2⟩ := (LinearPMap.mem_graph_iff _).1 (le (J.mem_graph x))
     have y1' : (y : H) = x := y1
     have y2' : J' y = J x := y2
     rw [← y2', val, y1']
