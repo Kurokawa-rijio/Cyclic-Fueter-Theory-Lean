@@ -4,7 +4,7 @@
   正準交換関係をみたす場の係数 P_i(n), d_i(n) と、左右のゴーストをもつ一つの空間があり、α = −23ħ/(24π) のとき、
   場から作った左右の拘束（ゴーストと定数 −1 を足したもの）𝒯, 𝒯′ は
     [𝒯_m, 𝒯_n] = (m−n)𝒯_{m+n}、 [𝒯′_m, 𝒯′_n] = (m−n)𝒯′_{m+n}、 [𝒯_m, 𝒯′_n] = 0
-  をみたす（`both_closed`）。仮定は ħ ≠ 0 だけである。
+  をみたす（`both_closed`）。空間は 0 でない。仮定は ħ ≠ 0 と、規格化 λμ = ħ/π、ν² = ħ/2π だけである。
   範囲：U = 0。左右のゴーストは互いに交換する作用素として作った（拘束はゴーストの二次式なので、反交換でも同じ関係になる）。
 -/
 import CFT.Quantum.GhostCentral
@@ -176,16 +176,43 @@ theorem closed_gen {V0 E : Type*} [AddCommGroup V0] [Module ℂ V0] [AddCommGrou
       · exact (lf_rf _ (bM n)).symm
       · exact (lf_rf _ (cM n)).symm
 
+/-- 値 1 をとる一次形式がある（定義）。空間が 0 でないことを確かめるために使う -/
+def HasF (V : Type*) [AddCommGroup V] [Module ℂ V] : Prop := ∃ (f : V →ₗ[ℂ] ℂ) (v : V), f v = 1
+
+theorem HasF.nontrivial {V : Type*} [AddCommGroup V] [Module ℂ V] (h : HasF V) : Nontrivial V := by
+  obtain ⟨f, v, hv⟩ := h
+  exact ⟨⟨v, 0, fun h0 => by rw [h0, map_zero] at hv; exact zero_ne_one hv⟩⟩
+
+theorem hasF_t (h1 : HasF V1) (h2 : HasF V2) : HasF (V1 ⊗[ℂ] V2) := by
+  obtain ⟨f, v, hf⟩ := h1
+  obtain ⟨g, w, hg⟩ := h2
+  refine ⟨(LinearMap.mul' ℂ ℂ).comp (TensorProduct.map f g), v ⊗ₜ w, ?_⟩
+  rw [LinearMap.comp_apply, TensorProduct.map_tmul, hf, hg, LinearMap.mul'_apply, one_mul]
+
+theorem hasF_R : HasF VertM.R :=
+  ⟨(MvPolynomial.aeval (R := ℂ) (S₁ := ℂ) (fun _ => (0 : ℂ))).toLinearMap, 1, map_one (MvPolynomial.aeval (R := ℂ) (S₁ := ℂ) _)⟩
+
+theorem hasF_T2 : HasF T2 := hasF_t (V1 := VertM.R) (V2 := VertM.R) hasF_R hasF_R
+
+theorem hasF_S2 : HasF S2 := by
+  obtain ⟨f, v, hf⟩ := hasF_T2
+  refine ⟨f.comp (Finsupp.lapply 0), Finsupp.single 0 v, ?_⟩
+  rw [LinearMap.comp_apply, Finsupp.lapply_apply, Finsupp.single_eq_same, hf]
+
+theorem hasF_Ext : HasF Ext :=
+  ⟨(CliffordAlgebra.lift (0 : QuadraticForm ℂ M0) (A := ℂ) ⟨0, fun m => by simp⟩).toLinearMap, 1,
+    map_one (CliffordAlgebra.lift (0 : QuadraticForm ℂ M0) (A := ℂ) ⟨0, fun m => by simp⟩)⟩
+
 /-- XV.13 の部品：場から作った左右両方の拘束が、α = −23ħ/(24π) で、余分な項なしに同時に閉じる空間がある（U = 0） -/
 theorem both_closed {hb lam mu nu : ℂ} (hh : hb ≠ 0) (hl : lam * mu = hb / Real.pi) (hn : nu * nu = hb / (2 * Real.pi)) :
-    ∃ (V : Type) (_ : AddCommGroup V) (_ : Module ℂ V), Closed V hb lam mu nu := by
+    ∃ (V : Type) (_ : AddCommGroup V) (_ : Module ℂ V), Nontrivial V ∧ Closed V hb lam mu nu := by
   have cc : ∀ a b m n, (![JL 1 0 1, JL 0 1 1, JL 2 2 1] : Fin 3 → ℤ → Module.End ℂ S2) a m
       * (![JRt 1 0 1, JRt 0 1 1, JRt 2 2 1] : Fin 3 → ℤ → Module.End ℂ S2) b n
       = (![JRt 1 0 1, JRt 0 1 1, JRt 2 2 1] : Fin 3 → ℤ → Module.End ℂ S2) b n
         * (![JL 1 0 1, JL 0 1 1, JL 2 2 1] : Fin 3 → ℤ → Module.End ℂ S2) a m := by
     intro a b m n
     fin_cases a <;> fin_cases b <;> exact JL_JR _ _ _ _ _ _ _ _
-  exact ⟨_, _, _, closed_gen (V0 := S2) (E := Ext) hh hl hn (FieldR.tri_of (gravL 1 1 1)) (FieldR.tri_of (gravR 1 1 1))
+  exact ⟨_, _, _, (hasF_t (hasF_t hasF_S2 hasF_Ext) hasF_Ext).nontrivial, closed_gen (V0 := S2) (E := Ext) hh hl hn (FieldR.tri_of (gravL 1 1 1)) (FieldR.tri_of (gravR 1 1 1))
     (gravL 1 1 1) (gravR 1 1 1) cc ghost_model⟩
 
 end CFT.BothC

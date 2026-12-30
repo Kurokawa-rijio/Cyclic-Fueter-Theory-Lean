@@ -12,8 +12,8 @@
 
   定理:
     * cart_of_radial:動径の方程式の解で、中心で滑らかなもの(SmoothCentre)は、すべての X で CartEYMH をみたす
-    * cart_smooth:計量・ゲージ場・Higgs 場の成分は ℝ⁴ 全体で C^∞ で、√−g = S > 0
-    * exists_cartesian:結合 α² = ε² が小さいとき、このような解がある
+    * cart_smooth:計量・ゲージ場・Higgs 場の成分は ℝ⁴ 全体で C^∞ で、√−g > 0(vol_S:√−g = S)
+    * exists_cartesian:結合 α² = ε² が小さいとき、このような解がある(N ≥ 1/2、遠方で W → 0、h → 1、σ → 1)
 
   断り:ゲージ結合 1、Higgs の遠方の値 1、ポテンシャル 0。球座標・A³ = cos θ dφ のゲージとの間の変換は、ここでは使っていない
   (同じ動径の関数から作った二つの形が、それぞれ方程式をみたすことを、別々に示した)。
@@ -214,8 +214,9 @@ theorem cart_core (dU : D2 U U1 U2) (dH : D2 H H1 H2) (dM : D2 M M1 M2) (dS : D2
         linear_combination dl i j * zA + X i.succ * X j.succ * zB
     have tF : tr4 (gI (TT M S) M X) (fsq (gI (TT M S) M X) (fT ((J (rh X)).p (rh X)) ((J (rh X)).q) X))
         = (J (rh X)).ft (rh X) := by
-      have e : fsq (gI (TT M S) M X) (fT ((J (rh X)).p (rh X)) ((J (rh X)).q) X) = sT _ _ X := by
-        funext i j; exact fsq_eq _ _ X i j
+      have e : ∀ p q, fsq (gI (TT M S) M X) (fT p q X) = sT ((1 - 2 * rh X * M (rh X)) * p ^ 2 + (p + rh X * q) ^ 2)
+          (2 * M (rh X) * p ^ 2 - 2 * p * q - rh X * q ^ 2) X := fun p q => by
+        funext i j; exact fsq_eq p q X i j
       rw [e, tr_eq]; rfl
     have lin : ∀ (P Q D : Fin 4 → Fin 4 → ℝ) (c : ℝ), tr4 (gI (TT M S) M X) (fun i j => 2 * al * (P i j - 1 / 4 * Q i j * c
         + D i j)) = 2 * al * (tr4 (gI (TT M S) M X) P - 1 / 4 * tr4 (gI (TT M S) M X) Q * c + tr4 (gI (TT M S) M X) D) := by
@@ -223,8 +224,14 @@ theorem cart_core (dU : D2 U U1 U2) (dH : D2 H H1 H2) (dM : D2 M M1 M2) (dS : D2
       simp only [tr4, Fin.sum_univ_four]; ring
     have sc : tr4 (gI (TT M S) M X) (ric (gM (TT M S) (FF M)) X)
         = 2 * al * tr4 (gI (TT M S) M X) (dsq (dT ((J (rh X)).A (rh X)) ((J (rh X)).B) X)) := by
-      have e : ric (gM (TT M S) (FF M)) X = _ := by funext i j; exact hR i j
-      rw [e, lin, tF, tr_g _ _ _ X hT hF]; ring
+      have e : ric (gM (TT M S) (FF M)) X = fun i j =>
+          2 * al * (fsq (gI (TT M S) M X) (fT ((J (rh X)).p (rh X)) ((J (rh X)).q) X) i j
+            - 1 / 4 * (fun i j => gM (TT M S) (FF M) i j X) i j * (J (rh X)).ft (rh X)
+            + dsq (dT ((J (rh X)).A (rh X)) ((J (rh X)).B) X) i j) := by
+        funext i j; exact hR i j
+      rw [e]
+      refine (lin _ (fun i j => gM (TT M S) (FF M) i j X) _ _).trans ?_
+      rw [tF, tr_g _ _ _ X hT hF]; ring
     intro i j
     have e1 : ein (gM (TT M S) (FF M)) X i j = ric (gM (TT M S) (FF M)) X i j
         - 1 / 2 * gM (TT M S) (FF M) i j X * tr4 (ginv (gM (TT M S) (FF M)) X) (ric (gM (TT M S) (FF M)) X) := rfl
@@ -247,7 +254,7 @@ theorem cart_core (dU : D2 U U1 U2) (dH : D2 H H1 H2) (dM : D2 M M1 M2) (dS : D2
         have p := d_p (H := H) (H1 := H1) (H2 := H2) (M := M) (M1 := M1) (M2 := M2) (S := S) (S1 := S1) (S2 := S2) dU r0
         exact ((dS.d0 _ r0).mul ((((dU.d0 _ r0).pow 2).add ((dU.d1 _ r0).const_mul 2)).add
           (((dM.d0 _ r0).const_mul 2).mul p))).congr_deriv (by
-            simp only [Nat.cast_ofNat, Nat.add_one_sub_one, pow_one])
+            simp only [Nat.cast_ofNat, Nat.add_one_sub_one, pow_one]; rfl)
       have t := ym_table (U := U) X (d_u (H := H) (H1 := H1) (H2 := H2) dU dM dS r0) hv j a
       refine t.trans ?_
       have t2 := cur_table (H (rh X)) (S (rh X) * (J (rh X)).A (rh X)) ((J (rh X)).bh (rh X)) X j a
@@ -323,13 +330,15 @@ end
 /-- 小さい結合で、直交座標のすべての点(中心も含む)で 4 次元の方程式の全成分をみたす、滑らかな単極子がある -/
 theorem exists_cartesian : ∃ ε₀ K : ℝ, 0 < ε₀ ∧ 0 ≤ K ∧ ∀ ε, 0 < ε → ε < ε₀ →
     ∃ W W1 h h1 m σ U H M S : ℝ → ℝ, RadialEYMH (ε ^ 2) W W1 h h1 m σ ∧ Near (K * ε ^ 2) W h m
+      ∧ (∀ r, 0 < r → 1 / 2 ≤ nn m r) ∧ (Tendsto W atTop (𝓝 0) ∧ Tendsto h atTop (𝓝 1) ∧ Tendsto σ atTop (𝓝 1))
       ∧ SmoothCentre W h m σ U H M S
       ∧ (∀ X, CartEYMH (ε ^ 2) (gM (TT M S) (FF M)) (hA U) (hP H) X)
       ∧ ((∀ i j, ContDiff ℝ (⊤ : ℕ∞) (gM (TT M S) (FF M) i j)) ∧ (∀ i a, ContDiff ℝ (⊤ : ℕ∞) (hA U i a))
         ∧ (∀ a, ContDiff ℝ (⊤ : ℕ∞) (hP H a)) ∧ ∀ X, 0 < vol (gM (TT M S) (FF M)) X) := by
   obtain ⟨ε₀, K, h0, hK, X⟩ := exists_smooth_gravitating
   refine ⟨ε₀, K, h0, hK, fun ε he he1 => ?_⟩
-  obtain ⟨W, W1, h, h1, m, σ, U, H, M, S, a1, -, a3, -, -, a6⟩ := X ε he he1
-  exact ⟨W, W1, h, h1, m, σ, U, H, M, S, a1, a3, a6, fun X => cart_of_radial a6 a1 X, cart_smooth a6⟩
+  obtain ⟨W, W1, h, h1, m, σ, U, H, M, S, a1, -, a3, a4, a5, a6⟩ := X ε he he1
+  have l := a3.limits (by positivity)
+  exact ⟨W, W1, h, h1, m, σ, U, H, M, S, a1, a3, a4, ⟨l.2.1, l.2.2, a5⟩, a6, fun X => cart_of_radial a6 a1 X, cart_smooth a6⟩
 
 end CFT.MonopoleCartesian -- XI.7-B
