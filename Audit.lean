@@ -538,6 +538,7 @@ import CFT.Quantum.HopfLift
 import CFT.Quantum.HopfSmoothLift
 import CFT.Quantum.HopfSquareNull
 import CFT.Quantum.IdempotentRankTrace
+import CFT.Quantum.InfinitesimalCounterexample
 import CFT.Quantum.InitialPacket
 import CFT.Quantum.InvLocal
 import CFT.Quantum.InvMeasure
@@ -894,6 +895,7 @@ import CFT.Quantum.Stage4GeometryProofs
 import CFT.Quantum.StaticConformalFlat
 import CFT.Quantum.StationaryPhaseConditions
 import CFT.Quantum.StoneGenerators
+import CFT.Quantum.StoneHeadline
 import CFT.Quantum.SuperpositionNoGo
 import CFT.Quantum.TTTensorMultiplicity
 import CFT.Quantum.TTTensorReal
@@ -9676,6 +9678,35 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.HopfDeg.null_rel
 #print axioms CFT.Quantum.IdempotentRankTrace.finrank_range_eq_trace_of_idempotent
 #print axioms CFT.Quantum.IdempotentRankTrace.rank_eq_trace_of_idempotent
+#print axioms CFT.PhysInner.mulM_mem
+#print axioms CFT.PhysInner.mulM_coe
+#print axioms CFT.PhysInner.mulM_le
+#print axioms CFT.PhysInner.mulM_mul
+#print axioms CFT.PhysInner.mulM_one
+#print axioms CFT.PhysInner.mulM_lim
+#print axioms CFT.PhysInner.kap_pos
+#print axioms CFT.PhysInner.kap_meas
+#print axioms CFT.PhysInner.ek_apply
+#print axioms CFT.PhysInner.TK_cs
+#print axioms CFT.PhysInner.TK_symm
+#print axioms CFT.PhysInner.TK_lim
+#print axioms CFT.PhysInner.tr_ug
+#print axioms CFT.PhysInner.Cl.cont
+#print axioms CFT.PhysInner.Cl.mem
+#print axioms CFT.PhysInner.Cl.dif
+#print axioms CFT.PhysInner.Cl.d
+#print axioms CFT.PhysInner.Cl.add
+#print axioms CFT.PhysInner.Cl.mulc
+#print axioms CFT.PhysInner.kap_loc
+#print axioms CFT.PhysInner.cexp_deriv
+#print axioms CFT.PhysInner.Cl.k
+#print axioms CFT.PhysInner.kap_leib
+#print axioms CFT.PhysInner.genT_cl
+#print axioms CFT.PhysInner.genV_cl
+#print axioms CFT.PhysInner.D0_dense
+#print axioms CFT.PhysInner.not_intComm
+#print axioms CFT.PhysInner.infinitesimal_not_enough
+#print axioms CFT.PhysInner.infinitesimal_not_enough_nonempty
 #print axioms CFT.ModEnergy.W_le
 #print axioms CFT.ModEnergy.dens_le
 #print axioms CFT.ModEnergy.dens_sub
@@ -14428,6 +14459,26 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PhysInner.iso_of_gen
 #print axioms CFT.PhysInner.group_of_two
 #print axioms CFT.PhysInner.stone_V
+#print axioms CFT.PhysInner.gen_ker_zero
+#print axioms CFT.PhysInner.genT_sa
+#print axioms CFT.PhysInner.genV_sa
+#print axioms CFT.PhysInner.rep_ug
+#print axioms CFT.PhysInner.genP_iff
+#print axioms CFT.PhysInner.genP_eq_of
+#print axioms CFT.PhysInner.rep_unique_of
+#print axioms CFT.PhysInner.res_unique
+#print axioms CFT.PhysInner.resL_isRes
+#print axioms CFT.PhysInner.opComm_iff
+#print axioms CFT.PhysInner.vi6_stone
+#print axioms CFT.PhysInner.commOp_gen
+#print axioms CFT.PhysInner.gen_of_comm
+#print axioms CFT.PhysInner.irred_iff
+#print axioms CFT.PhysInner.vi6_operator
+#print axioms CFT.PhysInner.S_pos
+#print axioms CFT.PhysInner.S_ker
+#print axioms CFT.PhysInner.vi6_stone_nonempty
+#print axioms CFT.PhysInner.irred_iff_nonempty
+#print axioms CFT.PhysInner.vi6_operator_nonempty
 #print axioms CFT.Superposition.supO_C2
 #print axioms CFT.Superposition.supO_partials
 #print axioms CFT.Superposition.rel_M

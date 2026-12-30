@@ -535,6 +535,7 @@ import CFT.Quantum.HopfLift
 import CFT.Quantum.HopfSmoothLift
 import CFT.Quantum.HopfSquareNull
 import CFT.Quantum.IdempotentRankTrace
+import CFT.Quantum.InfinitesimalCounterexample
 import CFT.Quantum.InitialPacket
 import CFT.Quantum.InvLocal
 import CFT.Quantum.InvMeasure
@@ -891,6 +892,7 @@ import CFT.Quantum.Stage4GeometryProofs
 import CFT.Quantum.StaticConformalFlat
 import CFT.Quantum.StationaryPhaseConditions
 import CFT.Quantum.StoneGenerators
+import CFT.Quantum.StoneHeadline
 import CFT.Quantum.SuperpositionNoGo
 import CFT.Quantum.TTTensorMultiplicity
 import CFT.Quantum.TTTensorReal
