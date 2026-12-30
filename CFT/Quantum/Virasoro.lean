@@ -20,7 +20,7 @@ import Mathlib.Tactic
 
 set_option maxHeartbeats 1000000
 
-namespace CFT.Vir -- 再
+namespace CFT.Vir -- 再+
 
 open Function Finset
 

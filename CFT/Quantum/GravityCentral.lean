@@ -12,6 +12,7 @@
 -/
 import CFT.Quantum.Virasoro
 import Mathlib.Algebra.MvPolynomial.PDeriv
+import Mathlib.RingTheory.Derivation.Lie
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Tactic
 
