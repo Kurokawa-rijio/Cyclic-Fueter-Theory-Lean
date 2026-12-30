@@ -17,10 +17,12 @@ import CFT.Cartan.FirstStageSolution
 import CFT.Cartan.MovingFrame
 import CFT.Cartan.RankLowerSemicontinuity
 import CFT.Cartan.SecondStageBochnerSign
+import CFT.Cartan.SecondStageChainRule
 import CFT.Cartan.SecondStageCompatibility
 import CFT.Cartan.SecondStageConditions
 import CFT.Cartan.SecondStageDensity
 import CFT.Cartan.SecondStageEliminant
+import CFT.Cartan.SecondStageExactlyTwo
 import CFT.Cartan.SecondStageGeneric
 import CFT.Cartan.SecondStageHeadline
 import CFT.Cartan.SecondStageJet
@@ -616,6 +618,7 @@ import CFT.Quantum.MonopoleDiracOperator
 import CFT.Quantum.MonopoleEinstein
 import CFT.Quantum.MonopoleEnergy
 import CFT.Quantum.MonopoleExplicit
+import CFT.Quantum.MonopoleExplicitSolution
 import CFT.Quantum.MonopoleField
 import CFT.Quantum.MonopoleFixedPoint
 import CFT.Quantum.MonopoleFourDim
@@ -628,6 +631,7 @@ import CFT.Quantum.MonopoleProfile
 import CFT.Quantum.MonopoleRegularODE
 import CFT.Quantum.MonopoleSmooth
 import CFT.Quantum.MonopoleSource
+import CFT.Quantum.MonopoleUniqueness
 import CFT.Quantum.MonopoleYangMills
 import CFT.Quantum.MonopoleZeroModeComplete
 import CFT.Quantum.MonopoleZeroModeHeadline
@@ -1695,6 +1699,21 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Cartan.Jet.schur_pos
 #print axioms CFT.Cartan.Jet.Bj_point
 #print axioms CFT.Cartan.Jet.c2_not_nonneg
+#print axioms CFT.Cartan.Jet.d_mul
+#print axioms CFT.Cartan.Jet.d_ofNat
+#print axioms CFT.Cartan.Jet.d_half
+#print axioms CFT.Cartan.Jet.d_p2
+#print axioms CFT.Cartan.Jet.d_p3
+#print axioms CFT.Cartan.Jet.d_p4
+#print axioms CFT.Cartan.Jet.d_inv
+#print axioms CFT.Cartan.Jet.chain_B
+#print axioms CFT.Cartan.Jet.chain_GB
+#print axioms CFT.Cartan.Jet.chain_X
+#print axioms CFT.Cartan.Jet.chain_Lw
+#print axioms CFT.Cartan.Jet.chain_first_stage
+#print axioms CFT.Cartan.Jet.cE_B
+#print axioms CFT.Cartan.Jet.chain_example
+#print axioms CFT.Cartan.Jet.chain_X_nonempty
 #print axioms CFT.Cartan.Jet.li_sub
 #print axioms CFT.Cartan.Jet.rank_le_two
 #print axioms CFT.Cartan.Jet.dcan
@@ -1762,6 +1781,25 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Cartan.Jet.Cc1_zero
 #print axioms CFT.Cartan.Jet.Cc2_zero
 #print axioms CFT.Cartan.Jet.eliminant_zero
+#print axioms CFT.Cartan.Jet.id1
+#print axioms CFT.Cartan.Jet.id2
+#print axioms CFT.Cartan.Jet.dt_w1
+#print axioms CFT.Cartan.Jet.dt_w2
+#print axioms CFT.Cartan.Jet.res6_dep
+#print axioms CFT.Cartan.Jet.cramer3
+#print axioms CFT.Cartan.Jet.fl_pt
+#print axioms CFT.Cartan.Jet.fl_L
+#print axioms CFT.Cartan.Jet.w1_val
+#print axioms CFT.Cartan.Jet.w2_val
+#print axioms CFT.Cartan.Jet.mem_LK_of
+#print axioms CFT.Cartan.Jet.w1_mem
+#print axioms CFT.Cartan.Jet.w2_mem
+#print axioms CFT.Cartan.Jet.C12_li
+#print axioms CFT.Cartan.Jet.cond_rank_eq
+#print axioms CFT.Cartan.Jet.ii5_exactly_two
+#print axioms CFT.Cartan.Jet.xstar_D
+#print axioms CFT.Cartan.Jet.cond_rank_eq_nonempty
+#print axioms CFT.Cartan.Jet.C12_li_nonempty
 #print axioms CFT.Cartan.Jet.T02_map
 #print axioms CFT.Cartan.Jet.T12_map
 #print axioms CFT.Cartan.Jet.Cc1_map
@@ -10858,6 +10896,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PsMonopole.mass_zero
 #print axioms CFT.PsMonopole.fix_explicit
 #print axioms CFT.PsMonopole.exists_explicit
+#print axioms CFT.MonopoleCartesian.exists_solution_explicit
 #print axioms CFT.PsMonopole.G_hasDerivAt
 #print axioms CFT.PsMonopole.G_deriv_contDiff
 #print axioms CFT.PsMonopole.E3_deriv_contDiff
@@ -11151,6 +11190,28 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PsMonopole.cl_gG
 #print axioms CFT.PsMonopole.cl_src1
 #print axioms CFT.PsMonopole.cl_src2
+#print axioms CFT.PsMonopole.const_of
+#print axioms CFT.PsMonopole.zero_at_zero
+#print axioms CFT.PsMonopole.zero_at_top
+#print axioms CFT.PsMonopole.homA
+#print axioms CFT.PsMonopole.homL
+#print axioms CFT.PsMonopole.os_tW
+#print axioms CFT.PsMonopole.os_tK
+#print axioms CFT.PsMonopole.os_tP
+#print axioms CFT.PsMonopole.os_tQ
+#print axioms CFT.PsMonopole.os_tM
+#print axioms CFT.PsMonopole.os_gW
+#print axioms CFT.PsMonopole.os_gH
+#print axioms CFT.PsMonopole.os_gW1
+#print axioms CFT.PsMonopole.os_gR
+#print axioms CFT.PsMonopole.os_gN
+#print axioms CFT.PsMonopole.os_bd
+#print axioms CFT.PsMonopole.os_good
+#print axioms CFT.PsMonopole.quot_bd
+#print axioms CFT.PsMonopole.fix_of_radial
+#print axioms CFT.PsMonopole.ball_of_good
+#print axioms CFT.PsMonopole.sigma_unique
+#print axioms CFT.PsMonopole.unique_explicit
 #print axioms CFT.PsMonopole.alF_hasDerivAt
 #print axioms CFT.PsMonopole.beF_hasDerivAt
 #print axioms CFT.PsMonopole.al_be
