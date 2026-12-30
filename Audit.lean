@@ -673,6 +673,7 @@ import CFT.Quantum.PhysicalInnerProductIntegral
 import CFT.Quantum.PhysicalInnerProductStates
 import CFT.Quantum.PhysicalInnerProductUniquenessAssembly
 import CFT.Quantum.PhysicalStateUnique
+import CFT.Quantum.PiTwoSphere
 import CFT.Quantum.Q1CanonicalCommutator
 import CFT.Quantum.Q2SchrodingerLimit
 import CFT.Quantum.Q3AprimaAssembly
@@ -10993,6 +10994,22 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PhysState.physical_state_unique
 #print axioms CFT.PhysState.group_average
 #print axioms CFT.PhysState.group_average_pos
+#print axioms CFT.HopfDeg.continuous_sqPt
+#print axioms CFT.HopfDeg.sqPt_out
+#print axioms CFT.HopfDeg.sqPt_coe
+#print axioms CFT.HopfDeg.out_of_boundary
+#print axioms CFT.HopfDeg.toSq_isSq
+#print axioms CFT.HopfDeg.degLoop_spec
+#print axioms CFT.HopfDeg.degLoop_eq
+#print axioms CFT.HopfDeg.degLoop_homotopic
+#print axioms CFT.HopfDeg.toSq_trans
+#print axioms CFT.HopfDeg.null_of_degLoop
+#print axioms CFT.HopfDeg.degLoop_gen
+#print axioms CFT.HopfDeg.degHom_injective
+#print axioms CFT.HopfDeg.degHom_surjective
+#print axioms CFT.HopfDeg.piTwo_apply
+#print axioms CFT.HopfDeg.piTwo_gen
+#print axioms CFT.HopfDeg.homotopic_iff
 #print axioms CFT.Q1.q1_rho_one
 #print axioms CFT.Q1.q1_rho_neg_one
 #print axioms CFT.Q1.q1_rho_neg
