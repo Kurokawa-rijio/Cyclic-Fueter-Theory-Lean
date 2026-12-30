@@ -10,12 +10,13 @@
     * psW_eq, psh_eq:x ≠ 0 で W = x/sinh x、h = coth x − 1/x
     * psW_contDiff, psh_contDiff:ℝ 全体で C^∞
     * psW_deriv, psh_deriv:Bogomolny の方程式 W' = −W h(すべての x)、x² h' = 1 − W²(すべての x)
-    * ps_centre:W(0) = 1、h(0) = 0
+      (2 本目は x = 0 では h'(0) について何も言わない。x ≠ 0 での形 h' = (1 − W²)/x² が psh_hasDerivAt)
+    * ps_centre:W(0) = 1、h(0) = 0。psh_deriv_zero:h'(0) = 1/3
     * psW_tendsto, psh_tendsto:x → ∞ で W → 0、h → 1
-    * ps_bounds:x > 0 で 0 < W < 1、0 < h < 1
+    * ps_bounds:x > 0 で 0 < W < 1、0 < h < 1、1 − 1/x < h
 
   断り:平坦な空間で Higgs のポテンシャルが 0 のとき(BPS の極限)の動径関数だけを扱う。3 次元の場としての滑らかさと
-  場の方程式は次の段。重力は入っていない。
+  場の方程式は次の段(MonopoleField)。重力は入っていない。
 -/
 import Mathlib.Analysis.Analytic.OfScalars
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
@@ -41,7 +42,7 @@ theorem coE_radius (k : ℕ) : (FormalMultilinearSeries.ofScalars ℝ (coE k)).r
   refine FormalMultilinearSeries.ofScalars_radius_eq_top_of_tendsto ℝ _
     (Eventually.of_forall fun n => (coE_pos k n).ne') ?_
   refine squeeze_zero (fun n => by positivity) (fun n => ?_)
-    (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ))
+    tendsto_one_div_add_atTop_nhds_zero_nat
   have e : ((2 * (n + 1) + k)! : ℝ) = (2 * n + k + 2) * (2 * n + k + 1) * ((2 * n + k)! : ℝ) := by
     rw [show 2 * (n + 1) + k = (2 * n + k + 1) + 1 by ring, Nat.factorial_succ, Nat.factorial_succ]
     push_cast; ring
@@ -119,7 +120,7 @@ theorem T_ge {s : ℝ} (hs : 0 ≤ s) : 1 + s / 6 ≤ serE 1 s := by
   have h1 := serE_shift 1 s
   have h3 := serE_ge 3 hs
   have e1 : coE 1 0 = 1 := by simp [coE]
-  have e3 : coE 3 0 = 1 / 6 := by simp [coE, Nat.factorial]; norm_num
+  have e3 : coE 3 0 = 1 / 6 := by simp [coE, Nat.factorial]
   rw [e1] at h1
   rw [e3] at h3
   nlinarith
@@ -138,10 +139,10 @@ theorem T_deriv_contDiff : ContDiff ℝ ∞ (deriv (serE 1)) :=
 
 /-! ### 動径関数 -/
 
-/-- W = 1/T(x²) = x/sinh x -/
+/-- W = 1/T(x²)。x ≠ 0 では x/sinh x(psW_eq)、x = 0 では 1 -/
 noncomputable def psW (x : ℝ) : ℝ := (serE 1 (x ^ 2))⁻¹
 
-/-- h = 2x T'(x²)/T(x²) = coth x − 1/x -/
+/-- h = 2x T'(x²)/T(x²)。x ≠ 0 では coth x − 1/x(psh_eq)、x = 0 では 0 -/
 noncomputable def psh (x : ℝ) : ℝ := 2 * x * deriv (serE 1) (x ^ 2) / serE 1 (x ^ 2)
 
 /-- W は ℝ 全体で滑らか -/
@@ -166,7 +167,7 @@ theorem T_comp (x : ℝ) :
   rw [mul_comm] at h2
   exact h2
 
-/-- x cosh x − sinh x = x³ · 2T'(x²) -/
+/-- cosh x = T(x²) + 2x² T'(x²) -/
 theorem T_deriv_eq (x : ℝ) :
     Real.cosh x = serE 1 (x ^ 2) + x * (2 * x * deriv (serE 1) (x ^ 2)) := by
   have h1 : HasDerivAt Real.sinh (1 * serE 1 (x ^ 2) + x * (2 * x * deriv (serE 1) (x ^ 2))) x := by
@@ -184,12 +185,42 @@ theorem ps_centre : psW 0 = 1 ∧ psh 0 = 0 := by
   · rw [psW]; simp [serE_zero, coE]
   · simp [psh]
 
+/-- T' = E_3 + s E_3' -/
+theorem T_deriv_E3 (s : ℝ) : deriv (serE 1) s = serE 3 s + s * deriv (serE 3) s := by
+  have h3 : HasDerivAt (serE 3) (deriv (serE 3) s) s :=
+    ((serE_contDiff 3 (n := 1)).differentiable le_rfl s).hasDerivAt
+  have h : HasDerivAt (fun y => coE 1 0 + y * serE 3 y) (1 * serE 3 s + s * deriv (serE 3) s) s :=
+    ((hasDerivAt_id' s).mul h3).const_add _
+  have e : serE 1 = fun y => coE 1 0 + y * serE 3 y := funext (serE_shift 1)
+  rw [← e] at h
+  rw [h.deriv, one_mul]
+
+/-- 中心での傾き h'(0) = 1/3 -/
+theorem psh_deriv_zero : HasDerivAt psh (1 / 3) 0 := by
+  have hc : ContinuousAt (fun x : ℝ => 2 * deriv (serE 1) (x ^ 2) / serE 1 (x ^ 2)) 0 := by
+    refine ContinuousAt.div ?_ ?_ (T_sq_ne 0)
+    · exact (continuous_const.mul
+        (T_deriv_contDiff.continuous.comp (continuous_pow 2))).continuousAt
+    · exact ((serE_contDiff 1 (n := 1)).continuous.comp (continuous_pow 2)).continuousAt
+  have h1 : HasDerivAt psh (2 * deriv (serE 1) ((0 : ℝ) ^ 2) / serE 1 ((0 : ℝ) ^ 2)) 0 := by
+    rw [hasDerivAt_iff_tendsto_slope]
+    refine (hc.tendsto.mono_left nhdsWithin_le_nhds).congr' ?_
+    filter_upwards [self_mem_nhdsWithin] with y hy
+    have hy' : y ≠ 0 := hy
+    rw [slope_def_field, ps_centre.2, psh, sub_zero, sub_zero, eq_div_iff hy']
+    ring
+  convert h1 using 1
+  have e1 : coE 1 0 = 1 := by simp [coE]
+  have e3 : coE 3 0 = 1 / 6 := by simp [coE, Nat.factorial]
+  rw [T_deriv_E3]
+  norm_num [serE_zero, e1, e3]
+
 /-- W' = −W h(すべての x) -/
 theorem psW_deriv (x : ℝ) : HasDerivAt psW (-(psW x * psh x)) x := by
   have h := T_sq_ne x
   have h1 := (T_comp x).inv h
   convert h1 using 1
-  rw [psW, psh]; field_simp; ring
+  rw [psW, psh]; ring
 
 /-- x² h' = 1 − W²(すべての x) -/
 theorem psh_deriv (x : ℝ) : x ^ 2 * deriv psh x = 1 - psW x ^ 2 := by
@@ -206,9 +237,11 @@ theorem psh_deriv (x : ℝ) : x ^ 2 * deriv psh x = 1 - psW x ^ 2 := by
       filter_upwards [isOpen_ne.mem_nhds hx] with y hy
       exact psh_eq hy
     rw [h3.deriv_eq, h1.deriv, psW_eq hx]
-    have h4 := Real.cosh_sq x
-    field_simp
-    linear_combination -x ^ 2 * h4
+    have h4 : Real.sinh x * Real.sinh x - Real.cosh x * Real.cosh x = -1 := by
+      have := Real.cosh_sq x
+      nlinarith
+    rw [h4, mul_add, mul_one_div_cancel (pow_ne_zero 2 hx), div_pow]
+    ring
 
 /-- x ≠ 0 での形 h' = (1 − W²)/x² -/
 theorem psh_hasDerivAt {x : ℝ} (hx : x ≠ 0) : HasDerivAt psh ((1 - psW x ^ 2) / x ^ 2) x := by

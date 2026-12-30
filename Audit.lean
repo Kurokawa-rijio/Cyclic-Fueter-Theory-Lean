@@ -589,6 +589,7 @@ import CFT.Quantum.MomentumSpaceMetrics
 import CFT.Quantum.MonopoleDiracBase
 import CFT.Quantum.MonopoleDiracGauge
 import CFT.Quantum.MonopoleDiracOperator
+import CFT.Quantum.MonopoleField
 import CFT.Quantum.MonopoleModeAnalysis
 import CFT.Quantum.MonopoleProfile
 import CFT.Quantum.MonopoleZeroModeComplete
@@ -822,6 +823,7 @@ import CFT.Quantum.ReducedNeckAssembly
 import CFT.Quantum.ReducedVariationConverse
 import CFT.Quantum.ReissnerNordstromTemperature
 import CFT.Quantum.ResidualGauge
+import CFT.Quantum.ResolventCommutator
 import CFT.Quantum.ReviewFollowups
 import CFT.Quantum.RotatingNeckCurvature
 import CFT.Quantum.RotatingNeckGeometry
@@ -871,6 +873,7 @@ import CFT.Quantum.SemiclassicalFlow
 import CFT.Quantum.SemiclassicalLimit
 import CFT.Quantum.SemiclassicalMeasure
 import CFT.Quantum.SemiclassicalWigner
+import CFT.Quantum.SemigroupGenerator
 import CFT.Quantum.Sl2Multiplicity
 import CFT.Quantum.SphericalJetRealization
 import CFT.Quantum.SphericalReductionAngleDensity
@@ -10200,6 +10203,35 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.MonopoleDirac.DA_comp
 #print axioms CFT.MonopoleDirac.monopole_eq_zero_iff
 #print axioms CFT.MonopoleDirac.DA_congr
+#print axioms CFT.PsMonopole.G_hasDerivAt
+#print axioms CFT.PsMonopole.G_deriv_contDiff
+#print axioms CFT.PsMonopole.E3_deriv_contDiff
+#print axioms CFT.PsMonopole.T_first
+#print axioms CFT.PsMonopole.T_ode
+#print axioms CFT.PsMonopole.proP_hasDerivAt
+#print axioms CFT.PsMonopole.proQ_hasDerivAt
+#print axioms CFT.PsMonopole.T_eq
+#print axioms CFT.PsMonopole.proP_eq
+#print axioms CFT.PsMonopole.proQ_eq
+#print axioms CFT.PsMonopole.id1
+#print axioms CFT.PsMonopole.numN_zero
+#print axioms CFT.PsMonopole.id2
+#print axioms CFT.PsMonopole.rsq_nonneg
+#print axioms CFT.PsMonopole.ev_apply
+#print axioms CFT.PsMonopole.rsq_contDiff
+#print axioms CFT.PsMonopole.proP_smooth
+#print axioms CFT.PsMonopole.proQ_smooth
+#print axioms CFT.PsMonopole.gauA_contDiff
+#print axioms CFT.PsMonopole.higgs_contDiff
+#print axioms CFT.PsMonopole.pd_line
+#print axioms CFT.PsMonopole.rsq_line
+#print axioms CFT.PsMonopole.pd_rad
+#print axioms CFT.PsMonopole.pd_gauA
+#print axioms CFT.PsMonopole.higgs_eq
+#print axioms CFT.PsMonopole.pd_higgs
+#print axioms CFT.PsMonopole.covD_eq
+#print axioms CFT.PsMonopole.magB_eq
+#print axioms CFT.PsMonopole.bogomolny
 #print axioms CFT.MonopoleDirac.Fw_deriv
 #print axioms CFT.MonopoleDirac.flux_div
 #print axioms CFT.MonopoleDirac.em_class
@@ -10239,6 +10271,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PsMonopole.T_deriv_eq
 #print axioms CFT.PsMonopole.psh_eq
 #print axioms CFT.PsMonopole.ps_centre
+#print axioms CFT.PsMonopole.T_deriv_E3
+#print axioms CFT.PsMonopole.psh_deriv_zero
 #print axioms CFT.PsMonopole.psW_deriv
 #print axioms CFT.PsMonopole.psh_deriv
 #print axioms CFT.PsMonopole.psh_hasDerivAt
@@ -13172,6 +13206,17 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Residual.gauge_action
 #print axioms CFT.Residual.span_independent
 #print axioms CFT.Residual.xv6_headline
+#print axioms CFT.PhysInner.cs_scale
+#print axioms CFT.PhysInner.gen_scale
+#print axioms CFT.PhysInner.norm_le_of_dense
+#print axioms CFT.PhysInner.logistic
+#print axioms CFT.PhysInner.mobius_small
+#print axioms CFT.PhysInner.intComm_small
+#print axioms CFT.PhysInner.intComm_of_infComm
+#print axioms CFT.PhysInner.ug_tend
+#print axioms CFT.PhysInner.gen_cov
+#print axioms CFT.PhysInner.infComm_of_intComm
+#print axioms CFT.PhysInner.commutator_iff
 #print axioms CFT.Review.cs_reflection
 #print axioms CFT.Review.cs_on_line
 #print axioms CFT.Review.im_cs_strictMono
@@ -14058,6 +14103,29 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Semiclassical.ibp2
 #print axioms CFT.Semiclassical.two2_qy
 #print axioms CFT.Semiclassical.two2_yy
+#print axioms CFT.PhysInner.Gen.sub
+#print axioms CFT.PhysInner.gen_accretive
+#print axioms CFT.PhysInner.cs_right
+#print axioms CFT.PhysInner.cs_abs
+#print axioms CFT.PhysInner.cs_int
+#print axioms CFT.PhysInner.cs_deriv
+#print axioms CFT.PhysInner.intertwine_of_gen
+#print axioms CFT.PhysInner.adj_of_gen
+#print axioms CFT.PhysInner.gen_inj1
+#print axioms CFT.PhysInner.resL_gen
+#print axioms CFT.PhysInner.resL_eq
+#print axioms CFT.PhysInner.resL_le
+#print axioms CFT.PhysInner.semigroup_unique
+#print axioms CFT.PhysInner.ug_mul
+#print axioms CFT.PhysInner.ug_zero
+#print axioms CFT.PhysInner.ug_cs
+#print axioms CFT.PhysInner.ug_neg
+#print axioms CFT.PhysInner.ug_adj
+#print axioms CFT.PhysInner.ug_gen_inv
+#print axioms CFT.PhysInner.ug_gen_neg
+#print axioms CFT.PhysInner.ug_skew
+#print axioms CFT.PhysInner.ug_deriv
+#print axioms CFT.PhysInner.ug_deriv_neg
 #print axioms CFT.Sl2Mult.nilpotent_of_comm
 #print axioms CFT.Sl2Mult.Triple.ladder
 #print axioms CFT.Sl2Mult.Triple.weight_of_ker
