@@ -11,6 +11,7 @@ import CFT.Quantum.HopfSmoothLift
 import Mathlib.MeasureTheory.Integral.DivergenceTheorem
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 namespace CFT.HopfDeg
 
@@ -30,7 +31,7 @@ theorem triple_eq {u a b : ℍ[ℝ]} (hu : u.re = 0) (ha : a.re = 0) (hb : b.re 
 
 theorem inner_eq (a b : ℍ[ℝ]) :
     ⟪a, b⟫ = a.re * b.re + a.imI * b.imI + a.imJ * b.imJ + a.imK * b.imK := by
-  rw [Quaternion.inner_def]; simp; ring
+  rw [Quaternion.inner_def]; simp
 
 /-- 単位四元数の共役は、実部を変えない -/
 theorem conj_re {Q : ℍ[ℝ]} (h : star Q * Q = 1) (X : ℍ[ℝ]) : (Q * X * star Q).re = X.re := by
@@ -46,6 +47,7 @@ theorem pointwise {Q A B g gA gB : ℍ[ℝ]} (h1 : star Q * Q = 1) (h2 : Q * sta
   set v := star Q * B with hv
   have eA : A = Q * u := by rw [hu, ← mul_assoc, h2, one_mul]
   have eB : B = Q * v := by rw [hv, ← mul_assoc, h2, one_mul]
+  clear_value u v
   have eg : g = Q * qi * star Q := by rw [hg, mul_assoc, h2, mul_one]
   have ed : ∀ {C w gC : ℍ[ℝ]}, C = Q * w → C * qi = gC * Q + g * C →
       gC = Q * (w * qi - qi * w) * star Q := by
@@ -248,7 +250,7 @@ theorem degree_integral (hg : ContDiff ℝ 2 g) (hS : ∀ z, IsS2 (g z))
       (hsq ⟨hI0, Ioo_subset_Icc_self hy⟩) fun s hs => (h1 s hs).1
     show ⟪Q (0, y) * qi, fderiv ℝ Q (0, y) (0, 1)⟫ = 0
     rw [h, inner_zero_right]
-  rw [b1, b0, c0, sub_zero, zero_add, sub_zero] at hst
+  simp only [b1, b0, c0, sub_zero, zero_add] at hst
   -- x = 1 の辺
   let F : ℝ → ℝ := fun y => f (1, pj y)
   have hpj := continuous_pj
