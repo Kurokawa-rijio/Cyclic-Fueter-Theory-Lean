@@ -287,7 +287,7 @@ theorem int_needed (hO : O.Nonempty) : ∃ ν : Measure (E × (E →L[ℝ] ℝ))
       refine ae_iff.2 ?_
       have z := Measure.dirac_apply (q, (0 : E →L[ℝ] ℝ)) {p : E × (E →L[ℝ] ℝ) | ¬p.1 ∈ O}
       rw [z]
-      exact indicator_of_not_mem (fun k => k hq) _
+      exact indicator_of_not_mem (fun k : (q, (0 : E →L[ℝ] ℝ)) ∈ {p : E × (E →L[ℝ] ℝ) | ¬p.1 ∈ O} => (show ¬q ∈ O from k) hq) _
     exact (Measure.smul_absolutelyContinuous).ae_le a
   · have t := congrArg (fun ν : Measure (E × (E →L[ℝ] ℝ)) => ν univ) h
     simp at t

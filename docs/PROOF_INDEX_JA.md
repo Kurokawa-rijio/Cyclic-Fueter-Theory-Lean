@@ -196,6 +196,7 @@
 - **VI.8**（完（連言））半古典極限
   - `CFT/Quantum/SemiclassicalFinal.lean`：`limit_measure_full`、`uniform_measure`、`orbit_measure`、`moving_orbit`、`window_exists`
   - `CFT/Quantum/FlowInvOpen.lean`：`limit_measure_open`、`flow_inv_open`
+  - `CFT/Quantum/MeasureTempered.lean`：`limit_measure_class`、`measure_unique_int`、`finite_int`、`int_auto`、`int_needed`、`tempered_not_finite`、`carrier_needed`
   - `CFT/Quantum/MeasureUnique.lean`：`limit_measure_unique`、`measure_unique`
   - `CFT/Quantum/InvLocal.lean`：`flow_invariant`
   - `CFT/Quantum/SemiclassicalLimit.lean`：`time_emergence`
