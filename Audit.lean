@@ -10508,6 +10508,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PsMonopole.radial_of_fix
 #print axioms CFT.PsMonopole.lim_of_bound
 #print axioms CFT.PsMonopole.Near.limits
+#print axioms CFT.PsMonopole.rough_of_good
 #print axioms CFT.PsMonopole.exists_gravitating
 #print axioms CFT.PsMonopole.cs
 #print axioms CFT.PsMonopole.wL_deriv

@@ -201,7 +201,9 @@ theorem gain_of {k : ℕ}
   have csy : ContDiffOn ℝ (k + 1) (fun t => t * y t) (Ici 0) := by
     rw [contDiffOn_succ_iff_derivWithin hU]
     refine ⟨fun s hs => (dsy s hs).differentiableWithinAt, by simp, ?_⟩
-    refine ((cφ.sub (contDiffOn_const.mul cy)).div_const 2).congr fun s hs => ?_
+    have c3 : ContDiffOn ℝ k (fun s => (φ s - c * y s) / 2) (Ici 0) :=
+      (cφ.sub (contDiffOn_const.mul cy)).div_const 2
+    refine c3.congr fun s hs => ?_
     exact (dsy s hs).derivWithin (hU s hs)
   refine ((h0.div_const c).add csy).congr fun s hs => ?_
   rcases eq_or_lt_of_le (show (0 : ℝ) ≤ s from hs) with h | h
