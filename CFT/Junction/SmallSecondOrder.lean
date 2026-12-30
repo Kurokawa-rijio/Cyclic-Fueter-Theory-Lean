@@ -116,11 +116,13 @@ theorem exists_small {h : ℝ → ℝ} {N : ℝ → ℝ → ℝ → ℝ → ℝ}
   have ev : ∀ q : ℝ × ℝ, Continuous fun u : BoundedContinuousFunction (ℝ × ℝ) ℝ => u q := fun q =>
     BoundedContinuousFunction.continuous_eval_const (x := q)
   have Scl : IsClosed S := by
-    refine IsClosed.inter (s₁ := {u : BoundedContinuousFunction (ℝ × ℝ) ℝ | ∀ q, 0 ≤ u q}) ?_ (IsClosed.inter (s₁ := {u : BoundedContinuousFunction (ℝ × ℝ) ℝ | ∀ q, u q ≤ C + 1}) ?_ ?_)
-    · simp only [setOf_forall]; exact isClosed_iInter fun q => isClosed_le continuous_const (ev q)
-    · simp only [setOf_forall]; exact isClosed_iInter fun q => isClosed_le (ev q) continuous_const
-    · simp only [setOf_forall]
-      exact isClosed_iInter fun q => isClosed_iInter fun _ => isClosed_eq (ev q) continuous_const
+    have e : S = (⋂ q, {u : BoundedContinuousFunction (ℝ × ℝ) ℝ | 0 ≤ u q}) ∩ ((⋂ q, {u | u q ≤ C + 1}) ∩
+        ⋂ q : ℝ × ℝ, ⋂ _ : q.2 ≤ 0, {u | u q = 0}) := by
+      ext u; simp only [S, mem_inter_iff, mem_iInter, mem_setOf_eq]
+    rw [e]
+    exact (isClosed_iInter fun q => isClosed_le continuous_const (ev q)).inter
+      ((isClosed_iInter fun q => isClosed_le (ev q) continuous_const).inter
+        (isClosed_iInter fun q => isClosed_iInter fun _ => isClosed_eq (ev q) continuous_const))
   -- 積分の範囲
   have G : ∀ u : S, Continuous fun q : ℝ × ℝ => cur u.1 q.1 q.2 := fun u => cur_continuous u.1
   have box : ∀ (u : S) (e s : ℝ), 0 ≤ s → s ≤ T →
@@ -175,8 +177,9 @@ theorem exists_small {h : ℝ → ℝ} {N : ℝ → ℝ → ℝ → ℝ → ℝ}
     constructor <;> nlinarith
   let Φ : S → S := fun u => ⟨BoundedContinuousFunction.ofNormedAddCommGroup (F u) (Fc u) (C + 1) fun q => by
       have := Fb u q
-      rw [Real.norm_eq_abs, abs_of_nonneg (by linarith [h0 q.2])]; exact this.2,
-    fun q => le_trans (by linarith [h0 q.2]) (Fb u q).1, fun q => (Fb u q).2, fun q hq => Fz u q hq⟩
+      have h' := h0 q.2
+      rw [Real.norm_eq_abs, abs_of_nonneg (by linarith [this.1])]; exact this.2,
+    fun q => le_trans (div_nonneg (h0 q.2) zero_le_two) (Fb u q).1, fun q => (Fb u q).2, fun q hq => Fz u q hq⟩
   have Φe : ∀ u q, (Φ u).1 q = F u q := fun _ _ => rfl
   haveI : CompleteSpace S := Scl.completeSpace_coe
   haveI : Nonempty S := ⟨⟨0, fun _ => le_rfl, fun _ => by simpa using by linarith, fun _ _ => rfl⟩⟩
