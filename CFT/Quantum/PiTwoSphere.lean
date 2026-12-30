@@ -42,8 +42,8 @@ theorem sqPt_out {x y : ℝ} (h : Out x y) : sqPt x y ∈ Cube.boundary (Fin 2) 
 theorem sqPt_coe (t : Fin 2 → I) : sqPt (t 0) (t 1) = t := by
   funext i
   fin_cases i
-  · exact projIcc_val _ _
-  · exact projIcc_val _ _
+  · exact projIcc_val zero_le_one _
+  · exact projIcc_val zero_le_one _
 
 theorem out_of_boundary {t : Fin 2 → I} (h : t ∈ Cube.boundary (Fin 2)) :
     Out (t 0 : ℝ) (t 1 : ℝ) := by
@@ -130,7 +130,7 @@ theorem toSq_trans (p q : Ω^ (Fin 2) S2 bp) :
       then p (Function.update (sqPt x y) 1 (pj (2 * pj y)))
       else q (Function.update (sqPt x y) 1 (pj (2 * pj y - 1))) := rfl
   show (GenLoop.transAt 1 p q (sqPt x y)).1 = cat (toSq p) (toSq q) x y
-  rw [h5, hu, hu, h2, h3]
+  rw [h5, h2, h3, hu, hu]
   unfold cat
   by_cases h : y ≤ 1 / 2
   · rw [if_pos (h4.mpr h), if_pos h]; rfl
@@ -138,13 +138,15 @@ theorem toSq_trans (p q : Ω^ (Fin 2) S2 bp) :
 
 /-- 次数 0 の縁つき写像は定数とホモトピック -/
 theorem null_of_degLoop {p : Ω^ (Fin 2) S2 bp} (h : degLoop p = 0) :
-    GenLoop.Homotopic p GenLoop.const := by
+    GenLoop.Homotopic p (GenLoop.const : Ω^ (Fin 2) S2 bp) := by
   have h0 := degLoop_spec p
   rw [h] at h0
   obtain ⟨K, k1, k2, k3, k4, k5⟩ := deg_zero_null (toSq_isSq p) h0
   refine ⟨⟨⟨⟨fun w => ⟨K w.1 (w.2 0) (w.2 1), k2 _ _ _⟩, ?_⟩, fun t => ?_, fun t => ?_⟩, ?_⟩⟩
-  · refine Continuous.subtype_mk (k1.comp ?_) _
-    fun_prop
+  · have h6 : Continuous fun w : I × (Fin 2 → I) => K w.1 (w.2 0) (w.2 1) :=
+      k1.comp (by fun_prop : Continuous fun w : I × (Fin 2 → I) =>
+        ((w.1 : ℝ), (w.2 0 : ℝ), (w.2 1 : ℝ)))
+    exact h6.subtype_mk _
   · apply Subtype.ext
     show K ((0 : I) : ℝ) (t 0) (t 1) = (p t).1
     rw [show ((0 : I) : ℝ) = 0 from rfl, k4]
@@ -156,20 +158,34 @@ theorem null_of_degLoop {p : Ω^ (Fin 2) S2 bp} (h : degLoop p = 0) :
   · intro s t ht
     apply Subtype.ext
     show K s (t 0) (t 1) = (p t).1
-    rw [k3 _ _ _ (out_of_boundary ht), p.2 t ht]; rfl
+    rw [k3 _ _ _ (out_of_boundary ht), show p t = bp from p.2 t ht]; rfl
+
+/-- 縁つき写像のホモトピー類 -/
+def cls (p : Ω^ (Fin 2) S2 bp) : π_ 2 S2 bp := Quotient.mk _ p
+
+/-- 次数(ホモトピー類の上) -/
+noncomputable def degCls : π_ 2 S2 bp → Multiplicative ℤ :=
+  Quotient.lift (fun p => Multiplicative.ofAdd (degLoop p)) fun _ _ h =>
+    congrArg Multiplicative.ofAdd (degLoop_homotopic h)
+
+theorem degCls_cls (p : Ω^ (Fin 2) S2 bp) : degCls (cls p) = Multiplicative.ofAdd (degLoop p) := rfl
+
+theorem cls_mul (p q : Ω^ (Fin 2) S2 bp) : cls p * cls q = cls (GenLoop.transAt 1 q p) :=
+  HomotopyGroup.mul_spec (i := (1 : Fin 2)) (p := p) (q := q)
+
+theorem exists_cls (a : π_ 2 S2 bp) : ∃ p, cls p = a := Quotient.exists_rep a
 
 /-- 次数を群の準同型と見たもの -/
 noncomputable def degHom : π_ 2 S2 bp →* Multiplicative ℤ :=
-  MonoidHom.mk' (Quotient.lift (fun p => Multiplicative.ofAdd (degLoop p)) fun p q h =>
-      congrArg Multiplicative.ofAdd (degLoop_homotopic h)) (by
-    rintro ⟨p⟩ ⟨q⟩
+  MonoidHom.mk' degCls (by
+    intro a b
+    obtain ⟨p, rfl⟩ := exists_cls a
+    obtain ⟨q, rfl⟩ := exists_cls b
     have h : degLoop (GenLoop.transAt 1 q p) = degLoop q + degLoop p :=
       degLoop_eq (by rw [toSq_trans]; exact deg_cat (degLoop_spec q) (degLoop_spec p))
-    have e : (Quot.mk _ p * Quot.mk _ q : π_ 2 S2 bp) = ⟦GenLoop.transAt 1 q p⟧ :=
-      HomotopyGroup.mul_spec (i := (1 : Fin 2)) (p := p) (q := q)
-    rw [e]
-    show Multiplicative.ofAdd (degLoop (GenLoop.transAt 1 q p)) = _
-    rw [h, add_comm, ofAdd_add]; rfl)
+    rw [cls_mul, degCls_cls, degCls_cls, degCls_cls, h, add_comm, ofAdd_add])
+
+theorem degHom_cls (p : Ω^ (Fin 2) S2 bp) : degHom (cls p) = Multiplicative.ofAdd (degLoop p) := rfl
 
 /-- 次数 1 の例を縁つき写像と見たもの -/
 noncomputable def genLoop : Ω^ (Fin 2) S2 bp :=
@@ -187,32 +203,31 @@ theorem degLoop_gen : degLoop genLoop = 1 := by
 
 theorem degHom_injective : Function.Injective degHom := by
   rw [injective_iff_map_eq_one]
-  rintro ⟨p⟩ h
+  intro a h
+  obtain ⟨p, rfl⟩ := exists_cls a
   have h1 : degLoop p = 0 := Multiplicative.ofAdd.injective h
   exact Quotient.sound (null_of_degLoop h1)
 
 theorem degHom_surjective : Function.Surjective degHom := by
   intro n
-  refine ⟨(⟦genLoop⟧ : π_ 2 S2 bp) ^ (Multiplicative.toAdd n), ?_⟩
-  have h : degHom (⟦genLoop⟧ : π_ 2 S2 bp) = Multiplicative.ofAdd 1 :=
-    congrArg Multiplicative.ofAdd degLoop_gen
-  rw [map_zpow, h, ← ofAdd_zsmul, smul_eq_mul, mul_one, ofAdd_toAdd]
+  refine ⟨cls genLoop ^ (Multiplicative.toAdd n), ?_⟩
+  rw [map_zpow, degHom_cls, degLoop_gen, ← ofAdd_zsmul, smul_eq_mul, mul_one, ofAdd_toAdd]
 
 /-- **π₂(S², i) ≅ ℤ**(次数による同型) -/
 noncomputable def piTwo : π_ 2 S2 bp ≃* Multiplicative ℤ :=
   MulEquiv.ofBijective degHom ⟨degHom_injective, degHom_surjective⟩
 
 theorem piTwo_apply (p : Ω^ (Fin 2) S2 bp) :
-    piTwo (⟦p⟧ : π_ 2 S2 bp) = Multiplicative.ofAdd (degLoop p) := rfl
+    piTwo (cls p) = Multiplicative.ofAdd (degLoop p) := rfl
 
-theorem piTwo_gen : piTwo (⟦genLoop⟧ : π_ 2 S2 bp) = Multiplicative.ofAdd 1 :=
-  congrArg Multiplicative.ofAdd degLoop_gen
+theorem piTwo_gen : piTwo (cls genLoop) = Multiplicative.ofAdd 1 := by
+  rw [piTwo_apply, degLoop_gen]
 
 /-- 二つの縁つき写像がホモトピックなのは、次数が等しいとき、かつそのときに限る -/
 theorem homotopic_iff (p q : Ω^ (Fin 2) S2 bp) :
     GenLoop.Homotopic p q ↔ degLoop p = degLoop q := by
   refine ⟨degLoop_homotopic, fun h => ?_⟩
-  have h1 : (⟦p⟧ : π_ 2 S2 bp) = ⟦q⟧ := degHom_injective (congrArg Multiplicative.ofAdd h)
+  have h1 : cls p = cls q := degHom_injective (by rw [degHom_cls, degHom_cls, h])
   exact Quotient.exact h1
 
 end CFT.HopfDeg

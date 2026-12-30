@@ -11004,6 +11004,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.HopfDeg.degLoop_homotopic
 #print axioms CFT.HopfDeg.toSq_trans
 #print axioms CFT.HopfDeg.null_of_degLoop
+#print axioms CFT.HopfDeg.degCls_cls
+#print axioms CFT.HopfDeg.cls_mul
+#print axioms CFT.HopfDeg.exists_cls
+#print axioms CFT.HopfDeg.degHom_cls
 #print axioms CFT.HopfDeg.degLoop_gen
 #print axioms CFT.HopfDeg.degHom_injective
 #print axioms CFT.HopfDeg.degHom_surjective
