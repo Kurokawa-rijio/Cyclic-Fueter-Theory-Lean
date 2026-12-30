@@ -592,6 +592,7 @@ import CFT.Quantum.MonopoleBounds
 import CFT.Quantum.MonopoleDiracBase
 import CFT.Quantum.MonopoleDiracGauge
 import CFT.Quantum.MonopoleDiracOperator
+import CFT.Quantum.MonopoleEinstein
 import CFT.Quantum.MonopoleEnergy
 import CFT.Quantum.MonopoleField
 import CFT.Quantum.MonopoleFixedPoint

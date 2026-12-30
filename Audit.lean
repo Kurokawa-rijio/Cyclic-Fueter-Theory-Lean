@@ -595,6 +595,7 @@ import CFT.Quantum.MonopoleBounds
 import CFT.Quantum.MonopoleDiracBase
 import CFT.Quantum.MonopoleDiracGauge
 import CFT.Quantum.MonopoleDiracOperator
+import CFT.Quantum.MonopoleEinstein
 import CFT.Quantum.MonopoleEnergy
 import CFT.Quantum.MonopoleField
 import CFT.Quantum.MonopoleFixedPoint
@@ -10368,6 +10369,22 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.MonopoleDirac.DA_comp
 #print axioms CFT.MonopoleDirac.monopole_eq_zero_iff
 #print axioms CFT.MonopoleDirac.DA_congr
+#print axioms CFT.MonopoleFourDim.einSph_static
+#print axioms CFT.MonopoleFourDim.thth_core
+#print axioms CFT.MonopoleFourDim.d_nn
+#print axioms CFT.MonopoleFourDim.d_sig
+#print axioms CFT.MonopoleFourDim.d_W1
+#print axioms CFT.MonopoleFourDim.d_h1
+#print axioms CFT.MonopoleFourDim.d_enE
+#print axioms CFT.MonopoleFourDim.d_enN
+#print axioms CFT.MonopoleFourDim.d_enS
+#print axioms CFT.MonopoleFourDim.d_sqrt
+#print axioms CFT.MonopoleFourDim.d_lap
+#print axioms CFT.MonopoleFourDim.d_lap1
+#print axioms CFT.MonopoleFourDim.d_rad
+#print axioms CFT.MonopoleFourDim.einstein_all
+#print axioms CFT.MonopoleFourDim.four_dim_of_radial
+#print axioms CFT.MonopoleFourDim.exists_gravitating_four_dim
 #print axioms CFT.PsMonopole.psW_proP
 #print axioms CFT.PsMonopole.radE_hasDerivAt
 #print axioms CFT.PsMonopole.flux_fun_tendsto
