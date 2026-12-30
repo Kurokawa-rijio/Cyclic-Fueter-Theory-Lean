@@ -9,10 +9,12 @@
 
   定理:
     * fix_abs:半径 R の球を自分に移し、差を半分にする写像は不動点をもつ(縮小写像の原理)
-    * phi_lip:差は C ε |V − V'| 以下(C は R だけによる)
-    * exists_fix:ε₀ > 0 があって、0 < ε < ε₀ なら不動点 V がある。V の大きさは ε によらない R 以下
+    * phi_lip:差は 8×10⁸ C ε |V − V'| 以下(C は Con の定数で、R だけによる)
+    * exists_fix:ε₀ > 0 があって、0 < ε < ε₀ なら ε ≤ 1、εR ≤ 1 で、r > 0 で連続な不動点 V がある。
+      V の大きさは ε によらない R 以下
 
-  断り:不動点が重力入りの方程式の解であることは次の段。
+  断り:ε₀ はとても小さい数で、最良の範囲ではない。球の中での一意性と、原点での滑らかさは述べていない。
+  不動点が重力入りの方程式の解であることは次の段。
 -/
 import CFT.Quantum.MonopoleSource
 import Mathlib.Topology.MetricSpace.Contracting
@@ -395,7 +397,7 @@ theorem sq_deriv (hr : 0 ≤ r) :
   convert h using 1
   push_cast; field_simp; ring
 
-/-- |φ| ≤ c r/ρ³ なら |∫_0^r φ| ≤ c r²/ρ² -/
+/-- φ が r > 0 で連続で |φ| ≤ c r/ρ³ なら、[0, r] で可積分で |∫_0^r φ| ≤ c r²/ρ² -/
 theorem mass_int {φ : ℝ → ℝ} {c : ℝ} (hc : 0 ≤ c) (hφ : ContinuousOn φ (Ioi 0))
     (hb : ∀ x, 0 < x → |φ x| ≤ c * (x / (1 + x) ^ 3)) (hr : 0 < r) :
     IntervalIntegrable φ volume 0 r ∧ |∫ x in (0 : ℝ)..r, φ x| ≤ c * (r ^ 2 / (1 + r) ^ 2) :=
@@ -453,7 +455,7 @@ theorem phi_cont (H : Con R C) (hε : Adm R ε) (hV : Good R V) (i : Fin 5) :
   · exact (continuousOn_const.mul (continuousOn_const.mul (Qh_cont H hε hV))).div (hw 4 (-4) 0) (hn 4 (-4) 0)
   · exact cM.div (hw 4 (-4) 0) (hn 4 (-4) 0)
 
-/-- 差の評価:写像の Lipschitz 定数は C ε -/
+/-- 差の評価:写像の Lipschitz 定数は 8×10⁸ C ε -/
 theorem phi_lip (H : Con R C) (hε : Adm R ε) (hV : Good R V) (hV' : Good R V') (hD0 : 0 ≤ D)
     (hD : ∀ i r, 0 < r → |V i r - V' i r| ≤ D) (i : Fin 5) (hr : 0 < r) :
     |phi ε V i r - phi ε V' i r| ≤ 800000000 * C * ε * D := by
