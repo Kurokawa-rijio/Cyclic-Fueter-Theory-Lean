@@ -483,7 +483,7 @@ theorem fix_of_radial (hε : Adm 9 ε) : ∀ i r, 0 < r →
     linarith
   have two : ∀ {x o : ℝ}, x / ε / ε = o → x / ε = ε * o := by
     intro x o hx
-    rw [← hx]; field_simp
+    rw [← hx]; field_simp; ring
   intro i r hr
   fin_cases i
   · have e : V 0 r = (W r - psW r) / ε / wz 3 0 1 r := by rw [hVd]; rfl
@@ -582,11 +582,11 @@ theorem unique_explicit (h0 : 0 < ε) (hε1 : ε < 1 / 10 ^ 16) :
     funext i
     exact hu _ (os_good R I h0) (fix_of_radial R I hε) i r hr
   have e1 : ∀ r, 0 < r → W' r = sW ε V r := fun r hr => by
-    rw [← os_gW (W1 := W1') (h := h') (h1 := h1') (m := m') h0 hr, e r hr]; rfl
+    rw [← os_gW (W := W') (W1 := W1') (h := h') (h1 := h1') (m := m') h0 hr, e r hr]; rfl
   have e2 : ∀ r, 0 < r → W1' r = sW1 ε V r := fun r hr => by
-    rw [← os_gW1 (W := W') (h := h') (h1 := h1') (m := m') h0 hr, e r hr]; rfl
+    rw [← os_gW1 (W := W') (W1 := W1') (h := h') (h1 := h1') (m := m') h0 hr, e r hr]; rfl
   have e3 : ∀ r, 0 < r → h' r = sH ε V r := fun r hr => by
-    rw [← os_gH (W := W') (W1 := W1') (h1 := h1') (m := m') h0 hr, e r hr]; rfl
+    rw [← os_gH (W := W') (W1 := W1') (h := h') (h1 := h1') (m := m') h0 hr, e r hr]; rfl
   have e4 : ∀ r, 0 < r → h1' r = sR ε V r / r ^ 2 := fun r hr => by
     have a := os_gR (W := W') (W1 := W1') (h := h') (h1 := h1') (m := m') h0 hr
     rw [e r hr] at a
