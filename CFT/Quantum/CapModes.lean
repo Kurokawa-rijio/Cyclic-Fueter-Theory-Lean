@@ -20,7 +20,7 @@ import Mathlib.Tactic
 
 set_option maxHeartbeats 1000000
 
-namespace CFT.CapM -- 再++
+namespace CFT.CapM -- 再+++
 
 open Real Filter Topology
 

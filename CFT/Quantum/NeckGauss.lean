@@ -36,13 +36,19 @@ theorem gauss_solves {hb : ℝ} (hh : hb ≠ 0) {Ω2 : ℝ → ℝ} {w w1 : ℝ 
   have dI : HasDerivAt (fun t => ∫ s in (0 : ℝ)..t, w1 s / w s) (w1 η / w η) η :=
     intervalIntegral.integral_hasDerivAt_right (cr.intervalIntegrable _ _) cr.stronglyMeasurable.stronglyMeasurableAtFilter
       cr.continuousAt
-  have dr := (h2 η).div (h1 η) (h0 η)
-  have dN := (dI.const_mul (-(1 / 2) : ℂ)).cexp
+  have dr : HasDerivAt (fun y => w1 y / w y) ((-(Ω2 η : ℂ) * w η * w η - w1 η * w1 η) / w η ^ 2) η :=
+    HasDerivAt.div (h2 η) (h1 η) (h0 η)
+  have dN : HasDerivAt (fun t => Complex.exp (-(1 / 2) * ∫ s in (0 : ℝ)..t, w1 s / w s))
+      (Complex.exp (-(1 / 2) * ∫ s in (0 : ℝ)..η, w1 s / w s) * (-(1 / 2) * (w1 η / w η))) η :=
+    HasDerivAt.cexp (dI.const_mul (-(1 / 2) : ℂ))
   have dE := (((dr.const_mul Complex.I).mul_const ((q : ℂ) ^ 2)).div_const (2 * (hb : ℂ))).cexp
   have dq : ∀ x, HasDerivAt (fun x => Psi hb w w1 η x) (Complex.I * (w1 η / w η) * x / hb * Psi hb w w1 η x) x := fun x => by
     have hx2 : HasDerivAt (fun x : ℝ => (x : ℂ) ^ 2) (2 * x) x := by
-      have := (or_d x).pow 2
-      simpa using this
+      have h := (or_d x).mul (or_d x)
+      have e : (fun x : ℝ => (x : ℂ) ^ 2) = fun x : ℝ => (x : ℂ) * (x : ℂ) := funext fun x => sq _
+      rw [e]
+      refine h.congr_deriv ?_
+      ring
     have := (((hx2.const_mul (Complex.I * (w1 η / w η))).div_const (2 * (hb : ℂ))).cexp).const_mul
       (Complex.exp (-(1 / 2) * ∫ s in (0 : ℝ)..η, w1 s / w s))
     refine this.congr_deriv ?_
