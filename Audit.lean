@@ -6736,6 +6736,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SmoothJunction.I1_nonneg
 #print axioms CFT.SmoothJunction.I1_sub
 #print axioms CFT.SmoothJunction.I2_sub
+#print axioms CFT.SmoothJunction.cur_continuous
 #print axioms CFT.SmoothJunction.exists_small
 #print axioms CFT.SmoothJunction.constr_of_linear
 #print axioms CFT.SmoothJunction.linA_continuous

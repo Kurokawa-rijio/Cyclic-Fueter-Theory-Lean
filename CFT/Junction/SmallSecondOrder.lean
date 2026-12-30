@@ -75,6 +75,12 @@ theorem I2_sub {g g' : ℝ → ℝ → ℝ} (hg : Continuous fun q : ℝ × ℝ 
   I1_sub (I1_continuous hg) (I1_continuous hg') (mul_nonneg D0 (hs.trans hT)) hs hT
     fun _ h0 h1 => I1_sub hg hg' D0 h0 h1 h
 
+/-- 2 変数の関数として見る -/
+def cur (u : BoundedContinuousFunction (ℝ × ℝ) ℝ) (e s : ℝ) : ℝ := u (e, s)
+
+theorem cur_continuous (u : BoundedContinuousFunction (ℝ × ℝ) ℝ) : Continuous fun q : ℝ × ℝ => cur u q.1 q.2 :=
+  u.continuous
+
 /-- 小さい e での解 -/
 theorem exists_small {h : ℝ → ℝ} {N : ℝ → ℝ → ℝ → ℝ → ℝ} {T C B L R : ℝ} (hT : 1 ≤ T) (hB : 0 ≤ B) (hL : 0 ≤ L)
     (hh : Continuous h) (h0 : ∀ s, 0 ≤ h s) (hC : ∀ s, h s ≤ C) (hz : ∀ s ≤ 0, h s = 0)
@@ -110,40 +116,41 @@ theorem exists_small {h : ℝ → ℝ} {N : ℝ → ℝ → ℝ → ℝ → ℝ}
   have ev : ∀ q : ℝ × ℝ, Continuous fun u : BoundedContinuousFunction (ℝ × ℝ) ℝ => u q := fun q =>
     BoundedContinuousFunction.continuous_eval_const (x := q)
   have Scl : IsClosed S := by
-    refine IsClosed.inter (s₁ := {u | ∀ q, 0 ≤ u q}) ?_ (IsClosed.inter (s₁ := {u | ∀ q, u q ≤ C + 1}) ?_ ?_)
+    refine IsClosed.inter (s₁ := {u : BoundedContinuousFunction (ℝ × ℝ) ℝ | ∀ q, 0 ≤ u q}) ?_ (IsClosed.inter (s₁ := {u : BoundedContinuousFunction (ℝ × ℝ) ℝ | ∀ q, u q ≤ C + 1}) ?_ ?_)
     · simp only [setOf_forall]; exact isClosed_iInter fun q => isClosed_le continuous_const (ev q)
     · simp only [setOf_forall]; exact isClosed_iInter fun q => isClosed_le (ev q) continuous_const
     · simp only [setOf_forall]
       exact isClosed_iInter fun q => isClosed_iInter fun _ => isClosed_eq (ev q) continuous_const
   -- 積分の範囲
-  have G : ∀ u : S, Continuous fun q : ℝ × ℝ => (fun e s => u.1 (e, s)) q.1 q.2 := fun u => u.1.continuous
+  have G : ∀ u : S, Continuous fun q : ℝ × ℝ => cur u.1 q.1 q.2 := fun u => cur_continuous u.1
   have box : ∀ (u : S) (e s : ℝ), 0 ≤ s → s ≤ T →
-      (0 ≤ I2 (fun e s => u.1 (e, s)) e s ∧ I2 (fun e s => u.1 (e, s)) e s ≤ R) ∧
-      (0 ≤ I1 (fun e s => u.1 (e, s)) e s ∧ I1 (fun e s => u.1 (e, s)) e s ≤ R) := by
+      (0 ≤ I2 (cur u.1) e s ∧ I2 (cur u.1) e s ≤ R) ∧
+      (0 ≤ I1 (cur u.1) e s ∧ I1 (cur u.1) e s ≤ R) := by
     intro u e s hs hsT
     have z : Continuous fun q : ℝ × ℝ => (fun _ _ : ℝ => (0 : ℝ)) q.1 q.2 := continuous_const
-    have b : ∀ t, 0 ≤ t → t ≤ T → |u.1 (e, t) - 0| ≤ C + 1 := fun t _ _ => by
+    have b : ∀ t, 0 ≤ t → t ≤ T → |cur u.1 e t - (fun _ _ : ℝ => (0 : ℝ)) e t| ≤ C + 1 := fun t _ _ => by
+      show |u.1 (e, t) - 0| ≤ C + 1
       rw [sub_zero, abs_of_nonneg (u.2.1 _)]; exact u.2.2.1 _
     have z1 : ∀ s, I1 (fun _ _ : ℝ => (0 : ℝ)) e s = 0 := fun s => by simp [I1]
     have z2 : ∀ s, I2 (fun _ _ : ℝ => (0 : ℝ)) e s = 0 := fun s => by simp [I2, I1]
-    have k1 := I1_sub (G u) z (e := e) (by linarith : 0 ≤ C + 1) hs hsT b
-    have k2 := I2_sub (G u) z (e := e) (by linarith : 0 ≤ C + 1) hs hsT b
+    have k1 := I1_sub (g := cur u.1) (g' := fun _ _ => 0) (G u) z (e := e) (by linarith : 0 ≤ C + 1) hs hsT b
+    have k2 := I2_sub (g := cur u.1) (g' := fun _ _ => 0) (G u) z (e := e) (by linarith : 0 ≤ C + 1) hs hsT b
     rw [z1, sub_zero] at k1
     rw [z2, sub_zero] at k2
-    have n1 : ∀ t, 0 ≤ t → 0 ≤ I1 (fun e s => u.1 (e, s)) e t := fun t ht => I1_nonneg (fun t => u.2.1 _) ht
-    have n2 : 0 ≤ I2 (fun e s => u.1 (e, s)) e s := intervalIntegral.integral_nonneg hs fun t ht => n1 t ht.1
+    have n1 : ∀ t, 0 ≤ t → 0 ≤ I1 (cur u.1) e t := fun t ht => I1_nonneg (fun t => u.2.1 _) ht
+    have n2 : 0 ≤ I2 (cur u.1) e s := intervalIntegral.integral_nonneg hs fun t ht => n1 t ht.1
     have : (C + 1) * T ≤ R := by rw [hR]; exact le_mul_of_one_le_right (by positivity) hT
     exact ⟨⟨n2, by rw [hR]; exact (le_abs_self _).trans k2⟩, n1 s hs, ((le_abs_self _).trans k1).trans this⟩
   -- 右辺
   let F : S → ℝ × ℝ → ℝ := fun u q => h q.2 + c q.1 ^ 2 *
-    N (c q.1) q.2 (I2 (fun e s => u.1 (e, s)) q.1 q.2) (I1 (fun e s => u.1 (e, s)) q.1 q.2)
+    N (c q.1) q.2 (I2 (cur u.1) q.1 q.2) (I1 (cur u.1) q.1 q.2)
   have Fc : ∀ u, Continuous (F u) := fun u =>
     (hh.comp continuous_snd).add (((cc.comp continuous_fst).pow 2).mul
       (hN.comp ((cc.comp continuous_fst).prod_mk (continuous_snd.prod_mk
-        ((I2_continuous (G u)).prod_mk (I1_continuous (G u)))))))
+        ((I2_continuous (g := cur u.1) (G u)).prod_mk (I1_continuous (g := cur u.1) (G u)))))))
   have Fz : ∀ u (q : ℝ × ℝ), q.2 ≤ 0 → F u q = 0 := by
     intro u q hq
-    have z : ∀ s ≤ 0, (fun e s => u.1 (e, s)) q.1 s = 0 := fun s hs => u.2.2.2 (q.1, s) hs
+    have z : ∀ s ≤ 0, cur u.1 q.1 s = 0 := fun s hs => u.2.2.2 (q.1, s) hs
     simp only [F]
     rw [I2_zero z hq, I1_zero z hq, Nz _ _ hq, hz _ hq]; ring
   have Fb : ∀ u q, h q.2 / 2 ≤ F u q ∧ F u q ≤ C + 1 := by
@@ -187,7 +194,8 @@ theorem exists_small {h : ℝ → ℝ} {N : ℝ → ℝ → ℝ → ℝ → ℝ}
     obtain ⟨⟨x0, x1⟩, y0, y1⟩ := box u q.1 q.2 hq ht
     obtain ⟨⟨x0', x1'⟩, y0', y1'⟩ := box w q.1 q.2 hq ht
     have n := NL (c q.1) q.2 _ _ _ _ ((c1 _).trans e01) hq ht x0 x1 y0 y1 x0' x1' y0' y1'
-    have b : ∀ t, 0 ≤ t → t ≤ T → |u.1 (q.1, t) - w.1 (q.1, t)| ≤ dist u w := fun t _ _ => by
+    have b : ∀ t, 0 ≤ t → t ≤ T → |cur u.1 q.1 t - cur w.1 q.1 t| ≤ dist u w := fun t _ _ => by
+      show |u.1 (q.1, t) - w.1 (q.1, t)| ≤ _
       rw [← Real.dist_eq]; exact BoundedContinuousFunction.dist_coe_le_dist (f := u.1) (g := w.1) _
     have k1 := I1_sub (G u) (G w) (e := q.1) D0 hq ht b
     have k2 := I2_sub (G u) (G w) (e := q.1) D0 hq ht b
@@ -199,7 +207,7 @@ theorem exists_small {h : ℝ → ℝ} {N : ℝ → ℝ → ℝ → ℝ → ℝ}
       _ ≤ 1 / 2 * dist u w := mul_le_mul_of_nonneg_right eL D0
   obtain ⟨u, hu⟩ : ∃ u, Φ u = u := ⟨_, K.fixedPoint_isFixedPt⟩
   have ue : ∀ q, u.1 q = F u q := fun q => by rw [← Φe, hu]
-  refine ⟨e0, e0p, e01, fun e s => u.1 (e, s), G u, fun e s => ?_, fun e s => u.2.2.1 _, fun e s hs => u.2.2.2 (e, s) hs,
+  refine ⟨e0, e0p, e01, cur u.1, G u, fun e s => ?_, fun e s => u.2.2.1 _, fun e s hs => u.2.2.2 (e, s) hs,
     fun e he s => ?_⟩
   · show _ ≤ u.1 (e, s); rw [ue]; exact (Fb u (e, s)).1
   · show u.1 (e, s) = _
