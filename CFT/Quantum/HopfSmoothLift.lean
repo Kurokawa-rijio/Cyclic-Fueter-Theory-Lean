@@ -1,5 +1,5 @@
 /-
-  IX.34 の 5 段目(前半):滑らかな正方形 g の、滑らかな持ち上げ Q
+  IX.34 の 5 段目(前半):C² 級の正方形 g の、C² 級の持ち上げ Q
 
   g : ℝ² → S² が C² 級で、単位正方形の縁で i のとき、[0,1]² を含む開集合 O の上の C² 級の Q で
     |Q| = 1、[0,1]² の上で Q i = g Q、三辺 x = 0、y = 0、y = 1 で Q = 1
@@ -12,7 +12,7 @@ namespace CFT.HopfDeg
 
 open Quaternion Set
 
-/-- R は真裏の点を除いて滑らか -/
+/-- R(a, b) は、b ∈ S² で |a − b| < 2 の範囲で C² 級 -/
 theorem contDiffOn_rot {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] {s : Set Z}
     {a b : Z → ℍ[ℝ]} (ha : ContDiffOn ℝ 2 a s) (hb : ContDiffOn ℝ 2 b s)
     (h2 : ∀ z ∈ s, IsS2 (b z)) (hd : ∀ z ∈ s, ‖a z - b z‖ < 2) :
@@ -21,7 +21,7 @@ theorem contDiffOn_rot {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] {s
   have h0 : ∀ z ∈ s, 1 - a z * b z ≠ 0 := fun z hz => one_sub_ne (h2 z hz) (hd z hz)
   exact ((h1.norm ℝ h0).inv fun z hz => norm_ne_zero_iff.mpr (h0 z hz)).smul h1
 
-/-- **滑らかな持ち上げ** -/
+/-- **C² 級の持ち上げ**(縁の条件は三辺 x = 0、y = 0、y = 1 だけでよい) -/
 theorem exists_smooth_lift {g : ℝ × ℝ → ℍ[ℝ]} (hg : ContDiff ℝ 2 g) (hS : ∀ z, IsS2 (g z))
     (hb : ∀ t ∈ Icc (0 : ℝ) 1, g (0, t) = qi ∧ g (t, 0) = qi ∧ g (t, 1) = qi) :
     ∃ (O : Set (ℝ × ℝ)) (Q : ℝ × ℝ → ℍ[ℝ]), IsOpen O ∧ Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1 ⊆ O

@@ -531,6 +531,7 @@ import CFT.Quantum.HomogeneousWave
 import CFT.Quantum.HopfDegree
 import CFT.Quantum.HopfDegreeAlgebra
 import CFT.Quantum.HopfDegreeIntegral
+import CFT.Quantum.HopfHedgehog
 import CFT.Quantum.HopfLift
 import CFT.Quantum.HopfSmoothLift
 import CFT.Quantum.HopfSquareNull
@@ -9567,6 +9568,29 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.HopfDeg.curl_eq
 #print axioms CFT.HopfDeg.deriv_edge
 #print axioms CFT.HopfDeg.degree_integral
+#print axioms CFT.HopfDeg.inv_eq_star
+#print axioms CFT.HopfDeg.genS_comp
+#print axioms CFT.HopfDeg.gen_eq
+#print axioms CFT.HopfDeg.genS_sphere
+#print axioms CFT.HopfDeg.genS_contDiff
+#print axioms CFT.HopfDeg.angle_inj
+#print axioms CFT.HopfDeg.pi_mem
+#print axioms CFT.HopfDeg.genS_inj
+#print axioms CFT.HopfDeg.genS_ne
+#print axioms CFT.HopfDeg.exists_angle01
+#print axioms CFT.HopfDeg.genS_surj
+#print axioms CFT.HopfDeg.gen_bij
+#print axioms CFT.HopfDeg.hedgehog_deg
+#print axioms CFT.HopfDeg.gen_integral
+#print axioms CFT.HopfDeg.hopf_surj
+#print axioms CFT.HopfDeg.hopf_fiber
+#print axioms CFT.HopfDeg.deriv_anti
+#print axioms CFT.HopfDeg.cov_const
+#print axioms CFT.HopfDeg.comm_eq
+#print axioms CFT.HopfDeg.curv_eq
+#print axioms CFT.HopfDeg.flux_eq
+#print axioms CFT.HopfDeg.degLoop_integral
+#print axioms CFT.HopfDeg.degLoop_flux
 #print axioms CFT.HopfDeg.IsS2.norm
 #print axioms CFT.HopfDeg.sphere_iff
 #print axioms CFT.HopfDeg.one_sub_ne

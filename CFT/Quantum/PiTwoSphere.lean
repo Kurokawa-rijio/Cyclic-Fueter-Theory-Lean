@@ -9,7 +9,8 @@
     * homotopic_iff:二つの縁つき写像がホモトピックなのは、次数が等しいとき、かつそのときに限る
 
   断り:
-    * 次数は `Deg`(持ち上げの偏角の巻き数)の意味。積分 (1/4π)∫ との一致は HopfDegreeIntegral.lean
+    * 次数は `Deg`(持ち上げの偏角の巻き数)の意味。積分 (1/4π)∫ との一致(C² 級のとき)は
+      HopfDegreeIntegral.lean と、HopfHedgehog.lean の degLoop_integral
     * 群は ℤ を掛け算の記号で書いた `Multiplicative ℤ`。行き先の「1」は単位元ではなく、整数の 1(`ofAdd 1`)
     * 基点は i だけ。ほかの基点への移行は述べていない
     * Mathlib の積は ⟦p⟧ * ⟦q⟧ = ⟦q、p の順につないだもの⟧(ℤ は可換なので和には影響しない)
