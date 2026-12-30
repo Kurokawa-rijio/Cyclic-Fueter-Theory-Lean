@@ -10764,6 +10764,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NeckOrbit.half_plane_homeo
 #print axioms CFT.NeckOrbit.tangent_curve_nonempty
 #print axioms CFT.NeckOrbit.reduced_tangent_nonempty
+#print axioms CFT.NeckOrbit.reduced_area_nonempty
 #print axioms CFT.NeckOrbit.half_plane_homeo_nonempty
 #print axioms CFT.TwoN.Osc.poly_gauss_integrable
 #print axioms CFT.TwoN.Osc.conj_eval

@@ -181,6 +181,9 @@
   - `CFT/Quantum/DilationCore.lean`：`vi6_dhat_core`
   - `CFT/Quantum/DilationDomain.lean`：`vi6_dhat_domain`
   - `CFT/Quantum/ClassicalOrbits.lean`：`vi6_orbits`
+  - `CFT/Quantum/OrbitInvariants.lean`：`same_orbit_iff`、`symp_forms`
+  - `CFT/Quantum/OrbitPlane.lean`：`orbit_plane`
+  - `CFT/Quantum/OrbitReduced.lean`：`half_plane_homeo`、`reduced_area`、`reduced_tangent`、`tangent_curve`
   - `CFT/Quantum/AffineUniqueness.lean`：`classification`、`inner_unique`
   - `CFT/Quantum/AffinePhysicalSpace.lean`：`phys_model`
   - `CFT/Quantum/AffineStandardIrreducible.lean`：`S_irred`

@@ -422,6 +422,14 @@ theorem reduced_tangent_nonempty : hyp% reduced_tangent := by
   refine ⟨⟨1, 1, one_pos, one_pos, ⟨1, 1, 0, 0⟩, surf_base 1 0, fun h => one_ne_zero (congrArg Pt.a h), 0, 0, trivial⟩,
     ⟨1, 1, one_pos, one_pos, ⟨1, 1, 0, 0⟩, surf_base 1 0, fun h => one_ne_zero (congrArg Pt.a h), ⟨0, 0, 0, 0⟩, trivial⟩⟩
 
+theorem reduced_area_nonempty : hyp% reduced_area := by
+  refine ⟨⟨1, 1, one_pos, one_pos, ⟨1, 1, 0, 0⟩, ⟨1, 0, 1, 0⟩, ⟨0, 0, 0, 1⟩, surf_base 1 0, fun h => one_ne_zero (congrArg Pt.a h), ?_, ?_, trivial⟩,
+    ⟨1, 1, one_pos, one_pos, 1, one_ne_zero, trivial⟩, ⟨1, 1, one_pos, one_pos, trivial⟩⟩
+  · unfold dh
+    norm_num
+  · unfold dh
+    norm_num
+
 theorem half_plane_homeo_nonempty : hyp% half_plane_homeo := ⟨1, 1, one_pos, one_pos, trivial⟩
 
 end CFT.NeckOrbit
