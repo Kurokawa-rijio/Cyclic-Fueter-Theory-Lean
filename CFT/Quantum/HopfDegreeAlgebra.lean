@@ -32,7 +32,7 @@ theorem continuous_cat {α : Type*} [TopologicalSpace α] {g₁ g₂ : ℝ → �
     (h₂.comp (by fun_prop : Continuous fun z : ℝ × ℝ => (z.1, 2 * z.2 - 1)))
     continuous_snd continuous_const fun z hz => ?_
   show g₁ z.1 (2 * z.2) = g₂ z.1 (2 * z.2 - 1)
-  rw [hz]; norm_num [h]
+  rw [show z.2 = 1 / 2 from hz]; norm_num [h]
 
 /-- **つなぐと次数は足し算** -/
 theorem deg_cat {g₁ g₂ : ℝ → ℝ → ℍ[ℝ]} {k₁ k₂ : ℤ} (h₁ : Deg g₁ k₁) (h₂ : Deg g₂ k₂) :
@@ -48,7 +48,7 @@ theorem deg_cat {g₁ g₂ : ℝ → ℝ → ℍ[ℝ]} {k₁ k₂ : ℤ} (h₁ :
       (continuous_const.add (b2.comp (by fun_prop : Continuous fun y : ℝ => 2 * y - 1)))
       continuous_id continuous_const fun y hy => ?_
     show θ (2 * y) = 2 * Real.pi * k₁ + θ' (2 * y - 1)
-    rw [hy]; norm_num [a8, b7]
+    rw [show y = 1 / 2 from hy]; norm_num [a8, b7]
   · intro x y; unfold cat; split_ifs
     · exact a3 _ _
     · exact b3 _ _
@@ -131,6 +131,9 @@ theorem deg_zero_null {g : ℝ → ℝ → ℍ[ℝ]} (hg : IsSq g) (h : Deg g 0)
 
 /-! ### 次数 1 の例 -/
 
+/-- 四元数の j -/
+def qj : ℍ[ℝ] := ⟨0, 0, 1, 0⟩
+
 /-- 回転 cos πx − sin πx (i cos πy + j sin πy) -/
 noncomputable def gp (x y : ℝ) : ℍ[ℝ] :=
   ⟨Real.cos (Real.pi * x), -(Real.sin (Real.pi * x) * Real.cos (Real.pi * y)),
@@ -156,8 +159,8 @@ theorem gp_norm (x y : ℝ) : ‖gp x y‖ = 1 := by
 theorem continuous_gp : Continuous fun z : ℝ × ℝ => gp z.1 z.2 := by
   have h : (fun z : ℝ × ℝ => gp z.1 z.2) = fun z => Real.cos (Real.pi * z.1) • (1 : ℍ[ℝ])
       + (-(Real.sin (Real.pi * z.1) * Real.cos (Real.pi * z.2))) • qi
-      + (-(Real.sin (Real.pi * z.1) * Real.sin (Real.pi * z.2))) • (⟨0, 0, 1, 0⟩ : ℍ[ℝ]) := by
-    funext z; unfold gp qi; ext <;> simp
+      + (-(Real.sin (Real.pi * z.1) * Real.sin (Real.pi * z.2))) • qj := by
+    funext z; unfold gp qi qj; ext <;> simp
   rw [h]
   fun_prop
 
