@@ -605,6 +605,7 @@ import CFT.Quantum.MonopoleGravityLinear
 import CFT.Quantum.MonopoleGreen
 import CFT.Quantum.MonopoleModeAnalysis
 import CFT.Quantum.MonopoleProfile
+import CFT.Quantum.MonopoleRegularODE
 import CFT.Quantum.MonopoleSource
 import CFT.Quantum.MonopoleYangMills
 import CFT.Quantum.MonopoleZeroModeComplete
@@ -10627,6 +10628,12 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PsMonopole.ps_bounds
 #print axioms CFT.PsMonopole.psW_tendsto
 #print axioms CFT.PsMonopole.psh_tendsto
+#print axioms CFT.SingularODE.decay_aux
+#print axioms CFT.SingularODE.decay
+#print axioms CFT.SingularODE.reg_zero
+#print axioms CFT.SingularODE.gain_of
+#print axioms CFT.SingularODE.reg
+#print axioms CFT.SingularODE.gain
 #print axioms CFT.PsMonopole.xx_pos
 #print axioms CFT.PsMonopole.zz_pos
 #print axioms CFT.PsMonopole.xx_sq
