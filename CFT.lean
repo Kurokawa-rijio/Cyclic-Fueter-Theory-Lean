@@ -606,6 +606,7 @@ import CFT.Quantum.MonopoleGreen
 import CFT.Quantum.MonopoleModeAnalysis
 import CFT.Quantum.MonopoleProfile
 import CFT.Quantum.MonopoleRegularODE
+import CFT.Quantum.MonopoleSmooth
 import CFT.Quantum.MonopoleSource
 import CFT.Quantum.MonopoleYangMills
 import CFT.Quantum.MonopoleZeroModeComplete
