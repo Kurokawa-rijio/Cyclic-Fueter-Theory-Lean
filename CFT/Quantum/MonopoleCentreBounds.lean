@@ -9,7 +9,7 @@
   定理:
     * bdd_lim:微分が O(s^{−3/4}) なら、0 の近くで有界で、極限をもつ
     * b_Fn、b_Gn、b_En:右辺の大きさ
-  Sys の仮定がそろうこと(raw_sys)は MonopoleSmooth。
+  Sys の仮定がそろうこと(bounds、raw_sys)は MonopoleSmooth。
 -/
 import CFT.Quantum.MonopoleCentre
 import CFT.Quantum.MonopoleEinstein

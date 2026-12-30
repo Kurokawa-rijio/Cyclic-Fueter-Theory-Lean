@@ -16,7 +16,7 @@
     * ym_all:Yang–Mills の 12 成分は、W の動径の式が成り立てばすべて成り立つ
     * hRes_zero:Higgs の 3 成分は、h の動径の式が成り立てばすべて 0
 
-  断り:ゲージ場はこのゲージでは極 sin θ = 0 と r = 0 で特異に見えるので、そこを除いた点での方程式である。
+  断り:ゲージ場はこのゲージでは極 sin θ = 0 と r = 0 で特異に見えるので、そこを除いた点での方程式である(中心での滑らかさは MonopoleSmooth)。
 -/
 import CFT.Quantum.DyonYangMills
 
