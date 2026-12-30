@@ -1,18 +1,13 @@
 /-
-  XV.22（7）：場の変換 U は全単射で、ゼロモードの空間を対応させる。
+  XV.22（7）：場の変換 U は各点で全単射で、φ について一価、成分の 2 乗の和を 2 倍にする。
 
   UΨ(η, ρ, θ, φ) = J(Vχ₁Vᵀ, Vχ₂Vᵀ)（`NeckHedgehogDirac`）について
   （1）各点で U は全単射。逆は `Ui`（`Ut_Ui`・`Ui_Ut`）
   （2）V(θ, φ + 2π) = −V(θ, φ) だが、U は V について 2 次なので U(θ, φ + 2π) = U(θ, φ)。だから UΨ は φ について一価（`Ut_period`・`UF_period`）
   （3）成分の絶対値の 2 乗の和は |UΨ|² = 2|Ψ|²（`Ut_norm`）
-  （4）{x が z 軸の上にない} の上の微分可能な場 Ψ と、0 < ρ < π、0 < θ < π の上の φ について 2π 周期の微分可能な場 Φ は、Φ = UΨ で一対一に対応し、
-      D_直交Ψ = 0 ⇔ D_球面Φ = 0（`xv22_field_corr`）。W(ρ) は任意
-  （5）Ψ が x ≠ 0 で C¹ 級、W が連続なら、D_直交Ψ = 0 は z 軸の上（球面の両極）でも成り立つ（`xv22_axis`）
+  場の対応・ゼロモードの空間・z 軸（球面の両極）は `NeckHedgehogFields`、球面のゼロモードの具体形は `NeckHedgehogModes`。
 -/
 import CFT.Quantum.NeckHedgehogDirac
-import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Angle
 import Mathlib.Algebra.Periodic
 
 namespace CFT.NeckDirac
