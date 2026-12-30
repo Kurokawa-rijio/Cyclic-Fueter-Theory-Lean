@@ -12,7 +12,6 @@
 -/
 import CFT.Quantum.ConstraintAlgebra
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Analysis.SpecialFunctions.Pow.NNRpow
 
 set_option maxHeartbeats 400000
 
