@@ -601,6 +601,7 @@ import CFT.Quantum.MonopoleGravityLinear
 import CFT.Quantum.MonopoleGreen
 import CFT.Quantum.MonopoleModeAnalysis
 import CFT.Quantum.MonopoleProfile
+import CFT.Quantum.MonopoleSource
 import CFT.Quantum.MonopoleYangMills
 import CFT.Quantum.MonopoleZeroModeComplete
 import CFT.Quantum.MonopoleZeroModeHeadline
@@ -10526,6 +10527,30 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PsMonopole.ps_bounds
 #print axioms CFT.PsMonopole.psW_tendsto
 #print axioms CFT.PsMonopole.psh_tendsto
+#print axioms CFT.PsMonopole.xx_pos
+#print axioms CFT.PsMonopole.zz_pos
+#print axioms CFT.PsMonopole.xx_sq
+#print axioms CFT.PsMonopole.zz_sq
+#print axioms CFT.PsMonopole.one_le_zz
+#print axioms CFT.PsMonopole.xx_le_zz
+#print axioms CFT.PsMonopole.zz8
+#print axioms CFT.PsMonopole.wz_pos
+#print axioms CFT.PsMonopole.wz_mul
+#print axioms CFT.PsMonopole.wz_mono
+#print axioms CFT.PsMonopole.D_nonneg
+#print axioms CFT.PsMonopole.Cl.add
+#print axioms CFT.PsMonopole.Cl.neg
+#print axioms CFT.PsMonopole.Cl.sub
+#print axioms CFT.PsMonopole.Cl.mul
+#print axioms CFT.PsMonopole.Cl.mono
+#print axioms CFT.PsMonopole.Cl.eps
+#print axioms CFT.PsMonopole.Cl.weak
+#print axioms CFT.PsMonopole.Cl.fn
+#print axioms CFT.PsMonopole.Cl.var
+#print axioms CFT.PsMonopole.Cl.wt
+#print axioms CFT.PsMonopole.Cl.const
+#print axioms CFT.PsMonopole.Cl.smul
+#print axioms CFT.PsMonopole.Cl.rinv
 #print axioms CFT.PsMonopole.alF_hasDerivAt
 #print axioms CFT.PsMonopole.beF_hasDerivAt
 #print axioms CFT.PsMonopole.al_be
