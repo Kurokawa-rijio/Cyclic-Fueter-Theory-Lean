@@ -69,10 +69,7 @@ theorem ap_U (N : Near δ W h m) (hδ : 0 ≤ δ) : OO (-(1 / 4)) (uU W) := by
     · rw [abs_of_pos (by linarith)]; exact a2
     · exact mul_le_mul_of_nonneg_left (mul_le_of_le_one_right (by positivity) a4) hδ
   have e3 : (√√s)⁻¹ * s = √s * √√s := by
-    have : √√s ≠ 0 := ht.ne'
-    nth_rewrite 2 [← e2]
-    nth_rewrite 2 [← e1]
-    field_simp; ring
+    rw [inv_mul_eq_div, div_eq_iff ht.ne', mul_assoc, ← sq, e1, ← sq, e2]
   have b2 : √s ^ 2 ≤ √s * √√s := by
     have : √s ≤ √√s := by nlinarith
     nlinarith
@@ -113,9 +110,7 @@ theorem ap_H (N : Near δ W h m) (hδ : 0 ≤ δ) : OO (-(1 / 4)) (uH h) := by
     linarith
   rw [q14 h0, uH, abs_div, abs_of_pos hr, div_le_iff₀ hr]
   have e3 : (√√s)⁻¹ * √s = √√s := by
-    have : √√s ≠ 0 := ht.ne'
-    nth_rewrite 2 [← e1]
-    field_simp; ring
+    rw [inv_mul_eq_div, div_eq_iff ht.ne', ← sq, e1]
   rw [mul_assoc, e3]; exact b1
 
 theorem ap_M (N : Near δ W h m) (hδ : 0 ≤ δ) : OO (-(1 / 2)) (uM m) := by
@@ -124,8 +119,8 @@ theorem ap_M (N : Near δ W h m) (hδ : 0 ≤ δ) : OO (-(1 / 2)) (uM m) := by
   have a1 := N.m _ hr
   rw [q12 h0, uM, abs_div, abs_of_pos (pow_pos hr 3), div_le_iff₀ (pow_pos hr 3)]
   have e : δ * (√s)⁻¹ * √s ^ 3 = δ * √s ^ 2 := by
-    have := hr.ne'
-    field_simp; ring
+    have h3 : √s ^ 3 = √s * √s ^ 2 := by ring
+    rw [mul_assoc, h3, inv_mul_cancel_left₀ hr.ne']
   rw [e]
   refine a1.trans (mul_le_mul_of_nonneg_left ?_ hδ)
   exact div_le_self (sq_nonneg _) (one_le_pow₀ (by linarith))
@@ -140,12 +135,11 @@ theorem ap_p (N : Near δ W h m) (hδ : 0 ≤ δ) (Q : Rough W1 h1 σ) : OO (-(1
     have e1 : √√s ^ 2 = √s := sq_sqrt hr.le
     rw [q14 h0, abs_div, abs_of_pos hr, div_le_iff₀ hr]
     refine (H _ hr hr1).1.trans (le_of_eq ?_)
-    have : √√s ≠ 0 := ht.ne'
-    nth_rewrite 3 [← e1]
-    field_simp; ring
+    have h3 : (√√s)⁻¹ * √s = √√s := by rw [inv_mul_eq_div, div_eq_iff ht.ne', ← sq, e1]
+    rw [mul_assoc, h3]
   refine (a.add ((ap_U N hδ).smul 2)).neg.congr fun s h0 _ => ?_
   have := h0.ne'
-  unfold uw; field_simp
+  unfold uw; field_simp; ring
 
 theorem ap_q (N : Near δ W h m) (hδ : 0 ≤ δ) (Q : Rough W1 h1 σ) : OO (-(1 / 4)) (fun s => s * uz h h1 s) := by
   obtain ⟨C, hC, H⟩ := Q.ex
@@ -279,7 +273,7 @@ theorem smooth_centre (R : RadialEYMH al W W1 h h1 m σ) (hal : 0 ≤ al) (N : N
     convert x using 1
     show σ √s * (al * (2 * (2 * U s + s * w s) ^ 2 + (H s + s * z s) ^ 2)) / 2
       = σ √s * enS al √s (W1 √s) (h1 √s) * (1 / (2 * √s))
-    rw [y, hU, hH, hw, hz, ex_pos _ _ hs, ex_pos _ _ hs, ex_pos _ _ hs, ex_pos _ _ hs]
+    rw [y, h1_of (h := h) (h1 := h1) hs, sq_sqrt hs.le, hU, hH, hw, hz, ex_pos _ _ hs, ex_pos _ _ hs, ex_pos _ _ hs, ex_pos _ _ hs]
     field_simp; ring
   obtain ⟨σ₀, hσ0, hσ⟩ := Q.low
   have mσ : MonotoneOn (fun t => σ √t) (Ioi 0) := by
@@ -296,7 +290,7 @@ theorem smooth_centre (R : RadialEYMH al W W1 h h1 m σ) (hal : 0 ≤ al) (N : N
   have bσ : OO 0 (fun t => σ √t) := by
     refine ⟨σ √1, (R.σpos _ (sqrt_pos.mpr one_pos)).le, fun s h0 h1 => ?_⟩
     rw [rpow_zero, mul_one, abs_of_pos (R.σpos _ (sqrt_pos.mpr h0))]
-    exact mσ h0 one_pos h1.le
+    exact mσ h0 (mem_Ioi.mpr one_pos) h1.le
   have bq : OO 0 q := OO.of_cont (sq 0).continuousOn
   obtain ⟨-, l, hl⟩ := bdd_lim dσ ((bσ.mul0 bq).mono (by norm_num))
   have hl0 : σ₀ ≤ l := by
