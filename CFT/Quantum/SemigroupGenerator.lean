@@ -46,11 +46,11 @@ theorem cs_right (hW : Cs W) {x y : H} (h : Gen W x y) {s : ℝ} (hs : 0 ≤ s) 
     · have k : Tendsto (fun r : ℝ => r - s) (𝓝 s) (𝓝 (s - s)) := (continuous_id.sub continuous_const).tendsto s
       rw [sub_self] at k
       exact k.mono_left nhdsWithin_le_nhds
-    · filter_upwards [self_mem_nhdsWithin] with r hr using sub_pos.2 hr
+    · filter_upwards [self_mem_nhdsWithin] with r hr using sub_pos.2 (mem_Ioi.1 hr)
   have k := (((W s).continuous.tendsto y).comp (h.comp m)).neg
   refine k.congr' ?_
   filter_upwards [self_mem_nhdsWithin] with r hr
-  have r0 : (0 : ℝ) ≤ r - s := (sub_pos.2 hr).le
+  have r0 : (0 : ℝ) ≤ r - s := (sub_pos.2 (mem_Ioi.1 hr)).le
   show -(W s (((((r - s)⁻¹ : ℝ)) : ℂ) • (x - W (r - s) x))) = slope (fun r => W r x) s r
   rw [slope_def_module, ContinuousLinearMap.map_smul, map_sub, hW.add s (r - s) hs r0, add_sub_cancel, ← smul_neg, neg_sub]
   exact Complex.coe_smul _ _
@@ -65,15 +65,19 @@ theorem cs_int (hW : Cs W) {x y : H} (h : Gen W x y) {s : ℝ} (hs : 0 ≤ s) : 
   have k := intervalIntegral.integral_eq_sub_of_hasDeriv_right (a := 0) (b := s) (f := fun r => W r x) (f' := fun r => -(W |r| y))
     ((hW.cont x).mono (by rw [uIcc_of_le hs]; exact Icc_subset_Ici_self)) (fun r hr => by
       rw [min_eq_left hs] at hr
+      beta_reduce
       rw [abs_of_pos hr.1]
       exact cs_right hW h hr.1.le) ((cs_abs hW y).neg.intervalIntegrable _ _)
   rw [intervalIntegral.integral_neg] at k
   have k' : W s x - x = -∫ r in (0 : ℝ)..s, W |r| y := by
-    rw [k, hW.zero]
+    rw [k]
+    beta_reduce
+    rw [hW.zero]
   rw [sub_eq_iff_eq_add'.1 k', sub_eq_add_neg]
 
 theorem cs_deriv (hW : Cs W) {x y : H} (h : Gen W x y) {s : ℝ} (hs : 0 < s) : HasDerivAt (fun r => W r x) (-(W s y)) s := by
   have k := (((cs_abs hW y).integral_hasStrictDerivAt 0 s).hasDerivAt.const_sub x)
+  beta_reduce at k
   rw [abs_of_pos hs] at k
   refine k.congr_of_eventuallyEq ?_
   filter_upwards [lt_mem_nhds hs] with r hr using cs_int hW h hr.le

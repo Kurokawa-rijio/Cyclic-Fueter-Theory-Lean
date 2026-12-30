@@ -36,7 +36,7 @@ theorem gen_scale {a : ℝ} (ha : 0 < a) {x y : H} (h : Gen T x y) : Gen (fun t 
     · have k : Tendsto (fun t : ℝ => a * t) (𝓝 0) (𝓝 (a * 0)) := (continuous_const.mul continuous_id).tendsto 0
       rw [mul_zero] at k
       exact k.mono_left nhdsWithin_le_nhds
-    · filter_upwards [self_mem_nhdsWithin] with t ht using mul_pos ha ht
+    · filter_upwards [self_mem_nhdsWithin] with t ht using mul_pos ha (mem_Ioi.1 ht)
   refine (Tendsto.const_smul (h.comp m) (a : ℂ)).congr fun t => ?_
   show (a : ℂ) • (((a * t)⁻¹ : ℝ) : ℂ) • (x - T (a * t) x) = ((t⁻¹ : ℝ) : ℂ) • (x - T (a * t) x)
   rw [smul_smul, ← Complex.ofReal_mul, mul_inv, mul_inv_cancel_left₀ ha.ne']
