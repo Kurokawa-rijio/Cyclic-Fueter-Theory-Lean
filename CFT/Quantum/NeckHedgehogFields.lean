@@ -45,6 +45,14 @@ theorem off_pos {z : ℝ × (Fin 3 → ℝ)} (h : Off z) : 0 < nr z.2 := by
 /-- φ が x の方位角（定義） -/
 def Az (x : Fin 3 → ℝ) (φ : ℝ) : Prop := √(x 0 ^ 2 + x 1 ^ 2) * cos φ = x 0 ∧ √(x 0 ^ 2 + x 1 ^ 2) * sin φ = x 1
 
+theorem acos_lt_pi {x : ℝ} : arccos x < π ↔ -1 < x := by
+  constructor
+  · intro h
+    by_contra q
+    exact h.ne (Real.arccos_eq_pi.2 (not_lt.1 q))
+  · intro h
+    exact lt_of_le_of_ne (arccos_le_pi x) fun e => absurd (Real.arccos_eq_pi.1 e) (not_le.2 h)
+
 /-- 補題（中）：極座標から x に戻る -/
 theorem polar {z : ℝ × (Fin 3 → ℝ)} (h : Off z) {φ : ℝ} (hφ : Az z.2 φ) : tx z.2 ∈ Ioo 0 π ∧ Xs (nr z.2) (tx z.2) φ = z.2 := by
   have s0 := off_pos h
@@ -68,17 +76,15 @@ theorem polar {z : ℝ × (Fin 3 → ℝ)} (h : Off z) {φ : ℝ} (hφ : Az z.2 
       linarith
     show sin (arccos (x 2 / s)) = R / s
     rw [sin_arccos, e, Real.sqrt_sq (by positivity)]
-  refine ⟨⟨arccos_pos.2 u1, arccos_lt_pi.2 u2⟩, ?_⟩
+  refine ⟨⟨arccos_pos.2 u1, acos_lt_pi.2 u2⟩, ?_⟩
   funext i
   fin_cases i
   · show s * (sin (tx x) * cos φ) = x 0
     rw [st, ← hφ.1]
     field_simp
-    ring
   · show s * (sin (tx x) * sin φ) = x 1
     rw [st, ← hφ.2]
     field_simp
-    ring
   · show s * cos (tx x) = x 2
     rw [ct, mul_div_cancel₀ _ s0.ne']
 
@@ -207,9 +213,10 @@ theorem UB_diff_at {f : (Fin 3 → ℝ) → ℝ} {z : ℝ × (Fin 3 → ℝ)} (h
   have dn := nr_diff s0
   obtain ⟨t, -⟩ := polar h hf
   have c2 : DifferentiableAt ℝ (fun z : ℝ × (Fin 3 → ℝ) => z.2 2) z := differentiableAt_pi.1 differentiableAt_snd 2
-  have dq : DifferentiableAt ℝ (fun z : ℝ × (Fin 3 → ℝ) => z.2 2 / nr z.2) z := c2.div dn s0.ne'
+  have dq : DifferentiableAt ℝ (fun z : ℝ × (Fin 3 → ℝ) => z.2 2 / nr z.2) z :=
+    (c2.mul (dn.inv s0.ne')).congr_of_eventuallyEq (Eventually.of_forall fun z => div_eq_mul_inv _ _)
   have n1 : z.2 2 / nr z.2 ≠ 1 := fun e => (arccos_pos.1 t.1).ne e
-  have n2 : z.2 2 / nr z.2 ≠ -1 := fun e => (arccos_lt_pi.1 t.2).ne' e
+  have n2 : z.2 2 / nr z.2 ≠ -1 := fun e => (acos_lt_pi.1 t.2).ne' e
   have dt : DifferentiableAt ℝ (fun z : ℝ × (Fin 3 → ℝ) => tx z.2) z := DifferentiableAt.comp (g := arccos) z (differentiableAt_arccos.2 ⟨n2, n1⟩) dq
   have dr : DifferentiableAt ℝ (fun z : ℝ × (Fin 3 → ℝ) => 2 * arctan (nr z.2)) z := dn.arctan.const_mul 2
   have dy : DifferentiableAt ℝ (fun z : ℝ × (Fin 3 → ℝ) => (((z.1, 2 * arctan (nr z.2)), (tx z.2, f z.2)) : X4)) z :=
@@ -263,7 +270,8 @@ theorem UB_diff (hp : ∀ η ρ θ φ, ρ ∈ Ioo 0 π → θ ∈ Ioo 0 π → �
       ((DifferentiableAt.comp (g := Complex.arg) z (arg_diff m') (zx_diff z).neg).add_const π) hΦ
     refine k.congr_of_eventuallyEq ?_
     filter_upwards [off_open.mem_nhds h] with y hy
-    exact UB_eq hp hy (az_one _) (az_two _)
+    refine (UB_eq (f := fun x => Complex.arg (zx x)) (φ := Complex.arg (-zx y.2) + π) hp hy (az_one _) (az_two _)).trans ?_
+    rfl
 
 /-! ### 3. Dirac 方程式 -/
 
@@ -407,7 +415,8 @@ theorem xv22_axis {l : ℝ} (hl : 0 < l) {W : ℝ → ℝ} (hW : ContinuousOn W 
   have cκ : ContinuousAt κ z := ((((continuousAt_const.mul cc).neg.div (cs.pow 2) (pow_ne_zero 2 sρ.ne')).div (cq.pow 2) (pow_ne_zero 2 q0)).div_const 2).sub continuousAt_const
   have cW : ContinuousAt (fun z => W (R z)) z := ContinuousAt.comp (g := W) (hW.continuousAt (isOpen_Ioo.mem_nhds (rho_mem s0))) cR
   have cD : ContinuousAt (fun z => fderiv ℝ Ψ z) z := (hΨ.continuousOn_fderiv_of_isOpen op le_rfl).continuousAt (op.mem_nhds hz)
-  have cv : ∀ v, ContinuousAt (fun z => fderiv ℝ Ψ z v) z := fun v => cD.clm_apply continuousAt_const
+  have cv : ∀ v, ContinuousAt (fun z => fderiv ℝ Ψ z v) z := fun v =>
+    (ContinuousLinearMap.apply ℝ (V2 × V2) v).continuous.continuousAt.comp cD
   have cΨ : ContinuousAt Ψ z := hΨ.continuousOn.continuousAt (op.mem_nhds hz)
   have cG : ContinuousAt G z :=
     ContinuousAt.prod (((cq.inv₀ q0).smul (cv _).snd).add (cC_cont cW cκ continuousAt_snd cn s0.ne' (fun b => (cv _).snd) cΨ.snd))
@@ -416,7 +425,7 @@ theorem xv22_axis {l : ℝ} (hl : 0 < l) {W : ℝ → ℝ} (hW : ContinuousOn W 
   · exact h z hzo
   have z01 : z.2 0 ^ 2 + z.2 1 ^ 2 = 0 := not_not.1 hzo
   have z0 : z.2 0 = 0 := pow_eq_zero_iff two_ne_zero |>.1 (by linarith [sq_nonneg (z.2 0), sq_nonneg (z.2 1)])
-  let p : ℝ → ℝ × (Fin 3 → ℝ) := fun t => (z.1, z.2 + t • Pi.single 0 1)
+  let p : ℝ → ℝ × (Fin 3 → ℝ) := fun t => (z.1, z.2 + t • (Pi.single 0 1 : Fin 3 → ℝ))
   have p0 : p 0 = z := by
     show (z.1, z.2 + (0 : ℝ) • (Pi.single 0 1 : Fin 3 → ℝ)) = z
     rw [zero_smul, add_zero]
@@ -444,11 +453,24 @@ theorem xv22_axis {l : ℝ} (hl : 0 < l) {W : ℝ → ℝ} (hW : ContinuousOn W 
 
 /-! ### 仮定をみたす例（Ψ = 0） -/
 
+theorem Dc_zero (l : ℝ) (W : ℝ → ℝ) (z : ℝ × (Fin 3 → ℝ)) : Dc l W (fun _ => 0) z = 0 := by
+  have e : ∀ g : V2 × V2 →ₗ[ℝ] V2 × V2, g 0 = 0 := fun g => g.map_zero
+  unfold Dc ldirac
+  refine Finset.sum_eq_zero fun a _ => ?_
+  beta_reduce
+  rw [fderiv_const_apply, Finset.sum_eq_zero fun b _ => Finset.sum_eq_zero fun k _ => by rw [e, e, smul_zero], smul_zero, sub_zero, e, add_zero]
+  exact e _
+
+theorem xv22_field_corr_nonempty : hyp% xv22_field_corr := by
+  refine ⟨⟨1, one_pos, fun _ => 0, fun _ => 0, fun _ _ => differentiableAt_const _, ((0, 1), (1, 0)),
+      ⟨⟨one_pos, by linarith [pi_gt_three]⟩, ⟨one_pos, by linarith [pi_gt_three]⟩⟩, trivial⟩,
+    ⟨1, one_pos, fun _ => 0, fun _ => 0, fun _ _ => differentiableAt_const _, 0, 0, 0, 0, trivial⟩,
+    ⟨1, one_pos, fun _ => 0, fun _ => 0, fun _ _ => differentiableAt_const _, trivial⟩,
+    ⟨1, one_pos, fun _ => 0, fun _ => 0, fun _ _ => differentiableAt_const _, fun _ _ _ _ _ _ => rfl, trivial⟩⟩
+
 theorem xv22_axis_nonempty : hyp% xv22_axis := by
   refine ⟨fun _ => 0, 1, one_pos, fun _ => 0, continuousOn_const, contDiffOn_const, fun z _ => ?_, (0, fun _ => 1), fun h => ?_, trivial⟩
-  · unfold Dc ldirac
-    refine Finset.sum_eq_zero fun a _ => ?_
-    simp
+  · exact Dc_zero 1 _ z
   · exact one_ne_zero (congrFun h 0)
 
 end CFT.NeckDirac
