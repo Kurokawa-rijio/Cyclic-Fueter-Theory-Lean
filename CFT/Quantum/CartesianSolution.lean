@@ -72,7 +72,7 @@ theorem geo_of (np : ∀ s, 0 ≤ s → (J s).n s ≠ 0) (Sp : ∀ s, 0 ≤ s �
     have e : (J s).n1 s = -2 * M s - 2 * s * M1 s := rfl
     have e' : (J s).n s = 1 - 2 * s * M s := rfl
     rw [e'] at k
-    rw [e, e', Fd]; field_simp
+    rw [e, e', Fd]; field_simp; ring
   · intro s hs
     have k := np s hs
     have l := Sp s hs
@@ -138,12 +138,8 @@ theorem vol_S (np : ∀ s, 0 ≤ s → 0 < 1 - 2 * s * M s) (Sp : ∀ s, 0 ≤ s
   rw [e, Real.sqrt_sq (Sp _ (rh_nonneg X)).le]
 
 include C R in
-/-- 動径の方程式の、中心で滑らかな解は、直交座標のすべての点で 4 次元の方程式をみたす -/
-theorem cart_of_radial (X : P4) : CartEYMH al (gM (TT M S) (FF M)) (hA U) (hP H) X := by
-  obtain ⟨U1, U2, dU⟩ := D2.of C.sU
-  obtain ⟨H1, H2, dH⟩ := D2.of C.sH
-  obtain ⟨M1, M2, dM⟩ := D2.of C.sM
-  obtain ⟨S1, S2, dS⟩ := D2.of C.sS
+theorem cart_core (dU : D2 U U1 U2) (dH : D2 H H1 H2) (dM : D2 M M1 M2) (dS : D2 S S1 S2) (X : P4) :
+    CartEYMH al (gM (TT M S) (FF M)) (hA U) (hP H) X := by
   have np : ∀ t, 0 ≤ t → (J t).n t ≠ 0 := fun t ht => (C.np t ht).ne'
   have Sp : ∀ t, 0 ≤ t → S t ≠ 0 := fun t ht => (C.S0 t ht).ne'
   have G := geo_of (U := U) (U1 := U1) (U2 := U2) (H := H) (H1 := H1) (H2 := H2) np Sp dM dS
@@ -285,6 +281,15 @@ theorem cart_of_radial (X : P4) : CartEYMH al (gM (TT M S) (FF M)) (hA U) (hP H)
     have eS : (J (rh X)).S = S (rh X) := rfl
     rw [eU, eS] at zH
     linear_combination X a.succ * zH
+
+include C R in
+/-- 動径の方程式の、中心で滑らかな解は、直交座標のすべての点で 4 次元の方程式をみたす -/
+theorem cart_of_radial (X : P4) : CartEYMH al (gM (TT M S) (FF M)) (hA U) (hP H) X := by
+  obtain ⟨_, _, dU⟩ := D2.of C.sU
+  obtain ⟨_, _, dH⟩ := D2.of C.sH
+  obtain ⟨_, _, dM⟩ := D2.of C.sM
+  obtain ⟨_, _, dS⟩ := D2.of C.sS
+  exact cart_core C R dU dH dM dS X
 
 /-! ### 3 次元の場との対応と滑らかさ -/
 

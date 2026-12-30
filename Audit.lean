@@ -7345,6 +7345,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.MonopoleCartesian.dT_smul
 #print axioms CFT.MonopoleCartesian.tr_g
 #print axioms CFT.MonopoleCartesian.vol_S
+#print axioms CFT.MonopoleCartesian.cart_core
 #print axioms CFT.MonopoleCartesian.cart_of_radial
 #print axioms CFT.MonopoleCartesian.hA_eq
 #print axioms CFT.MonopoleCartesian.hP_eq
