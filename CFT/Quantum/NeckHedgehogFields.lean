@@ -462,8 +462,9 @@ theorem Dc_zero (l : ℝ) (W : ℝ → ℝ) (z : ℝ × (Fin 3 → ℝ)) : Dc l 
   exact e _
 
 theorem xv22_field_corr_nonempty : hyp% xv22_field_corr := by
+  have m : (1 : ℝ) < π := by linarith [pi_gt_three]
   refine ⟨⟨1, one_pos, fun _ => 0, fun _ => 0, fun _ _ => differentiableAt_const _, ((0, 1), (1, 0)),
-      ⟨⟨one_pos, by linarith [pi_gt_three]⟩, ⟨one_pos, by linarith [pi_gt_three]⟩⟩, trivial⟩,
+      ⟨⟨one_pos, m⟩, ⟨one_pos, m⟩⟩, trivial⟩,
     ⟨1, one_pos, fun _ => 0, fun _ => 0, fun _ _ => differentiableAt_const _, 0, 0, 0, 0, trivial⟩,
     ⟨1, one_pos, fun _ => 0, fun _ => 0, fun _ _ => differentiableAt_const _, trivial⟩,
     ⟨1, one_pos, fun _ => 0, fun _ => 0, fun _ _ => differentiableAt_const _, fun _ _ _ _ _ _ => rfl, trivial⟩⟩
