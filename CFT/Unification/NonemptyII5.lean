@@ -1,5 +1,6 @@
 import CFT.Foundations.HypothesisType
 import CFT.Cartan.SecondStageHeadline
+import CFT.Cartan.SecondStageEliminant
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
@@ -291,5 +292,8 @@ theorem exHeadline : hyp% CFT.Cartan.Jet.ii5_headline := by
   · exact ⟨ℂ, inferInstance, inferInstance, inferInstance, x0, x0_dist, x0_B, x0_rank, .inl 0, trivial⟩
   · exact ⟨ℂ, inferInstance, inferInstance, inferInstance, x0, x0_dist, x0_B, x0_rank, .inl 0, f0, x0_L, trivial⟩
   · exact ⟨0, -4, -2, -1 / 32, -1 / 32, -1 / 16, 3 / 32, by norm_num, by norm_num, by norm_num, star_B, Or.inl (by norm_num), trivial⟩
+
+theorem exElim : hyp% CFT.Cartan.Jet.eliminant_zero :=
+  ⟨ℂ, inferInstance, inferInstance, inferInstance, x0, x0_dist, f0, E0, x0_Sys, x0_L, trivial⟩
 
 end CFT.NonemptyII5

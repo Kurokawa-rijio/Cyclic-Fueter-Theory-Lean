@@ -349,8 +349,9 @@ theorem Cc2_zero : Cc2 (pt x f) = 0 := by
   simp only [De, mul_zero, zero_add] at R1 R2 t3 t4 t5 t6
   exact elim2 hp hq hr R1 R2 t3 t4 t5 t6
 
-/-- 種類：定理（重）。D(x) ≠ 0 の点で e_k B = 0 と 2 段目の 21 本の式が解 (f, E) をもてば、x だけの式 `FF` は 0 -/
-theorem eliminant_zero (hL : ∀ k, Lw (pt x f) k = 0) (hD : Dd (pt x 0) ≠ 0) : FF (pt x 0) (Dd (pt x 0))⁻¹ = 0 := by
+/-- 種類：定理（重）。e_k B = 0 と 2 段目の 21 本の式が解 (f, E) をもつ点 x では、D(x) = 0 か、x だけの式 `FF` が 0 -/
+theorem eliminant_zero (hL : ∀ k, Lw (pt x f) k = 0) : Dd (pt x 0) = 0 ∨ FF (pt x 0) (Dd (pt x 0))⁻¹ = 0 := by
+  refine or_iff_not_imp_left.2 fun hD => ?_
   have l : ∀ k, Lm (pt x 0) k + f 0 * M0 (pt x 0) k + f 1 * M1 (pt x 0) k + f 2 * M2 (pt x 0) k + f 3 * M3 (pt x 0) k = 0 := fun k =>
     (Lw_lin (pt x 0) (f 0) (f 1) (f 2) (f 3) k).symm.trans (hL k)
   have w : wv (pt x 0) (f 3) = fun k => f 0 * M0 (pt x 0) k + f 1 * M1 (pt x 0) k + f 2 * M2 (pt x 0) k := funext fun k => by
