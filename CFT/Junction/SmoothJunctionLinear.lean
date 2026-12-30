@@ -58,6 +58,7 @@ theorem constr_of_linear {l : ℝ} {r r1 W Y : ℝ → ℝ} {W1 : ℝ} {x : ℝ}
   have S2 : √(Y x / r x) ^ 2 = Y x / r x := Real.sq_sqrt F0.le
   unfold Constr
   rw [ep.deriv_eq, dS.deriv, hW.deriv, hrx.deriv]
+  beta_reduce
   have eY : Y x = r x * √(Y x / r x) ^ 2 := by rw [S2]; field_simp
   generalize √(Y x / r x) = s at *
   rw [eY]
@@ -88,14 +89,17 @@ theorem linA_continuous (ha : Continuous fun q : ℝ × ℝ => a q.1 q.2) :
 theorem linY_continuous (ha : Continuous fun q : ℝ × ℝ => a q.1 q.2) (hb : Continuous fun q : ℝ × ℝ => b q.1 q.2) :
     Continuous fun q : ℝ × ℝ => linY a b t1 y1 q.1 q.2 := by
   have hA := linA_continuous (a := a) t1 ha
-  have g : Continuous fun q : ℝ × ℝ => Real.exp (-linA a t1 q.1 q.2) * b q.1 q.2 :=
-    (Real.continuous_exp.comp hA.neg).mul hb
-  have h : Continuous (Function.uncurry fun (q : ℝ × ℝ) (s : ℝ) => Real.exp (-linA a t1 q.1 s) * b q.1 s) :=
-    g.comp ((continuous_fst.comp continuous_fst).prod_mk continuous_snd)
-  have hI : Continuous fun q : ℝ × ℝ => ∫ s in t1..q.2, Real.exp (-linA a t1 q.1 s) * b q.1 s :=
-    intervalIntegral.continuous_parametric_intervalIntegral_of_continuous
-      (f := fun (q : ℝ × ℝ) (s : ℝ) => Real.exp (-linA a t1 q.1 s) * b q.1 s) h continuous_snd
   unfold linY
+  generalize linA a t1 = A at hA ⊢
+  have g : Continuous fun q : ℝ × ℝ => Real.exp (-A q.1 q.2) * b q.1 q.2 :=
+    (Real.continuous_exp.comp hA.neg).mul hb
+  have k : Continuous fun z : (ℝ × ℝ) × ℝ => (z.1.1, z.2) :=
+    (continuous_fst.comp continuous_fst).prod_mk continuous_snd
+  have h : Continuous (Function.uncurry fun (q : ℝ × ℝ) (s : ℝ) => Real.exp (-A q.1 s) * b q.1 s) :=
+    Continuous.comp (g := fun q : ℝ × ℝ => Real.exp (-A q.1 q.2) * b q.1 q.2) g k
+  have hI : Continuous fun q : ℝ × ℝ => ∫ s in t1..q.2, Real.exp (-A q.1 s) * b q.1 s :=
+    intervalIntegral.continuous_parametric_intervalIntegral_of_continuous
+      (f := fun (q : ℝ × ℝ) (s : ℝ) => Real.exp (-A q.1 s) * b q.1 s) h continuous_snd
   exact (Real.continuous_exp.comp hA).mul (continuous_const.add hI)
 
 theorem linY_start (p : ℝ) : linY a b t1 y1 p t1 = y1 := by simp [linY, linA]
