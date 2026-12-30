@@ -238,7 +238,7 @@ theorem irred_iff (R : Rep H) {hb : ℝ} (h0 : hb ≠ 0) : Irred R ↔ OpIrred (
         rw [k, ug_mul hV, add_neg_cancel, ug_zero hV]
     rcases subsingleton_or_nontrivial H with s | s
     · exact ⟨0, ContinuousLinearMap.ext fun x => Subsingleton.elim _ _⟩
-    obtain ⟨r, hr⟩ := spectrum.nonempty (𝕜 := ℂ) B
+    obtain ⟨r, hr⟩ : (spectrum ℂ B).Nonempty := spectrum.nonempty B
     refine ⟨r, ?_⟩
     by_contra ne
     set C : H →L[ℂ] H := r • 1 - B
