@@ -9,7 +9,7 @@
   定理 exists_small:h ≥ 0 が有界、N が連続で、s ≥ T で 0、箱 0 ≤ x, y ≤ R の上で有界・リプシッツ、
   −Bh ≤ N なら、ある e₀ > 0 があって、|e| ≤ e₀ で解があり、h/2 ≤ g ≤ C + 1。
 -/
-import Mathlib.Topology.ContinuousMap.Bounded
+import Mathlib.Topology.ContinuousMap.Bounded.Basic
 import Mathlib.Topology.MetricSpace.Contracting
 import Mathlib.MeasureTheory.Integral.FundThmCalculus
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
