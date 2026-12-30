@@ -15,6 +15,7 @@ theorem neck_free {l : ℝ} (hl : 0 < l) :
   have := hl.ne'
   field_simp
   norm_num
+  ring
 
 /-- W = 1 のとき、Λ を固定して r = 0 とした値は 1 -/
 theorem at_zero (l h m L : ℝ) : bB (L ^ 2 * ((0 : ℝ) ^ 2 - 2 * m * 0 + l ^ 2 * (1 - 1 ^ 2) ^ 2) / (4 * h ^ 2)) = 1 := by
