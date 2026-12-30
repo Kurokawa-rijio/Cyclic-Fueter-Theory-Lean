@@ -587,6 +587,7 @@ import CFT.Quantum.MollKernel
 import CFT.Quantum.MollStep
 import CFT.Quantum.MollTest
 import CFT.Quantum.MomentumSpaceMetrics
+import CFT.Quantum.MonopoleBounds
 import CFT.Quantum.MonopoleDiracBase
 import CFT.Quantum.MonopoleDiracGauge
 import CFT.Quantum.MonopoleDiracOperator

@@ -17,11 +17,14 @@
     * inv_ww など:二組の基本解は互いに逆行列
     * solve_L, solve_A:定数変化法。積分した係数から (L) と (A) の解ができる
     * first_order_F, first_order_K:重力を入れた動径の方程式を F = W' + Wh、K = r²h' − (1 − W²) で書くと、
-      (A) と同じ主要部に、重力から来る項 s₁、s₂ を足した 1 階の方程式になる
+      F' = hF + (W/r²)K + s₁、K' = 2WF + s₂ になる(s₁、s₂ は重力から来る項)。
+      p = F、q = K/2、s = s₁、t = s₂/2 とおくと (A) と同じ形。ただし、ここの W、h は重力を入れた未知関数で、
+      (A) の係数は平坦な解なので、その差は 2 次の項として別に扱う
 
   断り:ここにあるのは線形化の解の公式と、方程式の書きかえだけ。重力を入れた解の存在はまだ示していない。
   動径の方程式 (Nσ W')' = σ(W(W² − 1)/r² + W h²)、(r² Nσ h')' = 2σ W² h は、計量
-  −Nσ² dt² + dr²/N + r² dΩ² のものとして仮定の形で置いた(4 次元の方程式からの導出は、ここにはない)。
+  −Nσ² dt² + dr²/N + r² dΩ² のもの(静的、電場なし、ゲージ結合 1、Higgs のポテンシャル 0)として仮定の形で置いた。
+  4 次元の方程式からの導出と、N、σ を決める Einstein の方程式は、ここにはない。
 -/
 import CFT.Quantum.MonopoleProfile
 
@@ -233,7 +236,7 @@ theorem first_order_F (hr : r ≠ 0) {N σ W W1 h : ℝ → ℝ} {N1 σ1 W2 h1 :
     rw [sub_eq_zero.mp key.symm]; exact e1
 
 /-- (r² Nσ h')' = 2σ W² h を K = r²h' − (1 − W²) で書くと K' = 2WF + s₂、
-    s₂ = 2W²h (1/N − 1) − (N'/N + σ'/σ) r² h' -/
+    s₂ = 2W²h (1/N − 1) − (N'/N + σ'/σ) r² h'。q には r² h' を入れて使う(型の上では任意の関数) -/
 theorem first_order_K {N σ W q h : ℝ → ℝ} {N1 σ1 W1 q1 : ℝ}
     (hN0 : N r ≠ 0) (hσ0 : σ r ≠ 0) (hN : HasDerivAt N N1 r) (hσ : HasDerivAt σ σ1 r)
     (hW : HasDerivAt W W1 r) (hq : HasDerivAt q q1 r) :

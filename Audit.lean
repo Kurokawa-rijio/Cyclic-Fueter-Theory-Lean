@@ -590,6 +590,7 @@ import CFT.Quantum.MollKernel
 import CFT.Quantum.MollStep
 import CFT.Quantum.MollTest
 import CFT.Quantum.MomentumSpaceMetrics
+import CFT.Quantum.MonopoleBounds
 import CFT.Quantum.MonopoleDiracBase
 import CFT.Quantum.MonopoleDiracGauge
 import CFT.Quantum.MonopoleDiracOperator
@@ -10240,6 +10241,33 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Semiclassical.bm_test
 #print axioms CFT.FrameDirac.ballMap_speed
 #print axioms CFT.FrameDirac.ballMap_metric
+#print axioms CFT.PsMonopole.sinh_lower
+#print axioms CFT.PsMonopole.cosh_le_expr
+#print axioms CFT.PsMonopole.sinh_le_mul_cosh
+#print axioms CFT.PsMonopole.sinh_upper
+#print axioms CFT.PsMonopole.bd_W
+#print axioms CFT.PsMonopole.min_bound
+#print axioms CFT.PsMonopole.kL_nonneg
+#print axioms CFT.PsMonopole.kL_le
+#print axioms CFT.PsMonopole.h_nonneg
+#print axioms CFT.PsMonopole.bd_h
+#print axioms CFT.PsMonopole.wL_eq
+#print axioms CFT.PsMonopole.qC_eq
+#print axioms CFT.PsMonopole.wC_eq
+#print axioms CFT.PsMonopole.kC_eq
+#print axioms CFT.PsMonopole.pL_eq
+#print axioms CFT.PsMonopole.qL_eq
+#print axioms CFT.PsMonopole.pC_eq
+#print axioms CFT.PsMonopole.bd_wL
+#print axioms CFT.PsMonopole.bd_kL
+#print axioms CFT.PsMonopole.qC_nonneg
+#print axioms CFT.PsMonopole.qC_le
+#print axioms CFT.PsMonopole.bd_qC
+#print axioms CFT.PsMonopole.bd_wC
+#print axioms CFT.PsMonopole.bd_kC
+#print axioms CFT.PsMonopole.bd_pL
+#print axioms CFT.PsMonopole.bd_qL
+#print axioms CFT.PsMonopole.bd_pC
 #print axioms CFT.MonopoleDirac.em_add_left
 #print axioms CFT.MonopoleDirac.em_add_right
 #print axioms CFT.MonopoleDirac.em_zero_left
