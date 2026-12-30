@@ -14,7 +14,7 @@ import Mathlib.Algebra.Polynomial.Derivation
 
 namespace CFT.Cartan.Jet
 
-set_option maxHeartbeats 4000000
+set_option maxHeartbeats 0
 set_option maxRecDepth 100000
 
 variable {R : Type*} [CommRing R] [Algebra ℚ R]
@@ -63,22 +63,221 @@ theorem chain_B : D (BB (pg c i01 i02 i12 f)) = ∑ v, GB (pg c i01 i02 i12 f) v
   simp only [BB, GB, pg, map_add, map_sub, map_neg, d_mul, d_p2, d_p3, d_p4, d_ofNat, Fin.sum_univ_seven]
   ring
 
+theorem cGB_0 : D (GB (pg c i01 i02 i12 f) 0) = dGB (pg c i01 i02 i12 f) (fun v => D (c v)) 0 := by
+  simp only [GB, dGB, pg, map_add, map_sub, map_neg, d_mul, d_p2, d_p3, d_p4, d_ofNat]
+  ring
+
+theorem cGB_1 : D (GB (pg c i01 i02 i12 f) 1) = dGB (pg c i01 i02 i12 f) (fun v => D (c v)) 1 := by
+  simp only [GB, dGB, pg, map_add, map_sub, map_neg, d_mul, d_p2, d_p3, d_p4, d_ofNat]
+  ring
+
+theorem cGB_2 : D (GB (pg c i01 i02 i12 f) 2) = dGB (pg c i01 i02 i12 f) (fun v => D (c v)) 2 := by
+  simp only [GB, dGB, pg, map_add, map_sub, map_neg, d_mul, d_p2, d_p3, d_p4, d_ofNat]
+  ring
+
+theorem cGB_3 : D (GB (pg c i01 i02 i12 f) 3) = dGB (pg c i01 i02 i12 f) (fun v => D (c v)) 3 := by
+  simp only [GB, dGB, pg, map_add, map_sub, map_neg, d_mul, d_p2, d_p3, d_p4, d_ofNat]
+  ring
+
+theorem cGB_4 : D (GB (pg c i01 i02 i12 f) 4) = dGB (pg c i01 i02 i12 f) (fun v => D (c v)) 4 := by
+  simp only [GB, dGB, pg, map_add, map_sub, map_neg, d_mul, d_p2, d_p3, d_p4, d_ofNat]
+  ring
+
+theorem cGB_5 : D (GB (pg c i01 i02 i12 f) 5) = dGB (pg c i01 i02 i12 f) (fun v => D (c v)) 5 := by
+  simp only [GB, dGB, pg, map_add, map_sub, map_neg, d_mul, d_p2, d_p3, d_p4, d_ofNat]
+  ring
+
+theorem cGB_6 : D (GB (pg c i01 i02 i12 f) 6) = dGB (pg c i01 i02 i12 f) (fun v => D (c v)) 6 := by
+  simp only [GB, dGB, pg, map_add, map_sub, map_neg, d_mul, d_p2, d_p3, d_p4, d_ofNat]
+  ring
+
 /-- 種類：定理（重）。D(∂B/∂v) -/
 theorem chain_GB (v : Fin 7) : D (GB (pg c i01 i02 i12 f) v) = dGB (pg c i01 i02 i12 f) (fun v => D (c v)) v := by
-  fin_cases v <;> simp only [GB, dGB, pg, map_add, map_sub, map_neg, d_mul, d_p2, d_p3, d_p4, d_ofNat] <;> ring
+  fin_cases v
+  · exact cGB_0 D c f
+  · exact cGB_1 D c f
+  · exact cGB_2 D c f
+  · exact cGB_3 D c f
+  · exact cGB_4 D c f
+  · exact cGB_5 D c f
+  · exact cGB_6 D c f
 
 variable (h01 : (c 0 - c 1) * i01 = 1) (h02 : (c 0 - c 2) * i02 = 1) (h12 : (c 1 - c 2) * i12 = 1)
 include h01 h02 h12
 
-/-- 種類：定理（重）。D(X_m v) -/
-theorem chain_X (m : Fin 3) (v : Fin 7) :
-    D (X (pg c i01 i02 i12 f) m v) = DX (pg c i01 i02 i12 f) (fun v => D (c v)) (fun j => D (f j)) m v := by
+theorem cX_00 : D (X (pg c i01 i02 i12 f) 0 0) = DX (pg c i01 i02 i12 f) (fun v => D (c v)) (fun j => D (f j)) 0 0 := by
   have a := d_inv D h01
   have b := d_inv D h02
   have e := d_inv D h12
   rw [map_sub] at a b e
-  fin_cases m <;> fin_cases v <;>
-    simp only [X, DX, pg, map_add, map_sub, map_neg, d_mul, d_p2, d_p3, d_p4, d_ofNat, d_half, a, b, e] <;> ring
+  simp only [X, DX, pg, map_add, map_sub, map_neg, d_mul, d_p2, d_p3, d_p4, d_ofNat, d_half, a, b, e]
+  ring
+
+theorem cX_01 : D (X (pg c i01 i02 i12 f) 0 1) = DX (pg c i01 i02 i12 f) (fun v => D (c v)) (fun j => D (f j)) 0 1 := by
+  have a := d_inv D h01
+  have b := d_inv D h02
+  have e := d_inv D h12
+  rw [map_sub] at a b e
+  simp only [X, DX, pg, map_add, map_sub, map_neg, d_mul, d_p2, d_p3, d_p4, d_ofNat, d_half, a, b, e]
+  ring
+
+theorem cX_02 : D (X (pg c i01 i02 i12 f) 0 2) = DX (pg c i01 i02 i12 f) (fun v => D (c v)) (fun j => D (f j)) 0 2 := by
+  have a := d_inv D h01
+  have b := d_inv D h02
+  have e := d_inv D h12
+  rw [map_sub] at a b e
+  simp only [X, DX, pg, map_add, map_sub, map_neg, d_mul, d_p2, d_p3, d_p4, d_ofNat, d_half, a, b, e]
+  ring
+
+theorem cX_03 : D (X (pg c i01 i02 i12 f) 0 3) = DX (pg c i01 i02 i12 f) (fun v => D (c v)) (fun j => D (f j)) 0 3 := by
+  have a := d_inv D h01
+  have b := d_inv D h02
+  have e := d_inv D h12
+  rw [map_sub] at a b e
+  simp only [X, DX, pg, map_add, map_sub, map_neg, d_mul, d_p2, d_p3, d_p4, d_ofNat, d_half, a, b, e]
+  ring
+
+theorem cX_04 : D (X (pg c i01 i02 i12 f) 0 4) = DX (pg c i01 i02 i12 f) (fun v => D (c v)) (fun j => D (f j)) 0 4 := by
+  have a := d_inv D h01
+  have b := d_inv D h02
+  have e := d_inv D h12
+  rw [map_sub] at a b e
+  simp only [X, DX, pg, map_add, map_sub, map_neg, d_mul, d_p2, d_p3, d_p4, d_ofNat, d_half, a, b, e]
+  ring
+
+theorem cX_05 : D (X (pg c i01 i02 i12 f) 0 5) = DX (pg c i01 i02 i12 f) (fun v => D (c v)) (fun j => D (f j)) 0 5 := by
+  have a := d_inv D h01
+  have b := d_inv D h02
+  have e := d_inv D h12
+  rw [map_sub] at a b e
+  simp only [X, DX, pg, map_add, map_sub, map_neg, d_mul, d_p2, d_p3, d_p4, d_ofNat, d_half, a, b, e]
+  ring
+
+theorem cX_06 : D (X (pg c i01 i02 i12 f) 0 6) = DX (pg c i01 i02 i12 f) (fun v => D (c v)) (fun j => D (f j)) 0 6 := by
+  have a := d_inv D h01
+  have b := d_inv D h02
+  have e := d_inv D h12
+  rw [map_sub] at a b e
+  simp only [X, DX, pg, map_add, map_sub, map_neg, d_mul, d_p2, d_p3, d_p4, d_ofNat, d_half, a, b, e]
+  ring
+
+theorem cX_10 : D (X (pg c i01 i02 i12 f) 1 0) = DX (pg c i01 i02 i12 f) (fun v => D (c v)) (fun j => D (f j)) 1 0 := by
+  have a := d_inv D h01
+  have b := d_inv D h02
+  have e := d_inv D h12
+  rw [map_sub] at a b e
+  simp only [X, DX, pg, map_add, map_sub, map_neg, d_mul, d_p2, d_p3, d_p4, d_ofNat, d_half, a, b, e]
+  ring
+
+theorem cX_11 : D (X (pg c i01 i02 i12 f) 1 1) = DX (pg c i01 i02 i12 f) (fun v => D (c v)) (fun j => D (f j)) 1 1 := by
+  have a := d_inv D h01
+  have b := d_inv D h02
+  have e := d_inv D h12
+  rw [map_sub] at a b e
+  simp only [X, DX, pg, map_add, map_sub, map_neg, d_mul, d_p2, d_p3, d_p4, d_ofNat, d_half, a, b, e]
+  ring
+
+theorem cX_12 : D (X (pg c i01 i02 i12 f) 1 2) = DX (pg c i01 i02 i12 f) (fun v => D (c v)) (fun j => D (f j)) 1 2 := by
+  have a := d_inv D h01
+  have b := d_inv D h02
+  have e := d_inv D h12
+  rw [map_sub] at a b e
+  simp only [X, DX, pg, map_add, map_sub, map_neg, d_mul, d_p2, d_p3, d_p4, d_ofNat, d_half, a, b, e]
+  ring
+
+theorem cX_13 : D (X (pg c i01 i02 i12 f) 1 3) = DX (pg c i01 i02 i12 f) (fun v => D (c v)) (fun j => D (f j)) 1 3 := by
+  have a := d_inv D h01
+  have b := d_inv D h02
+  have e := d_inv D h12
+  rw [map_sub] at a b e
+  simp only [X, DX, pg, map_add, map_sub, map_neg, d_mul, d_p2, d_p3, d_p4, d_ofNat, d_half, a, b, e]
+  ring
+
+theorem cX_14 : D (X (pg c i01 i02 i12 f) 1 4) = DX (pg c i01 i02 i12 f) (fun v => D (c v)) (fun j => D (f j)) 1 4 := by
+  have a := d_inv D h01
+  have b := d_inv D h02
+  have e := d_inv D h12
+  rw [map_sub] at a b e
+  simp only [X, DX, pg, map_add, map_sub, map_neg, d_mul, d_p2, d_p3, d_p4, d_ofNat, d_half, a, b, e]
+  ring
+
+theorem cX_15 : D (X (pg c i01 i02 i12 f) 1 5) = DX (pg c i01 i02 i12 f) (fun v => D (c v)) (fun j => D (f j)) 1 5 := by
+  have a := d_inv D h01
+  have b := d_inv D h02
+  have e := d_inv D h12
+  rw [map_sub] at a b e
+  simp only [X, DX, pg, map_add, map_sub, map_neg, d_mul, d_p2, d_p3, d_p4, d_ofNat, d_half, a, b, e]
+  ring
+
+theorem cX_16 : D (X (pg c i01 i02 i12 f) 1 6) = DX (pg c i01 i02 i12 f) (fun v => D (c v)) (fun j => D (f j)) 1 6 := by
+  have a := d_inv D h01
+  have b := d_inv D h02
+  have e := d_inv D h12
+  rw [map_sub] at a b e
+  simp only [X, DX, pg, map_add, map_sub, map_neg, d_mul, d_p2, d_p3, d_p4, d_ofNat, d_half, a, b, e]
+  ring
+
+theorem cX_20 : D (X (pg c i01 i02 i12 f) 2 0) = DX (pg c i01 i02 i12 f) (fun v => D (c v)) (fun j => D (f j)) 2 0 := by
+  have a := d_inv D h01
+  have b := d_inv D h02
+  have e := d_inv D h12
+  rw [map_sub] at a b e
+  simp only [X, DX, pg, map_add, map_sub, map_neg, d_mul, d_p2, d_p3, d_p4, d_ofNat, d_half, a, b, e]
+  ring
+
+theorem cX_21 : D (X (pg c i01 i02 i12 f) 2 1) = DX (pg c i01 i02 i12 f) (fun v => D (c v)) (fun j => D (f j)) 2 1 := by
+  have a := d_inv D h01
+  have b := d_inv D h02
+  have e := d_inv D h12
+  rw [map_sub] at a b e
+  simp only [X, DX, pg, map_add, map_sub, map_neg, d_mul, d_p2, d_p3, d_p4, d_ofNat, d_half, a, b, e]
+  ring
+
+theorem cX_22 : D (X (pg c i01 i02 i12 f) 2 2) = DX (pg c i01 i02 i12 f) (fun v => D (c v)) (fun j => D (f j)) 2 2 := by
+  have a := d_inv D h01
+  have b := d_inv D h02
+  have e := d_inv D h12
+  rw [map_sub] at a b e
+  simp only [X, DX, pg, map_add, map_sub, map_neg, d_mul, d_p2, d_p3, d_p4, d_ofNat, d_half, a, b, e]
+  ring
+
+theorem cX_23 : D (X (pg c i01 i02 i12 f) 2 3) = DX (pg c i01 i02 i12 f) (fun v => D (c v)) (fun j => D (f j)) 2 3 := by
+  rfl
+
+theorem cX_24 : D (X (pg c i01 i02 i12 f) 2 4) = DX (pg c i01 i02 i12 f) (fun v => D (c v)) (fun j => D (f j)) 2 4 := by
+  rfl
+
+theorem cX_25 : D (X (pg c i01 i02 i12 f) 2 5) = DX (pg c i01 i02 i12 f) (fun v => D (c v)) (fun j => D (f j)) 2 5 := by
+  rfl
+
+theorem cX_26 : D (X (pg c i01 i02 i12 f) 2 6) = DX (pg c i01 i02 i12 f) (fun v => D (c v)) (fun j => D (f j)) 2 6 := by
+  rfl
+
+/-- 種類：定理（重）。D(X_m v) -/
+theorem chain_X (m : Fin 3) (v : Fin 7) :
+    D (X (pg c i01 i02 i12 f) m v) = DX (pg c i01 i02 i12 f) (fun v => D (c v)) (fun j => D (f j)) m v := by
+  fin_cases m <;> fin_cases v
+  · exact cX_00 D c f h01 h02 h12
+  · exact cX_01 D c f h01 h02 h12
+  · exact cX_02 D c f h01 h02 h12
+  · exact cX_03 D c f h01 h02 h12
+  · exact cX_04 D c f h01 h02 h12
+  · exact cX_05 D c f h01 h02 h12
+  · exact cX_06 D c f h01 h02 h12
+  · exact cX_10 D c f h01 h02 h12
+  · exact cX_11 D c f h01 h02 h12
+  · exact cX_12 D c f h01 h02 h12
+  · exact cX_13 D c f h01 h02 h12
+  · exact cX_14 D c f h01 h02 h12
+  · exact cX_15 D c f h01 h02 h12
+  · exact cX_16 D c f h01 h02 h12
+  · exact cX_20 D c f h01 h02 h12
+  · exact cX_21 D c f h01 h02 h12
+  · exact cX_22 D c f h01 h02 h12
+  · exact cX_23 D c f h01 h02 h12
+  · exact cX_24 D c f h01 h02 h12
+  · exact cX_25 D c f h01 h02 h12
+  · exact cX_26 D c f h01 h02 h12
 
 /-- 種類：定理（重）。D(e_m B の式) = Σ_v [D(∂B/∂v)·X_m v + ∂B/∂v·D(X_m v)] -/
 theorem chain_Lw (m : Fin 3) : D (Lw (pg c i01 i02 i12 f) m)

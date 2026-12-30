@@ -113,7 +113,10 @@ def fl (x : Fin 7 → K) (s : K) : Fin 4 → K :=
 theorem fl_pt (x : Fin 7 → K) (s : K) : pt x (fl x s) = gs (pt x 0) (Dd (pt x 0))⁻¹ s := rfl
 
 theorem fl_L {x : Fin 7 → K} (hD : Dd (pt x 0) ≠ 0) (s : K) (k : Fin 3) : Lw (pt x (fl x s)) k = 0 := by
-  have h := cramer3 (M0 (pt x 0)) (M1 (pt x 0)) (M2 (pt x 0)) (wv (pt x 0) s) (inv_mul_cancel₀ hD) k
+  have h : (Dd (pt x 0))⁻¹ * dt3 (wv (pt x 0) s) (M1 (pt x 0)) (M2 (pt x 0)) * M0 (pt x 0) k
+      + (Dd (pt x 0))⁻¹ * dt3 (M0 (pt x 0)) (wv (pt x 0) s) (M2 (pt x 0)) * M1 (pt x 0) k
+      + (Dd (pt x 0))⁻¹ * dt3 (M0 (pt x 0)) (M1 (pt x 0)) (wv (pt x 0) s) * M2 (pt x 0) k = wv (pt x 0) s k :=
+    cramer3 (M0 (pt x 0)) (M1 (pt x 0)) (M2 (pt x 0)) (wv (pt x 0) s) (inv_mul_cancel₀ hD) k
   have e : wv (pt x 0) s k = -(Lm (pt x 0) k + s * M3 (pt x 0) k) := rfl
   refine (Lw_lin (pt x 0) (fl x s 0) (fl x s 1) (fl x s 2) (fl x s 3) k).trans ?_
   show Lm (pt x 0) k + (Dd (pt x 0))⁻¹ * dt3 (wv (pt x 0) s) (M1 (pt x 0)) (M2 (pt x 0)) * M0 (pt x 0) k
