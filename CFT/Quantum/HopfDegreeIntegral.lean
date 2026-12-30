@@ -9,6 +9,7 @@
 -/
 import CFT.Quantum.HopfSmoothLift
 import Mathlib.MeasureTheory.Integral.DivergenceTheorem
+import Mathlib.MeasureTheory.Integral.FundThmCalculus
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
@@ -281,9 +282,9 @@ theorem degree_integral (hg : ContDiff ℝ 2 g) (hS : ∀ z, IsS2 (g z))
       have h2 : HasDerivWithinAt (fun s => Q (1, s) * qi - qi * Q (1, s)) 0 (Ici y) y := by
         refine (hasDerivWithinAt_const y (Ici y) (0 : ℍ[ℝ])).congr_of_eventuallyEq ?_ ?_
         · filter_upwards [Icc_mem_nhdsGE_of_mem hy] with s hs
-          exact sub_eq_zero.mpr (hc1 s ⟨hy.1.trans hs.1, hs.2⟩)
+          exact sub_eq_zero.mpr (hc1 s hs)
         · exact sub_eq_zero.mpr (hc1 y hy')
-      exact sub_eq_zero.mp ((uniqueDiffWithinAt_Ici y).eq_deriv _ h.hasDerivWithinAt h2)
+      exact sub_eq_zero.mp ((uniqueDiffOn_Ici y y left_mem_Ici).eq_deriv _ h.hasDerivWithinAt h2)
     · have dQ : DifferentiableAt ℝ Q (1, y) :=
         (hQ.contDiffAt (hO.mem_nhds (hsq ⟨hI1, hy'⟩))).differentiableAt (by norm_num)
       have h : (fun w => ⟪Q w, Q w⟫) =ᶠ[𝓝 ((1 : ℝ), y)] fun _ => (1 : ℝ) := by
@@ -293,14 +294,14 @@ theorem degree_integral (hg : ContDiff ℝ 2 g) (hS : ∀ z, IsS2 (g z))
       rw [h.fderiv_eq] at h3
       simp only [fderiv_const, Pi.zero_apply, ContinuousLinearMap.zero_apply] at h3
       rw [real_inner_comm (Q (1, y))] at h3
-      rw [real_inner_comm]
       linarith
   have hW : ∀ y ∈ Icc (0 : ℝ) 1, Q (1, y) * em (-θ y) = 1 := by
     have hk := constant_of_has_deriv_right_zero (f := fun y => Q (1, y) * em (-θ y)) (a := 0) (b := 1)
       (fun y hy => ((hQy y hy).continuousAt.mul
         (continuous_em.comp hθc.neg).continuousAt).continuousWithinAt) ?_
     · intro y hy
-      rw [hk y hy, (h1 1 hI1).2.1, hθ0, neg_zero, em_zero, one_mul]
+      have hky : Q (1, y) * em (-θ y) = Q (1, 0) * em (-θ 0) := hk y hy
+      rw [hky, (h1 1 hI1).2.1, hθ0, neg_zero, em_zero, one_mul]
     · intro y hy
       have hy' := Ico_subset_Icc_self hy
       have h2 : HasDerivAt (fun s => em (-θ s)) (F y • -(em (-θ y) * qi)) y := by
