@@ -678,6 +678,7 @@ import CFT.Quantum.PhysicalInnerProductIntegral
 import CFT.Quantum.PhysicalInnerProductStates
 import CFT.Quantum.PhysicalInnerProductUniquenessAssembly
 import CFT.Quantum.PhysicalStateUnique
+import CFT.Quantum.PiTwoHeadline
 import CFT.Quantum.PiTwoSphere
 import CFT.Quantum.Q1CanonicalCommutator
 import CFT.Quantum.Q2SchrodingerLimit
@@ -1322,6 +1323,7 @@ import CFT.Unification.NonemptyHandG
 import CFT.Unification.NonemptyHeadlines
 import CFT.Unification.NonemptyII5
 import CFT.Unification.NonemptyIX14
+import CFT.Unification.NonemptyIX34
 import CFT.Unification.NonemptyIndex
 import CFT.Unification.NonemptyIndexHand
 import CFT.Unification.NonemptyNew
@@ -9594,6 +9596,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.HopfDeg.flux_eq
 #print axioms CFT.HopfDeg.degLoop_integral
 #print axioms CFT.HopfDeg.degLoop_flux
+#print axioms CFT.HopfDeg.gen_flux
 #print axioms CFT.HopfDeg.IsS2.norm
 #print axioms CFT.HopfDeg.sphere_iff
 #print axioms CFT.HopfDeg.one_sub_ne
@@ -11063,6 +11066,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PhysState.physical_state_unique
 #print axioms CFT.PhysState.group_average
 #print axioms CFT.PhysState.group_average_pos
+#print axioms CFT.HopfDeg.ix34_headline
 #print axioms CFT.HopfDeg.continuous_sqPt
 #print axioms CFT.HopfDeg.sqPt_out
 #print axioms CFT.HopfDeg.sqPt_coe
@@ -19946,6 +19950,9 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonemptyIX14.exRegions
 #print axioms CFT.NonemptyIX14.exMeets
 #print axioms CFT.NonemptyIX14.exRN
+#print axioms CFT.NonemptyIX34.genLoop_eq
+#print axioms CFT.NonemptyIX34.exHeadline
+#print axioms CFT.NonemptyIX34.exCurv
 #print axioms CFT.NonemptyIndex.nv_NullSplit_raychaudhuri
 #print axioms CFT.NonemptyIndex.nv_NullSplit_constraint_uu
 #print axioms CFT.NonemptyIndex.nv_AlphaI_det_lorentz

@@ -675,6 +675,7 @@ import CFT.Quantum.PhysicalInnerProductIntegral
 import CFT.Quantum.PhysicalInnerProductStates
 import CFT.Quantum.PhysicalInnerProductUniquenessAssembly
 import CFT.Quantum.PhysicalStateUnique
+import CFT.Quantum.PiTwoHeadline
 import CFT.Quantum.PiTwoSphere
 import CFT.Quantum.Q1CanonicalCommutator
 import CFT.Quantum.Q2SchrodingerLimit
@@ -1319,6 +1320,7 @@ import CFT.Unification.NonemptyHandG
 import CFT.Unification.NonemptyHeadlines
 import CFT.Unification.NonemptyII5
 import CFT.Unification.NonemptyIX14
+import CFT.Unification.NonemptyIX34
 import CFT.Unification.NonemptyIndex
 import CFT.Unification.NonemptyIndexHand
 import CFT.Unification.NonemptyNew
