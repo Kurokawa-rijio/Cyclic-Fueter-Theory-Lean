@@ -128,8 +128,9 @@ theorem d_sW (hr : 0 < r) : HasDerivAt (sW ε V) (sW1 ε V r) r := by
     show psW t + ε * tW ε t (at' V t) = _
     rw [eW hf ht])
   convert h3 using 1
-  unfold sW1 gW1 gW gH ff
-  rw [eP hf hr, eW hf hr, eK hf hr]
+  have e1 : ff ε V r = Ph ε V r - tW ε r (at' V r) * tK ε r (at' V r) := rfl
+  unfold sW1 gW1 gW gH
+  rw [e1, eP hf hr, eW hf hr, eK hf hr]
   ring
 
 include H hε hV hf in
@@ -141,8 +142,9 @@ theorem d_sH (hr : 0 < r) : HasDerivAt (sH ε V) (sR ε V r / r ^ 2) r := by
     show psh t + ε * tK ε t (at' V t) = _
     rw [eK hf ht])
   convert h3 using 1
-  unfold sR gR gU gg
-  rw [eQ hf hr, eW hf hr]
+  have e1 : gg ε V r = 2 * Qh ε V r / r ^ 2 - tW ε r (at' V r) * tW ε r (at' V r) * (1 / r ^ 2) := rfl
+  unfold sR gR gU
+  rw [e1, eQ hf hr, eW hf hr]
   ring
 
 include H hε hV hf in
@@ -189,7 +191,8 @@ theorem sS_tendsto (hε : Adm R ε) (hV : Good R V) : Tendsto (sS ε V) atTop (�
     filter_upwards [eventually_gt_atTop 0] with x hx
     rw [Real.norm_eq_abs]; exact (hc x hx).2
   have h4 := (h3.neg.const_mul (ε ^ 2)).rexp
-  simpa using h4
+  rw [neg_zero, mul_zero, exp_zero] at h4
+  exact h4
 
 /-- 1/N − 1 = ε² gG -/
 theorem gG_eq (hr : 0 < r) (hN : gN ε r (at' V r) ≠ 0) :
@@ -254,11 +257,10 @@ theorem radial_of_fix : RadialEYMH (ε ^ 2) (sW ε V) (sW1 ε V) (sH ε V) (fun 
   · exact fun r _ => hSpos r
   · intro r hr
     have hr' := hr.ne'
-    have dW1 : HasDerivAt (sW1 ε V) _ r := by
-      have h := (dF r hr).sub ((d_sW H hε hV hf hr).mul (d_sH H hε hV hf hr))
-      refine h.congr_of_eventuallyEq (Eventually.of_forall fun t => ?_)
-      show sW1 ε V t = sW1 ε V t + sW ε V t * sH ε V t - sW ε V t * sH ε V t
-      ring
+    have dW1 := ((dF r hr).sub ((d_sW H hε hV hf hr).mul (d_sH H hε hV hf hr))).congr_of_eventuallyEq
+      (f₁ := sW1 ε V) (Eventually.of_forall fun t => by
+        show sW1 ε V t = sW1 ε V t + sW ε V t * sH ε V t - sW ε V t * sH ε V t
+        ring)
     refine (first_order_F hr' (N := fun t => 1 - 2 * sM ε V t / t) (σ := sS ε V)
       (by show 1 - 2 * sM ε V r / r ≠ 0; rw [sN_eq]; linarith [hN r hr])
       (hSpos r).ne' (dN r hr) (d_sS hε hV hr) (d_sW H hε hV hf hr) dW1 (d_sH H hε hV hf hr)).mpr ?_
@@ -285,11 +287,10 @@ theorem radial_of_fix : RadialEYMH (ε ^ 2) (sW ε V) (sW1 ε V) (sH ε V) (fun 
     ring
   · intro r hr
     have hr' := hr.ne'
-    have dR : HasDerivAt (sR ε V) _ r := by
-      have h := (dK r hr).add (((d_sW H hε hV hf hr).pow 2).const_sub 1)
-      refine h.congr_of_eventuallyEq (Eventually.of_forall fun t => ?_)
-      show sR ε V t = sR ε V t - (1 - sW ε V t ^ 2) + (1 - sW ε V t ^ 2)
-      ring
+    have dR := ((dK r hr).add (((d_sW H hε hV hf hr).pow 2).const_sub 1)).congr_of_eventuallyEq
+      (f₁ := sR ε V) (Eventually.of_forall fun t => by
+        show sR ε V t = sR ε V t - (1 - sW ε V t ^ 2) + (1 - sW ε V t ^ 2)
+        ring)
     have h := (first_order_K (N := fun t => 1 - 2 * sM ε V t / t) (σ := sS ε V) (h := sH ε V)
       (by show 1 - 2 * sM ε V r / r ≠ 0; rw [sN_eq]; linarith [hN r hr])
       (hSpos r).ne' (dN r hr) (d_sS hε hV hr) (d_sW H hε hV hf hr) dR).mpr ?_
