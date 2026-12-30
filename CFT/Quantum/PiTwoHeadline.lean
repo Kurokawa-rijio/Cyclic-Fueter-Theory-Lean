@@ -52,4 +52,4 @@ theorem ix34_headline :
     ⟨gen_bij, hedgehog_deg, gen_integral, gen_flux⟩, fun _ hv => hopf_surj hv,
     fun _ _ hq hq' => hopf_fiber hq hq'⟩
 
-end CFT.HopfDeg
+end CFT.HopfDeg -- IX.34

@@ -17,9 +17,10 @@ theorem genLoop_eq (t : Fin 2 → unitInterval) :
   rw [gen_eq, pj_of_mem (t 0).2, pj_of_mem (t 1).2]
 
 theorem exHeadline : hyp% CFT.HopfDeg.ix34_headline := by
-  refine ⟨trivial, ?_, ?_, ?_, ?_⟩
+  refine ⟨trivial, ?_, ?_, ?_, ?_, ?_⟩
   · exact ⟨genLoop, genLoop, trivial⟩
   · exact ⟨genS, genS_contDiff, genS_sphere, genLoop, genLoop_eq, trivial⟩
+  · exact ⟨genS, genS_contDiff, genS_sphere, genLoop, genLoop_eq, 0, 0, trivial⟩
   · exact ⟨qi, qi_sphere, trivial⟩
   · exact ⟨1, qi, norm_one, qi_sphere.norm, trivial⟩
 
