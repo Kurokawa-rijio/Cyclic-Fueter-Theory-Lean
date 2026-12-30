@@ -10,7 +10,14 @@
     R_ij = A δ_ij + B x_i x_j
       A = 4M + 4ρM' − a − ρc + 2Mρ(2M + a + ρc)、B = 3c − 4M' − 2a' − 4M² − 2Mρc − a² + ρac
 
-  断り:T、F、M などは ρ ≥ 0 の上の関数で、ρ = 0 での微分は片側の微分。ここでは場の方程式は使わない。
+  を示す。Γ^t_ij などここに書いていない Γ と R_ti は 0。' は ρ についての微分。
+  Ricci の符号は R_bd = ∂_aΓ^a_bd − ∂_dΓ^a_ba + Γ^a_aeΓ^e_bd − Γ^a_deΓ^e_ba(球面で正)。
+
+  断り:
+    * 計算したのは Γ と Ricci まで。Einstein テンソル ein はここでは定義だけ
+    * 仮定は構造体 Geo:ρ ≥ 0 の全体で T ≠ 0、F(1 − 2ρM) = 2M で、T、F、M、a、b、c が微分可能(ρ = 0 では片側の微分)
+    * 一般の定義 ginv、chr、ric、ein は、g が対称で退化せず、2 回微分できるときに標準の意味をもつ
+    * ここでは場の方程式は使わない
 -/
 import CFT.Geometry.DiagonalMetricCurvature
 
@@ -351,4 +358,4 @@ theorem ric_gM (G : Geo T F M T1 F1 M1 a1 b1 c1) (X : P4) (i j : Fin 4) :
 
 end curv
 
-end CFT.MonopoleCartesian -- 1
+end CFT.MonopoleCartesian
