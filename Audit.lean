@@ -6657,6 +6657,9 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SmoothJunction.linA_hasDeriv
 #print axioms CFT.SmoothJunction.linY_hasDeriv
 #print axioms CFT.SmoothJunction.linY_contDiff
+#print axioms CFT.SmoothJunction.linY_unique
+#print axioms CFT.SmoothJunction.linY_of_b_zero
+#print axioms CFT.SmoothJunction.linY_pos_of_b_zero
 #print axioms CFT.SmoothJunction.shoot
 #print axioms CFT.Junction.classify_null
 #print axioms CFT.Junction.weak_second_derivative
