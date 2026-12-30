@@ -8,7 +8,7 @@
   定数は最良ではない。証明には、四本の基本解を W、h、kL、sinh r で書いた次の式を使う。
     wL = −r h W、wC = −qC W、kC = −(W/r)²、pL = −kL sinh r/r、qL = −r h、pC = −W/r²、qC = h + 1/r
 
-  断り:ここにあるのは具体的な関数の不等式だけで、重力を入れた解の存在はまだ示していない。
+  断り:ここにあるのは具体的な関数の不等式だけで、重力を入れた解の存在はこのファイルでは示していない(`MonopoleGravity`)。
 -/
 import CFT.Quantum.MonopoleGravityLinear
 

@@ -604,6 +604,7 @@ import CFT.Quantum.MonopoleFourDim
 import CFT.Quantum.MonopoleGravity
 import CFT.Quantum.MonopoleGravityLinear
 import CFT.Quantum.MonopoleGreen
+import CFT.Quantum.MonopoleHeadline
 import CFT.Quantum.MonopoleModeAnalysis
 import CFT.Quantum.MonopoleProfile
 import CFT.Quantum.MonopoleRegularODE
@@ -629,6 +630,7 @@ import CFT.Quantum.NeckHedgehogDirac
 import CFT.Quantum.NeckHedgehogFields
 import CFT.Quantum.NeckHedgehogGauge
 import CFT.Quantum.NeckHedgehogModes
+import CFT.Quantum.NeckHedgehogNorm
 import CFT.Quantum.NeckInvariantConfiguration
 import CFT.Quantum.NeckKillingFields
 import CFT.Quantum.NeckKillingSigns
@@ -1384,6 +1386,7 @@ import CFT.Unification.NonemptyV7p
 import CFT.Unification.NonemptyVI6
 import CFT.Unification.NonemptyVII4
 import CFT.Unification.NonemptyVIII2
+import CFT.Unification.NonemptyXI7B
 import CFT.Unification.NonemptyYamabeNeckAssembly
 import CFT.Unification.OrthogonalLieIrreducible
 import CFT.Unification.PatiSalamChargeUnique

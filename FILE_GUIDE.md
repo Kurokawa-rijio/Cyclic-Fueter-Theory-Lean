@@ -2,7 +2,7 @@
 
 この一覧は `scripts/GenerateFileGuide.py` が現在のモジュール構成から生成する。各行の説明はそのモジュール冒頭のコメントの第1行であり、モジュール自身の主張の要約である。冒頭説明のないモジュールはその旨を明記する。定理数は `theorem` / `lemma` 宣言の字面の数であり、種類分類（定義・計算・部品・主張）ではない。
 
-モジュール総数: 1452（冒頭説明なし: 0）
+モジュール総数: 1455（冒頭説明なし: 0）
 
 ## Cartan（45 モジュール）
 
@@ -360,7 +360,7 @@
 | `CFT/Junction/RootJunctionJump.lean` | 根幹の見直し 1:接合での「跳び」の診断 | 5 |
 | `CFT/Junction/SphericalJunction.lean` | α-III.9(Z23):Gauss–Codazzi 分解と接合の統一(球対称での定式化) | 5 |
 
-## Quantum（670 モジュール）
+## Quantum（672 モジュール）
 
 | パス | 冒頭説明（第1行） | 定理・補題数 |
 |---|---|---:|
@@ -642,6 +642,7 @@
 | `CFT/Quantum/MonopoleGravity.lean` | XI.7-B の重力の部分、5 段目:小さい結合で、重力を入れた単極子の動径の方程式の解がある | 20 |
 | `CFT/Quantum/MonopoleGravityLinear.lean` | XI.7-B の重力の部分、1 段目:Prasad–Sommerfield 解のまわりの線形化の、具体的な基本解 | 18 |
 | `CFT/Quantum/MonopoleGreen.lean` | XI.7-B の重力の部分、2 段目:線形化した方程式を解く積分の式と、その重みつきの評価 | 56 |
+| `CFT/Quantum/MonopoleHeadline.lean` | XI.7-B の見出し:Higgs が一様でない帽子 = 単極子の芯 | 1 |
 | `CFT/Quantum/MonopoleModeAnalysis.lean` | 鍵 K2（VII.7）：成分の方程式の L² の解の完全性（部品 4）。 | 17 |
 | `CFT/Quantum/MonopoleProfile.lean` | XI.7-B の 1 段目:Prasad–Sommerfield 解の動径関数 W = x/sinh x、h = coth x − 1/x の、中心と遠方 | 30 |
 | `CFT/Quantum/MonopoleRegularODE.lean` | XI.7-B の重力の部分、7 段目の準備:s = 0 に特異点をもつ 1 階の方程式の解の滑らかさ | 6 |
@@ -664,9 +665,10 @@
 | `CFT/Quantum/NeckGrowthMode.lean` | XI.1（1）：首の上の W のゆらぎの、時間とともに増えるモードの存在と増える速さの下限。 | 6 |
 | `CFT/Quantum/NeckHedgehogBijection.lean` | XV.22（7）：場の変換 U は各点で全単射で、φ について一価、成分の 2 乗の和を 2 倍にする。 | 16 |
 | `CFT/Quantum/NeckHedgehogDirac.lean` | XV.22（6）：ヘッジホッグの場の中の Dirac 作用素（直交座標の枠）と、一方向の単極子の場の中の Dirac 作用素（球面の枠）の対応。 | 39 |
-| `CFT/Quantum/NeckHedgehogFields.lean` | XV.22（8）：U による場の対応と、ゼロモードの空間の対応。 | 31 |
+| `CFT/Quantum/NeckHedgehogFields.lean` | XV.22（8）：U による場の対応と、Dirac 方程式の解の対応。 | 35 |
 | `CFT/Quantum/NeckHedgehogGauge.lean` | XV.22（5）：ヘッジホッグの場と、一方向の単極子 A³ = cos θ dφ をつなぐゲージ変換。 | 21 |
-| `CFT/Quantum/NeckHedgehogModes.lean` | XV.22（9）：球面のゼロモードは、直交座標の枠では ε と (x̂·σ)ε。 | 7 |
+| `CFT/Quantum/NeckHedgehogModes.lean` | XV.22（9）：球面のゼロモードは、直交座標の枠では ε と (x̂·σ)ε。 | 8 |
+| `CFT/Quantum/NeckHedgehogNorm.lean` | XV.22（10）：L² ノルムの対応（体積要素を含む）。 | 8 |
 | `CFT/Quantum/NeckInvariantConfiguration.lean` | 不変な配位の分類：生成子の作用から不変性の式を導く | 14 |
 | `CFT/Quantum/NeckKillingFields.lean` | 鍵 K1（XV.7）：帽子のゲージの対称性 = 首 AdS₂ の無限小の等長変換。 | 15 |
 | `CFT/Quantum/NeckKillingSigns.lean` | 首の dilaton が選ぶ Killing ベクトルと温度：温度を仮定しない形 | 3 |
@@ -978,7 +980,7 @@
 | `CFT/Quantum/TwoBetaIdentity.lean` | 二つの β の同一性：鎖の周期と量子化パラメータの分離 | 31 |
 | `CFT/Quantum/TwoQuantumNumbers.lean` | α-XIV.7：二つの n は、同じ sl(2,ℝ) の別の種類の表現に属する。 | 57 |
 | `CFT/Quantum/TwoQuantumNumbersFull.lean` | XIV.7 の仕上げ：二つの n は別物。 | 24 |
-| `CFT/Quantum/TwoSided.lean` | XV.13 の部品（B）：左右両方の向きをもつ具体的な作用素。 | 72 |
+| `CFT/Quantum/TwoSided.lean` | XV.13 の部品（B）：左右両方の向きをもつ具体的な作用素。 | 75 |
 | `CFT/Quantum/UniformActionWdw.lean` | XV.8 (c)：一様等方な部分の Wheeler–DeWitt 方程式を、4 次元の Einstein–Hilbert + Yang–Mills の作用から導く。 | 7 |
 | `CFT/Quantum/UniformEinsteinYangMills.lean` | 鍵 K1（X.11-B）：一様等方な Einstein–Yang–Mills の方程式を、4 次元の全成分から導く。 | 16 |
 | `CFT/Quantum/UniformFactorization.lean` | 一様等方な EYM の因数分解。 | 16 |
@@ -1318,7 +1320,7 @@
 | `CFT/Spherical/XV28HeadlineAssembly.lean` | 球対称な熱力学の見出しの連言。 | 1 |
 | `CFT/Spherical/XV28ThermoAssembly.lean` | 球対称な熱力学の組立て:地平線近くのユークリッド計量係数、 | 6 |
 
-## Unification（173 モジュール）
+## Unification（174 モジュール）
 
 | パス | 冒頭説明（第1行） | 定理・補題数 |
 |---|---|---:|
@@ -1431,6 +1433,7 @@
 | `CFT/Unification/NonemptyVI6.lean` | VI.6 の定理の仮定をみたす例（標準の表現 S と、S から S への恒等写像） | 10 |
 | `CFT/Unification/NonemptyVII4.lean` | VII.4 の定理の仮定をみたす例 | 13 |
 | `CFT/Unification/NonemptyVIII2.lean` | VIII.2 の代表定理の仮定をみたす例 | 9 |
+| `CFT/Unification/NonemptyXI7B.lean` | XI.7-B の代表定理の仮定をみたす例 | 2 |
 | `CFT/Unification/NonemptyYamabeNeckAssembly.lean` | 非空性の証人の値の同定、形の揺らぎの二次係数の整数次数での | 5 |
 | `CFT/Unification/OrthogonalLieIrreducible.lean` | X.10（1）：so(n) の作用での既約性（Lie 環の段）。 | 11 |
 | `CFT/Unification/PatiSalamChargeUnique.lean` | VII.8 の仕上げ：電荷 Q = T₃L + T₃R + (B − L)/2 は選んで入れた式ではなく、条件から決まる。 | 9 |

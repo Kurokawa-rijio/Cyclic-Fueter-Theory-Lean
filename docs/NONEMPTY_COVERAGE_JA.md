@@ -2,7 +2,7 @@
 
 `scripts/NonemptyCoverage.py` で作る。範囲は、台帳の「完」の行の**定理名の欄**にある定理。
 
-- 項目 170、定理 1170、例の証明があるもの 1119、ないもの 51
+- 項目 171、定理 1172、例の証明があるもの 1121、ないもの 51
 - 例は、定理の型の表に出た仮定（∧ の枝ごと、宇宙 0。↔・∃・¬・≠・∀ᶠ の内側と定義の中は開かない）をみたす値。定数や 0 のこともある
 
 ## 仮定を一つだけ外した残りについて示したもの
@@ -140,6 +140,7 @@
 | XI.5 | `CFT.RR.rr_dyon_bf` → `CFT.NonemptyD.nv_RR_rr_dyon_bf`<br>`CFT.OC.oc_attractor` → `CFT.NonemptyD.nv_OC_oc_attractor`<br>`CFT.OC.oc_EB` → `CFT.NonemptyD.nv_OC_oc_EB`<br>`CFT.DyonNeck.ym_iff` → `CFT.NonemptyRestD.nv_DyonNeck_ym_iff`<br>`CFT.DyonNeck.dilaton_effective_potential` → `CFT.NonemptyHandD.nv_DyonNeck_dilaton_effective_potential`<br>`CFT.DyonNeck.neck_iff` → `CFT.NonemptyD.nv_DyonNeck_neck_iff`<br>`CFT.DumbbellClock.neck_iff` → `CFT.NonemptyHandG.nv_DumbbellClock_neck_iff`<br>`CFT.DyonNeck.xi5_headline` → `CFT.NonemptyHandD.nv_DyonNeck_xi5_headline` |
 | XI.6 | `CFT.OL.ol_hp_sign` → `CFT.NonemptyD.nv_OL_ol_hp_sign`<br>`CFT.OL.ol_hp_temperature` → `CFT.NonemptyD.nv_OL_ol_hp_temperature`<br>`CFT.XIAssembly.xi6_hawking_page_phase_diagram` → `CFT.NonemptyD.nv_XIAssembly_xi6_hawking_page_phase_diagram`<br>`CFT.HawkingPage.xi6_headline` → `CFT.NonemptyD.nv_HawkingPage_xi6_headline`<br>`CFT.XI6Lambda.xi6_phase_in_temperature` → `CFT.NonemptyHandD.nv_XI6Lambda_xi6_phase_in_temperature` |
 | XI.7 | `CFT.RR.rr_higgs_cap_residual` → `CFT.NonemptyRestD.nv_RR_rr_higgs_cap_residual`<br>`CFT.RR.rr_higgs_cap_nonzero` → `CFT.NonemptyRestD.nv_RR_rr_higgs_cap_nonzero`<br>`CFT.OC.oc_higgs_vev` → `CFT.NonemptyHandD.nv_OC_oc_higgs_vev`<br>`CFT.OC.oc_higgs_sym` → `CFT.NonemptyD.nv_OC_oc_higgs_sym`<br>`CFT.ClaimAssemblyXIXII.xi7_higgs_cap_dichotomy` → `CFT.NonemptyRestD.nv_ClaimAssemblyXIXII_xi7_higgs_cap_dichotomy`<br>`CFT.HiggsConf.higgs_reduction` → `CFT.NonemptyHandD.nv_HiggsConf_higgs_reduction`<br>`CFT.HiggsConf.cap_symmetric_iff` → `CFT.NonemptyHandD.nv_HiggsConf_cap_symmetric_iff`<br>`CFT.HiggsConf.cap_with_constant_exists` → `CFT.NonemptyD.nv_HiggsConf_cap_with_constant_exists`<br>`CFT.HiggsConf.xi7_headline` → `CFT.NonemptyHandD.nv_HiggsConf_xi7_headline` |
+| XI.7-B | `CFT.MonopoleCentre.xi7b_headline` → `CFT.NonemptyXI7B.exHeadline`<br>`CFT.MonopoleCentre.hedgehog_smooth` → `CFT.NonemptyXI7B.exSmooth` |
 | XI.7-C | `CFT.Assembly.id_bogomolny_first` → `CFT.NonemptyD.nv_Assembly_id_bogomolny_first`<br>`CFT.ID.id_Z_integral` → `CFT.NonemptyD.nv_ID_id_Z_integral`<br>`CFT.ID.id_bog1` → `CFT.NonemptyD.nv_ID_id_bog1`<br>`CFT.ID.id_bog1_form` → `CFT.NonemptyD.nv_ID_id_bog1_form`<br>`CFT.ID.id_bog2` → `CFT.NonemptyD.nv_ID_id_bog2`<br>`CFT.ID.id_Z_sinh` → `CFT.NonemptyD.nv_ID_id_Z_sinh` |
 | XI.8 | `CFT.WGC.wgc_W` → `CFT.NonemptyRestD.nv_WGC_wgc_W`<br>`CFT.WGC.wgc_monopole` → `CFT.NonemptyD.nv_WGC_wgc_monopole`<br>`CFT.WGC.wgc_window` → `CFT.NonemptyD.nv_WGC_wgc_window`<br>`CFT.WGC.wgc_window_nonempty` → `CFT.NonemptyD.nv_WGC_wgc_window_nonempty`<br>`CFT.WGC.wgc_lambda_id` → `CFT.NonemptyD.nv_WGC_wgc_lambda_id`<br>`CFT.WGC.wgc_lambda` → `CFT.NonemptyD.nv_WGC_wgc_lambda`<br>`CFT.WGC.wgc_lambda_eq` → `CFT.NonemptyHandD.nv_WGC_wgc_lambda_eq`<br>`CFT.WGC.wgc_lambda_g` → `CFT.NonemptyRestD.nv_WGC_wgc_lambda_g`<br>`CFT.WGC.wgc_fl` → `CFT.NonemptyD.nv_WGC_wgc_fl`<br>`CFT.XI8WgcHeadline.xi8_wgc_headline_assembly` → `CFT.NonemptyRestD.nv_XI8WgcHeadline_xi8_wgc_headline_assembly`<br>`CFT.ClaimAssemblyXIXII.xi8_wgc_window_and_bounds` → `CFT.NonemptyRestD.nv_ClaimAssemblyXIXII_xi8_wgc_window_and_bounds` |
 | XII.1 | `CFT.Assembly.polar_exists_unique` → `CFT.NonemptyHandD.nv_Assembly_polar_exists_unique`<br>`CFT.Polar.ch2` → `CFT.NonemptyD.nv_Polar_ch2`<br>`CFT.Polar.polar_exists` → `CFT.NonemptyHandD.nv_Polar_polar_exists`<br>`CFT.Polar.polar_unique` → `CFT.NonemptyHandD.nv_Polar_polar_unique`<br>`CFT.Polar.boost_from_square` → `CFT.NonemptyHandD.nv_Polar_boost_from_square` |
@@ -200,7 +201,7 @@
 
 ## 本文か索引（`CFT/Index.lean`）にだけ名前が出る定理
 
-360 本のうち、例の証明があるもの 250。ないものは、差し替えた旧い定理、仮定が両立しないか首にあてはまらない旧い部品、別の定理に置き換わった旧い組立て（XV.26 の周期解の枝は、例があるかを調べていない。II.5 の `c2_not_nonneg` は、実の点をもつ C2 枠があるか不明）：
+381 本のうち、例の証明があるもの 250。ないものは、差し替えた旧い定理、仮定が両立しないか首にあてはまらない旧い部品、別の定理に置き換わった旧い組立て（XV.26 の周期解の枝は、例があるかを調べていない。II.5 の `c2_not_nonneg` は、実の点をもつ C2 枠があるか不明）：
 
 - `CFT.AbsCont.ac_ftc`（VI.6 (Z35)）
 - `CFT.AlphaCompleteA.H_a`（VI.6 (Z35)、VI.6（索引））
@@ -221,6 +222,8 @@
 - `CFT.Cartan.SecondStageRank12Near.rank12_near`（II.5 (Z4-3)、II.5（索引））
 - `CFT.Cartan.rank12_star`（II.5 (Z4-3)、II.5（索引））
 - `CFT.ClaimAssemblyX10B13.neck_temperature_acceleration_classification`（X.13）
+- `CFT.ClaimAssemblyXIXII.xi7b_ps_bogomolny_second_order`（XI.7-B）
+- `CFT.ClaimAssemblyXIXII.xi7b_ps_centre_W_limit`（XI.7-B）
 - `CFT.ClaimAssemblyXV.xv9_graviton_mode`（XV.9、XV.9（索引））
 - `CFT.ClosedMassInversionEntry.xv29_spherical_entry_assembly`（XV.29、XV.29（索引））
 - `CFT.Diagonal.codazzi_to_flow`（II.4（索引））
@@ -270,6 +273,8 @@
 - `CFT.JT.schwarzian_energy`（IX.14、IX.14（索引））
 - `CFT.LongNeckSchwarzian.junction_two_sided`（IX.14）
 - `CFT.LongNeckSchwarzian.long_neck_schwarzian_assembly`（IX.14、IX.14（索引））
+- `CFT.MonopoleCentre.exists_smooth_gravitating`（XI.7-B）
+- `CFT.MonopoleFourDim.four_dim_of_radial`（XI.7-B）
 - `CFT.NeckActionGaussBonnet.neck_action_gauss_bonnet_headline`（XIII.4_E（索引））
 - `CFT.NeckBH.boundary_coupling`（IX.14）
 - `CFT.NeckBH.junction_from_length`（IX.14）
@@ -286,6 +291,8 @@
 - `CFT.NumericCertification.headline_neck_instability_timescale`（XI.1（索引））
 - `CFT.NumericEllipsoidBM.x10c_headline`（X.10_C（索引））
 - `CFT.NumericWedgeWeylJump.xiii4_no_continuous_jump`（XIII.4（索引））
+- `CFT.OL.ol_ps_W`（XI.7-B）
+- `CFT.OL.ol_ps_h`（XI.7-B）
 - `CFT.OL.ol_rep_count`（X.10（索引））
 - `CFT.OddIndexMonopole.xv22_neck_monopole_zero_mode_index`（XV.22（索引））
 - `CFT.PatiSalamEmbeddingNeck.viii2_standard_embedding_eom_iff`（VIII.2 (Z39, 40)、VIII.2（索引））
@@ -294,6 +301,21 @@
 - `CFT.PhysInnerAssembly.physical_inner_unique_of_classification`（VI.6 (Z35)）
 - `CFT.PhysInnerAssembly.standard_realization`（VI.6 (Z35)）
 - `CFT.PhysInnerUniqueness.physical_inner_product_uniqueness_assembly`（VI.6 (Z35)、VI.6（索引））
+- `CFT.PsMonopole.exists_fix`（XI.7-B）
+- `CFT.PsMonopole.exists_gravitating`（XI.7-B）
+- `CFT.PsMonopole.flux_tendsto`（XI.7-B）
+- `CFT.PsMonopole.gauA_contDiff`（XI.7-B）
+- `CFT.PsMonopole.higgs_contDiff`（XI.7-B）
+- `CFT.PsMonopole.higgs_equation`（XI.7-B）
+- `CFT.PsMonopole.proP_eq`（XI.7-B）
+- `CFT.PsMonopole.proQ_eq`（XI.7-B）
+- `CFT.PsMonopole.psW_eq`（XI.7-B）
+- `CFT.PsMonopole.psW_proP`（XI.7-B）
+- `CFT.PsMonopole.psW_tendsto`（XI.7-B）
+- `CFT.PsMonopole.ps_centre`（XI.7-B）
+- `CFT.PsMonopole.psh_eq`（XI.7-B）
+- `CFT.PsMonopole.psh_tendsto`（XI.7-B）
+- `CFT.PsMonopole.yang_mills`（XI.7-B）
 - `CFT.RR.rr_conformal_two_values`（XIII.4（索引））
 - `CFT.RR.rr_hessian_char`（XIII.4（索引））
 - `CFT.RR.rr_two_roots`（XIII.4（索引））
@@ -470,7 +492,7 @@
 | `CFT.OQ.oq_classical_scale` | XV.4（索引） | `CFT.NonemptyIndex.nv_OQ_oq_classical_scale` |
 | `CFT.OQ.oq_energy_coeff` | XV.4（索引） | `CFT.NonemptyIndex.nv_OQ_oq_energy_coeff` |
 | `CFT.OQ.oq_quantized_scale` | XV.4（索引） | `CFT.NonemptyIndexHand.nv_OQ_oq_quantized_scale` |
-| `CFT.OdeWellPosedness.IsSolutionOn.exists_extension` | XI.7（索引） | `CFT.NonemptyIndexHand.nv_OdeWellPosedness_IsSolutionOn_exists_extension` |
+| `CFT.OdeWellPosedness.IsSolutionOn.exists_extension` | XI.7_B（索引） | `CFT.NonemptyIndexHand.nv_OdeWellPosedness_IsSolutionOn_exists_extension` |
 | `CFT.OdeWellPosedness.exists_solution_linear_scalar` | XIV.8（索引） | `CFT.NonemptyIndex.nv_OdeWellPosedness_exists_solution_linear_scalar` |
 | `CFT.PatiSalamEmbeddingNeck.ix15_complex_dimension_classification` | IX.15 | `CFT.NonemptyText.nv_PatiSalamEmbeddingNeck_ix15_complex_dimension_classification` |
 | `CFT.PatiSalamEmbeddingNeck.ix15_neck_dimension_assembly` | IX.15、IX.15（索引） | `CFT.NonemptyText.nv_PatiSalamEmbeddingNeck_ix15_neck_dimension_assembly` |

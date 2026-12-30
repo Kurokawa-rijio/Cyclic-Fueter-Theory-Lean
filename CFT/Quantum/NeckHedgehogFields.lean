@@ -1,10 +1,12 @@
 /-
-  XV.22（8）：U による場の対応と、ゼロモードの空間の対応。
+  XV.22（8）：U による場の対応と、Dirac 方程式の解の対応。
 
   x = tan(ρ/2)·x̂(θ, φ)。z 軸の外（x₁² + x₂² ≠ 0）の微分可能な場 Ψ(η, x) と、0 < ρ < π、0 < θ < π の上の、φ について 2π 周期の微分可能な場
   Φ(η, ρ, θ, φ) は、Φ = UΨ で一対一に対応し、どの W(ρ) でも D_直交Ψ = 0 ⇔ D_球面Φ = 0（`xv22_field_corr`）。W = 0 の D_球面 が XV.22 のもの（`aW_zero`）。
   逆は Ψ = U⁻¹Φ。φ の選び方（2π の整数倍）によらないので、切れ目のない場になる。
   Ψ が x ≠ 0 で C¹ 級、W が (0, π) で連続なら、z 軸の外での D_直交Ψ = 0 は、z 軸の上（球面の両極）でも成り立つ（`xv22_axis`）。
+  だから、x ≠ 0 の全体での D_直交Ψ = 0 ⇔ 0 < θ < π での D_球面(UΨ) = 0（`xv22_axis_iff`。W = 0 の形は `xv22_solutions`）。
+  球面の枠は両極で特異なので、UΨ そのものの両極での連続性は言わない。
 -/
 import CFT.Quantum.NeckHedgehogBijection
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
@@ -314,7 +316,7 @@ theorem dirac_zero_iff {l : ℝ} (hl : 0 < l) (W : ℝ → ℝ) (hΨ : ∀ z, Of
     rw [Sn_rho, e] at k'
     exact Ut_inj k'
 
-/-- XV.22（定理・重・主）：場の対応とゼロモードの空間の対応。首 ds² = (ℓ/sin ρ)²(−dη² + dρ²) + ℓ²dΩ²、x = tan(ρ/2)·x̂、W は任意。
+/-- XV.22（定理・重・主）：場の対応と、Dirac 方程式の解の対応。首 ds² = (ℓ/sin ρ)²(−dη² + dρ²) + ℓ²dΩ²、x = tan(ρ/2)·x̂、W は任意。
     (1) z 軸の外で微分可能な Ψ から、UΨ は 0 < ρ < π、0 < θ < π で微分可能で φ について 2π 周期、D_直交Ψ = 0 ⇔ D_球面(UΨ) = 0
     (2) 逆に、そこで微分可能で φ について 2π 周期の Φ は、z 軸の外で微分可能なただ一つの Ψ によって Φ = UΨ と書け、D_直交Ψ = 0 ⇔ D_球面Φ = 0 -/
 theorem xv22_field_corr {l : ℝ} (hl : 0 < l) (W : ℝ → ℝ) :
@@ -451,6 +453,23 @@ theorem xv22_axis {l : ℝ} (hl : 0 < l) {W : ℝ → ℝ} (hW : ContinuousOn W 
   rw [eq z hz]
   exact tendsto_nhds_unique l1 l2
 
+/-- 定理（重）：両極を含む形。Ψ が x ≠ 0 で C¹ 級、W が (0, π) で連続なら、x ≠ 0 の全体で D_直交Ψ = 0 ⇔ 0 < ρ < π、0 < θ < π で D_球面(UΨ) = 0 -/
+theorem xv22_axis_iff {l : ℝ} (hl : 0 < l) {W : ℝ → ℝ} (hW : ContinuousOn W (Ioo 0 π)) (hΨ : ContDiffOn ℝ 1 Ψ {z | z.2 ≠ 0}) :
+    (∀ z : ℝ × (Fin 3 → ℝ), z.2 ≠ 0 → Dc l W Ψ z = 0) ↔ ∀ y, Str y → Ds l W (UF Sn Ψ) y = 0 := by
+  have op : IsOpen {z : ℝ × (Fin 3 → ℝ) | z.2 ≠ 0} := isOpen_ne_fun continuous_snd continuous_const
+  have o : ∀ z : ℝ × (Fin 3 → ℝ), Off z → z.2 ≠ 0 := fun z h e => h (by rw [e]; norm_num)
+  rw [← dirac_zero_iff hl W fun z hz => (hΨ.contDiffAt (op.mem_nhds (o z hz))).differentiableAt le_rfl]
+  exact ⟨fun h z hz => h z (o z hz), fun h => xv22_axis hl hW hΨ h⟩
+
+/-- XV.22（定理・重・主）：ヘッジホッグの W = 0 の場の中の Dirac 方程式の、x ≠ 0 で C¹ 級の解は、U によって、
+    見出し `xv22_headline` の一方向の単極子（ゲージ場 iT₃cos θ dφ、`aD`）の中の解に対応する -/
+theorem xv22_solutions {l : ℝ} (hl : 0 < l) (hΨ : ContDiffOn ℝ 1 Ψ {z | z.2 ≠ 0}) :
+    (∀ z : ℝ × (Fin 3 → ℝ), z.2 ≠ 0 → Dc l (fun _ => 0) Ψ z = 0) ↔
+      ∀ y, Str y → ldirac sgn (nE (fun ρ => l / sin ρ) l) (nT (fun ρ => l / sin ρ) l) gD aD (UF Sn Ψ) y = 0 := by
+  have k := xv22_axis_iff hl (W := fun _ => 0) continuousOn_const hΨ
+  unfold Ds at k
+  rwa [aW_zero] at k
+
 /-! ### 仮定をみたす例（Ψ = 0） -/
 
 theorem Dc_zero (l : ℝ) (W : ℝ → ℝ) (z : ℝ × (Fin 3 → ℝ)) : Dc l W (fun _ => 0) z = 0 := by
@@ -460,6 +479,10 @@ theorem Dc_zero (l : ℝ) (W : ℝ → ℝ) (z : ℝ × (Fin 3 → ℝ)) : Dc l 
   beta_reduce
   rw [fderiv_const_apply, Finset.sum_eq_zero fun b _ => Finset.sum_eq_zero fun k _ => by rw [e, e, smul_zero], smul_zero, sub_zero, e, add_zero]
   exact e _
+
+theorem xv22_axis_iff_nonempty : hyp% xv22_axis_iff := ⟨fun _ => 0, 1, one_pos, fun _ => 0, continuousOn_const, contDiffOn_const, trivial⟩
+
+theorem xv22_solutions_nonempty : hyp% xv22_solutions := ⟨fun _ => 0, 1, one_pos, contDiffOn_const, trivial⟩
 
 theorem xv22_field_corr_nonempty : hyp% xv22_field_corr := by
   have m : (1 : ℝ) < π := by linarith [pi_gt_three]

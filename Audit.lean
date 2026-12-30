@@ -607,6 +607,7 @@ import CFT.Quantum.MonopoleFourDim
 import CFT.Quantum.MonopoleGravity
 import CFT.Quantum.MonopoleGravityLinear
 import CFT.Quantum.MonopoleGreen
+import CFT.Quantum.MonopoleHeadline
 import CFT.Quantum.MonopoleModeAnalysis
 import CFT.Quantum.MonopoleProfile
 import CFT.Quantum.MonopoleRegularODE
@@ -632,6 +633,7 @@ import CFT.Quantum.NeckHedgehogDirac
 import CFT.Quantum.NeckHedgehogFields
 import CFT.Quantum.NeckHedgehogGauge
 import CFT.Quantum.NeckHedgehogModes
+import CFT.Quantum.NeckHedgehogNorm
 import CFT.Quantum.NeckInvariantConfiguration
 import CFT.Quantum.NeckKillingFields
 import CFT.Quantum.NeckKillingSigns
@@ -1387,6 +1389,7 @@ import CFT.Unification.NonemptyV7p
 import CFT.Unification.NonemptyVI6
 import CFT.Unification.NonemptyVII4
 import CFT.Unification.NonemptyVIII2
+import CFT.Unification.NonemptyXI7B
 import CFT.Unification.NonemptyYamabeNeckAssembly
 import CFT.Unification.OrthogonalLieIrreducible
 import CFT.Unification.PatiSalamChargeUnique
@@ -5648,6 +5651,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Index.VIII_2_headline
 #print axioms CFT.Index.VIII_2_dumbbell
 #print axioms CFT.Index.IX_34_headline
+#print axioms CFT.Index.XI_7B_headline
 #print axioms CFT.BridgeQ.bridgeQ_conserved
 #print axioms CFT.BridgeQ.cap_Q_zero
 #print axioms CFT.BridgeQ.neck_Q
@@ -10682,6 +10686,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PsMonopole.bdQ
 #print axioms CFT.PsMonopole.bdW
 #print axioms CFT.PsMonopole.bdK
+#print axioms CFT.MonopoleCentre.xi7b_headline
 #print axioms CFT.MonopoleDirac.Fw_deriv
 #print axioms CFT.MonopoleDirac.flux_div
 #print axioms CFT.MonopoleDirac.em_class
@@ -11016,7 +11021,11 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NeckDirac.gL_cont
 #print axioms CFT.NeckDirac.cC_cont
 #print axioms CFT.NeckDirac.xv22_axis
+#print axioms CFT.NeckDirac.xv22_axis_iff
+#print axioms CFT.NeckDirac.xv22_solutions
 #print axioms CFT.NeckDirac.Dc_zero
+#print axioms CFT.NeckDirac.xv22_axis_iff_nonempty
+#print axioms CFT.NeckDirac.xv22_solutions_nonempty
 #print axioms CFT.NeckDirac.xv22_field_corr_nonempty
 #print axioms CFT.NeckDirac.xv22_axis_nonempty
 #print axioms CFT.NeckDirac.half_facts
@@ -11044,9 +11053,18 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NeckDirac.rt_singlet
 #print axioms CFT.NeckDirac.rt_md
 #print axioms CFT.NeckDirac.Ut_md
+#print axioms CFT.NeckDirac.md_inj
 #print axioms CFT.NeckDirac.zm_const
 #print axioms CFT.NeckDirac.xv22_sphere_modes
 #print axioms CFT.NeckDirac.xv22_sphere_modes_nonempty
+#print axioms CFT.NeckDirac.Pb_meas
+#print axioms CFT.NeckDirac.Km_image
+#print axioms CFT.NeckDirac.Km_inj
+#print axioms CFT.NeckDirac.Kd_det
+#print axioms CFT.NeckDirac.Km_deriv
+#print axioms CFT.NeckDirac.cart_change
+#print axioms CFT.NeckDirac.xv22_norm
+#print axioms CFT.NeckDirac.xv22_norm_nonempty
 #print axioms CFT.NeckInvariant.deltaOmega_xi0
 #print axioms CFT.NeckInvariant.deltaOmega_xi1
 #print axioms CFT.NeckInvariant.deltaOmega_xi2
@@ -21622,6 +21640,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonemptyVIII2.neckPt
 #print axioms CFT.NonemptyVIII2.exCapMetric
 #print axioms CFT.NonemptyVIII2.exNeckMetric
+#print axioms CFT.NonemptyXI7B.exHeadline
+#print axioms CFT.NonemptyXI7B.exSmooth
 #print axioms CFT.NonemptyYamabeNeck.nonempty_color_explicit_witness
 #print axioms CFT.NonemptyYamabeNeck.nonempty_slice_explicit_witness
 #print axioms CFT.NonemptyYamabeNeck.yamabe_nat_degree_classification
