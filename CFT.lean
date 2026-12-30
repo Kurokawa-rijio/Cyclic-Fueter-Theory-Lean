@@ -371,6 +371,7 @@ import CFT.Quantum.CapTestField
 import CFT.Quantum.CasimirAbel
 import CFT.Quantum.ClaimAssemblyXV5To9
 import CFT.Quantum.ClassicalOrbits
+import CFT.Quantum.ClosedIntertwiner
 import CFT.Quantum.ClosedUniverseSinglets
 import CFT.Quantum.CoherentCircle
 import CFT.Quantum.CoherentKernel
@@ -619,6 +620,7 @@ import CFT.Quantum.NeckWDWReducedPhase
 import CFT.Quantum.NeckWModeDimensionAssembly
 import CFT.Quantum.NeckZeroModeHeadline
 import CFT.Quantum.NiehYanCouplingIdentification
+import CFT.Quantum.NonclosableIntertwiner
 import CFT.Quantum.NonemptyVI8
 import CFT.Quantum.NonextremalThroatLength
 import CFT.Quantum.NullFocusing
