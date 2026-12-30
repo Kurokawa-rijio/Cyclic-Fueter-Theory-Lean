@@ -527,6 +527,7 @@ import CFT.Quantum.HiggsCapNeck
 import CFT.Quantum.HiggsLinearized
 import CFT.Quantum.HiggsNeckStability
 import CFT.Quantum.HiggsReduction
+import CFT.Quantum.HilleYosida
 import CFT.Quantum.HjWkbSigmaExistence
 import CFT.Quantum.HomogeneousWave
 import CFT.Quantum.HopfDegree
@@ -9534,6 +9535,43 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.HiggsConf.hUp_eq
 #print axioms CFT.HiggsConf.higgs_residual
 #print axioms CFT.HiggsConf.higgs_reduction
+#print axioms CFT.PhysInner.nsq_deriv
+#print axioms CFT.PhysInner.macc_le
+#print axioms CFT.PhysInner.macc_inj
+#print axioms CFT.PhysInner.Js_spec
+#print axioms CFT.PhysInner.Js_eq
+#print axioms CFT.PhysInner.Js_le
+#print axioms CFT.PhysInner.Js_sub
+#print axioms CFT.PhysInner.Js_comm
+#print axioms CFT.PhysInner.Bs_apply
+#print axioms CFT.PhysInner.Bs_dom
+#print axioms CFT.PhysInner.Bs_comm
+#print axioms CFT.PhysInner.Bs_diss
+#print axioms CFT.PhysInner.Bs_dom_le
+#print axioms CFT.PhysInner.Ex_zero
+#print axioms CFT.PhysInner.Ex_add
+#print axioms CFT.PhysInner.Ex_comm
+#print axioms CFT.PhysInner.ev_deriv
+#print axioms CFT.PhysInner.Ex_deriv
+#print axioms CFT.PhysInner.Ex_deriv'
+#print axioms CFT.PhysInner.Ex_le
+#print axioms CFT.PhysInner.Ex_cmp
+#print axioms CFT.PhysInner.Ex_lip
+#print axioms CFT.PhysInner.Ex_taylor
+#print axioms CFT.PhysInner.lam_pos
+#print axioms CFT.PhysInner.Bn_diss
+#print axioms CFT.PhysInner.Bn_dom_le
+#print axioms CFT.PhysInner.Jn_lim
+#print axioms CFT.PhysInner.Bn_lim
+#print axioms CFT.PhysInner.En_cauchy
+#print axioms CFT.PhysInner.En_lim
+#print axioms CFT.PhysInner.WA_lim
+#print axioms CFT.PhysInner.WA_le
+#print axioms CFT.PhysInner.WA_lip
+#print axioms CFT.PhysInner.WA_cs
+#print axioms CFT.PhysInner.WA_taylor
+#print axioms CFT.PhysInner.WA_gen
+#print axioms CFT.PhysInner.hille_yosida
 #print axioms CFT.HjWkbSigma.exists_sigma
 #print axioms CFT.HjWkbSigma.hj_wkb_wdw_with_sigma_exists
 #print axioms CFT.HomWave.ser_summable

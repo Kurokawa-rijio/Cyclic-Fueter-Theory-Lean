@@ -9,6 +9,7 @@
   （`commutator_iff`。k̂ の対称性は使わない。V(u) の生成子 A は D̂ = −iħA なので、[A, R] = R(1 − R) と書く。）
 -/
 import CFT.Quantum.SemigroupGenerator
+import Mathlib.Data.Complex.ExponentialBounds
 
 open MeasureTheory Set Real Filter Topology
 
@@ -100,7 +101,8 @@ theorem mobius_small (hc : InfComm (resL hT) V) {u : ℝ} (hu : u ∈ Icc (-(1 /
         rw [ye, inner_sub_left, inner_add_left, inner_smul_left, Complex.conj_ofReal, ug_adj hV (-u) q, neg_neg, ug_mul hV, add_neg_cancel, ug_zero hV]
       rw [e]
       refine ((l1.add (l3.mul l2)).sub_const _).congr_deriv ?_
-      rw [Ry, inner_sub_left, inner_add_left, inner_smul_left, Complex.conj_ofReal, inner_sub_left, inner_sub_left]
+      rw [Ry]
+      simp only [inner_sub_left, inner_add_left, inner_smul_left, Complex.conj_ofReal]
       ring
     set C := 2 * ‖q‖ + 3 * ‖p‖
     have C0 : 0 ≤ C := by positivity

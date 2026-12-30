@@ -524,6 +524,7 @@ import CFT.Quantum.HiggsCapNeck
 import CFT.Quantum.HiggsLinearized
 import CFT.Quantum.HiggsNeckStability
 import CFT.Quantum.HiggsReduction
+import CFT.Quantum.HilleYosida
 import CFT.Quantum.HjWkbSigmaExistence
 import CFT.Quantum.HomogeneousWave
 import CFT.Quantum.HopfDegree
