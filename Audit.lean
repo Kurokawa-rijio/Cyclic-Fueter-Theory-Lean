@@ -22029,6 +22029,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonemptyVIII2.exNeckMetric
 #print axioms CFT.NonemptyXI7B.exHeadline
 #print axioms CFT.NonemptyXI7B.exSmooth
+#print axioms CFT.NonemptyXI7B.exCartesian
+#print axioms CFT.NonemptyXI7B.exCartOfRadial
 #print axioms CFT.NonemptyYamabeNeck.nonempty_color_explicit_witness
 #print axioms CFT.NonemptyYamabeNeck.nonempty_slice_explicit_witness
 #print axioms CFT.NonemptyYamabeNeck.yamabe_nat_degree_classification

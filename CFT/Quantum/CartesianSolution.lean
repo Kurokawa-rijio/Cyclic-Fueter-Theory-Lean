@@ -12,8 +12,8 @@
 
   定理:
     * cart_of_radial:動径の方程式の解で、中心で滑らかなもの(SmoothCentre)は、すべての X で CartEYMH をみたす
-    * cart_smooth:計量・ゲージ場・Higgs 場の成分は ℝ⁴ 全体で C^∞ で、√−g = S > 0
-    * exists_cartesian:結合 α² = ε² が小さいとき、このような解がある
+    * cart_smooth:計量・ゲージ場・Higgs 場の成分は ℝ⁴ 全体で C^∞ で、√−g > 0(vol_S:√−g = S)
+    * exists_cartesian:結合 α² = ε² が小さいとき、このような解がある(N ≥ 1/2、遠方で W → 0、h → 1、σ → 1)
 
   断り:ゲージ結合 1、Higgs の遠方の値 1、ポテンシャル 0。球座標・A³ = cos θ dφ のゲージとの間の変換は、ここでは使っていない
   (同じ動径の関数から作った二つの形が、それぞれ方程式をみたすことを、別々に示した)。
@@ -330,13 +330,15 @@ end
 /-- 小さい結合で、直交座標のすべての点(中心も含む)で 4 次元の方程式の全成分をみたす、滑らかな単極子がある -/
 theorem exists_cartesian : ∃ ε₀ K : ℝ, 0 < ε₀ ∧ 0 ≤ K ∧ ∀ ε, 0 < ε → ε < ε₀ →
     ∃ W W1 h h1 m σ U H M S : ℝ → ℝ, RadialEYMH (ε ^ 2) W W1 h h1 m σ ∧ Near (K * ε ^ 2) W h m
+      ∧ (∀ r, 0 < r → 1 / 2 ≤ nn m r) ∧ (Tendsto W atTop (𝓝 0) ∧ Tendsto h atTop (𝓝 1) ∧ Tendsto σ atTop (𝓝 1))
       ∧ SmoothCentre W h m σ U H M S
       ∧ (∀ X, CartEYMH (ε ^ 2) (gM (TT M S) (FF M)) (hA U) (hP H) X)
       ∧ ((∀ i j, ContDiff ℝ (⊤ : ℕ∞) (gM (TT M S) (FF M) i j)) ∧ (∀ i a, ContDiff ℝ (⊤ : ℕ∞) (hA U i a))
         ∧ (∀ a, ContDiff ℝ (⊤ : ℕ∞) (hP H a)) ∧ ∀ X, 0 < vol (gM (TT M S) (FF M)) X) := by
   obtain ⟨ε₀, K, h0, hK, X⟩ := exists_smooth_gravitating
   refine ⟨ε₀, K, h0, hK, fun ε he he1 => ?_⟩
-  obtain ⟨W, W1, h, h1, m, σ, U, H, M, S, a1, -, a3, -, -, a6⟩ := X ε he he1
-  exact ⟨W, W1, h, h1, m, σ, U, H, M, S, a1, a3, a6, fun X => cart_of_radial a6 a1 X, cart_smooth a6⟩
+  obtain ⟨W, W1, h, h1, m, σ, U, H, M, S, a1, -, a3, a4, a5, a6⟩ := X ε he he1
+  have l := a3.limits (by positivity)
+  exact ⟨W, W1, h, h1, m, σ, U, H, M, S, a1, a3, a4, ⟨l.2.1, l.2.2, a5⟩, a6, fun X => cart_of_radial a6 a1 X, cart_smooth a6⟩
 
 end CFT.MonopoleCartesian -- XI.7-B

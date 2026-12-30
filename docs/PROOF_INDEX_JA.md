@@ -21,7 +21,8 @@
   - `CFT/Geometry/OpenHemisphereBijection.lean`：`qmap_bij`
   - `CFT/Foundations/QuaternionBasics.lean`：`qD_unit`、`qD_upper`、`Qm_unit`
 - **I.6**（完（連言）Berry 曲率と Wigner 曲率の非ゲージ同値性
-  - `CFT/Foundations/BerryWignerConnections.lean`：`berry_not_gauge_wigner`、`curv_formula`、`ratio`
+  - `CFT/Foundations/BerryWignerConnections.lean`：`berry_not_gauge_wigner`、`curv_formula`
+  - 同じ名前が複数：`ratio`
   - `CFT/Foundations/BerryWignerCurvatureJet.lean`：`wigner_curvature_jet`、`berry_curvature_jet`
 - **I.7**（完（連言）H³ 上の Berry 接続と BPS 単極子
   - `CFT/Geometry/HyperbolicBPSMonopoleClosed.lean`：`bps`、`bps_closed`、`aB_eq`、`apB_eq`
@@ -50,9 +51,8 @@
 - **II.5**（完（連言）第二段階の両立条件(C2 枠
   - `CFT/Cartan/SecondStageHeadline.lean`：`ii5_headline`
   - `CFT/Cartan/SecondStageJetFrame.lean`：`e_BB_Lw`、`e_Lw`
-  - `CFT/Cartan/SecondStageEliminant.lean`：`eliminant_zero`
-  - `CFT/Cartan/SecondStageGeneric.lean`：`ii5_generic`、`GenU_no_solution`、`bad_dense`
   - `CFT/Cartan/BjVanishesOnC2.lean`：`Bj_frame`
+  - `CFT/Cartan/SecondStageGeneric.lean`：`ii5_generic`、`GenU_no_solution`
 - **II.6**（完（単一））対角型・整列型の非存在
   - `CFT/Geometry/DiagonalClassNonexistence.lean`：`diagonal_class_degenerate`、`flow_s1`
 - **II.9**（完（単一）静的解は首(W ≡ 0)か平坦(W ≡ ±1)のみ
@@ -543,6 +543,7 @@
 - **XI.7-B**（完（連言）Higgs が一様でない帽子 = 単極子の芯
   - `CFT/Quantum/MonopoleHeadline.lean`：`xi7b_headline`
   - `CFT/Quantum/MonopoleSmooth.lean`：`hedgehog_smooth`
+  - `CFT/Quantum/CartesianSolution.lean`：`exists_cartesian`、`cart_of_radial`
 - **XI.7-C**（完（連言）単極子 = 球面の上の向きの統計力学
   - `CFT/Foundations/ClaimAssembly.lean`：`id_bogomolny_first`
   - `CFT/Unification/IdeaChecks.lean`：`id_Z_integral`、`id_bog1`、`id_bog1_form`、`id_bog2`、`id_Z_sinh`
@@ -803,11 +804,11 @@
   - `CFT/Quantum/NeckFrameDirac.lean`：`lconn_neck`
   - `CFT/Quantum/NeckHedgehogGauge.lean`：`xv22_hedgehog_gauge`、`hedA_pull`、`gauge_cov`
   - `CFT/Quantum/NeckHedgehogDirac.lean`：`xv22_dirac_corr`、`dirac_corr`
-  - `CFT/Quantum/NeckHedgehogBijection.lean`：`Ut_bijective`、`UF_period`、`Ut_norm`
-  - `CFT/Quantum/NeckHedgehogFields.lean`：`xv22_field_corr`、`xv22_axis`、`xv22_axis_iff`、`xv22_solutions`
-  - `CFT/Quantum/NeckHedgehogModes.lean`：`xv22_sphere_modes`、`md_inj`
-  - `CFT/Quantum/NeckHedgehogNorm.lean`：`xv22_norm`、`cart_change`
-  - `CFT/Quantum/NeckHedgehogSolution.lean`：`xv22_solution`、`radial_solution`
+  - `CFT/Quantum/NeckHedgehogBijection.lean`：`Ut_bijective`、`UF_period`
+  - `CFT/Quantum/NeckHedgehogFields.lean`：`xv22_field_corr`、`xv22_axis_iff`、`xv22_solutions`
+  - `CFT/Quantum/NeckHedgehogSolution.lean`：`xv22_solution`
+  - `CFT/Quantum/NeckHedgehogModes.lean`：`xv22_sphere_modes`
+  - `CFT/Quantum/NeckHedgehogNorm.lean`：`xv22_norm`
 - **XV.23**（完（連言）Dirac 場(4)反作用を含む整合性
   - `CFT/Foundations/ClaimAssembly.lean`：`fer_ym_constraint_prop`
   - `CFT/Quantum/FermionDiracSpectrum.lean`：`fer_constraint_prop`、`fer_ym_conservation`
