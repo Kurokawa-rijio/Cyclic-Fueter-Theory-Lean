@@ -466,14 +466,12 @@ theorem phi_lip (H : Con R C) (hε : Adm R ε) (hV : Good R V) (hV' : Good R V')
   fin_cases i
   · show |ε * opW (ff ε V) (gg ε V) r / wz 3 0 1 r - ε * opW (ff ε V') (gg ε V') r / wz 3 0 1 r| ≤ _
     rw [← sub_div, ← mul_sub, hs.1]
-    refine (div_bd (wz_pos hr _ _ _) (eps_bd h0 ?_)).trans (le_of_eq ?_)
-    · exact 400 * (2000000 * (C * D))
+    refine (div_bd (wz_pos hr _ _ _) (eps_bd (c := 400 * (2000000 * (C * D))) h0 ?_)).trans (le_of_eq ?_)
     · rw [w301 hr]; exact bdW hL hr
     · ring
   · show |ε * opK (ff ε V) (gg ε V) r / wz 1 (-3) 0 r - ε * opK (ff ε V') (gg ε V') r / wz 1 (-3) 0 r| ≤ _
     rw [← sub_div, ← mul_sub, hs.2]
-    refine (div_bd (wz_pos hr _ _ _) (eps_bd h0 ?_)).trans (le_of_eq ?_)
-    · exact 400 * (2000000 * (C * D))
+    refine (div_bd (wz_pos hr _ _ _) (eps_bd (c := 400 * (2000000 * (C * D))) h0 ?_)).trans (le_of_eq ?_)
     · rw [w130 hr]; exact bdK hL hr
     · ring
   · show |ε * Ph ε V r / wz 2 0 1 r - ε * Ph ε V' r / wz 2 0 1 r| ≤ _
@@ -559,11 +557,14 @@ theorem exists_fix : ∃ R ε₀ : ℝ, 0 < ε₀ ∧ ∀ ε, 0 < ε → ε < ε
       have a3 : |phi ε V 4 r| ≤ |phi ε V 4 r - phi ε (fun _ _ => 0) 4 r| + |phi ε (fun _ _ => 0) 4 r| := by
         have h := abs_add (phi ε V 4 r - phi ε (fun _ _ => 0) 4 r) (phi ε (fun _ _ => 0) 4 r)
         rwa [sub_add_cancel] at h
+      rw [← hK] at a2
       linarith
     · have a1 := phi_small H hε hV i hi hr
+      rw [← hK] at a1
       linarith
   · have hD0 : 0 ≤ D := (abs_nonneg _).trans (hD i r hr)
     have a1 := phi_lip H hε hV hV' hD0 hD i hr
+    rw [← hK] at a1
     refine a1.trans ?_
     have a2 : K * ε ≤ 1 / 2 := by linarith
     exact mul_le_mul_of_nonneg_right a2 hD0
