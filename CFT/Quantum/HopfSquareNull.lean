@@ -5,14 +5,21 @@
     H(0, x) = q(x)、H(1, x) = 1、q(x) = 1 なら H(t, x) = 1(すべての t)
   となるものがある(`null_rel`)。正方形の縁で q = 1 なら、縁を止めた変形になる。
 
-  作り方:q を滑らかな p で近似し(差 < 1/4)、小さい v を p(x) + s(x ∈ E、s ∈ ℝ)の形で書けないように選ぶ。
-  (x, s) は 3 次元以下で ℍ は 4 次元だから、そのような v はいくらでも近くにある。すると p₂ = p − v は決して実数にならず、
-  p₂ と 1 を結ぶ線分は 0 を通らない。q が 1 に近い所では、p₂ と 1 を混ぜて q = 1 の点を動かさないようにする。
+  作り方:q を滑らかな写像で近似し、小さい v を引いて、|p − q| < 1/2 で決して実数にならない p を作る(`exists_approx`)。
+  (x, s) ↦ (近似の値) + s の像は 3 次元以下で ℍ は 4 次元だから、像の外の v が 0 のいくらでも近くにある。
+  ρ = min(1, |1 − q|)、p' = (1 − ρ)·1 + ρ p とおくと |p' − q| < 1 で、q = 1 の点では p' = 1。
+  H は線分 q → p' → 1 を長さで割ったもの。前半は |p' − q| < 1 = |q| から、後半は p が実数でないことから、0 を通らない。
+
+  断り:
+    * 次元の条件は dim E + 1 < 4 の所で効く。3 次元では一般に偽(S³ を 1 回覆う写像)
+    * Mathlib のホモトピー群についての定理ではない。正方形の上の写像に使うには、正方形への射影で E 全体に延ばす。
+      止まるのは q = 1 の点だけなので、縁の値が 1 になるようにしてから使う
 -/
 import CFT.Quantum.HopfLift
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Topology.MetricSpace.HausdorffDimension
+import Mathlib.Tactic.Module
 
 namespace CFT.HopfDeg
 
@@ -21,7 +28,7 @@ open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- 連続写像の、実数値をとらない近似 -/
+/-- 次元 2 以下の族の、誤差 1/2 未満で実数値をとらない近似 -/
 theorem exists_approx (hE : finrank ℝ E ≤ 2) {q : E → ℍ[ℝ]} (hq : Continuous q) :
     ∃ p : E → ℍ[ℝ], Continuous p ∧ (∀ x, ‖p x - q x‖ < 1 / 2) ∧ ∀ x (s : ℝ), p x ≠ s • 1 := by
   obtain ⟨g, hg⟩ := exists_smooth_forall_mem_convex_of_local_const 𝓘(ℝ, E)
@@ -30,7 +37,7 @@ theorem exists_approx (hE : finrank ℝ E ≤ 2) {q : E → ℍ[ℝ]} (hq : Cont
         (Metric.tendsto_nhds.mp hq.continuousAt) (1 / 4) (by norm_num)
       filter_upwards [h] with y hy
       rwa [Metric.mem_ball, dist_comm]⟩)
-  have hgs : ContDiff ℝ 1 g := g.contMDiff.contDiff.of_le le_top
+  have hgs : ContDiff ℝ 1 g := g.contMDiff.contDiff.of_le (mod_cast le_top)
   have hf : ContDiff ℝ 1 (fun z : E × ℝ => g z.1 + z.2 • (1 : ℍ[ℝ])) :=
     (hgs.comp contDiff_fst).add (contDiff_snd.smul contDiff_const)
   have hd : finrank ℝ (E × ℝ) < finrank ℝ ℍ[ℝ] := by
@@ -44,7 +51,8 @@ theorem exists_approx (hE : finrank ℝ E ≤ 2) {q : E → ℍ[ℝ]} (hq : Cont
       _ ≤ ‖g x - q x‖ + ‖v‖ := norm_sub_le _ _
       _ < 1 / 2 := by linarith
   · refine hv1 ⟨(x, -s), ?_⟩
-    have h : g x = s • 1 + v := by rw [← hs]; abel
+    have hs' : g x - v = s • 1 := hs
+    have h : g x = s • 1 + v := by rw [← hs']; abel
     show g x + (-s) • (1 : ℍ[ℝ]) = v
     rw [h, neg_smul]; abel
 
@@ -108,8 +116,8 @@ theorem null_rel (hE : finrank ℝ E ≤ 2) {q : E → ℍ[ℝ]} (hq : Continuou
       nlinarith [norm_nonneg (p' x - q x), ha0 t]
     · -- 後半:p' と 1 を結ぶ線分
       have e : W (t, x) = ((1 - b t) * (1 - ρ x) + b t) • (1 : ℍ[ℝ]) + ((1 - b t) * ρ x) • p x := by
-        simp only [W, p', heq, sub_self, zero_smul, zero_add, one_smul, smul_add, smul_smul, add_smul]
-        abel
+        simp only [W, p', heq]
+        module
       rw [e] at h0
       by_cases hc : (1 - b t) * ρ x = 0
       · rw [hc, zero_smul, add_zero] at h0
