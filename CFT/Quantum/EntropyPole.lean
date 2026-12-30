@@ -87,11 +87,15 @@ theorem exact_exponent {h : ℝ} (hh : h ≠ 0) (c a ρ X φ : ℝ) {u : ℝ} (h
   constructor
   · intro H
     apply mul_right_cancel₀ h1
-    have : (2 + c / 12 * (u / (1 - u))) * (1 - u) = 2 * (1 - u) + c / 12 * u := by field_simp
+    have : (2 + c / 12 * (u / (1 - u))) * (1 - u) = 2 * (1 - u) + c / 12 * u := by
+      field_simp
+      ring
     rw [this]
     linear_combination H
   · intro H
-    have : (2 + c / 12 * (u / (1 - u))) * (1 - u) = 2 * (1 - u) + c / 12 * u := by field_simp
+    have : (2 + c / 12 * (u / (1 - u))) * (1 - u) = 2 * (1 - u) + c / 12 * u := by
+      field_simp
+      ring
     rw [H, this]
     ring
 
@@ -115,7 +119,9 @@ theorem blow_up {c : ℝ} (hc : 0 < c) : Tendsto (fun u : ℝ => 2 + c / 12 * (u
       rw [sub_self] at this
       exact this.mono_left nhdsWithin_le_nhds
     · filter_upwards [self_mem_nhdsWithin] with u hu
-      exact sub_pos.mpr hu
+      have h1 : u < 1 := hu
+      show 0 < 1 - u
+      linarith
   have h2 : Tendsto (fun u : ℝ => u * (1 - u)⁻¹) (𝓝[<] 1) atTop :=
     Tendsto.mul_atTop one_pos (tendsto_id.mono_left nhdsWithin_le_nhds) (tendsto_inv_zero_atTop.comp h1)
   exact tendsto_atTop_add_const_left _ _ (h2.const_mul_atTop (by positivity))

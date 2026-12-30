@@ -8,7 +8,7 @@
 -/
 import CFT.Quantum.HomogeneousWave
 
-namespace CFT.NeckWave
+namespace CFT.NeckWave -- 再
 
 open CFT.Canon CFT.FreeField CFT.HomWave CFT.XV12CanonicalMass
 
