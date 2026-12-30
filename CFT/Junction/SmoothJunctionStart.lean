@@ -147,7 +147,8 @@ theorem LB.inv : LB T R fun e _ x _ => (rr e x)⁻¹ := by
   have q' : 0 < rr e x' := by linarith
   have e2 : e ^ 2 ≤ 1 := (sq_le_one_iff_abs_le_one e).mpr b.1
   have d : |rr e x' - rr e x| ≤ |x - x'| := by
-    refine (abs_max_sub_max_le_abs _ _ _).trans ?_ |>.trans (le_refl _)
+    rw [rr, rr, max_comm (1 / 2) (1 - e ^ 2 * x'), max_comm (1 / 2) (1 - e ^ 2 * x)]
+    refine (abs_max_sub_max_le_abs _ _ _).trans ?_
     rw [show 1 - e ^ 2 * x' - (1 - e ^ 2 * x) = e ^ 2 * (x - x') by ring, abs_mul, abs_of_nonneg (sq_nonneg e)]
     exact mul_le_of_le_one_left (abs_nonneg _) e2
   constructor
@@ -207,6 +208,7 @@ theorem N0_lower {e s x y : ℝ} (hs : 0 ≤ s) (hT : s ≤ T) (hx : 0 ≤ x) : 
   have a0 := aa_nonneg e s
   have a1 := aa_le e s
   have t0 := sq_nonneg (st s)
+  rw [show 8 * T ^ 2 * st s ^ 2 = 8 * (T ^ 2 * st s ^ 2) by ring]
   unfold N0
   generalize (rr e x)⁻¹ = i at *
   have q0 : 0 ≤ aa e s * (i * i) + i := by positivity
@@ -276,7 +278,7 @@ theorem exists_start (hT : 1 ≤ T) :
       have z' : 0 ≤ A * st s ^ 2 := by positivity
       have m := mul_le_mul_of_nonneg_left l c0
       have m' := mul_le_mul_of_nonneg_right c1 z
-      show _ ≤ st (T + 1 - s) * N0 e s x y
+      show -((A + 8 * (T + 1) ^ 2) * st s ^ 2) ≤ st (T + 1 - s) * N0 e s x y
       nlinarith)
     (fun e s x y x' y' he h0 h1 x0 x1 y0 y1 x0' x1' y0' y1' =>
       (hAL e s x y x' y' ⟨he, ⟨h0, h1⟩, ⟨x0, x1⟩, y0, y1⟩ ⟨he, ⟨h0, h1⟩, ⟨x0', x1'⟩, y0', y1'⟩).2)
@@ -342,8 +344,11 @@ theorem start_smooth {g : ℝ → ℝ → ℝ} (gc : Continuous fun q : ℝ × �
         intro k; linarith
       have w : ContDiffOn ℝ n (fun s => (1 - e ^ 2 * om s ^ 2) ^ 2) (Iio T) :=
         (contDiffOn_const.sub (contDiffOn_const.mul (c2.pow 2))).pow 2
-      refine (((((c1.pow 2).add ((contDiffOn_const.mul (b.pow 2)).div_const 2)).add
-        (((w.div (r.pow 2) fun s hs => pow_ne_zero 2 (r0 s hs)).sub contDiffOn_const).div_const 2)).div r r0)).congr ?_
+      have G : ContDiffOn ℝ n (fun s => (st s ^ 2 + e ^ 2 * I1 g e s ^ 2 / 2
+          + ((1 - e ^ 2 * om s ^ 2) ^ 2 / (1 - e ^ 2 * I2 g e s) ^ 2 - 1) / 2) / (1 - e ^ 2 * I2 g e s)) (Iio T) :=
+        ((c1.pow 2).add ((contDiffOn_const.mul (b.pow 2)).div_const 2)).add
+          (((w.div (r.pow 2) fun s hs => pow_ne_zero 2 (r0 s hs)).sub contDiffOn_const).div_const 2) |>.div r r0
+      refine G.congr ?_
       intro s hs
       exact (eq_div_iff (r0 s hs)).mpr ((mul_comm _ _).trans (h s (le_of_lt hs)).2)
   exact ⟨contDiffOn_infty.mpr fun n => (key n).1, contDiffOn_infty.mpr fun n => (key n).2⟩
