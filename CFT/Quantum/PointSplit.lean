@@ -439,7 +439,7 @@ theorem double_limit (c c' : Fin 3 → ℂ) (hγ : -(1 / 2) < (gam c c').re) {φ
   have C'0 : 0 ≤ C' := (norm_nonneg _).trans (hC' 0 ⟨le_rfl, tp⟩)
   have h2p : ∀ᵐ s : ℝ, s ≠ 2 * Real.pi := by simp [MeasureTheory.ae_iff, MeasureTheory.measure_singleton]
   have bI := (bd_int (r := 2 * (gam c c').re) (by linarith)).mul_const C
-  obtain ⟨B, hB⟩ : ∃ B, B = ∫ s in (0 : ℝ)..(2 * Real.pi), bd (2 * (gam c c').re) s * C := ⟨_, rfl⟩
+  obtain ⟨B, hB⟩ : ∃ B, B = |∫ s in (0 : ℝ)..(2 * Real.pi), bd (2 * (gam c c').re) s * C| := ⟨_, rfl⟩
   have eq1 : ∀ {ζ : ℝ}, 0 ≤ ζ → ζ < 1 → ∀ t : ℝ, (∫ s in (0 : ℝ)..(2 * Real.pi), φ (t + s) * Uz c ζ (t + s) (Uz c' ζ t F) (x, p))
       = ∫ s in (0 : ℝ)..(2 * Real.pi), φ (t + s) * (Kz (gam c c') ζ (t + s) t * Nz c c' M F x p ζ (t + s) t) := fun {ζ} a b t =>
     intervalIntegral.integral_congr fun s _ => by
@@ -453,8 +453,10 @@ theorem double_limit (c c' : Fin 3 → ℂ) (hγ : -(1 / 2) < (gam c c').re) {φ
   have bdd : ∀ {ζ : ℝ}, 0 ≤ ζ → ζ < 1 → ∀ t ∈ Set.Icc 0 (2 * Real.pi),
       ‖∫ s in (0 : ℝ)..(2 * Real.pi), φ (t + s) * (Kz (gam c c') ζ (t + s) t * Nz c c' M F x p ζ (t + s) t)‖ ≤ B := fun {ζ} a b t ht => by
     rw [hB]
-    refine intervalIntegral.norm_integral_le_of_norm_le tp ?_ bI
+    refine intervalIntegral.norm_integral_le_of_norm_le ?_ bI
+    refine (MeasureTheory.ae_restrict_iff' measurableSet_uIoc).mpr ?_
     filter_upwards [h2p] with s hs2 hs
+    rw [Set.uIoc_of_le tp] at hs
     have hs' : s ∈ Set.Ioo 0 (2 * Real.pi) := ⟨hs.1, lt_of_le_of_ne hs.2 hs2⟩
     have b1 := Kz_bound (gam c c') a b.le t hs'
     have b2 := hC (ζ, t, s) ⟨⟨a, b.le⟩, ht, ⟨hs.1.le, hs.2⟩⟩
@@ -479,6 +481,7 @@ theorem double_limit (c c' : Fin 3 → ℂ) (hγ : -(1 / 2) < (gam c c').re) {φ
         Continuous.comp (f := fun q : ℝ × ℝ => (ζ, q.1, q.2)) (g := fun q : ℝ × ℝ × ℝ => φ (q.2.1 + q.2.2) * Nz c c' M F x p q.1 (q.2.1 + q.2.2) q.2.1)
           cJ (by fun_prop)
       refine (k.mul n).congr fun q => ?_
+      show _ = φ (q.1 + q.2) * (Kz (gam c c') ζ (q.1 + q.2) q.1 * Nz c c' M F x p ζ (q.1 + q.2) q.1)
       ring
     · filter_upwards [ev1] with ζ h
       refine Eventually.of_forall fun t ht => ?_
@@ -533,8 +536,11 @@ theorem window {hb u u' : ℝ} (hh : hb ≠ 0) (h0 : 0 ≤ u) (h1 : u ≤ 6 / 25
           ring
         rw [this, hl, Complex.I_mul_I]
         push_cast
-        field_simp
-        ring
+        have i1 := mul_inv_cancel₀ hhc
+        have i2 := mul_inv_cancel₀ hpc
+        simp only [div_eq_mul_inv, mul_inv, inv_inv]
+        linear_combination (-(1 / 2) * (au v : ℂ) * v') * (((hb : ℂ) * (hb : ℂ)⁻¹ + 1) * ((Real.pi : ℂ) * (Real.pi : ℂ)⁻¹) ^ 2 * i1
+          + ((Real.pi : ℂ) * (Real.pi : ℂ)⁻¹ + 1) * i2)
       rw [mul_comm (B u), e1, e1]
       push_cast
       ring
