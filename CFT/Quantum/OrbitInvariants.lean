@@ -374,7 +374,6 @@ theorem symp_alg (hc : 0 < c) {z v w : Pt} (b0 : z.b ≠ 0) (t1 : dh c l z v = 0
   have om : symp v w = 2 * c * (v.a * (w.pa / (2 * c)) - v.pa / (2 * c) * w.a + (v.b * (w.pb / (2 * c)) - v.pb / (2 * c) * w.b)) := by
     unfold symp
     field_simp
-    ring
   rw [om]
   unfold dh at t1 t2
   unfold iS iB iJ dS dJ dB
