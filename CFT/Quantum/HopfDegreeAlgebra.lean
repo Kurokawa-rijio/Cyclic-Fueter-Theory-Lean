@@ -3,8 +3,11 @@
 
   記号は HopfDegree.lean のとおり(`IsSq`、`Deg`)。
     * deg_cat:y の向きに g₁、g₂ の順につなぐと、次数は k₁ + k₂
-    * deg_zero_null:Deg g 0 なら、g は縁と外で i のまま、連続に定数 i へ変形できる
+    * deg_zero_null:IsSq g で Deg g 0 なら、g は S² の中で、縁と外で i のまま、連続に定数 i へ変形できる
     * gen:g = q i q⁻¹、q = (cos πx − sin πx (i cos πy + j sin πy)) e^{iπx cos πy}(0 ≤ x, y ≤ 1)は次数 1
+      (正方形の外へは [0,1] への射影で延ばす。値は i)
+
+  次数は `Deg` の意味。積分 (1/4π)∫ との一致は後の段(HopfDegreeIntegral.lean)。
 -/
 import CFT.Quantum.HopfDegree
 

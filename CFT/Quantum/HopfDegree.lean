@@ -14,7 +14,8 @@
     * deg_homotopy:g₀ と g₁ が IsSq のまま連続につながるなら、次数は等しい
     * deg_unique:次数は一つに決まる(Q と θ の選び方によらない)
 
-  Deg は IsSq をみたす g に使う。0 でない次数の例と、次数が等しければ変形でつながることは、次の段で示す。
+  Deg は IsSq をみたす g に使う。0 でない次数の例と、次数 0 なら定数に変形できることは
+  HopfDegreeAlgebra.lean、次数が等しければ変形でつながることは PiTwoSphere.lean で示す。
 -/
 import CFT.Quantum.HopfSquareNull
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
