@@ -8,6 +8,7 @@
   定理:
     * mass_zero:v = 0 での質量の関数は (1 − W₀²)h₀
     * fix_explicit:0 < ε < 10⁻¹⁶ なら、半径 9 の球の中に不動点がちょうど一つある
+    * near_of_fix:不動点から作った解の、平坦な解への近さ
     * exists_explicit:0 < ε < 10⁻¹⁶ のすべてで、RadialEYMH の解があり、|W − W₀|、|h − h₀|、|m| は 10¹⁵ε² × 重み 以下、
       N ≥ 1/2、σ → 1 で、中心の滑らかさに使う粗い評価 Rough もみたす
 
@@ -117,11 +118,9 @@ theorem fix_explicit (h0 : 0 < ε) (h1 : ε < 1 / 10 ^ 16) : Adm 9 ε ∧ ∃ V,
   have a := ge_of_tendsto' t fun n => key n i r hr
   exact sub_eq_zero.mp (abs_eq_zero.mp (le_antisymm a (abs_nonneg _)))
 
-/-- 0 < ε < 10⁻¹⁶ のすべてで、重力を入れた単極子の動径の方程式の解がある -/
-theorem exists_explicit (he : 0 < ε) (he1 : ε < 1 / 10 ^ 16) :
-    ∃ W W1 h h1 m σ : ℝ → ℝ, RadialEYMH (ε ^ 2) W W1 h h1 m σ ∧ Near (10 ^ 15 * ε ^ 2) W h m ∧
-      (∀ r, 0 < r → 1 / 2 ≤ 1 - 2 * m r / r) ∧ Tendsto σ atTop (𝓝 1) ∧ Rough W1 h1 σ := by
-  obtain ⟨hε, V, hV, hf, -⟩ := fix_explicit he he1
+/-- 不動点から作った解は、平坦な解に 10¹⁵ε² × 重み の近さ -/
+theorem near_of_fix (he : 0 < ε) (hε : Adm 9 ε) {V : Fin 5 → ℝ → ℝ} (hV : Good 9 V)
+    (hf : ∀ i r, 0 < r → V i r = phi ε V i r) : Near (10 ^ 15 * ε ^ 2) (sW ε V) (sH ε V) (sM ε V) := by
   have H := con_nine
   have hsm : ∀ i, i ≠ 4 → ∀ r, 0 < r → |V i r| ≤ 10 ^ 15 * ε := by
     intro i hi r hr
@@ -133,7 +132,7 @@ theorem exists_explicit (he : 0 < ε) (he1 : ε < 1 / 10 ^ 16) :
     rw [abs_mul, abs_mul, abs_of_pos he, abs_of_pos hw]
     calc ε * (w * |x|) ≤ ε * (w * (10 ^ 15 * ε)) := by gcongr
       _ = _ := by ring
-  refine ⟨_, _, _, _, _, _, radial_of_fix H hε hV hf, ⟨?_, ?_, ?_⟩, ?_, sS_tendsto hε hV, rough_of_good hε hV⟩
+  refine ⟨?_, ?_, ?_⟩
   · intro r hr
     have h1 := hgen _ _ (wz_pos hr 3 0 1) (hsm 0 (by decide) r hr)
     rw [w301 hr] at h1
@@ -155,7 +154,15 @@ theorem exists_explicit (he : 0 < ε) (he1 : ε < 1 / 10 ^ 16) :
     rw [← w440 hr, abs_mul, abs_mul, abs_of_pos hw, abs_of_pos (pow_pos he 2)]
     calc ε ^ 2 * (wz 4 (-4) 0 r * |V 4 r|) ≤ ε ^ 2 * (wz 4 (-4) 0 r * 10 ^ 15) := by gcongr
       _ = _ := by ring
-  · intro r hr
-    rw [sN_eq]; exact gN_ge hε hr (at_bd hV hr)
+
+/-- 0 < ε < 10⁻¹⁶ のすべてで、重力を入れた単極子の動径の方程式の解がある -/
+theorem exists_explicit (he : 0 < ε) (he1 : ε < 1 / 10 ^ 16) :
+    ∃ W W1 h h1 m σ : ℝ → ℝ, RadialEYMH (ε ^ 2) W W1 h h1 m σ ∧ Near (10 ^ 15 * ε ^ 2) W h m ∧
+      (∀ r, 0 < r → 1 / 2 ≤ 1 - 2 * m r / r) ∧ Tendsto σ atTop (𝓝 1) ∧ Rough W1 h1 σ := by
+  obtain ⟨hε, V, hV, hf, -⟩ := fix_explicit he he1
+  refine ⟨_, _, _, _, _, _, radial_of_fix con_nine hε hV hf, near_of_fix he hε hV hf, ?_, sS_tendsto hε hV,
+    rough_of_good hε hV⟩
+  intro r hr
+  rw [sN_eq]; exact gN_ge hε hr (at_bd hV hr)
 
 end CFT.PsMonopole

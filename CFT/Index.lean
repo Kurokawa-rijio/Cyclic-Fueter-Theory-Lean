@@ -14,6 +14,7 @@ import CFT.Quantum.AffineHeadline
 import CFT.Quantum.LongNeckHeadline
 import CFT.Quantum.PiTwoHeadline
 import CFT.Quantum.MonopoleHeadline
+import CFT.Quantum.MonopoleExplicitSolution
 import CFT.Unification.StandardEmbeddingHeadline
 import CFT.Cartan.SecondStageHeadline
 import CFT.Quantum.SchwarzianDensityHeadline
@@ -2831,5 +2832,8 @@ alias IX_34_headline := CFT.HopfDeg.ix34_headline
 
 /-- XI.7-B(完（連言）):Prasad–Sommerfield の単極子（方程式、滑らかさ、エネルギー 4π）と、重力の結合が十分小さいときの重力入りの解の存在。Higgs のポテンシャル 0。臨界の結合は含まない -/
 alias XI_7B_headline := CFT.MonopoleCentre.xi7b_headline
+
+/-- XI.7-B:0 < ε < 10⁻¹⁶ のすべてで、直交座標の全点で方程式をみたす滑らかな解があり、半径 9ε の重みつきの球の中で、σ → 1 となる動径の方程式のただ一つの解 -/
+alias XI_7B_explicit := CFT.MonopoleCartesian.exists_unique_explicit
 
 end CFT.Index

@@ -330,6 +330,7 @@ import CFT.Junction.NullShellJunction
 import CFT.Junction.RealFunctionClosings
 import CFT.Junction.RealFunctionJunction
 import CFT.Junction.RootJunctionJump
+import CFT.Junction.SmoothJunctionLinear
 import CFT.Junction.SphericalJunction
 import CFT.Quantum.AdiabaticMode
 import CFT.Quantum.AffineDilation
@@ -5783,6 +5784,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Index.VIII_2_dumbbell
 #print axioms CFT.Index.IX_34_headline
 #print axioms CFT.Index.XI_7B_headline
+#print axioms CFT.Index.XI_7B_explicit
 #print axioms CFT.BridgeQ.bridgeQ_conserved
 #print axioms CFT.BridgeQ.cap_Q_zero
 #print axioms CFT.BridgeQ.neck_Q
@@ -6647,6 +6649,14 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.RootJunction.hamC_quadratic
 #print axioms CFT.RootJunction.junction_two_values
 #print axioms CFT.RootJunction.no_C2_junction
+#print axioms CFT.SmoothJunction.constr_of_linear
+#print axioms CFT.SmoothJunction.linA_continuous
+#print axioms CFT.SmoothJunction.linY_continuous
+#print axioms CFT.SmoothJunction.linY_start
+#print axioms CFT.SmoothJunction.linA_hasDeriv
+#print axioms CFT.SmoothJunction.linY_hasDeriv
+#print axioms CFT.SmoothJunction.linY_contDiff
+#print axioms CFT.SmoothJunction.shoot
 #print axioms CFT.Junction.classify_null
 #print axioms CFT.Junction.weak_second_derivative
 #print axioms CFT.Junction.shell_density
@@ -10880,8 +10890,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PsMonopole.mass_at_zero
 #print axioms CFT.PsMonopole.mass_zero
 #print axioms CFT.PsMonopole.fix_explicit
+#print axioms CFT.PsMonopole.near_of_fix
 #print axioms CFT.PsMonopole.exists_explicit
 #print axioms CFT.MonopoleCartesian.exists_solution_explicit
+#print axioms CFT.MonopoleCartesian.exists_unique_explicit
 #print axioms CFT.PsMonopole.G_hasDerivAt
 #print axioms CFT.PsMonopole.G_deriv_contDiff
 #print axioms CFT.PsMonopole.E3_deriv_contDiff
@@ -11196,6 +11208,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PsMonopole.fix_of_radial
 #print axioms CFT.PsMonopole.ball_of_good
 #print axioms CFT.PsMonopole.sigma_unique
+#print axioms CFT.PsMonopole.unique_of_fix
 #print axioms CFT.PsMonopole.unique_explicit
 #print axioms CFT.PsMonopole.alF_hasDerivAt
 #print axioms CFT.PsMonopole.beF_hasDerivAt
@@ -22199,6 +22212,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonemptyXI7B.exSmooth
 #print axioms CFT.NonemptyXI7B.exCartesian
 #print axioms CFT.NonemptyXI7B.exCartOfRadial
+#print axioms CFT.NonemptyXI7B.exUnique
 #print axioms CFT.NonemptyYamabeNeck.nonempty_color_explicit_witness
 #print axioms CFT.NonemptyYamabeNeck.nonempty_slice_explicit_witness
 #print axioms CFT.NonemptyYamabeNeck.yamabe_nat_degree_classification

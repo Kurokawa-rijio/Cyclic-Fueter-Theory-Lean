@@ -1,7 +1,8 @@
 /-
   XV.13 の部品（B）：モードの切断をはずした U(θ)U(θ′) と、拘束の g² の項。
 
-  すべての番号のモードを残し、減衰 ζⁿ（0 ≤ ζ < 1）だけをつけた U_ζ(θ) を、連続な関数 F(x, p) の上で考える。
+  すべての番号のモードを残し、減衰 ζⁿ（0 ≤ ζ < 1）だけをつけた U_ζ(θ) を、連続な関数 F(x, p) の上で考える
+  （x の位相は成分ごとの収束）。
   * U_ζ(θ)U′_ζ(θ′)F は、番号の大きい所が 0 の x で exp(2γ ln|1 − ζ²e^{i(θ′−θ)}|)·N_ζ に等しい（`split_reg`）。
     γ = A₁B₂ + A₂B₁ + D₁D₂、N_ζ は掛け算の順序によらない。よって、ζ < 1 では厳密に交換する（`reg_commute`）。
   * θ ≠ θ′（2π の整数倍を除く）なら、電荷によらず ζ → 1 の極限が存在し、二つの順序で一致する（`split_limit`）。
@@ -9,12 +10,12 @@
     （`smeared_limit`）。θ と θ′ の両方をならしても同じ（`double_limit`）。交換子は ζ < 1 ですでに 0 なので、新しい内容は
     「積そのものが有限の極限をもつ」こと。
   * W によらない成分 e^{aρ − bX}、a = 2 + u/(12(1−u))、u = ħb/2π（c = 26、重み 1）では、0 ≤ u ≤ 6/25 の範囲の
-    どの二つでも Re γ > −½ がみたされる（`window`）。g¹ と g² の条件が同時に成り立つ範囲は空ではない。
-  * Re γ が小さい成分では、この積分は絶対収束しない。a = 2 の成分 e^{2ρ − bX} では |…|^{2γ} = e^{(b+b′)δ}、
+    どの二つでも Re γ > −½ がみたされる（`window`）。g¹ の条件と `smeared_limit` の十分条件が同時に成り立つ範囲は空ではない。
+  * Re γ ≤ −½ では、この積分は一般には絶対収束しない（ここでは示していない）。a = 2 の成分 e^{2ρ − bX} では |…|^{2γ} = e^{(b+b′)δ}、
     δ = (ħ/π)ln(1/|…|) で、X を X − δ にずらすのと同じ（`shift`）。b の重ね合わせは X > δ のときだけ収束し（`shift_iff`）、
     X = r²/2 では 4πr² > 8ħ ln(1/|…|) と同じである（`area_bound`、G = 1）。
   範囲：x と p の関数としての等式。Re γ > −½ の成分の対に限る。すべての b を重ね合わせた実際の U の積は含まない。
-  `shift` の a = 2 は古典の値で、c = 26 では b ≠ 0 のとき重み 1 ではない。b は正の実数だけを扱う。
+  `shift` の a = 2 は古典の値で、c = 26 では b ≠ 0 のとき重み 1 ではない。b は実数だけを扱う。
 -/
 import CFT.Quantum.UCommute
 import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
@@ -26,7 +27,7 @@ import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
 set_option maxHeartbeats 1000000
 
-namespace CFT.PSplit -- 再
+namespace CFT.PSplit
 
 open Filter Topology Finset CFT.UComm
 
@@ -366,7 +367,8 @@ theorem Kz_bound (γ : ℂ) {ζ : ℝ} (h0 : 0 ≤ ζ) (h1 : ζ ≤ 1) (θ' : �
     have := Real.exp_pos (|2 * γ.re| * Real.log 2)
     linarith
 
-/-- XV.13 の部品：Re γ > −½ なら、ならした積は、減衰をはずした極限をもち、二つの順序で一致する。g² の項は 0 -/
+/-- XV.13 の部品：Re γ > −½ なら、ならした積は、減衰をはずした極限をもち、二つの順序で一致する。
+    つまり、この成分の対の交換子の極限は 0（各点 x, p で） -/
 theorem smeared_limit (c c' : Fin 3 → ℂ) (hγ : -(1 / 2) < (gam c c').re) {φ : ℝ → ℂ} (hφ : Continuous φ) (θ' : ℝ) {F : St → ℂ}
     (hF : Continuous F) {M : ℕ} {x : Xs} (hx : Fs M x) (p : Fin 3 → ℂ) :
     Tendsto (fun ζ => ∫ s in (0 : ℝ)..(2 * Real.pi), φ (θ' + s) * Uz c ζ (θ' + s) (Uz c' ζ θ' F) (x, p)) (𝓝[<] 1)
@@ -498,7 +500,7 @@ theorem double_limit (c c' : Fin 3 → ℂ) (hγ : -(1 / 2) < (gam c c').re) {φ
 /-- c = 26 で重み 1 の成分（W によらない部分）の ρ の指数（定義）。u = ħb/(2π) -/
 noncomputable def au (u : ℝ) : ℝ := 2 + u / (12 * (1 - u))
 
-/-- g¹ の条件（重み 1）と g² の条件（Re γ > −½）は、0 ≤ u, u′ ≤ 6/25 の範囲で同時に成り立つ -/
+/-- g¹ の条件（重み 1）と、`smeared_limit` の十分条件（Re γ > −½）は、0 ≤ u, u′ ≤ 6/25 の範囲で同時に成り立つ -/
 theorem window {hb u u' : ℝ} (hh : hb ≠ 0) (h0 : 0 ≤ u) (h1 : u ≤ 6 / 25) (h0' : 0 ≤ u') (h1' : u' ≤ 6 / 25) {lam mu : ℂ}
     (hl : lam * mu = hb / Real.pi) :
     au u + -(23 * hb / (24 * Real.pi)) * -(2 * Real.pi * u / hb) + hb / (4 * Real.pi) * (2 * au u * -(2 * Real.pi * u / hb)) = 2 ∧
