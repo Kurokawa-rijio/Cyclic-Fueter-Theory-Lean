@@ -363,4 +363,4 @@ theorem degree_integral (hg : ContDiff ℝ 2 g) (hS : ∀ z, IsS2 (g z))
 
 end main
 
-end CFT.HopfDeg
+end CFT.HopfDeg -- IX.34

@@ -475,4 +475,4 @@ theorem deg_unique {g : ℝ → ℝ → ℍ[ℝ]} (h : IsSq g) {k k' : ℤ} (hk 
     k = k' :=
   deg_homotopy (G := fun _ => g) (h.cont.comp continuous_snd) (fun _ => h.sph) (fun _ => h.out) hk hk'
 
-end CFT.HopfDeg
+end CFT.HopfDeg -- IX.34

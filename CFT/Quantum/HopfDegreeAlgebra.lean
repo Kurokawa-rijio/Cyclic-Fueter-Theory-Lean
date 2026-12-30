@@ -216,4 +216,4 @@ theorem gen_deg : Deg gen 1 := by
   · show Real.pi * (1 - Real.cos (Real.pi * pj 1)) = _
     rw [pj_ge le_rfl]; simp; ring
 
-end CFT.HopfDeg
+end CFT.HopfDeg -- IX.34

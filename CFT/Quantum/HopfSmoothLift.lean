@@ -103,4 +103,4 @@ theorem exists_smooth_lift {g : ℝ × ℝ → ℍ[ℝ]} (hg : ContDiff ℝ 2 g)
     · exact (hb _ (frac_mem hn1 hk ht)).2.1
     · exact (hb _ (frac_mem hn1 hk ht)).2.2
 
-end CFT.HopfDeg
+end CFT.HopfDeg -- IX.34
