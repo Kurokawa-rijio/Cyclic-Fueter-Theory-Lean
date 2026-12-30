@@ -371,3 +371,4 @@ theorem symp_nondeg (hc : 0 < c) (hl : 0 < l) {z : Pt} (h : Surf c l z) (h0 : z 
     exact ⟨_, _, v1, v2, sp, fin _ _ v1 v2 sp⟩
 
 end CFT.NeckOrbit
+
