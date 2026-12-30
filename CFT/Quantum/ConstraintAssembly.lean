@@ -116,7 +116,11 @@ theorem assembly {lam mu nu al : ℂ} (hh : hb ≠ 0) (hl : lam * mu = hb / Real
     have : (2 * Real.pi : ℂ) * (1 / 2 * (hb / (2 * Real.pi))) = 1 / 2 * (2 * Real.pi * (hb / (2 * Real.pi))) := by ring
     rw [this, mul_div_cancel₀ _ (mul_ne_zero two_ne_zero hpi)]
     ring
-  rw [smul_add, smul_add, m1, smul_smul, smul_smul, smul_smul, smul_smul, c1, mul_assoc (2 * Real.pi : ℂ) (1 / 2) (nu * nu), c2]
+  have t1 : ∀ x : V, (2 * Real.pi : ℂ) • ((-(1 / 2) : ℂ) • ((lam * -mu) • x)) = hb • x := fun x => by
+    rw [smul_smul, smul_smul, ← c1]; congr 1; ring
+  have t2 : ∀ x : V, (2 * Real.pi : ℂ) • ((1 / 2 : ℂ) • ((nu * nu) • x)) = (hb * (1 / 2)) • x := fun x => by
+    rw [smul_smul, smul_smul, ← c2]; congr 1; ring
+  rw [smul_add, smul_add, m1, t1, t2]
   unfold T
   rw [LinearMap.add_apply, LinearMap.add_apply, LinearMap.add_apply, e1, e2]
   have e3 : ∑ᶠ l, No2 w w (n - l) l v = ∑ᶠ l, No w (n - l) l v := rfl

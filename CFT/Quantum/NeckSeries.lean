@@ -14,7 +14,7 @@ import Mathlib.Tactic
 
 set_option maxHeartbeats 1000000
 
-namespace CFT.NeckS
+namespace CFT.NeckS -- 再
 
 open Filter Topology Finset
 
