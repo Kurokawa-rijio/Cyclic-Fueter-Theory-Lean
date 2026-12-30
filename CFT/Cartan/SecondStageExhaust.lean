@@ -10,6 +10,7 @@
        (b) 交換子 s_{kmv} − s_{mkv} = Σ_y br_y X_y v（枠の捩れが 0）
        (c) e_k(e_m B) = 0
      で、これをみたす s がある ⇔ 21 本の式 Sys(x, f, E) = 0（`exhaust_iff`）。λ の 9 本の交換子は自動的に成り立つ（`Tl_*`）。
+     C2 枠の点では、本当の 2 階微分の値 s_{kmv} = φ(e_k(e_m v)) が (a)〜(c) をみたす（`second_frame`）。
   断り：(a)〜(c) は 2 階までの条件。3 階以上（E をさらに微分したもの）が E に課す条件は含まない。
 -/
 import CFT.Cartan.SecondStageHeadline
@@ -463,6 +464,19 @@ theorem exhaust_iff {x : Fin 7 → K} (hx : Dist x) (f : Fin 4 → K) (E : Fin 3
   · intro h
     refine ⟨fun k m v => DX (pt x f) (X (pt x f) k) (E k) m v, fun _ _ _ => rfl, fun k m hkm v => ?_, fun k m => h (.inr (k, m))⟩
     exact sub_eq_zero.1 ((Tw_all hx f E).2 (fun i => h (.inl i)) k m hkm v)
+
+/-- 種類：定理（重）。C2 枠の点では、2 階微分の値 φ(e_k(e_m v)) が 2 階の条件をみたす -/
+theorem second_frame {R : Type*} [CommRing R] [Algebra ℚ R] {F : Frame R} {lam : Fin 3 → R} (H : C2 F lam) (φ : R →+* K) :
+    SecondStage (pt (xv F lam φ) (fv F lam φ)) (Ev F lam φ) (fun k m v => φ (F.e k (F.e m (co F lam v)))) := by
+  have a : ∀ k m v, φ (F.e k (F.e m (co F lam v))) = DX (pt (xv F lam φ) (fv F lam φ)) (X (pt (xv F lam φ) (fv F lam φ)) k) (Ev F lam φ k) m v := fun k m v => by
+    have h1 : F.e m (co F lam v) = X (ptF F lam) m v := congrFun (X_frame H m) v
+    have h2 : (fun i => φ (X (ptF F lam) k i)) = X (pt (xv F lam φ) (fv F lam φ)) k := funext fun i => by rw [X_map, pt_frame H]
+    rw [h1, e_X H, DX_map, h2, pt_frame H]
+    rfl
+  refine ⟨a, fun k m hkm v => ?_, fun k m => Sys_frame H φ (.inr (k, m))⟩
+  beta_reduce
+  rw [a, a]
+  exact sub_eq_zero.1 ((Tw_all (dist_frame H φ) _ _).2 (fun i => Sys_frame H φ (.inl i)) k m hkm v)
 
 end Second
 

@@ -4,7 +4,8 @@
   左核の元 w₁, w₂（`w1`・`w2`）で、どの f, E でも w₁·Sys(x, f, E) = C₁(x, f)、w₂·Sys(x, f, E) = C₂(x, f)（`w1_val`・`w2_val`）。
   e_k B = 0 の解の直線の上で C₁, C₂ が一次従属なら終結式 `FF` は 0（`res6_dep`）。だから D ≠ 0、FF ≠ 0 の点では、C₁, C₂ は
   e_k B = 0 をみたす f の上の関数として一次独立（`C12_li`）。「高々 2 本」（`cond_rank`）と合わせて、ちょうど 2 本（`cond_rank_eq`）。
-  D ≠ 0、FF ≠ 0、階数 12 の点は、λ が相異なる B = 0 の実の点の中で開かつ稠密（`ii5_exactly_two`）。
+  実の点では、そういう点を含む ℝ⁷ の開集合 U で、λ が相異なる B = 0 の点の中で稠密なものがある（`ii5_exactly_two`。証明で使う U は D ≠ 0、FF ≠ 0、Δ ≠ 0 の点の全体）。
+  「独立」は、e_k B = 0 をみたす f の上の関数としての一次独立の意味。C₁ = C₂ = 0 が解をもつという意味ではない（U では共通の解はない。`ii5_generic`）。
 -/
 import CFT.Cartan.SecondStageGeneric
 
