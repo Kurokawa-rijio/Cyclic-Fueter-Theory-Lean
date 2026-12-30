@@ -281,10 +281,10 @@ theorem mo_comm (a b c d : Fin 3) (z z' : ℂ) (m n : ℤ) : mo a b z m * mo c d
   unfold mo
   by_cases hm : m = 0
   · subst hm
-    rw [if_pos rfl, if_neg (by omega), zero_smul, add_zero, smul_mul_assoc, one_mul, mul_smul_comm, mul_one]
+    simp
   · by_cases hn : n = 0
     · subst hn
-      rw [if_pos rfl, if_neg (by omega), zero_smul, add_zero, smul_mul_assoc, one_mul, mul_smul_comm, mul_one]
+      simp [hm]
     · rw [if_neg hm, if_neg hn, op_comm]
 
 theorem J_comm (a b c d : Fin 3) (q q' : ℂ) (m n : ℤ) : J a b q m * J c d q' n = J c d q' n * J a b q m
