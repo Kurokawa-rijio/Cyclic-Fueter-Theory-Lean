@@ -8,7 +8,7 @@
   定理:
     * con_nine:R = 9 のとき、評価の定数は C = 10⁶ でよい
 
-  断り:最良の定数ではない。X = √r、Z = √(1 + r)、e = e^{−r/2}。
+  断り:最良の定数ではない。ここで X = √r、Z = √(1 + r)、e = e^{−r/2}。
 -/
 import CFT.Quantum.MonopoleFixedPoint
 import Mathlib.Data.Complex.ExponentialBounds
