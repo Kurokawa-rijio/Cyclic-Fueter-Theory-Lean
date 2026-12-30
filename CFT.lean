@@ -629,6 +629,7 @@ import CFT.Quantum.NeckHedgehogFields
 import CFT.Quantum.NeckHedgehogGauge
 import CFT.Quantum.NeckHedgehogModes
 import CFT.Quantum.NeckHedgehogNorm
+import CFT.Quantum.NeckHedgehogSolution
 import CFT.Quantum.NeckInvariantConfiguration
 import CFT.Quantum.NeckKillingFields
 import CFT.Quantum.NeckKillingSigns

@@ -59,7 +59,7 @@ theorem rt_md (θ φ : ℝ) {s : ℝ} (hs : 0 < s) (α β : ℂ) : rt (gV θ φ)
   ext i j
   fin_cases i <;> fin_cases j <;> simp [eps, s3, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
 
-/-- 計算（中）：U(md) は角度によらず、等スピン k の成分は球面のスピンの k 番目だけ -/
+/-- 計算（中）：U(md) は角度によらない -/
 theorem Ut_md (θ φ : ℝ) {s : ℝ} (hs : 0 < s) (α₁ β₁ α₂ β₂ : ℂ) :
     Ut θ φ (md α₁ β₁ α₂ β₂ (Xs s θ φ)) = J (nab α₁ β₁, nab α₂ β₂) :=
   congrArg J (Prod.ext (rt_md θ φ hs α₁ β₁) (rt_md θ φ hs α₂ β₂))

@@ -5,7 +5,7 @@
   （1）各点で U は全単射。逆は `Ui`（`Ut_Ui`・`Ui_Ut`）
   （2）V(θ, φ + 2π) = −V(θ, φ) だが、U は V について 2 次なので U(θ, φ + 2π) = U(θ, φ)。だから UΨ は φ について一価（`Ut_period`・`UF_period`）
   （3）成分の絶対値の 2 乗の和は |UΨ|² = 2|Ψ|²（`Ut_norm`）
-  場の対応・ゼロモードの空間・z 軸（球面の両極）は `NeckHedgehogFields`、球面のゼロモードの具体形は `NeckHedgehogModes`。
+  場の対応・Dirac 方程式の解の対応・z 軸（球面の両極）は `NeckHedgehogFields`、球面のゼロモードの具体形は `NeckHedgehogModes`。
 -/
 import CFT.Quantum.NeckHedgehogDirac
 import Mathlib.Algebra.Periodic

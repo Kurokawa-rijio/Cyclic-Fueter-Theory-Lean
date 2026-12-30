@@ -461,8 +461,8 @@ theorem xv22_axis_iff {l : ℝ} (hl : 0 < l) {W : ℝ → ℝ} (hW : ContinuousO
   rw [← dirac_zero_iff hl W fun z hz => (hΨ.contDiffAt (op.mem_nhds (o z hz))).differentiableAt le_rfl]
   exact ⟨fun h z hz => h z (o z hz), fun h => xv22_axis hl hW hΨ h⟩
 
-/-- XV.22（定理・重・主）：ヘッジホッグの W = 0 の場の中の Dirac 方程式の、x ≠ 0 で C¹ 級の解は、U によって、
-    見出し `xv22_headline` の一方向の単極子（ゲージ場 iT₃cos θ dφ、`aD`）の中の解に対応する -/
+/-- XV.22（定理・重・主）：ヘッジホッグの W = 0 の場の中の Dirac 方程式の、x ≠ 0 で C¹ 級の Ψ について、
+    Ψ が解 ⇔ UΨ が見出し `xv22_headline` の一方向の単極子（ゲージ場 iT₃cos θ dφ、`aD`）の中の解（0 < θ < π）。0 でない解の例は `NeckHedgehogSolution` -/
 theorem xv22_solutions {l : ℝ} (hl : 0 < l) (hΨ : ContDiffOn ℝ 1 Ψ {z | z.2 ≠ 0}) :
     (∀ z : ℝ × (Fin 3 → ℝ), z.2 ≠ 0 → Dc l (fun _ => 0) Ψ z = 0) ↔
       ∀ y, Str y → ldirac sgn (nE (fun ρ => l / sin ρ) l) (nT (fun ρ => l / sin ρ) l) gD aD (UF Sn Ψ) y = 0 := by
