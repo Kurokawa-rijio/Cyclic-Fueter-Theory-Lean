@@ -591,6 +591,7 @@ import CFT.Quantum.MomentumSpaceMetrics
 import CFT.Quantum.MonopoleDiracBase
 import CFT.Quantum.MonopoleDiracGauge
 import CFT.Quantum.MonopoleDiracOperator
+import CFT.Quantum.MonopoleEnergy
 import CFT.Quantum.MonopoleField
 import CFT.Quantum.MonopoleModeAnalysis
 import CFT.Quantum.MonopoleProfile
@@ -10274,6 +10275,25 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.MonopoleDirac.DA_comp
 #print axioms CFT.MonopoleDirac.monopole_eq_zero_iff
 #print axioms CFT.MonopoleDirac.DA_congr
+#print axioms CFT.PsMonopole.psW_proP
+#print axioms CFT.PsMonopole.radE_hasDerivAt
+#print axioms CFT.PsMonopole.flux_fun_tendsto
+#print axioms CFT.PsMonopole.radE_nonneg
+#print axioms CFT.PsMonopole.radE_integral
+#print axioms CFT.PsMonopole.eDen_dphi
+#print axioms CFT.PsMonopole.eDen_eq
+#print axioms CFT.PsMonopole.rsq_norm
+#print axioms CFT.PsMonopole.ball_toReal
+#print axioms CFT.PsMonopole.energy_eq
+#print axioms CFT.PsMonopole.eDen_integrable
+#print axioms CFT.PsMonopole.flux_point
+#print axioms CFT.PsMonopole.flux_eq
+#print axioms CFT.PsMonopole.flux_tendsto
+#print axioms CFT.PsMonopole.higgs_norm
+#print axioms CFT.PsMonopole.higgs_dir
+#print axioms CFT.PsMonopole.radius_tendsto
+#print axioms CFT.PsMonopole.higgs_far
+#print axioms CFT.PsMonopole.psW_far
 #print axioms CFT.PsMonopole.G_hasDerivAt
 #print axioms CFT.PsMonopole.G_deriv_contDiff
 #print axioms CFT.PsMonopole.E3_deriv_contDiff
