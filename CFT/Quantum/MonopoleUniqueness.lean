@@ -1,5 +1,5 @@
 /-
-  XI.7-B の補い:平坦な解の近くの重みつきの球の中で、重力を入れた単極子の動径の方程式の解はただ一つ
+  XI.7-B の補い: 平坦な解の近くの重みつきの球の中で、重力を入れた単極子の動径の方程式の解はただ一つ
 
   線形の系 (L) の解 (w, k) と系 (A) の解 (P, Q) について (wP + kQ)' = 0 なので、同次の解と基本解の組み合わせは定数になる。
   重みによる評価から、その定数は r → 0 または r → ∞ の極限で 0 になる。だから、重みつきの評価をもつ解は積分作用素
@@ -80,7 +80,7 @@ theorem homA {P Q : ℝ → ℝ} (hc : 0 ≤ c)
   have d2 : ∀ r, 0 < r → HasDerivAt (fun x => wC x * P x + kC x * Q x) 0 r := fun r hr =>
     (((wC_deriv hr.ne').mul (dP r hr)).add ((kC_deriv hr.ne').mul (dQ r hr))).congr_deriv (by ring)
   have z1 : wL r * P r + kL r * Q r = 0 := by
-    refine zero_at_zero d1 (K := 6 * c) (fun x hx hx1 => ?_) hr
+    refine zero_at_zero (f := fun x => wL x * P x + kL x * Q x) d1 (K := 6 * c) (fun x hx hx1 => ?_) hr
     have a1 : |wL x| ≤ 4 * x := (bd_wL hx).trans (by
       have e1 : exp (-x) ≤ 1 := exp_le_one_iff.mpr (by linarith)
       have e2 := (exp_pos (-x)).le
@@ -99,7 +99,7 @@ theorem homA {P Q : ℝ → ℝ} (hc : 0 ≤ c)
       _ = _ := by ring
   have z2 : wC r * P r + kC r * Q r = 0 := by
     have t : Tendsto (fun x => 96 * c * ee x) atTop (𝓝 0) := by simpa using ee_tendsto.const_mul (96 * c)
-    refine zero_at_top d2 t (fun x hx => ?_) hr
+    refine zero_at_top (f := fun x => wC x * P x + kC x * Q x) d2 t (fun x hx => ?_) hr
     have hx0 : 0 < x := one_pos.trans_le hx
     have e0 := ee_pos x
     have e1 := ee_le hx0
@@ -136,7 +136,7 @@ theorem homL {w k : ℝ → ℝ} (hc : 0 ≤ c)
   have d2 : ∀ r, 0 < r → HasDerivAt (fun x => pC x * w x + qC x * k x) 0 r := fun r hr =>
     (((pC_deriv hr.ne').mul (dw r hr)).add ((qC_deriv hr.ne').mul (dk r hr))).congr_deriv (by ring)
   have z1 : pL r * w r + qL r * k r = 0 := by
-    refine zero_at_zero d1 (K := 14 * c) (fun x hx hx1 => ?_) hr
+    refine zero_at_zero (f := fun x => pL x * w x + qL x * k x) d1 (K := 14 * c) (fun x hx hx1 => ?_) hr
     have a1 : |pL x| ≤ 12 * x := (bd_pL hx).trans (by
       have e1 : exp x ≤ 3 := (exp_le_exp.mpr hx1).trans (by linarith [Real.exp_one_lt_d9])
       have e2 : 1 ≤ (1 + x) ^ 2 := one_le_pow₀ (by linarith)
@@ -166,7 +166,7 @@ theorem homL {w k : ℝ → ℝ} (hc : 0 ≤ c)
   have z2 : pC r * w r + qC r * k r = 0 := by
     have t : Tendsto (fun x => 2 * c * ee x + c * (1 / yy x)) atTop (𝓝 0) := by
       simpa using (ee_tendsto.const_mul (2 * c)).add (cmpY_tendsto.const_mul c)
-    refine zero_at_top d2 t (fun x hx => ?_) hr
+    refine zero_at_top (f := fun x => pC x * w x + qC x * k x) d2 t (fun x hx => ?_) hr
     have hx0 : 0 < x := one_pos.trans_le hx
     have e0 := ee_pos x
     have e2 := rho_ee2 x
@@ -195,11 +195,11 @@ theorem homL {w k : ℝ → ℝ} (hc : 0 ≤ c)
 
 /-- 平坦な解のまわりの重みつきの球(半径 9) -/
 structure InBall (ε : ℝ) (W W1 h h1 m : ℝ → ℝ) : Prop where
-  W : ∀ r, 0 < r → |W r - psW r| ≤ 9 * ε * (r * √r * ee r)
-  h : ∀ r, 0 < r → |h r - psh r| ≤ 9 * ε * (r / (yy r * (1 + r)))
-  F : ∀ r, 0 < r → |W1 r + W r * h r| ≤ 9 * ε * (r * ee r)
-  K : ∀ r, 0 < r → |r ^ 2 * h1 r - (1 - W r ^ 2)| ≤ 9 * ε * (r ^ 2 / (1 + r) ^ 2)
-  m : ∀ r, 0 < r → |m r| ≤ 9 * ε ^ 2 * (r ^ 2 / (1 + r) ^ 2)
+  bW : ∀ r, 0 < r → |W r - psW r| ≤ 9 * ε * (r * √r * ee r)
+  bh : ∀ r, 0 < r → |h r - psh r| ≤ 9 * ε * (r / (yy r * (1 + r)))
+  bF : ∀ r, 0 < r → |W1 r + W r * h r| ≤ 9 * ε * (r * ee r)
+  bK : ∀ r, 0 < r → |r ^ 2 * h1 r - (1 - W r ^ 2)| ≤ 9 * ε * (r ^ 2 / (1 + r) ^ 2)
+  bm : ∀ r, 0 < r → |m r| ≤ 9 * ε ^ 2 * (r ^ 2 / (1 + r) ^ 2)
 
 /-- 解を重みで割ったもの -/
 noncomputable def ofSol (ε : ℝ) (W W1 h h1 m : ℝ → ℝ) : Fin 5 → ℝ → ℝ :=
@@ -278,15 +278,15 @@ theorem os_good (h0 : 0 < ε) : Good 9 (ofSol ε W W1 h h1 m) := by
     · exact (cm.div_const (ε ^ 2)).div (cw 4 (-4) 0) (nw 4 (-4) 0)
   · intro i r hr
     fin_cases i
-    · exact os_bd h0 (wz_pos hr 3 0 1) (by rw [w301 hr]; exact I.W r hr)
-    · exact os_bd h0 (wz_pos hr 1 (-3) 0) (by rw [w130 hr]; exact I.h r hr)
-    · exact os_bd h0 (wz_pos hr 2 0 1) (by rw [w201 hr]; exact I.F r hr)
-    · exact os_bd h0 (wz_pos hr 4 (-4) 0) (by rw [w440 hr]; exact I.K r hr)
+    · exact os_bd h0 (wz_pos hr 3 0 1) (by rw [w301 hr]; exact I.bW r hr)
+    · exact os_bd h0 (wz_pos hr 1 (-3) 0) (by rw [w130 hr]; exact I.bh r hr)
+    · exact os_bd h0 (wz_pos hr 2 0 1) (by rw [w201 hr]; exact I.bF r hr)
+    · exact os_bd h0 (wz_pos hr 4 (-4) 0) (by rw [w440 hr]; exact I.bK r hr)
     · have hw := wz_pos hr 4 (-4) 0
       have hp := mul_pos (pow_pos h0 2) hw
       show |m r / ε ^ 2 / wz 4 (-4) 0 r| ≤ 9
       rw [div_div, abs_div, abs_of_pos hp, div_le_iff₀ hp]
-      have := I.m r hr
+      have := I.bm r hr
       rw [← w440 hr] at this
       linarith
 
@@ -369,7 +369,7 @@ theorem fix_of_radial (hε : Adm 9 ε) : ∀ i r, 0 < r →
     intro r hr
     have hr' := hr.ne'
     obtain ⟨x, hx⟩ := dW1 r hr
-    have a := (first_order_F hr' (R.Npos r hr).ne' (R.σpos r hr).ne' (dN r hr) (R.lapse r hr) (R.dW r hr) hx
+    have a := (first_order_F hr' (N := fun t => 1 - 2 * m t / t) (σ := σ) (R.Npos r hr).ne' (R.σpos r hr).ne' (dN r hr) (R.lapse r hr) (R.dW r hr) hx
       (R.dh r hr)).mp (R.ym r hr)
     refine ((a.div_const ε).div_const ε).congr_deriv ?_
     rw [hG r hr, hNσ r hr]
@@ -387,7 +387,7 @@ theorem fix_of_radial (hε : Adm 9 ε) : ∀ i r, 0 < r →
     intro r hr
     have hr' := hr.ne'
     obtain ⟨x, hx⟩ := dq r hr
-    have a := (first_order_K (h := h) (R.Npos r hr).ne' (R.σpos r hr).ne' (dN r hr) (R.lapse r hr) (R.dW r hr) hx).mp
+    have a := (first_order_K (N := fun t => 1 - 2 * m t / t) (σ := σ) (h := h) (R.Npos r hr).ne' (R.σpos r hr).ne' (dN r hr) (R.lapse r hr) (R.dW r hr) hx).mp
       ((R.higgs r hr).congr_of_eventuallyEq (Eventually.of_forall fun t => by
         show (1 - 2 * m t / t) * σ t * (t ^ 2 * h1 t) = t ^ 2 * ((1 - 2 * m t / t) * σ t) * h1 t
         ring))
@@ -417,7 +417,7 @@ theorem fix_of_radial (hε : Adm 9 ε) : ∀ i r, 0 < r →
       (fun r hr => by
         refine (abs_sub _ _).trans ?_
         have b1 := bdP sA hr
-        have b2 := quot_bd h0 (I.F r hr)
+        have b2 := quot_bd h0 (I.bF r hr)
         have b3 : |Ph ε V r| ≤ 600000 * 1000000 * (r * ee r) := b1
         rw [add_mul]; exact add_le_add b2 b3)
       (fun r hr => by
@@ -425,7 +425,7 @@ theorem fix_of_radial (hε : Adm 9 ε) : ∀ i r, 0 < r →
         have b1 := bdQ sA hr
         have hw : 0 ≤ r ^ 2 / (1 + r) ^ 2 := by positivity
         have b2 : |(r ^ 2 * h1 r - (1 - W r ^ 2)) / ε / ε / 2| ≤ 9 / ε * (r ^ 2 / (1 + r) ^ 2) := by
-          have x := quot_bd h0 (I.K r hr)
+          have x := quot_bd h0 (I.bK r hr)
           rw [abs_div, abs_two]
           linarith [abs_nonneg ((r ^ 2 * h1 r - (1 - W r ^ 2)) / ε / ε)]
         have b3 : |Qh ε V r| ≤ 600000 * 1000000 * (r ^ 2 / (1 + r) ^ 2) := b1
@@ -459,10 +459,10 @@ theorem fix_of_radial (hε : Adm 9 ε) : ∀ i r, 0 < r →
       (fun r hr => ((dk r hr).sub (solL sL hr).2).congr_deriv (by ring))
       (fun r hr => by
         refine (abs_sub _ _).trans ?_
-        rw [add_mul]; exact add_le_add (quot_bd h0 (I.W r hr)) (bdW sL hr))
+        rw [add_mul]; exact add_le_add (quot_bd h0 (I.bW r hr)) (bdW sL hr))
       (fun r hr => by
         refine (abs_sub _ _).trans ?_
-        rw [add_mul]; exact add_le_add (quot_bd h0 (I.h r hr)) (bdK sL hr)) hr
+        rw [add_mul]; exact add_le_add (quot_bd h0 (I.bh r hr)) (bdK sL hr)) hr
     exact ⟨sub_eq_zero.mp z.1, sub_eq_zero.mp z.2⟩
   -- 質量の関数
   have D : ∀ r, 0 < r → m r / ε ^ 2 = mh ε V r := by
@@ -471,19 +471,19 @@ theorem fix_of_radial (hε : Adm 9 ε) : ∀ i r, 0 < r →
       intro r hr
       refine (((R.mass r hr).div_const (ε ^ 2)).sub (mh_deriv H hε hV hr)).congr_deriv ?_
       rw [hE r hr, mul_div_cancel_left₀ _ (pow_ne_zero 2 hh), sub_self]
-    refine sub_eq_zero.mp (zero_at_zero d (K := 1000009) (fun x hx hx1 => ?_) hr)
+    refine sub_eq_zero.mp (zero_at_zero (f := fun t => m t / ε ^ 2 - mh ε V t) d (K := 1000009) (fun x hx hx1 => ?_) hr)
     have hw : x ^ 2 / (1 + x) ^ 2 ≤ x := by
       calc x ^ 2 / (1 + x) ^ 2 ≤ x ^ 2 := div_le_self (by positivity) (one_le_pow₀ (by linarith))
         _ ≤ x := by nlinarith
     have b1 : |m x / ε ^ 2| ≤ 9 * (x ^ 2 / (1 + x) ^ 2) := by
       rw [abs_div, abs_of_pos (pow_pos h0 2), div_le_iff₀ (pow_pos h0 2)]
-      linarith [I.m x hx]
+      linarith [I.bm x hx]
     have b2 := (mh_int H hε hV hx).2
     refine (abs_sub _ _).trans ?_
     linarith
   have two : ∀ {x o : ℝ}, x / ε / ε = o → x / ε = ε * o := by
     intro x o hx
-    rw [← hx]; field_simp
+    rw [← hx]; field_simp; ring
   intro i r hr
   fin_cases i
   · have e : V 0 r = (W r - psW r) / ε / wz 3 0 1 r := by rw [hVd]; rfl
@@ -582,11 +582,11 @@ theorem unique_explicit (h0 : 0 < ε) (hε1 : ε < 1 / 10 ^ 16) :
     funext i
     exact hu _ (os_good R I h0) (fix_of_radial R I hε) i r hr
   have e1 : ∀ r, 0 < r → W' r = sW ε V r := fun r hr => by
-    rw [← os_gW (W1 := W1') (h := h') (h1 := h1') (m := m') h0 hr, e r hr]; rfl
+    rw [← os_gW (W := W') (W1 := W1') (h := h') (h1 := h1') (m := m') h0 hr, e r hr]; rfl
   have e2 : ∀ r, 0 < r → W1' r = sW1 ε V r := fun r hr => by
-    rw [← os_gW1 (W := W') (h := h') (h1 := h1') (m := m') h0 hr, e r hr]; rfl
+    rw [← os_gW1 (W := W') (W1 := W1') (h := h') (h1 := h1') (m := m') h0 hr, e r hr]; rfl
   have e3 : ∀ r, 0 < r → h' r = sH ε V r := fun r hr => by
-    rw [← os_gH (W := W') (W1 := W1') (h1 := h1') (m := m') h0 hr, e r hr]; rfl
+    rw [← os_gH (W := W') (W1 := W1') (h := h') (h1 := h1') (m := m') h0 hr, e r hr]; rfl
   have e4 : ∀ r, 0 < r → h1' r = sR ε V r / r ^ 2 := fun r hr => by
     have a := os_gR (W := W') (W1 := W1') (h := h') (h1 := h1') (m := m') h0 hr
     rw [e r hr] at a

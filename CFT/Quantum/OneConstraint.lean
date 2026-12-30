@@ -11,7 +11,7 @@
     a = ℓcos t なら、すべての点で 0（`cap_background`）。
   量子：同じ拘束を、首では (ρ, X) と W の有限個のモード、帽子では a と W の有限個のモードに制限して P → −iħ∂ とする。
   * S = ±(r − ℓ)√(ℓ³/r − Λ²) は Hamilton–Jacobi 方程式をみたし、首 r = ℓ でも滑らか（`hj`）。
-  * W の揺れがなければ、Φ = e^{iS/ħ} f⁻¹ は、首の線の上だけでなくすべての r > 0 で、量子の拘束を ħ について厳密にみたす
+  * W の揺れがなければ、Φ = e^{iS/ħ} f⁻¹ は、e^{2ρ} < ℓ³ のとき、首の線の上だけでなくすべての r > 0 で、量子の拘束を ħ について厳密にみたす
     （`background_exact`）。f = ∂_X S|_{r=ℓ}。
   * Ψ = e^{iS/ħ} f⁻¹ ΠΨ_i（Ψ_i は `NeckGauss` の Gauss 状態）は、首の線 r = ℓ の上で、
     量子の拘束を ħ について余りなしでみたす（`neck_exact`）。
@@ -484,7 +484,7 @@ theorem cap_exact {N : ℕ} {hb : ℝ} (hh : 0 < hb) (l M : ℝ) (m : Fin N → 
   rw [e3, h]
   ring
 
-/-- XV.13 の部品（C1）：帽子の量子の拘束をすべての a, q でみたす、0 でない状態がある。W の部分は Gauss 状態 -/
+/-- XV.13 の部品（C1）：帽子の量子の拘束をすべての a, q でみたす状態がある（(c, d) ≠ 0 なら 0 でない）。W の部分は Gauss 状態 -/
 theorem cap_state {N : ℕ} {hb M : ℝ} (hh : 0 < hb) (hM : M ≠ 0) (l : ℝ) (m : Fin N → ℕ) (hm : ∀ i, 1 ≤ m i) (c d : ℝ) :
     ∃ ψ ψ1 : ℝ → ℝ, (∀ a, HasDerivAt ψ (ψ1 a) a) ∧ Differentiable ℝ ψ1 ∧ ψ 0 = c ∧ ψ1 0 = d ∧
       ∀ a q, WDWc hb l M m (fun a q => ψ a * CapM.G hb (fun i => √(CapM.om2 (m i))) q) a q = 0 := by

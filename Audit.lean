@@ -595,6 +595,7 @@ import CFT.Quantum.MinisuperspaceEulerLagrange
 import CFT.Quantum.MinisuperspaceNeckAction
 import CFT.Quantum.MinisuperspaceVariation
 import CFT.Quantum.MixingSelection
+import CFT.Quantum.ModeBridge
 import CFT.Quantum.ModeTimeEvolution
 import CFT.Quantum.ModulatedBounds
 import CFT.Quantum.ModulatedEnergy
@@ -737,6 +738,7 @@ import CFT.Quantum.PhysicalInnerProductUniquenessAssembly
 import CFT.Quantum.PhysicalStateUnique
 import CFT.Quantum.PiTwoHeadline
 import CFT.Quantum.PiTwoSphere
+import CFT.Quantum.PointSplit
 import CFT.Quantum.Q1CanonicalCommutator
 import CFT.Quantum.Q2SchrodingerLimit
 import CFT.Quantum.Q3AprimaAssembly
@@ -10564,6 +10566,23 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Mixing.equivariant_scalar
 #print axioms CFT.Mixing.selection_rule
 #print axioms CFT.Mixing.helicity_disjoint
+#print axioms CFT.MBridge.sum_le_M
+#print axioms CFT.MBridge.rec_bound
+#print axioms CFT.MBridge.shk_pg
+#print axioms CFT.MBridge.S_shk
+#print axioms CFT.MBridge.rec_exp
+#print axioms CFT.MBridge.rec_sum
+#print axioms CFT.MBridge.ev_yy
+#print axioms CFT.MBridge.E_nat
+#print axioms CFT.MBridge.ev_rec
+#print axioms CFT.MBridge.E_gen
+#print axioms CFT.MBridge.La_gen
+#print axioms CFT.MBridge.Ph_sg
+#print axioms CFT.MBridge.vo_gen
+#print axioms CFT.MBridge.ph_inv
+#print axioms CFT.MBridge.one_side
+#print axioms CFT.MBridge.prod_sum
+#print axioms CFT.MBridge.bridge
 #print axioms CFT.ModeEvolution.stableMode_hasDerivAt
 #print axioms CFT.ModeEvolution.stableMode_deriv_hasDerivAt
 #print axioms CFT.ModeEvolution.stableMode_secondDeriv
@@ -12368,6 +12387,44 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.HopfDeg.piTwo_apply
 #print axioms CFT.HopfDeg.piTwo_gen
 #print axioms CFT.HopfDeg.homotopic_iff
+#print axioms CFT.PSplit.gam_symm
+#print axioms CFT.PSplit.ph_norm
+#print axioms CFT.PSplit.ph_cont
+#print axioms CFT.PSplit.ph_t
+#print axioms CFT.PSplit.ph_f
+#print axioms CFT.PSplit.ee_norm
+#print axioms CFT.PSplit.hcg
+#print axioms CFT.PSplit.logs
+#print axioms CFT.PSplit.log_pair
+#print axioms CFT.PSplit.uv_sum
+#print axioms CFT.PSplit.ex_tsum
+#print axioms CFT.PSplit.split_reg
+#print axioms CFT.PSplit.Kz_symm
+#print axioms CFT.PSplit.Nz_symm
+#print axioms CFT.PSplit.reg_commute
+#print axioms CFT.PSplit.uu_cont
+#print axioms CFT.PSplit.vv_cont
+#print axioms CFT.PSplit.Ex_cont
+#print axioms CFT.PSplit.Nz_cont
+#print axioms CFT.PSplit.Kz_cont
+#print axioms CFT.PSplit.Kz_z
+#print axioms CFT.PSplit.Kz_s
+#print axioms CFT.PSplit.Nz_z
+#print axioms CFT.PSplit.Nz_zs
+#print axioms CFT.PSplit.ev1
+#print axioms CFT.PSplit.ne_reg
+#print axioms CFT.PSplit.split_limit
+#print axioms CFT.PSplit.half_le
+#print axioms CFT.PSplit.chord
+#print axioms CFT.PSplit.sin_low
+#print axioms CFT.PSplit.bd_int
+#print axioms CFT.PSplit.Kz_bound
+#print axioms CFT.PSplit.smeared_limit
+#print axioms CFT.PSplit.double_limit
+#print axioms CFT.PSplit.window
+#print axioms CFT.PSplit.shift
+#print axioms CFT.PSplit.shift_iff
+#print axioms CFT.PSplit.area_bound
 #print axioms CFT.Q1.q1_rho_one
 #print axioms CFT.Q1.q1_rho_neg_one
 #print axioms CFT.Q1.q1_rho_neg

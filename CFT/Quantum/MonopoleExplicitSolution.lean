@@ -4,7 +4,7 @@
   exists_explicit(動径の方程式の解)に、4 次元の方程式(four_dim_of_radial)、中心での滑らかさ(smooth_centre)、
   直交座標の形(cart_of_radial、cart_smooth)を合わせる。
 
-  断り:静的、電場なし、ゲージ結合 1、Higgs の遠方の値 1、ポテンシャル 0。α² = 4πG = ε²。10⁻¹⁶ は証明の都合で決まる値。
+  断り:静的、電場なし、ゲージ結合 1、Higgs の遠方の値 1、ポテンシャル 0。α² = 4πG = ε²。10⁻¹⁶ は証明の都合で決まる値である。
 -/
 import CFT.Quantum.MonopoleExplicit
 import CFT.Quantum.CartesianSolution
