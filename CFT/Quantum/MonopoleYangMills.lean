@@ -14,7 +14,8 @@
   これはエネルギー ∫ (1/4) F_ij^a F_ij^a + (1/2) (D_i φ)^a (D_i φ)^a の停留の条件にあたる
   (停留の条件を導くところは、ここでは証明していない)。
 
-  断り:平坦な ℝ³、時間によらない場、Higgs のポテンシャルが 0。重力は入っていない。
+  断り:平坦な ℝ³、時間によらない場、Higgs のポテンシャルが 0、結合定数と Higgs の遠方の値は 1。
+  重力は入っていない。
 -/
 import CFT.Quantum.MonopoleField
 
@@ -85,7 +86,7 @@ theorem idJ1 {s : ℝ} (hs : 0 ≤ s) :
   have e2 : beF s = 2 * proQ1 s + proP s * proQ s := rfl
   linear_combination 2 * h3 + 2 * e2 + 2 * h2 + 2 * proP s * e1 - 2 * proP s * h1
 
-/-- J2(D_j F_ij = [D_i φ, φ] にあたる) -/
+/-- J2(fieldF_eq で F を Dφ に直したあとの Σ_j D_j F_ij = [D_i φ, φ] にあたる) -/
 theorem idJ2 {s : ℝ} (hs : 0 ≤ s) :
     2 * alF1 s - beF s + proP s * (alF s + s * beF s) + proQ s * alF s = 0 := by
   have h1 := id1 hs
@@ -192,7 +193,7 @@ theorem higgs_equation (a : Fin 3) (x : Fin 3 → ℝ) :
     fin_cases a <;> simp [eps3, ev_apply, Fin.sum_univ_three] <;> ring
   rw [e, hJ, mul_zero]
 
-/-- Yang–Mills の方程式 Σ_j D_j F_ij = [D_i φ, φ](ℝ³ のすべての点) -/
+/-- Yang–Mills の方程式 Σ_j D_j F_ij = [D_i φ, φ](ℝ³ のすべての点。[X, Y]^a = ε_abc X^b Y^c) -/
 theorem yang_mills (i a : Fin 3) (x : Fin 3 → ℝ) :
     ∑ j, covD gauA (fun b => fieldF gauA i j b) j a x
       = ∑ b, ∑ c, eps3 a b c * covD gauA higgs i b x * higgs c x := by
