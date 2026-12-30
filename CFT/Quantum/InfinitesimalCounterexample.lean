@@ -4,6 +4,7 @@
   L²(ℝ, du) で、V(w)f(u) = f(u + w)、k̂ = κ(u) の掛け算、κ(u) = e^u（u < 0）、2e^u（u ≥ 0）とおく。D̂ = iħ d/du と k̂ は自己共役で k̂ > 0。
   𝒟 = C_c^∞(ℝ ∖ {0}) は稠密で、k̂ でも D̂ でも不変で、その上で [D̂, k̂] = iħk̂。それでも V(u)T(t) = T(e^u t)V(u) は成り立たない
   （u = 0 をまたぐ平行移動で κ が 2 倍とぶ）。だから、この k̂、D̂ を与える表現（`Rep`）はない（`infinitesimal_not_enough`）。
+  𝒟 は D̂ の芯ではない（芯の上の無限小の形で十分かは扱わない）。この k̂、D̂ の組が既約かどうかも述べない。
   レゾルベントの交換関係 [D̂, R] = −iħR(1 − R)（`commutator_iff`）は、この例を正しく除く。
 -/
 import CFT.Quantum.StoneHeadline

@@ -5,7 +5,8 @@
   * `vi6_stone`：k̂、D̂ を生成子にもつ表現 T(t) = e^{−tk̂}、V(u) = e^{−iuD̂/ħ}、V(u)T(t) = T(e^u t)V(u) がある
       ⇔ R が D̂ の定義域を保ち、そこで [D̂, R] = −iħR(1 − R)（`OpComm`）。表現は（t ≥ 0 で）ただ一つ
   * `irred_iff`：表現が既約 ⇔ k̂ とも D̂ とも交換する有界な作用素はスカラーだけ（`OpIrred`）
-  * `vi6_operator`：この三つの条件をみたす k̂、D̂ は、標準の表現（L²((K₀, ∞), dK) の上の K − K₀ の掛け算と拡大）とユニタリ同値
+  * `vi6_operator`：さらに `OpComm` と `OpIrred` をみたせば、k̂、D̂ を生成子にもつ表現は既約で、標準の表現 S（L²(ℝ, du)、k = e^u）とユニタリ同値。
+    L²((K₀, ∞), dK) の上の具体的な形は `phys_model`
   稠密な定義域の上の [D̂, k̂] = iħk̂ だけでは足りない（`InfinitesimalCounterexample`）。
 -/
 import CFT.Quantum.StoneGenerators
@@ -317,7 +318,7 @@ theorem irred_iff (R : Rep H) {hb : ℝ} (h0 : hb ≠ 0) : Irred R ↔ OpIrred (
       exact q
 
 /-- 定理（重・主）：(P1)〜(P3) を作用素の言葉で書いた形。自己共役な k̂ ≥ 0（核は 0）と D̂ が、レゾルベントの交換関係と既約性をみたせば、
-    k̂、D̂ を生成子にもつただ一つの表現があって、既約で、標準の表現とユニタリ同値 -/
+    k̂、D̂ を生成子にもつ表現があって、既約で、標準の表現とユニタリ同値（表現がただ一つであることは `vi6_stone`） -/
 theorem vi6_operator [Nontrivial H] {k D : H →ₗ.[ℂ] H} (hk : IsSelfAdjoint k) (hD : IsSelfAdjoint D)
     (pos : ∀ x : k.domain, 0 ≤ (inner (x : H) (k x) : ℂ).re) (k0 : ∀ x : k.domain, k x = 0 → x = 0) {hb : ℝ} (h0 : hb ≠ 0)
     (hc : OpComm hb k D) (hi : OpIrred k D) : ∃ R : Rep H, khat R = k ∧ dhat R hb = D ∧ Irred R ∧ Equivalent R S := by
@@ -334,6 +335,8 @@ theorem vi6_stone_nonempty : hyp% vi6_stone :=
   ⟨⟨L2R, inferInstance, inferInstance, inferInstance, khat S, dhat S 1, khat_sa S, dhat_sa S one_ne_zero, S_pos, S_ker, 1, one_ne_zero, trivial⟩,
     ⟨L2R, inferInstance, inferInstance, inferInstance, khat S, dhat S 1, khat_sa S, dhat_sa S one_ne_zero, S_pos, S_ker, 1, one_ne_zero, S, S, rfl, rfl, rfl, rfl, 0, le_rfl, trivial⟩,
     ⟨L2R, inferInstance, inferInstance, inferInstance, khat S, dhat S 1, khat_sa S, dhat_sa S one_ne_zero, S_pos, S_ker, 1, one_ne_zero, S, S, rfl, rfl, rfl, rfl, 0, trivial⟩⟩
+
+theorem commutator_iff_nonempty : hyp% commutator_iff := ⟨L2R, inferInstance, inferInstance, inferInstance, S.T, S.V, cs_T S, rep_ug S, trivial⟩
 
 theorem irred_iff_nonempty : hyp% irred_iff := ⟨L2R, inferInstance, inferInstance, inferInstance, S, 1, one_ne_zero, trivial⟩
 
