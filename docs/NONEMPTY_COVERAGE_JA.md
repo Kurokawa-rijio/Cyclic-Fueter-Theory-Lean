@@ -2,7 +2,7 @@
 
 `scripts/NonemptyCoverage.py` で作る。範囲は、台帳の「完」の行の**定理名の欄**にある定理。
 
-- 項目 169、定理 1144、例の証明があるもの 1094、ないもの 50
+- 項目 170、定理 1148、例の証明があるもの 1098、ないもの 50
 - 例は、定理の型の表に出た仮定（∧ の枝ごと、宇宙 0。↔・∃・¬・≠・∀ᶠ の内側と定義の中は開かない）をみたす値。定数や 0 のこともある
 
 ## 仮定を一つだけ外した残りについて示したもの
@@ -66,7 +66,7 @@
 | V.7-N (Z31) | `CFT.NeckQuantumHeadline.neck_stress` → `CFT.NonemptyV7N.nv_neck_stress`<br>`CFT.NeckQuantumHeadline.neck_einstein2` → `CFT.NonemptyV7N.exE`<br>`CFT.NeckQuantumHeadline.v7n_backreaction` → `CFT.NonemptyV7N.nv_v7n_backreaction`<br>`CFT.NeckQuantumHeadline.first_order` → `CFT.NonemptyV7N.nv_first_order`<br>`CFT.NeckStress.three_fields` → `CFT.NonemptyV7N.nv_three_fields`<br>`CFT.NeckStress.heat_orders` → `CFT.NonemptyV7N.nv_heat_orders`<br>`CFT.NeckStress.dker_deriv` → `CFT.NonemptyV7N.nv_dker_deriv`<br>`CFT.NeckStress.dirac_modes` → `CFT.NonemptyV7N.nv_dirac_modes`<br>`CFT.NeckStress.dirac_sum` → `CFT.NonemptyV7N.nv_dirac_sum`<br>`CFT.NeckModes.Q_zero` → `CFT.NonemptyV7N.nv_Q_zero`<br>`CFT.NeckModes.Q_rec` → `CFT.NonemptyV7N.nv_Q_rec`<br>`CFT.NeckModes.Q_ode` → `CFT.NonemptyV7N.nv_Q_ode`<br>`CFT.NeckModes.Q_log` → `CFT.NonemptyV7N.nv_Q_log`<br>`CFT.NeckModes.sum1` → `CFT.NonemptyV7N.nv_sum1`<br>`CFT.NeckModes.sum2` → `CFT.NonemptyV7N.nv_sum2` |
 | VI.3 (U21′) | `CFT.VIStatic.static_S3_YM_impossible` → `CFT.NonemptyHandB.nv_VIStatic_static_S3_YM_impossible`<br>`CFT.AlphaVI.s3_not_ultrastatic` → `CFT.NonemptyB.nv_AlphaVI_s3_not_ultrastatic`<br>`CFT.SmoothBridge.static_S3_YM_impossible_smooth` → `CFT.NonemptyHandB.nv_SmoothBridge_static_S3_YM_impossible_smooth` |
 | VI.4 (Z33) | `CFT.WKB2.wdw_exact_of` → `CFT.NonemptyHandB.nv_WKB2_wdw_exact_of`<br>`CFT.WKB2.wdw_exact_neg` → `CFT.NonemptyHandB.nv_WKB2_wdw_exact_neg`<br>`CFT.WKB2.wdw_exact_LB` → `CFT.NonemptyHandB.nv_WKB2_wdw_exact_LB`<br>`CFT.WKB2.wdw_exact_LB_neg` → `CFT.NonemptyHandB.nv_WKB2_wdw_exact_LB_neg` |
-| VI.6 (Z35) | `CFT.PhysInner.vi6_headline` → `CFT.NonemptyVI6.exHeadline`<br>`CFT.PhysInner.phys_model_dhat` → `CFT.PhysInner.phys_model_dhat_nonempty`<br>`CFT.NeckOrbit.vi6_orbits` → `CFT.NeckOrbit.vi6_orbits_nonempty`<br>`CFT.PhysInner.classification` → `CFT.NonemptyVI6.exClassification`<br>`CFT.PhysInner.phys_model` → `CFT.NonemptyVI6.exPhysModel`<br>`CFT.PhysInner.inner_unique` → `CFT.NonemptyVI6.exInnerUnique`<br>`CFT.PhysInner.S_irred` → `CFT.NonemptyVI6.exIrred`<br>`CFT.PhysInner.khat_sa` → `CFT.NonemptyVI6.exKhat`<br>`CFT.PhysInner.dhat_sa` → `CFT.NonemptyVI6.exDhat`<br>`CFT.PhysInner.half_plane` → `CFT.NonemptyVI6.exHalfPlane` |
+| VI.6 (Z35) | `CFT.PhysInner.vi6_headline` → `CFT.NonemptyVI6.exHeadline`<br>`CFT.PhysInner.phys_model_dhat` → `CFT.PhysInner.phys_model_dhat_nonempty`<br>`CFT.PhysInner.vi6_dhat_core` → `CFT.PhysInner.vi6_dhat_core_nonempty`<br>`CFT.PhysInner.vi6_dhat_domain` → `CFT.PhysInner.vi6_dhat_domain_nonempty`<br>`CFT.NeckOrbit.vi6_orbits` → `CFT.NeckOrbit.vi6_orbits_nonempty`<br>`CFT.PhysInner.classification` → `CFT.NonemptyVI6.exClassification`<br>`CFT.PhysInner.phys_model` → `CFT.NonemptyVI6.exPhysModel`<br>`CFT.PhysInner.inner_unique` → `CFT.NonemptyVI6.exInnerUnique`<br>`CFT.PhysInner.S_irred` → `CFT.NonemptyVI6.exIrred`<br>`CFT.PhysInner.khat_sa` → `CFT.NonemptyVI6.exKhat`<br>`CFT.PhysInner.dhat_sa` → `CFT.NonemptyVI6.exDhat`<br>`CFT.PhysInner.half_plane` → `CFT.NonemptyVI6.exHalfPlane` |
 | VI.8 (Z37) | `CFT.Semiclassical.limit_measure_full` → `CFT.NonemptyVI8.nv_limit_measure_full`<br>`CFT.Semiclassical.limit_measure_open` → `CFT.Semiclassical.nv_limit_measure_open`<br>`CFT.Semiclassical.flow_inv_open` → `CFT.Semiclassical.nv_flow_inv_open`<br>`CFT.Semiclassical.limit_measure_unique` → `CFT.Semiclassical.nv_limit_measure_unique`<br>`CFT.Semiclassical.measure_unique` → `CFT.Semiclassical.measure_unique_nonempty`<br>`CFT.Semiclassical.flow_invariant` → `CFT.NonemptyVI8.nv_flow_invariant`<br>`CFT.Semiclassical.time_emergence` → `CFT.NonemptyVI8.nv_time_emergence`<br>`CFT.Semiclassical.uniform_time_emergence` → `CFT.NonemptyVI8.nv_uniform_time_emergence`<br>`CFT.Semiclassical.uniform_measure` → `CFT.NonemptyVI8.nv_uniform_measure`<br>`CFT.Semiclassical.orbit_measure` → `CFT.NonemptyVI8.nv_orbit_measure`<br>`CFT.Semiclassical.moving_orbit` → `CFT.NonemptyVI8.nv_moving_orbit`<br>`CFT.Semiclassical.window_exists` → `CFT.NonemptyVI8.nv_window_exists`<br>`CFT.Semiclassical.hat_shell` → `CFT.NonemptyVI8.nv_hat_shell`<br>`CFT.Semiclassical.hat_flow_point` → `CFT.NonemptyVI8.nv_hat_flow_point`<br>`CFT.Semiclassical.flow_conserves` → `CFT.NonemptyVI8.nv_flow_conserves`<br>`CFT.Semiclassical.uniform_flow` → `CFT.NonemptyVI8.nv_uniform_flow`<br>`CFT.Semiclassical.uniform_flow_exists` → `CFT.NonemptyVI8.nv_uniform_flow_exists`<br>`CFT.Semiclassical.uniform_family_exists` → `CFT.NonemptyVI8.nv_uniform_family_exists`<br>`CFT.Semiclassical.lapse_reparam` → `CFT.NonemptyVI8.nv_lapse_reparam`<br>`CFT.Semiclassical.uniform_factor` → `CFT.NonemptyVI8.nv_uniform_factor`<br>`CFT.WavePacket.orbit_clock` → `CFT.NonemptyVI8.nv_orbit_clock`<br>`CFT.UniformEYM.uniform_action` → `CFT.NonemptyRestD.nv_UniformEYM_uniform_action`<br>`CFT.UniformEYM.wdw_from_action` → `CFT.NonemptyD.nv_UniformEYM_wdw_from_action` |
 | VII.1 (Z24〜26) | `CFT.Bundle.dirac_quantization` → `CFT.NonemptyB.nv_Bundle_dirac_quantization`<br>`CFT.Bundle.chern_eq_two_q` → `CFT.NonemptyB.nv_Bundle_chern_eq_two_q`<br>`CFT.MagneticChargeAssembly.magnetic_charge_quantization` → `CFT.NonemptyB.nv_MagneticChargeAssembly_magnetic_charge_quantization` |
 | VII.3 (Z28) | `CFT.N1.center_pure_trivial` → `CFT.NonemptyRestB.nv_N1_center_pure_trivial`<br>`CFT.N1.no_mixing` → `CFT.NonemptyB.nv_N1_no_mixing`<br>`CFT.HyperchargeObstructionAssembly.hypercharge_left_obstruction` → `CFT.NonemptyHandB.nv_HyperchargeObstructionAssembly_hypercharge_left_obstruction`<br>`CFT.HyperchargeCommutantAssembly.hypercharge_obstruction_so4` → `CFT.NonemptyHandB.nv_HyperchargeCommutantAssembly_hypercharge_obstruction_so4` |
@@ -114,6 +114,7 @@
 | IX.31 | `CFT.NullSplit.ix31_focusing` → **なし**<br>`CFT.NullSplit.ix31_nec` → **なし**<br>`CFT.NullSplit.ix31_nec_diverge` → **なし**<br>`CFT.NullSplit.ix31_diverge` → **なし**<br>`CFT.NullSplit.ix31_eym` → **なし**<br>`CFT.NullSplit.expan_deriv` → **なし**<br>`CFT.NullSplit.trace_sq_le` → **なし**<br>`CFT.NullSplit.geodesic_uu` → **なし**<br>`CFT.NullSplit.flat_cone_sharp` → **なし**<br>`CFT.Second.focusing` → **なし**<br>`CFT.RiccatiFocusing.raychaudhuri_focusing` → **なし** |
 | IX.32 | `CFT.FixGeo.jacobi_neck` → `CFT.NonemptyC.nv_FixGeo_jacobi_neck`<br>`CFT.FixGeo.lyapunov_neck` → `CFT.NonemptyC.nv_FixGeo_lyapunov_neck` |
 | IX.33 | `CFT.FixThermo.small_branch_preferred` → `CFT.NonemptyHandC.nv_FixThermo_small_branch_preferred`<br>`CFT.FixThermo.heat_capacity_sign` → `CFT.NonemptyC.nv_FixThermo_heat_capacity_sign`<br>`CFT.Second.landau` → `CFT.NonemptyC.nv_Second_landau`<br>`CFT.IXAssembly.ix33_small_branch_preferred_and_stable` → `CFT.NonemptyHandC.nv_IXAssembly_ix33_small_branch_preferred_and_stable`<br>`CFT.IXAssembly.ix33_landau_global_minima` → `CFT.NonemptyC.nv_IXAssembly_ix33_landau_global_minima`<br>`CFT.MagneticCanonical.magnetic_action_eq_beta_free_energy` → `CFT.NonemptyHandC.nv_MagneticCanonical_magnetic_action_eq_beta_free_energy`<br>`CFT.MagneticCanonical.ix33_canonical_and_condensation` → `CFT.NonemptyHandC.nv_MagneticCanonical_ix33_canonical_and_condensation`<br>`CFT.PhaseSelection.ix33_headline` → `CFT.NonemptyHandC.nv_PhaseSelection_ix33_headline` |
+| IX.34 | `CFT.HopfDeg.ix34_headline` → `CFT.NonemptyIX34.exHeadline`<br>`CFT.HopfDeg.curv_eq` → `CFT.NonemptyIX34.exCurv` |
 | X.1 | `CFT.FixUnify.noether` → `CFT.NonemptyC.nv_FixUnify_noether`<br>`CFT.FixUnify.cyclic_from_noether` → `CFT.NonemptyC.nv_FixUnify_cyclic_from_noether`<br>`CFT.Classical.charge_conservation` → `CFT.NonemptyRestC.nv_Classical_charge_conservation`<br>`CFT.Unify.charge_conservation` → `CFT.NonemptyC.nv_Unify_charge_conservation`<br>`CFT.ClaimAssemblyX.cyclic_momentum_conserved` → `CFT.NonemptyC.nv_ClaimAssemblyX_cyclic_momentum_conserved` |
 | X.2 | `CFT.FixUnify.wkb_2d` → `CFT.NonemptyC.nv_FixUnify_wkb_2d`<br>`CFT.FixUnify.neck_eikonal` → `CFT.NonemptyC.nv_FixUnify_neck_eikonal`<br>`CFT.ClaimAssemblyX.wkb_eikonal_reduction` → `CFT.NonemptyC.nv_ClaimAssemblyX_wkb_eikonal_reduction`<br>`CFT.NeckOptics.x2_full` → `CFT.NonemptyHandC.nv_NeckOptics_x2_full`<br>`CFT.NeckOptics.wkb_expansion` → `CFT.NonemptyHandC.nv_NeckOptics_wkb_expansion`<br>`CFT.NeckOptics.wkb_iff` → `CFT.NonemptyHandC.nv_NeckOptics_wkb_iff`<br>`CFT.NeckOptics.eikonal_iff_hj` → `CFT.NonemptyC.nv_NeckOptics_eikonal_iff_hj`<br>`CFT.NeckOptics.wave_solves` → `CFT.NonemptyRestC.nv_NeckOptics_wave_solves`<br>`CFT.NeckOptics.exact_waves` → `CFT.NonemptyRestC.nv_NeckOptics_exact_waves`<br>`CFT.NeckOptics.ray_laws` → `CFT.NonemptyHandC.nv_NeckOptics_ray_laws`<br>`CFT.NeckOptics.ray_family` → `CFT.NonemptyRestC.nv_NeckOptics_ray_family` |
 | X.3 | `CFT.Unify.abelian_gauge_invariance` → `CFT.NonemptyC.nv_Unify_abelian_gauge_invariance`<br>`CFT.GaugeConnection.curvature_gaugeTransform` → `CFT.NonemptyC.nv_GaugeConnection_curvature_gaugeTransform`<br>`CFT.GaugeConnection.curvature_gaugeTransform_smooth` → `CFT.NonemptyC.nv_GaugeConnection_curvature_gaugeTransform_smooth`<br>`CFT.GaugeConnectionSU2LC.gauge_field_connection_su2_levi_civita` → `CFT.NonemptyHandC.nv_GaugeConnectionSU2LC_gauge_field_connection_su2_levi_civita`<br>`CFT.GaugeConnectionSU2LC.rho_unit_isSU2` → `CFT.NonemptyC.nv_GaugeConnectionSU2LC_rho_unit_isSU2`<br>`CFT.GaugeConnectionSU2LC.curvature_su2_valued` → `CFT.NonemptyRestC.nv_GaugeConnectionSU2LC_curvature_su2_valued` |
@@ -199,8 +200,9 @@
 
 ## 本文か索引（`CFT/Index.lean`）にだけ名前が出る定理
 
-335 本のうち、例の証明があるもの 250。ないものは、差し替えた旧い定理、仮定が両立しないか首にあてはまらない旧い部品、別の定理に置き換わった旧い組立て（XV.26 の周期解の枝は、例があるかを調べていない。II.5 の `c2_not_nonneg` は、実の点をもつ C2 枠があるか不明）：
+360 本のうち、例の証明があるもの 250。ないものは、差し替えた旧い定理、仮定が両立しないか首にあてはまらない旧い部品、別の定理に置き換わった旧い組立て（XV.26 の周期解の枝は、例があるかを調べていない。II.5 の `c2_not_nonneg` は、実の点をもつ C2 枠があるか不明）：
 
+- `CFT.AbsCont.ac_ftc`（VI.6 (Z35)）
 - `CFT.AlphaCompleteA.H_a`（VI.6 (Z35)、VI.6（索引））
 - `CFT.AlphaVI.bracket_TK`（VI.6 (Z35)、VI.6（索引））
 - `CFT.AlphaVI.constraint_conserved`（VI.8（索引））
@@ -237,12 +239,34 @@
 - `CFT.FixNeck.liouville_actual`（XI.1（索引））
 - `CFT.FixNeck.no_static_dilaton`（IX.14、IX.14（索引））
 - `CFT.FixNeck.one_efold_before_collapse`（XI.1（索引））
+- `CFT.FixThermo.hedgehog_degree`（IX.34、IX.34（索引））
+- `CFT.FixThermo.hedgehog_jacobian`（IX.34、IX.34（索引））
 - `CFT.FixZ28.ellipsoid_first_order`（VII.4（索引））
 - `CFT.FixZ28.ellipsoid_local_min`（VII.4（索引））
 - `CFT.FixZ28.killing_stress`（VII.4（索引））
 - `CFT.FixZ28.normalized_first_variation`（VII.4（索引））
 - `CFT.GaussBonnetSectorDegree.gauss_bonnet_sector_disk`（XIII.4_E（索引））
+- `CFT.GaussBonnetSectorDegree.hedgehog_axisymDegree`（IX.34、IX.34（索引））
+- `CFT.HopfDeg.conj_sphere`（IX.34）
+- `CFT.HopfDeg.cov_const`（IX.34）
+- `CFT.HopfDeg.degLoop_flux`（IX.34）
+- `CFT.HopfDeg.degLoop_integral`（IX.34）
+- `CFT.HopfDeg.deg_cat`（IX.34）
+- `CFT.HopfDeg.deg_homotopy`（IX.34）
+- `CFT.HopfDeg.deg_unique`（IX.34）
+- `CFT.HopfDeg.deg_zero_null`（IX.34）
+- `CFT.HopfDeg.degree_integral`（IX.34）
+- `CFT.HopfDeg.gen_bij`（IX.34）
+- `CFT.HopfDeg.gen_flux`（IX.34）
+- `CFT.HopfDeg.gen_integral`（IX.34）
+- `CFT.HopfDeg.gen_isSq`（IX.34）
+- `CFT.HopfDeg.hedgehog_deg`（IX.34）
+- `CFT.HopfDeg.homotopic_iff`（IX.34）
+- `CFT.HopfDeg.hopf_fiber`（IX.34）
+- `CFT.HopfDeg.hopf_surj`（IX.34）
+- `CFT.HopfDeg.null_rel`（IX.34）
 - `CFT.IX10Reduction.spherical_reduction_density_phi`（IX.10、IX.10（索引））
+- `CFT.IXAssembly.ix34_hedgehog_degree_from_jacobian`（IX.34）
 - `CFT.JT.schwarzian_energy`（IX.14、IX.14（索引））
 - `CFT.LongNeckSchwarzian.junction_two_sided`（IX.14）
 - `CFT.LongNeckSchwarzian.long_neck_schwarzian_assembly`（IX.14、IX.14（索引））
@@ -257,6 +281,7 @@
 - `CFT.NeckQuantum.rho_beta_unique`（V.7p（索引））
 - `CFT.NeckSelection.xv7_neck_unique_from_field_equations`（XV.7）
 - `CFT.NoKillingSpinorAssembly.no_killing_spinor_cap_assembly`（VIII.7 (Z44)）
+- `CFT.NoetherWkbDegree.hedgehog_winding_degree`（IX.34、IX.34（索引））
 - `CFT.NonemptyYamabeNeck.neck_temperature_of_dilaton`（X.13、X.13（索引））
 - `CFT.NumericCertification.headline_neck_instability_timescale`（XI.1（索引））
 - `CFT.NumericEllipsoidBM.x10c_headline`（X.10_C（索引））
@@ -265,6 +290,7 @@
 - `CFT.OddIndexMonopole.xv22_neck_monopole_zero_mode_index`（XV.22（索引））
 - `CFT.PatiSalamEmbeddingNeck.viii2_standard_embedding_eom_iff`（VIII.2 (Z39, 40)、VIII.2（索引））
 - `CFT.PhysInner.exists_P_ne_zero`（VI.6 (Z35)）
+- `CFT.PhysInner.intForm_iff`（VI.6 (Z35)）
 - `CFT.PhysInnerAssembly.physical_inner_unique_of_classification`（VI.6 (Z35)）
 - `CFT.PhysInnerAssembly.standard_realization`（VI.6 (Z35)）
 - `CFT.PhysInnerUniqueness.physical_inner_product_uniqueness_assembly`（VI.6 (Z35)、VI.6（索引））

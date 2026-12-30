@@ -2,7 +2,7 @@
 
 この一覧は `scripts/GenerateFileGuide.py` が現在のモジュール構成から生成する。各行の説明はそのモジュール冒頭のコメントの第1行であり、モジュール自身の主張の要約である。冒頭説明のないモジュールはその旨を明記する。定理数は `theorem` / `lemma` 宣言の字面の数であり、種類分類（定義・計算・部品・主張）ではない。
 
-モジュール総数: 1393（冒頭説明なし: 0）
+モジュール総数: 1411（冒頭説明なし: 0）
 
 ## Cartan（45 モジュール）
 
@@ -54,10 +54,11 @@
 | `CFT/Cartan/TorsionRows7To8.lean` | α-II.5:2 段目の捩れの式が C2 枠で成り立つこと(row7、row8) | 2 |
 | `CFT/Cartan/TorsionRows9To11.lean` | α-II.5:2 段目の捩れの式が C2 枠で成り立つこと(row9〜row11) | 3 |
 
-## Foundations（161 モジュール）
+## Foundations（162 モジュール）
 
 | パス | 冒頭説明（第1行） | 定理・補題数 |
 |---|---|---:|
+| `CFT/Foundations/AbsContFtc.lean` | 絶対連続な関数と微積分の基本定理（複素数値、1 次元）。Mathlib v4.15.0 には見当たらないので、ここで証明する。 | 9 |
 | `CFT/Foundations/AnalysisUpgradeApplications.lean` | 解析的な格上げの応用：切断・変分・誤差評価・尾部評価 | 15 |
 | `CFT/Foundations/AnalysisUpgradeCommon.lean` | 解析的極限への格上げに共通する補題 | 13 |
 | `CFT/Foundations/Basic.lean` | 命題群 α の Lean 形式化:共通の import | 0 |
@@ -359,7 +360,7 @@
 | `CFT/Junction/RootJunctionJump.lean` | 根幹の見直し 1:接合での「跳び」の診断 | 5 |
 | `CFT/Junction/SphericalJunction.lean` | α-III.9(Z23):Gauss–Codazzi 分解と接合の統一(球対称での定式化) | 5 |
 
-## Quantum（615 モジュール）
+## Quantum（630 モジュール）
 
 | パス | 冒頭説明（第1行） | 定理・補題数 |
 |---|---|---:|
@@ -441,6 +442,8 @@
 | `CFT/Quantum/CylinderDiracReduction.lean` | 鍵 K2（XV.20 の帰着）：4 次元の計量 Ω²(−dη² + g_{S³}) の質量のない Dirac 方程式を、ℝ × S³ の上の方程式に帰着する。 | 27 |
 | `CFT/Quantum/CylinderNoStatic.lean` | 首（円柱）の族：2ℓ² < R² では時間の向きに静的な解がない | 4 |
 | `CFT/Quantum/DecayClass.lean` | 多項式 × e^{−j‖f‖} で押さえられる関数の類（VI.8-B の道具）。 | 16 |
+| `CFT/Quantum/DilationCore.lean` | VI.6：D̂ の芯と、定義域の全体。 | 22 |
+| `CFT/Quantum/DilationDomain.lean` | VI.6：D̂ の定義域を、微分の形で書く。 | 9 |
 | `CFT/Quantum/DiracDecisionConsequences.lean` | 基本表現ディラック場 1 味・質量ゼロの定義から従う帰結の組立て | 29 |
 | `CFT/Quantum/DiracEigenvalueIdentification.lean` | 単極子のゼロモードと帽子の Dirac 固有値の同定の推論段 | 14 |
 | `CFT/Quantum/DiracEndpointAsymptotics.lean` | α-V.5(Z29)の残り:端点の漸近形の摂動評価(主要項 s^{∓κ} から実際の解へ) | 5 |
@@ -533,6 +536,7 @@
 | `CFT/Quantum/FrameEinsteinLinear.lean` | 鍵 K3（XV.9 の線形化）：帽子の上のテンソルの摂動についての Einstein テンソルの 1 次の項（代数の部分）。 | 153 |
 | `CFT/Quantum/FrameStressLinear.lean` | 鍵 K3（XV.10-T の線形化）：帽子の上のゲージ場の応力テンソルの 1 次の項（代数の部分）。 | 31 |
 | `CFT/Quantum/FrameYangMillsLinear.lean` | 鍵 K3（XV.10-T の線形化）：帽子の上のゲージ場のテンソルの摂動についての Yang–Mills 方程式の 1 次の項（代数の部分）。 | 123 |
+| `CFT/Quantum/FreeFieldForm.lean` | XV.13 の部品：球対称な EYM の拘束の、自由場の形（古典、点ごと）。 | 13 |
 | `CFT/Quantum/FwBetaNeckAssembly.lean` | FW 変換、背景場の β 関数の項、首の量子応力の組立て | 6 |
 | `CFT/Quantum/GaugeCurvature.lean` | F2-5.2 : gauge curvature and flat vacua. | 10 |
 | `CFT/Quantum/GaugeFieldRealization.lean` | 鍵 K1（共通の土台）：磁気の ansatz のゲージ場の微分の表 `ymdA` が、実際の偏微分であること。 | 1 |
@@ -559,6 +563,14 @@
 | `CFT/Quantum/HiggsNeckStability.lean` | 鍵 K1（XI.4）：首を Higgs 場で支える。首が厳密な解のままであること、W と Higgs の揺らぎの方程式、 | 1 |
 | `CFT/Quantum/HiggsReduction.lean` | 鍵 K1（XI.7・XI.4 の土台）：Higgs 場を入れた Einstein–Yang–Mills–Higgs の方程式の全成分と、縮約の無矛盾性。 | 14 |
 | `CFT/Quantum/HjWkbSigmaExistence.lean` | Hamilton–Jacobi の位相と WKB 波動関数：σ の存在。 | 2 |
+| `CFT/Quantum/HomogeneousWave.lean` | XV.13 の部品：x によらない部分で、W を外から与えた定数とした、縮約した方程式の厳密な解。 | 12 |
+| `CFT/Quantum/HopfDegree.lean` | IX.34 の 3 段目(前半):縁で一定値 i をとる正方形 g : ℝ² → S² の次数 k | 24 |
+| `CFT/Quantum/HopfDegreeAlgebra.lean` | IX.34 の 3 段目(後半):次数の足し算、次数 0 なら自明、次数 1 の例 | 14 |
+| `CFT/Quantum/HopfDegreeIntegral.lean` | IX.34 の 5 段目(後半):次数 = (1/4π)∫∫ g·(∂_x g × ∂_y g) dx dy | 10 |
+| `CFT/Quantum/HopfHedgehog.lean` | IX.34 の 6 段目:はりねずみ n̂ = x̂ の次数 1、SU(2)/U(1) = S²、次数と磁荷 | 25 |
+| `CFT/Quantum/HopfLift.lean` | IX.34 の 1 段目:四元数の回転 R(y', y) と、S² の中の動きの S³ への持ち上げ | 9 |
+| `CFT/Quantum/HopfSmoothLift.lean` | IX.34 の 5 段目(前半):C² 級の正方形 g の、C² 級の持ち上げ Q | 2 |
+| `CFT/Quantum/HopfSquareNull.lean` | IX.34 の 2 段目:S³ の中では、2 次元以下の媒介変数の族を、値 1 の点を止めたまま 1 につぶせる(π₂(S³) = 0 の中身) | 2 |
 | `CFT/Quantum/IdempotentRankTrace.lean` | F2-4.2 : rank of an idempotent = its trace. | 2 |
 | `CFT/Quantum/InitialPacket.lean` | はじめの波束を固有関数の有限和で切ったものの変調エネルギー（VI.8-B の道具）。 | 6 |
 | `CFT/Quantum/InvLocal.lean` | 測度は流れで不変（VI.8）：一般の U の場合。 | 5 |
@@ -655,6 +667,8 @@
 | `CFT/Quantum/NumericCertificationAssembly.lean` | 数値確認に依存していた三つの主張を、証明として閉じる形に置き換える。 | 11 |
 | `CFT/Quantum/OddDiracIndexMonopoleZeroMode.lean` | 奇数次元の Dirac 作用素の指数と、首の上の単極子ゼロモード。 | 17 |
 | `CFT/Quantum/OmegaQuantumGeometry.lean` | 段階 17:残りの命題と、Ω の量子幾何学(α-XV) | 22 |
+| `CFT/Quantum/OrbitInvariants.lean` | VI.6：首の古典の軌道の全部（K = K₀ を含む）と、簡約したシンプレクティック形式。 | 16 |
+| `CFT/Quantum/OrbitPlane.lean` | VI.6：首の軌道の空間は平面 ℂ に同相（K = K₀ を含む）。 | 12 |
 | `CFT/Quantum/OscillatorHilbert.lean` | XIV.7：Ω の振動子の準位 φ_n は L²(ℝ) の直交系。 | 20 |
 | `CFT/Quantum/OscillatorSl2.lean` | XIV.7 の量子の n：Ω の振動子 ĥ = −(1/2M)∂² + (M/2)x² の準位 n + ½。 | 24 |
 | `CFT/Quantum/PacketBranch.lean` | 時計 x の窓と、σ = 1 は x が減る枝、σ = −1 は増える枝の二つの枝（VI.8-C の道具）。 | 8 |
@@ -700,6 +714,8 @@
 | `CFT/Quantum/PhysicalInnerProductStates.lean` | α-VI.6 (Z35) 物理的な内積 / α-VI.8 (Z37) 半古典極限 | 7 |
 | `CFT/Quantum/PhysicalInnerProductUniquenessAssembly.lean` | 物理的内積の一意性：古典的な簡約位相空間から標準実現と条件付き一意性まで。 | 7 |
 | `CFT/Quantum/PhysicalStateUnique.lean` | XV.8 (b) の量子の部分：互いに可換な一次の拘束を位置の演算子 x₁, x₂, x₃ とする表現での、Dirac の手続き。 | 11 |
+| `CFT/Quantum/PiTwoHeadline.lean` | IX.34 の見出し:はりねずみの次数 = 1、π₂(S²) = ℤ、次数と磁荷 | 1 |
+| `CFT/Quantum/PiTwoSphere.lean` | IX.34 の 4 段目:π₂(S²) ≅ ℤ(Mathlib のホモトピー群で) | 20 |
 | `CFT/Quantum/Q1CanonicalCommutator.lean` | Q1 : 正準交換関係 [x, p] = iħ の i は、ℍ_ℂ の複素構造のどれか | 30 |
 | `CFT/Quantum/Q2SchrodingerLimit.lean` | Q2: シュレディンガー方程式 — ディラック → パウリの先、スピンのない非相対論極限 | 25 |
 | `CFT/Quantum/Q3AprimaAssembly.lean` | Q3:水素原子 ― 第49段(波束上の期待値としての古典対応・第16段: | 8 |
@@ -1262,7 +1278,7 @@
 | `CFT/Spherical/XV28HeadlineAssembly.lean` | 球対称な熱力学の見出しの連言。 | 1 |
 | `CFT/Spherical/XV28ThermoAssembly.lean` | 球対称な熱力学の組立て:地平線近くのユークリッド計量係数、 | 6 |
 
-## Unification（170 モジュール）
+## Unification（172 モジュール）
 
 | パス | 冒頭説明（第1行） | 定理・補題数 |
 |---|---|---:|
@@ -1341,6 +1357,7 @@
 | `CFT/Unification/NonemptyB.lean` | 台帳の「完」の定理の仮定をみたす例（VI〜VIII、簡単な値で済むもの） | 31 |
 | `CFT/Unification/NonemptyC.lean` | 台帳の「完」の定理の仮定をみたす例（IX・X、簡単な値で済むもの） | 130 |
 | `CFT/Unification/NonemptyD.lean` | 台帳の「完」の定理の仮定をみたす例（XI〜XV、簡単な値で済むもの） | 279 |
+| `CFT/Unification/NonemptyFreeField.lean` | `FreeFieldForm` の仮定をみたす例（首と帽子）と、`HomogeneousWave` の値の計算。 | 3 |
 | `CFT/Unification/NonemptyHandA.lean` | 台帳の「完」の定理の仮定をみたす例（I〜V、手で選んだ値） | 74 |
 | `CFT/Unification/NonemptyHandB.lean` | 台帳の「完」の定理の仮定をみたす例（VI〜VIII、手で選んだ値） | 49 |
 | `CFT/Unification/NonemptyHandC.lean` | 台帳の「完」の定理の仮定をみたす例（IX・X、手で選んだ値） | 91 |
@@ -1351,6 +1368,7 @@
 | `CFT/Unification/NonemptyHeadlines.lean` | X.6：台帳の「完」の定理の仮定をみたす例（入口） | 0 |
 | `CFT/Unification/NonemptyII5.lean` | II.5 の定理の仮定をみたす例 | 24 |
 | `CFT/Unification/NonemptyIX14.lean` | IX.14 の定理の仮定をみたす例 | 13 |
+| `CFT/Unification/NonemptyIX34.lean` | IX.34 の代表定理の仮定をみたす例 | 3 |
 | `CFT/Unification/NonemptyIndex.lean` | 索引（`CFT/Index.lean`）にだけ名前が出る定理などの、仮定をみたす例 | 43 |
 | `CFT/Unification/NonemptyIndexHand.lean` | 索引（`CFT/Index.lean`）にだけ名前が出る定理の、仮定をみたす例（手で作るもの） | 26 |
 | `CFT/Unification/NonemptyNew.lean` | 台帳の「完」の定理の仮定をみたす例（XIII.4-B・XV.9・XV.10-T・IX.29、自動で見つかるもの） | 48 |

@@ -20,10 +20,10 @@ theorem exHeadline : hyp% CFT.HopfDeg.ix34_headline := by
   refine ⟨trivial, ?_, ?_, ?_, ?_, ?_⟩
   · exact ⟨genLoop, genLoop, trivial⟩
   · exact ⟨genS, genS_contDiff, genS_sphere, genLoop, genLoop_eq, trivial⟩
-  · exact ⟨genS, genS_contDiff, genS_sphere, genLoop, genLoop_eq, 0, 0, trivial⟩
+  · exact ⟨genS, genS_contDiff, genS_sphere, genLoop, genLoop_eq, (1 / 2, 1 / 2), (1, 0), trivial⟩
   · exact ⟨qi, qi_sphere, trivial⟩
   · exact ⟨1, qi, norm_one, qi_sphere.norm, trivial⟩
 
-theorem exCurv : hyp% CFT.HopfDeg.curv_eq := ⟨genS, genS_contDiff, genS_sphere, 0, trivial⟩
+theorem exCurv : hyp% CFT.HopfDeg.curv_eq := ⟨genS, genS_contDiff, genS_sphere, (1 / 2, 1 / 2), trivial⟩
 
 end CFT.NonemptyIX34

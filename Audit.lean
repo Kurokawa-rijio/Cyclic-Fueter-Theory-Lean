@@ -5605,6 +5605,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Index.IX_14_headline
 #print axioms CFT.Index.VIII_2_headline
 #print axioms CFT.Index.VIII_2_dumbbell
+#print axioms CFT.Index.IX_34_headline
 #print axioms CFT.BridgeQ.bridgeQ_conserved
 #print axioms CFT.BridgeQ.cap_Q_zero
 #print axioms CFT.BridgeQ.neck_Q

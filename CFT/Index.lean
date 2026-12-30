@@ -12,6 +12,7 @@ import CFT.Quantum.GravitonHeadline
 import CFT.Spherical.DumbbellShapeHeadline
 import CFT.Quantum.AffineHeadline
 import CFT.Quantum.LongNeckHeadline
+import CFT.Quantum.PiTwoHeadline
 import CFT.Unification.StandardEmbeddingHeadline
 import CFT.Cartan.SecondStageHeadline
 import CFT.Quantum.SchwarzianDensityHeadline
@@ -1011,10 +1012,10 @@ alias IX_33_heat_capacity_sign := CFT.FixThermo.heat_capacity_sign
 /-- IX.33(ダンベル、部（推論欠落）、旧:完):相の比較(磁荷の正準集団)と W の凝縮。運動学:首につながる RN の枝。作用:IX.24 の Euclid 作用。力学:首につながる小さい枝が選ばれる -/
 alias IX_33_landau := CFT.Second.landau
 
-/-- IX.34(ダンベル、部（推論欠落）、旧:完(外)):はりねずみの次数 = 1、π₂(S²) = ℤ。運動学:帽子の単極子 n̂ = x̂。作用:YM。力学:次数 = 磁荷 -/
+/-- IX.34(ダンベル、完（連言）、旧:🔒):部品。見出しは `IX_34_headline` -/
 alias IX_34_hedgehog_jacobian := CFT.FixThermo.hedgehog_jacobian
 
-/-- IX.34(ダンベル、部（推論欠落）、旧:完(外)):はりねずみの次数 = 1、π₂(S²) = ℤ。運動学:帽子の単極子 n̂ = x̂。作用:YM。力学:次数 = 磁荷 -/
+/-- IX.34(ダンベル、完（連言）、旧:🔒):部品。見出しは `IX_34_headline` -/
 alias IX_34_hedgehog_degree := CFT.FixThermo.hedgehog_degree
 
 
@@ -2326,7 +2327,7 @@ alias IX_14_long_neck_schwarzian_assembly := CFT.LongNeckSchwarzian.long_neck_sc
 /-- IX.33(部（推論欠落）):代表定理 `CFT.MagneticCanonical.ix33_canonical_and_condensation`。留保:鞍点支配、Landau 関数の同定、凝縮の力学が型外 -/
 alias IX_33_canonical_and_condensation := CFT.MagneticCanonical.ix33_canonical_and_condensation
 
-/-- IX.34(部（推論欠落）):代表定理 `CFT.NoetherWkbDegree.hedgehog_winding_degree`。留保:π₂(S²)=ℤ の分類、SU(2)/U(1)=S² の同定、次数と磁荷の同定が型外 -/
+/-- IX.34:旧い部品（球座標・軸対称の写像の次数）。見出しは `IX_34_headline` -/
 alias IX_34_hedgehog_winding_degree := CFT.NoetherWkbDegree.hedgehog_winding_degree
 
 /-- X.1(部品完):代表定理 `CFT.NoetherWkbDegree.noether_charge_constant`。留保:対称性条件を作用・ラグランジアンの不変性から導く段と p=∂L/∂q̇ の同定が型外 -/
@@ -2635,7 +2636,7 @@ alias IX_31_raychaudhuri_focusing := CFT.RiccatiFocusing.raychaudhuri_focusing
 /-- XIII.4-E(完（連言）の部品):極を持つ扇形の Gauss–Bonnet `CFT.GaussBonnetSectorDegree.gauss_bonnet_sector_disk`。留保:一般領域の Gauss–Bonnet と体積項の密度表示への同定は含めない -/
 alias XIII_4_E_gauss_bonnet_sector_disk := CFT.GaussBonnetSectorDegree.gauss_bonnet_sector_disk
 
-/-- IX.34(🔒):はりねずみの軸対称次数 `CFT.GaussBonnetSectorDegree.hedgehog_axisymDegree`。留保:π₂(S²) の分類は含めない -/
+/-- IX.34:旧い部品（球座標・軸対称の写像の次数）。見出しは `IX_34_headline` -/
 alias IX_34_hedgehog_axisymDegree := CFT.GaussBonnetSectorDegree.hedgehog_axisymDegree
 
 /-- XV.25(完（連言）):修正形の組立て `CFT.XV2526.xv25_headline_assembly`。θ の結論は sinh(2β)θ_u = 0 までであり、量子の節は期待値の正値を前提とする条件付きの形である -/
@@ -2823,5 +2824,8 @@ alias VIII_2_headline := CFT.BdR.viii2_headline
 
 /-- VIII.2(完（連言）):Euclid 化した帽子と首での α′ 項の消失とゲージ場の方程式 `CFT.BdR.viii2_dumbbell` -/
 alias VIII_2_dumbbell := CFT.BdR.viii2_dumbbell
+
+/-- IX.34(完（連言）):はりねずみの次数 1、π₂(S²) = ℤ、積分・磁束との一致、SU(2)/U(1) = S²（集合として） `CFT.HopfDeg.ix34_headline`。基点は i -/
+alias IX_34_headline := CFT.HopfDeg.ix34_headline
 
 end CFT.Index
