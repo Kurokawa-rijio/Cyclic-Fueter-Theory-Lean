@@ -404,6 +404,7 @@ import CFT.Quantum.ConstantAreaData
 import CFT.Quantum.ConstraintAlgebra
 import CFT.Quantum.ConstraintJets
 import CFT.Quantum.ConstraintUniqueness
+import CFT.Quantum.ContourComponent
 import CFT.Quantum.CoupledTensorModes
 import CFT.Quantum.CylinderDiracReduction
 import CFT.Quantum.CylinderNoStatic
@@ -606,6 +607,7 @@ import CFT.Quantum.MonopoleFourDim
 import CFT.Quantum.MonopoleGravity
 import CFT.Quantum.MonopoleGravityLinear
 import CFT.Quantum.MonopoleGreen
+import CFT.Quantum.MonopoleHeadline
 import CFT.Quantum.MonopoleModeAnalysis
 import CFT.Quantum.MonopoleProfile
 import CFT.Quantum.MonopoleRegularODE
@@ -1388,6 +1390,7 @@ import CFT.Unification.NonemptyV7p
 import CFT.Unification.NonemptyVI6
 import CFT.Unification.NonemptyVII4
 import CFT.Unification.NonemptyVIII2
+import CFT.Unification.NonemptyXI7B
 import CFT.Unification.NonemptyYamabeNeckAssembly
 import CFT.Unification.OrthogonalLieIrreducible
 import CFT.Unification.PatiSalamChargeUnique
@@ -5649,6 +5652,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Index.VIII_2_headline
 #print axioms CFT.Index.VIII_2_dumbbell
 #print axioms CFT.Index.IX_34_headline
+#print axioms CFT.Index.XI_7B_headline
 #print axioms CFT.BridgeQ.bridgeQ_conserved
 #print axioms CFT.BridgeQ.cap_Q_zero
 #print axioms CFT.BridgeQ.neck_Q
@@ -7489,6 +7493,9 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Residual.capDom_sub
 #print axioms CFT.Residual.cap_solves
 #print axioms CFT.Residual.constraints_not_enough
+#print axioms CFT.ContC.wt_value_c
+#print axioms CFT.ContC.component_wt
+#print axioms CFT.ContC.component_closes
 #print axioms CFT.Coupled.J1_fl
 #print axioms CFT.Coupled.J1_fsq
 #print axioms CFT.Coupled.J1_tm
@@ -10680,6 +10687,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PsMonopole.bdQ
 #print axioms CFT.PsMonopole.bdW
 #print axioms CFT.PsMonopole.bdK
+#print axioms CFT.MonopoleCentre.xi7b_headline
 #print axioms CFT.MonopoleDirac.Fw_deriv
 #print axioms CFT.MonopoleDirac.flux_div
 #print axioms CFT.MonopoleDirac.em_class
@@ -13545,6 +13553,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.QPot.J00_zero
 #print axioms CFT.QPot.classical_value
 #print axioms CFT.QPot.classical_limit
+#print axioms CFT.QPot.quantum_differentiable
 #print axioms CFT.QPot.quantum_potential_headline
 #print axioms CFT.QS.qs_kuchar_Lambda
 #print axioms CFT.QS.qs_kuchar_cross
@@ -21641,6 +21650,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonemptyVIII2.neckPt
 #print axioms CFT.NonemptyVIII2.exCapMetric
 #print axioms CFT.NonemptyVIII2.exNeckMetric
+#print axioms CFT.NonemptyXI7B.exHeadline
+#print axioms CFT.NonemptyXI7B.exSmooth
 #print axioms CFT.NonemptyYamabeNeck.nonempty_color_explicit_witness
 #print axioms CFT.NonemptyYamabeNeck.nonempty_slice_explicit_witness
 #print axioms CFT.NonemptyYamabeNeck.yamabe_nat_degree_classification
