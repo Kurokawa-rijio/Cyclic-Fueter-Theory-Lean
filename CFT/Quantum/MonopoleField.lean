@@ -264,7 +264,7 @@ theorem pd_rad {F : ℝ → ℝ} {F1 : ℝ} (c : Fin 3 → ℝ) (i : Fin 3) (x :
     pd i (fun y => (∑ j, c j * y j) * F (rsq y)) x
       = c i * F (rsq x) + (∑ j, c j * x j) * (F1 * (2 * x i)) := by
   have e0 : x + (0 : ℝ) • ev i = x := by simp
-  have h1 := hd.hasFDerivAt.hasLineDerivAt ev i
+  have h1 := hd.hasFDerivAt.hasLineDerivAt (ev i)
   have h2 : HasDerivAt (fun t : ℝ => F (rsq (x + t • ev i))) (F1 * (2 * x i)) 0 := by
     refine HasDerivAt.comp (h₂ := F) 0 ?_ (rsq_line i x)
     rw [e0]; exact hF
