@@ -91,7 +91,7 @@ theorem O_supp (h : Osc a) (hU : Vert a U β) (r : ℤ) (v : V) : (support fun l
   · rw [if_pos h0, LinearMap.mul_apply, hM (r - l) (by omega), map_zero]
   · by_cases h1 : N ≤ l
     · rw [if_neg h0, LinearMap.mul_apply, hN l h1, map_zero]
-    · rw [if_neg h0, ← LinearMap.mul_apply] 
+    · rw [if_neg h0]
       have e := LinearMap.congr_fun (hU.comm l (r - l)) v
       have e0 : U (r - l) v = 0 := hM _ (by omega)
       have e1 : U (r - l + l) v = 0 := hM _ (by omega)
@@ -274,6 +274,26 @@ theorem left_right {j' k' w' : ℤ → Module.End ℂ V} (h : Grav j k w) (h' : 
 
 /-! ### 重みの式 -/
 
+theorem f1 (i h a k P l m : ℂ) : (-(i * h * a / (2 * P * l))) * (i * h * k / (2 * P * m))
+    = -(i * i) * h ^ 2 * a * k / (4 * P ^ 2 * (l * m)) := by
+  rw [← neg_div, div_mul_div_comm]
+  congr 1 <;> ring
+
+theorem f2 (i a : ℂ) {P l h : ℂ} (hP : P ≠ 0) (hl : l ≠ 0) (hh : h ≠ 0) :
+    (i * P * l / h) * (-(i * h * a / (2 * P * l))) = -(i * i) * a / 2 := by
+  field_simp
+  ring
+
+theorem f3 (i al k : ℂ) {P m h : ℂ} (hP : P ≠ 0) (hm : m ≠ 0) (hh : h ≠ 0) :
+    (-(i * P * al * m / h)) * (i * h * k / (2 * P * m)) = -(i * i) * al * k / 2 := by
+  field_simp
+  ring
+
+theorem f4 (i h x s P n : ℂ) : (-(i * h * x * s / (2 * P * n))) ^ 2
+    = (i * i) * (s * s) * h ^ 2 * x ^ 2 / (4 * P ^ 2 * (n * n)) := by
+  rw [neg_sq, div_pow]
+  congr 1 <;> ring
+
 /-- 指数関数の成分 e^{aρ + kX + κφ} の電荷を入れた重みは、重みの式の左辺の半分 -/
 theorem wt_value {hb al a k κ : ℝ} {lam mu nu : ℂ} (hh : hb ≠ 0) (hl : lam * mu = hb / Real.pi)
     (hn : nu * nu = hb / (2 * Real.pi)) :
@@ -289,31 +309,27 @@ theorem wt_value {hb al a k κ : ℝ} {lam mu nu : ℂ} (hh : hb ≠ 0) (hl : la
   have e1 : (-(Complex.I * hb * a / (2 * Real.pi * lam))) * (Complex.I * hb * k / (2 * Real.pi * mu))
       = hb * a * k / (4 * Real.pi) := by
     have : (-(Complex.I * hb * a / (2 * Real.pi * lam))) * (Complex.I * hb * k / (2 * Real.pi * mu))
-        = -(Complex.I * Complex.I) * hb ^ 2 * a * k / (4 * Real.pi ^ 2 * (lam * mu)) := by
-      field_simp; ring
+        = -(Complex.I * Complex.I) * hb ^ 2 * a * k / (4 * Real.pi ^ 2 * (lam * mu)) :=
+      f1 _ _ _ _ _ _ _
     rw [this, hl, Complex.I_mul_I]
     field_simp; ring
   have e2 : (Complex.I * Real.pi * lam / hb) * (-(Complex.I * hb * a / (2 * Real.pi * lam))) = a / 2 := by
     have : (Complex.I * Real.pi * lam / hb) * (-(Complex.I * hb * a / (2 * Real.pi * lam)))
-        = -(Complex.I * Complex.I) * a / 2 := by field_simp; ring
+        = -(Complex.I * Complex.I) * a / 2 := f2 _ _ hpi hlam hh'
     rw [this, Complex.I_mul_I]; ring
   have e3 : (-(Complex.I * Real.pi * al * mu / hb)) * (Complex.I * hb * k / (2 * Real.pi * mu)) = al * k / 2 := by
     have : (-(Complex.I * Real.pi * al * mu / hb)) * (Complex.I * hb * k / (2 * Real.pi * mu))
-        = -(Complex.I * Complex.I) * al * k / 2 := by field_simp; ring
+        = -(Complex.I * Complex.I) * al * k / 2 := f3 _ _ _ hpi hmu hh'
     rw [this, Complex.I_mul_I]; ring
-  have hnu : nu ≠ 0 := by
-    have : nu * nu ≠ 0 := by rw [hn]; exact div_ne_zero hh' (mul_ne_zero two_ne_zero hpi)
-    exact left_ne_zero_of_mul this
   have e4 : (-(Complex.I * hb * κ * h2 / (2 * Real.pi * nu))) ^ 2 = -(hb * κ ^ 2) / (4 * Real.pi) := by
     have : (-(Complex.I * hb * κ * h2 / (2 * Real.pi * nu))) ^ 2
-        = (Complex.I * Complex.I) * (h2 * h2) * hb ^ 2 * κ ^ 2 / (4 * Real.pi ^ 2 * (nu * nu)) := by
-      field_simp; ring
+        = (Complex.I * Complex.I) * (h2 * h2) * hb ^ 2 * κ ^ 2 / (4 * Real.pi ^ 2 * (nu * nu)) :=
+      f4 _ _ _ _ _ _
     rw [this, hn, Complex.I_mul_I, h2_sq]
     field_simp; ring
   unfold wt
   rw [e1, e2, e3, e4]
   push_cast
-  field_simp
   ring
 
 /-- XV.13 の部品：拘束が 1 次まで閉じること ⇔ 指数関数の成分についての重みの式 -/
@@ -332,8 +348,7 @@ theorem weight_from_modes {hb al a k κ : ℝ} {lam mu nu : ℂ} (hh : hb ≠ 0)
     rw [H, mul_one] at e
     exact_mod_cast e.symm
   · intro H
-    rw [H] at e
-    have : (2 : ℂ) * _ = 2 * 1 := by rw [e]; norm_num
-    exact mul_left_cancel₀ two_ne_zero this
+    rw [H, Complex.ofReal_ofNat] at e
+    linear_combination e / 2
 
 end CFT.VertW

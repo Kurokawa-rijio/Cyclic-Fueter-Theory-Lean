@@ -15452,6 +15452,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.VertW.closure_iff
 #print axioms CFT.VertW.T_commute
 #print axioms CFT.VertW.left_right
+#print axioms CFT.VertW.f1
+#print axioms CFT.VertW.f2
+#print axioms CFT.VertW.f3
+#print axioms CFT.VertW.f4
 #print axioms CFT.VertW.wt_value
 #print axioms CFT.VertW.weight_from_modes
 #print axioms CFT.Vir.lin_finsum
