@@ -374,6 +374,7 @@ import CFT.Quantum.CapTestField
 import CFT.Quantum.CasimirAbel
 import CFT.Quantum.ClaimAssemblyXV5To9
 import CFT.Quantum.ClassicalOrbits
+import CFT.Quantum.ClosedIntertwiner
 import CFT.Quantum.ClosedUniverseSinglets
 import CFT.Quantum.CoherentCircle
 import CFT.Quantum.CoherentKernel
@@ -588,6 +589,7 @@ import CFT.Quantum.MonopoleDiracBase
 import CFT.Quantum.MonopoleDiracGauge
 import CFT.Quantum.MonopoleDiracOperator
 import CFT.Quantum.MonopoleModeAnalysis
+import CFT.Quantum.MonopoleProfile
 import CFT.Quantum.MonopoleZeroModeComplete
 import CFT.Quantum.MonopoleZeroModeHeadline
 import CFT.Quantum.MonopoleZeroModePoles
@@ -623,6 +625,7 @@ import CFT.Quantum.NeckWDWReducedPhase
 import CFT.Quantum.NeckWModeDimensionAssembly
 import CFT.Quantum.NeckZeroModeHeadline
 import CFT.Quantum.NiehYanCouplingIdentification
+import CFT.Quantum.NonclosableIntertwiner
 import CFT.Quantum.NonemptyVI8
 import CFT.Quantum.NonextremalThroatLength
 import CFT.Quantum.NullFocusing
@@ -7113,6 +7116,19 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NeckOrbit.on_orbit
 #print axioms CFT.NeckOrbit.vi6_orbits
 #print axioms CFT.NeckOrbit.vi6_orbits_nonempty
+#print axioms CFT.PhysInner.sumL_fst
+#print axioms CFT.PhysInner.sumL_snd
+#print axioms CFT.PhysInner.w2_ext
+#print axioms CFT.PhysInner.w2_nsq
+#print axioms CFT.PhysInner.w2_inner
+#print axioms CFT.PhysInner.w2_cont
+#print axioms CFT.PhysInner.w2_tendsto
+#print axioms CFT.PhysInner.restR_T
+#print axioms CFT.PhysInner.restR_V
+#print axioms CFT.PhysInner.graph_section
+#print axioms CFT.PhysInner.closable_core
+#print axioms CFT.PhysInner.closable_intertwiner
+#print axioms CFT.PhysInner.closed_intertwiner
 #print axioms CFT.Singlets.antisym_sym_contract
 #print axioms CFT.Singlets.unit_mul_isometry
 #print axioms CFT.Singlets.left_invariant
@@ -10192,6 +10208,34 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.MonopoleDirac.trig_independent
 #print axioms CFT.MonopoleDirac.mode_expansion
 #print axioms CFT.MonopoleDirac.strip_integrable
+#print axioms CFT.PsMonopole.coE_pos
+#print axioms CFT.PsMonopole.coE_radius
+#print axioms CFT.PsMonopole.serE_ball
+#print axioms CFT.PsMonopole.serE_hasSum
+#print axioms CFT.PsMonopole.serE_contDiff
+#print axioms CFT.PsMonopole.serE_zero
+#print axioms CFT.PsMonopole.serE_shift
+#print axioms CFT.PsMonopole.serE_ge
+#print axioms CFT.PsMonopole.sinh_eq
+#print axioms CFT.PsMonopole.T_ge
+#print axioms CFT.PsMonopole.T_pos
+#print axioms CFT.PsMonopole.T_sq_ne
+#print axioms CFT.PsMonopole.T_hasDerivAt
+#print axioms CFT.PsMonopole.T_deriv_contDiff
+#print axioms CFT.PsMonopole.psW_contDiff
+#print axioms CFT.PsMonopole.psh_contDiff
+#print axioms CFT.PsMonopole.sinh_ne
+#print axioms CFT.PsMonopole.psW_eq
+#print axioms CFT.PsMonopole.T_comp
+#print axioms CFT.PsMonopole.T_deriv_eq
+#print axioms CFT.PsMonopole.psh_eq
+#print axioms CFT.PsMonopole.ps_centre
+#print axioms CFT.PsMonopole.psW_deriv
+#print axioms CFT.PsMonopole.psh_deriv
+#print axioms CFT.PsMonopole.psh_hasDerivAt
+#print axioms CFT.PsMonopole.ps_bounds
+#print axioms CFT.PsMonopole.psW_tendsto
+#print axioms CFT.PsMonopole.psh_tendsto
 #print axioms CFT.MonopoleDirac.fin_two_cases
 #print axioms CFT.MonopoleDirac.sgn_zero
 #print axioms CFT.MonopoleDirac.sgn_one
@@ -10579,6 +10623,25 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NiehYanCoupling.factor_kappa_relation
 #print axioms CFT.NiehYanCoupling.selfdual_minimal_no_solution
 #print axioms CFT.NiehYanCoupling.selfdual_ny_not_real
+#print axioms CFT.PhysInner.D1_T
+#print axioms CFT.PhysInner.D1_V
+#print axioms CFT.PhysInner.em_an
+#print axioms CFT.PhysInner.D2_T
+#print axioms CFT.PhysInner.D2_V
+#print axioms CFT.PhysInner.D12
+#print axioms CFT.PhysInner.D1_ne
+#print axioms CFT.PhysInner.D2_ne
+#print axioms CFT.PhysInner.J12_dom
+#print axioms CFT.PhysInner.J12_eq
+#print axioms CFT.PhysInner.J12_split
+#print axioms CFT.PhysInner.J12_int
+#print axioms CFT.PhysInner.J12_noc
+#print axioms CFT.PhysInner.nonclosable_example
+#print axioms CFT.PhysInner.J1_closed
+#print axioms CFT.PhysInner.J1_int
+#print axioms CFT.PhysInner.J1_ne
+#print axioms CFT.PhysInner.closed_intertwiner_nonempty
+#print axioms CFT.PhysInner.closable_intertwiner_nonempty
 #print axioms CFT.NonemptyVI8.haar2
 #print axioms CFT.NonemptyVI8.O1_open
 #print axioms CFT.NonemptyVI8.O1_mem
