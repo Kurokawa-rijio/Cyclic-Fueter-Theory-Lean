@@ -16,6 +16,7 @@
 -/
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.MeasureTheory.Integral.FundThmCalculus
 import Mathlib.Topology.Order.IntermediateValue
@@ -48,7 +49,9 @@ theorem constr_of_linear {l : ℝ} {r r1 W Y : ℝ → ℝ} {W1 : ℝ} {x : ℝ}
     filter_upwards [hr, e1, e2] with y a b c
     have b' := b.ne
     have c' := (Real.sqrt_pos.mpr c).ne'
-    rw [a.deriv]; field_simp
+    rw [a.deriv, div_eq_iff (div_ne_zero (neg_ne_zero.mpr b') c')]
+    generalize √(Y y / r y) = s at *
+    field_simp
   have dF := hY.div hrx r0.ne'
   have dS := (dF.sqrt F0.ne').neg
   have S0 := Real.sqrt_pos.mpr F0
@@ -84,18 +87,21 @@ theorem linA_continuous (ha : Continuous fun q : ℝ × ℝ => a q.1 q.2) :
 
 theorem linY_continuous (ha : Continuous fun q : ℝ × ℝ => a q.1 q.2) (hb : Continuous fun q : ℝ × ℝ => b q.1 q.2) :
     Continuous fun q : ℝ × ℝ => linY a b t1 y1 q.1 q.2 := by
-  have hA := linA_continuous t1 ha
+  have hA := linA_continuous (a := a) t1 ha
   have g : Continuous fun q : ℝ × ℝ => Real.exp (-linA a t1 q.1 q.2) * b q.1 q.2 :=
     (Real.continuous_exp.comp hA.neg).mul hb
   have h : Continuous (Function.uncurry fun (q : ℝ × ℝ) (s : ℝ) => Real.exp (-linA a t1 q.1 s) * b q.1 s) :=
     g.comp ((continuous_fst.comp continuous_fst).prod_mk continuous_snd)
-  exact (Real.continuous_exp.comp hA).mul (continuous_const.add
-    (intervalIntegral.continuous_parametric_intervalIntegral_of_continuous h continuous_snd))
+  have hI : Continuous fun q : ℝ × ℝ => ∫ s in t1..q.2, Real.exp (-linA a t1 q.1 s) * b q.1 s :=
+    intervalIntegral.continuous_parametric_intervalIntegral_of_continuous
+      (f := fun (q : ℝ × ℝ) (s : ℝ) => Real.exp (-linA a t1 q.1 s) * b q.1 s) h continuous_snd
+  unfold linY
+  exact (Real.continuous_exp.comp hA).mul (continuous_const.add hI)
 
 theorem linY_start (p : ℝ) : linY a b t1 y1 p t1 = y1 := by simp [linY, linA]
 
 theorem linA_hasDeriv {p : ℝ} (ha : Continuous (a p)) (t : ℝ) : HasDerivAt (linA a t1 p) (a p t) t :=
-  intervalIntegral.integral_hasDerivAt_right (ha.intervalIntegrable _ _) ha.stronglyMeasurableAtFilter ha.continuousAt
+  intervalIntegral.integral_hasDerivAt_right (ha.intervalIntegrable _ _) (ha.stronglyMeasurableAtFilter _ _) ha.continuousAt
 
 theorem linY_hasDeriv {p : ℝ} (ha : Continuous (a p)) (hb : Continuous (b p)) (t : ℝ) :
     HasDerivAt (linY a b t1 y1 p) (a p t * linY a b t1 y1 p t + b p t) t := by
@@ -103,7 +109,7 @@ theorem linY_hasDeriv {p : ℝ} (ha : Continuous (a p)) (hb : Continuous (b p)) 
   have cA : Continuous (linA a t1 p) := continuous_iff_continuousAt.mpr fun t => (hA t).continuousAt
   have g : Continuous fun s => Real.exp (-linA a t1 p s) * b p s := (Real.continuous_exp.comp cA.neg).mul hb
   have hI : HasDerivAt (fun t => ∫ s in t1..t, Real.exp (-linA a t1 p s) * b p s) (Real.exp (-linA a t1 p t) * b p t) t :=
-    intervalIntegral.integral_hasDerivAt_right (g.intervalIntegrable _ _) g.stronglyMeasurableAtFilter g.continuousAt
+    intervalIntegral.integral_hasDerivAt_right (g.intervalIntegrable _ _) (g.stronglyMeasurableAtFilter _ _) g.continuousAt
   refine ((hA t).exp.mul (hI.const_add y1)).congr_deriv ?_
   have e : Real.exp (linA a t1 p t) * Real.exp (-linA a t1 p t) = 1 := by rw [← Real.exp_add, add_neg_cancel, Real.exp_zero]
   unfold linY
@@ -117,7 +123,9 @@ theorem linY_contDiff {p : ℝ} (ha : ContDiff ℝ (⊤ : ℕ∞) (a p)) (hb : C
   | zero => exact contDiff_zero.mpr (continuous_iff_continuousAt.mpr fun t => (h t).continuousAt)
   | succ n ih =>
     have e : deriv (linY a b t1 y1 p) = fun t => a p t * linY a b t1 y1 p t + b p t := funext fun t => (h t).deriv
-    refine contDiff_succ_iff_deriv.mpr ⟨fun t => (h t).differentiableAt, by simp, ?_⟩
+    rw [show ((n + 1 : ℕ) : WithTop ℕ∞) = (n : WithTop ℕ∞) + 1 by push_cast; rfl]
+    refine (contDiff_succ_iff_deriv (n := (n : WithTop ℕ∞))).mpr
+      ⟨fun t => (h t).differentiableAt, fun h => absurd h (WithTop.natCast_ne_top n), ?_⟩
     rw [e]
     exact ((contDiff_infty.mp ha n).mul ih).add (contDiff_infty.mp hb n)
 
@@ -126,7 +134,8 @@ theorem shoot (ha : Continuous fun q : ℝ × ℝ => a q.1 q.2) (hb : Continuous
     {p0 p1 t2 y2 : ℝ} (hp : p0 ≤ p1) (h0 : linY a b t1 y1 p0 t2 ≤ y2) (h1 : y2 ≤ linY a b t1 y1 p1 t2) :
     ∃ p ∈ Icc p0 p1, linY a b t1 y1 p t2 = y2 := by
   have c : Continuous fun p => linY a b t1 y1 p t2 :=
-    (linY_continuous t1 y1 ha hb).comp (continuous_id.prod_mk continuous_const)
+    (linY_continuous (a := a) (b := b) t1 y1 ha hb).comp
+      (g := fun q : ℝ × ℝ => linY a b t1 y1 q.1 q.2) (f := fun p : ℝ => (p, t2)) (continuous_id.prod_mk continuous_const)
   exact intermediate_value_Icc hp c.continuousOn ⟨h0, h1⟩
 
 end CFT.SmoothJunction
