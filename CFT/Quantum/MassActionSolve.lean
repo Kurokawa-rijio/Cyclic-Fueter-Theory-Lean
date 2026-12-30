@@ -122,7 +122,7 @@ theorem classical_iff {l W x0 x1 : ℝ} {z : Fld} (hz : ∀ k, C3 (z k)) (hW : z
       have f : (z 4 x - gR (μ c) q z x) * (z 3 x / z 1 x) = 0 := by
         unfold gravHamiltonianJet at k k'
         unfold gR
-        linear_combination k - k'
+        linear_combination k + k'
       have := (mul_eq_zero.1 f).resolve_right (div_ne_zero h3.ne' h1.ne')
       linarith
   · rintro ⟨m, hm⟩ x hx
@@ -185,9 +185,11 @@ theorem quantum_rigid {m q h x0 x1 : ℝ} (h01 : x0 ≤ x1) {Ψ : Fld → ℂ} (
     intro e0 he
     have D := hD e0 he
     have s0 : HasDerivAt (fun e : ℝ => e - e0) 1 e0 := (hasDerivAt_id e0).sub_const e0
-    have a1 : HasDerivAt (fun e : ℝ => Ψ (fun k x => c e0 k x + e * δ k x)) _ (e0 - e0) := by
+    have a1 : HasDerivAt (fun e : ℝ => Ψ (fun k x => c e0 k x + e * δ k x))
+        (Complex.I / h * ((∫ x in x0..x1, ∑ k, gS m q (c e0) k x * δ k x : ℝ) : ℂ) * Ψ (c e0)) (e0 - e0) := by
       rw [sub_self]; exact H _ D δ hδ
-    have a2 : HasDerivAt (fun e : ℝ => Sm m q x0 x1 (fun k x => c e0 k x + e * δ k x)) _ (e0 - e0) := by
+    have a2 : HasDerivAt (fun e : ℝ => Sm m q x0 x1 (fun k x => c e0 k x + e * δ k x))
+        (∫ x in x0..x1, ∑ k, gS m q (c e0) k x * δ k x) (e0 - e0) := by
       rw [sub_self]; exact (sm_grad h01 D).var δ hδ
     have b1 := a1.scomp e0 s0
     have b2 := a2.scomp e0 s0
