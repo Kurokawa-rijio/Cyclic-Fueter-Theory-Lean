@@ -275,23 +275,24 @@ theorem einstein_all (hr : 0 < r) {θ : ℝ} (hs : sin θ ≠ 0) (i j : Fin 4) :
     einG (lap m σ) (rad m) (fun y => y) r (sin θ) (cos θ) i j
       = 2 * al * stress (lap m σ r) (rad m r) r (W r) (W1 r) (h r) (h1 r) (sin θ) (cos θ) i j := by
   have hr' := hr.ne'
-  have hnp := H.Npos r hr
+  have hnp : 0 < nn m r := H.Npos r hr
   have hqp : 0 < √(nn m r) := sqrt_pos.mpr hnp
   have hq := hqp.ne'
   have hs0 := (H.σpos r hr).ne'
   have hL : lap m σ r ≠ 0 := mul_ne_zero hq hs0
   have hA : rad m r ≠ 0 := inv_ne_zero hq
   have e1 : deriv (lap m σ) r = lap1 al W W1 h h1 m σ r := (d_lap H hr).deriv
-  have e2 : deriv (deriv (lap m σ)) r = _ := by
-    have hev : deriv (lap m σ) =ᶠ[𝓝 r] lap1 al W W1 h h1 m σ := by
-      filter_upwards [Ioi_mem_nhds hr] with t ht using (d_lap H ht).deriv
-    exact hev.deriv_eq.trans (d_lap1 H hr).deriv
-  have e3 : deriv (rad m) r = _ := (d_rad H hr).deriv
+  have hev : deriv (lap m σ) =ᶠ[𝓝 r] lap1 al W W1 h h1 m σ := by
+    filter_upwards [Ioi_mem_nhds hr] with t ht using (d_lap H ht).deriv
+  have e2 := hev.deriv_eq.trans (d_lap1 H hr).deriv
+  have e3 := (d_rad H hr).deriv
   have e4 : deriv (fun y : ℝ => y) = fun _ => 1 := by funext y; exact (hasDerivAt_id' y).deriv
   have e5 : deriv (fun _ : ℝ => (1 : ℝ)) r = 0 := deriv_const r 1
   rw [stress_eq _ _ _ _ _ _ _ _ _ hL hA hr' hs]
   unfold einG
-  rw [e4, e5, einsteinOf_sphJet (hN := hL) (hA := hA) (hR := hr') (hs := hs),
+  rw [e4]
+  beta_reduce
+  rw [e5, einsteinOf_sphJet (hN := hL) (hA := hA) (hR := hr') (hs := hs),
     einSph_static, e2, e1, e3]
   have hq2 : √(nn m r) ^ 2 = nn m r := sq_sqrt hnp.le
   have hn0 : nn m r ≠ 0 := hnp.ne'
