@@ -76,7 +76,6 @@ theorem yp_rec (m : ℕ) (x : ℝ) :
   have h2 : (m : ℝ) + 2 ≠ 0 := by positivity
   rw [yp]
   field_simp
-  ring
 
 theorem yp_cont : ∀ m, Continuous (yp m)
   | 0 => by unfold yp; exact continuous_const
@@ -206,8 +205,7 @@ theorem orth_pow {g : ℝ → ℝ} (hg : Continuous g) (h : ∀ m, 1 ≤ m → �
           = ((m : ℝ) + 1) / (2 * ((m : ℝ) + 2)) * (g χ * (sin χ ^ 2 * (cos χ ^ i * yp (m + 2) (cos χ))))
             + ((m : ℝ) + 3) / (2 * ((m : ℝ) + 2)) * (g χ * (sin χ ^ 2 * (cos χ ^ i * yp m (cos χ)))) := fun χ => by
         have := yp_rec m (cos χ)
-        rw [pow_succ, show cos χ ^ i * cos χ * yp (m + 1) (cos χ) = cos χ ^ i * (cos χ * yp (m + 1) (cos χ)) by ring, this]
-        ring
+        linear_combination (g χ * sin χ ^ 2 * cos χ ^ i) * this
       simp_rw [e]
       rw [intervalIntegral.integral_add ((int_c hg (cn i (m + 2))).const_mul _) ((int_c hg (cn i m)).const_mul _),
         intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul, ih, ih]
@@ -318,6 +316,7 @@ theorem gauss_state {N : ℕ} {hb : ℝ} (hh : 0 < hb) (m : Fin N → ℕ) (hm :
     beta_reduce
     rw [Function.update_eq_self]
     field_simp
+    ring
   · rw [Finset.mul_sum, Finset.sum_mul]
     refine Finset.sum_congr rfl fun i _ => ?_
     have d2 : HasDerivAt (fun s => -(ω i * s / hb) * G hb ω (Function.update q i s))

@@ -77,7 +77,7 @@ theorem S_deriv {a : ℕ → ℂ} (h : PG a) {w : ℝ} (hw : |w| < 1) : HasDeriv
     refine Summable.of_nonneg_of_le (fun n => by positivity) (fun n => ?_) ((geo (p + 1) hR0 hR1).mul_left C)
     have h1 := h' (n + 1)
     push_cast at h1 ⊢
-    rw [Nat.add_sub_cancel]
+    try rw [Nat.add_sub_cancel]
     calc ‖a (n + 1)‖ * (((n : ℝ) + 1) * R ^ n) ≤ C * ((n : ℝ) + 1 + 1) ^ p * (((n : ℝ) + 2) * R ^ n) :=
           mul_le_mul h1 (mul_le_mul_of_nonneg_right (by linarith) (by positivity)) (by positivity) (by positivity)
       _ = _ := by rw [show (n : ℝ) + 1 + 1 = n + 2 by ring]; ring
@@ -155,7 +155,8 @@ theorem ratio {κ : ℂ} (hκ : 0 ≤ κ.re) (n : ℕ) : ‖((n : ℂ) ^ 2 + n +
   have e : ((n : ℂ) ^ 2 + n + 1) = (((n : ℝ) ^ 2 + n + 1 : ℝ) : ℂ) := by push_cast; rfl
   rw [norm_div, norm_mul, nn, e, Complex.norm_real, Real.norm_of_nonneg (by positivity)]
   have h1 := ge_re hκ n
-  rw [div_le_one (by positivity)]
+  have h2 : 0 < ‖(n : ℂ) + 1 + κ‖ := lt_of_lt_of_le (by positivity) h1
+  rw [div_le_one (mul_pos (by positivity) h2)]
   calc (n : ℝ) ^ 2 + n + 1 ≤ ((n : ℝ) + 1) * (n + 1) := by nlinarith
     _ ≤ _ := mul_le_mul_of_nonneg_left h1 (by positivity)
 
@@ -352,8 +353,8 @@ theorem A_lim {κ : ℂ} (hκ : 0 ≤ κ.re) : Tendsto (fun n : ℕ => A (κ + n
   exact (A_near (re_n hκ n)).trans (one_div_le_one_div_of_le (by exact_mod_cast hn) (norm_big hκ n))
 
 theorem inv_n : Tendsto (fun n : ℕ => ((n : ℂ))⁻¹) atTop (𝓝 0) := by
-  have := (Complex.continuous_ofReal.tendsto 0).comp (tendsto_inv_atTop_nhds_zero_nat (𝕜 := ℝ))
-  simpa [Function.comp_def] using this
+  have := (Complex.continuous_ofReal.tendsto 0).comp tendsto_one_div_atTop_nhds_zero_nat
+  simpa [Function.comp_def, one_div] using this
 
 /-- D(κ+n+1)/n → 1 -/
 theorem AB_lim {κ : ℂ} (hκ : 0 ≤ κ.re) :
@@ -378,7 +379,7 @@ theorem mu_sq : mu ^ 2 = 3 / 4 := by
   unfold mu; rw [div_pow, Real.sq_sqrt (by norm_num)]; norm_num
 
 theorem qk_fac (κ : ℂ) (j : ℕ) : qk (κ + j) = (κ + 1 / 2 + mu * Complex.I + j) * (κ + 1 / 2 - mu * Complex.I + j) := by
-  have h : (mu : ℂ) ^ 2 = 3 / 4 := by exact_mod_cast congrArg (fun x : ℝ => (x : ℂ)) mu_sq
+  have h : (mu : ℂ) ^ 2 = 3 / 4 := by rw [← Complex.ofReal_pow, mu_sq]; norm_num
   unfold qk
   linear_combination (-1 : ℂ) * h + (mu : ℂ) ^ 2 * Complex.I_sq
 
@@ -387,7 +388,9 @@ theorem fin_alg {P1 P2 P3 c1 c2 c3 ff n : ℂ} (h1 : P1 ≠ 0) (h2 : P2 ≠ 0) (
     P1 * P2 / P3 ^ 2 * d = (c3 * ff / P3) ^ 2 / ((c1 * ff / P1) * (c2 * ff / P2)) * (d / n) := by
   have e3 : (c3 * ff / P3) ^ 2 = n * (c1 * c2) * ff ^ 2 / P3 ^ 2 := by rw [← cp]; ring
   rw [e3]
-  field_simp
+  have e4 : n * (c1 * c2) * ff ^ 2 / P3 ^ 2 / ((c1 * ff / P1) * (c2 * ff / P2)) * (d / n)
+      = (n * n⁻¹) * (c1 * c1⁻¹) * (c2 * c2⁻¹) * (ff * ff⁻¹) ^ 2 * (P1 * P2 / P3 ^ 2 * d) := by ring
+  rw [e4, mul_inv_cancel₀ h7, mul_inv_cancel₀ h4, mul_inv_cancel₀ h5, mul_inv_cancel₀ h6]
   ring
 
 /-- XV.13 の部品（C1）：首の真ん中での値と微分の積の厳密な式 -/

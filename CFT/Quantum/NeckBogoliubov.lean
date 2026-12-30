@@ -17,7 +17,7 @@ import Mathlib.Analysis.Calculus.Deriv.Star
 
 set_option maxHeartbeats 1000000
 
-namespace CFT.NeckB
+namespace CFT.NeckB -- 再
 
 open Filter Topology CFT.NeckS
 
