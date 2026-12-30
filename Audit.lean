@@ -12378,6 +12378,12 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PSplit.Ex_cont
 #print axioms CFT.PSplit.Nz_cont
 #print axioms CFT.PSplit.Kz_cont
+#print axioms CFT.PSplit.Kz_z
+#print axioms CFT.PSplit.Kz_s
+#print axioms CFT.PSplit.Nz_z
+#print axioms CFT.PSplit.Nz_zs
+#print axioms CFT.PSplit.ev1
+#print axioms CFT.PSplit.ne_reg
 #print axioms CFT.PSplit.split_limit
 #print axioms CFT.PSplit.half_le
 #print axioms CFT.PSplit.chord

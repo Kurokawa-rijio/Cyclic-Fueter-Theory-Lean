@@ -17,6 +17,7 @@ import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
 set_option maxHeartbeats 1000000
@@ -166,7 +167,7 @@ theorem split_reg (c c' : Fin 3 → ℂ) {ζ : ℝ} (h0 : 0 ≤ ζ) (h1 : ζ < 1
 theorem Kz_symm (γ : ℂ) (ζ θ θ' : ℝ) : Kz γ ζ θ' θ = Kz γ ζ θ θ' := by
   unfold Kz
   have : ‖1 - ((ζ ^ 2 : ℝ) : ℂ) * ee θ' θ‖ = ‖1 - ((ζ ^ 2 : ℝ) : ℂ) * ee θ θ'‖ := by
-    rw [← Complex.norm_conj (1 - ((ζ ^ 2 : ℝ) : ℂ) * ee θ θ'), map_sub, map_one, map_mul, Complex.conj_ofReal, ← ph_f, ← ph_t, mul_comm (ph false θ')]
+    rw [← RCLike.norm_conj (1 - ((ζ ^ 2 : ℝ) : ℂ) * ee θ θ'), map_sub, map_one, map_mul, Complex.conj_ofReal, ← ph_f, ← ph_t, mul_comm (ph false θ')]
   rw [this]
 
 theorem Nz_symm (c c' : Fin 3 → ℂ) (M : ℕ) (F : St → ℂ) (x : Xs) (p : Fin 3 → ℂ) (ζ θ θ' : ℝ) :
@@ -210,21 +211,50 @@ theorem Kz_cont (γ : ℂ) {ζ θ θ' : ℝ} (h : 1 - ((ζ ^ 2 : ℝ) : ℂ) * e
   exact Complex.continuous_exp.continuousAt.comp (continuousAt_const.mul
     (Complex.continuous_ofReal.continuousAt.comp (ce.continuousAt.log (norm_ne_zero_iff.mpr h))))
 
+theorem Kz_z (γ : ℂ) (z θ θ' : ℝ) (h : 1 - ((z ^ 2 : ℝ) : ℂ) * ee θ θ' ≠ 0) :
+    Tendsto (fun ζ => Kz γ ζ θ θ') (𝓝 z) (𝓝 (Kz γ z θ θ')) := by
+  have h1 : ContinuousAt (fun ζ : ℝ => (ζ, θ)) z := by fun_prop
+  exact ContinuousAt.comp (f := fun ζ : ℝ => (ζ, θ)) (g := fun q : ℝ × ℝ => Kz γ q.1 q.2 θ') (x := z) (Kz_cont γ h) h1
+
+theorem Kz_s (γ : ℂ) (z θ' : ℝ) (h : ∀ θ, 1 - ((z ^ 2 : ℝ) : ℂ) * ee θ θ' ≠ 0) : Continuous fun s : ℝ => Kz γ z (θ' + s) θ' := by
+  refine continuous_iff_continuousAt.mpr fun s => ?_
+  have h1 : ContinuousAt (fun s : ℝ => (z, θ' + s)) s := by fun_prop
+  exact ContinuousAt.comp (f := fun s : ℝ => (z, θ' + s)) (g := fun q : ℝ × ℝ => Kz γ q.1 q.2 θ') (x := s) (Kz_cont γ (h (θ' + s))) h1
+
+theorem Nz_z (c c' : Fin 3 → ℂ) (M : ℕ) {F : St → ℂ} (hF : Continuous F) (x : Xs) (p : Fin 3 → ℂ) (z θ θ' : ℝ) :
+    Tendsto (fun ζ => Nz c c' M F x p ζ θ θ') (𝓝 z) (𝓝 (Nz c c' M F x p z θ θ')) := by
+  have h1 : Continuous fun ζ : ℝ => (ζ, θ, θ') := by fun_prop
+  exact (Continuous.comp (f := fun ζ : ℝ => (ζ, θ, θ')) (g := fun q : ℝ × ℝ × ℝ => Nz c c' M F x p q.1 q.2.1 q.2.2)
+    (Nz_cont c c' M hF x p) h1).tendsto z
+
+theorem Nz_zs (c c' : Fin 3 → ℂ) (M : ℕ) {F : St → ℂ} (hF : Continuous F) (x : Xs) (p : Fin 3 → ℂ) (θ' : ℝ) :
+    Continuous fun q : ℝ × ℝ => Nz c c' M F x p q.1 (θ' + q.2) θ' := by
+  have h1 : Continuous fun q : ℝ × ℝ => (q.1, θ' + q.2, θ') := by fun_prop
+  exact Continuous.comp (f := fun q : ℝ × ℝ => (q.1, θ' + q.2, θ')) (g := fun q : ℝ × ℝ × ℝ => Nz c c' M F x p q.1 q.2.1 q.2.2)
+    (Nz_cont c c' M hF x p) h1
+
+attribute [local irreducible] Kz Nz
+
+theorem ev1 : ∀ᶠ ζ : ℝ in 𝓝[<] 1, 0 ≤ ζ ∧ ζ < 1 := by
+  filter_upwards [Ioo_mem_nhdsLT_of_mem (show (1 : ℝ) ∈ Set.Ioc 0 1 from ⟨one_pos, le_rfl⟩)] with ζ h
+  exact ⟨h.1.le, h.2⟩
+
+theorem ne_reg {ζ : ℝ} (h0 : 0 ≤ ζ) (h1 : ζ < 1) (θ θ' : ℝ) : 1 - ((ζ ^ 2 : ℝ) : ℂ) * ee θ θ' ≠ 0 := fun h => by
+  have h2 : ‖((ζ ^ 2 : ℝ) : ℂ) * ee θ θ'‖ = 1 := by rw [← sub_eq_zero.mp h, norm_one]
+  rw [norm_mul, ee_norm, mul_one, Complex.norm_real, Real.norm_of_nonneg (by positivity)] at h2
+  nlinarith
+
 /-- 離れた 2 点では、電荷によらず、減衰をはずした極限があり、二つの順序で一致する -/
 theorem split_limit (c c' : Fin 3 → ℂ) {θ θ' : ℝ} (hne : ee θ θ' ≠ 1) {F : St → ℂ} (hF : Continuous F) {M : ℕ} {x : Xs}
     (hx : Fs M x) (p : Fin 3 → ℂ) :
     Tendsto (fun ζ => Uz c ζ θ (Uz c' ζ θ' F) (x, p)) (𝓝[<] 1) (𝓝 (Kz (gam c c') 1 θ θ' * Nz c c' M F x p 1 θ θ')) ∧
     Tendsto (fun ζ => Uz c' ζ θ' (Uz c ζ θ F) (x, p)) (𝓝[<] 1) (𝓝 (Kz (gam c c') 1 θ θ' * Nz c c' M F x p 1 θ θ')) := by
-  have ev : ∀ᶠ ζ : ℝ in 𝓝[<] 1, 0 ≤ ζ ∧ ζ < 1 := by
-    filter_upwards [Ioo_mem_nhdsLT_of_mem (show (1 : ℝ) ∈ Set.Ioc 0 1 from ⟨one_pos, le_rfl⟩)] with ζ h
-    exact ⟨h.1.le, h.2⟩
+  have ev := ev1
   have hk : 1 - (((1 : ℝ) ^ 2 : ℝ) : ℂ) * ee θ θ' ≠ 0 := by
     rw [one_pow, Complex.ofReal_one, one_mul]
     exact sub_ne_zero.mpr (Ne.symm hne)
-  have k : Tendsto (fun ζ => Kz (gam c c') ζ θ θ') (𝓝 1) (𝓝 (Kz (gam c c') 1 θ θ')) :=
-    (Kz_cont (gam c c') hk).tendsto.comp ((continuous_id.prod_mk continuous_const).tendsto (1 : ℝ))
-  have n : Tendsto (fun ζ => Nz c c' M F x p ζ θ θ') (𝓝 1) (𝓝 (Nz c c' M F x p 1 θ θ')) :=
-    ((Nz_cont c c' M hF x p).comp (continuous_id.prod_mk continuous_const)).tendsto (1 : ℝ)
+  have k := Kz_z (gam c c') 1 θ θ' hk
+  have n := Nz_z c c' M hF x p 1 θ θ'
   have m := (k.mul n).mono_left (nhdsWithin_le_nhds (s := Set.Iio 1))
   refine ⟨m.congr' (ev.mono fun ζ h => (split_reg c c' h.1 h.2 θ θ' F hx p).symm), m.congr' (ev.mono fun ζ h => ?_)⟩
   rw [← reg_commute c c' h.1 h.2 θ θ' F hx p, split_reg c c' h.1 h.2 θ θ' F hx p]
@@ -311,7 +341,7 @@ theorem Kz_bound (γ : ℂ) {ζ : ℝ} (h0 : 0 ≤ ζ) (h1 : ζ ≤ 1) (θ' : �
   unfold bd
   rcases le_total 0 (2 * γ.re) with hr | hr
   · have : n ^ (2 * γ.re) ≤ Real.exp (|2 * γ.re| * Real.log 2) := by
-      rw [abs_of_nonneg hr, mul_comm, ← Real.rpow_def_of_pos two_pos]
+      rw [abs_of_nonneg hr, mul_comm (2 * γ.re) (Real.log 2), ← Real.rpow_def_of_pos two_pos]
       exact Real.rpow_le_rpow np.le l2 hr
     linarith
   · have a : n ^ (2 * γ.re) ≤ (1 / Real.pi) ^ (2 * γ.re) * (s ^ (2 * γ.re) + (2 * Real.pi - s) ^ (2 * γ.re)) := by
@@ -337,29 +367,23 @@ theorem smeared_limit (c c' : Fin 3 → ℂ) (hγ : -(1 / 2) < (gam c c').re) {�
     ∃ L : ℂ, Tendsto (fun ζ => ∫ s in (0 : ℝ)..(2 * Real.pi), φ (θ' + s) * Uz c ζ (θ' + s) (Uz c' ζ θ' F) (x, p)) (𝓝[<] 1) (𝓝 L) ∧
       Tendsto (fun ζ => ∫ s in (0 : ℝ)..(2 * Real.pi), φ (θ' + s) * Uz c' ζ θ' (Uz c ζ (θ' + s) F) (x, p)) (𝓝[<] 1) (𝓝 L) := by
   have tp : (0 : ℝ) ≤ 2 * Real.pi := by positivity
-  have ev : ∀ᶠ ζ : ℝ in 𝓝[<] 1, 0 ≤ ζ ∧ ζ < 1 := by
-    filter_upwards [Ioo_mem_nhdsLT_of_mem (show (1 : ℝ) ∈ Set.Ioc 0 1 from ⟨one_pos, le_rfl⟩)] with ζ h
-    exact ⟨h.1.le, h.2⟩
-  have cN := Nz_cont c c' M hF x p
+  have ev := ev1
+  have cN := Nz_zs c c' M hF x p θ'
   -- N はコンパクトな範囲で有界
   obtain ⟨C, hC⟩ := (isCompact_Icc.prod (isCompact_Icc (a := (0 : ℝ)) (b := 2 * Real.pi)) (s := Set.Icc (0 : ℝ) 1)).exists_bound_of_continuousOn
     (f := fun q : ℝ × ℝ => φ (θ' + q.2) * Nz c c' M F x p q.1 (θ' + q.2) θ')
     ((hφ.comp (by fun_prop : Continuous fun q : ℝ × ℝ => θ' + q.2)).mul
-      (cN.comp (by fun_prop : Continuous fun q : ℝ × ℝ => (q.1, θ' + q.2, θ')))).continuousOn
-  have ne : ∀ {ζ : ℝ}, 0 ≤ ζ → ζ < 1 → ∀ θ, 1 - ((ζ ^ 2 : ℝ) : ℂ) * ee θ θ' ≠ 0 := fun {ζ} h0 h1 θ h => by
-    have h2 : ‖((ζ ^ 2 : ℝ) : ℂ) * ee θ θ'‖ = 1 := by rw [← sub_eq_zero.mp h, norm_one]
-    rw [norm_mul, ee_norm, mul_one, Complex.norm_real, Real.norm_of_nonneg (by positivity)] at h2
-    nlinarith
+      cN).continuousOn
   have lim : Tendsto (fun ζ => ∫ s in (0 : ℝ)..(2 * Real.pi), φ (θ' + s) * (Kz (gam c c') ζ (θ' + s) θ' * Nz c c' M F x p ζ (θ' + s) θ'))
       (𝓝[<] 1) (𝓝 (∫ s in (0 : ℝ)..(2 * Real.pi), φ (θ' + s) * (Kz (gam c c') 1 (θ' + s) θ' * Nz c c' M F x p 1 (θ' + s) θ'))) := by
     refine intervalIntegral.tendsto_integral_filter_of_dominated_convergence (fun s => bd (2 * (gam c c').re) s * C) ?_ ?_
       ((bd_int (by linarith)).mul_const C) ?_
     · filter_upwards [ev] with ζ h
       refine Continuous.aestronglyMeasurable ?_
-      have k : Continuous fun s : ℝ => Kz (gam c c') ζ (θ' + s) θ' := continuous_iff_continuousAt.mpr fun s =>
-        (Kz_cont (gam c c') (ne h.1 h.2 (θ' + s))).comp (f := fun s : ℝ => (ζ, θ' + s)) (by fun_prop)
-      exact (hφ.comp (by fun_prop : Continuous fun s : ℝ => θ' + s)).mul
-        (k.mul (cN.comp (by fun_prop : Continuous fun s : ℝ => (ζ, θ' + s, θ'))))
+      have k := Kz_s (gam c c') ζ θ' fun θ => ne_reg h.1 h.2 θ θ'
+      have n : Continuous fun s : ℝ => Nz c c' M F x p ζ (θ' + s) θ' :=
+        Continuous.comp (f := fun s : ℝ => (ζ, s)) (g := fun q : ℝ × ℝ => Nz c c' M F x p q.1 (θ' + q.2) θ') cN (by fun_prop)
+      exact (hφ.comp (by fun_prop : Continuous fun s : ℝ => θ' + s)).mul (k.mul n)
     · filter_upwards [ev] with ζ h
       have h2p : ∀ᵐ s : ℝ, s ≠ 2 * Real.pi := by simp [MeasureTheory.ae_iff, MeasureTheory.measure_singleton]
       filter_upwards [h2p] with s hs2 hs
@@ -377,10 +401,8 @@ theorem smeared_limit (c c' : Fin 3 → ℂ) (hγ : -(1 / 2) < (gam c c').re) {�
         rw [one_pow, Complex.ofReal_one, one_mul, ← norm_ne_zero_iff, chord s θ' hs']
         have : 0 < Real.sin (s / 2) := Real.sin_pos_of_pos_of_lt_pi (by linarith [hs'.1]) (by linarith [hs'.2])
         positivity
-      have k : Tendsto (fun ζ => Kz (gam c c') ζ (θ' + s) θ') (𝓝 1) (𝓝 (Kz (gam c c') 1 (θ' + s) θ')) :=
-        (Kz_cont (gam c c') hk).tendsto.comp ((continuous_id.prod_mk continuous_const).tendsto (1 : ℝ))
-      have n : Tendsto (fun ζ => Nz c c' M F x p ζ (θ' + s) θ') (𝓝 1) (𝓝 (Nz c c' M F x p 1 (θ' + s) θ')) :=
-        (cN.comp (continuous_id.prod_mk continuous_const)).tendsto (1 : ℝ)
+      have k := Kz_z (gam c c') 1 (θ' + s) θ' hk
+      have n := Nz_z c c' M hF x p 1 (θ' + s) θ'
       exact ((k.mul n).const_mul _).mono_left nhdsWithin_le_nhds
   refine ⟨_, lim.congr' (ev.mono fun ζ h => ?_), lim.congr' (ev.mono fun ζ h => ?_)⟩
   · exact intervalIntegral.integral_congr fun s _ => by
