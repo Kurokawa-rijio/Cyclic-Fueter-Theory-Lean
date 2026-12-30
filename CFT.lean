@@ -44,6 +44,7 @@ import CFT.Cartan.TorsionRows0To2
 import CFT.Cartan.TorsionRows4To5
 import CFT.Cartan.TorsionRows7To8
 import CFT.Cartan.TorsionRows9To11
+import CFT.Foundations.AbsContFtc
 import CFT.Foundations.AnalysisUpgradeApplications
 import CFT.Foundations.AnalysisUpgradeCommon
 import CFT.Foundations.BerryWignerConnections
@@ -403,6 +404,7 @@ import CFT.Quantum.CylinderDiracReduction
 import CFT.Quantum.CylinderNoStatic
 import CFT.Quantum.DecayClass
 import CFT.Quantum.DilationCore
+import CFT.Quantum.DilationDomain
 import CFT.Quantum.DiracDecisionConsequences
 import CFT.Quantum.DiracEigenvalueIdentification
 import CFT.Quantum.DiracEndpointAsymptotics
@@ -524,6 +526,7 @@ import CFT.Quantum.HiggsReduction
 import CFT.Quantum.HjWkbSigmaExistence
 import CFT.Quantum.HomogeneousWave
 import CFT.Quantum.HopfDegree
+import CFT.Quantum.HopfDegreeAlgebra
 import CFT.Quantum.HopfLift
 import CFT.Quantum.HopfSquareNull
 import CFT.Quantum.IdempotentRankTrace
@@ -667,6 +670,7 @@ import CFT.Quantum.PhysicalInnerProductIntegral
 import CFT.Quantum.PhysicalInnerProductStates
 import CFT.Quantum.PhysicalInnerProductUniquenessAssembly
 import CFT.Quantum.PhysicalStateUnique
+import CFT.Quantum.PiTwoSphere
 import CFT.Quantum.Q1CanonicalCommutator
 import CFT.Quantum.Q2SchrodingerLimit
 import CFT.Quantum.Q3AprimaAssembly

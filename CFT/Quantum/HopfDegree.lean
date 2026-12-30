@@ -8,10 +8,14 @@
   (合うことの証明は後の段)。
 
   定理:
-    * exists_angle:長さ 1 の複素数値の連続な族の偏角を、連続に選べる
+    * exists_angle:G(0, x) = 1 から始まる長さ 1 の複素数値の族(X はコンパクト)の偏角を、θ(0, x) = 0 となるように
+      連続に選べる
     * exists_deg:IsSq g なら、Deg g k となる整数 k がある
     * deg_homotopy:g₀ と g₁ が IsSq のまま連続につながるなら、次数は等しい
     * deg_unique:次数は一つに決まる(Q と θ の選び方によらない)
+
+  Deg は IsSq をみたす g に使う。0 でない次数の例と、次数 0 なら定数に変形できることは
+  HopfDegreeAlgebra.lean、次数が等しければ変形でつながることは PiTwoSphere.lean で示す。
 -/
 import CFT.Quantum.HopfSquareNull
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
@@ -126,7 +130,7 @@ theorem exists_angle {G : ℝ → X → ℂ}
       | succ k ih => rw [angN, ih, mul_zero, mul_zero, h0, div_one, Complex.arg_one, add_zero]
     exact h n
 
-/-- 2π の整数倍だけをとる連続関数は一定 -/
+/-- 2π の整数倍だけをとる連続関数は、両端の値が等しい -/
 theorem int_valued_const {f : ℝ → ℝ} (hf : ContinuousOn f (Icc 0 1))
     (h : ∀ t ∈ Icc (0 : ℝ) 1, ∃ n : ℤ, f t = 2 * Real.pi * n) : f 1 = f 0 := by
   obtain ⟨n0, h0⟩ := h 0 ⟨le_rfl, zero_le_one⟩

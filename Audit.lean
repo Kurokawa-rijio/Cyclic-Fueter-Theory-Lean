@@ -46,6 +46,7 @@ import CFT.Cartan.TorsionRows0To2
 import CFT.Cartan.TorsionRows4To5
 import CFT.Cartan.TorsionRows7To8
 import CFT.Cartan.TorsionRows9To11
+import CFT.Foundations.AbsContFtc
 import CFT.Foundations.AnalysisUpgradeApplications
 import CFT.Foundations.AnalysisUpgradeCommon
 import CFT.Foundations.Basic
@@ -406,6 +407,7 @@ import CFT.Quantum.CylinderDiracReduction
 import CFT.Quantum.CylinderNoStatic
 import CFT.Quantum.DecayClass
 import CFT.Quantum.DilationCore
+import CFT.Quantum.DilationDomain
 import CFT.Quantum.DiracDecisionConsequences
 import CFT.Quantum.DiracEigenvalueIdentification
 import CFT.Quantum.DiracEndpointAsymptotics
@@ -527,6 +529,7 @@ import CFT.Quantum.HiggsReduction
 import CFT.Quantum.HjWkbSigmaExistence
 import CFT.Quantum.HomogeneousWave
 import CFT.Quantum.HopfDegree
+import CFT.Quantum.HopfDegreeAlgebra
 import CFT.Quantum.HopfLift
 import CFT.Quantum.HopfSquareNull
 import CFT.Quantum.IdempotentRankTrace
@@ -670,6 +673,7 @@ import CFT.Quantum.PhysicalInnerProductIntegral
 import CFT.Quantum.PhysicalInnerProductStates
 import CFT.Quantum.PhysicalInnerProductUniquenessAssembly
 import CFT.Quantum.PhysicalStateUnique
+import CFT.Quantum.PiTwoSphere
 import CFT.Quantum.Q1CanonicalCommutator
 import CFT.Quantum.Q2SchrodingerLimit
 import CFT.Quantum.Q3AprimaAssembly
@@ -1970,6 +1974,15 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Cartan.C2.row9
 #print axioms CFT.Cartan.C2.row10
 #print axioms CFT.Cartan.C2.row11
+#print axioms CFT.AbsCont.ac_comb
+#print axioms CFT.AbsCont.ac_id
+#print axioms CFT.AbsCont.ac_cont
+#print axioms CFT.AbsCont.ac_mul
+#print axioms CFT.AbsCont.ac_int
+#print axioms CFT.AbsCont.ac_diff
+#print axioms CFT.AbsCont.prim_deriv
+#print axioms CFT.AbsCont.ac_const
+#print axioms CFT.AbsCont.ac_ftc
 #print axioms CFT.AnalysisUpgradeApp.coordCLM_apply
 #print axioms CFT.AnalysisUpgradeApp.truncOp_apply
 #print axioms CFT.AnalysisUpgradeApp.truncOp_apply_coord
@@ -7481,6 +7494,15 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PhysInner.dhat_domain
 #print axioms CFT.PhysInner.vi6_dhat_core
 #print axioms CFT.PhysInner.vi6_dhat_core_nonempty
+#print axioms CFT.PhysInner.ae_Ioi_of_local
+#print axioms CFT.PhysInner.wpsi_deriv
+#print axioms CFT.PhysInner.wK_incr
+#print axioms CFT.PhysInner.wK_ac
+#print axioms CFT.PhysInner.ac_of_w
+#print axioms CFT.PhysInner.phi_int
+#print axioms CFT.PhysInner.intForm_iff
+#print axioms CFT.PhysInner.vi6_dhat_domain
+#print axioms CFT.PhysInner.vi6_dhat_domain_nonempty
 #print axioms CFT.DiracDecisionConsequences.chiral_angle_unique_mod_pi
 #print axioms CFT.DiracDecisionConsequences.thetaPhase_ne_zero_all_chiral
 #print axioms CFT.DiracDecisionConsequences.thetaPhase_periodic
@@ -9519,6 +9541,20 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.HopfDeg.exists_deg
 #print axioms CFT.HopfDeg.deg_homotopy
 #print axioms CFT.HopfDeg.deg_unique
+#print axioms CFT.HopfDeg.em_int
+#print axioms CFT.HopfDeg.continuous_cat
+#print axioms CFT.HopfDeg.deg_cat
+#print axioms CFT.HopfDeg.conj_sphere
+#print axioms CFT.HopfDeg.ne_zero_of_norm
+#print axioms CFT.HopfDeg.deg_zero_null
+#print axioms CFT.HopfDeg.gp_norm
+#print axioms CFT.HopfDeg.continuous_gp
+#print axioms CFT.HopfDeg.gq_norm
+#print axioms CFT.HopfDeg.continuous_gq
+#print axioms CFT.HopfDeg.gq_side
+#print axioms CFT.HopfDeg.gq_end
+#print axioms CFT.HopfDeg.gen_isSq
+#print axioms CFT.HopfDeg.gen_deg
 #print axioms CFT.HopfDeg.IsS2.norm
 #print axioms CFT.HopfDeg.sphere_iff
 #print axioms CFT.HopfDeg.one_sub_ne
@@ -10958,6 +10994,26 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PhysState.physical_state_unique
 #print axioms CFT.PhysState.group_average
 #print axioms CFT.PhysState.group_average_pos
+#print axioms CFT.HopfDeg.continuous_sqPt
+#print axioms CFT.HopfDeg.sqPt_out
+#print axioms CFT.HopfDeg.sqPt_coe
+#print axioms CFT.HopfDeg.out_of_boundary
+#print axioms CFT.HopfDeg.toSq_isSq
+#print axioms CFT.HopfDeg.degLoop_spec
+#print axioms CFT.HopfDeg.degLoop_eq
+#print axioms CFT.HopfDeg.degLoop_homotopic
+#print axioms CFT.HopfDeg.toSq_trans
+#print axioms CFT.HopfDeg.null_of_degLoop
+#print axioms CFT.HopfDeg.degCls_cls
+#print axioms CFT.HopfDeg.cls_mul
+#print axioms CFT.HopfDeg.exists_cls
+#print axioms CFT.HopfDeg.degHom_cls
+#print axioms CFT.HopfDeg.degLoop_gen
+#print axioms CFT.HopfDeg.degHom_injective
+#print axioms CFT.HopfDeg.degHom_surjective
+#print axioms CFT.HopfDeg.piTwo_apply
+#print axioms CFT.HopfDeg.piTwo_gen
+#print axioms CFT.HopfDeg.homotopic_iff
 #print axioms CFT.Q1.q1_rho_one
 #print axioms CFT.Q1.q1_rho_neg_one
 #print axioms CFT.Q1.q1_rho_neg
