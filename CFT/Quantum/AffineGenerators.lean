@@ -6,7 +6,7 @@
   * `sa_of_range`：対称・稠密で、c と c̄ について値域(B + c) = 値域(B + c̄) = H なら B は自己共役。
   * `khat_sa`・`dhat_sa`：k̂（T の生成子）と D̂ = −iħ·（V の生成子）は自己共役。V(u) = e^{−iuD̂/ħ} の向き。
   * `khat_nonneg`・`khat_inj`：k̂ ≥ 0 で核は 0。`khat_comm`：V(u) は k̂ の定義域を保ち、k̂V(u) = e^{−u}V(u)k̂。
-  逆向き（自己共役な k̂、D̂ から T、V を作ること）と、無限小の交換関係から積分した形を出すことは含まない。
+  逆向き（自己共役な k̂、D̂ から T、V を作ること）と、無限小の交換関係から積分した形を出すことは、このファイルでは扱わない（`StoneHeadline`・`ResolventCommutator`）。
 -/
 import CFT.Quantum.AffineUniqueness
 import Mathlib.Analysis.InnerProductSpace.LinearPMap

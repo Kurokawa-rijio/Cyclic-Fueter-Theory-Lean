@@ -14499,6 +14499,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PhysInner.S_pos
 #print axioms CFT.PhysInner.S_ker
 #print axioms CFT.PhysInner.vi6_stone_nonempty
+#print axioms CFT.PhysInner.commutator_iff_nonempty
 #print axioms CFT.PhysInner.irred_iff_nonempty
 #print axioms CFT.PhysInner.vi6_operator_nonempty
 #print axioms CFT.Superposition.supO_C2

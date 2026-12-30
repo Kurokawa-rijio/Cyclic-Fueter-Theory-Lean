@@ -4,6 +4,7 @@
   L²(ℝ, du) で、V(w)f(u) = f(u + w)、k̂ = κ(u) の掛け算、κ(u) = e^u（u < 0）、2e^u（u ≥ 0）とおく。D̂ = iħ d/du と k̂ は自己共役で k̂ > 0。
   𝒟 = C_c^∞(ℝ ∖ {0}) は稠密で、k̂ でも D̂ でも不変で、その上で [D̂, k̂] = iħk̂。それでも V(u)T(t) = T(e^u t)V(u) は成り立たない
   （u = 0 をまたぐ平行移動で κ が 2 倍とぶ）。だから、この k̂、D̂ を与える表現（`Rep`）はない（`infinitesimal_not_enough`）。
+  𝒟 は D̂ の芯ではない（芯の上の無限小の形で十分かは扱わない）。この k̂、D̂ の組が既約かどうかも述べない。
   レゾルベントの交換関係 [D̂, R] = −iħR(1 − R)（`commutator_iff`）は、この例を正しく除く。
 -/
 import CFT.Quantum.StoneHeadline
@@ -235,7 +236,8 @@ theorem kap_leib {g : ℝ → ℂ} (a : Cl g) (x : ℝ) : deriv (fun u => (kap u
     have e : (fun u => (kap u : ℂ) * g u) =ᶠ[𝓝 x] fun u => c * Complex.exp u * g u := by
       filter_upwards [hc] with u h
       rw [h]
-    rw [e.deriv_eq, ((cexp_deriv c x).mul (a.dif x).hasDerivAt).deriv, ← hc.self_of_nhds]
+    have hc' : (kap x : ℂ) = c * Complex.exp x := hc.self_of_nhds
+    rw [e.deriv_eq, ((cexp_deriv c x).mul (a.dif x).hasDerivAt).deriv, hc']
 
 /-- 𝒟 = C_c^∞(ℝ ∖ {0})（定義） -/
 noncomputable def D0 : Submodule ℂ L2R where
@@ -405,7 +407,13 @@ theorem infinitesimal_not_enough {hb : ℝ} (h0 : hb ≠ 0) : ∃ k D : L2R →�
     have p2 : genP tr (-(Complex.I * hb)) ⟨f, genP_mem G2⟩ = -(Complex.I * hb) • z := genP_eq' G2 _
     have mz : -(Complex.I * hb) • z ∈ (genP TK 1).domain := (genP TK 1).domain.smul_mem _ (genP_mem G3)
     have my : y ∈ (genP tr (-(Complex.I * hb))).domain := genP_mem G4
-    refine ⟨genP_mem G1, genP_mem G2, p2 ▸ mz, p1 ▸ my, ?_, ?_, ?_⟩
+    have mz' : genP tr (-(Complex.I * hb)) ⟨f, genP_mem G2⟩ ∈ (genP TK 1).domain := by
+      rw [p2]
+      exact mz
+    have my' : genP TK 1 ⟨f, genP_mem G1⟩ ∈ (genP tr (-(Complex.I * hb))).domain := by
+      rw [p1]
+      exact my
+    refine ⟨genP_mem G1, genP_mem G2, mz', my', ?_, ?_, ?_⟩
     · rw [p1]
       exact ⟨_, hg.k, hy⟩
     · rw [p2]
@@ -427,3 +435,4 @@ theorem infinitesimal_not_enough {hb : ℝ} (h0 : hb ≠ 0) : ∃ k D : L2R →�
 theorem infinitesimal_not_enough_nonempty : hyp% infinitesimal_not_enough := ⟨1, one_ne_zero, trivial⟩
 
 end CFT.PhysInner
+
