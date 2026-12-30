@@ -151,11 +151,9 @@ theorem flux_point (R : ℝ) (n : Metric.sphere (0 : E3) 1) :
   generalize alF (R ^ 2) = al
   generalize beF (R ^ 2) = be
   generalize proQ (R ^ 2) = Q
-  generalize (n : E3) 0 = n0 at *
-  generalize (n : E3) 1 = n1 at *
-  generalize (n : E3) 2 = n2 at *
   simp [ev_apply, Fin.sum_univ_three]
-  linear_combination (-(R * Q * al) - R ^ 3 * Q * be * (n0 ^ 2 + n1 ^ 2 + n2 ^ 2 + 1)) * hn
+  linear_combination (-(R * Q * al) - R ^ 3 * Q * be
+    * ((n : E3) 0 ^ 2 + (n : E3) 1 ^ 2 + (n : E3) 2 ^ 2 + 1)) * hn
 
 theorem flux_eq (R : ℝ) : flux R = -(4 * Real.pi) * ((1 - psW R ^ 2) * psh R) := by
   have hs : ((volume : Measure E3).toSphere univ).toReal = 4 * Real.pi := by
