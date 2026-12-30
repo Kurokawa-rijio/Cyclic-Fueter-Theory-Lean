@@ -13,7 +13,7 @@ import CFT.Quantum.CanonicalModes
 
 set_option maxHeartbeats 1000000
 
-namespace CFT.ConA -- 再+
+namespace CFT.ConA
 
 open Function CFT.Vir CFT.GravC CFT.CanM
 

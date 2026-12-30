@@ -7,7 +7,7 @@ import Mathlib.Analysis.Complex.RealDeriv
 
 set_option maxHeartbeats 1000000
 
-namespace CFT.MassAct -- 再
+namespace CFT.MassAct
 
 open Set Filter Topology MeasureTheory CFT.Canon CFT.XV12CanonicalMass
 open scoped ContDiff

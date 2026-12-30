@@ -9,7 +9,6 @@
     R_tt = 3b + 2ρb' + ρb(2M − a + ρc)
     R_ij = A δ_ij + B x_i x_j
       A = 4M + 4ρM' − a − ρc + 2Mρ(2M + a + ρc)、B = 3c − 4M' − 2a' − 4M² − 2Mρc − a² + ρac
-
   を示す。Γ^t_ij などここに書いていない Γ と R_ti は 0。' は ρ についての微分。
   Ricci の符号は R_bd = ∂_aΓ^a_bd − ∂_dΓ^a_ba + Γ^a_aeΓ^e_bd − Γ^a_deΓ^e_ba(球面で正)。
 

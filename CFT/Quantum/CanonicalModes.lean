@@ -18,7 +18,7 @@ import CFT.Quantum.GravityCentral
 
 set_option maxHeartbeats 1000000
 
-namespace CFT.CanM -- 再
+namespace CFT.CanM
 
 open CFT.GravC
 

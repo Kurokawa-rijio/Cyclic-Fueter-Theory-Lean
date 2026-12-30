@@ -353,6 +353,7 @@ import CFT.Quantum.BerryWignerHeadlineAssembly
 import CFT.Quantum.BerryWignerLorentzAction
 import CFT.Quantum.BetaNeckEllipsoidClassification
 import CFT.Quantum.BlackHoleThermodynamics
+import CFT.Quantum.BothSidesClosed
 import CFT.Quantum.CDClosureSummary
 import CFT.Quantum.CDSectorPotential
 import CFT.Quantum.CanonicalAction
@@ -374,6 +375,9 @@ import CFT.Quantum.CapStressLocal
 import CFT.Quantum.CapTestField
 import CFT.Quantum.CartesianCurvature
 import CFT.Quantum.CartesianGaugeHiggs
+import CFT.Quantum.CartesianRadialIdentities
+import CFT.Quantum.CartesianScalarAlgebra
+import CFT.Quantum.CartesianSolution
 import CFT.Quantum.CasimirAbel
 import CFT.Quantum.ClaimAssemblyXV5To9
 import CFT.Quantum.ClassicalOrbits

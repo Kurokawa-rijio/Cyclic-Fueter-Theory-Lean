@@ -1,17 +1,18 @@
 /-
-  XV.13 の部品（B）：一つの正準交換関係から、左右両方の拘束が出る具体例。
+  XV.13 の部品（B）：左右の振動子から正準交換関係をみたす場の係数を作り、左右両方の拘束を得る具体例。
 
   互いに交換する左右の組 (j, k, w)、(j′, k′, w′) から場の係数 P_i(n), d_i(n) を作ると、正準交換関係 `Can` をみたし（`can_real`）、
   そこから σ = 1 と σ = −1 で作ったモードは、もとの左右の組に戻る（`back_left`、`back_right`）。
   `TwoSided` の具体例に使うと、`field_central` の仮定（真空の選び方）は、一つの空間の上で σ = ±1 の両方についてみたされ、
   しかも左右の拘束は交換する（`both_sides`）。
+  この例では d_i(0) = 0 で（定理の文には含めていない）、P_i(0) は一つの整数に連動する。U は含まない。
 -/
 import CFT.Quantum.ConstraintAssembly
 import CFT.Quantum.TwoSided
 
 set_option maxHeartbeats 1000000
 
-namespace CFT.FieldR -- 再
+namespace CFT.FieldR
 
 open CFT.Vir CFT.GravC CFT.CanM CFT.ConA CFT.VertW CFT.TwoS
 

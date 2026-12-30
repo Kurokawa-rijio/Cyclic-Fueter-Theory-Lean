@@ -356,6 +356,7 @@ import CFT.Quantum.BerryWignerHeadlineAssembly
 import CFT.Quantum.BerryWignerLorentzAction
 import CFT.Quantum.BetaNeckEllipsoidClassification
 import CFT.Quantum.BlackHoleThermodynamics
+import CFT.Quantum.BothSidesClosed
 import CFT.Quantum.CDClosureSummary
 import CFT.Quantum.CDSectorPotential
 import CFT.Quantum.CanonicalAction
@@ -377,6 +378,9 @@ import CFT.Quantum.CapStressLocal
 import CFT.Quantum.CapTestField
 import CFT.Quantum.CartesianCurvature
 import CFT.Quantum.CartesianGaugeHiggs
+import CFT.Quantum.CartesianRadialIdentities
+import CFT.Quantum.CartesianScalarAlgebra
+import CFT.Quantum.CartesianSolution
 import CFT.Quantum.CasimirAbel
 import CFT.Quantum.ClaimAssemblyXV5To9
 import CFT.Quantum.ClassicalOrbits
@@ -7038,6 +7042,17 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Thermo.mass_function
 #print axioms CFT.Thermo.horizon_iff
 #print axioms CFT.Thermo.lighter_extremal
+#print axioms CFT.BothC.TT_comm
+#print axioms CFT.BothC.lf_neg_add
+#print axioms CFT.BothC.lf_neg
+#print axioms CFT.BothC.bc_lf
+#print axioms CFT.BothC.lf_smul
+#print axioms CFT.BothC.lf_addd
+#print axioms CFT.BothC.can_lf
+#print axioms CFT.BothC.lc_lf
+#print axioms CFT.BothC.modes_lf
+#print axioms CFT.BothC.closed_gen
+#print axioms CFT.BothC.both_closed
 #print axioms CFT.CDClosure.ghor_denom_pos
 #print axioms CFT.CDClosure.ghor_from_blocks
 #print axioms CFT.CDClosure.ghor_values
@@ -7303,6 +7318,43 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.MonopoleCartesian.ym_table
 #print axioms CFT.MonopoleCartesian.hg_table
 #print axioms CFT.MonopoleCartesian.cur_table
+#print axioms CFT.MonopoleCartesian.D2.of
+#print axioms CFT.MonopoleCartesian.D2.c0
+#print axioms CFT.MonopoleCartesian.D2.c1
+#print axioms CFT.MonopoleCartesian.D2.sq
+#print axioms CFT.MonopoleCartesian.d_id
+#print axioms CFT.MonopoleCartesian.d_n
+#print axioms CFT.MonopoleCartesian.d_n1
+#print axioms CFT.MonopoleCartesian.d_p
+#print axioms CFT.MonopoleCartesian.d_g
+#print axioms CFT.MonopoleCartesian.d_w
+#print axioms CFT.MonopoleCartesian.d_u
+#print axioms CFT.MonopoleCartesian.d_sg
+#print axioms CFT.MonopoleCartesian.d_E
+#print axioms CFT.MonopoleCartesian.W1_eq
+#print axioms CFT.MonopoleCartesian.h1_eq
+#print axioms CFT.MonopoleCartesian.sqr
+#print axioms CFT.MonopoleCartesian.base
+#print axioms CFT.MonopoleCartesian.base_S
+#print axioms CFT.MonopoleCartesian.base_Y
+#print axioms CFT.MonopoleCartesian.base_H
+#print axioms CFT.MonopoleCartesian.rad_of
+#print axioms CFT.MonopoleCartesian.ext0
+#print axioms CFT.MonopoleCartesian.coef_zero
+#print axioms CFT.MonopoleCartesian.Jet.all_zero
+#print axioms CFT.MonopoleCartesian.geo_of
+#print axioms CFT.MonopoleCartesian.fT_smul
+#print axioms CFT.MonopoleCartesian.dT_smul
+#print axioms CFT.MonopoleCartesian.tr_g
+#print axioms CFT.MonopoleCartesian.vol_S
+#print axioms CFT.MonopoleCartesian.cart_core
+#print axioms CFT.MonopoleCartesian.cart_of_radial
+#print axioms CFT.MonopoleCartesian.hA_eq
+#print axioms CFT.MonopoleCartesian.hP_eq
+#print axioms CFT.MonopoleCartesian.gM_ij
+#print axioms CFT.MonopoleCartesian.gM_tt
+#print axioms CFT.MonopoleCartesian.cart_smooth
+#print axioms CFT.MonopoleCartesian.exists_cartesian
 #print axioms CFT.CasimirAbel.cube_choose
 #print axioms CFT.CasimirAbel.hasSum_cube
 #print axioms CFT.CasimirAbel.sum_cosh
@@ -11166,6 +11218,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NeckG.gauss_width
 #print axioms CFT.NeckG.width_pos
 #print axioms CFT.NeckG.neck_gauss
+#print axioms CFT.NeckG.N_sq
+#print axioms CFT.NeckG.norm_conserved
 #print axioms CFT.NeckOptics.pw_deriv
 #print axioms CFT.NeckOptics.pw_deriv2
 #print axioms CFT.NeckOptics.cos_deriv
