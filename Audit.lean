@@ -9571,6 +9571,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.HopfDeg.deriv_edge
 #print axioms CFT.HopfDeg.degree_integral
 #print axioms CFT.HopfDeg.inv_eq_star
+#print axioms CFT.HopfDeg.conj_em
 #print axioms CFT.HopfDeg.genS_comp
 #print axioms CFT.HopfDeg.gen_eq
 #print axioms CFT.HopfDeg.genS_sphere

@@ -238,4 +238,4 @@ theorem homotopic_iff (p q : Ω^ (Fin 2) S2 bp) :
   have h1 : cls p = cls q := degHom_injective (by rw [degHom_cls, degHom_cls, h])
   exact Quotient.exact h1
 
-end CFT.HopfDeg
+end CFT.HopfDeg -- IX.34

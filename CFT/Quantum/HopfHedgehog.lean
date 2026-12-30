@@ -36,6 +36,14 @@ theorem inv_eq_star {q : ℍ[ℝ]} (h : ‖q‖ = 1) : q⁻¹ = star q := by
   refine inv_eq_of_mul_eq_one_right ?_
   rw [Quaternion.self_mul_star, Quaternion.normSq_eq_norm_mul_self, h]; simp
 
+/-- 右から e^{−iθ} をかけても、q i q⁻¹ は変わらない -/
+theorem conj_em (a : ℍ[ℝ]) (θ : ℝ) : a * em θ * qi * (a * em θ)⁻¹ = a * qi * a⁻¹ := by
+  have h0 := ne_zero_of_norm (em_norm θ)
+  calc a * em θ * qi * (a * em θ)⁻¹ = a * (em θ * qi) * ((em θ)⁻¹ * a⁻¹) := by
+        rw [mul_inv_rev, mul_assoc a]
+    _ = a * qi * (em θ * (em θ)⁻¹) * a⁻¹ := by rw [em_comm]; simp only [mul_assoc]
+    _ = a * qi * a⁻¹ := by rw [mul_inv_cancel₀ h0, mul_one]
+
 theorem genS_comp (x y : ℝ) : genS (x, y) = ⟨0,
     1 - 2 * (Real.sin (Real.pi * x) * Real.sin (Real.pi * y)) ^ 2,
     2 * Real.sin (Real.pi * x) ^ 2 * Real.cos (Real.pi * y) * Real.sin (Real.pi * y),
@@ -53,9 +61,7 @@ theorem genS_comp (x y : ℝ) : genS (x, y) = ⟨0,
 /-- 正方形の上で gen = genS -/
 theorem gen_eq (x y : ℝ) : gen x y = genS (pj x, pj y) := by
   have h : gq x y * qi * (gq x y)⁻¹ = gp (pj x) (pj y) * qi * star (gp (pj x) (pj y)) := by
-    have h0 : em (-(Real.pi * pj x * Real.cos (Real.pi * pj y))) ≠ 0 := ne_zero_of_norm (em_norm _)
-    rw [gq, mul_inv_rev, mul_assoc (gp _ _), em_comm, ← mul_assoc, mul_assoc _ (em _),
-      ← mul_assoc (em _), mul_inv_cancel₀ h0, one_mul, inv_eq_star (gp_norm _ _)]
+    rw [gq, conj_em, inv_eq_star (gp_norm _ _)]
   exact h
 
 theorem genS_sphere (z : ℝ × ℝ) : IsS2 (genS z) := by
@@ -63,18 +69,24 @@ theorem genS_sphere (z : ℝ × ℝ) : IsS2 (genS z) := by
   rwa [inv_eq_star (gp_norm _ _)] at h
 
 theorem genS_contDiff : ContDiff ℝ 2 genS := by
+  have c1 : ContDiff ℝ 2 fun z : ℝ × ℝ => Real.pi * z.1 := contDiff_const.mul contDiff_fst
+  have c2 : ContDiff ℝ 2 fun z : ℝ × ℝ => Real.pi * z.2 := contDiff_const.mul contDiff_snd
   have h : ContDiff ℝ 2 fun z : ℝ × ℝ => gp z.1 z.2 := by
     have e : (fun z : ℝ × ℝ => gp z.1 z.2) = fun z => Real.cos (Real.pi * z.1) • (1 : ℍ[ℝ])
         + (-(Real.sin (Real.pi * z.1) * Real.cos (Real.pi * z.2))) • qi
         + (-(Real.sin (Real.pi * z.1) * Real.sin (Real.pi * z.2))) • qj := by
       funext z; unfold gp qi qj; ext <;> simp
     rw [e]
-    have c1 : ContDiff ℝ 2 fun z : ℝ × ℝ => Real.pi * z.1 := contDiff_const.mul contDiff_fst
-    have c2 : ContDiff ℝ 2 fun z : ℝ × ℝ => Real.pi * z.2 := contDiff_const.mul contDiff_snd
     exact ((c1.cos.smul contDiff_const).add ((c1.sin.mul c2.cos).neg.smul contDiff_const)).add
       ((c1.sin.mul c2.sin).neg.smul contDiff_const)
-  have hs : ContDiff ℝ 2 fun z : ℝ × ℝ => star (gp z.1 z.2) :=
-    (starL' ℝ (A := ℍ[ℝ])).contDiff.comp h
+  have hs : ContDiff ℝ 2 fun z : ℝ × ℝ => star (gp z.1 z.2) := by
+    have e : (fun z : ℝ × ℝ => star (gp z.1 z.2)) = fun z => Real.cos (Real.pi * z.1) • (1 : ℍ[ℝ])
+        + (Real.sin (Real.pi * z.1) * Real.cos (Real.pi * z.2)) • qi
+        + (Real.sin (Real.pi * z.1) * Real.sin (Real.pi * z.2)) • qj := by
+      funext z; unfold gp qi qj; ext <;> simp
+    rw [e]
+    exact ((c1.cos.smul contDiff_const).add ((c1.sin.mul c2.cos).smul contDiff_const)).add
+      ((c1.sin.mul c2.sin).smul contDiff_const)
   exact (h.mul contDiff_const).mul hs
 
 /-- 0 と π の間で cot は 1 対 1 -/
@@ -189,7 +201,7 @@ theorem genS_surj {v : ℍ[ℝ]} (hv : IsS2 v) (hne : v ≠ qi) :
   ext
   · rfl
   · show 1 - 2 * (r / m * ((1 - v1) / r)) ^ 2 = v1
-    have e : r / m * ((1 - v1) / r) = (1 - v1) / m := by field_simp
+    have e : r / m * ((1 - v1) / r) = (1 - v1) / m := by field_simp; ring
     rw [e, div_pow, hms]; field_simp; ring
   · show 2 * (r / m) ^ 2 * (v2 / r) * ((1 - v1) / r) = v2
     have e : 2 * (r / m) ^ 2 * (v2 / r) * ((1 - v1) / r) = 2 * v2 * (1 - v1) / m ^ 2 := by field_simp; ring
@@ -275,9 +287,7 @@ theorem hopf_fiber {q q' : ℍ[ℝ]} (hq : ‖q‖ = 1) (hq' : ‖q'‖ = 1) :
     refine ⟨Complex.arg (toC (q⁻¹ * q')), ?_⟩
     rw [← eq_em_of_toC hc h3.symm, ← mul_assoc, mul_inv_cancel₀ h0, one_mul]
   · rintro ⟨θ, rfl⟩
-    have h1 := ne_zero_of_norm (em_norm θ)
-    rw [hopf, hopf, mul_inv_rev, mul_assoc q, em_comm, ← mul_assoc, mul_assoc _ (em θ),
-      ← mul_assoc (em θ), mul_inv_cancel₀ h1, one_mul]
+    exact (conj_em q θ).symm
 
 /-! ### 次数 = 磁荷 -/
 
@@ -417,7 +427,9 @@ theorem degLoop_integral (hg : ContDiff ℝ 2 g) (hS : ∀ z, IsS2 (g z)) (p : �
   have hb : ∀ x y : ℝ, x ∈ Icc (0 : ℝ) 1 → y ∈ Icc (0 : ℝ) 1 → Out x y → g (x, y) = qi := by
     intro x y hx hy ho
     have h := (toSq_isSq p).out x y ho
-    rwa [e, pj_of_mem hx, pj_of_mem hy] at h
+    rw [e] at h
+    have h' : g (pj x, pj y) = qi := h
+    rwa [pj_of_mem hx, pj_of_mem hy] at h'
   have h0 : (0 : ℝ) ∈ Icc (0 : ℝ) 1 := ⟨le_rfl, zero_le_one⟩
   have h1 : (1 : ℝ) ∈ Icc (0 : ℝ) 1 := ⟨zero_le_one, le_rfl⟩
   obtain ⟨k, hk, h⟩ := degree_integral hg hS fun t ht =>
