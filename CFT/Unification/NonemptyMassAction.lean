@@ -82,8 +82,8 @@ theorem flat_example (l : ℝ) : ∀ x ∈ Ioo (0 : ℝ) 1, Hd l fz x = 0 ∧ Kd
       unfold wF
       rw [e, Real.sqrt_sq (by positivity)]
     refine ⟨by rw [e]; positivity, ?_, ?_⟩
-    · unfold gL; rw [ew, v0, v3, div_one]
-    · unfold gR
+    · unfold CFT.MassAct.gL; rw [ew, v0, v3, div_one]
+    · unfold CFT.MassAct.gR
       rw [ew, v0, v1, v4, d0, d1, d2]
       have a := s3.ne'
       have b := r0.ne'
