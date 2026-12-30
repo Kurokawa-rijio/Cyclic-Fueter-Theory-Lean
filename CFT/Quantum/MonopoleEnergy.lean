@@ -1,19 +1,22 @@
 /-
-  XI.7-B の 3 段目:Prasad–Sommerfield 解のエネルギー 4π と磁荷
+  XI.7-B の 3 段目:Prasad–Sommerfield 解のエネルギー 4π と、遠方での磁場の流束
 
   エネルギー密度 e = (1/4) F_ij^a F_ij^a + (1/2) (D_i φ)^a (D_i φ)^a は、B = −Dφ を使うと (D_i φ)^a (D_i φ)^a に等しく、
     r² e = d/dr [(1 − W²) h]
   となる。(1 − W²) h は中心で 0、遠方で 1 なので、全エネルギーは 4π。
 
   定理:
-    * eDen_eq:e = 2α² + (α + r²β)²(r の関数)
+    * eDen_dphi:e = Σ (D_i φ^a)²
+    * eDen_eq:e = 2α(r²)² + (α(r²) + r²β(r²))²(α、β は MonopoleYangMills の alF、beF)
+    * radE_hasDerivAt:d/dr [(1 − W²) h] = r² e(e を r で書いた radE について)
     * energy_eq:∫_{ℝ³} e = 4π(ルベーグ測度での積分。eDen_integrable:可積分)
     * flux_eq, flux_tendsto:半径 R の球面を外向きに通る Σ_i n_i φ^a B_i^a の流束は −4π (1 − W(R)²) h(R)、
       R → ∞ で −4π(向きは B = −Dφ の符号から。φ を −φ に変えると +4π)
-    * higgs_norm, higgs_dir:|φ| = h(r)、x ≠ 0 で φ^a/|φ| = x_a/r(はりねずみ形)
+    * higgs_norm, higgs_dir:|φ|² = h(r)²、x ≠ 0 で φ^a/|φ| = x_a/r(はりねずみ形)
     * higgs_far, psW_far:|x| → ∞ で |φ|² → 1、W → 0
 
   断り:平坦な ℝ³、時間によらない場、Higgs のポテンシャルが 0、結合定数と Higgs の遠方の値は 1。
+  磁荷を写像度(整数)と結びつけるところは示していない。
   この解のエネルギーの値だけで、同じ磁荷をもつほかの配位と比べた最小性は示していない。重力は入っていない。
 -/
 import CFT.Quantum.MonopoleYangMills
@@ -129,9 +132,9 @@ theorem eDen_integrable : Integrable eDen := by
   have := Real.pi_pos
   linarith
 
-/-! ### 磁荷 -/
+/-! ### 磁場の流束 -/
 
-/-- 半径 R の球面を外向きに通る Σ_a φ^a B^a の流束 -/
+/-- 半径 R の球面を外向きに通る Σ_a φ^a B^a の流束(R ≥ 0 のとき。R < 0 では式の符号が逆になる) -/
 noncomputable def flux (R : ℝ) : ℝ :=
   R ^ 2 * ∫ n : Metric.sphere (0 : E3) 1,
     (∑ i, (n : E3) i * ∑ a, higgs a (fun j => R * (n : E3) j) * magB gauA i a (fun j => R * (n : E3) j))
@@ -151,11 +154,9 @@ theorem flux_point (R : ℝ) (n : Metric.sphere (0 : E3) 1) :
   generalize alF (R ^ 2) = al
   generalize beF (R ^ 2) = be
   generalize proQ (R ^ 2) = Q
-  generalize (n : E3) 0 = n0 at *
-  generalize (n : E3) 1 = n1 at *
-  generalize (n : E3) 2 = n2 at *
   simp [ev_apply, Fin.sum_univ_three]
-  linear_combination (-(R * Q * al) - R ^ 3 * Q * be * (n0 ^ 2 + n1 ^ 2 + n2 ^ 2 + 1)) * hn
+  linear_combination (-(R * Q * al) - R ^ 3 * Q * be
+    * ((n : E3) 0 ^ 2 + (n : E3) 1 ^ 2 + (n : E3) 2 ^ 2 + 1)) * hn
 
 theorem flux_eq (R : ℝ) : flux R = -(4 * Real.pi) * ((1 - psW R ^ 2) * psh R) := by
   have hs : ((volume : Measure E3).toSphere univ).toReal = 4 * Real.pi := by

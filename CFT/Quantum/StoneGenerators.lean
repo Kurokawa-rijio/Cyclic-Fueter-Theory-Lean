@@ -38,7 +38,6 @@ theorem bound_acc {x v : H} (h : 0 ≤ (inner x v : ℂ).re) : ‖x‖ ≤ ‖x 
 /-- 補題（重）：1 + μA の値域は H の全体 -/
 theorem sa_range (hA : IsSelfAdjoint A) {μ : ℂ} (hμ : μ ≠ 0) (acc : ∀ x : A.domain, 0 ≤ (μ * inner (x : H) (A x)).re) (z : H) :
     ∃ x : A.domain, (x : H) + μ • A x = z := by
-  have dn := hA.dense_domain
   have real : ∀ x : A.domain, (starRingEnd ℂ) (inner (x : H) (A x) : ℂ) = inner (x : H) (A x) := fun x => by
     rw [inner_conj_symm, sa_sym hA]
   have b1 : ∀ x : A.domain, ‖(x : H)‖ ≤ ‖(x : H) + μ • A x‖ := fun x => bound_acc (by rw [inner_smul_right]; exact acc x)
@@ -46,9 +45,19 @@ theorem sa_range (hA : IsSelfAdjoint A) {μ : ℂ} (hμ : μ ≠ 0) (acc : ∀ x
     rw [inner_smul_right, ← real x, ← map_mul, Complex.conj_re]
     exact acc x)
   have gc : IsClosed (A.graph : Set (H × H)) := by
-    have k := LinearPMap.adjoint_isClosed dn
-    rw [LinearPMap.isSelfAdjoint_def.1 hA] at k
-    exact k
+    have e : (A.graph : Set (H × H)) = ⋂ x : A.domain, {p : H × H | (inner p.2 (x : H) : ℂ) = inner p.1 (A x)} := by
+      ext p
+      rw [mem_iInter]
+      constructor
+      · intro hp x
+        obtain ⟨y, h1, h2⟩ := (LinearPMap.mem_graph_iff _).1 hp
+        show (inner p.2 (x : H) : ℂ) = inner p.1 (A x)
+        rw [← h1, ← h2, sa_sym hA]
+      · intro hp
+        obtain ⟨m, hm⟩ := sa_mem hA (y := p.1) (w := p.2) hp
+        exact (LinearPMap.mem_graph_iff _).2 ⟨⟨p.1, m⟩, rfl, hm⟩
+    rw [e]
+    exact isClosed_iInter fun x => isClosed_eq (continuous_snd.inner continuous_const) (continuous_fst.inner continuous_const)
   haveI : CompleteSpace A.graph := gc.completeSpace_coe
   let φ : A.graph →L[ℂ] H := (ContinuousLinearMap.fst ℂ H H + μ • ContinuousLinearMap.snd ℂ H H).comp A.graph.subtypeL
   have φe : ∀ x : A.domain, φ ⟨((x : H), A x), A.mem_graph x⟩ = (x : H) + μ • A x := fun _ => rfl
@@ -134,7 +143,7 @@ theorem symm_lim {T : ℝ → H →L[ℂ] H} (hT : Cs T) (sy : ∀ t, 0 ≤ t �
     have e : T (max t 0) x = T (max t 0 - max s 0) (T (max s 0) x) := by rw [hT.add _ _ d0 m0, sub_add_cancel]
     show ‖T (max t 0) x‖ ^ 2 ≤ ‖T (max s 0) x‖ ^ 2
     rw [e]
-    exact pow_le_pow_left (norm_nonneg _) (hT.le _ d0 _) 2
+    exact pow_le_pow_left₀ (norm_nonneg _) (hT.le _ d0 _) 2
   have bd : BddBelow (range h) := ⟨0, by
     rintro _ ⟨t, rfl⟩
     exact sq_nonneg _⟩
@@ -167,7 +176,7 @@ theorem symm_lim {T : ℝ → H →L[ℂ] H} (hT : Cs T) (sy : ∀ t, 0 ≤ t �
       have := sq_pos_of_pos hε
       linarith
     rw [dist_eq_norm]
-    exact lt_of_pow_lt_pow_left 2 hε.le k
+    exact lt_of_pow_lt_pow_left₀ 2 hε.le k
   obtain ⟨y, hy⟩ := cauchySeq_tendsto_of_complete ca
   have fx : ∀ r, 0 ≤ r → T r y = y := fun r hr => by
     refine tendsto_nhds_unique (((T r).continuous.tendsto y).comp hy) ?_
