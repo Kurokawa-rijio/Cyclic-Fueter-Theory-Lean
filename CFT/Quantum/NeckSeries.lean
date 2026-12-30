@@ -389,7 +389,9 @@ theorem fin_alg {P1 P2 P3 c1 c2 c3 ff n : ℂ} (h1 : P1 ≠ 0) (h2 : P2 ≠ 0) (
   have e3 : (c3 * ff / P3) ^ 2 = n * (c1 * c2) * ff ^ 2 / P3 ^ 2 := by rw [← cp]; ring
   rw [e3]
   have e4 : n * (c1 * c2) * ff ^ 2 / P3 ^ 2 / ((c1 * ff / P1) * (c2 * ff / P2)) * (d / n)
-      = (n * n⁻¹) * (c1 * c1⁻¹) * (c2 * c2⁻¹) * (ff * ff⁻¹) ^ 2 * (P1 * P2 / P3 ^ 2 * d) := by ring
+      = (n * n⁻¹) * (c1 * c1⁻¹) * (c2 * c2⁻¹) * (ff * ff⁻¹) ^ 2 * (P1 * P2 / P3 ^ 2 * d) := by
+    simp only [div_eq_mul_inv, mul_inv, inv_inv]
+    ring
   rw [e4, mul_inv_cancel₀ h7, mul_inv_cancel₀ h4, mul_inv_cancel₀ h5, mul_inv_cancel₀ h6]
   ring
 
