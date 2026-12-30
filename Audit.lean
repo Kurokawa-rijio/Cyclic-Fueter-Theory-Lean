@@ -893,6 +893,7 @@ import CFT.Quantum.Stage1QuantizationRules
 import CFT.Quantum.Stage4GeometryProofs
 import CFT.Quantum.StaticConformalFlat
 import CFT.Quantum.StationaryPhaseConditions
+import CFT.Quantum.StoneGenerators
 import CFT.Quantum.SuperpositionNoGo
 import CFT.Quantum.TTTensorMultiplicity
 import CFT.Quantum.TTTensorReal
@@ -14416,6 +14417,17 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Semi.Cmin_ge
 #print axioms CFT.Semi.support_condition
 #print axioms CFT.Semi.stationary_point
+#print axioms CFT.PhysInner.sa_sym
+#print axioms CFT.PhysInner.sa_mem
+#print axioms CFT.PhysInner.bound_acc
+#print axioms CFT.PhysInner.sa_range
+#print axioms CFT.PhysInner.sa_macc
+#print axioms CFT.PhysInner.sa_semi
+#print axioms CFT.PhysInner.symm_lim
+#print axioms CFT.PhysInner.stone_T
+#print axioms CFT.PhysInner.iso_of_gen
+#print axioms CFT.PhysInner.group_of_two
+#print axioms CFT.PhysInner.stone_V
 #print axioms CFT.Superposition.supO_C2
 #print axioms CFT.Superposition.supO_partials
 #print axioms CFT.Superposition.rel_M

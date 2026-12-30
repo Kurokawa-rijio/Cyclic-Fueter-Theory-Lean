@@ -103,7 +103,7 @@ theorem Js_comm {s t : ℝ} (hs : 0 < s) (ht : 0 < t) (z : H) : Js hA hs (Js hA 
     rw [← x1] at k
     have k2 : (s : ℂ) • A x = (s : ℂ) • Js hA hs (A y) := by
       rw [← neg_inj, ← k]
-      nth_rewrite 2 [← x2]
+      nth_rewrite 1 [← x2]
       abel
     have k3 := congrArg (fun v => (s : ℂ)⁻¹ • v) k2
     simpa only [smul_smul, inv_mul_cancel₀ sc, one_smul] using k3
@@ -188,7 +188,7 @@ theorem Ex_cmp (hB : ∀ v, (inner v (B v) : ℂ).re ≤ 0) (hC : ∀ v, (inner 
     (f' := fun s => Ex C (t - s) (Ex B s (B x - C x))) (s := Icc 0 t) (C := ‖B x - C x‖) (fun s _ => (d s).hasDerivWithinAt)
     (fun s hs => (Ex_le hC (sub_nonneg.2 hs.2) _).trans (Ex_le hB hs.1 _)) (convex_Icc _ _) (left_mem_Icc.2 ht) (right_mem_Icc.2 ht)
   beta_reduce at mv
-  rw [sub_self, sub_zero, sub_zero, Ex_zero, Ex_zero, Real.norm_of_nonneg ht] at mv
+  rw [sub_self, sub_zero, Ex_zero, Ex_zero, Real.norm_of_nonneg ht] at mv
   exact mv
 
 /-- 時刻について Lipschitz -/
@@ -378,6 +378,7 @@ theorem WA_gen (x : A.domain) : Gen (WA hA) x (A x) := by
     linarith
   nlinarith
 
+include hA in
 /-- 定理（重・主）：Hille–Yosida -/
 theorem hille_yosida : ∃ W : ℝ → H →L[ℂ] H, Cs W ∧ ∀ x y : H, Gen W x y ↔ ∃ m : x ∈ A.domain, A ⟨x, m⟩ = y := by
   refine ⟨WA hA, WA_cs hA, fun x y => ⟨fun h => ?_, ?_⟩⟩

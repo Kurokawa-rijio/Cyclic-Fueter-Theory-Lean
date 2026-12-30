@@ -890,6 +890,7 @@ import CFT.Quantum.Stage1QuantizationRules
 import CFT.Quantum.Stage4GeometryProofs
 import CFT.Quantum.StaticConformalFlat
 import CFT.Quantum.StationaryPhaseConditions
+import CFT.Quantum.StoneGenerators
 import CFT.Quantum.SuperpositionNoGo
 import CFT.Quantum.TTTensorMultiplicity
 import CFT.Quantum.TTTensorReal
