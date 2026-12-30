@@ -74,28 +74,10 @@ theorem fix_explicit (h0 : 0 < ε) (h1 : ε < 1 / 10 ^ 16) : Adm 9 ε ∧ ∃ V,
     refine (phi_lip H hε hV hV' hD0 hD i hr).trans (mul_le_mul_of_nonneg_right ?_ hD0)
     linarith
   refine ⟨hε, ?_⟩
-  obtain ⟨V, hV, hf⟩ := fix_abs (R := 9) (by norm_num) (phi ε) (fun V hV => ⟨phi_cont H hε hV, fun i r hr => ?_⟩) hL
-  · refine ⟨V, hV, hf, fun V' hV' hf' => ?_⟩
-    have key : ∀ n : ℕ, ∀ i r, 0 < r → |V' i r - V i r| ≤ 18 * (1 / 2) ^ n := by
-      intro n
-      induction n with
-      | zero =>
-        intro i r hr
-        rw [pow_zero, mul_one]
-        refine (abs_sub _ _).trans ?_
-        linarith [hV.2 i r hr, hV'.2 i r hr]
-      | succ n ih =>
-        intro i r hr
-        rw [hf i r hr, hf' i r hr]
-        refine (hL V' V hV' hV _ ih i r hr).trans (le_of_eq ?_)
-        rw [pow_succ]; ring
-    intro i r hr
-    have t : Tendsto (fun n : ℕ => (18 : ℝ) * (1 / 2) ^ n) atTop (𝓝 (18 * 0)) :=
-      (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)).const_mul 18
-    rw [mul_zero] at t
-    have a := ge_of_tendsto' t fun n => key n i r hr
-    exact sub_eq_zero.mp (abs_eq_zero.mp (le_antisymm a (abs_nonneg _)))
-  · by_cases hi : i = 4
+  have hG : ∀ V, Good 9 V → Good 9 (phi ε V) := by
+    intro V hV
+    refine ⟨phi_cont H hε hV, fun i r hr => ?_⟩
+    by_cases hi : i = 4
     · subst hi
       have a1 : |phi ε (fun _ _ => 0) 4 r| ≤ 8 := by
         show |mh ε (fun _ _ => 0) r / wz 4 (-4) 0 r| ≤ _
@@ -113,6 +95,27 @@ theorem fix_explicit (h0 : 0 < ε) (h1 : ε < 1 / 10 ^ 16) : Adm 9 ε ∧ ∃ V,
       linarith
     · have a1 := phi_small H hε hV i hi hr
       linarith
+  obtain ⟨V, hV, hf⟩ := fix_abs (R := 9) (by norm_num) (phi ε) hG hL
+  refine ⟨V, hV, hf, fun V' hV' hf' => ?_⟩
+  have key : ∀ n : ℕ, ∀ i r, 0 < r → |V' i r - V i r| ≤ 18 * (1 / 2) ^ n := by
+    intro n
+    induction n with
+    | zero =>
+      intro i r hr
+      rw [pow_zero, mul_one]
+      refine (abs_sub _ _).trans ?_
+      linarith [hV.2 i r hr, hV'.2 i r hr]
+    | succ n ih =>
+      intro i r hr
+      rw [hf i r hr, hf' i r hr]
+      refine (hL V' V hV' hV _ ih i r hr).trans (le_of_eq ?_)
+      rw [pow_succ]; ring
+  intro i r hr
+  have t : Tendsto (fun n : ℕ => (18 : ℝ) * (1 / 2) ^ n) atTop (𝓝 (18 * 0)) :=
+    (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)).const_mul 18
+  rw [mul_zero] at t
+  have a := ge_of_tendsto' t fun n => key n i r hr
+  exact sub_eq_zero.mp (abs_eq_zero.mp (le_antisymm a (abs_nonneg _)))
 
 /-- 0 < ε < 10⁻¹⁶ のすべてで、重力を入れた単極子の動径の方程式の解がある -/
 theorem exists_explicit (he : 0 < ε) (he1 : ε < 1 / 10 ^ 16) :
