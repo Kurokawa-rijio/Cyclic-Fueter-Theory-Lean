@@ -10,6 +10,7 @@
 -/
 import Mathlib.MeasureTheory.Covering.DensityTheorem
 import Mathlib.Analysis.BoundedVariation
+import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.MeasureTheory.Integral.IntervalIntegral
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 

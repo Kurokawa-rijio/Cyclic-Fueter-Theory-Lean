@@ -218,3 +218,4 @@ theorem vi6_dhat_domain_nonempty : hyp% vi6_dhat_domain :=
   ⟨L2R, inferInstance, inferInstance, inferInstance, inferInstance, S, S_irred, 0, trivial⟩
 
 end CFT.PhysInner
+
