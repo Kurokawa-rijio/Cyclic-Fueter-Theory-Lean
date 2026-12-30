@@ -20,6 +20,7 @@ import CFT.Cartan.SecondStageBochnerSign
 import CFT.Cartan.SecondStageCompatibility
 import CFT.Cartan.SecondStageConditions
 import CFT.Cartan.SecondStageDensity
+import CFT.Cartan.SecondStageEliminant
 import CFT.Cartan.SecondStageHeadline
 import CFT.Cartan.SecondStageJet
 import CFT.Cartan.SecondStageJetFrame
@@ -1707,6 +1708,40 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Cartan.Jet.mv_D
 #print axioms CFT.Cartan.Jet.gen_dense
 #print axioms CFT.Cartan.Jet.gen_open
+#print axioms CFT.Cartan.Jet.res6_zero
+#print axioms CFT.Cartan.Jet.Q2.add
+#print axioms CFT.Cartan.Jet.Q2.sub
+#print axioms CFT.Cartan.Jet.Q2.cm
+#print axioms CFT.Cartan.Jet.Af.mul
+#print axioms CFT.Cartan.Jet.Af.q
+#print axioms CFT.Cartan.Jet.Q2.sum7
+#print axioms CFT.Cartan.Jet.Q2.interp
+#print axioms CFT.Cartan.Jet.X_ln
+#print axioms CFT.Cartan.Jet.GB_sf
+#print axioms CFT.Cartan.Jet.dGB_sf
+#print axioms CFT.Cartan.Jet.dGB_lin
+#print axioms CFT.Cartan.Jet.DX_ln
+#print axioms CFT.Cartan.Jet.X_af
+#print axioms CFT.Cartan.Jet.X_fun
+#print axioms CFT.Cartan.Jet.DX_q
+#print axioms CFT.Cartan.Jet.Rw_q
+#print axioms CFT.Cartan.Jet.T02_q
+#print axioms CFT.Cartan.Jet.T12_q
+#print axioms CFT.Cartan.Jet.Cc1_line
+#print axioms CFT.Cartan.Jet.Cc2_line
+#print axioms CFT.Cartan.Jet.gs_ln
+#print axioms CFT.Cartan.Jet.FF_zero
+#print axioms CFT.Cartan.Jet.Lw_lin
+#print axioms CFT.Cartan.Jet.DX_e
+#print axioms CFT.Cartan.Jet.Rw_e
+#print axioms CFT.Cartan.Jet.Tw_02
+#print axioms CFT.Cartan.Jet.Tw_12
+#print axioms CFT.Cartan.Jet.elim1
+#print axioms CFT.Cartan.Jet.elim2
+#print axioms CFT.Cartan.Jet.Tw_zero
+#print axioms CFT.Cartan.Jet.Cc1_zero
+#print axioms CFT.Cartan.Jet.Cc2_zero
+#print axioms CFT.Cartan.Jet.eliminant_zero
 #print axioms CFT.Cartan.Jet.X_map
 #print axioms CFT.Cartan.Jet.DX_map
 #print axioms CFT.Cartan.Jet.GB_map

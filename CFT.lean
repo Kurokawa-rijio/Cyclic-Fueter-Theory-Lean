@@ -18,6 +18,7 @@ import CFT.Cartan.SecondStageBochnerSign
 import CFT.Cartan.SecondStageCompatibility
 import CFT.Cartan.SecondStageConditions
 import CFT.Cartan.SecondStageDensity
+import CFT.Cartan.SecondStageEliminant
 import CFT.Cartan.SecondStageHeadline
 import CFT.Cartan.SecondStageJet
 import CFT.Cartan.SecondStageJetFrame
