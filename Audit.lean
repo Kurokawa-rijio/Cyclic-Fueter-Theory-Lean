@@ -10927,6 +10927,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PsMonopole.near_of_fix
 #print axioms CFT.PsMonopole.exists_explicit
 #print axioms CFT.MonopoleCartesian.exists_solution_explicit
+#print axioms CFT.MonopoleCartesian.exists_unique_explicit
 #print axioms CFT.PsMonopole.G_hasDerivAt
 #print axioms CFT.PsMonopole.G_deriv_contDiff
 #print axioms CFT.PsMonopole.E3_deriv_contDiff
@@ -11241,6 +11242,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PsMonopole.fix_of_radial
 #print axioms CFT.PsMonopole.ball_of_good
 #print axioms CFT.PsMonopole.sigma_unique
+#print axioms CFT.PsMonopole.unique_of_fix
 #print axioms CFT.PsMonopole.unique_explicit
 #print axioms CFT.PsMonopole.alF_hasDerivAt
 #print axioms CFT.PsMonopole.beF_hasDerivAt
@@ -22244,6 +22246,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonemptyXI7B.exSmooth
 #print axioms CFT.NonemptyXI7B.exCartesian
 #print axioms CFT.NonemptyXI7B.exCartOfRadial
+#print axioms CFT.NonemptyXI7B.exUnique
 #print axioms CFT.NonemptyYamabeNeck.nonempty_color_explicit_witness
 #print axioms CFT.NonemptyYamabeNeck.nonempty_slice_explicit_witness
 #print axioms CFT.NonemptyYamabeNeck.yamabe_nat_degree_classification

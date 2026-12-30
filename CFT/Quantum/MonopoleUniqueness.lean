@@ -1,5 +1,5 @@
 /-
-  XI.7-B の補い: 平坦な解の近くの重みつきの球の中で、重力を入れた単極子の動径の方程式の解はただ一つ
+  XI.7-B の補い:平坦な解のまわりの、半径が 9ε の重みつきの球の中で、重力を入れた単極子の動径の方程式の解はただ一つ
 
   線形の系 (L) の解 (w, k) と系 (A) の解 (P, Q) について (wP + kQ)' = 0 なので、同次の解と基本解の組み合わせは定数になる。
   重みによる評価から、その定数は r → 0 または r → ∞ の極限で 0 になる。だから、重みつきの評価をもつ解は積分作用素
@@ -15,8 +15,13 @@
     * fix_of_radial:球の中の動径の方程式の解は、phi の不動点を与える
     * unique_explicit:0 < ε < 10⁻¹⁶ なら、球の中にあって σ → 1 となる解が存在し、r > 0 でただ一つ
 
-  断り:球の外の解(平坦な解から離れた解、節をもつ解など)については何も言っていない。静的、電場なし、ゲージ結合 1、
-  Higgs の遠方の値 1、ポテンシャル 0。
+  断り:
+    * 球の半径は ε に比例し(m は ε²)、ε → 0 で縮む。平坦な解に近くても、この球の外にある解については何も言っていない。
+      節をもつ解や、W → −W とした解も球の外
+    * InBall は、W、h だけでなく、W' + Wh と r²h' − (1 − W²) の評価も含む。境界条件(r → 0 で W → 1、h → 0、m → 0、
+      r → ∞ で W → 0、h → 1)も含んでいる
+    * 球対称の形の中での一意性で、4 次元の静的な解すべての中での一意性ではない。静的、電場なし、ゲージ結合 1、
+      Higgs の遠方の値 1、ポテンシャル 0
 -/
 import CFT.Quantum.MonopoleExplicit
 import Mathlib.Data.Complex.ExponentialBounds
@@ -568,16 +573,14 @@ theorem sigma_unique {σ σ' q : ℝ → ℝ} (p : ∀ r, 0 < r → 0 < σ r)
   have e := tendsto_nhds_unique c l
   rwa [div_one, div_eq_one_iff_eq (p r hr).ne'] at e
 
-/-- 0 < ε < 10⁻¹⁶ なら、球の中にあって σ → 1 となる動径の方程式の解が存在し、r > 0 でただ一つ -/
-theorem unique_explicit (h0 : 0 < ε) (hε1 : ε < 1 / 10 ^ 16) :
-    ∃ W W1 h h1 m σ : ℝ → ℝ, RadialEYMH (ε ^ 2) W W1 h h1 m σ ∧ InBall ε W W1 h h1 m ∧ Tendsto σ atTop (𝓝 1) ∧
-      ∀ W' W1' h' h1' m' σ' : ℝ → ℝ, RadialEYMH (ε ^ 2) W' W1' h' h1' m' σ' → InBall ε W' W1' h' h1' m' →
-        Tendsto σ' atTop (𝓝 1) → ∀ r, 0 < r → W' r = W r ∧ W1' r = W1 r ∧ h' r = h r ∧ h1' r = h1 r ∧ m' r = m r
-          ∧ σ' r = σ r := by
-  obtain ⟨hε, V, hV, hf, hu⟩ := fix_explicit h0 hε1
+/-- 球の中の解は、不動点 V から作った解に等しい -/
+theorem unique_of_fix (h0 : 0 < ε) (hε : Adm 9 ε) {V : Fin 5 → ℝ → ℝ} (hV : Good 9 V)
+    (hf : ∀ i r, 0 < r → V i r = phi ε V i r)
+    (hu : ∀ V', Good 9 V' → (∀ i r, 0 < r → V' i r = phi ε V' i r) → ∀ i r, 0 < r → V' i r = V i r)
+    {W' W1' h' h1' m' σ' : ℝ → ℝ} (R : RadialEYMH (ε ^ 2) W' W1' h' h1' m' σ') (I : InBall ε W' W1' h' h1' m')
+    (T : Tendsto σ' atTop (𝓝 1)) : ∀ r, 0 < r → W' r = sW ε V r ∧ W1' r = sW1 ε V r ∧ h' r = sH ε V r
+      ∧ h1' r = sR ε V r / r ^ 2 ∧ m' r = sM ε V r ∧ σ' r = sS ε V r := by
   have Rs := radial_of_fix con_nine hε hV hf
-  refine ⟨_, _, _, _, _, _, Rs, ball_of_good h0 hV, sS_tendsto hε hV, ?_⟩
-  intro W' W1' h' h1' m' σ' R I T
   have e : ∀ r, 0 < r → at' (ofSol ε W' W1' h' h1' m') r = at' V r := fun r hr => by
     funext i
     exact hu _ (os_good R I h0) (fix_of_radial R I hε) i r hr
@@ -602,5 +605,15 @@ theorem unique_explicit (h0 : 0 < ε) (hε1 : ε < 1 / 10 ^ 16) :
   have a := R.lapse x hx
   rw [e2 x hx, e4 x hx] at a
   exact a
+
+/-- 0 < ε < 10⁻¹⁶ なら、球の中にあって σ → 1 となる動径の方程式の解が存在し、r > 0 でただ一つ -/
+theorem unique_explicit (h0 : 0 < ε) (hε1 : ε < 1 / 10 ^ 16) :
+    ∃ W W1 h h1 m σ : ℝ → ℝ, RadialEYMH (ε ^ 2) W W1 h h1 m σ ∧ InBall ε W W1 h h1 m ∧ Tendsto σ atTop (𝓝 1) ∧
+      ∀ W' W1' h' h1' m' σ' : ℝ → ℝ, RadialEYMH (ε ^ 2) W' W1' h' h1' m' σ' → InBall ε W' W1' h' h1' m' →
+        Tendsto σ' atTop (𝓝 1) → ∀ r, 0 < r → W' r = W r ∧ W1' r = W1 r ∧ h' r = h r ∧ h1' r = h1 r ∧ m' r = m r
+          ∧ σ' r = σ r := by
+  obtain ⟨hε, V, hV, hf, hu⟩ := fix_explicit h0 hε1
+  exact ⟨_, _, _, _, _, _, radial_of_fix con_nine hε hV hf, ball_of_good h0 hV, sS_tendsto hε hV,
+    fun _ _ _ _ _ _ R I T => unique_of_fix h0 hε hV hf hu R I T⟩
 
 end CFT.PsMonopole
