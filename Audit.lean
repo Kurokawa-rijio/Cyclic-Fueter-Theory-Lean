@@ -526,6 +526,7 @@ import CFT.Quantum.HiggsNeckStability
 import CFT.Quantum.HiggsReduction
 import CFT.Quantum.HjWkbSigmaExistence
 import CFT.Quantum.HomogeneousWave
+import CFT.Quantum.HopfLift
 import CFT.Quantum.IdempotentRankTrace
 import CFT.Quantum.InitialPacket
 import CFT.Quantum.InvLocal
@@ -9477,6 +9478,15 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.HomWave.arg_rho
 #print axioms CFT.HomWave.arg_X
 #print axioms CFT.HomWave.homogeneous_headline
+#print axioms CFT.HopfDeg.IsS2.norm
+#print axioms CFT.HopfDeg.sphere_iff
+#print axioms CFT.HopfDeg.one_sub_ne
+#print axioms CFT.HopfDeg.rot_norm
+#print axioms CFT.HopfDeg.rot_mul
+#print axioms CFT.HopfDeg.rot_self
+#print axioms CFT.HopfDeg.continuousOn_rot
+#print axioms CFT.HopfDeg.frac_mem
+#print axioms CFT.HopfDeg.exists_lift
 #print axioms CFT.Quantum.IdempotentRankTrace.finrank_range_eq_trace_of_idempotent
 #print axioms CFT.Quantum.IdempotentRankTrace.rank_eq_trace_of_idempotent
 #print axioms CFT.ModEnergy.W_le
