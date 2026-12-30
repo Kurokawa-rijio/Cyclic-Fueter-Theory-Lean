@@ -55,10 +55,11 @@ theorem rec_bound {η ε : ℕ → ℂ} (h : Rec η ε) {M : ℕ} (hM : ∀ k, M
               have hk' : k ≤ n := by have := mem_range.mp hk; omega
               rw [norm_mul]
               have e : C * (1 / 2) ^ (n - k) = C * (1 / 2 : ℝ) ^ (n + 1) * 2 ^ (k + 1) := by
-                have : n + 1 = (n - k) + (k + 1) := by omega
-                nth_rewrite 2 [this]
-                rw [pow_add, mul_assoc, mul_assoc, ← mul_pow]
-                norm_num
+                have h4 : (1 / 2 : ℝ) ^ (n + 1) = (1 / 2) ^ (n - k) * (1 / 2) ^ (k + 1) := by
+                  rw [← pow_add]; congr 1; omega
+                have h5 : (1 / 2 : ℝ) ^ (k + 1) * 2 ^ (k + 1) = 1 := by rw [← mul_pow]; norm_num
+                rw [h4]
+                linear_combination (-(C * (1 / 2) ^ (n - k))) * h5
               calc _ ≤ ‖η (k + 1)‖ * (C * (1 / 2) ^ (n - k)) := mul_le_mul_of_nonneg_left (ih (n - k) (by omega)) (norm_nonneg _)
                 _ = _ := by rw [e]; ring
           _ = C * (1 / 2) ^ (n + 1) * ∑ k ∈ range (n + 1), ‖η (k + 1)‖ * 2 ^ (k + 1) := by rw [mul_sum]
@@ -341,6 +342,13 @@ theorem one_side (c : Fin 3 → ℂ) {M : ℕ} {x : Xs} (hx : Fs M x) (θ : ℝ)
     rw [one_pow]
     ring
 
+theorem prod_sum {a b : ℤ → ℂ} {A B : ℂ} (ha : HasSum a A) (hb : HasSum b B) :
+    HasSum (fun q : ℤ × ℤ => a q.1 * b q.2) (A * B) := by
+  have na : Summable fun i => ‖a i‖ := ha.summable.norm
+  have nb : Summable fun i => ‖b i‖ := hb.summable.norm
+  have hs : Summable fun q : ℤ × ℤ => a q.1 * b q.2 := summable_mul_of_summable_norm na nb
+  exact HasSum.mul ha hb hs
+
 /-- XV.13 の部品：`PointSplit` の U(θ)（ζ = 1）は、モード U_{r,r′} = vo r ⊗ vo r′ の、位相をつけた全部の和に等しい -/
 theorem bridge (c : Fin 3 → ℂ) {M : ℕ} {x : Xs} (hx : Fs M x) (θ : ℝ) {f g : R} (hf : Nx f) (hg : Nx g) (χ : (Fin 3 → ℂ) → ℂ) (p : Fin 3 → ℂ) :
     HasSum (fun q : ℤ × ℤ => (ev (pt x true) (vo c (ca c) q.1 f) * ph false θ ^ q.1)
@@ -350,13 +358,16 @@ theorem bridge (c : Fin 3 → ℂ) {M : ℕ} {x : Xs} (hx : Fs M x) (θ : ℝ) {
   have h2 := one_side c hx θ false hg
   rw [Bool.not_true] at h1
   rw [Bool.not_false] at h2
-  have h := (h1.mul h2 (summable_mul_of_summable_norm h1.summable.norm h2.summable.norm)).mul_right (χ (p - c))
-  convert h using 1
-  unfold Uz Ffg
-  simp only
-  rw [(ex_tsum c hx 1 θ).2]
-  unfold Ex
-  rw [Fintype.sum_bool, Complex.exp_add]
-  ring
+  have v : Uz c 1 θ (Ffg f g χ) (x, p)
+      = (Complex.exp (∑ a, ∑ n ∈ range M, uu c 1 θ true a n * x true a n) * ev (pt (x + vv c 1 θ) true) f)
+        * (Complex.exp (∑ a, ∑ n ∈ range M, uu c 1 θ false a n * x false a n) * ev (pt (x + vv c 1 θ) false) g) * χ (p - c) := by
+    unfold Uz Ffg
+    simp only
+    rw [(ex_tsum c hx 1 θ).2]
+    unfold Ex
+    rw [Fintype.sum_bool, Complex.exp_add]
+    ring
+  rw [v]
+  exact (prod_sum h1 h2).mul_right (χ (p - c))
 
 end CFT.MBridge

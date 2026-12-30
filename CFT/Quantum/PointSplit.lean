@@ -22,7 +22,7 @@ import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
 set_option maxHeartbeats 1000000
 
-namespace CFT.PSplit
+namespace CFT.PSplit -- 再
 
 open Filter Topology Finset CFT.UComm
 

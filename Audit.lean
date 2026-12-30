@@ -10553,6 +10553,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.MBridge.vo_gen
 #print axioms CFT.MBridge.ph_inv
 #print axioms CFT.MBridge.one_side
+#print axioms CFT.MBridge.prod_sum
 #print axioms CFT.MBridge.bridge
 #print axioms CFT.ModeEvolution.stableMode_hasDerivAt
 #print axioms CFT.ModeEvolution.stableMode_deriv_hasDerivAt
