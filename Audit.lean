@@ -680,6 +680,7 @@ import CFT.Quantum.NullSplitRaychaudhuri
 import CFT.Quantum.NumericCertificationAssembly
 import CFT.Quantum.OddDiracIndexMonopoleZeroMode
 import CFT.Quantum.OmegaQuantumGeometry
+import CFT.Quantum.OneConstraint
 import CFT.Quantum.OrbitInvariants
 import CFT.Quantum.OrbitPlane
 import CFT.Quantum.OrbitReduced
@@ -11799,6 +11800,24 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.OQ.oq_neck_invariant
 #print axioms CFT.OQ.oq_neck_unique
 #print axioms CFT.OQ.oq_potential_shift
+#print axioms CFT.OneC.U_neck
+#print axioms CFT.OneC.neck_background
+#print axioms CFT.OneC.cap_reduction
+#print axioms CFT.OneC.cap_background
+#print axioms CFT.OneC.U_expand
+#print axioms CFT.OneC.pX_d
+#print axioms CFT.OneC.gS_d
+#print axioms CFT.OneC.hj
+#print axioms CFT.OneC.yy_pos
+#print axioms CFT.OneC.sech_et
+#print axioms CFT.OneC.et_d
+#print axioms CFT.OneC.Sn_zero
+#print axioms CFT.OneC.Sn_X
+#print axioms CFT.OneC.neck_exact
+#print axioms CFT.OneC.neck_state
+#print axioms CFT.OneC.cap_mass
+#print axioms CFT.OneC.cap_exact
+#print axioms CFT.OneC.cap_expand
 #print axioms CFT.NeckOrbit.Kc_iB
 #print axioms CFT.NeckOrbit.hn_zero
 #print axioms CFT.NeckOrbit.iB_ge
