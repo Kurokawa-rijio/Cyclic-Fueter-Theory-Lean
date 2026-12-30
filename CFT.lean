@@ -592,12 +592,17 @@ import CFT.Quantum.MonopoleBounds
 import CFT.Quantum.MonopoleDiracBase
 import CFT.Quantum.MonopoleDiracGauge
 import CFT.Quantum.MonopoleDiracOperator
+import CFT.Quantum.MonopoleEinstein
 import CFT.Quantum.MonopoleEnergy
 import CFT.Quantum.MonopoleField
+import CFT.Quantum.MonopoleFixedPoint
+import CFT.Quantum.MonopoleFourDim
+import CFT.Quantum.MonopoleGravity
 import CFT.Quantum.MonopoleGravityLinear
 import CFT.Quantum.MonopoleGreen
 import CFT.Quantum.MonopoleModeAnalysis
 import CFT.Quantum.MonopoleProfile
+import CFT.Quantum.MonopoleRegularODE
 import CFT.Quantum.MonopoleSource
 import CFT.Quantum.MonopoleYangMills
 import CFT.Quantum.MonopoleZeroModeComplete
@@ -614,6 +619,7 @@ import CFT.Quantum.NeckFrameDirac
 import CFT.Quantum.NeckGeometricOptics
 import CFT.Quantum.NeckGrowthHeadline
 import CFT.Quantum.NeckGrowthMode
+import CFT.Quantum.NeckHedgehogBijection
 import CFT.Quantum.NeckHedgehogDirac
 import CFT.Quantum.NeckHedgehogGauge
 import CFT.Quantum.NeckInvariantConfiguration

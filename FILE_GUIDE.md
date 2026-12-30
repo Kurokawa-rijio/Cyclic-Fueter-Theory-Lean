@@ -2,7 +2,7 @@
 
 この一覧は `scripts/GenerateFileGuide.py` が現在のモジュール構成から生成する。各行の説明はそのモジュール冒頭のコメントの第1行であり、モジュール自身の主張の要約である。冒頭説明のないモジュールはその旨を明記する。定理数は `theorem` / `lemma` 宣言の字面の数であり、種類分類（定義・計算・部品・主張）ではない。
 
-モジュール総数: 1432（冒頭説明なし: 0）
+モジュール総数: 1437（冒頭説明なし: 0）
 
 ## Cartan（45 モジュール）
 
@@ -360,7 +360,7 @@
 | `CFT/Junction/RootJunctionJump.lean` | 根幹の見直し 1:接合での「跳び」の診断 | 5 |
 | `CFT/Junction/SphericalJunction.lean` | α-III.9(Z23):Gauss–Codazzi 分解と接合の統一(球対称での定式化) | 5 |
 
-## Quantum（650 モジュール）
+## Quantum（655 モジュール）
 
 | パス | 冒頭説明（第1行） | 定理・補題数 |
 |---|---|---:|
@@ -550,6 +550,7 @@
 | `CFT/Quantum/GravitonFock.lean` | 鍵 K3（XV.9 の Fock 空間）：独立な振動子の組の量子化。 | 58 |
 | `CFT/Quantum/GravitonHeadline.lean` | 鍵 K3（XV.9 の見出し）：帽子の幾何（a″ = −a）の上の重力波と、その Fock 空間。 | 14 |
 | `CFT/Quantum/GravitonModeGeneralSolution.lean` | 帽子の上の重力波のモード：方程式の同値、一般解、三つの系列の比較 | 4 |
+| `CFT/Quantum/GravityCentral.lean` | XV.13 の部品（B）：重力の組 (X, ρ) と W の、無限個のモードをもつ拘束の中心電荷。 | 22 |
 | `CFT/Quantum/GroundLevelBound.lean` | XII.8（n = 0）：H_K = p²/(4K) + K(1 − f²)² の、2 回微分可能な L² の固有関数の固有値は、どの K > 0 でも ½ より大きい | 24 |
 | `CFT/Quantum/H1BilocalAction.lean` | H1 ホログラフィー・第2段 (b) (H1-2b) : | 21 |
 | `CFT/Quantum/H1MatterCoupling.lean` | H1 ホログラフィー・第2段 (a) (H1-2a) : | 22 |
@@ -600,7 +601,7 @@
 | `CFT/Quantum/MeasurePositive.lean` | 正の試験関数（VI.8）。 | 11 |
 | `CFT/Quantum/MeasureSupport.lean` | 極限の測度は拘束面 h = 0 の上にある（VI.8）。 | 2 |
 | `CFT/Quantum/MeasureSymbol.lean` | 半古典極限の測度表示：試験関数の Fourier 変換（VI.8）。 | 13 |
-| `CFT/Quantum/MeasureTempered.lean` | 極限の測度の一意性の、二つの条件を外す（VI.8）。 | 14 |
+| `CFT/Quantum/MeasureTempered.lean` | 極限の測度の一意性：有限の条件を可積分の条件に弱め、載る条件を外したときの測度の全体を決める（VI.8）。 | 23 |
 | `CFT/Quantum/MeasureUnique.lean` | 極限の測度は一つ（VI.8）。 | 9 |
 | `CFT/Quantum/MeronAction.lean` | メロンの背景のまわりの Yang–Mills の作用の二次の変分（V.7′ の部品） | 11 |
 | `CFT/Quantum/MeronFields.lean` | S³ の上の実際の関数での揺らぎ（V.7′ の部品） | 29 |
@@ -632,9 +633,12 @@
 | `CFT/Quantum/MonopoleDiracOperator.lean` | 鍵 K2（VII.7）：S² の単極子の Dirac 作用素（部品 2）。枠の Dirac 作用素 `FrameDirac.dirac` から実際に作る。 | 19 |
 | `CFT/Quantum/MonopoleEnergy.lean` | XI.7-B の 3 段目:Prasad–Sommerfield 解のエネルギー 4π と、遠方での磁場の流束 | 19 |
 | `CFT/Quantum/MonopoleField.lean` | XI.7-B の 2 段目:Prasad–Sommerfield 解を ℝ³ の場として書く(中心でも滑らか) | 29 |
+| `CFT/Quantum/MonopoleFixedPoint.lean` | XI.7-B の重力の部分、4 段目:小さい結合での不動点の存在 | 43 |
 | `CFT/Quantum/MonopoleGravityLinear.lean` | XI.7-B の重力の部分、1 段目:Prasad–Sommerfield 解のまわりの線形化の、具体的な基本解 | 18 |
+| `CFT/Quantum/MonopoleGreen.lean` | XI.7-B の重力の部分、2 段目:線形化した方程式を解く積分の式と、その重みつきの評価 | 56 |
 | `CFT/Quantum/MonopoleModeAnalysis.lean` | 鍵 K2（VII.7）：成分の方程式の L² の解の完全性（部品 4）。 | 17 |
 | `CFT/Quantum/MonopoleProfile.lean` | XI.7-B の 1 段目:Prasad–Sommerfield 解の動径関数 W = x/sinh x、h = coth x − 1/x の、中心と遠方 | 30 |
+| `CFT/Quantum/MonopoleSource.lean` | XI.7-B の重力の部分、3 段目:重力から来る源の評価 | 49 |
 | `CFT/Quantum/MonopoleYangMills.lean` | XI.7-B の 2 段目の続き:Prasad–Sommerfield 解は 2 階の Yang–Mills–Higgs の方程式をみたす | 16 |
 | `CFT/Quantum/MonopoleZeroModeComplete.lean` | 鍵 K2（VII.7）：S² の単極子の Dirac 作用素のゼロモードの空間と、その次元（部品 6）。 | 23 |
 | `CFT/Quantum/MonopoleZeroModeHeadline.lean` | 鍵 K2（VII.7）：見出し「ゼロモード厳密解、2‖q‖ 個、カイラリティ sign(q)」（S² の単極子の Dirac 方程式）の組立て。 | 8 |
@@ -972,6 +976,7 @@
 | `CFT/Quantum/VII4Headline.lean` | VII.4 の見出し：S⁹ の楕円体変形で、面積で規格化した Dirac 作用素の最低固有値の 2 次の係数は 99/250 > 0。 | 8 |
 | `CFT/Quantum/VectorMode.lean` | 質量 m のベクトル場の縦波と、最小結合のスカラー場のモードの断熱展開（V.7 の部品） | 14 |
 | `CFT/Quantum/VectorStressCap.lean` | 自由なゲージ場（1 本）の、帽子の時空の上のエネルギー密度（V.7 の部品） | 5 |
+| `CFT/Quantum/Virasoro.lean` | XV.13 の部品（B）：無限個の振動子から作った L_n の交換関係と、中心項。 | 18 |
 | `CFT/Quantum/WDWAffineVariable.lean` | 命題集 `LEAN_GAP_TREES.md` 5-1（作用素の対称性）の残り：a 変数から | 8 |
 | `CFT/Quantum/WDWBoundaryConditions.lean` | 命題集 `LEAN_GAP_TREES.md` 5-8（波動関数の境界条件（特異境界での振る舞い））。 | 10 |
 | `CFT/Quantum/WDWBranchCombination.lean` | 命題集 `LEAN_GAP_TREES.md` 5-8（波動関数の境界条件（特異境界での振る舞い））の残り | 6 |
