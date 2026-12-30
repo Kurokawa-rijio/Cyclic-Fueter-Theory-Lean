@@ -294,6 +294,14 @@ theorem f4 (i h x s P n : ℂ) : (-(i * h * x * s / (2 * P * n))) ^ 2
   rw [neg_sq, div_pow]
   congr 1 <;> ring
 
+theorem f5 (x : ℂ) {h P : ℂ} (hh : h ≠ 0) (hP : P ≠ 0) :
+    -1 * (1 / 2) * h ^ 2 * x ^ 2 / (4 * P ^ 2 * (h / (2 * P))) = -(h * x ^ 2) / (4 * P) := by
+  have e : 4 * P ^ 2 * (h / (2 * P)) = 2 * P * h := by
+    field_simp
+    ring
+  rw [e, div_eq_div_iff (mul_ne_zero (mul_ne_zero two_ne_zero hP) hh) (mul_ne_zero four_ne_zero hP)]
+  ring
+
 /-- 指数関数の成分 e^{aρ + kX + κφ} の電荷を入れた重みは、重みの式の左辺の半分 -/
 theorem wt_value {hb al a k κ : ℝ} {lam mu nu : ℂ} (hh : hb ≠ 0) (hl : lam * mu = hb / Real.pi)
     (hn : nu * nu = hb / (2 * Real.pi)) :
@@ -326,7 +334,7 @@ theorem wt_value {hb al a k κ : ℝ} {lam mu nu : ℂ} (hh : hb ≠ 0) (hl : la
         = (Complex.I * Complex.I) * (h2 * h2) * hb ^ 2 * κ ^ 2 / (4 * Real.pi ^ 2 * (nu * nu)) :=
       f4 _ _ _ _ _ _
     rw [this, hn, Complex.I_mul_I, h2_sq]
-    field_simp; ring
+    exact f5 _ hh' hpi
   unfold wt
   rw [e1, e2, e3, e4]
   push_cast

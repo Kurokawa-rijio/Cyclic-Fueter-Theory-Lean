@@ -12,7 +12,7 @@ import Mathlib.Algebra.Polynomial.AlgebraMap
 
 set_option maxHeartbeats 1000000
 
-namespace CFT.VertM -- 再
+namespace CFT.VertM -- 再+
 
 open CFT.Vir CFT.GravC CFT.VertW Finset
 
