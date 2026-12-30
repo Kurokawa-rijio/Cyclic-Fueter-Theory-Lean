@@ -5,9 +5,15 @@
     H(0, x) = q(x)、H(1, x) = 1、q(x) = 1 なら H(t, x) = 1(すべての t)
   となるものがある(`null_rel`)。正方形の縁で q = 1 なら、縁を止めた変形になる。
 
-  作り方:q を滑らかな p で近似し(差 < 1/4)、小さい v を p(x) + s(x ∈ E、s ∈ ℝ)の形で書けないように選ぶ。
-  (x, s) は 3 次元以下で ℍ は 4 次元だから、そのような v はいくらでも近くにある。すると p₂ = p − v は決して実数にならず、
-  p₂ と 1 を結ぶ線分は 0 を通らない。q が 1 に近い所では、p₂ と 1 を混ぜて q = 1 の点を動かさないようにする。
+  作り方:q を滑らかな写像で近似し、小さい v を引いて、|p − q| < 1/2 で決して実数にならない p を作る(`exists_approx`)。
+  (x, s) ↦ (近似の値) + s の像は 3 次元以下で ℍ は 4 次元だから、像の外の v が 0 のいくらでも近くにある。
+  ρ = min(1, |1 − q|)、p' = (1 − ρ)·1 + ρ p とおくと |p' − q| < 1 で、q = 1 の点では p' = 1。
+  H は線分 q → p' → 1 を長さで割ったもの。前半は |p' − q| < 1 = |q| から、後半は p が実数でないことから、0 を通らない。
+
+  断り:
+    * 次元の条件は dim E + 1 < 4 の所で効く。3 次元では一般に偽(S³ を 1 回覆う写像)
+    * Mathlib のホモトピー群についての定理ではない。正方形の上の写像に使うには、正方形への射影で E 全体に延ばす。
+      止まるのは q = 1 の点だけなので、縁の値が 1 になるようにしてから使う
 -/
 import CFT.Quantum.HopfLift
 import Mathlib.Geometry.Manifold.PartitionOfUnity
@@ -22,7 +28,7 @@ open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- 連続写像の、実数値をとらない近似 -/
+/-- 次元 2 以下の族の、誤差 1/2 未満で実数値をとらない近似 -/
 theorem exists_approx (hE : finrank ℝ E ≤ 2) {q : E → ℍ[ℝ]} (hq : Continuous q) :
     ∃ p : E → ℍ[ℝ], Continuous p ∧ (∀ x, ‖p x - q x‖ < 1 / 2) ∧ ∀ x (s : ℝ), p x ≠ s • 1 := by
   obtain ⟨g, hg⟩ := exists_smooth_forall_mem_convex_of_local_const 𝓘(ℝ, E)
