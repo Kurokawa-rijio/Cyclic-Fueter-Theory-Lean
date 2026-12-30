@@ -13,6 +13,7 @@ import CFT.Quantum.HopfLift
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Topology.MetricSpace.HausdorffDimension
+import Mathlib.Tactic.Module
 
 namespace CFT.HopfDeg
 
@@ -30,7 +31,7 @@ theorem exists_approx (hE : finrank ℝ E ≤ 2) {q : E → ℍ[ℝ]} (hq : Cont
         (Metric.tendsto_nhds.mp hq.continuousAt) (1 / 4) (by norm_num)
       filter_upwards [h] with y hy
       rwa [Metric.mem_ball, dist_comm]⟩)
-  have hgs : ContDiff ℝ 1 g := g.contMDiff.contDiff.of_le le_top
+  have hgs : ContDiff ℝ 1 g := g.contMDiff.contDiff.of_le (mod_cast le_top)
   have hf : ContDiff ℝ 1 (fun z : E × ℝ => g z.1 + z.2 • (1 : ℍ[ℝ])) :=
     (hgs.comp contDiff_fst).add (contDiff_snd.smul contDiff_const)
   have hd : finrank ℝ (E × ℝ) < finrank ℝ ℍ[ℝ] := by
@@ -108,8 +109,8 @@ theorem null_rel (hE : finrank ℝ E ≤ 2) {q : E → ℍ[ℝ]} (hq : Continuou
       nlinarith [norm_nonneg (p' x - q x), ha0 t]
     · -- 後半:p' と 1 を結ぶ線分
       have e : W (t, x) = ((1 - b t) * (1 - ρ x) + b t) • (1 : ℍ[ℝ]) + ((1 - b t) * ρ x) • p x := by
-        simp only [W, p', heq, sub_self, zero_smul, zero_add, one_smul, smul_add, smul_smul, add_smul]
-        abel
+        simp only [W, p', heq]
+        module
       rw [e] at h0
       by_cases hc : (1 - b t) * ρ x = 0
       · rw [hc, zero_smul, add_zero] at h0
