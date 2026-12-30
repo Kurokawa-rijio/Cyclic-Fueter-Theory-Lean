@@ -3,7 +3,7 @@
 -/
 import CFT.Quantum.HomogeneousWave
 
-namespace CFT.FreeFieldExamples
+namespace CFT.FreeFieldExamples -- 再
 
 open CFT.Canon CFT.FreeField CFT.HomWave
 

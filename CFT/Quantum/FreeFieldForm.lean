@@ -15,7 +15,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
 set_option maxHeartbeats 400000
 
-namespace CFT.FreeField
+namespace CFT.FreeField -- 再
 
 open CFT.Canon CFT.XV12CanonicalMass
 
