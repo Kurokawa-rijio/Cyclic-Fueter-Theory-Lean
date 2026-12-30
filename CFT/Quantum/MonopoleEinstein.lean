@@ -331,7 +331,7 @@ theorem einstein_all (hr : 0 < r) {θ : ℝ} (hs : sin θ ≠ 0) (i j : Fin 4) :
         - -(n1 / (2 * q)) / q ^ 2 * (q * sg) ^ 2 * (sg * (n1 / (2 * q) + q * S)) * r)
       / ((q⁻¹) ^ 3 * (q * sg) ^ 3)
       = 2 * al * ((1 - w ^ 2) ^ 2 / (2 * r ^ 2) - r ^ 2 * hh1 ^ 2 / (2 * (q⁻¹) ^ 2)) := by
-    have k1 : r ^ 2 * hh1 ^ 2 / (2 * (q⁻¹) ^ 2) = r ^ 2 * q ^ 2 * hh1 ^ 2 / 2 := by field_simp
+    have k1 : r ^ 2 * hh1 ^ 2 / (2 * (q⁻¹) ^ 2) = r ^ 2 * q ^ 2 * hh1 ^ 2 / 2 := by field_simp; ring
     rw [k1, ← core]
     field_simp; ring
   have g33 : ∀ {x y : ℝ}, x = 2 * al * y → sin θ ^ 2 * x = 2 * al * (sin θ ^ 2 * y) := by
