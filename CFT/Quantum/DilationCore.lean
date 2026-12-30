@@ -9,7 +9,7 @@
   3. D̂ の定義域の全体（`dhat_domain`）：ψ の適当な代表が次をみたす ⇔ ψ が定義域に入る。φ ∈ L² があって、すべての K₁, K₂ > K₀ で
         √(K₂ − K₀)ψ(K₂) − √(K₁ − K₀)ψ(K₁) = ∫_{K₁}^{K₂} φ(K)/√(K − K₀) dK
      （(K − K₀)ψ′ + ½ψ = φ の積分した形）。そのとき D̂ψ = iħφ。
-  見出しは `vi6_dhat_core`。
+  見出しは `vi6_dhat_core`。ほとんどいたるところの微分の形との同値は `DilationDomain`（`intForm_iff`・`vi6_dhat_domain`）。
 -/
 import CFT.Quantum.AffineDilation
 import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff

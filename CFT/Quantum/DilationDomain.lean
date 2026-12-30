@@ -6,6 +6,7 @@
         ⇔ ψ は (K₀, ∞) で局所絶対連続で、ほとんどいたるところ (K − K₀)ψ′ + ½ψ = φ。
   だから D̂ の定義域は、ψ ∈ L²、局所絶対連続、(K − K₀)ψ′ + ½ψ ∈ L² をみたす ψ の全体で、D̂ψ = iħ((K − K₀)ψ′ + ½ψ)（`vi6_dhat_domain`）。
   局所絶対連続な関数はほとんどいたるところ微分できるので（`CFT.AbsCont.ac_diff`）、微分できることは仮定しない。
+  D̂ が V(u) = e^{−iuD̂/ħ} の生成子の意味をもつのは ħ ≠ 0 のとき。ħ = 0 では、同じ定義域の上の 0。
 -/
 import CFT.Quantum.DilationCore
 import CFT.Foundations.AbsContFtc
