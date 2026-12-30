@@ -115,8 +115,7 @@ theorem ac_of_w {K0 a b : ℝ} (ha : a ∈ Ioi K0) {ψ : ℝ → ℂ} (h : ACOn 
   have b4 : ‖F‖ + |M| * (wK K0 a)⁻¹ * ‖G‖ ≤ (1 + |M| * (wK K0 a)⁻¹) * (‖F‖ + ‖G‖) := by
     have := mul_nonneg (mul_nonneg (abs_nonneg M) ia) (norm_nonneg F)
     nlinarith [norm_nonneg G]
-  rw [mul_assoc]
-  exact mul_le_mul nv (b3.trans b4) (norm_nonneg _) ia
+  exact (mul_le_mul nv (b3.trans b4) (norm_nonneg _) ia).trans_eq (mul_assoc _ _ _).symm
 
 /-- 補題（中）：φ ∈ L² なら φ/√(K − K₀) は [a, b] ⊂ (K₀, ∞) で可積分 -/
 theorem phi_int {K0 a : ℝ} (ha : a ∈ Ioi K0) (b : ℝ) {φ : ℝ → ℂ} (hφ : Memℒp φ 2 (volume.restrict (Ioi K0))) :
