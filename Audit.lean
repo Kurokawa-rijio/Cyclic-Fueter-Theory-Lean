@@ -821,6 +821,7 @@ import CFT.Quantum.ReducedNeckAssembly
 import CFT.Quantum.ReducedVariationConverse
 import CFT.Quantum.ReissnerNordstromTemperature
 import CFT.Quantum.ResidualGauge
+import CFT.Quantum.ResolventCommutator
 import CFT.Quantum.ReviewFollowups
 import CFT.Quantum.RotatingNeckCurvature
 import CFT.Quantum.RotatingNeckGeometry
@@ -870,6 +871,7 @@ import CFT.Quantum.SemiclassicalFlow
 import CFT.Quantum.SemiclassicalLimit
 import CFT.Quantum.SemiclassicalMeasure
 import CFT.Quantum.SemiclassicalWigner
+import CFT.Quantum.SemigroupGenerator
 import CFT.Quantum.Sl2Multiplicity
 import CFT.Quantum.SphericalJetRealization
 import CFT.Quantum.SphericalReductionAngleDensity
@@ -13163,6 +13165,17 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Residual.gauge_action
 #print axioms CFT.Residual.span_independent
 #print axioms CFT.Residual.xv6_headline
+#print axioms CFT.PhysInner.cs_scale
+#print axioms CFT.PhysInner.gen_scale
+#print axioms CFT.PhysInner.norm_le_of_dense
+#print axioms CFT.PhysInner.logistic
+#print axioms CFT.PhysInner.mobius_small
+#print axioms CFT.PhysInner.intComm_small
+#print axioms CFT.PhysInner.intComm_of_infComm
+#print axioms CFT.PhysInner.ug_tend
+#print axioms CFT.PhysInner.gen_cov
+#print axioms CFT.PhysInner.infComm_of_intComm
+#print axioms CFT.PhysInner.commutator_iff
 #print axioms CFT.Review.cs_reflection
 #print axioms CFT.Review.cs_on_line
 #print axioms CFT.Review.im_cs_strictMono
@@ -14049,6 +14062,29 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Semiclassical.ibp2
 #print axioms CFT.Semiclassical.two2_qy
 #print axioms CFT.Semiclassical.two2_yy
+#print axioms CFT.PhysInner.Gen.sub
+#print axioms CFT.PhysInner.gen_accretive
+#print axioms CFT.PhysInner.cs_right
+#print axioms CFT.PhysInner.cs_abs
+#print axioms CFT.PhysInner.cs_int
+#print axioms CFT.PhysInner.cs_deriv
+#print axioms CFT.PhysInner.intertwine_of_gen
+#print axioms CFT.PhysInner.adj_of_gen
+#print axioms CFT.PhysInner.gen_inj1
+#print axioms CFT.PhysInner.resL_gen
+#print axioms CFT.PhysInner.resL_eq
+#print axioms CFT.PhysInner.resL_le
+#print axioms CFT.PhysInner.semigroup_unique
+#print axioms CFT.PhysInner.ug_mul
+#print axioms CFT.PhysInner.ug_zero
+#print axioms CFT.PhysInner.ug_cs
+#print axioms CFT.PhysInner.ug_neg
+#print axioms CFT.PhysInner.ug_adj
+#print axioms CFT.PhysInner.ug_gen_inv
+#print axioms CFT.PhysInner.ug_gen_neg
+#print axioms CFT.PhysInner.ug_skew
+#print axioms CFT.PhysInner.ug_deriv
+#print axioms CFT.PhysInner.ug_deriv_neg
 #print axioms CFT.Sl2Mult.nilpotent_of_comm
 #print axioms CFT.Sl2Mult.Triple.ladder
 #print axioms CFT.Sl2Mult.Triple.weight_of_ker

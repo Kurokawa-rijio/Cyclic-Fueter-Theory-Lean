@@ -252,3 +252,4 @@ theorem closed_intertwiner (ir : Irred R) {J : H →ₗ.[ℂ] H'} (hJ : J.IsClos
   exact ⟨d, ⟨A, a1⟩, (closable_intertwiner ir ⟨J, e⟩ h j0).2⟩
 
 end CFT.PhysInner
+
