@@ -331,6 +331,7 @@ import CFT.Junction.NullShellJunction
 import CFT.Junction.RealFunctionClosings
 import CFT.Junction.RealFunctionJunction
 import CFT.Junction.RootJunctionJump
+import CFT.Junction.SmoothJunctionLinear
 import CFT.Junction.SphericalJunction
 import CFT.Quantum.AdiabaticMode
 import CFT.Quantum.AffineDilation
@@ -6692,6 +6693,14 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.RootJunction.hamC_quadratic
 #print axioms CFT.RootJunction.junction_two_values
 #print axioms CFT.RootJunction.no_C2_junction
+#print axioms CFT.SmoothJunction.constr_of_linear
+#print axioms CFT.SmoothJunction.linA_continuous
+#print axioms CFT.SmoothJunction.linY_continuous
+#print axioms CFT.SmoothJunction.linY_start
+#print axioms CFT.SmoothJunction.linA_hasDeriv
+#print axioms CFT.SmoothJunction.linY_hasDeriv
+#print axioms CFT.SmoothJunction.linY_contDiff
+#print axioms CFT.SmoothJunction.shoot
 #print axioms CFT.Junction.classify_null
 #print axioms CFT.Junction.weak_second_derivative
 #print axioms CFT.Junction.shell_density
