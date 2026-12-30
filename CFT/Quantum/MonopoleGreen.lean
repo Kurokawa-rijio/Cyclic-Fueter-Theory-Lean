@@ -4,12 +4,12 @@
   MonopoleGravityLinear の基本解から、源 (s, t)、(f, g) に対する解を積分で作る(r > 0)。
     (A)  a = −∫_r^∞ (wC s + kC t)、b = ∫_0^r (wL s + kL t)、  P = a pL + b pC、Q = a qL + b qC
     (L)  a = −∫_r^∞ (pC f + qC g)、b = ∫_0^r (pL f + qL g)、  w = a wL + b wC、k = a kL + b kC
-  ρ = 1 + r、y = √(rρ) として、
+  源は r > 0 で連続とする。ρ = 1 + r、y = √(rρ)、M ≥ 0 として、
     |s| ≤ M √r e^{−r/2}、|t| ≤ M r²/(yρ³)  ⇒  |P| ≤ C_A M r e^{−r/2}、|Q| ≤ C_A M r²/ρ²
     |f| ≤ M r e^{−r/2}、|g| ≤ M/ρ²          ⇒  |w| ≤ C_L M r√r e^{−r/2}、|k| ≤ C_L M r/(yρ)
   で、P、Q は (A) の、w、k は (L) の解になる(solA, solL)。定数 C_A = 600000、C_L = 400 は最良ではない。
 
-  断り:線形化した方程式だけ。重力を入れた解の存在はまだ示していない。
+  断り:線形化した方程式の r > 0 での一つの解。一意性や r → 0 での境界の値は、ここでは述べていない。重力を入れた解の存在はまだ示していない。
 -/
 import CFT.Quantum.MonopoleBounds
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
