@@ -4,10 +4,12 @@
   s = r² とし、s > 0 で
     U = (1 − W)/r²、H = h/r、M = m/r³、w = −(W'/r + 2U)/r²、z = (h' − H)/r²
   とおく。RadialEYMH から Sys の微分方程式が出る(raw_dU … raw_ez)。
-  Near と Rough の粗い評価(U、H = O(s^{−1/4}) など)から出発し、方程式を使って、五つとも 0 の近くで有界であることを示す。
+  Near と Rough の粗い評価(U、H = O(s^{−1/4}) など)から出発し、方程式を使って五つとも 0 の近くで有界であることを示すための道具を用意する。
 
   定理:
-    * raw_sys:極限の値で延ばした五つの関数は Sys をみたす
+    * bdd_lim:微分が O(s^{−3/4}) なら、0 の近くで有界で、極限をもつ
+    * b_Fn、b_Gn、b_En:右辺の大きさ
+  Sys の仮定がそろうこと(raw_sys)は MonopoleSmooth。
 -/
 import CFT.Quantum.MonopoleCentre
 import CFT.Quantum.MonopoleEinstein
@@ -74,7 +76,7 @@ theorem alg_W2 (hr : r ≠ 0) (hn : pn (r ^ 2) M ≠ 0) :
   rw [alg_N al U H M w z hr, alg_S al U H w z hr, div_eq_iff hn]
   have e : (-(2 * U) - r ^ 2 * (Fn al (r ^ 2) U H M (r ^ 2 * w) / pn (r ^ 2) M)) * pn (r ^ 2) M
       = -(2 * U) * pn (r ^ 2) M - r ^ 2 * Fn al (r ^ 2) U H M (r ^ 2 * w) := by
-    field_simp; ring
+    field_simp
   rw [e, e_split]
   unfold Fn En pn; field_simp; ring
 
