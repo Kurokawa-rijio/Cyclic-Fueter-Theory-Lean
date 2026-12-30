@@ -10742,6 +10742,11 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NeckOrbit.orbit_plane
 #print axioms CFT.NeckOrbit.symp_plane
 #print axioms CFT.NeckOrbit.symp_nondeg
+#print axioms CFT.NeckOrbit.surf_base
+#print axioms CFT.NeckOrbit.same_orbit_iff_nonempty
+#print axioms CFT.NeckOrbit.symp_forms_nonempty
+#print axioms CFT.NeckOrbit.orbit_plane_nonempty
+#print axioms CFT.NeckOrbit.symp_nondeg_nonempty
 #print axioms CFT.TwoN.Osc.poly_gauss_integrable
 #print axioms CFT.TwoN.Osc.conj_eval
 #print axioms CFT.TwoN.Osc.gauss_sq

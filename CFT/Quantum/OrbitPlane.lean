@@ -14,6 +14,7 @@ import Mathlib.Topology.Maps.Proper.Basic
 import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Topology.Homeomorph
+import CFT.Foundations.HypothesisType
 
 namespace CFT.NeckOrbit
 
@@ -238,7 +239,8 @@ theorem wm_proper (hc : 0 < c) (hl : 0 < l) : IsProperMap fun p : Sf c l => wm c
           unfold Hfun
           field_simp
           ring
-        exact k.trans (by rw [mem_setOf_eq.1 h2, mul_zero])
+        simp only [mem_setOf_eq] at h2
+        exact k.trans (by rw [h2, mul_zero])
     rw [e]
     exact hC.inter_right (isClosed_eq (by fun_prop) continuous_const)
   refine hD.of_isClosed_subset (hK.isClosed.preimage (wm_cont hc)) fun p hp => ?_
@@ -370,5 +372,28 @@ theorem symp_nondeg (hc : 0 < c) (hl : 0 < l) {z : Pt} (h : Surf c l z) (h0 : z 
       positivity
     exact ⟨_, _, v1, v2, sp, fin _ _ v1 v2 sp⟩
 
-end CFT.NeckOrbit
+/-! ### 仮定をみたす例（c = ℓ = 1、K = K₀ の点 (1, 1, 0, 0) と、K > K₀ の点） -/
 
+theorem surf_base (a q : ℝ) : Surf 1 1 ⟨a, 1, 0, q⟩ := by
+  refine ⟨one_pos, ?_⟩
+  show Hfun a 1 0 q 1 1 = 0
+  unfold Hfun
+  simp
+
+theorem same_orbit_iff_nonempty : hyp% same_orbit_iff :=
+  ⟨1, 1, one_pos, one_pos, ⟨1, 1, 0, 0⟩, ⟨1, 1, 0, 0⟩, surf_base 1 0, surf_base 1 0, trivial⟩
+
+theorem symp_forms_nonempty : hyp% symp_forms := by
+  refine ⟨1, 1, one_pos, one_pos, fun t => ⟨1 + t, 1, 0, 0⟩, fun t => ⟨1, 1, 0, 0 + t⟩, ⟨1, 0, 0, 0⟩, ⟨0, 0, 0, 1⟩,
+    ⟨(hasDerivAt_id' _).const_add 1, hasDerivAt_const _ _, hasDerivAt_const _ _, hasDerivAt_const _ _⟩,
+    ⟨hasDerivAt_const _ _, hasDerivAt_const _ _, hasDerivAt_const _ _, (hasDerivAt_id' _).const_add 0⟩,
+    Eventually.of_forall fun t => surf_base (1 + t) 0, Eventually.of_forall fun t => surf_base 1 (0 + t), ?_, trivial⟩
+  show (⟨1, 1, 0, 0 + 0⟩ : Pt) = ⟨1 + 0, 1, 0, 0⟩
+  rw [add_zero, add_zero]
+
+theorem orbit_plane_nonempty : hyp% orbit_plane := ⟨1, 1, one_pos, one_pos, trivial⟩
+
+theorem symp_nondeg_nonempty : hyp% symp_nondeg :=
+  ⟨1, 1, one_pos, one_pos, ⟨1, 1, 0, 0⟩, surf_base 1 0, fun h => one_ne_zero (congrArg Pt.a h), trivial⟩
+
+end CFT.NeckOrbit
