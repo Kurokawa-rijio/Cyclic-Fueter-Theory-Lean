@@ -191,7 +191,8 @@ theorem smD_orth {w : H} (h : ∀ x ∈ smD U, (inner w x : ℂ) = 0) : w = 0 :=
     exact U.map_eq_zero_iff.1 z'
   · have c1 : ContDiff ℝ 1 fun K => ((g K : ℝ) : ℂ) := Complex.ofRealCLM.contDiff.comp (g1.of_le (by exact_mod_cast (le_top : (1 : ℕ∞) ≤ ⊤)))
     have c2 : HasCompactSupport fun K => ((g K : ℝ) : ℂ) := g2.comp_left (g := fun r : ℝ => (r : ℂ)) Complex.ofReal_zero
-    have c3 : tsupport (fun K => ((g K : ℝ) : ℂ)) ⊆ Ioi K0 := (closure_mono fun K hK hz => hK (by show ((g K : ℝ) : ℂ) = 0; rw [hz, Complex.ofReal_zero])).trans g3
+    have c3 : tsupport (fun K => ((g K : ℝ) : ℂ)) ⊆ Ioi K0 := (closure_mono (show Function.support (fun K => ((g K : ℝ) : ℂ)) ⊆ Function.support g from
+      fun K hK hz => hK (by show ((g K : ℝ) : ℂ) = 0; rw [hz, Complex.ofReal_zero]))).trans g3
     have m : Memℒp (fun K => ((g K : ℝ) : ℂ)) 2 (volume.restrict (Ioi K0)) := (c1.continuous.memℒp_of_hasCompactSupport c2).restrict _
     have hx : U (U.symm (m.toLp _)) =ᵐ[volume.restrict (Ioi K0)] fun K => ((g K : ℝ) : ℂ) := by rw [U.apply_symm_apply]; exact m.coeFn_toLp
     have o := h _ ⟨_, c1, c2, c3, hx⟩
@@ -251,7 +252,7 @@ theorem int_functional {K0 a : ℝ} (ha : a ∈ Ioi K0) (b : ℝ) : ∃ e : HK K
     filter_upwards [m.coeFn_toLp] with K h
     rw [h]
     by_cases hK : K ∈ Ioc a b
-    · rw [indicator_of_mem hK, indicator_of_mem hK, RCLike.inner_apply, RCLike.conj_ofReal, Complex.ofReal_inv, div_eq_mul_inv, mul_comm]
+    · rw [indicator_of_mem hK, indicator_of_mem hK, RCLike.inner_apply, Complex.conj_ofReal, Complex.ofReal_inv, div_eq_mul_inv, mul_comm]
     · rw [indicator_of_not_mem hK, indicator_of_not_mem hK, inner_zero_left]
   have i := (L2.integrable_inner (𝕜 := ℂ) (m.toLp _) f).congr e
   rw [integrable_indicator_iff measurableSet_Ioc] at i
@@ -305,6 +306,7 @@ theorem smooth_form {K0 : ℝ} {ψ : ℝ → ℂ} (h : ContDiff ℝ 1 ψ) : IntF
       show ((1 / (2 * wK K0 K) : ℝ) : ℂ) * ((wK K0 K : ℝ) : ℂ) = 1 / 2
       push_cast
       field_simp
+      ring
     linear_combination ψ K * e
   have c : ContinuousOn (fun K => dil K0 ψ K / ((wK K0 K : ℝ) : ℂ)) (uIcc K1 K2) := by
     have c1 : Continuous (dil K0 ψ) := by
@@ -414,7 +416,7 @@ theorem gen_of_form {x y : H} {ψ : ℝ → ℂ} (hx : U x =ᵐ[volume.restrict 
     have nb : uIcc ((K0 + K) / 2) (K + 1) ∈ 𝓝 K := by
       rw [uIcc_of_le (by linarith)]
       exact Icc_mem_nhds (by linarith) (by linarith)
-    refine ((c.continuousAt nb).const_add (m ((K0 + K) / 2))).congr ?_
+    refine (continuousAt_const (y := m ((K0 + K) / 2)) |>.add (c.continuousAt nb)).congr ?_
     filter_upwards [Ioi_mem_nhds hK'] with t ht
     rw [← m1 _ a t ht]
     ring
@@ -455,7 +457,7 @@ theorem gen_of_form {x y : H} {ψ : ℝ → ℂ} (hx : U x =ᵐ[volume.restrict 
   have c0 : c = 0 := by
     by_contra hn
     have i : IntegrableOn (fun K => ‖z K‖ ^ 2) (Ioi (K0 + 1)) volume :=
-      ((Lp.memℒp z).integrable_norm_pow two_ne_zero).mono_measure (Measure.restrict_mono (Ioi_subset_Ioi (by linarith)) le_rfl)
+      ((memℒp_two_iff_integrable_sq_norm (Lp.aestronglyMeasurable z)).1 (Lp.memℒp z)).mono_measure (Measure.restrict_mono (Ioi_subset_Ioi (by linarith)) le_rfl)
     have j : IntegrableOn (fun _ : ℝ => ‖c‖ ^ 2) (Ioi (K0 + 1)) volume := by
       refine Integrable.mono' i aestronglyMeasurable_const ?_
       rw [ae_restrict_iff' measurableSet_Ioi]
