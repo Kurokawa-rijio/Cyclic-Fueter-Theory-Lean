@@ -631,6 +631,7 @@ import CFT.Quantum.NeckHedgehogDirac
 import CFT.Quantum.NeckHedgehogFields
 import CFT.Quantum.NeckHedgehogGauge
 import CFT.Quantum.NeckHedgehogModes
+import CFT.Quantum.NeckHedgehogNorm
 import CFT.Quantum.NeckInvariantConfiguration
 import CFT.Quantum.NeckKillingFields
 import CFT.Quantum.NeckKillingSigns
@@ -11012,7 +11013,11 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NeckDirac.gL_cont
 #print axioms CFT.NeckDirac.cC_cont
 #print axioms CFT.NeckDirac.xv22_axis
+#print axioms CFT.NeckDirac.xv22_axis_iff
+#print axioms CFT.NeckDirac.xv22_solutions
 #print axioms CFT.NeckDirac.Dc_zero
+#print axioms CFT.NeckDirac.xv22_axis_iff_nonempty
+#print axioms CFT.NeckDirac.xv22_solutions_nonempty
 #print axioms CFT.NeckDirac.xv22_field_corr_nonempty
 #print axioms CFT.NeckDirac.xv22_axis_nonempty
 #print axioms CFT.NeckDirac.half_facts
@@ -11040,9 +11045,18 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NeckDirac.rt_singlet
 #print axioms CFT.NeckDirac.rt_md
 #print axioms CFT.NeckDirac.Ut_md
+#print axioms CFT.NeckDirac.md_inj
 #print axioms CFT.NeckDirac.zm_const
 #print axioms CFT.NeckDirac.xv22_sphere_modes
 #print axioms CFT.NeckDirac.xv22_sphere_modes_nonempty
+#print axioms CFT.NeckDirac.Pb_meas
+#print axioms CFT.NeckDirac.Km_image
+#print axioms CFT.NeckDirac.Km_inj
+#print axioms CFT.NeckDirac.Kd_det
+#print axioms CFT.NeckDirac.Km_deriv
+#print axioms CFT.NeckDirac.cart_change
+#print axioms CFT.NeckDirac.xv22_norm
+#print axioms CFT.NeckDirac.xv22_norm_nonempty
 #print axioms CFT.NeckInvariant.deltaOmega_xi0
 #print axioms CFT.NeckInvariant.deltaOmega_xi1
 #print axioms CFT.NeckInvariant.deltaOmega_xi2

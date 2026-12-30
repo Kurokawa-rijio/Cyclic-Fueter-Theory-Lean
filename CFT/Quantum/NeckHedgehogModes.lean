@@ -2,9 +2,10 @@
   XV.22（9）：球面のゼロモードは、直交座標の枠では ε と (x̂·σ)ε。
 
   首の断面の一点 (η, ρ) を固定する。UΨ のどの成分（等スピン k、AdS₂ のスピン i）も球面のゼロモード（`zeroModes (qk k)`）であることと、
-      Ψ = (α₁ε + β₁(x̂·σ)ε, α₂ε + β₂(x̂·σ)ε)（α, β は角度によらない複素数）
+      z 軸の外（0 < θ < π）で Ψ = (α₁ε + β₁(x̂·σ)ε, α₂ε + β₂(x̂·σ)ε)（α, β は角度によらない複素数）
   であることは同値（`xv22_sphere_modes`）。V ε Vᵀ = ε（det V = 1）、V(x̂·σ)εVᵀ = −σ₃ε なので、右辺では UΨ の成分は定数になる。
-  ε と (x̂·σ)ε は z 軸の上（球面の両極）でも同じ式で決まる。係数 α₁、β₁、α₂、β₂ の 4 個は、等スピン 2 × AdS₂ のスピン 2 に対応する。
+  係数 (α₁, β₁, α₂, β₂) は Ψ からただ一つ決まる（`md_inj`）。4 個は、等スピン 2 × AdS₂ のスピン 2 の個数に等しい。
+  式 ε、(x̂·σ)ε は z 軸の上でも定義されるが、そこでの Ψ の値については何も主張しない。
 -/
 import CFT.Quantum.NeckHedgehogFields
 import CFT.Quantum.NeckReductionHeadline
@@ -62,6 +63,18 @@ theorem rt_md (θ φ : ℝ) {s : ℝ} (hs : 0 < s) (α β : ℂ) : rt (gV θ φ)
 theorem Ut_md (θ φ : ℝ) {s : ℝ} (hs : 0 < s) (α₁ β₁ α₂ β₂ : ℂ) :
     Ut θ φ (md α₁ β₁ α₂ β₂ (Xs s θ φ)) = J (nab α₁ β₁, nab α₂ β₂) :=
   congrArg J (Prod.ext (rt_md θ φ hs α₁ β₁) (rt_md θ φ hs α₂ β₂))
+
+/-- 補題（中）：係数はただ一つ -/
+theorem md_inj (θ φ : ℝ) {s : ℝ} (hs : 0 < s) {α₁ β₁ α₂ β₂ a₁ b₁ a₂ b₂ : ℂ} (h : md α₁ β₁ α₂ β₂ (Xs s θ φ) = md a₁ b₁ a₂ b₂ (Xs s θ φ)) :
+    α₁ = a₁ ∧ β₁ = b₁ ∧ α₂ = a₂ ∧ β₂ = b₂ := by
+  have k : ∀ {α β a b : ℂ}, α • e2 + β • xe (Xs s θ φ) = a • e2 + b • xe (Xs s θ φ) → α = a ∧ β = b := fun {α β a b} e => by
+    have n : nab α β = nab a b := by rw [← rt_md θ φ hs, ← rt_md θ φ hs, e]
+    have n1 : α - β = a - b := congrFun (congrFun n 0) 1
+    have n2 : -α - β = -a - b := congrFun (congrFun n 1) 0
+    exact ⟨by linear_combination (n1 - n2) / 2, by linear_combination (-n1 - n2) / 2⟩
+  obtain ⟨h1, h2⟩ := k (congrArg Prod.fst h)
+  obtain ⟨h3, h4⟩ := k (congrArg Prod.snd h)
+  exact ⟨h1, h2, h3, h4⟩
 
 /-- 補題（中）：電荷 ±½ の球面のゼロモードは、帯の上で定数 -/
 theorem zm_const (k : Fin 2) (ψ : ℝ × ℝ → Fin 2 → ℂ) :
@@ -126,7 +139,8 @@ theorem xv22_sphere_modes {ρ : ℝ} (hρ : ρ ∈ Ioo 0 π) (η : ℝ) (Ψ : �
     have z2 : ∀ i, a 1 i 0 = 0 := fun i => Pi.single_eq_of_ne (by decide) _
     have g1 := f (Ji a).1 (by show -(Complex.I * (a 0 0 1 + a 0 1 1)) / 2 = 0; rw [z1, z1]; simp) (by show (a 1 0 0 - a 1 1 0) / 2 = 0; rw [z2, z2]; simp)
     have g2 := f (Ji a).2 (by show (a 0 1 1 - a 0 0 1) / 2 = 0; rw [z1, z1]; simp) (by show Complex.I * (a 1 0 0 + a 1 1 0) / 2 = 0; rw [z2, z2]; simp)
-    refine ⟨_, _, _, _, fun θ hθ φ => (Ut_bijective θ φ).1 ((ha θ hθ φ).trans ?_)⟩
+    refine ⟨((Ji a).1 0 1 - (Ji a).1 1 0) / 2, -((Ji a).1 0 1 + (Ji a).1 1 0) / 2, ((Ji a).2 0 1 - (Ji a).2 1 0) / 2, -((Ji a).2 0 1 + (Ji a).2 1 0) / 2,
+      fun θ hθ φ => (Ut_bijective θ φ).1 ((ha θ hθ φ).trans ?_)⟩
     rw [Ut_md θ φ s0, g1, g2]
     exact (J_Ji a).symm
   · rintro ⟨α₁, β₁, α₂, β₂, h⟩ k i
