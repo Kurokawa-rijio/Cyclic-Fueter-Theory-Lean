@@ -2,8 +2,8 @@
   XV.22（11）：0 でない解の例。
 
   動径の関数 f が sin ρ·f′ = (W + ½cos ρ)f をみたせば、Ψ = (f(ρ)ε, 0)（ρ = 2arctan|x|）は、直交座標の枠の Dirac 方程式 D_直交Ψ = 0 の解（`radial_solution`）。
-  W = 0 では f = √(sin ρ)。これは x ≠ 0 で C¹ 級で、どこでも 0 でなく、UΨ も一方向の単極子の中の Dirac 方程式の 0 でない解（`xv22_solution`）。
-  だから、`xv22_axis_iff`・`xv22_solutions` の同値は、0 でない解をもつ。
+  W = 0 では f = √(sin ρ)。これは x ≠ 0 で C¹ 級で、x ≠ 0 のどこでも 0 でなく、UΨ も一方向の単極子の中の Dirac 方程式の 0 でない解（`xv22_solution`）。
+  だから、W = 0 の場合に、`xv22_axis_iff`・`xv22_solutions` の同値は 0 でない解をもつ。
 -/
 import CFT.Quantum.NeckHedgehogFields
 
@@ -128,7 +128,7 @@ theorem Ps_ne {z : ℝ × (Fin 3 → ℝ)} (hz : z.2 ≠ 0) : Ps z ≠ 0 := by
   rw [mul_one, Complex.ofReal_eq_zero] at k
   exact (Real.sqrt_pos.2 (sin_pos_of_mem_Ioo (rho_mem (nr_pos_of_ne hz)))).ne' k
 
-/-- XV.22（定理・重・主）：0 でない解。Ψ = (√(sin ρ)ε, 0) は x ≠ 0 で C¹ 級、どこでも 0 でなく、ヘッジホッグの W = 0 の場の中の Dirac 方程式をみたす。
+/-- XV.22（定理・重・主）：0 でない解。Ψ = (√(sin ρ)ε, 0) は x ≠ 0 で C¹ 級、x ≠ 0 のどこでも 0 でなく、ヘッジホッグの W = 0 の場の中の Dirac 方程式をみたす。
     UΨ も 0 < ρ < π、0 < θ < π のどこでも 0 でなく、一方向の単極子の場の中の Dirac 方程式をみたす -/
 theorem xv22_solution {l : ℝ} (hl : 0 < l) :
     ContDiffOn ℝ 1 Ps {z | z.2 ≠ 0} ∧ (∀ z : ℝ × (Fin 3 → ℝ), z.2 ≠ 0 → Dc l (fun _ => 0) Ps z = 0 ∧ Ps z ≠ 0) ∧

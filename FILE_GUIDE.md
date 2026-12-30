@@ -2,7 +2,7 @@
 
 この一覧は `scripts/GenerateFileGuide.py` が現在のモジュール構成から生成する。各行の説明はそのモジュール冒頭のコメントの第1行であり、モジュール自身の主張の要約である。冒頭説明のないモジュールはその旨を明記する。定理数は `theorem` / `lemma` 宣言の字面の数であり、種類分類（定義・計算・部品・主張）ではない。
 
-モジュール総数: 1455（冒頭説明なし: 0）
+モジュール総数: 1457（冒頭説明なし: 0）
 
 ## Cartan（45 モジュール）
 
@@ -360,7 +360,7 @@
 | `CFT/Junction/RootJunctionJump.lean` | 根幹の見直し 1:接合での「跳び」の診断 | 5 |
 | `CFT/Junction/SphericalJunction.lean` | α-III.9(Z23):Gauss–Codazzi 分解と接合の統一(球対称での定式化) | 5 |
 
-## Quantum（672 モジュール）
+## Quantum（674 モジュール）
 
 | パス | 冒頭説明（第1行） | 定理・補題数 |
 |---|---|---:|
@@ -440,6 +440,7 @@
 | `CFT/Quantum/ConstraintAlgebra.lean` | 鍵 K4（XV.12）：球対称な EYM の拘束の代数が閉じること（汎関数としての主張）と、見出しの組立て。 | 32 |
 | `CFT/Quantum/ConstraintJets.lean` | 鍵 K4（XV.12）：球対称な EYM の拘束 H、H_x の変分の計算（多項式の部分）。 | 16 |
 | `CFT/Quantum/ConstraintUniqueness.lean` | 鍵 K3（XV.6）：拘束と Yang–Mills の方程式が、W を Ω から符号を除いて決めること。中心拡大の分裂。 | 19 |
+| `CFT/Quantum/ContourComponent.lean` | XV.13 の部品（B）：`QuantumPotential` の積分の各成分が、モードの代数で重み 1 をもつこと。 | 3 |
 | `CFT/Quantum/CoupledTensorModes.lean` | 鍵 K3（XV.10-T の線形化）：重力波とゲージ場のテンソルのモードの 2 × 2 の連立方程式と、左右の対称性。 | 17 |
 | `CFT/Quantum/CylinderDiracReduction.lean` | 鍵 K2（XV.20 の帰着）：4 次元の計量 Ω²(−dη² + g_{S³}) の質量のない Dirac 方程式を、ℝ × S³ の上の方程式に帰着する。 | 27 |
 | `CFT/Quantum/CylinderNoStatic.lean` | 首（円柱）の族：2ℓ² < R² では時間の向きに静的な解がない | 4 |
@@ -663,12 +664,13 @@
 | `CFT/Quantum/NeckGeometricOptics.lean` | 鍵 K6（X.2）：首 −dt² + cos²(t/ℓ)dz² の上の波、アイコナール方程式、質量ゼロの Hamilton–Jacobi 方程式。 | 17 |
 | `CFT/Quantum/NeckGrowthHeadline.lean` | XI.1（2）：首の不安定性の時間スケール。見出しの組立て。 | 4 |
 | `CFT/Quantum/NeckGrowthMode.lean` | XI.1（1）：首の上の W のゆらぎの、時間とともに増えるモードの存在と増える速さの下限。 | 6 |
-| `CFT/Quantum/NeckHedgehogBijection.lean` | XV.22（7）：場の変換 U は各点で全単射で、φ について一価、成分の 2 乗の和を 2 倍にする。 | 16 |
+| `CFT/Quantum/NeckHedgehogBijection.lean` | XV.22（7）：場の変換 U は各点で全単射で、φ について一価、成分の絶対値の 2 乗の和を 2 倍にする。 | 16 |
 | `CFT/Quantum/NeckHedgehogDirac.lean` | XV.22（6）：ヘッジホッグの場の中の Dirac 作用素（直交座標の枠）と、一方向の単極子の場の中の Dirac 作用素（球面の枠）の対応。 | 39 |
 | `CFT/Quantum/NeckHedgehogFields.lean` | XV.22（8）：U による場の対応と、Dirac 方程式の解の対応。 | 35 |
 | `CFT/Quantum/NeckHedgehogGauge.lean` | XV.22（5）：ヘッジホッグの場と、一方向の単極子 A³ = cos θ dφ をつなぐゲージ変換。 | 21 |
 | `CFT/Quantum/NeckHedgehogModes.lean` | XV.22（9）：球面のゼロモードは、直交座標の枠では ε と (x̂·σ)ε。 | 8 |
 | `CFT/Quantum/NeckHedgehogNorm.lean` | XV.22（10）：L² ノルムの対応（体積要素を含む）。 | 8 |
+| `CFT/Quantum/NeckHedgehogSolution.lean` | XV.22（11）：0 でない解の例。 | 9 |
 | `CFT/Quantum/NeckInvariantConfiguration.lean` | 不変な配位の分類：生成子の作用から不変性の式を導く | 14 |
 | `CFT/Quantum/NeckKillingFields.lean` | 鍵 K1（XV.7）：帽子のゲージの対称性 = 首 AdS₂ の無限小の等長変換。 | 15 |
 | `CFT/Quantum/NeckKillingSigns.lean` | 首の dilaton が選ぶ Killing ベクトルと温度：温度を仮定しない形 | 3 |
@@ -863,7 +865,7 @@
 | `CFT/Quantum/QG9TensorMixing.lean` | QG9・QG11′：物質と重力子を乗せたミニ超空間と、テンソル部門の 2×2 の混合 | 8 |
 | `CFT/Quantum/QuantizationPhaseU2.lean` | 命題 1：量子化の位相の正体 ― ケイリー変換と π₁(U(2)) = ℤ の指標 | 8 |
 | `CFT/Quantum/QuantizationUnitsStage2.lean` | 命題帳 段2（QG15・QG5b・L2・QG17・QG19）：量子化条件の単位合わせと、一様モードの零点 | 12 |
-| `CFT/Quantum/QuantumPotential.lean` | XV.13 の部品（B）：実際の相互作用 U（W² と W⁴ の部分も含む）の量子補正を、ħ について厳密に作る。 | 58 |
+| `CFT/Quantum/QuantumPotential.lean` | XV.13 の部品（B）：実際の相互作用 U（W² と W⁴ の部分も含む）の量子補正を、ħ について厳密に作る。 | 59 |
 | `CFT/Quantum/QuantumSphericalWDW.lean` | 理論の完成・段階 3:球対称な部分の Wheeler–DeWitt 方程式(G = 1) | 10 |
 | `CFT/Quantum/QuantumStressBackreaction.lean` | α-V.7 (Z31):量子場の応力と重力の反作用(帽子 = 閉じた輻射 FRW) | 5 |
 | `CFT/Quantum/QuantumStressBackreactionAssembly.lean` | 共形場の量子応力と半古典的な反作用の組立て | 1 |

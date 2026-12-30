@@ -801,6 +801,11 @@
   - `CFT/Quantum/NeckFrameDirac.lean`：`lconn_neck`
   - `CFT/Quantum/NeckHedgehogGauge.lean`：`xv22_hedgehog_gauge`、`hedA_pull`、`gauge_cov`
   - `CFT/Quantum/NeckHedgehogDirac.lean`：`xv22_dirac_corr`、`dirac_corr`
+  - `CFT/Quantum/NeckHedgehogBijection.lean`：`Ut_bijective`、`UF_period`、`Ut_norm`
+  - `CFT/Quantum/NeckHedgehogFields.lean`：`xv22_field_corr`、`xv22_axis`、`xv22_axis_iff`、`xv22_solutions`
+  - `CFT/Quantum/NeckHedgehogModes.lean`：`xv22_sphere_modes`、`md_inj`
+  - `CFT/Quantum/NeckHedgehogNorm.lean`：`xv22_norm`、`cart_change`
+  - `CFT/Quantum/NeckHedgehogSolution.lean`：`xv22_solution`、`radial_solution`
 - **XV.23**（完（連言）Dirac 場(4)反作用を含む整合性
   - `CFT/Foundations/ClaimAssembly.lean`：`fer_ym_constraint_prop`
   - `CFT/Quantum/FermionDiracSpectrum.lean`：`fer_constraint_prop`、`fer_ym_conservation`
