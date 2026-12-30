@@ -494,6 +494,7 @@ import CFT.Quantum.FrameEinsteinAttr
 import CFT.Quantum.FrameEinsteinLinear
 import CFT.Quantum.FrameStressLinear
 import CFT.Quantum.FrameYangMillsLinear
+import CFT.Quantum.FreeFieldForm
 import CFT.Quantum.FwBetaNeckAssembly
 import CFT.Quantum.GaugeCurvature
 import CFT.Quantum.GaugeFieldRealization
@@ -520,6 +521,7 @@ import CFT.Quantum.HiggsLinearized
 import CFT.Quantum.HiggsNeckStability
 import CFT.Quantum.HiggsReduction
 import CFT.Quantum.HjWkbSigmaExistence
+import CFT.Quantum.HomogeneousWave
 import CFT.Quantum.IdempotentRankTrace
 import CFT.Quantum.InitialPacket
 import CFT.Quantum.InvLocal
@@ -1293,6 +1295,7 @@ import CFT.Unification.NonemptyA
 import CFT.Unification.NonemptyB
 import CFT.Unification.NonemptyC
 import CFT.Unification.NonemptyD
+import CFT.Unification.NonemptyFreeField
 import CFT.Unification.NonemptyHandA
 import CFT.Unification.NonemptyHandB
 import CFT.Unification.NonemptyHandC
