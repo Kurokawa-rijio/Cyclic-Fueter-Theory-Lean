@@ -5,9 +5,9 @@
   （1）「K × E* で有限」は「すべての試験関数 b で b̂ が ν で可積分」に弱められる（`measure_unique_int`）。
       W の Fourier 変換 g(P) = (Re J(P))² ≥ 0 をかけると、gν は K × E* で有限で、g·b̂ はまた試験関数（y についての畳み込み W ⋆ b）の Fourier 変換。
       だから gν₁ = gν₂。g は中心 P₀ の近くで正で、P₀ を動かした可算個の g で E* を覆う。
-      有限なら可積分（`finite_int`）で、逆は成り立たない：q = 0 の上の dP は K × E* で無限大だが、すべての b̂ が可積分（`tempered_not_finite`、O = E の例）。
-      可積分の条件は、m = ∫b̂ dν が 0 でなければ自動的に成り立つ（`int_auto`）。m = 0 のときは要る（積分できないとき積分を 0 とする約束のため。`int_needed`）。
-  （2）「O × E* に載る」は外せない。m(b) = ∫b̂ dν′ をみたす ν′ の全体は、O × E* への制限がただ一つの ν に等しいものの全体（`limit_measure_class`）。
+      有限なら可積分（`finite_int`）で、逆は成り立たない：q = 0 の上の dP は、0 ∈ K なら K × E* で無限大だが、すべての b̂ が可積分（`tempered_not_finite`、E ≠ 0、O = E の例）。
+      可積分の条件は、m = ∫b̂ dν が 0 でなければ自動的に成り立つ（`int_auto`）。m = 0 のときは要る（O ≠ ∅。積分できないとき積分を 0 とする約束のため。`int_needed`）。
+  （2）「O × E* に載る」は外せない。すべての b̂ が ν′ で可積分で m(b) = ∫b̂ dν′ をみたす ν′ の全体は、O × E* への制限がただ一つの ν に等しいものの全体（`limit_measure_class`）。
       b̂ は O × E* の外で 0 なので、外に何を足しても m は変わらない。載る条件だけを外しても一意なのは O = E のときだけ（`carrier_needed`）。
 -/
 import CFT.Quantum.FlowInvOpen
