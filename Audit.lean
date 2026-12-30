@@ -10689,7 +10689,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.MonopoleCentre.ex_OO
 #print axioms CFT.PsMonopole.Adm.ninth
 #print axioms CFT.PsMonopole.Ce.le
-#print axioms CFT.PsMonopole.Ce.to
+#print axioms CFT.PsMonopole.Ce.cast
 #print axioms CFT.PsMonopole.Ce.add
 #print axioms CFT.PsMonopole.Ce.neg
 #print axioms CFT.PsMonopole.Ce.sub
