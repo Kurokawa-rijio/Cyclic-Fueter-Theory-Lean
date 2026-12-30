@@ -24,7 +24,7 @@ import CFT.Quantum.EntropyPole
 
 set_option maxHeartbeats 1000000
 
-namespace CFT.VertW -- 再
+namespace CFT.VertW
 
 open Function CFT.Vir CFT.GravC
 

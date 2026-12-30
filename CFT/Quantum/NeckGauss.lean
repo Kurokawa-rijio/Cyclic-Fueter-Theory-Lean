@@ -16,7 +16,7 @@ import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 
 set_option maxHeartbeats 1000000
 
-namespace CFT.NeckG -- 再
+namespace CFT.NeckG
 
 open ComplexConjugate CFT.NeckS CFT.NeckB
 
