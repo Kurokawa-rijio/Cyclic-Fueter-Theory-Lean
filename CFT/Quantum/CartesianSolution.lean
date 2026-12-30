@@ -214,8 +214,9 @@ theorem cart_core (dU : D2 U U1 U2) (dH : D2 H H1 H2) (dM : D2 M M1 M2) (dS : D2
         linear_combination dl i j * zA + X i.succ * X j.succ * zB
     have tF : tr4 (gI (TT M S) M X) (fsq (gI (TT M S) M X) (fT ((J (rh X)).p (rh X)) ((J (rh X)).q) X))
         = (J (rh X)).ft (rh X) := by
-      have e : fsq (gI (TT M S) M X) (fT ((J (rh X)).p (rh X)) ((J (rh X)).q) X) = sT _ _ X := by
-        funext i j; exact fsq_eq _ _ X i j
+      have e : ∀ p q, fsq (gI (TT M S) M X) (fT p q X) = sT ((1 - 2 * rh X * M (rh X)) * p ^ 2 + (p + rh X * q) ^ 2)
+          (2 * M (rh X) * p ^ 2 - 2 * p * q - rh X * q ^ 2) X := fun p q => by
+        funext i j; exact fsq_eq p q X i j
       rw [e, tr_eq]; rfl
     have lin : ∀ (P Q D : Fin 4 → Fin 4 → ℝ) (c : ℝ), tr4 (gI (TT M S) M X) (fun i j => 2 * al * (P i j - 1 / 4 * Q i j * c
         + D i j)) = 2 * al * (tr4 (gI (TT M S) M X) P - 1 / 4 * tr4 (gI (TT M S) M X) Q * c + tr4 (gI (TT M S) M X) D) := by
@@ -247,7 +248,7 @@ theorem cart_core (dU : D2 U U1 U2) (dH : D2 H H1 H2) (dM : D2 M M1 M2) (dS : D2
         have p := d_p (H := H) (H1 := H1) (H2 := H2) (M := M) (M1 := M1) (M2 := M2) (S := S) (S1 := S1) (S2 := S2) dU r0
         exact ((dS.d0 _ r0).mul ((((dU.d0 _ r0).pow 2).add ((dU.d1 _ r0).const_mul 2)).add
           (((dM.d0 _ r0).const_mul 2).mul p))).congr_deriv (by
-            simp only [Nat.cast_ofNat, Nat.add_one_sub_one, pow_one])
+            simp only [Nat.cast_ofNat, Nat.add_one_sub_one, pow_one]; rfl)
       have t := ym_table (U := U) X (d_u (H := H) (H1 := H1) (H2 := H2) dU dM dS r0) hv j a
       refine t.trans ?_
       have t2 := cur_table (H (rh X)) (S (rh X) * (J (rh X)).A (rh X)) ((J (rh X)).bh (rh X)) X j a
