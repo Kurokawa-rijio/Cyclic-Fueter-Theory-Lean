@@ -9,9 +9,12 @@
   * `ii5_generic`：λ が相異なる B = 0 の実の点の中で、開かつ稠密な部分の点では、e_k B = 0 と 2 段目の 21 本の式を同時にみたす (f, E) がない。
     だから、その点を通る C2 枠はない。
 
-  断り：「点を通る」は、R → ℝ の環準同型 φ での (λ, α, β, γ, η) の値のこと。残りの点（開かつ稠密な部分の補集合）を通る C2 枠があるかどうかは述べていない。
+  断り：実の点をもつ C2 枠があるかどうかは、ここでも未解決。(2) は、あるとしても一般の点は通らない、という主張。
+  「点を通る」は、R → ℝ の環準同型 φ での (λ, α, β, γ, η) の値のこと。残りの点（開かつ稠密な部分の補集合）を通る C2 枠があるかどうかは述べていない。
 -/
 import CFT.Cartan.SecondStageEliminant
+import CFT.Foundations.HypothesisType
+import Mathlib.Topology.Algebra.MvPolynomial
 
 open Polynomial Filter Topology
 
@@ -115,9 +118,9 @@ theorem star_real : Dist sR ∧ Dd (pt sR 0) ≠ 0 ∧ FF (pt sR 0) (Dd (pt sR 0
   · show ((-4 : ℚ) : ℝ) - ((-2 : ℚ) : ℝ) ≠ 0
     norm_num
   · rw [← k]
-    exact (map_ne_zero _).2 a
+    exact (_root_.map_ne_zero _).2 a
   · rw [← k']
-    exact (map_ne_zero _).2 b
+    exact (_root_.map_ne_zero _).2 b
 
 /-! ### 3. 点のデータの多項式としての D、FF、B -/
 
@@ -435,8 +438,17 @@ theorem ii5_generic : ∃ U : Set (Fin 7 → ℝ), IsOpen U ∧
       ∀ (R : Type u) [CommRing R] [Algebra ℚ R] (F : Frame R) (lam : Fin 3 → R), C2 F lam → ∀ φ : R →+* ℝ, xv F lam φ ≠ x := by
   have key : ∀ x ∈ GenU, ¬ ∃ (f : Fin 4 → ℝ) (E : Fin 3 → Fin 4 → ℝ), (∀ k, Lw (pt x f) k = 0) ∧ ∀ ρ, Sys x f E ρ = 0 := by
     rintro x ⟨h1, h2, h3⟩ ⟨f, E, hL, hS⟩
-    exact h3 (eliminant_zero h1 hS hL h2)
+    exact (eliminant_zero h1 hS hL).elim h2 h3
   refine ⟨GenU, GenU_open, fun x hx hB => bad_dense hx hB, fun x hx => ⟨key x hx, fun R _ _ F lam H φ e => ?_⟩⟩
   exact key x hx ⟨fv F lam φ, Ev F lam φ, fun k => by rw [← e]; exact L_frame H φ k, fun ρ => by rw [← e]; exact Sys_frame H φ ρ⟩
+
+/-! ### 仮定をみたす例 -/
+
+theorem bad_dense_nonempty : hyp% bad_dense := ⟨sR, star_real.1, sR_B, trivial⟩
+
+theorem BjX_shift_nonempty : hyp% BjX_shift := ⟨sR, 1, trivial⟩
+
+/-- 一般の点の集合は空でない（B = 0 の上の実の点 x* を含む） -/
+theorem GenU_star : sR ∈ GenU ∩ {y | Dist y ∧ BjX y = 0} := ⟨star_real, star_real.1, sR_B⟩
 
 end CFT.Cartan.Jet

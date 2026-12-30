@@ -1,7 +1,7 @@
 /-
-  XI.7-B の補い、2 段目:直交座標でのゲージ場と Higgs 場(応力、Yang–Mills と Higgs の方程式の左辺)
+  XI.7-B の補い、2 段目:直交座標でのゲージ場と Higgs 場(応力、Yang–Mills と Higgs の方程式の両辺)
 
-  一般の計量 g、SU(2) のゲージ場 A_μ^a、随伴 Higgs 場 Φ^a について、場の強さ F、共変微分 DΦ、応力、二つの方程式の左辺を
+  一般の計量 g、SU(2) のゲージ場 A_μ^a、随伴 Higgs 場 Φ^a について、場の強さ F、共変微分 DΦ、応力、二つの方程式の両辺を
   実際の偏微分で定義する。次に、ρ = |x|²、n = 1 − 2ρM として、1 段目の計量と
     A_i^a = ε_aij x_j U(ρ)、A_t = 0、Φ^a = x_a H(ρ)
   の場合を計算する。p = −2(U + ρU')、q = U² + 2U'、α = H(1 − ρU)、β = HU + 2H' として
@@ -10,7 +10,13 @@
     Yang–Mills の左辺 = Σ_k ε_jak x_k (2u' − v + U(u + ρv))、右辺(Higgs の流れ) = Σ_k ε_jak x_k H α̂
     Higgs の左辺 = x_a (2α̂' + 4β̂ + 2ρβ̂' + 2Uα̂)
 
-  断り:計算の表だけで、方程式が成り立つことはここでは使わない。ゲージ結合 1、Higgs のポテンシャル 0。
+  となる(' は ρ についての微分で、ρ = 0 では片側の微分。ε_123 = 1。t 成分は両辺とも 0)。
+  方程式の正規化:作用 √(−g)(R/(4α²) − ¼F² − ½(DΦ)²)、α² = 4πG。このとき G_ij = 2α²T_ij、Yang–Mills は ymL = ymR、Higgs は hgL = 0。
+
+  断り:
+    * 計算の表だけで、方程式が成り立つことはここでは使わない。ゲージ結合 1、Higgs のポテンシャル 0
+    * ym_table、hg_table は任意の u、v についての式。表をつないで ymL、ymR、hgL、strT の値にするところと t 成分は、次の段
+    * 一般の定義は、g が対称で det g < 0、g が 1 回、A と Φ が 2 回微分できるときに標準の意味をもつ
 -/
 import CFT.Quantum.CartesianCurvature
 import CFT.Quantum.MonopoleField
@@ -226,7 +232,7 @@ theorem vol_eq (T F : ℝ → ℝ) (X : P4) : vol (gM T F) X = √(T (rh X) * (1
   simp [dl]
   left; ring
 
-/-! ### 二つの方程式の左辺 -/
+/-! ### 二つの方程式の両辺 -/
 
 variable {u v : ℝ → ℝ} {u1 v1 : ℝ}
 

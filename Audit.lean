@@ -378,6 +378,7 @@ import CFT.Quantum.CapStressLocal
 import CFT.Quantum.CapTestField
 import CFT.Quantum.CartesianCurvature
 import CFT.Quantum.CartesianGaugeHiggs
+import CFT.Quantum.CartesianScalarAlgebra
 import CFT.Quantum.CasimirAbel
 import CFT.Quantum.ClaimAssemblyXV5To9
 import CFT.Quantum.ClassicalOrbits
@@ -1802,6 +1803,9 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Cartan.Jet.GenU_open
 #print axioms CFT.Cartan.Jet.bad_dense
 #print axioms CFT.Cartan.Jet.ii5_generic
+#print axioms CFT.Cartan.Jet.bad_dense_nonempty
+#print axioms CFT.Cartan.Jet.BjX_shift_nonempty
+#print axioms CFT.Cartan.Jet.GenU_star
 #print axioms CFT.Cartan.Jet.X_map
 #print axioms CFT.Cartan.Jet.DX_map
 #print axioms CFT.Cartan.Jet.GB_map
@@ -7309,6 +7313,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.MonopoleCartesian.ym_table
 #print axioms CFT.MonopoleCartesian.hg_table
 #print axioms CFT.MonopoleCartesian.cur_table
+#print axioms CFT.MonopoleCartesian.Jet.all_zero
 #print axioms CFT.CasimirAbel.cube_choose
 #print axioms CFT.CasimirAbel.hasSum_cube
 #print axioms CFT.CasimirAbel.sum_cosh
@@ -21271,6 +21276,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonemptyII5.exCond
 #print axioms CFT.NonemptyII5.star_B
 #print axioms CFT.NonemptyII5.exHeadline
+#print axioms CFT.NonemptyII5.exElim
 #print axioms CFT.NonemptyIX14.pos
 #print axioms CFT.NonemptyIX14.dθ
 #print axioms CFT.NonemptyIX14.wθ
