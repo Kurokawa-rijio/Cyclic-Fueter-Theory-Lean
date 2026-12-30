@@ -236,7 +236,7 @@ theorem first_order_F (hr : r ≠ 0) {N σ W W1 h : ℝ → ℝ} {N1 σ1 W2 h1 :
     rw [sub_eq_zero.mp key.symm]; exact e1
 
 /-- (r² Nσ h')' = 2σ W² h を K = r²h' − (1 − W²) で書くと K' = 2WF + s₂、
-    s₂ = 2W²h (1/N − 1) − (N'/N + σ'/σ) r² h'。q には r² h' を入れて使う(型の上では任意の関数) -/
+    s₂ = 2W²h (1/N − 1) − (N'/N + σ'/σ) r² h'。q には r² h' を入れて使う(型の上では任意の微分可能な関数) -/
 theorem first_order_K {N σ W q h : ℝ → ℝ} {N1 σ1 W1 q1 : ℝ}
     (hN0 : N r ≠ 0) (hσ0 : σ r ≠ 0) (hN : HasDerivAt N N1 r) (hσ : HasDerivAt σ σ1 r)
     (hW : HasDerivAt W W1 r) (hq : HasDerivAt q q1 r) :

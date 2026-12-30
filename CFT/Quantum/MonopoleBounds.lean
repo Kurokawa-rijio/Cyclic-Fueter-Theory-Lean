@@ -108,11 +108,11 @@ theorem qC_eq (hr : 0 < r) : qC r = psh r + 1 / r := by
 
 theorem wC_eq (hr : 0 < r) : wC r = -(qC r * psW r) := by
   have hs := sinh_ne hr.ne'
-  rw [wC, qC, psW_eq hr.ne']; field_simp
+  rw [wC, qC, psW_eq hr.ne']; field_simp; ring
 
 theorem kC_eq (hr : 0 < r) : kC r = -(psW r / r) ^ 2 := by
   have hs := sinh_ne hr.ne'
-  rw [kC, psW_eq hr.ne']; field_simp
+  rw [kC, psW_eq hr.ne']; field_simp; ring
 
 theorem pL_eq (hr : 0 < r) : pL r = -(kL r * (sinh r / r)) := by
   have hs := sinh_ne hr.ne'
@@ -120,7 +120,7 @@ theorem pL_eq (hr : 0 < r) : pL r = -(kL r * (sinh r / r)) := by
 
 theorem qL_eq (hr : 0 < r) : qL r = -(r * psh r) := by
   have hs := sinh_ne hr.ne'
-  rw [qL, psh_eq hr.ne']; field_simp
+  rw [qL, psh_eq hr.ne']; field_simp; ring
 
 theorem pC_eq (hr : 0 < r) : pC r = -(psW r / r ^ 2) := by
   have hs := sinh_ne hr.ne'
