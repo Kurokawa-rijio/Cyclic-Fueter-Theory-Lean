@@ -1,5 +1,5 @@
 /-
-  IX.34 の 1 段目:四元数の回転 R(y', y) と、ホップ写像に沿った持ち上げ
+  IX.34 の 1 段目:四元数の回転 R(y', y) と、S² の中の動きの S³ への持ち上げ
 
   S² = {y ∈ ℍ : y² = −1}(純虚の単位四元数)、S³ = {q ∈ ℍ : |q| = 1}。q は y を q y q⁻¹ に移す。
   y' ≠ −y のとき
@@ -12,8 +12,11 @@
         Q(0, x) = 1、Q(t, x) G(0, x) = G(t, x) Q(t, x)
       となるものがある。G(·, x) が t によらない x では Q(t, x) = 1。
 
-  Q は [0,1] を n 等分し、となりどうしの回転 R を順に掛けて作る(被覆空間やファイバー束の一般論は使わない)。
-  Q が一つに決まることは主張しない(次の段で、巻き数だけが決まることを示す)。
+  Q は、各 t について [0,t] を n 等分し、となりどうしの回転 R を順に掛けて作る
+  (被覆空間やファイバー束の一般論は使わない)。
+  G(0, x) = i なら Q i Q⁻¹ = G(t, x)、つまりホップ写像 h(q) = q i q⁻¹ に沿った普通の意味の持ち上げである。
+  一般には、出発点 G(0, x) を G(t, x) へ運ぶ回転の連続な族を与えるだけである。
+  Q が一つに決まることは主張しない。
 -/
 import Mathlib.Analysis.Quaternion
 import Mathlib.Topology.UniformSpace.HeineCantor
@@ -76,7 +79,7 @@ theorem rot_norm {y' y : ℍ[ℝ]} (hy : IsS2 y) (h : ‖y' - y‖ < 2) : ‖rot
   have h0 : ‖1 - y' * y‖ ≠ 0 := norm_ne_zero_iff.mpr (one_sub_ne hy h)
   rw [rot, norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ h0]
 
-/-- R(y', y) は y を y' に移す -/
+/-- R(y', y) は y を y' に移す(真裏 y' = −y では R = 0 で、式は 0 = 0) -/
 theorem rot_mul {y' y : ℍ[ℝ]} (hy : IsS2 y) (hy' : IsS2 y') : rot y' y * y = y' * rot y' y := by
   have h : (1 - y' * y) * y = y' * (1 - y' * y) := by
     rw [sub_mul, mul_sub, mul_assoc, show y * y = -1 from hy, ← mul_assoc,
@@ -90,7 +93,7 @@ theorem rot_self {y : ℍ[ℝ]} (hy : IsS2 y) : rot y y = 1 := by
   rw [rot, h, norm_smul, norm_one, smul_smul]
   norm_num
 
-/-- R は真裏の点を除いて連続 -/
+/-- R(a, b) は、b ∈ S² で |a − b| < 2 の範囲で連続 -/
 theorem continuousOn_rot {Z : Type*} [TopologicalSpace Z] {s : Set Z} {a b : Z → ℍ[ℝ]}
     (ha : ContinuousOn a s) (hb : ContinuousOn b s) (h2 : ∀ z ∈ s, IsS2 (b z))
     (hd : ∀ z ∈ s, ‖a z - b z‖ < 2) : ContinuousOn (fun z => rot (a z) (b z)) s := by
@@ -115,7 +118,7 @@ theorem frac_mem {n k : ℕ} (hn : 0 < n) (hk : k ≤ n) {t : ℝ} (ht : t ∈ I
 
 variable [PseudoMetricSpace X] [CompactSpace X]
 
-/-- **ホップ写像に沿った持ち上げ** -/
+/-- **S² の中の動きの持ち上げ**(G(0, x) = i ならホップ写像に沿った持ち上げ) -/
 theorem exists_lift {G : ℝ → X → ℍ[ℝ]}
     (hG : ContinuousOn (fun z : ℝ × X => G z.1 z.2) (Icc (0 : ℝ) 1 ×ˢ univ))
     (hS : ∀ t ∈ Icc (0 : ℝ) 1, ∀ x, IsS2 (G t x)) :

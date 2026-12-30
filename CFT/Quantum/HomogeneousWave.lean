@@ -122,8 +122,11 @@ theorem tbB1_deriv (t : ℝ) : HasDerivAt (fun y => y * bB1 y) (bB t) t := by
     funext y
     unfold ser bB1 ser
     rw [tsum_eq_zero_add (ser_summable b1 y), ← tsum_mul_left]
-    simp only [ha, zero_mul, zero_add]
-    exact tsum_congr fun k => by ring
+    rw [show a 0 = 0 from rfl, zero_mul, zero_add]
+    refine tsum_congr fun k => ?_
+    show 1 / ((k.factorial : ℝ) * ((k + 1).factorial : ℝ)) * y ^ (k + 1)
+      = y * (1 / ((k.factorial : ℝ) * ((k + 1).factorial : ℝ)) * y ^ k)
+    ring
   rw [f] at h
   refine h.congr_deriv ?_
   unfold bB
