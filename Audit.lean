@@ -10459,8 +10459,11 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PsMonopole.phi_small
 #print axioms CFT.PsMonopole.good_zero
 #print axioms CFT.PsMonopole.exists_fix
+#print axioms CFT.MonopoleFourDim.covD_eq
+#print axioms CFT.MonopoleFourDim.kinT_eq
 #print axioms CFT.MonopoleFourDim.ymK_static
 #print axioms CFT.MonopoleFourDim.kin_sum
+#print axioms CFT.MonopoleFourDim.ymFsq_static
 #print axioms CFT.MonopoleFourDim.stress_eq
 #print axioms CFT.MonopoleFourDim.curH_eq
 #print axioms CFT.MonopoleFourDim.hUpS_eq
