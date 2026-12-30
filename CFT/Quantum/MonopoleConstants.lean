@@ -237,7 +237,7 @@ theorem zee (hr : 0 < r) : zz r * ee r ≤ 1 := by
   exact le_of_sq_le_sq h3 zero_le_one
   where le_of_sq_le_sq {x y : ℝ} (h : x ^ 2 ≤ y ^ 2) (hy : 0 ≤ y) : x ≤ y := (abs_le_of_sq_le_sq' h hy).2
 
-/-- k ≤ m のときは、定数は変わらない -/
+/-- a − a' + b − b' ≤ c − c' のときは、定数は変わらない(Z e ≤ 1) -/
 theorem m1 (hF : Ce n a b c B L F) (ha : a' ≤ a) (hc : c' ≤ c) (hk : a - a' + b - b' ≤ (c : ℤ) - c') :
     Ce n a' b' c' B L F := by
   have h := mono (f := 1) (c' := c') (a' := a') (b' := b') (c - c') (c - c') (fun r hr => ?_) hF ha (by omega)

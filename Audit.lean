@@ -615,6 +615,7 @@ import CFT.Quantum.MonopoleDiracOperator
 import CFT.Quantum.MonopoleEinstein
 import CFT.Quantum.MonopoleEnergy
 import CFT.Quantum.MonopoleExplicit
+import CFT.Quantum.MonopoleExplicitSolution
 import CFT.Quantum.MonopoleField
 import CFT.Quantum.MonopoleFixedPoint
 import CFT.Quantum.MonopoleFourDim
@@ -627,6 +628,7 @@ import CFT.Quantum.MonopoleProfile
 import CFT.Quantum.MonopoleRegularODE
 import CFT.Quantum.MonopoleSmooth
 import CFT.Quantum.MonopoleSource
+import CFT.Quantum.MonopoleUniqueness
 import CFT.Quantum.MonopoleYangMills
 import CFT.Quantum.MonopoleZeroModeComplete
 import CFT.Quantum.MonopoleZeroModeHeadline
@@ -10840,6 +10842,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PsMonopole.mass_zero
 #print axioms CFT.PsMonopole.fix_explicit
 #print axioms CFT.PsMonopole.exists_explicit
+#print axioms CFT.MonopoleCartesian.exists_solution_explicit
 #print axioms CFT.PsMonopole.G_hasDerivAt
 #print axioms CFT.PsMonopole.G_deriv_contDiff
 #print axioms CFT.PsMonopole.E3_deriv_contDiff
@@ -11133,6 +11136,28 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PsMonopole.cl_gG
 #print axioms CFT.PsMonopole.cl_src1
 #print axioms CFT.PsMonopole.cl_src2
+#print axioms CFT.PsMonopole.const_of
+#print axioms CFT.PsMonopole.zero_at_zero
+#print axioms CFT.PsMonopole.zero_at_top
+#print axioms CFT.PsMonopole.homA
+#print axioms CFT.PsMonopole.homL
+#print axioms CFT.PsMonopole.os_tW
+#print axioms CFT.PsMonopole.os_tK
+#print axioms CFT.PsMonopole.os_tP
+#print axioms CFT.PsMonopole.os_tQ
+#print axioms CFT.PsMonopole.os_tM
+#print axioms CFT.PsMonopole.os_gW
+#print axioms CFT.PsMonopole.os_gH
+#print axioms CFT.PsMonopole.os_gW1
+#print axioms CFT.PsMonopole.os_gR
+#print axioms CFT.PsMonopole.os_gN
+#print axioms CFT.PsMonopole.os_bd
+#print axioms CFT.PsMonopole.os_good
+#print axioms CFT.PsMonopole.quot_bd
+#print axioms CFT.PsMonopole.fix_of_radial
+#print axioms CFT.PsMonopole.ball_of_good
+#print axioms CFT.PsMonopole.sigma_unique
+#print axioms CFT.PsMonopole.unique_explicit
 #print axioms CFT.PsMonopole.alF_hasDerivAt
 #print axioms CFT.PsMonopole.beF_hasDerivAt
 #print axioms CFT.PsMonopole.al_be

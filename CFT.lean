@@ -612,6 +612,7 @@ import CFT.Quantum.MonopoleDiracOperator
 import CFT.Quantum.MonopoleEinstein
 import CFT.Quantum.MonopoleEnergy
 import CFT.Quantum.MonopoleExplicit
+import CFT.Quantum.MonopoleExplicitSolution
 import CFT.Quantum.MonopoleField
 import CFT.Quantum.MonopoleFixedPoint
 import CFT.Quantum.MonopoleFourDim
@@ -624,6 +625,7 @@ import CFT.Quantum.MonopoleProfile
 import CFT.Quantum.MonopoleRegularODE
 import CFT.Quantum.MonopoleSmooth
 import CFT.Quantum.MonopoleSource
+import CFT.Quantum.MonopoleUniqueness
 import CFT.Quantum.MonopoleYangMills
 import CFT.Quantum.MonopoleZeroModeComplete
 import CFT.Quantum.MonopoleZeroModeHeadline
