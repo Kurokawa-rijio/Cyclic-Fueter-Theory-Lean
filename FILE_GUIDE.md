@@ -2,7 +2,7 @@
 
 この一覧は `scripts/GenerateFileGuide.py` が現在のモジュール構成から生成する。各行の説明はそのモジュール冒頭のコメントの第1行であり、モジュール自身の主張の要約である。冒頭説明のないモジュールはその旨を明記する。定理数は `theorem` / `lemma` 宣言の字面の数であり、種類分類（定義・計算・部品・主張）ではない。
 
-モジュール総数: 1411（冒頭説明なし: 0）
+モジュール総数: 1412（冒頭説明なし: 0）
 
 ## Cartan（45 モジュール）
 
@@ -360,7 +360,7 @@
 | `CFT/Junction/RootJunctionJump.lean` | 根幹の見直し 1:接合での「跳び」の診断 | 5 |
 | `CFT/Junction/SphericalJunction.lean` | α-III.9(Z23):Gauss–Codazzi 分解と接合の統一(球対称での定式化) | 5 |
 
-## Quantum（630 モジュール）
+## Quantum（631 モジュール）
 
 | パス | 冒頭説明（第1行） | 定理・補題数 |
 |---|---|---:|
@@ -668,7 +668,8 @@
 | `CFT/Quantum/OddDiracIndexMonopoleZeroMode.lean` | 奇数次元の Dirac 作用素の指数と、首の上の単極子ゼロモード。 | 17 |
 | `CFT/Quantum/OmegaQuantumGeometry.lean` | 段階 17:残りの命題と、Ω の量子幾何学(α-XV) | 22 |
 | `CFT/Quantum/OrbitInvariants.lean` | VI.6：首の古典の軌道の全部（K = K₀ を含む）と、簡約したシンプレクティック形式。 | 16 |
-| `CFT/Quantum/OrbitPlane.lean` | VI.6：首の軌道の空間は平面 ℂ に同相（K = K₀ を含む）。 | 12 |
+| `CFT/Quantum/OrbitPlane.lean` | VI.6：首の軌道の空間は平面 ℂ に同相（K = K₀ を含む）。 | 17 |
+| `CFT/Quantum/OrbitReduced.lean` | VI.6：首の軌道の空間の接空間と、簡約したシンプレクティック形式 σ。 | 17 |
 | `CFT/Quantum/OscillatorHilbert.lean` | XIV.7：Ω の振動子の準位 φ_n は L²(ℝ) の直交系。 | 20 |
 | `CFT/Quantum/OscillatorSl2.lean` | XIV.7 の量子の n：Ω の振動子 ĥ = −(1/2M)∂² + (M/2)x² の準位 n + ½。 | 24 |
 | `CFT/Quantum/PacketBranch.lean` | 時計 x の窓と、σ = 1 は x が減る枝、σ = −1 は増える枝の二つの枝（VI.8-C の道具）。 | 8 |
