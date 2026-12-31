@@ -17081,6 +17081,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.WickF.int_K0
 #print axioms CFT.WickF.Two.tr_TF
 #print axioms CFT.WickF.Two.tr_TF'
+#print axioms CFT.WickF.tt_aux
 #print axioms CFT.WickF.op_c
 #print axioms CFT.WickF.op_s
 #print axioms CFT.WickF.am_osc
@@ -17108,6 +17109,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.WickF.phys_gpm
 #print axioms CFT.WickF.phys_central
 #print axioms CFT.WickF.phys_central_minus
+#print axioms CFT.WickF.phys_gpm0
+#print axioms CFT.WickF.evk_one
+#print axioms CFT.WickF.tp_evk
+#print axioms CFT.WickF.tp_cos
 #print axioms CFT.WickF.tpi_ne
 #print axioms CFT.WickF.ex_zero
 #print axioms CFT.WickF.ex_add

@@ -6,14 +6,17 @@
   * `wick`：γ² = 2β なら、三角多項式の試験関数 `TP` について `Wick TP Lam Fk` の性質がすべて成り立ち、z = i/(24π)。
   * `phys`：β = −ħ/(16πℓ²)（γ = i√(ħ/8πℓ²)）の場合。`phys_ne`：:W⁰: の行列要素に 1 のものがある（真空の期待値）。`phys_two`：:W²: にも 0 でない行列要素がある。
   * `phys_gpp`・`phys_gmm`・`phys_gpm`・`phys_central`・`phys_central_minus`：実際の U の係数 `CU` について、g¹ と g⁰ の交換子が閉じる。
+    E の上の行列要素での式で、積 U·T₊E は定義 `UTE`（`ShiftMatter`）による。`phys_gpm0`：g⁰ の [T₊ + t₊, T₋ + t₋] = 0。
+  * `tp_cos`：1 − cos 2πx は試験関数 `TP`（0 でない例）。
   約束：零モードは運動量を右に置く順序。微分の行列要素 j± は、零モードの順序から出る数 ∓πiγ²k(k−1):Wᵏ⁻²: を含む（j₊ + j₋ では消える）。
+  規格化：γ² = −ħ/(8πℓ²) は β に合わせて選んだ値で、作用から導いたのではない。ℓ = 0 は除く（`phys` の仮定）。
   範囲：試験関数は、x = 0 で 1 階微分まで 0 の三角多項式だけ（台が (0,1) の中の `TS` は扱わない）。行列要素ごとの式で、内積、完備化、
-  U どうしの積（g²）は扱わない。
+  W の実性、  U どうしの積（g²）は扱わない。
 -/
 import CFT.Quantum.WickModes
 import CFT.Quantum.ShiftMatterModel
 
-set_option maxHeartbeats 1000000
+set_option maxHeartbeats 400000
 
 namespace CFT.WickF
 
@@ -141,7 +144,8 @@ theorem DO.neg {P P' : ℝ → Module.End ℂ V} (h : DO P P') : DO (fun y => P 
     | zero => simpa using DV.zero
     | @smul c c' hc v =>
       have := DV.smul (c := fun y => c (-y)) (c' := fun y => -c' (-y)) (fun y => by
-        simpa using (hc (-y)).comp y (hasDerivAt_neg y).ofReal_comp) v
+        refine ((hc (-y)).scomp y (hasDerivAt_neg y)).congr_deriv ?_
+        simp) v
       simpa only [neg_smul] using this
     | add _ _ i1 i2 =>
       have := i1.add i2
@@ -160,17 +164,22 @@ variable {V : Type*} [AddCommGroup V] [Module ℂ V] {Λ : Type*} [AddCommGroup 
 
 /-- 右の状態の上で W′ = 2πi(a の側 − b の側)（零モードは消える） -/
 theorem P_DO (γ : ℂ) : DO (D.P γ) (fun y => (tpi * γ) • (Hf D.ha 0 y - Hf D.hb 0 (-y))) := by
-  have := ((Af_DO D.ha).add (Af_DO D.hb).neg).smul γ
-  convert this using 2 with y
-  rw [Hf_step D.ha 0 y, Hf_step D.hb 0 (-y), ex_zero, ex_zero, D.z0, zero_add]
-  module
+  have h := ((Af_DO D.ha).add (Af_DO D.hb).neg).smul γ
+  have e : (fun y => (tpi * γ) • (Hf D.ha 0 y - Hf D.hb 0 (-y))) = fun y => γ • (tpi • Hf D.ha 1 y + -(tpi • Hf D.hb 1 (-y))) := funext fun y => by
+    rw [Hf_step D.ha 0 y, Hf_step D.hb 0 (-y), ex_zero, ex_zero, D.z0, zero_add]
+    module
+  rw [e]
+  exact h
 
 theorem Q_DO (γ : ℂ) : DO (D.Q γ) (fun y => (tpi * γ) • (Hf D.ha' 1 (-y) - Hf D.hb' 1 y)) := by
-  have := (((DO.const D.X').add ((Af_DO D.ha').neg.smul (-1))).add ((Af_DO D.hb').smul (-1))).smul γ
-  convert this using 2 with y y
-  · unfold Q
+  have h := (((DO.const D.X').add ((Af_DO D.ha').neg.smul (-1))).add ((Af_DO D.hb').smul (-1))).smul γ
+  have e1 : D.Q γ = fun y => γ • (D.X' + (-1 : ℂ) • Af D.ha' (-y) + (-1 : ℂ) • Af D.hb' y) := funext fun y => by
+    unfold Q
     module
-  · module
+  have e2 : (fun y => (tpi * γ) • (Hf D.ha' 1 (-y) - Hf D.hb' 1 y))
+      = fun y => γ • (0 + (-1 : ℂ) • -(tpi • Hf D.ha' 1 (-y)) + (-1 : ℂ) • (tpi • Hf D.hb' 1 y)) := funext fun y => by module
+  rw [e1, e2]
+  exact h
 
 /-- a の側の微分 -/
 noncomputable def jw (γ : ℂ) (y : ℝ) : Fin 3 → Λ → V → ℂ :=
@@ -312,9 +321,9 @@ end Two
 
 open ShiftRep ShiftMatter
 
-open Classical in
 /-- 三角多項式の係数（三角多項式でなければ 0、定義） -/
-noncomputable def cf (ξ : ℝ → ℂ) : ℤ →₀ ℂ := if h : ∃ c : ℤ →₀ ℂ, ∀ x : ℝ, ξ x = evk 0 x c then h.choose else 0
+noncomputable def cf (ξ : ℝ → ℂ) : ℤ →₀ ℂ := by
+  classical exact if h : ∃ c : ℤ →₀ ℂ, ∀ x : ℝ, ξ x = evk 0 x c then h.choose else 0
 
 theorem cf_eq {ξ : ℝ → ℂ} {c : ℤ →₀ ℂ} (h : ∀ x : ℝ, ξ x = evk 0 x c) : cf ξ = c := by
   have h' : ∃ c : ℤ →₀ ℂ, ∀ x : ℝ, ξ x = evk 0 x c := ⟨c, h⟩
@@ -365,8 +374,16 @@ theorem Two.tr_TF' (D : Two V Λ) (c : ℤ →₀ ℂ) (l : Λ) (v : V) : D.B (T
   rw [neg_neg] at a7
   exact a7 l v
 
+theorem tt_aux {a : ℤ → Module.End ℂ V} (h : Osc a) {e : ℤ} (he : e * e = 1) (f : V →ₗ[ℂ] ℂ) {ξ ξ1 ξ2 ξ3 η η1 η2 η3 : ℝ → ℂ} (hξ : TP ξ ξ1 ξ2 ξ3)
+    (hη : TP η η1 η2 η3) (v : V) : f (TF h e (cf ξ) (TF h e (cf η) v)) - f (TF h e (cf η) (TF h e (cf ξ) v))
+      = f (TF h e (cf fun x => η x * ξ1 x - ξ x * η1 x) v) + e * z0 * (∫ x in (0 : ℝ)..1, η x * ξ3 x) * f v := by
+  have k : TF h e (cf ξ) (TF h e (cf η) v) = TF h e (cf η) (TF h e (cf ξ) v) + TF h e (br (cf ξ) (cf η)) v + (e * z0 * K0 (cf ξ) (cf η)) • v :=
+    LinearMap.congr_fun (TF_comm h he (cf ξ) (cf η)) v
+  rw [cf_br hξ hη, int_K0 hξ hη, k, map_add, map_add, map_smul, smul_eq_mul]
+  ring
+
 /-- 自由場は `Wick` の性質をみたす（β = γ²/2、z = i/24π） -/
-noncomputable def Two.wick (D : Two V Λ) (γ β z : ℂ) (hβ : γ ^ 2 = 2 * β) (hz : z = z0) : Wick TP V Λ β z where
+noncomputable def Two.wick (D : Two V Λ) (γ β z : ℂ) (hβ : γ ^ 2 = 2 * β) (hz : z = CFT.WickF.z0) : Wick TP V Λ β z where
   tst h := h.toTst
   w i y l v := D.ww γ y i l v
   jp i y l v := D.jw γ y i l v
@@ -393,18 +410,13 @@ noncomputable def Two.wick (D : Two V Λ) (γ β z : ℂ) (hβ : γ ^ 2 = 2 * β
     rw [(tp_ev h y).1, (tp_ev h y).2.1, show 12 * β = 6 * γ ^ 2 by rw [hβ]; ring]
     exact (D.comm_m γ y _ l v).2
   tt {ξ ξ1 ξ2 ξ3 η η1 η2 η3} h k l v := by
-    have e := LinearMap.congr_fun (TF_comm D.ha (e := 1) (by norm_num) (cf ξ) (cf η)) v
-    show D.B l ((TF D.ha 1 (cf ξ) * TF D.ha 1 (cf η)) v) - D.B l ((TF D.ha 1 (cf η) * TF D.ha 1 (cf ξ)) v) = D.B l _ + _ * D.B l v
-    rw [cf_br h k, int_K0 h k, e, hz]
-    simp only [LinearMap.add_apply, LinearMap.smul_apply, LinearMap.one_apply, map_add, map_smul, smul_eq_mul]
-    push_cast
-    ring
+    refine (tt_aux D.ha (e := 1) (by norm_num) (D.B l) h k v).trans ?_
+    show _ = D.B l (TF D.ha 1 (cf fun x => η x * ξ1 x - ξ x * η1 x) v) + z * (∫ x in (0 : ℝ)..1, η x * ξ3 x) * D.B l v
+    rw [hz, Int.cast_one, one_mul]
   ttm {ξ ξ1 ξ2 ξ3 η η1 η2 η3} h k l v := by
-    have e := LinearMap.congr_fun (TF_comm D.hb (e := -1) (by norm_num) (cf ξ) (cf η)) v
-    show D.B l ((TF D.hb (-1) (cf ξ) * TF D.hb (-1) (cf η)) v) - D.B l ((TF D.hb (-1) (cf η) * TF D.hb (-1) (cf ξ)) v) = D.B l _ - _ * D.B l v
-    rw [cf_br h k, int_K0 h k, e, hz]
-    simp only [LinearMap.add_apply, LinearMap.smul_apply, LinearMap.one_apply, map_add, map_smul, smul_eq_mul]
-    push_cast
+    refine (tt_aux D.hb (e := -1) (by norm_num) (D.B l) h k v).trans ?_
+    show _ = D.B l (TF D.hb (-1) (cf fun x => η x * ξ1 x - ξ x * η1 x) v) - z * (∫ x in (0 : ℝ)..1, η x * ξ3 x) * D.B l v
+    rw [hz, Int.cast_neg, Int.cast_one]
     ring
   tc ξ η l v := congrArg (D.B l) (LinearMap.congr_fun (TF_commute D.ha D.hb D.ab 1 (-1) (cf ξ) (cf η)) v)
 
@@ -632,7 +644,7 @@ theorem ww_two (γ : ℂ) (y : ℝ) : fock.ww γ y 1 vac (fock.a (-1) (fock.b (-
   linear_combination 2 * γ ^ 2 * e1
 
 /-- 物理の値の自由場：β = −ħ/(16πℓ²)、z = i/(24π)（定義） -/
-noncomputable def phys {hb : ℝ} (hh : 0 < hb) (l : ℝ) : Wick TP Fk Lam (-(hb / (16 * Real.pi * l ^ 2))) (Complex.I / (24 * Real.pi)) :=
+noncomputable def phys {hb : ℝ} (hh : 0 < hb) {l : ℝ} (_ : l ≠ 0) : Wick TP Fk Lam (-(hb / (16 * Real.pi * l ^ 2))) (Complex.I / (24 * Real.pi)) :=
   fock.wick (Complex.I * (Real.sqrt (hb / (8 * Real.pi * l ^ 2)) : ℝ)) _ _ (by
     have h : (0 : ℝ) ≤ hb / (8 * Real.pi * l ^ 2) := by positivity
     rw [mul_pow, Complex.I_sq, ← Complex.ofReal_pow, Real.sq_sqrt h]
@@ -649,12 +661,12 @@ theorem z_ne : (Complex.I / (24 * Real.pi) : ℂ) ≠ 0 :=
   div_ne_zero Complex.I_ne_zero (mul_ne_zero (by norm_num) (Complex.ofReal_ne_zero.mpr Real.pi_ne_zero))
 
 /-- 真空の期待値は 1（0 でない） -/
-theorem phys_ne {hb : ℝ} (hh : 0 < hb) (l y : ℝ) : (phys hh l).w 0 y vac 1 = 1 := by
+theorem phys_ne {hb : ℝ} (hh : 0 < hb) {l : ℝ} (hl : l ≠ 0) (y : ℝ) : (phys hh hl).w 0 y vac 1 = 1 := by
   exact vac_one
 
 /-- :W²: の行列要素の例：−ħ/(4πℓ²)（0 でない） -/
-theorem phys_two {hb : ℝ} (hh : 0 < hb) (l y : ℝ) :
-    (phys hh l).w 1 y vac (fock.a (-1) (fock.b (-1) (1 : Fk))) = -(hb / (4 * Real.pi * l ^ 2)) := by
+theorem phys_two {hb : ℝ} (hh : 0 < hb) {l : ℝ} (hl : l ≠ 0) (y : ℝ) :
+    (phys hh hl).w 1 y vac (fock.a (-1) (fock.b (-1) (1 : Fk))) = -(hb / (4 * Real.pi * l ^ 2)) := by
   have h : (0 : ℝ) ≤ hb / (8 * Real.pi * l ^ 2) := by positivity
   refine (ww_two _ y).trans ?_
   rw [mul_pow, Complex.I_sq, ← Complex.ofReal_pow, Real.sq_sqrt h]
@@ -669,51 +681,115 @@ open Set
 
 variable {f f1 f2 g g1 g2 ξ ξ1 ξ2 ξ3 η η1 η2 η3 a a1 a2 b b1 b2 : ℝ → ℂ} {hb : ℝ} {l : ℝ}
 
-theorem phys_jp (hh : 0 < hb) (l : ℝ) (i : Fin 3) (L : Lam) (v : Fk) : Continuous fun y => (phys hh l).jp i y L v := fock.jw_cont _ i L v
+theorem phys_jp (hh : 0 < hb) (hl : l ≠ 0) (i : Fin 3) (L : Lam) (v : Fk) : Continuous fun y => (phys hh hl).jp i y L v := fock.jw_cont _ i L v
 
-theorem phys_jm (hh : 0 < hb) (l : ℝ) (i : Fin 3) (L : Lam) (v : Fk) : Continuous fun y => (phys hh l).jm i y L v := fock.jv_cont _ i L v
+theorem phys_jm (hh : 0 < hb) (hl : l ≠ 0) (i : Fin 3) (L : Lam) (v : Fk) : Continuous fun y => (phys hh hl).jm i y L v := fock.jv_cont _ i L v
 
 /-- g¹、+ の向き：実際の U と自由場で、[H₊[ξ], U[η]] + [U[ξ], H₊[η]] = U[ηξ′ − ξη′] -/
 theorem phys_gpp (hh : 0 < hb) (hl : l ≠ 0) (q : ℂ) (hf : Sm f f1 f2) (hg : Continuous g) (hξ : TP ξ ξ1 ξ2 ξ3) (hη : TP η η1 η2 η3) (ha : Sm a a1 a2)
     (hb' : Continuous b) (hm : ∀ y ∈ Icc (0 : ℝ) 1, (ShiftRep.hh (Complex.I * hb) f g y / 2, a y + b y) ∈ Om hb) (L : Lam) (v : Fk) :
-    Cp (phys hh l) (Complex.I * hb) (Complex.I / hb) (hb / (48 * Real.pi)) (CU hb l q) f f1 g ξ ξ1 ξ2 η L v (a, b)
-        - Cp (phys hh l) (Complex.I * hb) (Complex.I / hb) (hb / (48 * Real.pi)) (CU hb l q) f f1 g η η1 η2 ξ L v (a, b)
-      = UE (Complex.I * hb) (CU hb l q) (fun i y => (phys hh l).w i y L v) (fun x => η x * ξ1 x - ξ x * η1 x) f g (a, b) :=
-  gpp (phys hh l) (phys_jp hh l) hf hg hξ hη ha hb' (om_open hb) (cu_diff hb l q) (z_value hh.ne').2 (cu_weight hl hb q) hm L v
+    Cp (phys hh hl) (Complex.I * hb) (Complex.I / hb) (hb / (48 * Real.pi)) (CU hb l q) f f1 g ξ ξ1 ξ2 η L v (a, b)
+        - Cp (phys hh hl) (Complex.I * hb) (Complex.I / hb) (hb / (48 * Real.pi)) (CU hb l q) f f1 g η η1 η2 ξ L v (a, b)
+      = UE (Complex.I * hb) (CU hb l q) (fun i y => (phys hh hl).w i y L v) (fun x => η x * ξ1 x - ξ x * η1 x) f g (a, b) :=
+  gpp (phys hh hl) (phys_jp hh hl) hf hg hξ hη ha hb' (om_open hb) (cu_diff hb l q) (z_value hh.ne').2 (cu_weight hl hb q) hm L v
 
 /-- g¹、− の向き -/
 theorem phys_gmm (hh : 0 < hb) (hl : l ≠ 0) (q : ℂ) (hf : Continuous f) (hg : Sm g g1 g2) (hξ : TP ξ ξ1 ξ2 ξ3) (hη : TP η η1 η2 η3) (ha : Continuous a)
     (hb' : Sm b b1 b2) (hm : ∀ y ∈ Icc (0 : ℝ) 1, (ShiftRep.hh (Complex.I * hb) f g y / 2, a y + b y) ∈ Om hb) (L : Lam) (v : Fk) :
-    Cm (phys hh l) (Complex.I * hb) (Complex.I / hb) (hb / (48 * Real.pi)) (CU hb l q) f g g1 ξ ξ1 ξ2 η L v (a, b)
-        - Cm (phys hh l) (Complex.I * hb) (Complex.I / hb) (hb / (48 * Real.pi)) (CU hb l q) f g g1 η η1 η2 ξ L v (a, b)
-      = UE (Complex.I * hb) (CU hb l q) (fun i y => (phys hh l).w i y L v) (fun x => η x * ξ1 x - ξ x * η1 x) f g (a, b) :=
-  gmm (phys hh l) (phys_jm hh l) hf hg hξ hη ha hb' (om_open hb) (cu_diff hb l q) (z_value hh.ne').2 (cu_weight hl hb q) hm L v
+    Cm (phys hh hl) (Complex.I * hb) (Complex.I / hb) (hb / (48 * Real.pi)) (CU hb l q) f g g1 ξ ξ1 ξ2 η L v (a, b)
+        - Cm (phys hh hl) (Complex.I * hb) (Complex.I / hb) (hb / (48 * Real.pi)) (CU hb l q) f g g1 η η1 η2 ξ L v (a, b)
+      = UE (Complex.I * hb) (CU hb l q) (fun i y => (phys hh hl).w i y L v) (fun x => η x * ξ1 x - ξ x * η1 x) f g (a, b) :=
+  gmm (phys hh hl) (phys_jm hh hl) hf hg hξ hη ha hb' (om_open hb) (cu_diff hb l q) (z_value hh.ne').2 (cu_weight hl hb q) hm L v
 
 /-- g¹、反対の向き：0 -/
 theorem phys_gpm (hh : 0 < hb) (hl : l ≠ 0) (q : ℂ) (hf : Sm f f1 f2) (hg : Sm g g1 g2) (hξ : TP ξ ξ1 ξ2 ξ3) (hη : TP η η1 η2 η3) (ha : Sm a a1 a2)
     (hb' : Sm b b1 b2) (hm : ∀ y ∈ Icc (0 : ℝ) 1, (ShiftRep.hh (Complex.I * hb) f g y / 2, a y + b y) ∈ Om hb) (L : Lam) (v : Fk) :
-    Cp (phys hh l) (Complex.I * hb) (Complex.I / hb) (hb / (48 * Real.pi)) (CU hb l q) f f1 g ξ ξ1 ξ2 η L v (a, b)
-        + Cm (phys hh l) (Complex.I * hb) (Complex.I / hb) (hb / (48 * Real.pi)) (CU hb l q) f g g1 η η1 η2 ξ L v (a, b) = 0 :=
-  gpm (phys hh l) (phys_jp hh l) (phys_jm hh l) hf hg hξ hη ha hb' (om_open hb) (cu_diff hb l q) (z_value hh.ne').2 (cu_weight hl hb q) hm L v
+    Cp (phys hh hl) (Complex.I * hb) (Complex.I / hb) (hb / (48 * Real.pi)) (CU hb l q) f f1 g ξ ξ1 ξ2 η L v (a, b)
+        + Cm (phys hh hl) (Complex.I * hb) (Complex.I / hb) (hb / (48 * Real.pi)) (CU hb l q) f g g1 η η1 η2 ξ L v (a, b) = 0 :=
+  gpm (phys hh hl) (phys_jp hh hl) (phys_jm hh hl) hf hg hξ hη ha hb' (om_open hb) (cu_diff hb l q) (z_value hh.ne').2 (cu_weight hl hb q) hm L v
 
 /-- g⁰、+ の向き：重力の余分な項と自由場の余分な項は消し合う -/
-theorem phys_central (hh : 0 < hb) (l : ℝ) (hf : Sm f f1 f2) (hξ : TP ξ ξ1 ξ2 ξ3) (hη : TP η η1 η2 η3) (ha : Sm a a1 a2) (L : Lam) (v : Fk) :
-    G0 (phys hh l) (Complex.I / hb) (hb / (48 * Real.pi)) f f1 g ξ ξ1 ξ2 η η1 η2 L v (a, b)
-        - G0 (phys hh l) (Complex.I / hb) (hb / (48 * Real.pi)) f f1 g η η1 η2 ξ ξ1 ξ2 L v (a, b)
+theorem phys_central (hh : 0 < hb) (hl : l ≠ 0) (hf : Sm f f1 f2) (hξ : TP ξ ξ1 ξ2 ξ3) (hη : TP η η1 η2 η3) (ha : Sm a a1 a2) (L : Lam) (v : Fk) :
+    G0 (phys hh hl) (Complex.I / hb) (hb / (48 * Real.pi)) f f1 g ξ ξ1 ξ2 η η1 η2 L v (a, b)
+        - G0 (phys hh hl) (Complex.I / hb) (hb / (48 * Real.pi)) f f1 g η η1 η2 ξ ξ1 ξ2 L v (a, b)
       = TEq (Complex.I / hb) (hb / (48 * Real.pi)) f f1 g (fun x => η x * ξ1 x - ξ x * η1 x) (fun x => η x * ξ2 x - ξ x * η2 x)
-          (fun x => η1 x * ξ2 x + η x * ξ3 x - (ξ1 x * η2 x + ξ x * η3 x)) (a, b) * (phys hh l).w 0 0 L v
-        + E f g (a, b) * (phys hh l).w 0 0 L ((phys hh l).tp (fun x => η x * ξ1 x - ξ x * η1 x) v) :=
-  central_cancels (phys hh l) hf hξ hη ha (z_value hh.ne').1.symm L v
+          (fun x => η1 x * ξ2 x + η x * ξ3 x - (ξ1 x * η2 x + ξ x * η3 x)) (a, b) * (phys hh hl).w 0 0 L v
+        + E f g (a, b) * (phys hh hl).w 0 0 L ((phys hh hl).tp (fun x => η x * ξ1 x - ξ x * η1 x) v) :=
+  central_cancels (phys hh hl) hf hξ hη ha (z_value hh.ne').1.symm L v
 
 /-- g⁰、− の向き -/
-theorem phys_central_minus (hh : 0 < hb) (l : ℝ) (hg : Sm g g1 g2) (hξ : TP ξ ξ1 ξ2 ξ3) (hη : TP η η1 η2 η3) (hb' : Sm b b1 b2) (L : Lam) (v : Fk) :
-    G0 (phys hh l).flip (-(Complex.I / hb)) (hb / (48 * Real.pi)) g g1 f ξ ξ1 ξ2 η η1 η2 L v (b, a)
-        - G0 (phys hh l).flip (-(Complex.I / hb)) (hb / (48 * Real.pi)) g g1 f η η1 η2 ξ ξ1 ξ2 L v (b, a)
+theorem phys_central_minus (hh : 0 < hb) (hl : l ≠ 0) (hg : Sm g g1 g2) (hξ : TP ξ ξ1 ξ2 ξ3) (hη : TP η η1 η2 η3) (hb' : Sm b b1 b2) (L : Lam) (v : Fk) :
+    G0 (phys hh hl).flip (-(Complex.I / hb)) (hb / (48 * Real.pi)) g g1 f ξ ξ1 ξ2 η η1 η2 L v (b, a)
+        - G0 (phys hh hl).flip (-(Complex.I / hb)) (hb / (48 * Real.pi)) g g1 f η η1 η2 ξ ξ1 ξ2 L v (b, a)
       = TEq (-(Complex.I / hb)) (hb / (48 * Real.pi)) g g1 f (fun x => η x * ξ1 x - ξ x * η1 x) (fun x => η x * ξ2 x - ξ x * η2 x)
-          (fun x => η1 x * ξ2 x + η x * ξ3 x - (ξ1 x * η2 x + ξ x * η3 x)) (b, a) * (phys hh l).w 0 0 L v
-        + E g f (b, a) * (phys hh l).w 0 0 L ((phys hh l).tm (fun x => η x * ξ1 x - ξ x * η1 x) v) :=
-  central_minus (phys hh l) hg hξ hη hb' (z_value hh.ne').1.symm L v
+          (fun x => η1 x * ξ2 x + η x * ξ3 x - (ξ1 x * η2 x + ξ x * η3 x)) (b, a) * (phys hh hl).w 0 0 L v
+        + E g f (b, a) * (phys hh hl).w 0 0 L ((phys hh hl).tm (fun x => η x * ξ1 x - ξ x * η1 x) v) :=
+  central_minus (phys hh hl) hg hξ hη hb' (z_value hh.ne').1.symm L v
+
+/-- (T₊[ξ] + t₊[ξ])(T₋[η] + t₋[η]) の行列要素（展開した形、定義） -/
+noncomputable def Gpm {V Λ : Type} {β z : ℂ} (W : Wick TP V Λ β z) (s μ : ℂ) (f f1 g g1 ξ ξ1 ξ2 η η1 η2 : ℝ → ℂ) (L : Λ) (v : V) (a b : ℝ → ℂ) : ℂ :=
+  Tq s μ ξ ξ1 ξ2 (fun φ => TEq (-s) μ g g1 f η η1 η2 φ.swap) (a, b) * W.w 0 0 L v + TEq s μ f f1 g ξ ξ1 ξ2 (a, b) * W.w 0 0 L (W.tm η v)
+    + TEq (-s) μ g g1 f η η1 η2 (b, a) * W.w 0 0 L (W.tp ξ v) + E f g (a, b) * W.w 0 0 L (W.tp ξ (W.tm η v))
+
+/-- (T₋[η] + t₋[η])(T₊[ξ] + t₊[ξ]) の行列要素（展開した形、定義） -/
+noncomputable def Gmp {V Λ : Type} {β z : ℂ} (W : Wick TP V Λ β z) (s μ : ℂ) (f f1 g g1 ξ ξ1 ξ2 η η1 η2 : ℝ → ℂ) (L : Λ) (v : V) (a b : ℝ → ℂ) : ℂ :=
+  Tq (-s) μ η η1 η2 (fun φ => TEq s μ f f1 g ξ ξ1 ξ2 φ.swap) (b, a) * W.w 0 0 L v + TEq (-s) μ g g1 f η η1 η2 (b, a) * W.w 0 0 L (W.tp ξ v)
+    + TEq s μ f f1 g ξ ξ1 ξ2 (a, b) * W.w 0 0 L (W.tm η v) + E f g (a, b) * W.w 0 0 L (W.tm η (W.tp ξ v))
+
+/-- g⁰、反対の向き：[T₊[ξ] + t₊[ξ], T₋[η] + t₋[η]] = 0 -/
+theorem phys_gpm0 (hh : 0 < hb) (hl : l ≠ 0) (hf : Sm f f1 f2) (hg : Sm g g1 g2) (hξ : TP ξ ξ1 ξ2 ξ3) (hη : TP η η1 η2 η3) (ha : Sm a a1 a2)
+    (hb' : Sm b b1 b2) (L : Lam) (v : Fk) :
+    Gpm (phys hh hl) (Complex.I / hb) (hb / (48 * Real.pi)) f f1 g g1 ξ ξ1 ξ2 η η1 η2 L v a b
+      - Gmp (phys hh hl) (Complex.I / hb) (hb / (48 * Real.pi)) f f1 g g1 ξ ξ1 ξ2 η η1 η2 L v a b = 0 := by
+  have h1 := tpmq hf hg hξ.toTst hη.toTst ha hb' (Complex.I / hb) (-(Complex.I / hb)) (hb / (48 * Real.pi))
+  have h2 := (phys hh hl).tc ξ η L v
+  unfold Gpm Gmp
+  rw [h1, h2]
+  ring
 
 end final
+
+/-! ### 試験関数の例 -/
+
+theorem evk_one (j : ℕ) (c : ℤ →₀ ℂ) : evk j 1 c = evk j 0 c := by
+  have h : ∀ n : ℤ, ex n 1 = ex n 0 := fun n => by
+    unfold ex
+    rw [show (2 * Real.pi * Complex.I * n * ((1 : ℝ) : ℂ) : ℂ) = n * (2 * Real.pi * Complex.I) by push_cast; ring, Complex.exp_int_mul_two_pi_mul_I]
+    simp
+  unfold evk
+  simp only [h]
+
+theorem tp_evk {c : ℤ →₀ ℂ} (h0 : evk 0 0 c = 0) (h1 : evk 1 0 c = 0) : TP (fun x => evk 0 x c) (fun x => evk 1 x c) (fun x => evk 2 x c) (fun x => evk 3 x c) where
+  d0 := evk_deriv 0 c
+  d1 := evk_deriv 1 c
+  d2 := evk_deriv 2 c
+  c3 := evk_cont 3 c
+  a0 := h0
+  b0 := (evk_one 0 c).trans h0
+  a1 := h1
+  b1 := (evk_one 1 c).trans h1
+  trig := ⟨c, fun x => by
+    show evk 0 x c = _
+    unfold evk
+    rw [Finsupp.linearCombination_apply]
+    refine Finsupp.sum_congr fun n _ => ?_
+    rw [pow_zero, one_mul]
+    rfl⟩
+
+/-- 1 − cos 2πx は試験関数 -/
+theorem tp_cos : ∃ ξ1 ξ2 ξ3 : ℝ → ℂ, TP (fun x => 1 - Complex.cos (2 * Real.pi * x)) ξ1 ξ2 ξ3 := by
+  obtain ⟨c, hc⟩ : ∃ c : ℤ →₀ ℂ, c = Finsupp.single 0 1 + Finsupp.single 1 (-1 / 2) + Finsupp.single (-1) (-1 / 2) := ⟨_, rfl⟩
+  have e : ∀ x : ℝ, evk 0 x c = 1 - Complex.cos (2 * Real.pi * x) := fun x => by
+    rw [hc, map_add, map_add, evk_single, evk_single, evk_single, ex_zero, Complex.cos]
+    unfold ex
+    rw [show (2 * Real.pi * Complex.I * ((1 : ℤ) : ℂ) * x : ℂ) = 2 * Real.pi * x * Complex.I by push_cast; ring,
+      show (2 * Real.pi * Complex.I * ((-1 : ℤ) : ℂ) * x : ℂ) = -(2 * Real.pi * x) * Complex.I by push_cast; ring]
+    ring
+  have h := tp_evk (c := c) (by rw [e]; simp) (by
+    rw [hc, map_add, map_add, evk_single, evk_single, evk_single]
+    simp [ex]
+    )
+  rw [show (fun x => evk 0 x c) = fun x : ℝ => 1 - Complex.cos (2 * Real.pi * x) from funext e] at h
+  exact ⟨_, _, _, h⟩
 
 end CFT.WickF
