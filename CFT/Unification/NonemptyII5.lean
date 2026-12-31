@@ -313,12 +313,15 @@ theorem x0_second : FirstStage (fw w0) (lw w0) ∧ ∃ s, SecondStage (pt x0 f0)
 theorem exProlong : hyp% CFT.Cartan.Jet.prolong_iff :=
   ⟨ℂ, inferInstance, inferInstance, ℂ, inferInstance, inferInstance, fw w0, lw w0, RingHom.id ℂ, H0.u01, H0.u02, H0.u12, (firstAt_frame H0 (RingHom.id ℂ)).1, trivial⟩
 
+/-- e_k = 0 の C2 枠の例。両辺とも自明に成り立つ -/
 theorem exProlongFull : hyp% CFT.Cartan.Jet.prolong_full :=
   ⟨ℂ, inferInstance, inferInstance, ℂ, inferInstance, inferInstance, fw w0, lw w0, RingHom.id ℂ, H0.u01, H0.u02, H0.u12, (firstAt_frame H0 (RingHom.id ℂ)).1, trivial⟩
 
+/-- α = β = γ = η = 0、f = 0 の自明な例 -/
 theorem exRicP : hyp% CFT.Cartan.Jet.RicP_off :=
   ⟨ℚ, inferInstance, inferInstance, ⟨1 / 2, 1, 2, 1, 1, 1 / 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩, by norm_num, by norm_num, by norm_num, by norm_num, 0, 1, by decide, trivial⟩
 
+/-- e_k = 0 の C2 枠の自明な例 -/
 theorem exRicPt : hyp% CFT.Cartan.Jet.Ric_pt :=
   ⟨ℂ, inferInstance, inferInstance, ℂ, inferInstance, inferInstance, fw w0, lw w0, RingHom.id ℂ, (firstAt_frame H0 (RingHom.id ℂ)).1,
     ((prolong_full H0.u01 H0.u02 H0.u12 (firstAt_frame H0 (RingHom.id ℂ)).1).1 (allDeriv_frame H0 (RingHom.id ℂ))).1, 0, 1, trivial⟩

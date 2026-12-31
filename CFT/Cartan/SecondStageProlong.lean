@@ -9,8 +9,9 @@
   2. `prolong_full`：1 段目の式（Γ の式、e_m v = X_m v、B = 0）の 1 階微分すべてと e_k(e_m B) が φ で 0（`AllDeriv`）
         ⇔ φ(e_k Γ_ijl) = `DGm`（Γ の 1 階微分の値）、`SecondStage`、φ(e_k B) = `Lw` k = 0。
      `DGm` は (x, f) だけの式なので、Γ の式の微分は e_k Γ の値を決めるだけで、E = e_k f と s は現れない。`Lw` も (x, f) だけの式。
-  3. `RicP_off`・`Ric_pt`：e_k Γ の値どうしは枠のヤコビ律で結ばれ、3 次元では Ricci テンソルの対称性と同じことになる（この言いかえは説明）。
-     その値から作った Ricci テンソル `RicP` の非対角成分は (x, f) の恒等式として 0 なので、ここからも新しい条件は出ない。
+  3. `RicP_off`・`Ric_pt`：e₀, e₁, e₂ が一次独立な枠では、e_k Γ の値どうしは枠のヤコビ律で結ばれ、3 次元ではこれは Ricci テンソルの対称性と
+     同じことになる（この言いかえは説明で、Lean では証明していない。`Frame` の定義は一次独立を含まない）。`DGm` の値から作った Ricci テンソル `RicP` の
+     非対角成分は、p = q − r と逆数の式のもとで (x, f) の恒等式として 0 なので、ヤコビ律からも新しい条件は出ない。
 -/
 import CFT.Cartan.SecondStageExhaust
 import CFT.Cartan.SecondStageChainRule
