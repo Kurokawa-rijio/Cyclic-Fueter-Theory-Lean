@@ -1,8 +1,13 @@
 /-
-  XV.13 の部品（B）：W の正規順序の積どうしの積（二点の縮約と、ζ → 1 の極限）。作成中：U との組み合わせはまだ入れていない。
+  XV.13 の部品（B）：W の正規順序の積どうしの積 :Wᵐ:(y) :Wⁿ:(y′)（二点の縮約と、減衰 ζ → 1 の極限）。
+  * `cut_limit`：`RD` は、モードを N 個で切った本物の作用素の積の行列要素の、N → ∞ の極限（0 ≤ ζ < 1）。零モードの性質 `Zero` を仮定する。
+  * `RD_symm`：二つの因子の入れかえについて対称。
+  * `II_symm`・`II_lim`：連続な重みをかけた :W²ⁱ: :W²ʲ:（i, j = 0, 1, 2）の二重積分は、ζ < 1 で二つの順序が等しく、ζ → 1 の極限が存在して一致する。
+  範囲：行列要素ごとの式。U の重力側の因子との組み合わせ（U どうしの積の g² の項の全体）はまだ入れていない。内積、完備化は扱わない。
 -/
 import CFT.Quantum.WickModes
 import CFT.Quantum.PointSplit
+import Mathlib.Data.Complex.ExponentialBounds
 
 set_option maxHeartbeats 1000000
 
@@ -251,7 +256,7 @@ theorem CV.pair (B : Λ →ₗ[ℂ] V →ₗ[ℂ] ℂ) {l : X → Λ} {u : X →
     | zero => simpa using continuous_const
     | smul hd v =>
       simp only [map_smul, LinearMap.smul_apply, smul_eq_mul]
-      exact hc.mul (hd.mul continuous_const)
+      exact hd.mul (hc.mul continuous_const)
     | add _ _ i1 i2 =>
       simp only [map_add]
       exact i1.add i2
@@ -341,6 +346,7 @@ theorem G_sum (γ : ℂ) {ζ : ℝ} (h0 : 0 ≤ ζ) (h1 : ζ < 1) (y y' : ℝ) :
     have a3 : ((k : ℂ) + 1) = ((1 + k : ℤ) : ℂ) := by push_cast; ring
     rw [map_div₀, a2, a1, map_add, Complex.conj_natCast, map_one, a3]
     unfold ck dk
+    generalize ((1 + k : ℤ) : ℂ) = r at hk ⊢
     field_simp
     ring
   have s : HasSum (fun k : ℕ => ((1 + k : ℤ) : ℂ) * (ck ζ y k * dk ζ y' k + dk ζ y k * ck ζ y' k)) (-((2 * Real.log ‖1 - w‖ : ℝ) : ℂ)) := by
@@ -380,8 +386,7 @@ theorem Pz_comm (γ : ℂ) (ζ y y' : ℝ) : D.Pz γ ζ y * D.Pz γ ζ y' = D.Pz
   have h4 := S_commS (LFo D.hb 1) (LFo D.ha 1) (dk ζ y) (ck ζ y') fun i k => (D.ab _ _).symm
   unfold Pz
   simp only [smul_mul_assoc, mul_smul_comm, mul_add, add_mul, h1, h2, h3, h4]
-  congr 2
-  abel
+  module
 
 theorem Qz_comm (γ : ℂ) (ζ y y' : ℝ) : D.Qz γ ζ y * D.Qz γ ζ y' = D.Qz γ ζ y' * D.Qz γ ζ y := by
   have h1 := S_commS (LFo D.ha' 1) (LFo D.ha' 1) (dk ζ y) (dk ζ y') fun i k => by rw [D.ha'.comm, if_neg (by omega), zero_smul, add_zero]
@@ -394,8 +399,7 @@ theorem Qz_comm (γ : ℂ) (ζ y y' : ℝ) : D.Qz γ ζ y * D.Qz γ ζ y' = D.Qz
     rw [D.bX, if_neg (by omega), zero_smul, add_zero]
   unfold Qz
   simp only [smul_mul_assoc, mul_smul_comm, mul_sub, sub_mul, h1, h2, h3, h4, x1, x2]
-  congr 2
-  abel
+  module
 
 /-- W の零モード X₀ の、右の状態への作用（`Two` の X′ の転置）についての性質（定義） -/
 structure Zero (X : Module.End ℂ V) : Prop where
@@ -778,9 +782,14 @@ theorem RD_bd (γ : ℂ) (m n : ℕ) (l : Λ) (v : V) : Bd fun ζ y y' => D.RD �
   exact s
 
 theorem RD_cont (γ : ℂ) {ζ : ℝ} (h0 : 0 ≤ ζ) (h1 : ζ < 1) (m n : ℕ) (l : Λ) (v : V) : Continuous fun q : ℝ × ℝ => D.RD γ ζ m n q.1 q.2 l v := by
-  unfold RD R
-  refine continuous_finset_sum _ fun k _ => (continuous_const.mul ((G_cont γ h0 h1).pow k)).mul ?_
-  exact (D.M_joint γ (n - k) (m - k) l v).comp (by fun_prop : Continuous fun q : ℝ × ℝ => (ζ, q.1, q.2))
+  have h : ∀ k, Continuous fun q : ℝ × ℝ => (cc m n k : ℂ) * Gz γ ζ (q.1 - q.2) ^ k
+      * M D.B (D.Pz γ ζ q.1) (D.Pz γ ζ q.2) (D.Qz γ ζ q.1) (D.Qz γ ζ q.2) (n - k) (m - k) l v := fun k => by
+    have a := (G_cont γ h0 h1).pow k
+    have g : Continuous fun q : ℝ × ℝ => (ζ, q.1, q.2) := continuous_const.prod_mk (continuous_fst.prod_mk continuous_snd)
+    have b := (D.M_joint γ (n - k) (m - k) l v).comp g
+    exact (continuous_const.mul a).mul b
+  have s := continuous_finset_sum (range (m + 1)) fun k _ => h k
+  exact s
 
 theorem RD_lim (γ : ℂ) (m n : ℕ) {y y' : ℝ} (hy : y ∈ Set.Ioo (0 : ℝ) 1) (hy' : y' ∈ Set.Ioo (0 : ℝ) 1) (hne : y ≠ y') (l : Λ) (v : V) :
     Tendsto (fun ζ => D.RD γ ζ m n y y' l v) (𝓝[<] 1) (𝓝 (D.RD γ 1 m n y y' l v)) := by
