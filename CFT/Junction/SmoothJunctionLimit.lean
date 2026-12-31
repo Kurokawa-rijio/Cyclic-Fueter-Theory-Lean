@@ -2,18 +2,20 @@
   首と帽子の滑らかなつなぎ目、3 段目:幅 → 0 の極限(e = 0)で、帽子に乗るこぶの大きさ λ がある
 
   伸ばした変数で、e = 0 の出発の解は ξ = X、X' = V、V' = S²、W = −e·w。
-  後半 s ∈ [1, 1 + m] で、w を出発の解 ω から帽子の値 √(2X) へつなぎ、こぶ λχ(1 − χ) を足す:
+  後半 s ∈ [1, 1 + m] では、r(s) は出発の解のまま w だけを変え、長さの目盛り dl/ds を拘束から決める
+  (後半の s は l/e ではない)。w を出発の解 ω から帽子の値 √(2X) へつなぎ、こぶ λχ(1 − χ) を足す:
     w = (1 − χ)ω + χ√(2X) + λχ(1 − χ)、 χ(s) = S((s − 1)/m)
   r(dr/dl)² = e²Z とおくと、e = 0 では Z' = (2w'²/V) Z。Z(1) = V(1)² から始めるので、終点の値は
     Z(1 + m) = V(1)² exp E(λ)、 E(λ) = ∫₁^{1+m} 2w'²/V
   帽子に乗る条件は Z(1 + m) = 2X(1 + m)。
 
-  定理 limit_shoot:ある m ≥ 1 で
+  定理 limit_shoot:ある m ≥ 1(S' の上界にとる)で
     * λ = 0 では、終点の値は帽子の値より真に小さい(|w'| ≤ 1 と、V² < 2X から)
-    * ある Λ > 0 では、真に大きい(E は λ の 2 次式で、λ² の係数が正)
-    * 0 < λ < Λ で、ちょうど等しくなるものがある
+    * ある L > 0 では、真に大きい(E は λ の 2 次式で、λ² の係数が正)
+    * 0 < λ < L で、ちょうど等しくなるものがある
 
-  断り:e = 0 の極限だけ。小さい e > 0 の切り口への移行は次の段。
+  断り:Z の式と、終点の値が V(1)² exp E(λ) になることは、このファイルでは示していない(定理は
+  V(1)² exp E(λ) について述べる)。e = 0 の極限だけで、小さい e > 0 の切り口への移行は次の段。
 -/
 import CFT.Junction.SmoothJunctionStart
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
@@ -196,6 +198,9 @@ theorem ww_end {m : ℝ} {q : ℝ → ℝ} {k s : ℝ} (hm : 0 < m) (h : 1 + m �
 
 /-- e = 0 での w' -/
 noncomputable def wL (m k s : ℝ) : ℝ := ww' m Q (fun s => V s / Q s) k s
+
+theorem wL_hasDeriv {m k s : ℝ} (h : 0 < s) : HasDerivAt (ww m Q k) (wL m k s) s :=
+  ww_hasDeriv (q' := fun s => V s / Q s) (Q_hasDeriv h)
 
 /-- E(λ) = ∫₁^{1+m} 2w'²/V -/
 noncomputable def E (m k : ℝ) : ℝ := ∫ s in (1 : ℝ)..(1 + m), 2 * wL m k s ^ 2 / V s
