@@ -143,7 +143,8 @@ theorem sinh_cube_roots (u : ℂ) : Complex.sinh (3 * u)
   have hs : Complex.sin (π / 3 : ℂ) ^ 2 = 3 / 4 := by
     have h : Real.sin (π / 3) ^ 2 = 3 / 4 := by
       rw [Real.sin_pi_div_three, div_pow, Real.sq_sqrt (by norm_num)]; norm_num
-    exact_mod_cast congrArg (fun x : ℝ => (x : ℂ)) h
+    have h2 := congrArg (fun x : ℝ => (x : ℂ)) h
+    simpa using h2
   have hc : Complex.cos (π / 3 : ℂ) ^ 2 = 1 / 4 := by
     linear_combination Complex.sin_sq_add_cos_sq (π / 3 : ℂ) - hs
   have h1 := Complex.cosh_sq u
@@ -182,7 +183,8 @@ theorem int_base : ∫ u in Ioi (0 : ℝ), -log (1 - exp (-u)) = π ^ 2 / 6 := b
     simp only [F]
     rw [integral_div]
     have h' : ∫ u in Ioi (0 : ℝ), exp (-((n + 1 : ℕ) : ℝ) * u) = (((n + 1 : ℕ) : ℝ))⁻¹ := by
-      simpa [neg_mul] using h
+      rw [← mul_one (((n + 1 : ℕ) : ℝ))⁻¹, ← smul_eq_mul, ← h]
+      simp only [neg_mul]
     rw [h']
     push_cast
     field_simp
@@ -200,7 +202,7 @@ theorem int_base : ∫ u in Ioi (0 : ℝ), -log (1 - exp (-u)) = π ^ 2 / 6 := b
   refine setIntegral_congr_fun measurableSet_Ioi fun u hu => ?_
   have hu0 : (0 : ℝ) < u := hu
   have hx : |exp (-u)| < 1 := by
-    rw [abs_of_pos (exp_pos _)]; exact exp_lt_one (by linarith)
+    rw [abs_of_pos (exp_pos _)]; exact by rw [← exp_zero]; exact exp_lt_exp.mpr (by linarith)
   have h := hasSum_pow_div_log_of_abs_lt_one hx
   refine (h.tsum_eq.symm.trans (tsum_congr fun n => ?_))
   simp only [F]
@@ -213,6 +215,7 @@ theorem int_scaled {a : ℝ} (ha : 0 < a) : ∫ u in Ioi (0 : ℝ), -log (1 - ex
   rw [mul_zero, int_base] at h
   rw [h, smul_eq_mul]
   field_simp
+  ring
 
 theorem integrable_scaled {a : ℝ} (ha : 0 < a) : IntegrableOn (fun u : ℝ => -log (1 - exp (-(a * u)))) (Ioi 0) := by
   by_contra h
@@ -227,10 +230,10 @@ theorem corner_integral : ∫ u in Ioi (0 : ℝ), log (1 + 3 / (4 * sinh u ^ 2))
       = 3 * -log (1 - exp (-(2 * u))) - -log (1 - exp (-(6 * u))) := fun u hu => by
     have hu0 : (0 : ℝ) < u := hu
     have h2 : 0 < 1 - exp (-(2 * u)) := by
-      have : exp (-(2 * u)) < 1 := exp_lt_one (by linarith)
+      have : exp (-(2 * u)) < 1 := by rw [← exp_zero]; exact exp_lt_exp.mpr (by linarith)
       linarith
     have h6 : 0 < 1 - exp (-(6 * u)) := by
-      have : exp (-(6 * u)) < 1 := exp_lt_one (by linarith)
+      have : exp (-(6 * u)) < 1 := by rw [← exp_zero]; exact exp_lt_exp.mpr (by linarith)
       linarith
     rw [three_factor hu0, log_div h6.ne' (pow_pos h2 3).ne', log_pow]
     push_cast
@@ -246,7 +249,7 @@ theorem one_ninth : 1 / (2 * π) * ∫ s in Ioi (0 : ℝ),
   have e : ∀ s ∈ Ioi (0 : ℝ), -log (16 * (D0 (π * s)).det * (M0 (π * s)).det / (M0 (π * s) + D0 (π * s)).det ^ 2)
       = (fun u => log (1 + 3 / (4 * sinh u ^ 2))) (π * s) := fun s hs => by
     rw [overlap_factor (mul_pos pi_pos hs), log_inv, neg_neg]
-  rw [setIntegral_congr_fun measurableSet_Ioi e, integral_comp_mul_left_Ioi _ 0 pi_pos, mul_zero, corner_integral, smul_eq_mul]
+  rw [setIntegral_congr_fun measurableSet_Ioi e, integral_comp_mul_left_Ioi (fun u => log (1 + 3 / (4 * sinh u ^ 2))) 0 pi_pos, mul_zero, corner_integral, smul_eq_mul]
   have := pi_ne_zero
   field_simp
   ring
