@@ -144,7 +144,8 @@ theorem sinh_cube_roots (u : ℂ) : Complex.sinh (3 * u)
     have h : Real.sin (π / 3) ^ 2 = 3 / 4 := by
       rw [Real.sin_pi_div_three, div_pow, Real.sq_sqrt (by norm_num)]; norm_num
     have h2 := congrArg (fun x : ℝ => (x : ℂ)) h
-    simpa using h2
+    simp only [Complex.ofReal_pow, Complex.ofReal_sin, Complex.ofReal_div, Complex.ofReal_ofNat] at h2
+    exact h2
   have hc : Complex.cos (π / 3 : ℂ) ^ 2 = 1 / 4 := by
     linear_combination Complex.sin_sq_add_cos_sq (π / 3 : ℂ) - hs
   have h1 := Complex.cosh_sq u
