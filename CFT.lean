@@ -332,6 +332,7 @@ import CFT.Junction.RootJunctionJump
 import CFT.Junction.SmallSecondOrder
 import CFT.Junction.SmoothJunctionLimit
 import CFT.Junction.SmoothJunctionLinear
+import CFT.Junction.SmoothJunctionShoot
 import CFT.Junction.SmoothJunctionStart
 import CFT.Junction.SphericalJunction
 import CFT.Quantum.AdiabaticMode
