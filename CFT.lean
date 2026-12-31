@@ -772,6 +772,7 @@ import CFT.Quantum.PhysicalInnerProductUniquenessAssembly
 import CFT.Quantum.PhysicalStateUnique
 import CFT.Quantum.PiTwoHeadline
 import CFT.Quantum.PiTwoSphere
+import CFT.Quantum.PointMass
 import CFT.Quantum.PointSplit
 import CFT.Quantum.Q1CanonicalCommutator
 import CFT.Quantum.Q2SchrodingerLimit

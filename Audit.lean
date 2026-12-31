@@ -775,6 +775,7 @@ import CFT.Quantum.PhysicalInnerProductUniquenessAssembly
 import CFT.Quantum.PhysicalStateUnique
 import CFT.Quantum.PiTwoHeadline
 import CFT.Quantum.PiTwoSphere
+import CFT.Quantum.PointMass
 import CFT.Quantum.PointSplit
 import CFT.Quantum.Q1CanonicalCommutator
 import CFT.Quantum.Q2SchrodingerLimit
@@ -13025,6 +13026,13 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.HopfDeg.piTwo_apply
 #print axioms CFT.HopfDeg.piTwo_gen
 #print axioms CFT.HopfDeg.homotopic_iff
+#print axioms CFT.PointMass.prim_deriv
+#print axioms CFT.PointMass.phi_deriv
+#print axioms CFT.PointMass.src_cont
+#print axioms CFT.PointMass.point_mass
+#print axioms CFT.PointMass.point_kernel
+#print axioms CFT.PointMass.point_unique
+#print axioms CFT.PointMass.renorm_equation
 #print axioms CFT.PSplit.gam_symm
 #print axioms CFT.PSplit.ph_norm
 #print axioms CFT.PSplit.ph_cont
