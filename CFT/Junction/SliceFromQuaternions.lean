@@ -151,7 +151,7 @@ theorem maurer_cartan {s : ℝ} {q : ℍ[ℝ]} (hq : star q * q = 1) (a b : ℝ)
 /-- ホップ写像 n = q i q̄ -/
 def hopf (q : ℍ[ℝ]) : ℍ[ℝ] := q * qi * star q
 
-/-- その微分 dn = p i q̄ + q i p̄ -/
+/-- dn = p i q̄ + q i p̄（定義。hopf の微分であることは、ここでは示していない） -/
 def dhopf (q p : ℍ[ℝ]) : ℍ[ℝ] := p * qi * star q + q * qi * star p
 
 theorem dhopf_eq (q : ℍ[ℝ]) {x : ℍ[ℝ]} (hx : x.re = 0) : dhopf q (q * x) = q * (-((2 : ℝ) • (qi * Pp x))) * star q := by
@@ -183,7 +183,7 @@ theorem metric_eq {r : ℝ → ℝ} {s : ℝ} {q : ℍ[ℝ]} (hq : star q * q = 
   simp [Pp, qi]
   ring
 
-/-- q(A − θ)q̄ = −((1 − W)/2) n dn -/
+/-- q(A − θ)q̄ = −((1 − W)/2) n dn。左辺は A のゲージ変換 qAq̄ − dq q̄ にあたる（この読みは Lean の外） -/
 theorem monopole_part {W : ℝ → ℝ} {s : ℝ} {q : ℍ[ℝ]} (hq : star q * q = 1) (a : ℝ) {x : ℍ[ℝ]} (hx : x.re = 0) :
     q * (conA W s q (a, q * x) - x) * star q = (-((1 - W s) / 2)) • (hopf q * dhopf q (q * x)) := by
   rw [dhopf_eq q hx]
@@ -198,7 +198,7 @@ theorem monopole_part {W : ℝ → ℝ} {s : ℝ} {q : ℍ[ℝ]} (hq : star q * 
   rw [left_cancel hq]
   ext <;> simp [Pi, Pp, qi, hx] <;> ring
 
-/-- 捩れ 0 ⟺ W = r' -/
+/-- A = θ_i + W θ_⊥ の形の中で、捩れ 0 ⟺ W = r' -/
 theorem lock_iff {W r : ℝ → ℝ} {r1 s : ℝ} (hr : HasDerivAt r r1 s) {q : ℍ[ℝ]} (hq : star q * q = 1) :
     (∀ (a b : ℝ) (x y : ℍ[ℝ]), x.re = 0 → y.re = 0 → tors W r s q (a, q * x) (b, q * y) = 0) ↔ W s = r1 := by
   constructor
@@ -255,7 +255,8 @@ theorem curv_23 {W r : ℝ → ℝ} {W1 s : ℝ} (hW : HasDerivAt W W1 s) {q : �
   ext <;> simp [Pi, Pp, qi, qj, qk]
   ring
 
-/-- 断面曲率の係数の由来:曲率 F は枠の値に [F, ·] で作用し、⟨[F, E_b], E_a⟩ = 2 Re(F E_a E_b)(⟨x, y⟩ = −Re(xy)) -/
+/-- 断面曲率の係数の由来:曲率 F は枠の値に [F, ·] で作用し、⟨[F, E_b], E_a⟩ = 2 Re(F E_a E_b)(⟨x, y⟩ = −Re(xy))。
+純虚の四元数の恒等式。D²E = [F, E] と、`scal` が断面曲率の和であることは標準の事実として使い、ここでは示していない -/
 theorem sectional {F Ea Eb : ℍ[ℝ]} (hF : F.re = 0) (ha : Ea.re = 0) (hb : Eb.re = 0) :
     -((F * Eb - Eb * F) * Ea).re = 2 * (F * (Ea * Eb)).re := by
   simp [hF, ha, hb]; ring

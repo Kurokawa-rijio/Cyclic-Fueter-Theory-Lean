@@ -1,5 +1,6 @@
 /-
-  XV.13 の部品：球対称な SU(2) の場の全部 (w = u + iv, a) と、重力の側の二つの拘束を、θ = q̄ dq から出す。
+  XV.13 の部品：球対称な SU(2) の接続の空間成分 (w = u + iv, a) と、重力の側の二つの拘束の式を、
+  θ = q̄ dq で書いた形から四元数の積で計算する。関数 u, v, a, r, k, b と、A・G・K の形は入力。
 
   点は (s, q)、q は単位四元数。θ を i の成分 θ_i と残り θ_⊥ に分け、一つの形
     A = θ_i + α i ds + (u + v i) θ_⊥      （`conB 1 α u v`）
@@ -7,14 +8,17 @@
 
   ゲージ場としての読み方（α = −a/2）：
     * `curvB_eq`：曲率は (u′ − 2αv) + (v′ + 2αu) i = Dw（Dw = w′ − iaw）と 1 − |w|² だけでできる
-    * `cs_density`：首の接続 θ_i（w = 0、a = 0）を基準にした Chern–Simons 形式は −2(a(1 − |w|²) + Im(w̄ w′))
-    * `S_from_quaternion`：`SelfDual.S` は、その −1/2 倍の積分
-    * `Bm_from_quaternion`：`SelfDual.Bm` は −Re(δA ∧ F) の積分
+    * `cs_density`：首の接続 θ_i（w = 0、a = 0）を基準にした Chern–Simons 形式は −2(a(1 − |w|²) + Im(w̄ w′))。
+      値は (∂_s, qj, qk) で評価したもの。二つの Chern–Simons 形式の単純な差とは、完全形式の分だけ違う
+    * `S_from_quaternion`：`SelfDual.S` は、その −1/2 倍の s についての積分（a の微分可能性を仮定）
+    * `Bm_from_quaternion`：`SelfDual.Bm` は −Re(δA ∧ F) の積分。S の一次の変化になるのは、端で h_u = h_v = 0 のとき（`S_expand`）
+    * `energyB_eq`：磁場の側の大きさ Σ|2F|²。電場は含まない
   重力としての読み方（実の部分 G と、外への曲がり方 K の組。G + ιK で、ι は i, j, k と可換な虚数単位）：
     G = θ_i + r′ θ_⊥、 K = −(k/2) i ds + b i θ_⊥
     * `extr_frame`：b = r·κ のとき K = −(1/2)(k E_∥ + κ E_⊥)。E は切り口の枠 `QSlice.frE`
     * `ham_eq`・`mom_eq`：G + ιK の曲率を枠で縮めると、実の部分は 2(1 − r′² + b² − 2r(r″ − kb))/r²、
-      虚の部分は 2(b′ − k r′)/r。Hamilton の拘束と運動量の拘束の、重力の側である
+      虚の部分は 2(b′ − k r′)/r。Hamilton の拘束と運動量の拘束（動径成分）の、重力の側である。
+      型の r1 は任意の関数で、拘束と読めるのは r1 = r′ のとき。虚の部分の全体の符号は K の向きの約束による
 
   断り：
     * 球対称の形は入力。拘束の右辺（物質）、作用、量子化の規則 Π = −iħδ は、ここからは出ていない
@@ -202,7 +206,7 @@ noncomputable def ham (r r1 k b : ℝ → ℝ) (s : ℝ) (q : ℍ[ℝ]) : ℝ :=
 noncomputable def mom (r r1 k b : ℝ → ℝ) (s : ℝ) (q : ℍ[ℝ]) : ℝ :=
   2 * ((curvIm r1 k b s q e1 (e2 r s q) * frE r s q (e2 r s q)).re + (curvIm r1 k b s q e1 (e3 r s q) * frE r s q (e3 r s q)).re)
 
-/-- Hamilton の拘束の重力の側：³R + 2(κ² + 2kκ)、κ = b/r -/
+/-- r1 は任意の関数。r1 = r′ のとき、Hamilton の拘束の重力の側 ³R + K² − K_ijK^ij = ³R + 2(κ² + 2kκ)、κ = b/r -/
 theorem ham_eq {r r1 : ℝ → ℝ} (k b : ℝ → ℝ) {r2 s : ℝ} (h1 : HasDerivAt r1 r2 s) (r0 : r s ≠ 0) {q : ℍ[ℝ]} (hq : star q * q = 1) :
     ham r r1 k b s q = 2 * (1 - r1 s ^ 2 + b s ^ 2 - 2 * r s * (r2 - k s * b s)) / r s ^ 2 := by
   obtain ⟨A, B, C⟩ := frame_values r0 hq
@@ -215,7 +219,7 @@ theorem ham_eq {r r1 : ℝ → ℝ} (k b : ℝ → ℝ) {r2 s : ℝ} (h1 : HasDe
   field_simp
   ring
 
-/-- 運動量の拘束の重力の側 -/
+/-- r1 = r′ のとき、運動量の拘束の重力の側の動径成分 D_sK − D^jK_sj（全体の符号は K の向きの約束による） -/
 theorem mom_eq {r : ℝ → ℝ} (r1 : ℝ → ℝ) {k b : ℝ → ℝ} {k1 b1 s : ℝ} (hk : HasDerivAt k k1 s) (hb : HasDerivAt b b1 s) (r0 : r s ≠ 0)
     {q : ℍ[ℝ]} (hq : star q * q = 1) : mom r r1 k b s q = 2 * (b1 - k s * r1 s) / r s := by
   obtain ⟨-, B, C⟩ := frame_values r0 hq
