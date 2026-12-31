@@ -202,6 +202,7 @@ import CFT.Foundations.SphereIntegral
 import CFT.Foundations.SphereOperators
 import CFT.Foundations.SphereRelative
 import CFT.Foundations.SphericalConnection
+import CFT.Foundations.SphericalConnectionLedger
 import CFT.Foundations.SquareFubini
 import CFT.Foundations.TrigFunctionField
 import CFT.Foundations.UniformExpansion
@@ -4517,6 +4518,9 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.QSphere.fT_anti
 #print axioms CFT.QSphere.G_table
 #print axioms CFT.QSphere.einSph_master
+#print axioms CFT.QSphere.FE_sub
+#print axioms CFT.QSphere.FE_eq
+#print axioms CFT.QSphere.dual_eq
 #print axioms CFT.QSphere.master_bianchi
 #print axioms CFT.QSphere.ymF_color
 #print axioms CFT.QSphere.gauge_curvature

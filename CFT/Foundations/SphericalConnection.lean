@@ -13,7 +13,7 @@
     3. `einSph_master`：球対称の Einstein テンソルの表 `einSph` は、その曲率から作った `QEinstein.G` に枠の成分を掛けたもの
     4. `ymF_color`：ゲージ場の強さ `YMAnsatz.ymF` は、同じ曲率の色の成分
     5. `einstein_master`：G_ij = κT_ij の 16 成分 ⇔ ⋆(F∧E)_d = −(Iκ/4) η_d Σ_色 𝔉 B_d 𝔉†（d = 0,…,3）
-    6. 台帳の式への適用：`eymFull_quaternion`（XV.1）、`einSync_quaternion`（IX.0 の Einstein の 16 成分）
+  台帳の式への適用は `SphericalConnectionLedger.lean`。
 
   断り：
     * 球対称の形と、U・V̂・α の値（枠から捩れ 0 で決まる値）は入力。捩れ 0 であることは、ここでは示していない
@@ -23,8 +23,6 @@
 import CFT.Foundations.QuaternionSphericalBridge
 import CFT.Junction.SliceFromQuaternions
 import CFT.Spherical.EYMDCurvature
-import CFT.Quantum.ConformalFrameTheorem
-import CFT.Quantum.ReducedActionFourDim
 
 set_option maxHeartbeats 4000000
 
@@ -258,7 +256,7 @@ theorem G_table {N A R s : ℝ} (N0 : N ≠ 0) (A0 : A ≠ 0) (R0 : R ≠ 0) (s0
            ![-(2 * x0) / (N * R), -(K / R ^ 2) - 2 * y0 / (N * R), 0, 0],
            ![0, 0, x1 / (A * R) - y0 / (N * R) - 2 * D / (N * A), 0],
            ![0, 0, 0, x1 / (A * R) - y0 / (N * R) - 2 * D / (N * A)]] : Fin 4 → Fin 4 → ℝ) a b := by
-  fin_cases a <;> fin_cases b <;> simp [G, Sc, Ric, Om, eta, fT, ev, pT, qT, Fin.sum_univ_four] <;> field_simp <;> ring
+  fin_cases a <;> fin_cases b <;> simp [G, Sc, Ric, CFT.QEinstein.Om, eta, fT, ev, pT, qT, Fin.sum_univ_four] <;> field_simp <;> ring
 
 /-- 球対称の Einstein テンソルの表は、四元数の曲率から作った G に枠の成分を掛けたもの（値だけの式） -/
 theorem einSph_master {N A R s : ℝ} (N0 : N ≠ 0) (A0 : A ≠ 0) (R0 : R ≠ 0) (s0 : s ≠ 0)
@@ -270,12 +268,39 @@ theorem einSph_master {N A R s : ℝ} (N0 : N ≠ 0) (A0 : A ≠ 0) (R0 : R ≠ 
   rw [G_table N0 A0 R0 s0]
   fin_cases b <;> fin_cases d <;> simp [einSph, ev, gx0, gx1, gK, gy0, gy1, gD] <;> field_simp <;> ring
 
+/-- F∧E − E∧F* を実数の成分で書いたもの -/
+theorem FE_sub (p q : Fin 4 → Fin 4 → Fin 3 → ℝ) (a b c : Fin 4) :
+    FE p q a b c - EF p q a b c = vec (fun i => CFT.QEinstein.Om (p a b) (q a b) i c + CFT.QEinstein.Om (p b c) (q b c) i a
+      + CFT.QEinstein.Om (p c a) (q c a) i b) := by
+  rw [← vec_add, ← vec_add, ← act, ← act, ← act]
+  unfold FE EF
+  abel
+
+theorem FE_eq {p q : Fin 4 → Fin 4 → Fin 3 → ℝ} {a b c : Fin 4} (h : ∀ i, CFT.QEinstein.Om (p a b) (q a b) i c
+    + CFT.QEinstein.Om (p b c) (q b c) i a + CFT.QEinstein.Om (p c a) (q c a) i b = 0) : FE p q a b c = EF p q a b c := by
+  rw [← sub_eq_zero, FE_sub, ← vec_zero]
+  exact congrArg vec (funext h)
+
+/-- 第 1 Bianchi の式は、四つの組 (1,2,3)、(0,2,3)、(0,1,3)、(0,1,2) で足りる -/
+theorem dual_eq {p q : Fin 4 → Fin 4 → Fin 3 → ℝ}
+    (h0 : ∀ i, CFT.QEinstein.Om (p 1 2) (q 1 2) i 3 + CFT.QEinstein.Om (p 2 3) (q 2 3) i 1 + CFT.QEinstein.Om (p 3 1) (q 3 1) i 2 = 0)
+    (h1 : ∀ i, CFT.QEinstein.Om (p 0 2) (q 0 2) i 3 + CFT.QEinstein.Om (p 2 3) (q 2 3) i 0 + CFT.QEinstein.Om (p 3 0) (q 3 0) i 2 = 0)
+    (h2 : ∀ i, CFT.QEinstein.Om (p 0 1) (q 0 1) i 3 + CFT.QEinstein.Om (p 1 3) (q 1 3) i 0 + CFT.QEinstein.Om (p 3 0) (q 3 0) i 1 = 0)
+    (h3 : ∀ i, CFT.QEinstein.Om (p 0 1) (q 0 1) i 2 + CFT.QEinstein.Om (p 1 2) (q 1 2) i 0 + CFT.QEinstein.Om (p 2 0) (q 2 0) i 1 = 0)
+    (d : Fin 4) : dual (FE p q) d = dual (EF p q) d := by
+  fin_cases d
+  · exact FE_eq h0
+  · exact congrArg Neg.neg (FE_eq h1)
+  · exact FE_eq h2
+  · exact congrArg Neg.neg (FE_eq h3)
+
 /-- 第 1 Bianchi の式 -/
 theorem master_bianchi {N A R s : ℝ} (N0 : N ≠ 0) (A0 : A ≠ 0) (R0 : R ≠ 0) (s0 : s ≠ 0) {x0 x1 K y0 y1 D : ℝ} (h : x0 * A = y1 * N) (d : Fin 4) :
     dual (FE (fT N A R s (pT x0 x1 K s)) (fT N A R s (qT y0 y1 D s))) d = dual (EF (fT N A R s (pT x0 x1 K s)) (fT N A R s (qT y0 y1 D s))) d := by
   have h' : x0 = y1 * N / A := by field_simp; linarith
   subst h'
-  fin_cases d <;> ext <;> apply Complex.ext <;> simp [dual, FE, EF, im, B, cc, fT, ev, pT, qT] <;> field_simp <;> ring
+  refine dual_eq (fun i => ?_) (fun i => ?_) (fun i => ?_) (fun i => ?_) d <;>
+    fin_cases i <;> simp [CFT.QEinstein.Om, fT, ev, pT, qT] <;> field_simp <;> ring
 
 /-! ### ゲージ場 -/
 
@@ -341,7 +366,7 @@ theorem ymT_master {N A R s : ℝ} (N0 : N ≠ 0) (A0 : A ≠ 0) (R0 : R ≠ 0) 
     funext a i j
     show _ = ((Matrix.diagonal (ev N A R s))ᵀ * Fh _ _ * Matrix.diagonal (ev N A R s) : Matrix (Fin 4) (Fin 4) ℝ) i j
     rw [ymF_eq, Matrix.diagonal_transpose, Matrix.mul_diagonal, Matrix.diagonal_mul]
-    fin_cases a <;> fin_cases i <;> fin_cases j <;> simp [ymFt, Fh, El, Bl, ev] <;> field_simp
+    fin_cases a <;> fin_cases i <;> fin_cases j <;> simp [ymFt, Fh, El, Bl, ev] <;> field_simp <;> ring
   rw [g1, g2, g3, ymT_frame MK]
   rw [Finset.sum_eq_single i, Finset.sum_eq_single j]
   · show Matrix.diagonal _ i i * Matrix.diagonal _ j j * _ = _
@@ -362,7 +387,7 @@ theorem ymT_master {N A R s : ℝ} (N0 : N ≠ 0) (A0 : A ≠ 0) (R0 : R ≠ 0) 
 def QEin (κ N A R s Nt Nr At Ar Rt Rr Nrr Att Rtt Rtr Rrr W We Wc : ℝ) : Prop :=
   ∀ d, dual (FE (fT N A R s (pT (gx0 N A At Nr Rt Rr Rtr) (gx1 N A At Ar Rt Rr Rrr) (gK N A Rt Rr) s))
       (fT N A R s (qT (gy0 N A Nt Nr Rt Rr Rtt) (gy1 N A At Nr Rt Rr Rtr) (gD N A Nt Nr At Ar Nrr Att) s))) d
-    = (-(Complex.I * κ / 4) * (eta d : ℝ)) • ∑ a, im (El N R We a) (Bl A R W Wc a) * B d * dag (im (El N R We a) (Bl A R W Wc a))
+    = (-(Complex.I * κ / 4) * (eta d : ℝ)) • ∑ a, CFT.QEinstein.im (El N R We a) (Bl A R W Wc a) * B d * dag (CFT.QEinstein.im (El N R We a) (Bl A R W Wc a))
 
 theorem einstein_master {N A R s : ℝ} (N0 : N ≠ 0) (A0 : A ≠ 0) (R0 : R ≠ 0) (s0 : s ≠ 0)
     (κ c Nt Nr At Ar Rt Rr Ntt Ntr Nrr Att Atr Arr Rtt Rtr Rrr W We Wc : ℝ) :
@@ -388,27 +413,5 @@ theorem einstein_master {N A R s : ℝ} (N0 : N ≠ 0) (A0 : A ≠ 0) (R0 : R �
   · intro h
     rw [h]
     ring
-
-/-! ### 台帳の式への適用 -/
-
-open CFT.ConformalEinstein CFT.TraceKey CFT.DAlembert in
-/-- XV.1：帯の上の Einstein–Yang–Mills の 16 成分 `EymFull` ⇔ 四元数の式（N = A = Ω、R = Ω sin χ、κ = 2ℓ²） -/
-theorem eymFull_quaternion (l : ℝ) (Ω W : ℝ × ℝ → ℝ) (p : ℝ × ℝ) (θ : ℝ) (O0 : Ω p ≠ 0) (r0 : areaR Ω p ≠ 0) (hθ : sin θ ≠ 0) :
-    EymFull l Ω W p θ ↔ QEin (2 * l ^ 2) (Ω p) (Ω p) (areaR Ω p) (sin θ) (pE Ω p) (pC Ω p) (pE Ω p) (pC Ω p) (pE (areaR Ω) p) (pC (areaR Ω) p)
-      (pCC Ω p) (pEE Ω p) (pEE (areaR Ω) p) (pEC (areaR Ω) p) (pCC (areaR Ω) p) (W p) (pE W p) (pC W p) := by
-  rw [← einstein_master O0 O0 r0 hθ (2 * l ^ 2) (cos θ) _ _ _ _ _ _ (pEE Ω p) (pEC Ω p) _ _ (pEC Ω p) (pCC Ω p)]
-  unfold EymFull einStrip
-  rw [einsteinOf_sphJet (hN := O0) (hA := O0) (hR := r0) (hs := hθ)]
-
-open CFT.DAlembert CFT.ReducedAction in
-/-- IX.0：同期座標（N = 1）の Einstein–Yang–Mills の 16 成分 ⇔ 四元数の式（κ = 2ℓ²） -/
-theorem einSync_quaternion (l : ℝ) (A R W : ℝ × ℝ → ℝ) (p : ℝ × ℝ) (θ : ℝ) (A0 : A p ≠ 0) (R0 : R p ≠ 0) (hθ : sin θ ≠ 0) :
-    (∀ i j, einSync A R p θ i j = 2 * l ^ 2 * tymSync A R W p θ i j) ↔
-      QEin (2 * l ^ 2) 1 (A p) (R p) (sin θ) 0 0 (pE A p) (pC A p) (pE R p) (pC R p) 0 (pE (pE A) p) (pE (pE R) p) (pE (pC R) p) (pC (pC R) p)
-        (W p) (pE W p) (pC W p) := by
-  rw [← einstein_master one_ne_zero A0 R0 hθ (2 * l ^ 2) (cos θ) _ _ _ _ _ _ 0 0 _ _ (pE (pC A) p) (pC (pC A) p)]
-  unfold einSync tymSync
-  simp only []
-  rw [einsteinOf_sphJet (hN := one_ne_zero) (hA := A0) (hR := R0) (hs := hθ)]
 
 end CFT.QSphere
