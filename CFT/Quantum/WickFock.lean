@@ -10,9 +10,8 @@
   * `tp_cos`：1 − cos 2πx は試験関数 `TP`（0 でない例）。
   約束：零モードは運動量を右に置く順序。微分の行列要素 j± は、零モードの順序から出る数 ∓πiγ²k(k−1):Wᵏ⁻²: を含む（j₊ + j₋ では消える）。
   規格化：γ² = −ħ/(8πℓ²) は β に合わせて選んだ値で、作用から導いたのではない。ℓ = 0 は除く（`phys` の仮定）。
-  範囲：試験関数は、x = 0 で 1 階微分まで 0 の三角多項式だけ（台が (0,1) の中の `TS` は扱わない）。行列要素ごとの式で、内積、完備化、
-  W の実性、
-  U どうしの積（g²）は扱わない。
+  範囲：試験関数は、x = 0 で 1 階微分まで 0 の三角多項式だけ（台が (0,1) の中の `TS` は扱わない）。行列要素ごとの式で、内積、完備化、W の実性、
+  U どうしの積（g²）は扱わない（W の積の極限は `WickProduct`）。
 -/
 import CFT.Quantum.WickModes
 import CFT.Quantum.ShiftMatterModel
@@ -538,7 +537,7 @@ theorem am_X {A : Fin 3} (hA : A ≠ 2) (n : ℤ) : op 2 2 (-1) * am A n = am A 
   · rw [if_neg h, if_neg h, zero_smul, add_zero, op_c hA.symm]
 
 /-- 左の状態：番号の十分小さい a_n, b_n を右からかけると 0 になる線形汎関数（定義） -/
-def Lam : Submodule ℂ (Module.Dual ℂ Fk) where
+noncomputable def Lam : Submodule ℂ (Module.Dual ℂ Fk) where
   carrier := {l | ∃ N : ℤ, ∀ k, N ≤ k → ∀ v, l (op 0 0 (-k) v) = 0 ∧ l (op 1 1 (-k) v) = 0}
   zero_mem' := ⟨0, fun k _ v => ⟨rfl, rfl⟩⟩
   add_mem' := by
@@ -694,7 +693,7 @@ theorem Two.ww_two_gen {V Λ : Type*} [AddCommGroup V] [Module ℂ V] [AddCommGr
     rw [h]
     module
   have e1 := ex_inv 1 y
-  rw [Two.ww1]
+  show W2 D.B (D.P γ y) (D.Q γ y) o _ = _
   unfold W2
   simp only [hQ, ea, eb, hP, map_zero, LinearMap.zero_apply, mul_zero, zero_add, add_zero, map_add, map_smul, smul_add, smul_smul, smul_eq_mul]
   linear_combination 2 * γ ^ 2 * D.B o e * e1

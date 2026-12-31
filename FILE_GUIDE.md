@@ -2,7 +2,7 @@
 
 この一覧は `scripts/GenerateFileGuide.py` が現在のモジュール構成から生成する。各行の説明はそのモジュール冒頭のコメントの第1行であり、モジュール自身の主張の要約である。冒頭説明のないモジュールはその旨を明記する。定理数は `theorem` / `lemma` 宣言の字面の数であり、種類分類（定義・計算・部品・主張）ではない。
 
-モジュール総数: 1501（冒頭説明なし: 0）
+モジュール総数: 1511（冒頭説明なし: 0）
 
 ## Cartan（55 モジュール）
 
@@ -284,7 +284,7 @@
 | `CFT/Geometry/WarpedSphereCurvature.lean` | 鍵 K1（共通の土台）：2 次元の一般の計量 h_ab と半径 R の球面から作る 4 次元の計量の曲率。 | 14 |
 | `CFT/Geometry/WarpedSurfaceGaussBonnet.lean` | 歪み積曲面（回転面）の Gauss–Bonnet 公式 | 24 |
 
-## Junction（88 モジュール）
+## Junction（91 モジュール）
 
 | パス | 冒頭説明（第1行） | 定理・補題数 |
 |---|---|---:|
@@ -368,16 +368,19 @@
 | `CFT/Junction/RealFunctionClosings.lean` | 未着手・部分の項目を小分けにして閉じる | 21 |
 | `CFT/Junction/RealFunctionJunction.lean` | 接合の最終定理を実関数で証明し直す(RealLine を使わない版) | 20 |
 | `CFT/Junction/RootJunctionJump.lean` | 根幹の見直し 1:接合での「跳び」の診断 | 5 |
+| `CFT/Junction/SliceFromQuaternions.lean` | ダンベルの切り口の曲率・捩れ・エネルギーを、単位四元数 q と θ = q̄ dq の積から計算する | 28 |
 | `CFT/Junction/SmallSecondOrder.lean` | 首と帽子の滑らかなつなぎ目、2 段目の道具:小さいパラメータ e を含む 2 階の方程式 | 12 |
+| `CFT/Junction/SmoothDumbbell.lean` | 滑らかなダンベル:角のあるダンベルは、拘束を厳密にみたす C^∞ のダンベルの極限 | 10 |
 | `CFT/Junction/SmoothJunctionGlue.lean` | 首と帽子の滑らかなつなぎ目、5 段目:厳密な首と厳密な帽子を C^∞ につなぐ初期データ | 38 |
 | `CFT/Junction/SmoothJunctionLimit.lean` | 首と帽子の滑らかなつなぎ目、3 段目:幅 → 0 の極限(e = 0)で、帽子に乗るこぶの大きさ λ がある | 42 |
 | `CFT/Junction/SmoothJunctionLinear.lean` | 首と帽子の滑らかなつなぎ目、1 段目:拘束を F = (dr/dl)² の一次の式として解く | 11 |
+| `CFT/Junction/SmoothJunctionProfile.lean` | 首と帽子の滑らかなつなぎ目、7 段目:長さを座標にとり、帽子を極まで延ばす | 6 |
 | `CFT/Junction/SmoothJunctionShoot.lean` | 首と帽子の滑らかなつなぎ目、4 段目:小さい e > 0 でも、ちょうど帽子の値に着くこぶの大きさ λ がある | 37 |
 | `CFT/Junction/SmoothJunctionStart.lean` | 首と帽子の滑らかなつなぎ目、2 段目:厳密な首からの出発 | 35 |
 | `CFT/Junction/SmoothJunctionWidth.lean` | 首と帽子の滑らかなつなぎ目、6 段目:つなぎ目の幅は e の程度で、r'' は有界 | 8 |
 | `CFT/Junction/SphericalJunction.lean` | α-III.9(Z23):Gauss–Codazzi 分解と接合の統一(球対称での定式化) | 5 |
 
-## Quantum（701 モジュール）
+## Quantum（708 モジュール）
 
 | パス | 冒頭説明（第1行） | 定理・補題数 |
 |---|---|---:|
@@ -443,6 +446,7 @@
 | `CFT/Quantum/CoherentRayBound.lean` | 厳密な解の、半直線の部分の評価（VI.8-B の道具）。 | 4 |
 | `CFT/Quantum/CoherentRayEq.lean` | 厳密な解の、半直線の部分の方程式（VI.8-B の道具）。 | 10 |
 | `CFT/Quantum/CoherentSolution.lean` | 調和振動子の方程式の、任意のエネルギーでの厳密な解（VI.8-B の道具）。 | 6 |
+| `CFT/Quantum/ComplexNeck.lean` | XV.13 の部品（C）：w と w̄ を独立な変数とみなした、電場なしの拘束の、形式的な双対の解（首の配位）。 | 5 |
 | `CFT/Quantum/ConformalConstraintsOnStrip.lean` | 鍵 K1（XV.1・XIV.8 の共通部分、段 b）：拘束を実際の関数 Ω(η, χ)、W(η, χ) につなぐ。 | 3 |
 | `CFT/Quantum/ConformalDiracBall.lean` | 鍵 K2（V.1）：質量殻 H³ と量子半球の Dirac 作用素の共形共変性（具体的な作用素で）。 | 19 |
 | `CFT/Quantum/ConformalDiracFrame.lean` | 鍵 K2（V.1 とスピノルの項目の土台）：曲がった空間の Dirac 作用素を正規直交枠から定義し、共形共変性を示す。 | 14 |
@@ -555,6 +559,7 @@
 | `CFT/Quantum/FieldRealization.lean` | XV.13 の部品（B）：左右の振動子から正準交換関係をみたす場の係数を作り、左右両方の拘束を得る具体例。 | 9 |
 | `CFT/Quantum/FiniteCouplingLevel.lean` | XII.8：一様な YM のハミルトニアン H_K = p²/(4K) + K(1 − f²)²（p = −i d/df）の固有値と、Ω の準位 n + ½。 | 6 |
 | `CFT/Quantum/FiniteWave.lean` | 固有関数の有限和の波（VI.8-B の道具）。 | 9 |
+| `CFT/Quantum/FirstOrder.lean` | XV.13 の部品（C）：W も動かしたときの、U の 1 次の解の形。 | 2 |
 | `CFT/Quantum/FischerHarmonicDimension.lean` | 外部依存 C-7・B-16 の自前化 | 9 |
 | `CFT/Quantum/FlowInvOpen.lean` | 極限の測度の流れによる不変：軌道が O にとどまるだけでよい（VI.8）。 | 8 |
 | `CFT/Quantum/FockCompletion.lean` | Fock 空間の完備化 | 18 |
@@ -562,6 +567,7 @@
 | `CFT/Quantum/FoldyWouthuysenExpansion.lean` | α-V.1 (Z17):Dirac 方程式から Pauli 方程式へ。Foldy–Wouthuysen の展開の次数を明示する | 18 |
 | `CFT/Quantum/FoldyWouthuysenSecond.lean` | 独立監査の指摘を受けた補強:α-V.1(Z17、Foldy–Wouthuysen) | 5 |
 | `CFT/Quantum/FoldyWouthuysenStaticField.lean` | 静的な外場の中の Foldy–Wouthuysen 変換を、実際の微分作用素の行列で書く | 61 |
+| `CFT/Quantum/FormalSolution.lean` | XV.13 の部品（C）：U についての形式的べき級数の解。何が足りれば全部の次数で解があるか。 | 5 |
 | `CFT/Quantum/FrameEinsteinAttr.lean` | 鍵 K3（XV.9 の線形化）：`FrameEinsteinLinear` の表を引くための simp 集合の宣言。数学の内容はない。 | 0 |
 | `CFT/Quantum/FrameEinsteinLinear.lean` | 鍵 K3（XV.9 の線形化）：帽子の上のテンソルの摂動についての Einstein テンソルの 1 次の項（代数の部分）。 | 153 |
 | `CFT/Quantum/FrameStressLinear.lean` | 鍵 K3（XV.10-T の線形化）：帽子の上のゲージ場の応力テンソルの 1 次の項（代数の部分）。 | 31 |
@@ -718,7 +724,7 @@
 | `CFT/Quantum/NeckReductionHeadline.lean` | XV.22（4）：首の上の Dirac 場の見出し。4 次元の質量のない Dirac 方程式は、球面のゼロモードの上で、 | 4 |
 | `CFT/Quantum/NeckSeries.lean` | XV.13 の部品（C1）：首の上の W の小さな揺れの方程式 f″ = (κ² + sech²η) f の厳密な解。 | 43 |
 | `CFT/Quantum/NeckSpinConnection.lean` | 鍵 K1（XII.4）：首は「回転（S²）× ブースト（AdS₂）」。 | 12 |
-| `CFT/Quantum/NeckState.lean` | XV.13 の部品（C）：W = 0 に止めた拘束の、0 でない厳密な解（首の状態）。 | 5 |
+| `CFT/Quantum/NeckState.lean` | XV.13 の部品（C）：W = 0 に止めた拘束の、0 でない厳密な解（首の状態）。 | 7 |
 | `CFT/Quantum/NeckStress.lean` | 首 AdS₂ × S² の上の共形場の量子応力（V.7-N の部品） | 12 |
 | `CFT/Quantum/NeckStressFields.lean` | 首の上の三つの場の量子応力（V.7-N の部品） | 21 |
 | `CFT/Quantum/NeckTemperatureSigns.lean` | 首の観測者の加速度と温度：温度があるのは A² + B² − C² ≥ 0 のときだけ | 3 |
@@ -969,6 +975,7 @@
 | `CFT/Quantum/SecondLawPhaseTransitions.lean` | α-IX.31〜IX.34、XI.3:第二法則・エルゴード性・相転移・位相欠陥・捕捉面 | 8 |
 | `CFT/Quantum/SelfDualCurvature.lean` | 鍵 K3（XII.3 の土台）：4 次元の so(3,1) の接続の自己双対の部分と、その曲率・拘束。 | 10 |
 | `CFT/Quantum/SelfDualMassShell.lean` | XII.7：帽子の自己双対接続 A^a = c e^a（c = 1 + iΩ′/Ω、XII.3）の大きさと位相は、質量殻と量子半球の式になる。 | 5 |
+| `CFT/Quantum/SelfDualState.lean` | XV.13 の部品（C）：ゲージ場を全部動かしたときの、0 でない厳密な状態（自己双対の状態）。 | 14 |
 | `CFT/Quantum/SelfDualUniform.lean` | 鍵 K3（XII.3）：自己双対接続 A = Γ + iK で、一様等方な宇宙と帽子を書く。 | 48 |
 | `CFT/Quantum/SemiclassicalClock.lean` | 古典の軌道の実現と、時計 x の読み方（VI.8 の B と C、同じ Ψ で）。 | 2 |
 | `CFT/Quantum/SemiclassicalExamples.lean` | VI.8-A の補い：各点での流れの記号、一様な宇宙の流れの存在、解の族が空でないこと、因数分解。 | 13 |
@@ -978,7 +985,7 @@
 | `CFT/Quantum/SemiclassicalMeasure.lean` | 半古典極限は正の測度の Fourier 変換（VI.8）。 | 11 |
 | `CFT/Quantum/SemiclassicalWigner.lean` | VI.8-A（時間の出現）の前半：半古典極限の方程式。 | 18 |
 | `CFT/Quantum/SemigroupGenerator.lean` | 縮小半群 W(t) と生成子（`Gen`）の一般の道具（VI.6 の Stone の定理の向き・無限小の交換関係で使う）。 | 23 |
-| `CFT/Quantum/ShiftMatter.lean` | XV.13 の部品（B）：W も動かしたときの拘束の代数（`ShiftRep` の表現 ⊗ W の自由場）。 | 20 |
+| `CFT/Quantum/ShiftMatter.lean` | XV.13 の部品（B）：W も動かしたときの拘束の代数（`ShiftRep` の表現 ⊗ W の自由場）。 | 24 |
 | `CFT/Quantum/ShiftMatterModel.lean` | XV.13 の部品（B）：`ShiftMatter` の仮定（重みの式・微分可能性）を、実際の U でみたす。 | 7 |
 | `CFT/Quantum/ShiftPotential.lean` | XV.13 の部品（B）：重力の部分を正規順序で書かない表現（`ShiftRep`）での、W を含む U の候補。 | 3 |
 | `CFT/Quantum/ShiftRep.lean` | XV.13 の部品（B）：重力の部分を正規順序で書かない表現での、拘束の代数。U を 2 次まで全部入れる。 | 38 |
@@ -1072,6 +1079,9 @@
 | `CFT/Quantum/WDWWavePacketZeroUnique.lean` | 命題集 `LEAN_GAP_TREES.md` 5-8（波動関数の境界条件）の残り：波束版 Ψ_f の非消滅、 | 11 |
 | `CFT/Quantum/WDWWavePacketZeros.lean` | 命題集 `LEAN_GAP_TREES.md` 5-8（波動関数の境界条件）の残り：波束版 Ψ_f の非消滅、 | 20 |
 | `CFT/Quantum/WDWWavePacketZerosGeneral.lean` | 命題集 `LEAN_GAP_TREES.md` 5-8（波動関数の境界条件）の残り：波束版 Ψ_f の非消滅、 | 11 |
+| `CFT/Quantum/WickFock.lean` | XV.13 の部品（B）：`ShiftMatter` の性質 `Wick` の、0 でない具体的な実例（質量 0 の自由場の Fock 空間）。 | 75 |
+| `CFT/Quantum/WickModes.lean` | XV.13 の部品（B）：周期 1 の円の上の、質量 0 の自由場のモードの計算（`WickFock` の準備）。 | 59 |
+| `CFT/Quantum/WickProduct.lean` | XV.13 の部品（B）：W の正規順序の積どうしの積 :Wᵐ:(y) :Wⁿ:(y′)（二点の縮約と、減衰 ζ → 1 の極限）。 | 63 |
 | `CFT/Quantum/WignerRotationHolonomy.lean` | α-V.1 (Z14, Z15):量子半球と質量殻の共形対応、Wigner 回転をスピン接続のホロノミーとして構成する | 50 |
 | `CFT/Quantum/XI3MarginalTrappedAssembly.lean` | 帽子の捕捉面：波面の上の周辺的な捕捉と首の球の組立て。 | 1 |
 | `CFT/Quantum/XI6HawkingPageLambda.lean` | Hawking–Page 型の比較と実効的な負の宇宙定数の同定 | 4 |

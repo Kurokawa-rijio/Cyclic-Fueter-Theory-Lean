@@ -20,7 +20,8 @@
         一般の C² 解についての主張には ODE の一意性が要り、ここでは形式化していない。
   * 診断(台帳):部分の 5 項目(III.1、III.2、III.9、IV.2 と、それに依存する X.6)はすべて接合に依存する。
     範囲を絞った項目のうち XI.1、XI.3、IX.14 も接合(または接合の位置)に依存する。
-  * 指す先:滑らかさを求めるなら、つなぎ方(または作用)を変える必要がある。
+  * 指す先:滑らかさを求めるなら、つなぎ方を変える(W = r′ を外す)必要がある。作用を変えずに初期データとして
+    滑らかにした例は SmoothDumbbell の exists_smooth_dumbbell(時間発展は含まない)。
 -/
 import CFT.Unification.EYMInitialData
 import Mathlib.Topology.Order.Basic
