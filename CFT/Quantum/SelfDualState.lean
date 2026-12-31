@@ -2,17 +2,19 @@
   XV.13 の部品（C）：ゲージ場を全部動かしたときの、0 でない厳密な状態（自己双対の状態）。
 
   出発点は因数分解 E² + B² = (E − iB)(E + iB)。応力の全成分は F⁺ = E + iB と F⁻ = E − iB の積になる（`stress_factor`）。
-  だから F⁺ を消す状態では、ゲージ場の側の拘束が全部 0 になる。球対称な SU(2) の場 (w = u + iv, a) では、
+  だから F⁺ を消す状態では、F⁺ を右に置く順序で、ゲージ場のエネルギー・運動量の密度が 0 になる。
+  球対称な SU(2) の場 (w = u + iv, a) では
     S[u, v, a] = ∫(a(1 − |w|²) + Im(w̄ w′)) dx、 Ψ = exp(kS)、 k = ℓ²/ħ
-  がその状態で、どれも近似なしに成り立つ：
+  がその状態で、次が成り立つ：
   * (Π[h] + iℓ²·B[h])Ψ = 0（`self_dual`）。h は u, v, a の任意の変化、Π = −iħδ、B[h] は磁場の側（2 Im Dw, −2 Re Dw, 1 − |w|²）。
-  * 2 階の拘束：a の方向と、共変的に一定の向き（θ′ = a）の u, v の方向では、点をならした形で (Π[h]² + ℓ⁴B[h]²)Ψ = 0
-    （`energy_a`・`energy_w`）。同じ点での 2 階微分から出る δ(0) の項は出ない。
+  * 2 階の式：a の方向と、共変的に一定の向き（θ′ = a）の u, v の方向では、点をならした形で (Π[h]² + ℓ⁴B[h]²)Ψ = 0
+    （`energy_a`・`energy_w`）。ならした形では δ(0) の項は出ない。ならす幅を 0 にする極限は、ここでは示していない。
   * Gauss の拘束と、座標の取りかえの拘束（`gauss`・`diffeo`）。
-  重力の側は、ゲージ場のエネルギーが 0 なので真空の解（`MassAct.wave` の q = 0）を掛ければよい（`total_state`）。
-  0 でないこと、w も a も任意に動く関数であることは定義から明らか。
-  範囲：この状態は規格化できず、ゲージ場の基底状態ではない（ゲージ場だけの場合は既知：E. Witten, gr-qc/0306083）。応力が 0 なので、
-  帽子や首（応力が 0 でない）を表す状態ではない。重力の側は一階の形の拘束についての解である。
+  重力の側は、質量 m の真空の解（`MassAct.wave` の q = 0）を掛ける（`total_state`）。
+  範囲：
+  * 重力の側は、質量 m を止めた一階の形の式の解。元の 2 階の拘束を自然な順序で掛けると δ(0) の項が残る。`MassAct.Dom` の中だけ。
+  * 規格化できず、ゲージ場の基底状態ではない（ゲージ場だけの場合は既知：E. Witten, gr-qc/0306083）。大きなゲージ変換では不変でない。
+  * 応力が 0 なので、帽子や首（応力が 0 でない）を表す状態ではない。F⁺ で消える状態は、どれもそうである。
 -/
 import CFT.Quantum.MassActionSolve
 
@@ -35,9 +37,9 @@ theorem stress_factor (E B : Fin 3 → ℂ) :
   intro P M
   refine ⟨Finset.sum_congr rfl fun i _ => ?_, ⟨?_, ?_, ?_⟩, fun i j => ?_⟩
   · linear_combination (B i ^ 2) * Complex.I_mul_I
-  · linear_combination (E 2 * B 1 - E 1 * B 2) * Complex.I_mul_I
-  · linear_combination (E 0 * B 2 - E 2 * B 0) * Complex.I_mul_I
-  · linear_combination (E 1 * B 0 - E 0 * B 1) * Complex.I_mul_I
+  · linear_combination (E 1 * B 2 - E 2 * B 1) * Complex.I_mul_I
+  · linear_combination (E 2 * B 0 - E 0 * B 2) * Complex.I_mul_I
+  · linear_combination (E 0 * B 1 - E 1 * B 0) * Complex.I_mul_I
   · linear_combination (B i * B j) * Complex.I_mul_I
 
 /-! ### 球対称な場 -/
@@ -279,7 +281,8 @@ theorem diffeo (k p q : ℝ) (z h : Fd) (ξ ξ1 a1 : ℝ → ℝ) (hξ : ∀ x, 
   have := psi_deriv k p q z h e0
   rwa [B0, mul_zero, Complex.ofReal_zero, zero_mul] at this
 
-/-- XV.13 の部品：重力の真空の解（質量 m、q = 0）と自己双対の状態の積。重力の側は一階の形の式、ゲージ場の側は自己双対の式をみたす。0 でない -/
+/-- XV.13 の部品：重力の真空の解（質量 m、q = 0）と自己双対の状態の積。重力の側は一階の形の式、ゲージ場の側は自己双対の式をみたす。0 でない。
+    2 階の拘束、Gauss、座標の取りかえについては、積としては述べていない。`Fld` の W の成分は使わない（w は `Fd` の側） -/
 theorem total_state {hb : ℝ} (hh : hb ≠ 0) (m l : ℝ) {p q : ℝ} (h01 : p ≤ q) :
     let Φ : CFT.Canon.Fld → Fd → ℂ := fun y z => MassAct.wave m 0 hb p q y * Psi (l ^ 2 / hb) p q z
     (∀ z, MassAct.FirstOrder m 0 hb p q fun y => Φ y z) ∧

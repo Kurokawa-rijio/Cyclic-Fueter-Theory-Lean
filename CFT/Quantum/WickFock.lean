@@ -475,6 +475,15 @@ abbrev Fk : Type := MvPolynomial (Fin 3 × ℕ) ℂ
 
 open GravC (op op_comm op_fin)
 
+/-- 符号を外に出す（抽象的な空間で示して、`Fk` での重い単一化を避ける） -/
+theorem ng_c {V : Type*} [AddCommGroup V] [Module ℂ V] {A C : Module.End ℂ V} (h : A * C = C * A) : -A * C = C * -A := by
+  rw [neg_mul, mul_neg, h]
+
+theorem ng_X {V : Type*} [AddCommGroup V] [Module ℂ V] {X A : Module.End ℂ V} {r : ℂ} (h : X * A = A * X + r • (1 : Module.End ℂ V)) (hr : r = -1) :
+    X * -A = -A * X + (1 : ℂ) • (1 : Module.End ℂ V) := by
+  rw [mul_neg, neg_mul, h, hr]
+  module
+
 /-- 向き A の振動子。番号 0 は共有の運動量（定義） -/
 noncomputable def am (A : Fin 3) (n : ℤ) : Module.End ℂ Fk := if n = 0 then -op 2 2 1 else op A A n
 
@@ -499,10 +508,12 @@ theorem am_osc {A : Fin 3} (hA : A ≠ 2) : Osc (am A) := by
       · subst hm hn
         simp
       · subst hm
-        rw [if_pos rfl, if_neg hn, if_neg (by omega), zero_smul, add_zero, neg_mul, mul_neg, op_c hA.symm]
+        rw [if_pos rfl, if_neg hn, if_neg (by omega), zero_smul, add_zero]
+        exact ng_c (op_c hA.symm 1 n)
     · by_cases hn : n = 0
       · subst hn
-        rw [if_pos rfl, if_neg hm, if_neg (by omega), zero_smul, add_zero, neg_mul, mul_neg, op_c hA]
+        rw [if_pos rfl, if_neg hm, if_neg (by omega), zero_smul, add_zero]
+        exact (ng_c (op_c hA.symm 1 m)).symm
       · rw [if_neg hm, if_neg hn, op_s]
   · obtain ⟨N, hN⟩ := op_fin A A v
     refine ⟨max N 1, fun k hk => ?_⟩
@@ -514,17 +525,16 @@ theorem am_ab (m n : ℤ) : am 0 m * am 1 n = am 1 n * am 0 m := by
   unfold am
   split_ifs
   · rfl
-  · rw [neg_mul, mul_neg, op_c (by decide)]
-  · rw [neg_mul, mul_neg, op_c (by decide)]
+  · exact ng_c (op_c (show (2 : Fin 3) ≠ 1 by decide) 1 n)
+  · exact (ng_c (op_c (show (2 : Fin 3) ≠ 0 by decide) 1 m)).symm
   · exact op_c (by decide) _ _
 
 /-- 零モード X₀ との交換関係 -/
 theorem am_X {A : Fin 3} (hA : A ≠ 2) (n : ℤ) : op 2 2 (-1) * am A n = am A n * op 2 2 (-1) + (if n = 0 then (1 : ℂ) else 0) • (1 : Module.End ℂ Fk) := by
   unfold am
   by_cases h : n = 0
-  · rw [if_pos h, if_pos h, mul_neg, neg_mul, op_s 2 (-1) 1, if_pos (by norm_num)]
-    push_cast
-    module
+  · rw [if_pos h, if_pos h]
+    exact ng_X (op_s 2 (-1) 1) (by norm_num)
   · rw [if_neg h, if_neg h, zero_smul, add_zero, op_c hA.symm]
 
 /-- 左の状態：番号の十分小さい a_n, b_n を右からかけると 0 になる線形汎関数（定義） -/
@@ -570,7 +580,7 @@ theorem lam_am (A : Fin 3) (m : ℤ) {l : Module.Dual ℂ Fk} (hl : l ∈ Lam) :
   · exact lam_op A m hl
 
 /-- 転置（定義） -/
-def tr (E : Module.End ℂ Fk) (h : ∀ l ∈ Lam, LinearMap.comp l E ∈ Lam) : Module.End ℂ Lam where
+noncomputable def tr (E : Module.End ℂ Fk) (h : ∀ l ∈ Lam, LinearMap.comp l E ∈ Lam) : Module.End ℂ Lam where
   toFun l := ⟨l.1.comp E, h _ l.2⟩
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
@@ -668,26 +678,33 @@ theorem P_one (γ : ℂ) (y : ℝ) : fock.P γ y (1 : Fk) = 0 := by
   show γ • (Af fock.ha y (1 : Fk) + Af fock.hb (-y) (1 : Fk)) = 0
   rw [h1, h2, add_zero, smul_zero]
 
-/-- :W²: も 0 でない：真空と a₋₁b₋₁|0⟩ の間の行列要素は 2γ² -/
-theorem ww_two (γ : ℂ) (y : ℝ) : fock.ww γ y 1 vac (fock.a (-1) (fock.b (-1) (1 : Fk))) = 2 * γ ^ 2 := by
-  have ea : ∀ u, fock.P γ y (fock.a (-1) u) = fock.a (-1) (fock.P γ y u) + (γ * ex 1 y) • u := fun u => by
-    have h : fock.a (-1) (fock.P γ y u) = fock.P γ y (fock.a (-1) u) + (γ * -ex 1 y) • u := LinearMap.congr_fun (fock.a_P γ y (-1)) u
+/-- P が e を、Q が o を消すとき、:W²: の o と a₋₁b₋₁e の間の行列要素は 2γ²⟨o, e⟩（抽象的な空間で） -/
+theorem Two.ww_two_gen {V Λ : Type*} [AddCommGroup V] [Module ℂ V] [AddCommGroup Λ] [Module ℂ Λ] (D : Two V Λ) (γ : ℂ) (y : ℝ) {o : Λ} {e : V}
+    (hQ : D.Q γ y o = 0) (hP : D.P γ y e = 0) : D.ww γ y 1 o (D.a (-1) (D.b (-1) e)) = 2 * γ ^ 2 * D.B o e := by
+  have ea : ∀ u, D.P γ y (D.a (-1) u) = D.a (-1) (D.P γ y u) + (γ * ex 1 y) • u := fun u => by
+    have h0 := D.a_P γ y (-1)
+    rw [if_pos (by norm_num), neg_neg] at h0
+    have h : D.a (-1) (D.P γ y u) = D.P γ y (D.a (-1) u) + (γ * -ex 1 y) • u := LinearMap.congr_fun h0 u
     rw [h]
     module
-  have eb : ∀ u, fock.P γ y (fock.b (-1) u) = fock.b (-1) (fock.P γ y u) + (γ * ex (-1) y) • u := fun u => by
-    have h0 := fock.swap.a_P γ (-y) (-1)
-    rw [Two.P_swap, ex_neg] at h0
-    have h : fock.b (-1) (fock.P γ y u) = fock.P γ y (fock.b (-1) u) + (γ * -ex (-1) y) • u := LinearMap.congr_fun h0 u
+  have eb : ∀ u, D.P γ y (D.b (-1) u) = D.b (-1) (D.P γ y u) + (γ * ex (-1) y) • u := fun u => by
+    have h0 := D.swap.a_P γ (-y) (-1)
+    rw [Two.P_swap, if_pos (by norm_num), neg_neg, ex_neg] at h0
+    have h : D.b (-1) (D.P γ y u) = D.P γ y (D.b (-1) u) + (γ * -ex (-1) y) • u := LinearMap.congr_fun h0 u
     rw [h]
     module
   have e1 := ex_inv 1 y
-  show W2 fock.B (fock.P γ y) (fock.Q γ y) vac _ = _
+  rw [Two.ww1]
   unfold W2
-  rw [Q_vac, map_zero, map_zero, LinearMap.zero_apply, LinearMap.zero_apply]
-  simp only [ea, eb, P_one, map_zero, zero_add, map_add, map_smul, smul_add, smul_smul, smul_eq_mul]
+  simp only [hQ, ea, eb, hP, map_zero, LinearMap.zero_apply, mul_zero, zero_add, add_zero, map_add, map_smul, smul_add, smul_smul, smul_eq_mul]
+  linear_combination 2 * γ ^ 2 * D.B o e * e1
+
+/-- :W²: も 0 でない：真空と a₋₁b₋₁|0⟩ の間の行列要素は 2γ² -/
+theorem ww_two (γ : ℂ) (y : ℝ) : fock.ww γ y 1 vac (fock.a (-1) (fock.b (-1) (1 : Fk))) = 2 * γ ^ 2 := by
   have hv : fock.B vac (1 : Fk) = 1 := vac_one
-  rw [hv]
-  linear_combination 2 * γ ^ 2 * e1
+  have h := fock.ww_two_gen γ y (Q_vac γ y) (P_one γ y)
+  rw [hv, mul_one] at h
+  exact h
 
 /-- 物理の値の自由場：β = −ħ/(16πℓ²)、z = i/(24π)（定義） -/
 noncomputable def phys {hb : ℝ} (hh : 0 < hb) {l : ℝ} (_ : l ≠ 0) : Wick TP Fk Lam (-(hb / (16 * Real.pi * l ^ 2))) (Complex.I / (24 * Real.pi)) :=

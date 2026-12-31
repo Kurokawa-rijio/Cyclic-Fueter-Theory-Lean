@@ -17,7 +17,8 @@
   断り:
     * r'' は rD'' に一様収束しない(rD は C² でない。CFT.DumbbellClock.not_c2)。r'' は有界なだけ
     * つなぎ目の全体で W = r' とはなっていない。W = r' のまま滑らかにつなげないことは、ここでは示していない
-    * 首の半径 1、L > 0 の場合だけ。切り口の拘束だけ。時間発展と、3 次元の多様体・SU(2) の接続としての書き直しは述べていない
+    * 首の半径 1、L > 0 の場合だけ。切り口の拘束だけ。時間発展と、3 次元の多様体・SU(2) の接続としての書き直しはここでは述べていない
+      (四元数 q と θ = q̄ dq からの枠・接続・拘束は SliceFromQuaternions)
 -/
 import CFT.Junction.SmoothJunctionProfile
 import CFT.Quantum.TwistDumbbellExample

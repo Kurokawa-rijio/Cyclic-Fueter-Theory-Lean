@@ -6863,11 +6863,17 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.QSlice.torsion_formula
 #print axioms CFT.QSlice.lock_torsion_free
 #print axioms CFT.QSlice.maurer_cartan
+#print axioms CFT.QSlice.dhopf_eq
+#print axioms CFT.QSlice.frame_is_radial
+#print axioms CFT.QSlice.metric_eq
+#print axioms CFT.QSlice.monopole_part
+#print axioms CFT.QSlice.lock_iff
 #print axioms CFT.QSlice.frame_values
 #print axioms CFT.QSlice.curv_fibre
 #print axioms CFT.QSlice.curv_12
 #print axioms CFT.QSlice.curv_13
 #print axioms CFT.QSlice.curv_23
+#print axioms CFT.QSlice.sectional
 #print axioms CFT.QSlice.scal_eq
 #print axioms CFT.QSlice.energy_eq
 #print axioms CFT.QSlice.slice_iff
@@ -17211,6 +17217,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.WickF.Two.f_ap
 #print axioms CFT.WickF.Two.f_am
 #print axioms CFT.WickF.Two.f_w0
+#print axioms CFT.WickF.ng_c
+#print axioms CFT.WickF.ng_X
 #print axioms CFT.WickF.op_c
 #print axioms CFT.WickF.op_s
 #print axioms CFT.WickF.am_osc
@@ -17226,6 +17234,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.WickF.vac_one
 #print axioms CFT.WickF.Q_vac
 #print axioms CFT.WickF.P_one
+#print axioms CFT.WickF.Two.ww_two_gen
 #print axioms CFT.WickF.ww_two
 #print axioms CFT.WickF.beta_ne
 #print axioms CFT.WickF.z_ne
