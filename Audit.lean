@@ -333,6 +333,7 @@ import CFT.Junction.RealFunctionClosings
 import CFT.Junction.RealFunctionJunction
 import CFT.Junction.RootJunctionJump
 import CFT.Junction.SmallSecondOrder
+import CFT.Junction.SmoothJunctionLimit
 import CFT.Junction.SmoothJunctionLinear
 import CFT.Junction.SmoothJunctionStart
 import CFT.Junction.SphericalJunction
@@ -6739,6 +6740,47 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SmoothJunction.I2_sub
 #print axioms CFT.SmoothJunction.cur_continuous
 #print axioms CFT.SmoothJunction.exists_small
+#print axioms CFT.SmoothJunction.st_hasDeriv
+#print axioms CFT.SmoothJunction.st'_continuous
+#print axioms CFT.SmoothJunction.st'_nonneg
+#print axioms CFT.SmoothJunction.st'_bound
+#print axioms CFT.SmoothJunction.st_pos
+#print axioms CFT.SmoothJunction.st_lt
+#print axioms CFT.SmoothJunction.I1_pos
+#print axioms CFT.SmoothJunction.I2_pos
+#print axioms CFT.SmoothJunction.G0_continuous
+#print axioms CFT.SmoothJunction.V_hasDeriv
+#print axioms CFT.SmoothJunction.X_hasDeriv
+#print axioms CFT.SmoothJunction.V_continuous
+#print axioms CFT.SmoothJunction.X_continuous
+#print axioms CFT.SmoothJunction.V_pos
+#print axioms CFT.SmoothJunction.X_pos
+#print axioms CFT.SmoothJunction.V_zero
+#print axioms CFT.SmoothJunction.X_zero
+#print axioms CFT.SmoothJunction.mono_of
+#print axioms CFT.SmoothJunction.V_le
+#print axioms CFT.SmoothJunction.X_le
+#print axioms CFT.SmoothJunction.V_lt
+#print axioms CFT.SmoothJunction.om_sub_V
+#print axioms CFT.SmoothJunction.Q_pos
+#print axioms CFT.SmoothJunction.Q_sq
+#print axioms CFT.SmoothJunction.Q_continuous
+#print axioms CFT.SmoothJunction.Q_hasDeriv
+#print axioms CFT.SmoothJunction.V_le_Q
+#print axioms CFT.SmoothJunction.Q_le_om
+#print axioms CFT.SmoothJunction.ch_hasDeriv
+#print axioms CFT.SmoothJunction.ch_continuous
+#print axioms CFT.SmoothJunction.ch'_continuous
+#print axioms CFT.SmoothJunction.ch_start
+#print axioms CFT.SmoothJunction.ch_end
+#print axioms CFT.SmoothJunction.ww_hasDeriv
+#print axioms CFT.SmoothJunction.ww_start
+#print axioms CFT.SmoothJunction.ww_end
+#print axioms CFT.SmoothJunction.wL_sq_le
+#print axioms CFT.SmoothJunction.wL_continuousOn
+#print axioms CFT.SmoothJunction.E_quadratic
+#print axioms CFT.SmoothJunction.end_le
+#print axioms CFT.SmoothJunction.limit_shoot
 #print axioms CFT.SmoothJunction.constr_of_linear
 #print axioms CFT.SmoothJunction.linA_continuous
 #print axioms CFT.SmoothJunction.linY_continuous
