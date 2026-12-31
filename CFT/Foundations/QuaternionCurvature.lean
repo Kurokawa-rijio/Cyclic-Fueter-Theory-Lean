@@ -16,6 +16,8 @@
 -/
 import CFT.Foundations.QuaternionEinstein
 import CFT.Geometry.DiagonalMetricCurvature
+import Mathlib.RingTheory.Derivation.Basic
+import Mathlib.Tactic.NoncommRing
 
 set_option maxHeartbeats 1600000
 
@@ -133,7 +135,8 @@ def met (e : Matrix (Fin 4) (Fin 4) S) : Matrix (Fin 4) (Fin 4) S := eᵀ * ET *
 
 theorem OM_eta (p q : Fin 3 → S) : ET * OM p q + (OM p q)ᵀ * ET = 0 := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [ET, OM, Om, Matrix.mul_apply, Fin.sum_univ_four, Matrix.diagonal]
+  simp only [ET, OM, Matrix.add_apply, Matrix.diagonal_mul, Matrix.mul_diagonal, Matrix.transpose_apply, Matrix.of_apply, Matrix.zero_apply]
+  fin_cases i <;> fin_cases j <;> simp [Om]
 
 theorem met_symm (e : Matrix (Fin 4) (Fin 4) S) : (met e)ᵀ = met e := by
   unfold met ET
