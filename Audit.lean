@@ -340,6 +340,7 @@ import CFT.Junction.SmoothJunctionLimit
 import CFT.Junction.SmoothJunctionLinear
 import CFT.Junction.SmoothJunctionShoot
 import CFT.Junction.SmoothJunctionStart
+import CFT.Junction.SmoothJunctionWidth
 import CFT.Junction.SphericalJunction
 import CFT.Quantum.AdiabaticMode
 import CFT.Quantum.AffineDilation
@@ -6944,6 +6945,14 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SmoothJunction.exists_start
 #print axioms CFT.SmoothJunction.start_smooth
 #print axioms CFT.SmoothJunction.start_constr
+#print axioms CFT.SmoothJunction.bound_alg
+#print axioms CFT.SmoothJunction.rll_bound
+#print axioms CFT.SmoothJunction.cap_rll
+#print axioms CFT.SmoothJunction.neck_rll
+#print axioms CFT.SmoothJunction.uniform
+#print axioms CFT.SmoothJunction.Glue.LG_bounds
+#print axioms CFT.SmoothJunction.Glue.W_hasDeriv
+#print axioms CFT.SmoothJunction.exists_thin_junction
 #print axioms CFT.Junction.classify_null
 #print axioms CFT.Junction.weak_second_derivative
 #print axioms CFT.Junction.shell_density
