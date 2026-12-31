@@ -15626,6 +15626,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ShiftRep.tt
 #print axioms CFT.ShiftRep.uu
 #print axioms CFT.ShiftRep.tpm
+#print axioms CFT.ShiftRep.closed
 #print axioms CFT.Sl2Mult.nilpotent_of_comm
 #print axioms CFT.Sl2Mult.Triple.ladder
 #print axioms CFT.Sl2Mult.Triple.weight_of_ker

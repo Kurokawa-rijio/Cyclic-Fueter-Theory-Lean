@@ -2,12 +2,13 @@
   XV.13 の部品（B）：重力の部分を正規順序で書かない表現（`ShiftRep`）での、W を含む U の候補。
 
   この表現では X と ρ の部分は余分な項を出さないので、残るのは W の分 c = 1 だけ。補正 α による −24πα/ħ と消し合う
-  条件は α = ħ/24π（`alpha_iff`）。ρ と X の間の縮約（`EntropyPole.WeightEq` の ∂ρ∂X の項）も出ないとすると、重みの式は
+  条件は α = ħ/24π（`alpha_iff`）。ただし T± に (α/2)∫ξ′ δ/δφ± を足しておく（`ShiftRep` の T± には、この項がない）。
+  ρ と X の間の縮約（`EntropyPole.WeightEq` の ∂ρ∂X の項）は手計算では出ない（Lean では未証明）。このとき重みの式は
     ∂ρU + α ∂_X U − (ħ/4π) ∂²U/∂φ² = 2U
   になる（`WeightS`、ここでは定義）。初期値を ρ = 0 での古典の U とする実の解を閉じた形で与える（`Us`、`us_weight`）：
     U = (e^{2ρ}/√(2Y))(−½ + ℓ²Q/(4Y))、 Y = X − ħρ/24π、 Q = 1 − 2(W² + τ) + W⁴ + 6τW² + 3τ²、 τ = ħρ/(4πℓ²)。
   ħ → 0 で古典の U になる（`us_limit`）。
-  範囲：0 < Y の所だけ。W を量子化した拘束の代数から `WeightS` を導くことは、ここでは示していない。
+  範囲：0 < Y の所だけ（ρ < 24πX/ħ）。ρ = 0 を基準に選ぶことは一つの選択。ρ を作用素としたときの U の定義は、まだない。W を量子化した拘束の代数から `WeightS` を導くことは、ここでは示していない。
 -/
 import CFT.Quantum.EntropyPole
 import CFT.Quantum.FreeFieldForm
@@ -49,7 +50,7 @@ theorem us_weight {l : ℝ} (hl : l ≠ 0) (hb ρ X φ : ℝ) (hY : 0 < Y hb ρ 
   have dA : ∀ y : ℝ, 0 < y → HasDerivAt (fun y => (√(2 * y))⁻¹) (-(1 / (2 * √(2 * y)) * 2) / √(2 * y) ^ 2) y := fun y hy => by
     have h1 : HasDerivAt (fun y : ℝ => 2 * y) 2 y := by simpa using (hasDerivAt_id y).const_mul 2
     have h2 := (Real.hasDerivAt_sqrt (x := 2 * y) (by positivity)).comp y h1
-    exact h2.inv (Real.sqrt_ne_zero'.mpr (by positivity))
+    exact h2.inv (Real.sqrt_ne_zero'.mpr (mul_pos two_pos hy))
   obtain ⟨A1, hA⟩ : ∃ A1, HasDerivAt (fun y => (√(2 * y))⁻¹) A1 (Y hb ρ X) := ⟨_, dA _ hY⟩
   have dB : HasDerivAt (fun y : ℝ => y⁻¹) (-(Y hb ρ X ^ 2)⁻¹) (Y hb ρ X) := hasDerivAt_inv hY.ne'
   have yr : HasDerivAt (fun s => Y hb s X) (-(hb / (24 * Real.pi))) ρ := by
