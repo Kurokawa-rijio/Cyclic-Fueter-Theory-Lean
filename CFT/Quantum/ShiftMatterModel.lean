@@ -101,12 +101,11 @@ theorem cu_weight {l : ℝ} (hl : l ≠ 0) (hb : ℝ) (q : ℂ) :
     have := ((hasDerivAt_id (0 : ℂ)).mul_const ((hb : ℂ) / (8 * Real.pi * l ^ 2))).const_add (tc hb l p)
     simpa using this
   refine ⟨?_, ?_, ?_⟩
-  · have h : HasDerivAt (fun e : ℂ => CU hb l q 0 (p.1 + e * (1 / 2), p.2 + e * (hb / (48 * Real.pi)))) _ 0 := by
-      refine HasDerivAt.congr_of_eventuallyEq (f := fun e : ℂ => Dc hb q p * Complex.exp e * (-(1 / 2) + l ^ 2 / 4 * (Yc hb p)⁻¹
-        * (1 - 2 * (tc hb l p + e * (hb / (8 * Real.pi * l ^ 2))) + 3 * (tc hb l p + e * (hb / (8 * Real.pi * l ^ 2))) ^ 2)))
-        (ex.mul ((((lt.const_mul 2).const_sub 1).add ((lt.pow 2).const_mul 3)).const_mul _ |>.const_add _)) (Eventually.of_forall fun e => ?_)
+  · have h0 : ∀ e : ℂ, CU hb l q 0 (p.1 + e * (1 / 2), p.2 + e * (hb / (48 * Real.pi))) = Dc hb q p * Complex.exp e * (-(1 / 2) + l ^ 2 / 4 * (Yc hb p)⁻¹ * (1 - 2 * (tc hb l p + e * (hb / (8 * Real.pi * l ^ 2))) + 3 * (tc hb l p + e * (hb / (8 * Real.pi * l ^ 2))) ^ 2)) := fun e => by
       show Dc hb q _ * (-(1 / 2) + l ^ 2 / 4 * (Yc hb _)⁻¹ * (1 - 2 * tc hb l _ + 3 * tc hb l _ ^ 2)) = _
       rw [yY, tT, dD]
+    have h := HasDerivAt.congr_of_eventuallyEq (f₁ := fun e : ℂ => CU hb l q 0 (p.1 + e * (1 / 2), p.2 + e * (hb / (48 * Real.pi))))
+      (ex.mul (((((lt.const_mul 2).const_sub 1).add ((lt.pow 2).const_mul 3)).const_mul ((l : ℂ) ^ 2 / 4 * (Yc hb p)⁻¹)).const_add (-(1 / 2)))) (Eventually.of_forall h0)
     rw [dir _ (df 0) h]
     show _ + 2 * -((hb : ℂ) / (16 * Real.pi * l ^ 2)) * (Dc hb q p * (l ^ 2 / 4 * (Yc hb p)⁻¹ * (-2 + 6 * tc hb l p)))
       = Dc hb q p * (-(1 / 2) + l ^ 2 / 4 * (Yc hb p)⁻¹ * (1 - 2 * tc hb l p + 3 * tc hb l p ^ 2))
@@ -114,23 +113,22 @@ theorem cu_weight {l : ℝ} (hl : l ≠ 0) (hb : ℝ) (q : ℂ) :
     push_cast
     field_simp
     ring
-  · have h : HasDerivAt (fun e : ℂ => CU hb l q 1 (p.1 + e * (1 / 2), p.2 + e * (hb / (48 * Real.pi)))) _ 0 := by
-      refine HasDerivAt.congr_of_eventuallyEq (f := fun e : ℂ => Dc hb q p * Complex.exp e * (l ^ 2 / 4 * (Yc hb p)⁻¹
-        * (-2 + 6 * (tc hb l p + e * (hb / (8 * Real.pi * l ^ 2))))))
-        (ex.mul (((lt.const_mul 6).const_add (-2)).const_mul _)) (Eventually.of_forall fun e => ?_)
+  · have h0 : ∀ e : ℂ, CU hb l q 1 (p.1 + e * (1 / 2), p.2 + e * (hb / (48 * Real.pi))) = Dc hb q p * Complex.exp e * (l ^ 2 / 4 * (Yc hb p)⁻¹ * (-2 + 6 * (tc hb l p + e * (hb / (8 * Real.pi * l ^ 2))))) := fun e => by
       show Dc hb q _ * (l ^ 2 / 4 * (Yc hb _)⁻¹ * (-2 + 6 * tc hb l _)) = _
       rw [yY, tT, dD]
+    have h := HasDerivAt.congr_of_eventuallyEq (f₁ := fun e : ℂ => CU hb l q 1 (p.1 + e * (1 / 2), p.2 + e * (hb / (48 * Real.pi))))
+      (ex.mul (((lt.const_mul 6).const_add (-2)).const_mul ((l : ℂ) ^ 2 / 4 * (Yc hb p)⁻¹))) (Eventually.of_forall h0)
     rw [dir _ (df 1) h]
     show _ + 12 * -((hb : ℂ) / (16 * Real.pi * l ^ 2)) * (Dc hb q p * (l ^ 2 / 4 * (Yc hb p)⁻¹))
       = Dc hb q p * (l ^ 2 / 4 * (Yc hb p)⁻¹ * (-2 + 6 * tc hb l p))
     simp only [zero_mul, add_zero, Complex.exp_zero, mul_one]
     field_simp
     ring
-  · have h : HasDerivAt (fun e : ℂ => CU hb l q 2 (p.1 + e * (1 / 2), p.2 + e * (hb / (48 * Real.pi)))) _ 0 := by
-      refine HasDerivAt.congr_of_eventuallyEq (f := fun e : ℂ => Dc hb q p * Complex.exp e * (l ^ 2 / 4 * (Yc hb p)⁻¹))
-        (ex.mul_const _) (Eventually.of_forall fun e => ?_)
+  · have h0 : ∀ e : ℂ, CU hb l q 2 (p.1 + e * (1 / 2), p.2 + e * (hb / (48 * Real.pi))) = Dc hb q p * Complex.exp e * (l ^ 2 / 4 * (Yc hb p)⁻¹) := fun e => by
       show Dc hb q _ * (l ^ 2 / 4 * (Yc hb _)⁻¹) = _
       rw [yY, dD]
+    have h := HasDerivAt.congr_of_eventuallyEq (f₁ := fun e : ℂ => CU hb l q 2 (p.1 + e * (1 / 2), p.2 + e * (hb / (48 * Real.pi))))
+      (ex.mul_const (l ^ 2 / 4 * (Yc hb p)⁻¹)) (Eventually.of_forall h0)
     rw [dir _ (df 2) h]
     rfl
 
