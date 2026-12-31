@@ -676,6 +676,7 @@ import CFT.Quantum.NeckDensityPhaseDegreeAssembly
 import CFT.Quantum.NeckDiracSplit
 import CFT.Quantum.NeckEternal
 import CFT.Quantum.NeckExactAssembly
+import CFT.Quantum.NeckExterior
 import CFT.Quantum.NeckFieldSelection
 import CFT.Quantum.NeckFrameDirac
 import CFT.Quantum.NeckGauss
@@ -11988,6 +11989,12 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NeckExactAssembly.neck_exact_solution
 #print axioms CFT.NeckExactAssembly.neck_ricci_eigenvalues
 #print axioms CFT.NeckExactAssembly.neck_eym_components
+#print axioms CFT.NeckExterior.mass_identity
+#print axioms CFT.NeckExterior.neck_identity
+#print axioms CFT.NeckExterior.neck_double_zero
+#print axioms CFT.NeckExterior.wick_quartic
+#print axioms CFT.NeckExterior.neck_condition
+#print axioms CFT.NeckExterior.pole_diverges
 #print axioms CFT.NeckSelection.einstein_tt_const_radius
 #print axioms CFT.NeckSelection.field_selection
 #print axioms CFT.NeckSelection.xv7_neck_unique_from_field_equations

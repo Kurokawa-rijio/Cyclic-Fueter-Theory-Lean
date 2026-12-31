@@ -673,6 +673,7 @@ import CFT.Quantum.NeckDensityPhaseDegreeAssembly
 import CFT.Quantum.NeckDiracSplit
 import CFT.Quantum.NeckEternal
 import CFT.Quantum.NeckExactAssembly
+import CFT.Quantum.NeckExterior
 import CFT.Quantum.NeckFieldSelection
 import CFT.Quantum.NeckFrameDirac
 import CFT.Quantum.NeckGauss
