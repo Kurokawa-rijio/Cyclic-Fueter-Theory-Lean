@@ -238,14 +238,14 @@ def jetAt (φ : S →+* ℝ) (e h : Matrix (Fin 4) (Fin 4) S) : CFT.Classical.Me
   dginv := fun c a b => φ (D c (imet h a b))
   dg := fun c a b => φ (D c (met e a b))
   ddg := fun x c a b => φ (D x (D c (met e a b)))
-  dg_symm := fun c a b => by rw [show met e a b = met e b a from congrFun (congrFun (met_symm e) b) a]
-  ddg_symm := fun x c a b => by rw [show met e a b = met e b a from congrFun (congrFun (met_symm e) b) a]
+  dg_symm := fun c a b => congrArg (fun y => φ (D c y)) (congrFun (congrFun (met_symm e) b) a)
+  ddg_symm := fun x c a b => congrArg (fun y => φ (D x (D c y))) (congrFun (congrFun (met_symm e) b) a)
 
 /-- 計量から作った Christoffel 記号は、四元数の接続から作った Γ の値 -/
 theorem chr2_eq (φ : S →+* ℝ) (he : e * h = 1) (hh : h * e = 1) {p q : Fin 4 → Fin 3 → S} (T : TF D e p q) (a b c : Fin 4) :
     (jetAt D φ e h).chr2 a b c = φ (Gam D e h (fun m => OM (p m) (q m)) b a c) := by
   have k := congrArg φ (gamma_chr D he hh T a b c)
-  simp only [map_mul, map_ofNat, map_sum, map_add, map_sub] at k
+  simp only [_root_.map_mul, map_ofNat, _root_.map_sum, _root_.map_add, _root_.map_sub] at k
   have k2 : (jetAt D φ e h).chr2 a b c = (∑ d, φ (imet h a d) * (φ (D b (met e d c)) + φ (D c (met e d b)) - φ (D d (met e b c)))) / 2 := by
     unfold CFT.Classical.MetricJet.chr2 CFT.Classical.MetricJet.chr1
     rw [Finset.sum_div]
@@ -257,7 +257,7 @@ theorem chr2_eq (φ : S →+* ℝ) (he : e * h = 1) (hh : h * e = 1) {p q : Fin 
 theorem dchr2_eq (φ : S →+* ℝ) (he : e * h = 1) (hh : h * e = 1) {p q : Fin 4 → Fin 3 → S} (T : TF D e p q) (x a b c : Fin 4) :
     (jetAt D φ e h).dchr2 x a b c = φ (D x (Gam D e h (fun m => OM (p m) (q m)) b a c)) := by
   have k := congrArg (fun y => φ (D x y)) (gamma_chr D he hh T a b c)
-  simp only [two_mul, map_sum, Derivation.leibniz, smul_eq_mul, map_mul, map_add, map_sub] at k
+  simp only [two_mul, _root_.map_sum, Derivation.leibniz, smul_eq_mul, _root_.map_mul, _root_.map_add, _root_.map_sub] at k
   have k2 : (jetAt D φ e h).dchr2 x a b c
       = (∑ d, (φ (imet h a d) * (φ (D x (D b (met e d c))) + φ (D x (D c (met e d b))) - φ (D x (D d (met e b c))))
         + (φ (D b (met e d c)) + φ (D c (met e d b)) - φ (D d (met e b c))) * φ (D x (imet h a d)))) / 2 := by
@@ -294,14 +294,14 @@ theorem ricci_eq (hD : ∀ m n x, D m (D n x) = D n (D m x)) (φ : S →+* ℝ) 
     have g1 : φ (cM D (Gam D e h w) a d a b) = CFT.Classical.riemann (jetAt D φ e h).chr2 (jetAt D φ e h).dchr2 a b a d := by
       unfold CFT.Classical.riemann cM
       simp only [chr2_eq D φ he hh T, dchr2_eq D φ he hh T, Matrix.add_apply, Matrix.sub_apply, Matrix.mul_apply, dM, Matrix.map_apply,
-        map_add, map_sub, map_sum, map_mul, Finset.sum_sub_distrib, ← hw]
+        _root_.map_add, _root_.map_sub, _root_.map_sum, _root_.map_mul, Finset.sum_sub_distrib, ← hw]
     rw [← g1, g]
-    simp only [Matrix.mul_apply, map_sum, map_mul, Finset.sum_mul]
+    simp only [Matrix.mul_apply, _root_.map_sum, _root_.map_mul, Finset.sum_mul]
   have en : ∀ n x, ∑ y, φ (h n y) * φ (e y x) = if n = x then 1 else 0 := by
     intro n x
     have t := congrArg φ (congrFun (congrFun hh n) x)
-    rw [Matrix.mul_apply, map_sum] at t
-    simp only [map_mul] at t
+    rw [Matrix.mul_apply, _root_.map_sum] at t
+    simp only [_root_.map_mul] at t
     rw [t, Matrix.one_apply]
     split_ifs <;> simp
   have R : ∀ c y, Ric (fr φ h (cP D p q)) (fr φ h (cQ D p q)) c y
@@ -340,19 +340,19 @@ theorem einstein_eq (hD : ∀ m n x, D m (D n x) = D n (D m x)) (φ : S →+* �
   have en : ∀ c x, ∑ a, φ (e c a) * φ (h a x) = if c = x then 1 else 0 := by
     intro n x
     have t := congrArg φ (congrFun (congrFun he n) x)
-    rw [Matrix.mul_apply, map_sum] at t
-    simp only [map_mul] at t
+    rw [Matrix.mul_apply, _root_.map_sum] at t
+    simp only [_root_.map_mul] at t
     rw [t, Matrix.one_apply]
     split_ifs <;> simp
   set RR := Ric (fr φ h (cP D p q)) (fr φ h (cQ D p q)) with hR
   have gi : ∀ a c, (jetAt D φ e h).ginv a c = ∑ i, eta i * (φ (h a i) * φ (h c i)) := by
     intro a c
-    simp only [jetAt, imet, ET, Matrix.mul_apply, Matrix.mul_diagonal, Matrix.transpose_apply, map_sum, map_mul]
+    simp only [jetAt, imet, ET, Matrix.mul_apply, Matrix.mul_diagonal, Matrix.transpose_apply, _root_.map_sum, _root_.map_mul]
     refine Finset.sum_congr rfl fun i _ => ?_
     fin_cases i <;> simp [eta]
   have gg : ∀ a c, φ (met e a c) = ∑ i, eta i * (φ (e i a) * φ (e i c)) := by
     intro a c
-    simp only [met, ET, Matrix.mul_apply, Matrix.mul_diagonal, Matrix.transpose_apply, map_sum, map_mul]
+    simp only [met, ET, Matrix.mul_apply, Matrix.mul_diagonal, Matrix.transpose_apply, _root_.map_sum, _root_.map_mul]
     refine Finset.sum_congr rfl fun i _ => ?_
     fin_cases i <;> simp [eta]
   have sc : CFT.DiagonalMetricCurvature.scalarOf (jetAt D φ e h).ginv
