@@ -11,7 +11,8 @@
 
   断り：
     * 球対称で磁気の形のゲージ場（実の W だけ）。sin θ ≠ 0、A, R > 0、同期座標（N = 1）。C² 級を仮定
-    * 方程式そのもの（作用、κ = 2ℓ²）は入力。捩れ 0 から U, V, a₀, a₁ が決まることは、ここでは示していない
+    * 方程式そのもの（作用、κ = 2ℓ²）は入力。U, V, a₀, a₁ の値で捩れ 0 になることは `SphericalMatter.lean` の
+      `spherical_torsion_free`
 -/
 import CFT.Foundations.SphericalConnectionLedger
 import CFT.Foundations.QuaternionYangMills

@@ -116,6 +116,6 @@ theorem spherical_torsion_free {N A R : ℝ × ℝ → ℝ} {x : X4} {Nt Nr At A
   have e6 : du A (uv x) = At := hA.2.1
   simp only [Fin.sum_univ_four]
   fin_cases a <;> fin_cases m <;> fin_cases n <;>
-    simp [CFT.QEinstein.Om, fr4, sep, hF, kF, cp, cq, hP, kP, hQ, kQ, k1, gU, gV, ga0, ga1, e3, e4, e5, e6] <;> field_simp <;> ring
+    simp [CFT.QEinstein.Om, fr4, sep, hF, kF, cp, cq, hP, kP, hQ, kQ, k1, gU, gV, ga0, ga1, e3, e4, e5, e6] <;> (try field_simp) <;> (try ring)
 
 end CFT.QSphere
