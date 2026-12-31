@@ -331,6 +331,7 @@ import CFT.Junction.NullShellJunction
 import CFT.Junction.RealFunctionClosings
 import CFT.Junction.RealFunctionJunction
 import CFT.Junction.RootJunctionJump
+import CFT.Junction.SliceFromQuaternions
 import CFT.Junction.SmallSecondOrder
 import CFT.Junction.SmoothDumbbell
 import CFT.Junction.SmoothJunctionGlue
