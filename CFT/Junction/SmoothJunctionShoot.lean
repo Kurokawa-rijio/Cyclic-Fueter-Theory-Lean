@@ -65,9 +65,15 @@ noncomputable def cl (s : ℝ) : ℝ := max (1 / 2) (min s (m + 3 / 2))
 /-- 始まりの値 Z(1) = rξ'² -/
 noncomputable def Z1 (e : ℝ) : ℝ := rE g e 1 * I1 g e 1 ^ 2
 
+/-- 止めた係数 a、p = (e, λ) -/
+noncomputable def aC (p : ℝ × ℝ) (s : ℝ) : ℝ := aE m g p.1 p.2 (cl m s)
+
+/-- 止めた係数 b、p = (e, λ) -/
+noncomputable def bC (p : ℝ × ℝ) (s : ℝ) : ℝ := bE m g p.1 p.2 (cl m s)
+
 /-- Z:p = (e, λ) -/
 noncomputable def ZZ (p : ℝ × ℝ) (s : ℝ) : ℝ :=
-  linY (fun (p : ℝ × ℝ) s => aE m g p.1 p.2 (cl m s)) (fun (p : ℝ × ℝ) s => bE m g p.1 p.2 (cl m s)) 1 (Z1 g p.1) p s
+  linY (aC m g) (bC m g) 1 (Z1 g p.1) p s
 
 /-- 終点の目標 rq² = rξ(1 + r) -/
 noncomputable def Zt (e s : ℝ) : ℝ := rE g e s * (I2 g e s * (1 + rE g e s))
@@ -75,6 +81,16 @@ noncomputable def Zt (e s : ℝ) : ℝ := rE g e s * (I2 g e s * (1 + rE g e s))
 end
 
 variable {m T e0 : ℝ} {g : ℝ → ℝ → ℝ}
+
+/-- s を止めて e について連続 -/
+theorem slice1 {f : ℝ → ℝ → ℝ} (hf : Continuous fun q : ℝ × ℝ => f q.1 q.2) (s : ℝ) : Continuous fun e => f e s :=
+  Continuous.comp (g := fun q : ℝ × ℝ => f q.1 q.2) (f := fun e : ℝ => (e, s)) hf (continuous_id.prod_mk continuous_const)
+
+/-- 連続な F(e, λ, s) に連続な関数を代入する -/
+theorem sub3 {Y : Type*} [TopologicalSpace Y] {F : ℝ × ℝ → ℝ → ℝ} (hF : Continuous fun z : (ℝ × ℝ) × ℝ => F z.1 z.2)
+    {u v w : Y → ℝ} (hu : Continuous u) (hv : Continuous v) (hw : Continuous w) : Continuous fun y => F (u y, v y) (w y) :=
+  Continuous.comp (g := fun z : (ℝ × ℝ) × ℝ => F z.1 z.2) (f := fun y => ((u y, v y), w y)) hF
+    ((hu.prod_mk hv).prod_mk hw)
 
 theorem cl_continuous : Continuous (cl m) := continuous_const.max (continuous_id.min continuous_const)
 theorem cl_pos (s : ℝ) : 0 < cl m s := lt_of_lt_of_le (by norm_num) (le_max_left _ _)
@@ -135,7 +151,8 @@ theorem Z10 : Z1 g 0 = V 1 ^ 2 := by unfold Z1; rw [H.r0, H.v0, one_mul]
 /-- e = 0 での終点の値 -/
 theorem ZZ_limit (hm : 0 < m) (k : ℝ) : ZZ m g (0, k) (1 + m) = V 1 ^ 2 * Real.exp (E m k) := by
   unfold ZZ
-  rw [linY_of_b_zero _ _ (fun t => H.b0 k _), H.Z10, mul_comm]
+  have hb : ∀ t, bC m g (0, k) t = 0 := fun t => H.b0 k _
+  rw [linY_of_b_zero 1 _ hb, show Z1 g (0, k).1 = V 1 ^ 2 from H.Z10, mul_comm]
   congr 2
   unfold linA E
   refine intervalIntegral.integral_congr fun s hs => ?_
@@ -144,9 +161,9 @@ theorem ZZ_limit (hm : 0 < m) (k : ℝ) : ZZ m g (0, k) (1 + m) = V 1 ^ 2 * Real
   rw [cl_eq ⟨by linarith [hs.1], by linarith [hs.2]⟩, H.a0]
 
 theorem ZZ_zero_pos (k s : ℝ) : 0 < ZZ m g (0, k) s :=
-  linY_pos_of_b_zero _ _ (fun t => H.b0 k _) (by
-    show 0 < Z1 g 0
-    rw [H.Z10]; exact pow_pos (V_pos zero_lt_one) 2) s
+  have hb : ∀ t, bC m g (0, k) t = 0 := fun t => H.b0 k _
+  have h : 0 < Z1 g 0 := by rw [H.Z10]; exact pow_pos (V_pos zero_lt_one) 2
+  linY_pos_of_b_zero (a := aC m g) (b := bC m g) (p := (0, k)) 1 (Z1 g 0) hb h s
 
 /-! ### 連続性 -/
 
@@ -191,35 +208,39 @@ theorem b_continuous : Continuous fun z : (ℝ × ℝ) × ℝ => bE m g z.1.1 z.
       (pow_pos (rE_pos _ _) 2).ne')).neg
 
 theorem Z1_continuous : Continuous (Z1 g) :=
-  (H.r_continuous.comp (continuous_id.prod_mk continuous_const)).mul
-    (((I1_continuous H.1).comp (continuous_id.prod_mk continuous_const)).pow 2)
+  (slice1 H.r_continuous 1).mul ((slice1 (I1_continuous H.1) 1).pow 2)
 
 theorem Zt_continuous (s : ℝ) : Continuous fun e => Zt g e s := by
-  have r : Continuous fun e => rE g e s := H.r_continuous.comp (continuous_id.prod_mk continuous_const)
-  have x : Continuous fun e => I2 g e s := (I2_continuous H.1).comp (continuous_id.prod_mk continuous_const)
+  have r : Continuous fun e => rE g e s := slice1 H.r_continuous s
+  have x : Continuous fun e => I2 g e s := slice1 (I2_continuous H.1) s
   exact r.mul (x.mul (continuous_const.add r))
 
 /-- Z は (e, λ, s) について連続 -/
 theorem ZZ_continuous : Continuous fun z : (ℝ × ℝ) × ℝ => ZZ m g z.1 z.2 := by
-  have a := H.a_continuous (m := m)
-  have b := H.b_continuous (m := m)
-  have h := linY_continuous (a := fun (p : ℝ × ℝ) s => aE m g p.1 p.2 (cl m s))
-    (b := fun (p : ℝ × ℝ) s => bE m g p.1 p.2 (cl m s)) 1 0 a b
-  have hA := linA_continuous (a := fun (p : ℝ × ℝ) s => aE m g p.1 p.2 (cl m s)) 1 a
+  have a : Continuous fun z : (ℝ × ℝ) × ℝ => aC m g z.1 z.2 := H.a_continuous
+  have b : Continuous fun z : (ℝ × ℝ) × ℝ => bC m g z.1 z.2 := H.b_continuous
+  have h := linY_continuous (a := aC m g) (b := bC m g) 1 0 a b
+  have hA := linA_continuous (a := aC m g) 1 a
   have y : Continuous fun z : (ℝ × ℝ) × ℝ => Z1 g z.1.1 := H.Z1_continuous.comp (continuous_fst.comp continuous_fst)
-  refine (h.add ((Real.continuous_exp.comp hA).mul y)).congr fun z => ?_
-  simp only [ZZ, linY, Function.comp]
-  ring
+  have k : (fun z : (ℝ × ℝ) × ℝ => ZZ m g z.1 z.2) = fun z : (ℝ × ℝ) × ℝ =>
+      linY (aC m g) (bC m g) 1 0 z.1 z.2 + Real.exp (linA (aC m g) 1 z.1 z.2) * Z1 g z.1.1 := by
+    funext z; unfold ZZ linY; ring
+  rw [k]
+  exact h.add ((Real.continuous_exp.comp hA).mul y)
+
+theorem aC_continuous (p : ℝ × ℝ) : Continuous (aC m g p) := by
+  have h : Continuous fun z : (ℝ × ℝ) × ℝ => aC m g z.1 z.2 := H.a_continuous
+  exact h.comp (f := fun s : ℝ => (p, s)) (continuous_const.prod_mk continuous_id)
+
+theorem bC_continuous (p : ℝ × ℝ) : Continuous (bC m g p) := by
+  have h : Continuous fun z : (ℝ × ℝ) × ℝ => bC m g z.1 z.2 := H.b_continuous
+  exact h.comp (f := fun s : ℝ => (p, s)) (continuous_const.prod_mk continuous_id)
 
 theorem ZZ_hasDeriv (p : ℝ × ℝ) {s : ℝ} (h : s ∈ Icc (1 / 2) (m + 3 / 2)) :
     HasDerivAt (ZZ m g p) (aE m g p.1 p.2 s * ZZ m g p s + bE m g p.1 p.2 s) s := by
-  have a : Continuous fun s => aE m g p.1 p.2 (cl m s) :=
-    H.a_continuous.comp ((continuous_const (y := p)).prod_mk continuous_id)
-  have b : Continuous fun s => bE m g p.1 p.2 (cl m s) :=
-    H.b_continuous.comp ((continuous_const (y := p)).prod_mk continuous_id)
-  have k := linY_hasDeriv (a := fun (p : ℝ × ℝ) s => aE m g p.1 p.2 (cl m s))
-    (b := fun (p : ℝ × ℝ) s => bE m g p.1 p.2 (cl m s)) 1 (Z1 g p.1) (p := p) a b s
-  simp only [cl_eq h] at k
+  have k := linY_hasDeriv (a := aC m g) (b := bC m g) 1 (Z1 g p.1) (p := p) (H.aC_continuous p) (H.bC_continuous p) s
+  rw [show aC m g p s = aE m g p.1 p.2 s by unfold aC; rw [cl_eq h],
+    show bC m g p s = bE m g p.1 p.2 s by unfold bC; rw [cl_eq h]] at k
   exact k
 
 theorem ZZ_one (p : ℝ × ℝ) : ZZ m g p 1 = Z1 g p.1 := linY_start _ _ _
@@ -235,7 +256,7 @@ theorem exists_shoot : ∃ m L e1 : ℝ, 1 ≤ m ∧ 0 < L ∧ 0 < e1 ∧ ∃ g,
   obtain ⟨e0, e0p, -, g, H⟩ := exists_isStart (T := m + 2) (by linarith)
   have cZ := H.ZZ_continuous (m := m)
   have ce : ∀ k s, Continuous fun e => ZZ m g (e, k) s := fun k s =>
-    cZ.comp ((continuous_id.prod_mk continuous_const).prod_mk continuous_const)
+    sub3 (F := ZZ m g) cZ (u := fun e : ℝ => e) (v := fun _ => k) (w := fun _ => s) continuous_id continuous_const continuous_const
   have ct := H.Zt_continuous (1 + m)
   -- 両端の不等式
   have p1 : ∀ᶠ e in 𝓝 (0 : ℝ), ZZ m g (e, 0) (1 + m) < Zt g e (1 + m) :=
@@ -250,14 +271,15 @@ theorem exists_shoot : ∃ m L e1 : ℝ, 1 ≤ m ∧ 0 < L ∧ 0 < e1 ∧ ∃ g,
   have p3 : ∀ᶠ e in 𝓝 (0 : ℝ), ∀ y ∈ Icc (0 : ℝ) L ×ˢ Icc (1 / 2 : ℝ) (m + 3 / 2), 0 < ZZ m g (e, y.1) y.2 := by
     refine (isCompact_Icc.prod isCompact_Icc).eventually_forall_of_forall_eventually fun y _ => ?_
     have c : Continuous fun z : ℝ × (ℝ × ℝ) => ZZ m g (z.1, z.2.1) z.2.2 :=
-      cZ.comp ((continuous_fst.prod_mk (continuous_fst.comp continuous_snd)).prod_mk (continuous_snd.comp continuous_snd))
+      sub3 (F := ZZ m g) cZ (u := fun z : ℝ × (ℝ × ℝ) => z.1) (v := fun z => z.2.1) (w := fun z => z.2.2)
+        continuous_fst (continuous_fst.comp continuous_snd) (continuous_snd.comp continuous_snd)
     exact c.continuousAt.eventually (lt_mem_nhds (H.ZZ_zero_pos y.1 y.2))
   obtain ⟨d, d0, hd⟩ := Metric.eventually_nhds_iff.mp (p1.and (p2.and p3))
   refine ⟨m, L, min e0 d, hm, L0, lt_min e0p d0, g,
     ⟨H.1, H.2.1, H.2.2.1, H.2.2.2.1, fun e he => H.2.2.2.2 e (he.trans (min_le_left _ _))⟩, fun e he => ?_⟩
   obtain ⟨q1, q2, q3⟩ := hd (y := e) (by rw [Real.dist_eq, sub_zero]; exact he.trans_le (min_le_right _ _))
   have ck : Continuous fun k => ZZ m g (e, k) (1 + m) :=
-    cZ.comp ((continuous_const.prod_mk continuous_id).prod_mk continuous_const)
+    sub3 (F := ZZ m g) cZ (u := fun _ : ℝ => e) (v := fun k => k) (w := fun _ => 1 + m) continuous_const continuous_id continuous_const
   obtain ⟨k, hk, ek⟩ := intermediate_value_Ioo L0.le ck.continuousOn ⟨q1, q2⟩
   exact ⟨k, hk.1, hk.2, ek, fun s hs => q3 (k, s) ⟨⟨hk.1.le, hk.2.le⟩, hs⟩⟩
 

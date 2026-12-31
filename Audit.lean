@@ -6820,6 +6820,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SmoothJunction.linY_pos_of_b_zero
 #print axioms CFT.SmoothJunction.shoot
 #print axioms CFT.SmoothJunction.exists_isStart
+#print axioms CFT.SmoothJunction.slice1
+#print axioms CFT.SmoothJunction.sub3
 #print axioms CFT.SmoothJunction.cl_continuous
 #print axioms CFT.SmoothJunction.cl_pos
 #print axioms CFT.SmoothJunction.cl_eq
@@ -6849,6 +6851,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SmoothJunction.IsStart.Z1_continuous
 #print axioms CFT.SmoothJunction.IsStart.Zt_continuous
 #print axioms CFT.SmoothJunction.IsStart.ZZ_continuous
+#print axioms CFT.SmoothJunction.IsStart.aC_continuous
+#print axioms CFT.SmoothJunction.IsStart.bC_continuous
 #print axioms CFT.SmoothJunction.IsStart.ZZ_hasDeriv
 #print axioms CFT.SmoothJunction.IsStart.ZZ_one
 #print axioms CFT.SmoothJunction.exists_shoot
@@ -15631,6 +15635,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ShiftRep.tt
 #print axioms CFT.ShiftRep.uu
 #print axioms CFT.ShiftRep.tpm
+#print axioms CFT.ShiftRep.closed
 #print axioms CFT.Sl2Mult.nilpotent_of_comm
 #print axioms CFT.Sl2Mult.Triple.ladder
 #print axioms CFT.Sl2Mult.Triple.weight_of_ker

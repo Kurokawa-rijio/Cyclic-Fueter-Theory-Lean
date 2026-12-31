@@ -9,9 +9,13 @@
     * [T₊[ξ], T₊[η]] = T₊[ζ]（`tt`）、[T₊, T₋] = 0（`tpm`）：余分な項はない。
     * [T₊[ξ], U[η]] + [U[ξ], T₊[η]] = U[ζ]（`pp`）、T₋ も同じ（`mm`）、[T₊[ξ], U[η]] + [T₋[η], U[ξ]] = 0（`pm`）。
     * U[ξ]U[η] = U[η]U[ξ]（`uu`）。
+  まとめると [H₊[ξ], H₊[η]] = H₊[ζ]、[H₋[ξ], H₋[η]] = H₋[ζ]、[H₊[ξ], H₋[η]] = 0（`closed`）。
+  元の変数との対応（手計算）：ρ′ = −(κ/2)(δ/δφ₊ − δ/δφ₋)、P_ρ = (iħ/κ)(φ₊′ − φ₋′)、P_X = −(iħ/2)(δ/δφ₊ + δ/δφ₋)、
+  κ = ±iħ、V = V_古典/(2κ)。ずらしは虚数の方向なので、汎関数には解析性が要る。
   V は X の値の近くで複素微分可能ならよい（X > 0 の 1/√X も入る）。
   範囲：W は止めている。区間 [0, 1] で、ξ, η とその 1 階微分は端で 0。φ₊, φ₋, f, g は滑らか。
-  演算子の積は E の上だけで計算した。T₊E はずらした（不連続な）配位の上では、部分積分した形 `TE` で定める。
+  演算子の積は、二つまで、E の上だけで計算した（E の張る空間は不変ではない）。内積、ρ(0)、端の拘束、0 でない解の存在は扱わない。
+  T₊E はずらした（不連続な）配位の上では、部分積分した形 `TE` で定める。
 -/
 import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
@@ -591,7 +595,7 @@ theorem tt (hf : Sm f f1 f2) (hξ : Tst ξ ξ1 ξ2 ξ3) (hη : Tst η η1 η2 η
   rw [S]
   ring
 
-/-- U どうしは可換で、積に発散はない（E の上）。V に条件はいらない -/
+/-- U どうしは可換で、積に発散はない（E の上）。V に条件を置かないが、積分できないとき、積分は Lean の約束で 0 -/
 theorem uu (hf : Continuous f) (hg : Continuous g) (ha : Continuous a) (hb : Continuous b) (κ : ℂ) (V : ℂ → ℂ) (ξ η : ℝ → ℂ) :
     U κ V ξ (U κ V η (E f g)) (a, b)
         = (∫ y in (0 : ℝ)..1, ξ y * Complex.exp (hh κ f g y) * V (a y + b y)) * (∫ y in (0 : ℝ)..1, η y * Complex.exp (hh κ f g y) * V (a y + b y)) * E f g (a, b) ∧
@@ -650,6 +654,53 @@ theorem tpm (hf : Sm f f1 f2) (hg : Sm g g1 g2) (hξ : Tst ξ ξ1 ξ2 ξ3) (hη 
   refine Eq.trans ?_ (key f a _ t hg hη hb).symm
   rw [show E g f (b, a) = E f g (a, b) from sw (a, b)]
   ring
+
+/-- 二つの演算子の積 H₊[ξ]H₊[η]E を展開したもの（定義） -/
+noncomputable def Hpp (κ s : ℂ) (V : ℂ → ℂ) (f f1 g ξ ξ2 η η1 η2 : ℝ → ℂ) (φ : Cf) : ℂ :=
+  Tp s ξ ξ2 (TE s f f1 g η η1 η2) φ + Tp s ξ ξ2 (U κ V η (E f g)) φ + U κ V ξ (TE s f f1 g η η1 η2) φ + U κ V ξ (U κ V η (E f g)) φ
+
+/-- H₋[ξ]H₋[η]E（定義） -/
+noncomputable def Hmm (κ s : ℂ) (V : ℂ → ℂ) (f g g1 ξ ξ2 η η1 η2 : ℝ → ℂ) (φ : Cf) : ℂ :=
+  Tm s ξ ξ2 (TEm s f g g1 η η1 η2) φ - Tm s ξ ξ2 (U κ V η (E f g)) φ - U κ V ξ (TEm s f g g1 η η1 η2) φ + U κ V ξ (U κ V η (E f g)) φ
+
+/-- H₊[ξ]H₋[η]E（定義） -/
+noncomputable def Hpm (κ s : ℂ) (V : ℂ → ℂ) (f g g1 ξ ξ2 η η1 η2 : ℝ → ℂ) (φ : Cf) : ℂ :=
+  Tp s ξ ξ2 (TEm (-s) f g g1 η η1 η2) φ - Tp s ξ ξ2 (U κ V η (E f g)) φ + U κ V ξ (TEm (-s) f g g1 η η1 η2) φ - U κ V ξ (U κ V η (E f g)) φ
+
+/-- H₋[η]H₊[ξ]E（定義） -/
+noncomputable def Hmp (κ s : ℂ) (V : ℂ → ℂ) (f f1 g η η2 ξ ξ1 ξ2 : ℝ → ℂ) (φ : Cf) : ℂ :=
+  Tm (-s) η η2 (TE s f f1 g ξ ξ1 ξ2) φ + Tm (-s) η η2 (U κ V ξ (E f g)) φ - U κ V η (TE s f f1 g ξ ξ1 ξ2) φ - U κ V η (U κ V ξ (E f g)) φ
+
+/-- XV.13 の部品：W を止めた拘束の代数は、U を 2 次まで全部入れて、余分な項も発散もなく閉じる（E の上） -/
+theorem closed (hf : Sm f f1 f2) (hg : Sm g g1 g2) (hξ : Tst ξ ξ1 ξ2 ξ3) (hη : Tst η η1 η2 η3) (ha : Sm a a1 a2) (hb : Sm b b1 b2)
+    {Ω : Set ℂ} (hΩ : IsOpen Ω) {V V1 : ℂ → ℂ} (hV : ∀ z ∈ Ω, HasDerivAt V (V1 z) z) (hV1 : ContinuousOn V1 Ω)
+    (hm : ∀ y ∈ Icc (0 : ℝ) 1, a y + b y ∈ Ω) {κ s : ℂ} (hs : s * κ = -1) :
+    let ζ := fun x => η x * ξ1 x - ξ x * η1 x
+    let ζ1 := fun x => η x * ξ2 x - ξ x * η2 x
+    let ζ2 := fun x => η1 x * ξ2 x + η x * ξ3 x - (ξ1 x * η2 x + ξ x * η3 x)
+    Hpp κ s V f f1 g ξ ξ2 η η1 η2 (a, b) - Hpp κ s V f f1 g η η2 ξ ξ1 ξ2 (a, b) = TE s f f1 g ζ ζ1 ζ2 (a, b) + U κ V ζ (E f g) (a, b) ∧
+    Hmm κ (-s) V f g g1 ξ ξ2 η η1 η2 (a, b) - Hmm κ (-s) V f g g1 η η2 ξ ξ1 ξ2 (a, b) = TEm (-s) f g g1 ζ ζ1 ζ2 (a, b) - U κ V ζ (E f g) (a, b) ∧
+    Hpm κ s V f g g1 ξ ξ2 η η1 η2 (a, b) - Hmp κ s V f f1 g η η2 ξ ξ1 ξ2 (a, b) = 0 := by
+  intro ζ ζ1 ζ2
+  have cf := ctn hf.d0
+  have cg := ctn hg.d0
+  have ca := ctn ha.d0
+  have cb := ctn hb.d0
+  have u := (uu cf cg ca cb κ V ξ η).2
+  have t1 := tt (g := g) (b := b) hf hξ hη ha s
+  have t2 : Tm (-s) ξ ξ2 (TEm (-s) f g g1 η η1 η2) (a, b) - Tm (-s) η η2 (TEm (-s) f g g1 ξ ξ1 ξ2) (a, b) = TEm (-s) f g g1 ζ ζ1 ζ2 (a, b) :=
+    tt (g := f) (b := a) hg hξ hη hb (-s)
+  have p1 := pp hf cg hξ hη ha cb hΩ hV hV1 hm hs
+  have p2 := mm (s := -s) cf hg hξ hη ca hb hΩ hV hV1 hm (by rw [neg_mul, hs, neg_neg])
+  have p3 := pm hf hg hξ hη ha hb hΩ hV hV1 hm hs
+  have p4 := tpm hf hg hξ hη ha hb s (-s)
+  refine ⟨?_, ?_, ?_⟩
+  · unfold Hpp
+    linear_combination t1 + p1 + u
+  · unfold Hmm
+    linear_combination t2 - p2 + u
+  · unfold Hpm Hmp
+    linear_combination p4 - p3 - u
 
 end main
 
