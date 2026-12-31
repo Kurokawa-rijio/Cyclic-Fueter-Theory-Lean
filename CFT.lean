@@ -403,6 +403,7 @@ import CFT.Quantum.CoherentRay
 import CFT.Quantum.CoherentRayBound
 import CFT.Quantum.CoherentRayEq
 import CFT.Quantum.CoherentSolution
+import CFT.Quantum.ComplexNeck
 import CFT.Quantum.ConformalConstraintsOnStrip
 import CFT.Quantum.ConformalDiracBall
 import CFT.Quantum.ConformalDiracFrame
