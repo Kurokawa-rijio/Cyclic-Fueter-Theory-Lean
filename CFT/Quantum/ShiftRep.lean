@@ -516,7 +516,7 @@ theorem pm (hf : Sm f f1 f2) (hg : Sm g g1 g2) (hξ : Tst ξ ξ1 ξ2 ξ3) (hη :
     have v : HasDerivAt (fun y => V (a y + b y)) (V1 (a y + b y) * (a1 y + b1 y)) y := HasDerivAt.comp y (hV _ (hm y hy)) ((ha.d0 y).add (hb.d0 y))
     have w := (((hξ.d0 y).mul (hη.d0 y)).mul (hh_deriv cf cg κ y).cexp).mul v
     refine w.congr_deriv ?_
-    linear_combination (-(ξ1 y * η y + ξ y * η1 y) * Complex.exp (hh κ f g y) * V (a y + b y)) * hs
+    linear_combination ((ξ1 y * η y + ξ y * η1 y) * Complex.exp (hh κ f g y) * V (a y + b y)) * hs
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt F (I1.add I2), hξ.a0, hξ.b0]
   ring
 
