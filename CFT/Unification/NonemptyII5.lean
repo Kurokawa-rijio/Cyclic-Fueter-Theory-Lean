@@ -316,5 +316,12 @@ theorem exProlong : hyp% CFT.Cartan.Jet.prolong_iff :=
 theorem exProlongFull : hyp% CFT.Cartan.Jet.prolong_full :=
   ⟨ℂ, inferInstance, inferInstance, ℂ, inferInstance, inferInstance, fw w0, lw w0, RingHom.id ℂ, H0.u01, H0.u02, H0.u12, (firstAt_frame H0 (RingHom.id ℂ)).1, trivial⟩
 
+theorem exRicP : hyp% CFT.Cartan.Jet.RicP_off :=
+  ⟨ℚ, inferInstance, inferInstance, ⟨1 / 2, 1, 2, 1, 1, 1 / 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩, by norm_num, by norm_num, by norm_num, by norm_num, 0, 1, by decide, trivial⟩
+
+theorem exRicPt : hyp% CFT.Cartan.Jet.Ric_pt :=
+  ⟨ℂ, inferInstance, inferInstance, ℂ, inferInstance, inferInstance, fw w0, lw w0, RingHom.id ℂ, (firstAt_frame H0 (RingHom.id ℂ)).1,
+    ((prolong_full H0.u01 H0.u02 H0.u12 (firstAt_frame H0 (RingHom.id ℂ)).1).1 (allDeriv_frame H0 (RingHom.id ℂ))).1, 0, 1, trivial⟩
+
 end CFT.NonemptyII5
 

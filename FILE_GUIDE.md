@@ -39,7 +39,7 @@
 | `CFT/Cartan/SecondStageJetTorsionA.lean` | II.5 の段 2c：体の上で、交換子 [e_k, e_m]v − Σ_x br_x e_x v を 1 段目の解で書いたもの（`Tw`）と、捩れの式の分子 n_i の関係。 | 7 |
 | `CFT/Cartan/SecondStageJetTorsionB.lean` | II.5 の段 2c（続き）：γ、η、λ の行と e₀B の短い式。 | 16 |
 | `CFT/Cartan/SecondStageJetTorsionC.lean` | II.5 の段 2c（まとめ）：n_i = (p, q, r の単項式)·Tw と、L0j = e₀B。 | 35 |
-| `CFT/Cartan/SecondStageProlong.lean` | II.5（10 の続き）：1 段目の式を微分した式と、2 階の条件 `SecondStage` の (a)〜(c) の関係。 | 12 |
+| `CFT/Cartan/SecondStageProlong.lean` | II.5（10 の続き）：1 段目の式を微分した式と、2 階の条件 `SecondStage` の (a)〜(c) の関係。 | 23 |
 | `CFT/Cartan/SecondStageRank12.lean` | α-II.5(Z4-3):2 段目の係数行列の階数 12 を Lean で(以前は 検証スクリプト の sympy の計算) | 2 |
 | `CFT/Cartan/SecondStageRank12Near.lean` | 第二段階の係数行列の階数 12 の、零点 x* の近傍への持ち上げ。 | 1 |
 | `CFT/Cartan/SecondStageRank12NearBridge.lean` | 選んだ 12 本の行の E の部分と、係数多項式による一次結合表示との一致。 | 24 |
@@ -368,7 +368,7 @@
 | `CFT/Junction/SmallSecondOrder.lean` | 首と帽子の滑らかなつなぎ目、2 段目の道具:小さいパラメータ e を含む 2 階の方程式 | 12 |
 | `CFT/Junction/SmoothJunctionLimit.lean` | 首と帽子の滑らかなつなぎ目、3 段目:幅 → 0 の極限(e = 0)で、帽子に乗るこぶの大きさ λ がある | 42 |
 | `CFT/Junction/SmoothJunctionLinear.lean` | 首と帽子の滑らかなつなぎ目、1 段目:拘束を F = (dr/dl)² の一次の式として解く | 11 |
-| `CFT/Junction/SmoothJunctionShoot.lean` | 首と帽子の滑らかなつなぎ目、4 段目:小さい e > 0 でも、ちょうど帽子の値に着くこぶの大きさ λ がある | 33 |
+| `CFT/Junction/SmoothJunctionShoot.lean` | 首と帽子の滑らかなつなぎ目、4 段目:小さい e > 0 でも、ちょうど帽子の値に着くこぶの大きさ λ がある | 37 |
 | `CFT/Junction/SmoothJunctionStart.lean` | 首と帽子の滑らかなつなぎ目、2 段目:厳密な首からの出発 | 35 |
 | `CFT/Junction/SphericalJunction.lean` | α-III.9(Z23):Gauss–Codazzi 分解と接合の統一(球対称での定式化) | 5 |
 
@@ -973,7 +973,7 @@
 | `CFT/Quantum/SemiclassicalWigner.lean` | VI.8-A（時間の出現）の前半：半古典極限の方程式。 | 18 |
 | `CFT/Quantum/SemigroupGenerator.lean` | 縮小半群 W(t) と生成子（`Gen`）の一般の道具（VI.6 の Stone の定理の向き・無限小の交換関係で使う）。 | 23 |
 | `CFT/Quantum/ShiftPotential.lean` | XV.13 の部品（B）：重力の部分を正規順序で書かない表現（`ShiftRep`）での、W を含む U の候補。 | 3 |
-| `CFT/Quantum/ShiftRep.lean` | XV.13 の部品（B）：重力の部分を正規順序で書かない表現での、拘束の代数。U を 2 次まで全部入れる。 | 37 |
+| `CFT/Quantum/ShiftRep.lean` | XV.13 の部品（B）：重力の部分を正規順序で書かない表現での、拘束の代数。U を 2 次まで全部入れる。 | 38 |
 | `CFT/Quantum/Sl2Multiplicity.lean` | 鍵 K3（XV.9 の土台）：sl(2) の表現の次元の数え上げ（線形代数だけ）。 | 12 |
 | `CFT/Quantum/SphericalJetRealization.lean` | 鍵 K1（共通の土台）：曲率の計算に使う微分の表が、実際の計量の成分の偏微分であること。 | 21 |
 | `CFT/Quantum/SphericalReductionAngleDensity.lean` | 球対称の縮約：角度積分と Φ = R² の形の密度の同定 | 4 |
