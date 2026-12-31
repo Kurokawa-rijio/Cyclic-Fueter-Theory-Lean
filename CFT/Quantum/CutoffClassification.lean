@@ -107,7 +107,7 @@ theorem classical_any (l : ℝ) {s : ℝ → ℝ} (ρ W : ℝ) {X : ℝ} (hX : 0
   have y0 : Y 0 ρ X = X := by unfold Y; simp
   have cY : ContinuousAt (fun hb => Y hb ρ X) 0 := by unfold Y; fun_prop
   have cs : ContinuousAt (fun hb => s (Y hb ρ X)) 0 :=
-    ContinuousAt.comp (f := fun hb => Y hb ρ X) (g := s) (by rw [y0]; exact hs) cY
+    ContinuousAt.comp (f := fun hb => Y hb ρ X) (g := s) (by show ContinuousAt s (Y 0 ρ X); rw [y0]; exact hs) cY
   have ct : ContinuousAt (fun hb => tau hb l s ρ X) 0 := by
     unfold tau
     exact (continuousAt_id.mul (continuousAt_const.add cs)).div_const _
