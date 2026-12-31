@@ -176,6 +176,7 @@ import CFT.Foundations.QuasiModeBound
 import CFT.Foundations.QuaternionBasics
 import CFT.Foundations.QuaternionCommutantSO4
 import CFT.Foundations.QuaternionConventionsNorm
+import CFT.Foundations.QuaternionCurvature
 import CFT.Foundations.QuaternionEinstein
 import CFT.Foundations.QuaternionMechanics
 import CFT.Foundations.RayleighSchrodingerPerturbation
@@ -4134,6 +4135,30 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.QuaternionConventions.qnorm_mul
 #print axioms CFT.QuaternionConventions.unit_mul_unit
 #print axioms CFT.QuaternionConventions.quaternion_conventions_and_norm_mul
+#print axioms CFT.QEinstein.bracket_im
+#print axioms CFT.QEinstein.Om_bracket
+#print axioms CFT.QEinstein.dM_mul
+#print axioms CFT.QEinstein.dM_add
+#print axioms CFT.QEinstein.dM_one
+#print axioms CFT.QEinstein.dM_comm
+#print axioms CFT.QEinstein.Om_curv
+#print axioms CFT.QEinstein.dM_inv
+#print axioms CFT.QEinstein.gauge_curv
+#print axioms CFT.QEinstein.OM_eta
+#print axioms CFT.QEinstein.met_symm
+#print axioms CFT.QEinstein.dM_tr
+#print axioms CFT.QEinstein.dM_ET
+#print axioms CFT.QEinstein.gamma_metric
+#print axioms CFT.QEinstein.gamma_symm
+#print axioms CFT.QEinstein.gamma_lower
+#print axioms CFT.QEinstein.ET_sq
+#print axioms CFT.QEinstein.imet_met
+#print axioms CFT.QEinstein.gamma_chr
+#print axioms CFT.QEinstein.chr2_eq
+#print axioms CFT.QEinstein.dchr2_eq
+#print axioms CFT.QEinstein.Om_fr
+#print axioms CFT.QEinstein.ricci_eq
+#print axioms CFT.QEinstein.einstein_eq
 #print axioms CFT.QEinstein.im_surj
 #print axioms CFT.QEinstein.vec_eq
 #print axioms CFT.QEinstein.vec_inj
