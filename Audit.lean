@@ -938,6 +938,7 @@ import CFT.Quantum.SchwarzschildTemperature
 import CFT.Quantum.SechFourthIntegral
 import CFT.Quantum.SecondLawPhaseTransitions
 import CFT.Quantum.SelfDualCurvature
+import CFT.Quantum.SelfDualFromQuaternions
 import CFT.Quantum.SelfDualMassShell
 import CFT.Quantum.SelfDualState
 import CFT.Quantum.SelfDualUniform
@@ -15640,6 +15641,23 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SelfDual4.scalar_constraint
 #print axioms CFT.SelfDual4.vector_constraint
 #print axioms CFT.SelfDual4.constraints_iff
+#print axioms CFT.QField.conB_real
+#print axioms CFT.QField.conB_line
+#print axioms CFT.QField.dex_eq
+#print axioms CFT.QField.conB_val
+#print axioms CFT.QField.curvB_eq
+#print axioms CFT.QField.sub_neck
+#print axioms CFT.QField.tangent0
+#print axioms CFT.QField.cs_density
+#print axioms CFT.QField.var_density
+#print axioms CFT.QField.S_from_quaternion
+#print axioms CFT.QField.Bm_from_quaternion
+#print axioms CFT.QField.extr_frame
+#print axioms CFT.QField.curvRe_eq
+#print axioms CFT.QField.curvIm_eq
+#print axioms CFT.QField.ham_eq
+#print axioms CFT.QField.mom_eq
+#print axioms CFT.QField.energyB_eq
 #print axioms CFT.SelfDualShell.eOf_eq
 #print axioms CFT.SelfDualShell.cc_cap
 #print axioms CFT.SelfDualShell.cosh_zeta
