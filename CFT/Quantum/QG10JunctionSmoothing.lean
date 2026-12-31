@@ -8,7 +8,10 @@
   古典のつなぎ目 (RootJunctionJump): 帽子と首は接合で r と r′ は連続
   (C¹) だが r″ は跳ぶ。接合の点 (r, r′) = (ℓ, 0) では拘束をみたす r″ は
   ちょうど二つ、r″ = 0 (首) と r″ = −1/ℓ (帽子) だけ
-  (`junction_two_values`) で、C² の接合はない (`no_C2_junction`)。
+  (`junction_two_values`) で、帽子と首の厳密解を
+  一点で貼る限り C² の接合はない (`no_C2_junction`)。W ≠ r′ を許せば、古典の
+  初期データのままでも滑らかにできる (SmoothDumbbell の exists_smooth_dumbbell)
+  ので、量子の平滑化は滑らかさのために必須ではない。
   空間のスカラー曲率 ³R は帽子で 6/ℓ²、首で 2/ℓ² へ跳び
   (`curvature_jump`)、エネルギー密度も 3/(2g²ℓ⁴) から 1/(2g²ℓ⁴) へ
   跳ぶ (`stress_jump`)。跳びの大きさは曲率で 4/ℓ²。

@@ -15,6 +15,7 @@ import CFT.Quantum.LongNeckHeadline
 import CFT.Quantum.PiTwoHeadline
 import CFT.Quantum.MonopoleHeadline
 import CFT.Quantum.MonopoleExplicitSolution
+import CFT.Junction.SliceFromQuaternions
 import CFT.Unification.StandardEmbeddingHeadline
 import CFT.Cartan.SecondStageHeadline
 import CFT.Quantum.SchwarzianDensityHeadline
@@ -2835,5 +2836,12 @@ alias XI_7B_headline := CFT.MonopoleCentre.xi7b_headline
 
 /-- XI.7-B:0 < ε < 10⁻¹⁶ のすべてで、直交座標の全点で方程式をみたす滑らかな解があり、半径 9ε の重みつきの球の中で、σ → 1 となる動径の方程式のただ一つの解 -/
 alias XI_7B_explicit := CFT.MonopoleCartesian.exists_unique_explicit
+
+/-- X.14 の補い:角のあるダンベルは、拘束を厳密にみたす C^∞ のダンベルの極限(ℓ = 1、時間対称、初期データだけ) -/
+alias X_14_smooth_dumbbell := CFT.SmoothJunction.exists_smooth_dumbbell
+
+/-- X.14 の補い、四元数の形:枠と接続は単位四元数 q と θ = q̄ dq から。捩れ 0 ⟺ W = r′ -/
+alias X_14_smooth_dumbbell_quaternion := CFT.QSlice.exists_smooth_dumbbell_quaternion
+alias X_14_lock_iff := CFT.QSlice.lock_iff
 
 end CFT.Index
