@@ -11987,6 +11987,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ShiftRep.neck_solves
 #print axioms CFT.ShiftRep.only_neck
 #print axioms CFT.ShiftRep.potential_zero
+#print axioms CFT.ShiftRep.V0_real
+#print axioms CFT.ShiftRep.neck_headline
 #print axioms CFT.NeckStress.E_dσ
 #print axioms CFT.NeckStress.E_ds
 #print axioms CFT.NeckStress.heat_orders
@@ -15673,6 +15675,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ShiftMatter.S_deriv
 #print axioms CFT.ShiftMatter.gpm
 #print axioms CFT.ShiftMatter.central_cancels
+#print axioms CFT.ShiftMatter.gmm
+#print axioms CFT.ShiftMatter.central_minus
+#print axioms CFT.ShiftMatter.tpmq
+#print axioms CFT.ShiftMatter.ute_eq
 #print axioms CFT.ShiftMatter.om_open
 #print axioms CFT.ShiftMatter.two_slit
 #print axioms CFT.ShiftMatter.cu_diff
