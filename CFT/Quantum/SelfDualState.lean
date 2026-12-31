@@ -35,9 +35,9 @@ theorem stress_factor (E B : Fin 3 → ℂ) :
   intro P M
   refine ⟨Finset.sum_congr rfl fun i _ => ?_, ⟨?_, ?_, ?_⟩, fun i j => ?_⟩
   · linear_combination (B i ^ 2) * Complex.I_mul_I
-  · linear_combination (E 2 * B 1 - E 1 * B 2) * Complex.I_mul_I
-  · linear_combination (E 0 * B 2 - E 2 * B 0) * Complex.I_mul_I
-  · linear_combination (E 1 * B 0 - E 0 * B 1) * Complex.I_mul_I
+  · linear_combination (E 1 * B 2 - E 2 * B 1) * Complex.I_mul_I
+  · linear_combination (E 2 * B 0 - E 0 * B 2) * Complex.I_mul_I
+  · linear_combination (E 0 * B 1 - E 1 * B 0) * Complex.I_mul_I
   · linear_combination (B i * B j) * Complex.I_mul_I
 
 /-! ### 球対称な場 -/
