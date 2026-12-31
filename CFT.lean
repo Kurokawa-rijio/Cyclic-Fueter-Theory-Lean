@@ -1036,6 +1036,7 @@ import CFT.Quantum.WDWWavePacketZeros
 import CFT.Quantum.WDWWavePacketZerosGeneral
 import CFT.Quantum.WickFock
 import CFT.Quantum.WickModes
+import CFT.Quantum.WickProduct
 import CFT.Quantum.WignerRotationHolonomy
 import CFT.Quantum.XI3MarginalTrappedAssembly
 import CFT.Quantum.XI6HawkingPageLambda

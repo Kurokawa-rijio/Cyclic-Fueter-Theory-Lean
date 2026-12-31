@@ -11,7 +11,8 @@
   約束：零モードは運動量を右に置く順序。微分の行列要素 j± は、零モードの順序から出る数 ∓πiγ²k(k−1):Wᵏ⁻²: を含む（j₊ + j₋ では消える）。
   規格化：γ² = −ħ/(8πℓ²) は β に合わせて選んだ値で、作用から導いたのではない。ℓ = 0 は除く（`phys` の仮定）。
   範囲：試験関数は、x = 0 で 1 階微分まで 0 の三角多項式だけ（台が (0,1) の中の `TS` は扱わない）。行列要素ごとの式で、内積、完備化、
-  W の実性、  U どうしの積（g²）は扱わない。
+  W の実性、
+  U どうしの積（g²）は扱わない。
 -/
 import CFT.Quantum.WickModes
 import CFT.Quantum.ShiftMatterModel
@@ -382,43 +383,88 @@ theorem tt_aux {a : ℤ → Module.End ℂ V} (h : Osc a) {e : ℤ} (he : e * e 
   rw [cf_br hξ hη, int_K0 hξ hη, k, map_add, map_add, map_smul, smul_eq_mul]
   ring
 
+theorem Two.ww0 (D : Two V Λ) (γ : ℂ) (y : ℝ) (l : Λ) (v : V) : D.ww γ y 0 l v = D.B l v := rfl
+
+theorem Two.ww1 (D : Two V Λ) (γ : ℂ) (y : ℝ) (l : Λ) (v : V) : D.ww γ y 1 l v = W2 D.B (D.P γ y) (D.Q γ y) l v := rfl
+
+theorem Two.ww2 (D : Two V Λ) (γ : ℂ) (y : ℝ) (l : Λ) (v : V) : D.ww γ y 2 l v = W4 D.B (D.P γ y) (D.Q γ y) l v := rfl
+
+theorem Two.jw0 (D : Two V Λ) (γ : ℂ) (y : ℝ) (l : Λ) (v : V) : D.jw γ y 0 l v = 0 ∧ D.jv γ y 0 l v = 0 := ⟨rfl, rfl⟩
+
+section fields
+
+variable (D : Two V Λ) {γ β z : ℂ} {ξ ξ1 ξ2 ξ3 η η1 η2 η3 : ℝ → ℂ}
+
+theorem Two.f_p1 (hβ : γ ^ 2 = 2 * β) (h : TP ξ ξ1 ξ2 ξ3) (y : ℝ) (l : Λ) (v : V) :
+    D.ww γ y 1 (TF D.ha' (-1) (-cf ξ) l) v - D.ww γ y 1 l (TF D.ha 1 (cf ξ) v) = ξ y * D.jw γ y 1 l v + ξ1 y * (2 * β * D.ww γ y 0 l v) := by
+  rw [Two.ww1, Two.ww1, Two.ww0, (tp_ev h y).1, (tp_ev h y).2.1, ← hβ]
+  exact (D.comm_p γ y (cf ξ) l v).1
+
+theorem Two.f_p2 (hβ : γ ^ 2 = 2 * β) (h : TP ξ ξ1 ξ2 ξ3) (y : ℝ) (l : Λ) (v : V) :
+    D.ww γ y 2 (TF D.ha' (-1) (-cf ξ) l) v - D.ww γ y 2 l (TF D.ha 1 (cf ξ) v) = ξ y * D.jw γ y 2 l v + ξ1 y * (12 * β * D.ww γ y 1 l v) := by
+  rw [Two.ww2, Two.ww2, Two.ww1, (tp_ev h y).1, (tp_ev h y).2.1, show 12 * β = 6 * γ ^ 2 by rw [hβ]; ring]
+  exact (D.comm_p γ y (cf ξ) l v).2
+
+theorem Two.f_m1 (hβ : γ ^ 2 = 2 * β) (h : TP ξ ξ1 ξ2 ξ3) (y : ℝ) (l : Λ) (v : V) :
+    D.ww γ y 1 (TF D.hb' 1 (-cf ξ) l) v - D.ww γ y 1 l (TF D.hb (-1) (cf ξ) v) = ξ y * D.jv γ y 1 l v + ξ1 y * (2 * β * D.ww γ y 0 l v) := by
+  rw [Two.ww1, Two.ww1, Two.ww0, (tp_ev h y).1, (tp_ev h y).2.1, ← hβ]
+  exact (D.comm_m γ y (cf ξ) l v).1
+
+theorem Two.f_m2 (hβ : γ ^ 2 = 2 * β) (h : TP ξ ξ1 ξ2 ξ3) (y : ℝ) (l : Λ) (v : V) :
+    D.ww γ y 2 (TF D.hb' 1 (-cf ξ) l) v - D.ww γ y 2 l (TF D.hb (-1) (cf ξ) v) = ξ y * D.jv γ y 2 l v + ξ1 y * (12 * β * D.ww γ y 1 l v) := by
+  rw [Two.ww2, Two.ww2, Two.ww1, (tp_ev h y).1, (tp_ev h y).2.1, show 12 * β = 6 * γ ^ 2 by rw [hβ]; ring]
+  exact (D.comm_m γ y (cf ξ) l v).2
+
+theorem Two.f_tt (hz : z = CFT.WickF.z0) (h : TP ξ ξ1 ξ2 ξ3) (k : TP η η1 η2 η3) (l : Λ) (v : V) :
+    D.ww γ 0 0 l (TF D.ha 1 (cf ξ) (TF D.ha 1 (cf η) v)) - D.ww γ 0 0 l (TF D.ha 1 (cf η) (TF D.ha 1 (cf ξ) v))
+      = D.ww γ 0 0 l (TF D.ha 1 (cf fun x => η x * ξ1 x - ξ x * η1 x) v) + z * (∫ x in (0 : ℝ)..1, η x * ξ3 x) * D.ww γ 0 0 l v := by
+  rw [Two.ww0, Two.ww0, Two.ww0, Two.ww0, tt_aux D.ha (e := 1) (by norm_num) (D.B l) h k v, hz, Int.cast_one, one_mul]
+
+theorem Two.f_ttm (hz : z = CFT.WickF.z0) (h : TP ξ ξ1 ξ2 ξ3) (k : TP η η1 η2 η3) (l : Λ) (v : V) :
+    D.ww γ 0 0 l (TF D.hb (-1) (cf ξ) (TF D.hb (-1) (cf η) v)) - D.ww γ 0 0 l (TF D.hb (-1) (cf η) (TF D.hb (-1) (cf ξ) v))
+      = D.ww γ 0 0 l (TF D.hb (-1) (cf fun x => η x * ξ1 x - ξ x * η1 x) v) - z * (∫ x in (0 : ℝ)..1, η x * ξ3 x) * D.ww γ 0 0 l v := by
+  rw [Two.ww0, Two.ww0, Two.ww0, Two.ww0, tt_aux D.hb (e := -1) (by norm_num) (D.B l) h k v, hz, Int.cast_neg, Int.cast_one]
+  ring
+
+theorem Two.f_tc (ξ η : ℝ → ℂ) (l : Λ) (v : V) :
+    D.ww γ 0 0 l (TF D.ha 1 (cf ξ) (TF D.hb (-1) (cf η) v)) = D.ww γ 0 0 l (TF D.hb (-1) (cf η) (TF D.ha 1 (cf ξ) v)) := by
+  have h : TF D.ha 1 (cf ξ) (TF D.hb (-1) (cf η) v) = TF D.hb (-1) (cf η) (TF D.ha 1 (cf ξ) v) :=
+    LinearMap.congr_fun (TF_commute D.ha D.hb D.ab 1 (-1) (cf ξ) (cf η)) v
+  rw [h]
+
+theorem Two.f_ap (ξ : ℝ → ℂ) (l : Λ) (v : V) : D.ww γ 0 0 (TF D.ha' (-1) (-cf ξ) l) v = D.ww γ 0 0 l (TF D.ha 1 (cf ξ) v) := by
+  rw [Two.ww0, Two.ww0, D.tr_TF]
+
+theorem Two.f_am (ξ : ℝ → ℂ) (l : Λ) (v : V) : D.ww γ 0 0 (TF D.hb' 1 (-cf ξ) l) v = D.ww γ 0 0 l (TF D.hb (-1) (cf ξ) v) := by
+  rw [Two.ww0, Two.ww0, D.tr_TF']
+
+theorem Two.f_w0 (y y' : ℝ) (l : Λ) (v : V) : D.ww γ y 0 l v = D.ww γ y' 0 l v := by
+  rw [Two.ww0, Two.ww0]
+
+end fields
+
 /-- 自由場は `Wick` の性質をみたす（β = γ²/2、z = i/24π） -/
 noncomputable def Two.wick (D : Two V Λ) (γ β z : ℂ) (hβ : γ ^ 2 = 2 * β) (hz : z = CFT.WickF.z0) : Wick TP V Λ β z where
-  tst h := h.toTst
-  w i y l v := D.ww γ y i l v
-  jp i y l v := D.jw γ y i l v
-  jm i y l v := D.jv γ y i l v
-  tp ξ v := TF D.ha 1 (cf ξ) v
-  tm ξ v := TF D.hb (-1) (cf ξ) v
-  tp' ξ l := TF D.ha' (-1) (-cf ξ) l
-  tm' ξ l := TF D.hb' 1 (-cf ξ) l
-  w0 _ _ _ _ := rfl
-  deriv_w i y l v := D.ww_deriv γ i y l v
-  adj_p ξ l v := D.tr_TF _ l v
-  adj_m ξ l v := D.tr_TF' _ l v
-  j0 _ _ _ := ⟨rfl, rfl⟩
-  cp1 h y _ l v := by
-    rw [(tp_ev h y).1, (tp_ev h y).2.1, ← hβ]
-    exact (D.comm_p γ y _ l v).1
-  cp2 h y _ l v := by
-    rw [(tp_ev h y).1, (tp_ev h y).2.1, show 12 * β = 6 * γ ^ 2 by rw [hβ]; ring]
-    exact (D.comm_p γ y _ l v).2
-  cm1 h y _ l v := by
-    rw [(tp_ev h y).1, (tp_ev h y).2.1, ← hβ]
-    exact (D.comm_m γ y _ l v).1
-  cm2 h y _ l v := by
-    rw [(tp_ev h y).1, (tp_ev h y).2.1, show 12 * β = 6 * γ ^ 2 by rw [hβ]; ring]
-    exact (D.comm_m γ y _ l v).2
-  tt {ξ ξ1 ξ2 ξ3 η η1 η2 η3} h k l v := by
-    refine (tt_aux D.ha (e := 1) (by norm_num) (D.B l) h k v).trans ?_
-    show _ = D.B l (TF D.ha 1 (cf fun x => η x * ξ1 x - ξ x * η1 x) v) + z * (∫ x in (0 : ℝ)..1, η x * ξ3 x) * D.B l v
-    rw [hz, Int.cast_one, one_mul]
-  ttm {ξ ξ1 ξ2 ξ3 η η1 η2 η3} h k l v := by
-    refine (tt_aux D.hb (e := -1) (by norm_num) (D.B l) h k v).trans ?_
-    show _ = D.B l (TF D.hb (-1) (cf fun x => η x * ξ1 x - ξ x * η1 x) v) - z * (∫ x in (0 : ℝ)..1, η x * ξ3 x) * D.B l v
-    rw [hz, Int.cast_neg, Int.cast_one]
-    ring
-  tc ξ η l v := congrArg (D.B l) (LinearMap.congr_fun (TF_commute D.ha D.hb D.ab 1 (-1) (cf ξ) (cf η)) v)
+  tst := fun h => h.toTst
+  w := fun i y l v => D.ww γ y i l v
+  jp := fun i y l v => D.jw γ y i l v
+  jm := fun i y l v => D.jv γ y i l v
+  tp := fun ξ v => TF D.ha 1 (cf ξ) v
+  tm := fun ξ v => TF D.hb (-1) (cf ξ) v
+  tp' := fun ξ l => TF D.ha' (-1) (-cf ξ) l
+  tm' := fun ξ l => TF D.hb' 1 (-cf ξ) l
+  w0 := fun y y' l v => D.f_w0 y y' l v
+  deriv_w := fun i y l v => D.ww_deriv γ i y l v
+  adj_p := fun ξ l v => D.f_ap ξ l v
+  adj_m := fun ξ l v => D.f_am ξ l v
+  j0 := fun y l v => D.jw0 γ y l v
+  cp1 := fun h y _ l v => D.f_p1 hβ h y l v
+  cp2 := fun h y _ l v => D.f_p2 hβ h y l v
+  cm1 := fun h y _ l v => D.f_m1 hβ h y l v
+  cm2 := fun h y _ l v => D.f_m2 hβ h y l v
+  tt := fun h k l v => D.f_tt hz h k l v
+  ttm := fun h k l v => D.f_ttm hz h k l v
+  tc := fun ξ η l v => D.f_tc ξ η l v
 
 end wick
 
