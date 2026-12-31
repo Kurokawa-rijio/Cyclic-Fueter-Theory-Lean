@@ -127,8 +127,8 @@ theorem Theta_t_deriv (x : ℝ) : HasDerivAt (fun y => cosh y / 2) (sinh x / 2) 
 
 /-- Maurer–Cartan の式 ∂_τΘ_x − ∂_xΘ_τ + [Θ_τ, Θ_x] = 0（∂_τΘ_x = 0） -/
 theorem maurer_cartan_split (x : ℝ) :
-    let Θt : Hs := ⟨0, cosh x / 2, -(sinh x) / 2, 0⟩
-    let Θx : Hs := ⟨0, 0, 0, 1 / 2⟩
+    let Θt : Hs := ⟨0, cosh x / 2, -(sinh x) / 2, 0⟩;
+    let Θx : Hs := ⟨0, 0, 0, 1 / 2⟩;
     -(⟨0, sinh x / 2, -(cosh x) / 2, 0⟩ : Hs) + (Θt * Θx - Θx * Θt) = 0 := by
   ext <;> simp <;> ring
 
@@ -217,7 +217,8 @@ theorem dilaton_split (A B C t z : ℝ) : (Zk A B C * nk t z).re = A * sin t + c
 
 /-- 不変量は Z² -/
 theorem dilaton_square (A B C : ℝ) : Zk A B C * Zk A B C = ((A ^ 2 + B ^ 2 - C ^ 2 : ℝ) : Hs) := by
-  ext <;> simp [Zk] <;> ring
+  ext <;> simp only [Zk, QuaternionAlgebra.mul_re, QuaternionAlgebra.mul_imI, QuaternionAlgebra.mul_imJ, QuaternionAlgebra.mul_imK,
+    QuaternionAlgebra.coe_re, QuaternionAlgebra.coe_imI, QuaternionAlgebra.coe_imJ, QuaternionAlgebra.coe_imK] <;> ring
 
 /-- 三つの類は Z² の符号：K（正、双曲的）、K + i（0、放物的）、i（負、楕円的） -/
 theorem split_class : Zk 0 1 0 * Zk 0 1 0 = 1 ∧ Zk 0 1 1 * Zk 0 1 1 = 0 ∧ Zk 0 0 1 * Zk 0 0 1 = -1 := by
