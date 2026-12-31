@@ -447,6 +447,7 @@ import CFT.Quantum.ConstraintUniqueness
 import CFT.Quantum.ContourComponent
 import CFT.Quantum.CornerNinth
 import CFT.Quantum.CoupledTensorModes
+import CFT.Quantum.CutoffCovariance
 import CFT.Quantum.CutoffRemoval
 import CFT.Quantum.CylinderDiracReduction
 import CFT.Quantum.CylinderNoStatic
@@ -8400,6 +8401,13 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Coupled.cap_normal_form
 #print axioms CFT.Coupled.background_frame
 #print axioms CFT.Coupled.parity_background
+#print axioms CFT.CutoffCovariance.cutoff_unique
+#print axioms CFT.CutoffCovariance.cutoff_uniform
+#print axioms CFT.CutoffCovariance.cutoff_other
+#print axioms CFT.CutoffCovariance.cap_identity
+#print axioms CFT.CutoffCovariance.cap_slope
+#print axioms CFT.CutoffCovariance.cap_meets_neck
+#print axioms CFT.CutoffCovariance.cap_integral
 #print axioms CFT.CutoffRemoval.norm_sub
 #print axioms CFT.CutoffRemoval.strong_limit
 #print axioms CFT.CutoffRemoval.limit_ne_zero

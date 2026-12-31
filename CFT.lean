@@ -444,6 +444,7 @@ import CFT.Quantum.ConstraintUniqueness
 import CFT.Quantum.ContourComponent
 import CFT.Quantum.CornerNinth
 import CFT.Quantum.CoupledTensorModes
+import CFT.Quantum.CutoffCovariance
 import CFT.Quantum.CutoffRemoval
 import CFT.Quantum.CylinderDiracReduction
 import CFT.Quantum.CylinderNoStatic
