@@ -6789,6 +6789,9 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SmoothJunction.profile_close
 #print axioms CFT.SmoothJunction.rD_right
 #print axioms CFT.SmoothJunction.WD_right
+#print axioms CFT.SmoothJunction.D1
+#print axioms CFT.SmoothJunction.D2
+#print axioms CFT.SmoothJunction.D3
 #print axioms CFT.SmoothJunction.D_symm
 #print axioms CFT.SmoothJunction.exists_smooth_dumbbell
 #print axioms CFT.SmoothJunction.st'_zero
