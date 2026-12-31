@@ -281,6 +281,8 @@ end alg
 
 /-- ζ^{k+1}e^{±2πi(k+1)y}/(k+1)（定義） -/
 noncomputable def ck (ζ y : ℝ) (k : ℕ) : ℂ := (ζ : ℂ) ^ (k + 1) * ex (1 + k) y * ((1 + k : ℤ) : ℂ)⁻¹
+
+/-- `ck` の指数の符号を逆にしたもの（定義） -/
 noncomputable def dk (ζ y : ℝ) (k : ℕ) : ℂ := (ζ : ℂ) ^ (k + 1) * ex (-(1 + k)) y * ((1 + k : ℤ) : ℂ)⁻¹
 
 theorem ck_cont (k : ℕ) : Continuous fun q : ℝ × ℝ => ck q.1 q.2 k :=
