@@ -338,6 +338,7 @@ import CFT.Junction.SmallSecondOrder
 import CFT.Junction.SmoothJunctionGlue
 import CFT.Junction.SmoothJunctionLimit
 import CFT.Junction.SmoothJunctionLinear
+import CFT.Junction.SmoothJunctionProfile
 import CFT.Junction.SmoothJunctionShoot
 import CFT.Junction.SmoothJunctionStart
 import CFT.Junction.SmoothJunctionWidth
@@ -6873,6 +6874,12 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SmoothJunction.linY_of_b_zero
 #print axioms CFT.SmoothJunction.linY_pos_of_b_zero
 #print axioms CFT.SmoothJunction.shoot
+#print axioms CFT.SmoothJunction.chart
+#print axioms CFT.SmoothJunction.ham_of_constr
+#print axioms CFT.SmoothJunction.ham_cap
+#print axioms CFT.SmoothJunction.cos_shift
+#print axioms CFT.SmoothJunction.sin_shift
+#print axioms CFT.SmoothJunction.exists_profile
 #print axioms CFT.SmoothJunction.exists_isStart
 #print axioms CFT.SmoothJunction.slice1
 #print axioms CFT.SmoothJunction.sub3
