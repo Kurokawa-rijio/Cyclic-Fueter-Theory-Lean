@@ -48,7 +48,7 @@ theorem cu_diff (hb l : ℝ) (q : ℂ) (i : Fin 3) : ContDiffOn ℂ 1 (CU hb l q
   have cT : ContDiffAt ℂ 1 (tc hb l) p := by unfold tc; exact (contDiff_const.mul contDiff_fst).contDiffAt
   have cI : ContDiffAt ℂ 1 (fun p => (Yc hb p)⁻¹) p := cY.inv (Complex.slitPlane_ne_zero hp)
   have cL : ContDiffAt ℂ 1 (fun p => Complex.log (2 * Yc hb p)) p :=
-    (Complex.contDiffAt_log (two_slit hp)).comp p (contDiffAt_const.mul cY)
+    ContDiffAt.comp (g := Complex.log) (f := fun p => 2 * Yc hb p) p (Complex.contDiffAt_log (two_slit hp)) (contDiffAt_const.mul cY)
   have cD : ContDiffAt ℂ 1 (Dc hb q) p := by
     unfold Dc
     exact (contDiffAt_const.mul (contDiffAt_const.mul contDiffAt_fst).cexp).mul (contDiffAt_const.mul cL).cexp
@@ -97,7 +97,7 @@ theorem cu_weight {l : ℝ} (hl : l ≠ 0) (hb : ℝ) (q : ℂ) :
   have ex : HasDerivAt (fun e : ℂ => Dc hb q p * Complex.exp e) (Dc hb q p) 0 := by
     have := (Complex.hasDerivAt_exp 0).const_mul (Dc hb q p)
     simpa using this
-  have lt : HasDerivAt (fun e : ℂ => tc hb l p + e * (hb / (8 * Real.pi * l ^ 2))) (hb / (8 * Real.pi * l ^ 2)) 0 := by
+  have lt : HasDerivAt (fun e : ℂ => tc hb l p + e * (hb / (8 * Real.pi * l ^ 2))) ((hb : ℂ) / (8 * Real.pi * l ^ 2)) 0 := by
     have := ((hasDerivAt_id (0 : ℂ)).mul_const ((hb : ℂ) / (8 * Real.pi * l ^ 2))).const_add (tc hb l p)
     simpa using this
   refine ⟨?_, ?_, ?_⟩
@@ -168,5 +168,6 @@ theorem z_value {hb : ℝ} (hh : hb ≠ 0) : 2 * (Complex.I / hb) * (hb / (48 * 
   · field_simp
     ring
   · field_simp
+    linear_combination (hb : ℂ) * Complex.I_mul_I
 
 end CFT.ShiftMatter
