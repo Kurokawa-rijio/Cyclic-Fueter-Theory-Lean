@@ -105,6 +105,7 @@ import CFT.Foundations.ExternalClosureThirdBundle
 import CFT.Foundations.ExternalClosureThirteenthBundle
 import CFT.Foundations.ExternalClosureTwelfthBundle
 import CFT.Foundations.FactorizationClosure
+import CFT.Foundations.FlatFromQuaternions
 import CFT.Foundations.FoundationFiniteSums
 import CFT.Foundations.FrameCoordinateEinstein
 import CFT.Foundations.FueterFamousEquations

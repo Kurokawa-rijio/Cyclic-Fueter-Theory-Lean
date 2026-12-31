@@ -108,6 +108,7 @@ import CFT.Foundations.ExternalClosureThirdBundle
 import CFT.Foundations.ExternalClosureThirteenthBundle
 import CFT.Foundations.ExternalClosureTwelfthBundle
 import CFT.Foundations.FactorizationClosure
+import CFT.Foundations.FlatFromQuaternions
 import CFT.Foundations.FoundationFiniteSums
 import CFT.Foundations.FrameCoordinateEinstein
 import CFT.Foundations.FueterFamousEquations
@@ -3195,6 +3196,18 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.S1C.ym_coupling
 #print axioms CFT.S1C.ym_coupling_forced
 #print axioms CFT.S1C.ghy_spherical
+#print axioms CFT.QFlat.two_form
+#print axioms CFT.QFlat.contraction
+#print axioms CFT.QFlat.contraction_zero
+#print axioms CFT.QFlat.lorentz_force
+#print axioms CFT.QFlat.fv_anti
+#print axioms CFT.QFlat.kelvin_quaternion
+#print axioms CFT.QFlat.frozen_flux_quaternion
+#print axioms CFT.QFlat.dfv_anti
+#print axioms CFT.QFlat.dfv_cyc
+#print axioms CFT.QFlat.maxwell_quaternion
+#print axioms CFT.QFlat.potential
+#print axioms CFT.QFlat.mass_shell
 #print axioms CFT.Foundation.foundation_sum_sq
 #print axioms CFT.Foundation.foundation_sum_cube
 #print axioms CFT.Foundation.foundation_sum_choose
@@ -4560,6 +4573,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.QSphere.scalar_stress
 #print axioms CFT.QSphere.einstein_matter_iff
 #print axioms CFT.QSphere.scalar_dirac
+#print axioms CFT.QSphere.ymA_color
 #print axioms CFT.QSphere.fr4_eq
 #print axioms CFT.QSphere.spherical_torsion_free
 #print axioms CFT.Superpose.norm_sq_le

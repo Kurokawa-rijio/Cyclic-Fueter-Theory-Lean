@@ -5,9 +5,11 @@
     1. `scalar_stress`：X B̄_d X = −2 Σ_c η_c T_dc B_c、T_dc = v_d v_c − (1/2) η_dc Σ η v²（ゲージ場の 𝔉 B_d 𝔉† と同じ形）
     2. `einstein_matter_iff`：第 1 Bianchi のもとで、G + Λη = κ(Σ T^YM + Σ T^Φ) ⇔
          ⋆(F∧E)_d = −(I/4) η_d (κ(Σ 𝔉 B_d 𝔉† + Σ X B̄_d X) + 2Λ B_d)
-    3. `scalar_dirac`：Σ_x η_x B̄_x ∇_x X のスカラー部分は −Σ_x η_x (∇_x v)_x。だから Higgs の方程式 □Φ = 0 は、この和のスカラー部分が 0
+    3. `scalar_dirac`：Σ_x η_x B̄_x ∇_x X のスカラー部分は −Σ_x η_x (∇_x v)_x。`dv` に共変微分の値を入れると −□Φ になり、
+       源のない □Φ = 0 はこれが 0 と同じ（∇ の構成と場の方程式は定理にしていない）
     4. `spherical_torsion_free`：`SphericalConnection` の重力の接続（U = R_r/A、V = R_t/N、a₀ = N_r/(2A)、a₁ = A_t/(2N)）は、
        枠 diag(N, A, R, R sin θ) について捩れ 0（実際の偏微分）
+    5. `ymA_color`：ゲージ場の接続 `YMAnsatz.ymA` は、q の接続の成分 `cp W` の色の成分
 
   断り：1〜3 は 1 点の値についての代数。作用、ポテンシャル、κ、Λ の値は入力。ポテンシャル V(Φ) は、Λ の項に κV を足した形で入る（定理にはしていない）
 -/
@@ -76,6 +78,11 @@ theorem scalar_dirac (dv : Fin 4 → Fin 4 → ℝ) :
     (∑ x, ((eta x : ℝ) : ℂ) • (star (B x) * Xq (dv x))).re = ((-∑ x, eta x * dv x x : ℝ) : ℂ) := by
   rw [Fin.sum_univ_four, Fin.sum_univ_four]
   apply Complex.ext <;> simp [Xq, B, vec, eta] <;> ring
+
+/-- ゲージ場の接続 A^a_m は、q ∈ S³ の接続 `cp W` の色の成分 -/
+theorem ymA_color (W : ℝ × ℝ → ℝ) (x : X4) (a : Fin 3) (m : Fin 4) :
+    CFT.YMAnsatz.ymA (W (uv x)) (sin (x 2)) (cos (x 2)) a m = color a (cp W x m) := by
+  fin_cases a <;> fin_cases m <;> simp [CFT.YMAnsatz.ymA, color, cp, sep, hP, kP, k1] <;> ring
 
 /-! ### 捩れ 0 -/
 

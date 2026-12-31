@@ -10,7 +10,9 @@
     3. `fourDimEYM_quaternion`：IX.0 の 4 次元の Einstein–Yang–Mills の方程式の全成分（16 + 12）⇔ 1 と 2 の式
 
   断り：
-    * 球対称で磁気の形のゲージ場（実の W だけ）。sin θ ≠ 0、A, R > 0、同期座標（N = 1）。C² 級を仮定
+    * 球対称で磁気の形のゲージ場（実の W だけ）。N = 1（同期座標）、A, R > 0、開集合 U で C² 級は 3 の仮定。
+      1・2 は一般の N で、点での微分可能性と、1 は N, A, R, sin θ ≠ 0、2 は N, A ≠ 0
+    * 色の接続は表 `ymA` で入れる。q の接続の色の成分に等しいことは `SphericalMatter.lean` の `ymA_color`、場の強さは `gauge_curvature`
     * 方程式そのもの（作用、κ = 2ℓ²）は入力。U, V, a₀, a₁ の値で捩れ 0 になることは `SphericalMatter.lean` の
       `spherical_torsion_free`
 -/
@@ -240,7 +242,8 @@ theorem einQ_iff {κ : ℝ} {N A R W : ℝ × ℝ → ℝ} {x : X4} {Nt Nr At Ar
 /-! ### IX.0 の方程式の全体 -/
 
 open CFT.DAlembert CFT.ReducedAction in
-/-- IX.0：4 次元の Einstein–Yang–Mills の方程式の全成分（16 + 12）⇔ q ∈ S³ の接続から作った四元数の二つの式 -/
+/-- IX.0：4 次元の Einstein–Yang–Mills の方程式の全成分（16 + 12）⇔ q ∈ S³ の接続から作った四元数の二つの式。
+仮定：N = 1、開集合 U で C² 級、A, R > 0、p ∈ U、sin θ ≠ 0。κ = 2ℓ² -/
 theorem fourDimEYM_quaternion {U : Set (ℝ × ℝ)} (hU : IsOpen U) (l : ℝ) {A R W : ℝ × ℝ → ℝ} (hA : ContDiffOn ℝ 2 A U)
     (hR : ContDiffOn ℝ 2 R U) (hW : ContDiffOn ℝ 2 W U) (hA0 : ∀ p ∈ U, 0 < A p) (hR0 : ∀ p ∈ U, 0 < R p) {p : ℝ × ℝ} (hp : p ∈ U) :
     FourDimEYM l A R W p ↔ ∀ x : X4, uv x = p → sin (x 2) ≠ 0 →
