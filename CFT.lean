@@ -935,6 +935,7 @@ import CFT.Quantum.SchwarzschildTemperature
 import CFT.Quantum.SechFourthIntegral
 import CFT.Quantum.SecondLawPhaseTransitions
 import CFT.Quantum.SelfDualCurvature
+import CFT.Quantum.SelfDualFromQuaternions
 import CFT.Quantum.SelfDualMassShell
 import CFT.Quantum.SelfDualState
 import CFT.Quantum.SelfDualUniform
