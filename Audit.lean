@@ -6863,11 +6863,17 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.QSlice.torsion_formula
 #print axioms CFT.QSlice.lock_torsion_free
 #print axioms CFT.QSlice.maurer_cartan
+#print axioms CFT.QSlice.dhopf_eq
+#print axioms CFT.QSlice.frame_is_radial
+#print axioms CFT.QSlice.metric_eq
+#print axioms CFT.QSlice.monopole_part
+#print axioms CFT.QSlice.lock_iff
 #print axioms CFT.QSlice.frame_values
 #print axioms CFT.QSlice.curv_fibre
 #print axioms CFT.QSlice.curv_12
 #print axioms CFT.QSlice.curv_13
 #print axioms CFT.QSlice.curv_23
+#print axioms CFT.QSlice.sectional
 #print axioms CFT.QSlice.scal_eq
 #print axioms CFT.QSlice.energy_eq
 #print axioms CFT.QSlice.slice_iff
