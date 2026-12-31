@@ -49,7 +49,7 @@ theorem us_weight {l : ℝ} (hl : l ≠ 0) (hb ρ X φ : ℝ) (hY : 0 < Y hb ρ 
   have dA : ∀ y : ℝ, 0 < y → HasDerivAt (fun y => (√(2 * y))⁻¹) (-(1 / (2 * √(2 * y)) * 2) / √(2 * y) ^ 2) y := fun y hy => by
     have h1 : HasDerivAt (fun y : ℝ => 2 * y) 2 y := by simpa using (hasDerivAt_id y).const_mul 2
     have h2 := (Real.hasDerivAt_sqrt (x := 2 * y) (by positivity)).comp y h1
-    exact h2.inv (by positivity)
+    exact h2.inv (Real.sqrt_ne_zero'.mpr (by positivity))
   obtain ⟨A1, hA⟩ : ∃ A1, HasDerivAt (fun y => (√(2 * y))⁻¹) A1 (Y hb ρ X) := ⟨_, dA _ hY⟩
   have dB : HasDerivAt (fun y : ℝ => y⁻¹) (-(Y hb ρ X ^ 2)⁻¹) (Y hb ρ X) := hasDerivAt_inv hY.ne'
   have yr : HasDerivAt (fun s => Y hb s X) (-(hb / (24 * Real.pi))) ρ := by
