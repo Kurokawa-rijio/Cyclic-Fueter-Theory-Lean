@@ -525,6 +525,7 @@ import CFT.Quantum.FoldyWouthuysenExact
 import CFT.Quantum.FoldyWouthuysenExpansion
 import CFT.Quantum.FoldyWouthuysenSecond
 import CFT.Quantum.FoldyWouthuysenStaticField
+import CFT.Quantum.FormalSolution
 import CFT.Quantum.FrameEinsteinAttr
 import CFT.Quantum.FrameEinsteinLinear
 import CFT.Quantum.FrameStressLinear
@@ -9498,6 +9499,11 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.FWStatic.uniform_field_example
 #print axioms CFT.FWStatic.piE_smooth_apply
 #print axioms CFT.FWStatic.v1_fw_headline_smooth
+#print axioms CFT.FormalSol.closed_iff
+#print axioms CFT.FormalSol.next_closed
+#print axioms CFT.FormalSol.first_closed
+#print axioms CFT.FormalSol.all_orders
+#print axioms CFT.FormalSol.first_iff
 #print axioms CFT.FrameEin.fin4
 #print axioms CFT.FrameEin.koszul_ok
 #print axioms CFT.FrameEin.st_v0
