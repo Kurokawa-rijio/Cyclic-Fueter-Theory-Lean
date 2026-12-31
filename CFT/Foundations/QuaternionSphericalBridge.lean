@@ -1,15 +1,18 @@
 /-
-  土台①の 4 段目（橋）：台帳の項目が使う球対称の Einstein テンソルの表と Yang–Mills の応力を、複素四元数の式につなぐ。
+  土台①の 4 段目（橋）：台帳の一部の項目が使う球対称の Einstein テンソルの表と Yang–Mills の応力を、複素四元数の式につなぐ。
 
   計量は −N²dt² + A²dr² + R²(dθ² + sin²θ dφ²)、枠は e = diag(N, A, R, R sin θ)。S と導分 D、点 φ は `QuaternionCurvature` と同じ。
     1. `jet_sph`：この枠から作った計量の jet は、`DiagonalMetricCurvature.sphJet` に等しい
     2. `einSph_quaternion`：`einSph` の (b, d) 成分 = e_b e_d G_bd。G は四元数の曲率 F = dA + A∧A から作った Einstein テンソル
     3. `stress_frame`：`QEinstein.T` は、場の強さの行列から作った F_ac F_b^c − (1/4) η_ab F²（F_{i0} = E_i、F_{ij} = ε_{ijk} B_k）
-    4. `ymT_frame`：`YMAnsatz.ymT`（一般の計量と場の強さ）は、枠の応力 Σ_色 T(E, B) を枠で移したもの
-  これで、`einSph`・`ymT` を使う定理は、四元数の式 ⋆(F∧E)_d = −(Iκ/4) η_d Σ_色 𝔉 B_d 𝔉† と結ばれる。
+    4. `ymT_frame`：`YMAnsatz.ymT` は、g = Mᵀ η M（M は可逆）、F^a = Mᵀ F̂(E_a, B_a) M（色は 3 つ）のとき、枠の応力 Σ_色 T(E, B) を枠で移したもの
+  これで、`einSph` の値と `ymT` を四元数の側の量に書きかえる部品がそろう。Einstein の式 G = κT の全体を四元数の式と
+  結ぶ定理と、台帳の各定理への適用は、ここにはない。
 
   断り：
-    * 1 と 2 は、N, A, R, sin θ が S の元で、S の中に逆があるとき（極 θ = 0, π と R = 0 は含まない）
+    * 1 と 2 は、D が互いに可換で、N, A, R, sin θ が S の中に逆をもつとき（極、R = 0、N = 0 や A = 0 の点は含まない）。
+      2 は捩れ 0 の接続 (p, q) を仮定する（2 が可逆なら `exists_connection` が与える）。関数の例は C^∞ 級
+    * 反対称な F がすべて Mᵀ F̂ M の形に書けることは、定理にしていない
     * 場の強さ F^a を四元数のゲージ場 A の曲率から出す段は、ここにはない
 -/
 import CFT.Foundations.QuaternionEinsteinHeadline
