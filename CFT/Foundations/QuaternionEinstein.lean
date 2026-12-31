@@ -4,15 +4,21 @@
   I は i, j, k と可換な虚数単位（ℂ の I）。枠は E = e⁰ + I(e¹ i + e² j + e³ k)、その基底が `B 0 = 1`、`B n = I i, I j, I k`。
   接続 A と曲率 F は純虚の複素四元数 (p + I q)·(i, j, k)（`im p q`）。x* は I の符号だけを変えたもの（`cc`）。
     1. `act`：F B_c − B_c F* = Σ_d Ω^d_c B_d。純虚の複素四元数は、so(1,3) の行列 Ω（`Om`）として枠に作用する
-    2. `torsion_unique`：捩れ 0 の式 dE + A∧E + E∧A* = 0 をみたす A は、dE の値からただ一つに決まる（存在も含む）
-    3. `einstein_dual`：⋆(F∧E + E∧F*)_d = I Σ_c η_d η_c G_dc B_c。G は Ω を縮約して作った Einstein テンソル。F は任意
+    2. `torsion_unique`：捩れ 0 の式 dE + A∧E + E∧A* = 0 をみたす A は、dE の値（a, b に反対称）からただ一つに決まる（存在も含む）
+    3. `einstein_dual`：⋆(F∧E + E∧F*)_d = I Σ_c η_d η_c G_dc B_c。G は Ω を縮約して作った Einstein テンソル。
+       F は任意の 2 形式（F_ab = −F_ba）で、Bianchi は仮定しない
        `einstein_of_bianchi`：第 1 Bianchi（D²E = F∧E − E∧F* = 0）のもとで ⋆(F∧E)_d = (I/2) Σ_c η_d η_c G_dc B_c
     4. `stress_product`：𝔉 = E + I B（電場と磁場）とすると 𝔉 B_a 𝔉† = −2 Σ_c η_c T_ac B_c。T は Maxwell の応力
-    5. `einstein_iff`：G = κ Σ_色 T ⇔ ⋆(F∧E)_d = −(Iκ/4) η_d Σ_色 𝔉 B_d 𝔉†
+    5. `einstein_iff`：第 1 Bianchi（3 の仮定 `hB`）のもとで、G = κ Σ_色 T ⇔ ⋆(F∧E)_d = −(Iκ/4) η_d Σ_色 𝔉 B_d 𝔉†
+
+  ⋆ は `dual`：(⋆T)_d = (T₁₂₃, −T₀₂₃, T₀₁₃, −T₀₁₂)。ε_{0123} = +1 の Hodge 双対の添字 d を η で上げた成分にあたる。
+  向きか縮約の順を逆にすると、右辺の符号が変わる。
 
   断り：
     * 1 点での代数。dE の値 τ と、曲率の値 p, q は与えられた数で、F = dA + A∧A の微分はここでは扱わない
-    * 座標の計量から作った Ricci テンソルとの一致は、ここでは示していない
+    * 座標の計量から作った Einstein テンソルとの一致は `QuaternionCurvature.lean` の `einstein_eq`
+    * `hB` は仮定で、捩れ 0 からの導出はここではしない
+    * T は成分で定義した。F_{i0} = e_i、F_{ij} = ε_{ijk} b_k とした F_ac F_b^c − (1/4)η_ab F² に等しいが、その一致は定理にしていない
     * 作用から出したものではない。Einstein の式と応力の形は入力で、その書き直しである
 -/
 import Mathlib.Algebra.Quaternion
@@ -246,7 +252,8 @@ theorem vec_sum {ι : Type*} (s : Finset ι) (f : ι → Fin 4 → ℝ) : ∑ i 
 theorem vec_smul (r : ℝ) (x : Fin 4 → ℝ) : (r : ℂ) • vec x = vec (fun c => r * x c) := by
   ext <;> apply Complex.ext <;> simp [vec]
 
-/-- Einstein–Yang–Mills の式 G = κ Σ_色 T は、⋆(F∧E)_d = −(Iκ/4) η_d Σ_色 𝔉 B_d 𝔉† と同値 -/
+/-- Einstein–Yang–Mills のうち Einstein の式（宇宙項なし）G = κ Σ_色 T は、第 1 Bianchi のもとで、⋆(F∧E)_d = −(Iκ/4) η_d Σ_色 𝔉 B_d 𝔉† と同値。
+Yang–Mills の式は含まない。e_i、b_i は与えられた実数で、色の内積は δ_ij -/
 theorem einstein_iff {ι : Type*} [Fintype ι] {p q : Fin 4 → Fin 4 → Fin 3 → ℝ} (hp : ∀ a b n, p a b n = -p b a n)
     (hq : ∀ a b n, q a b n = -q b a n) (hB : ∀ d, dual (FE p q) d = dual (EF p q) d) (κ : ℝ) (e b : ι → Fin 3 → ℝ) :
     (∀ d c, G p q d c = κ * ∑ i, T (e i) (b i) d c) ↔

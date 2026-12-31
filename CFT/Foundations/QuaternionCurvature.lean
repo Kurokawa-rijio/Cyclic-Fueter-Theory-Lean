@@ -347,12 +347,16 @@ theorem einstein_eq (hD : ∀ m n x, D m (D n x) = D n (D m x)) (φ : S →+* �
   set RR := Ric (fr φ h (cP D p q)) (fr φ h (cQ D p q)) with hR
   have gi : ∀ a c, (jetAt D φ e h).ginv a c = ∑ i, eta i * (φ (h a i) * φ (h c i)) := by
     intro a c
-    simp only [jetAt, imet, ET, Matrix.mul_apply, Matrix.mul_diagonal, Matrix.transpose_apply, _root_.map_sum, _root_.map_mul]
+    show φ ((h * ET * hᵀ) a c) = _
+    rw [Matrix.mul_apply, _root_.map_sum]
+    simp only [ET, Matrix.mul_diagonal, Matrix.transpose_apply, _root_.map_mul]
     refine Finset.sum_congr rfl fun i _ => ?_
     fin_cases i <;> simp [eta]
   have gg : ∀ a c, φ (met e a c) = ∑ i, eta i * (φ (e i a) * φ (e i c)) := by
     intro a c
-    simp only [met, ET, Matrix.mul_apply, Matrix.mul_diagonal, Matrix.transpose_apply, _root_.map_sum, _root_.map_mul]
+    show φ ((eᵀ * ET * e) a c) = _
+    rw [Matrix.mul_apply, _root_.map_sum]
+    simp only [ET, Matrix.mul_diagonal, Matrix.transpose_apply, _root_.map_mul]
     refine Finset.sum_congr rfl fun i _ => ?_
     fin_cases i <;> simp [eta]
   have sc : CFT.DiagonalMetricCurvature.scalarOf (jetAt D φ e h).ginv
@@ -365,7 +369,9 @@ theorem einstein_eq (hD : ∀ m n x, D m (D n x) = D n (D m x)) (φ : S →+* �
           ring
       _ = _ := by simp [en]
   unfold CFT.DiagonalMetricCurvature.einsteinOf
-  rw [sc, ricci_eq D hD φ he hh T, gg]
+  rw [sc, ricci_eq D hD φ he hh T]
+  beta_reduce
+  rw [gg]
   unfold G
   rw [← hR]
   simp only [mul_sub, Finset.sum_sub_distrib]
