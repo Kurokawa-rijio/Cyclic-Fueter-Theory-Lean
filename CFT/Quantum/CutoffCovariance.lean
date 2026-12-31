@@ -15,6 +15,7 @@
 import Mathlib.Analysis.SpecialFunctions.Integrals
 import Mathlib.MeasureTheory.Integral.FundThmCalculus
 import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 namespace CFT.CutoffCovariance
 
@@ -102,7 +103,6 @@ theorem cap_integral {l : ℝ} (hl : 0 < l) {r₁ : ℝ} (h0 : 0 ≤ r₁) (h1 :
       rw [uIcc_of_le h0] at hr
       have hd : l ^ 2 - r ^ 2 ≠ 0 := by nlinarith [hr.1, hr.2]
       field_simp
-      ring
     rw [intervalIntegral.integral_congr e, intervalIntegral.integral_const, smul_eq_mul]
     field_simp
     ring
