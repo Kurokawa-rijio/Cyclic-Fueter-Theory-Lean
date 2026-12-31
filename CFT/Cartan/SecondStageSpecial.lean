@@ -377,6 +377,7 @@ theorem all_zero (ha : (ptF F lam).al = 0) (hb : (ptF F lam).be = 0) (hc : (ptF 
   have u4 : IsUnit (4 : R) := by exact_mod_cast natCast_isUnit (R := R) 4 (by norm_num)
   exact ((u4.mul ((ur H).pow 2)).mul ((up H).pow 2)).mul_right_eq_zero.1 e
 
+include φ in
 /-- λ が一定の C2 枠は、実の点をもたない -/
 theorem all_zero_real (ha : (ptF F lam).al = 0) (hb : (ptF F lam).be = 0) (hc : (ptF F lam).ga = 0) : False := by
   have e := congrArg φ (all_zero H ha hb hc)
