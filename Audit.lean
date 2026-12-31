@@ -933,6 +933,7 @@ import CFT.Quantum.SemiclassicalLimit
 import CFT.Quantum.SemiclassicalMeasure
 import CFT.Quantum.SemiclassicalWigner
 import CFT.Quantum.SemigroupGenerator
+import CFT.Quantum.ShiftPotential
 import CFT.Quantum.ShiftRep
 import CFT.Quantum.Sl2Multiplicity
 import CFT.Quantum.SphericalJetRealization
@@ -15533,6 +15534,9 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PhysInner.ug_skew
 #print axioms CFT.PhysInner.ug_deriv
 #print axioms CFT.PhysInner.ug_deriv_neg
+#print axioms CFT.ShiftPot.alpha_iff
+#print axioms CFT.ShiftPot.us_weight
+#print axioms CFT.ShiftPot.us_limit
 #print axioms CFT.ShiftRep.ctn
 #print axioms CFT.ShiftRep.sh_X
 #print axioms CFT.ShiftRep.ind_eq

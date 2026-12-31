@@ -930,6 +930,7 @@ import CFT.Quantum.SemiclassicalLimit
 import CFT.Quantum.SemiclassicalMeasure
 import CFT.Quantum.SemiclassicalWigner
 import CFT.Quantum.SemigroupGenerator
+import CFT.Quantum.ShiftPotential
 import CFT.Quantum.ShiftRep
 import CFT.Quantum.Sl2Multiplicity
 import CFT.Quantum.SphericalJetRealization
