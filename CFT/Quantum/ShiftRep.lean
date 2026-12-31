@@ -116,6 +116,35 @@ theorem shE {f g : ℝ → ℂ} (hf : Continuous f) (hg : Continuous g) (κ : �
   congr 1
   ring
 
+theorem sh_int1 {k a : ℝ → ℂ} (hk : Continuous k) (ha : Continuous a) (b : ℝ → ℂ) (κ : ℂ) (y : ℝ) :
+    IntervalIntegrable (fun x => k x * (Sh κ y (a, b)).1 x) volume 0 1 := by
+  have h := ((hk.mul ha).intervalIntegrable (μ := volume) 0 1).sub (ind_int hk κ y)
+  have e : (fun x => k x * (Sh κ y (a, b)).1 x) = fun x => k x * a x - k x * indicator {x | x ≤ y} (fun _ => κ) x :=
+    funext fun x => mul_sub (k x) (a x) _
+  rw [e]
+  exact h
+
+theorem sh_int2 {k b : ℝ → ℂ} (hk : Continuous k) (hb : Continuous b) (a : ℝ → ℂ) (κ : ℂ) (y : ℝ) :
+    IntervalIntegrable (fun x => k x * (Sh κ y (a, b)).2 x) volume 0 1 := by
+  have h := ((hk.mul hb).intervalIntegrable (μ := volume) 0 1).add (ind_int hk κ y)
+  have e : (fun x => k x * (Sh κ y (a, b)).2 x) = fun x => k x * b x + k x * indicator {x | x ≤ y} (fun _ => κ) x :=
+    funext fun x => mul_add (k x) (b x) _
+  rw [e]
+  exact h
+
+theorem shE' {f g a b : ℝ → ℂ} (hf : Continuous f) (hg : Continuous g) (ha : Continuous a) (hb : Continuous b) (κ : ℂ) {y : ℝ}
+    (hy : y ∈ Icc (0 : ℝ) 1) : E f g (Sh κ y (a, b)) = Complex.exp (hh κ f g y) * E f g (a, b) := by
+  have i1 : IntervalIntegrable (fun x => f x * a x) volume 0 1 := (hf.mul ha).intervalIntegrable _ _
+  have i2 : IntervalIntegrable (fun x => g x * b x) volume 0 1 := (hg.mul hb).intervalIntegrable _ _
+  exact shE (φ := (a, b)) hf hg κ hy i1 i2
+
+theorem lin1' {k a : ℝ → ℂ} (hk : Continuous k) (ha : Continuous a) (b : ℝ → ℂ) (κ : ℂ) {y : ℝ} (hy : y ∈ Icc (0 : ℝ) 1) :
+    ∫ x in (0 : ℝ)..1, k x * (Sh κ y (a, b)).1 x = (∫ x in (0 : ℝ)..1, k x * a x) - κ * ∫ x in (0 : ℝ)..y, k x := by
+  have i1 : IntervalIntegrable (fun x => k x * a x) volume 0 1 := (hk.mul ha).intervalIntegrable _ _
+  exact lin1 (φ := (a, b)) hk κ hy i1
+
+theorem sh_X' (κ : ℂ) (y : ℝ) (a b : ℝ → ℂ) (z : ℝ) : (Sh κ y (a, b)).1 z + (Sh κ y (a, b)).2 z = a z + b z := sh_X κ y (a, b) z
+
 theorem hh_deriv {f g : ℝ → ℂ} (hf : Continuous f) (hg : Continuous g) (κ : ℂ) (y : ℝ) :
     HasDerivAt (hh κ f g) (κ * (g y - f y)) y := by
   have a := intervalIntegral.integral_hasDerivAt_right (hg.intervalIntegrable 0 y) hg.stronglyMeasurable.stronglyMeasurableAtFilter hg.continuousAt
@@ -145,8 +174,8 @@ theorem par {w X d : ℝ → ℂ} (hw : Continuous w) (hX : Continuous X) (hd : 
   have cF : ∀ e ∈ Metric.ball (0 : ℝ) r, ContinuousOn (fun y => w y * V (X y + (e : ℂ) * d y)) (Icc 0 1) := fun e he =>
     hw.continuousOn.mul (cV.comp (by fun_prop) fun y hy => mem e he y hy)
   have uI : Ι (0 : ℝ) 1 = Ioc 0 1 := uIoc_of_le zero_le_one
-  have key := (intervalIntegral.hasDerivAt_integral_of_dominated_loc_of_deriv_le (μ := volume) (a := (0 : ℝ)) (b := 1) (x₀ := (0 : ℝ)) (bound := fun _ => C)
-    (F := fun e y => w y * V (X y + (e : ℂ) * d y)) (F' := fun e y => w y * (V1 (X y + (e : ℂ) * d y) * d y)) (ε := r / 2) (by linarith)
+  have key := (intervalIntegral.hasDerivAt_integral_of_dominated_loc_of_deriv_le (𝕜 := ℝ) (μ := volume) (a := (0 : ℝ)) (b := 1) (x₀ := (0 : ℝ)) (bound := fun _ => C)
+    (F := fun (e y : ℝ) => w y * V (X y + (e : ℂ) * d y)) (F' := fun (e y : ℝ) => w y * (V1 (X y + (e : ℂ) * d y) * d y)) (ε := r / 2) (by linarith)
     ?_ ?_ ?_ ?_ intervalIntegrable_const ?_).2
   · have e0 : (∫ y in (0 : ℝ)..1, w y * (V1 (X y + ((0 : ℝ) : ℂ) * d y) * d y)) = ∫ y in (0 : ℝ)..1, w y * (V1 (X y) * d y) :=
       intervalIntegral.integral_congr fun y _ => by
@@ -205,6 +234,33 @@ theorem E_line {f g a b d : ℝ → ℂ} (hf : Continuous f) (ha : Continuous a)
   unfold E
   simp [mul_comm]
 
+theorem E_swap (f g : ℝ → ℂ) : (fun ψ : Cf => E f g ψ.swap) = E g f := by
+  funext ψ
+  show Complex.exp ((∫ x in (0 : ℝ)..1, f x * ψ.2 x) + ∫ x in (0 : ℝ)..1, g x * ψ.1 x) = _
+  unfold E
+  rw [add_comm]
+
+theorem hh_swap (κ : ℂ) (f g : ℝ → ℂ) (y : ℝ) : hh (-κ) g f y = hh κ f g y := by
+  unfold hh
+  ring
+
+theorem hh_cont {f g : ℝ → ℂ} (hf : Continuous f) (hg : Continuous g) (κ : ℂ) : Continuous fun y => Complex.exp (hh κ f g y) :=
+  Complex.continuous_exp.comp (ctn (hh_deriv hf hg κ))
+
+theorem Sh_swap (κ : ℂ) (y : ℝ) (φ : Cf) : (Sh (-κ) y φ.swap).swap = Sh κ y φ := by
+  unfold Sh
+  refine Prod.ext (funext fun x => ?_) (funext fun x => ?_)
+  · show φ.1 x + indicator {x | x ≤ y} (fun _ => -κ) x = φ.1 x - indicator {x | x ≤ y} (fun _ => κ) x
+    by_cases hx : x ∈ {x | x ≤ y}
+    · rw [indicator_of_mem hx, indicator_of_mem hx]; ring
+    · rw [indicator_of_not_mem hx, indicator_of_not_mem hx]; ring
+  · show φ.2 x - indicator {x | x ≤ y} (fun _ => -κ) x = φ.2 x + indicator {x | x ≤ y} (fun _ => κ) x
+    by_cases hx : x ∈ {x | x ≤ y}
+    · rw [indicator_of_mem hx, indicator_of_mem hx]; ring
+    · rw [indicator_of_not_mem hx, indicator_of_not_mem hx]; ring
+
+attribute [local irreducible] E Sh hh
+
 section main
 
 variable {f f1 f2 g g1 g2 ξ ξ1 ξ2 ξ3 η η1 η2 η3 a a1 a2 b b1 b2 : ℝ → ℂ}
@@ -248,9 +304,6 @@ theorem tE (hf : Sm f f1 f2) (hξ : Tst ξ ξ1 ξ2 ξ3) (ha : Sm a a1 a2) (s : �
   rw [q, p, r]
   ring
 
-theorem hh_cont (hf : Continuous f) (hg : Continuous g) (κ : ℂ) : Continuous fun y => Complex.exp (hh κ f g y) :=
-  Complex.continuous_exp.comp (ctn (hh_deriv hf hg κ))
-
 /-- U E の値 -/
 theorem uE (hf : Continuous f) (hg : Continuous g) (ha : Continuous a) (hb : Continuous b) (κ : ℂ) (V : ℂ → ℂ) (η : ℝ → ℂ) :
     U κ V η (E f g) (a, b) = (∫ y in (0 : ℝ)..1, η y * Complex.exp (hh κ f g y) * V (a y + b y)) * E f g (a, b) := by
@@ -259,7 +312,7 @@ theorem uE (hf : Continuous f) (hg : Continuous g) (ha : Continuous a) (hb : Con
   refine intervalIntegral.integral_congr fun y hy => ?_
   rw [uIcc_of_le zero_le_one] at hy
   beta_reduce
-  rw [shE hf hg κ hy ((hf.mul ha).intervalIntegrable _ _) ((hg.mul hb).intervalIntegrable _ _)]
+  rw [shE' hf hg ha hb κ hy]
   ring
 
 /-- [T₊[ξ], U[η]]E -/
@@ -298,8 +351,7 @@ theorem comm_plus (hf : Sm f f1 f2) (hg : Continuous g) (hξ : Tst ξ ξ1 ξ2 ξ
     rw [uIcc_of_le zero_le_one] at hy
     beta_reduce
     unfold TE
-    rw [shE cf hg κ hy ((cf.mul ca).intervalIntegrable _ _) ((hg.mul hb).intervalIntegrable _ _),
-      lin1 (k_cont hf hξ s) κ hy (((k_cont hf hξ s).mul ca).intervalIntegrable _ _), k_prim hf hξ s y]
+    rw [shE' cf hg ca hb κ hy, lin1' (k_cont hf hξ s) ca b κ hy, k_prim hf hξ s y]
     ring
   have t := tE (g := g) (b := b) hf hξ ha s
   unfold Tp TE at t
@@ -331,30 +383,8 @@ theorem U_swap (κ : ℂ) (V : ℂ → ℂ) (η : ℝ → ℂ) (G : Cf → ℂ) 
   unfold U
   refine intervalIntegral.integral_congr fun y _ => ?_
   beta_reduce
-  have h : (Sh (-κ) y φ.swap).swap = Sh κ y φ := by
-    unfold Sh
-    refine Prod.ext (funext fun x => ?_) (funext fun x => ?_)
-    · show φ.1 x + indicator {x | x ≤ y} (fun _ => -κ) x = φ.1 x - indicator {x | x ≤ y} (fun _ => κ) x
-      by_cases hx : x ∈ {x | x ≤ y}
-      · rw [indicator_of_mem hx, indicator_of_mem hx]; ring
-      · rw [indicator_of_not_mem hx, indicator_of_not_mem hx]; ring
-    · show φ.2 x - indicator {x | x ≤ y} (fun _ => -κ) x = φ.2 x + indicator {x | x ≤ y} (fun _ => κ) x
-      by_cases hx : x ∈ {x | x ≤ y}
-      · rw [indicator_of_mem hx, indicator_of_mem hx]; ring
-      · rw [indicator_of_not_mem hx, indicator_of_not_mem hx]; ring
-  rw [h]
-  show _ = η y * V (φ.2 y + φ.1 y) * _
-  rw [add_comm (φ.2 y)]
-
-theorem E_swap (f g : ℝ → ℂ) : (fun ψ : Cf => E f g ψ.swap) = E g f := by
-  funext ψ
-  show Complex.exp ((∫ x in (0 : ℝ)..1, f x * ψ.2 x) + ∫ x in (0 : ℝ)..1, g x * ψ.1 x) = _
-  unfold E
-  rw [add_comm]
-
-theorem hh_swap (κ : ℂ) (f g : ℝ → ℂ) (y : ℝ) : hh (-κ) g f y = hh κ f g y := by
-  unfold hh
-  ring
+  show _ = η y * V (φ.2 y + φ.1 y) * G (Sh (-κ) y φ.swap).swap
+  rw [Sh_swap, add_comm (φ.2 y)]
 
 /-- T₋E の、部分積分した形（定義） -/
 noncomputable def TEm (s : ℂ) (f g g1 ξ ξ1 ξ2 : ℝ → ℂ) (φ : Cf) : ℂ := TE s g g1 f ξ ξ1 ξ2 φ.swap
@@ -574,21 +604,13 @@ theorem uu (hf : Continuous f) (hg : Continuous g) (ha : Continuous a) (hb : Con
     refine intervalIntegral.integral_congr fun y hy => ?_
     rw [uIcc_of_le zero_le_one] at hy
     beta_reduce
-    have i1 : IntervalIntegrable (fun x => f x * (Sh κ y (a, b)).1 x) volume 0 1 := by
-      have := ((hf.mul ha).intervalIntegrable (μ := volume) 0 1).sub (ind_int hf κ y)
-      refine this.congr (Eventually.of_forall fun x _ => ?_) |> fun h => h
-      exact (mul_sub _ _ _).symm
-    have i2 : IntervalIntegrable (fun x => g x * (Sh κ y (a, b)).2 x) volume 0 1 := by
-      have := ((hg.mul hb).intervalIntegrable (μ := volume) 0 1).add (ind_int hg κ y)
-      refine this.congr (Eventually.of_forall fun x _ => ?_) |> fun h => h
-      exact (mul_add _ _ _).symm
     have e : (∫ z in (0 : ℝ)..1, q z * V ((Sh κ y (a, b)).1 z + (Sh κ y (a, b)).2 z) * E f g (Sh κ z (Sh κ y (a, b))))
         = (∫ z in (0 : ℝ)..1, q z * Complex.exp (hh κ f g z) * V (a z + b z)) * (Complex.exp (hh κ f g y) * E f g (a, b)) := by
       rw [← intervalIntegral.integral_mul_const]
       refine intervalIntegral.integral_congr fun z hz => ?_
       rw [uIcc_of_le zero_le_one] at hz
       beta_reduce
-      rw [sh_X, shE hf hg κ hz i1 i2, shE hf hg κ hy ((hf.mul ha).intervalIntegrable _ _) ((hg.mul hb).intervalIntegrable _ _)]
+      rw [sh_X', shE hf hg κ hz (sh_int1 hf ha b κ y) (sh_int2 hg hb a κ y), shE' hf hg ha hb κ hy]
       ring
     rw [e]
     ring
