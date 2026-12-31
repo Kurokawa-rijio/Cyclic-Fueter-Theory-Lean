@@ -570,7 +570,7 @@ theorem rel_L (γ : ℂ) (y : ℝ) (m : ℤ) :
       rw [smul_add, smul_smul, mul_comm, e5, one_smul]
     rw [← e4] at e6
     unfold Q
-    rw [mul_smul_comm, sub_mul, sub_mul, smul_mul_assoc, mul_sub, mul_sub, e1, e2, e3]
+    rw [mul_smul_comm, smul_mul_assoc, sub_mul, sub_mul, mul_sub, mul_sub, e1, e2, e3]
     have e7 : D.a' (-m) = ex (-m) y • (Hf D.ha' 1 (-y) - F') - ex (-m) y • Hf D.ha' (-m + 1) (-y) := by rw [e6]; abel
     rw [e7]
     module
