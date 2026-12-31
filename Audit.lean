@@ -335,6 +335,7 @@ import CFT.Junction.RealFunctionClosings
 import CFT.Junction.RealFunctionJunction
 import CFT.Junction.RootJunctionJump
 import CFT.Junction.SmallSecondOrder
+import CFT.Junction.SmoothDumbbell
 import CFT.Junction.SmoothJunctionGlue
 import CFT.Junction.SmoothJunctionLimit
 import CFT.Junction.SmoothJunctionLinear
@@ -6783,6 +6784,13 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SmoothJunction.I2_sub
 #print axioms CFT.SmoothJunction.cur_continuous
 #print axioms CFT.SmoothJunction.exists_small
+#print axioms CFT.SmoothJunction.r0c_near
+#print axioms CFT.SmoothJunction.w0c_near
+#print axioms CFT.SmoothJunction.profile_close
+#print axioms CFT.SmoothJunction.rD_right
+#print axioms CFT.SmoothJunction.WD_right
+#print axioms CFT.SmoothJunction.D_symm
+#print axioms CFT.SmoothJunction.exists_smooth_dumbbell
 #print axioms CFT.SmoothJunction.st'_zero
 #print axioms CFT.SmoothJunction.ch'_start
 #print axioms CFT.SmoothJunction.ch'_end

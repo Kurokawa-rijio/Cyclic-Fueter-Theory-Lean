@@ -57,11 +57,11 @@ theorem chart {lam : ℝ → ℝ} (hc : Continuous lam) {κ : ℝ} (κ0 : 0 < κ
 
 /-- 目盛りつきの拘束 Constr は、長さによる微分で書いた一般の拘束 e2HamC(K = 2)と同じ -/
 theorem ham_of_constr {L r W : ℝ → ℝ} {s : ℝ} (h : Constr 1 L r W s) (r0 : 0 < r s) :
-    CFT.Junction.e2HamC 2 (r s) (dl L r s) (dl L (dl L r) s) (W s) (dl L W s) := by
+    CFT.E2.e2HamC 2 (r s) (dl L r s) (dl L (dl L r) s) (W s) (dl L W s) := by
   have h' : r s * dl L (dl L r) s + ((dl L r s) ^ 2 - 1) / 2 + 1 ^ 2 * (dl L W s) ^ 2
       + 1 ^ 2 * (1 - W s ^ 2) ^ 2 / (2 * r s ^ 2) = 0 := h
   have r1 := r0.ne'
-  unfold CFT.Junction.e2HamC
+  unfold CFT.E2.e2HamC
   have e : r s * dl L (dl L r) s = -(((dl L r s) ^ 2 - 1) / 2 + (dl L W s) ^ 2 + (1 - W s ^ 2) ^ 2 / (2 * r s ^ 2)) := by
     linear_combination h'
   rw [show 1 - dl L r s ^ 2 - 2 * r s * dl L (dl L r) s = 1 - dl L r s ^ 2 - 2 * (r s * dl L (dl L r) s) by ring, e]
@@ -70,9 +70,9 @@ theorem ham_of_constr {L r W : ℝ → ℝ} {s : ℝ} (h : Constr 1 L r W s) (r0
 
 /-- 帽子は拘束をみたす -/
 theorem ham_cap {x : ℝ} (h : 0 < Real.cos x) :
-    CFT.Junction.e2HamC 2 (Real.cos x) (-Real.sin x) (-Real.cos x) (-Real.sin x) (-Real.cos x) := by
+    CFT.E2.e2HamC 2 (Real.cos x) (-Real.sin x) (-Real.cos x) (-Real.sin x) (-Real.cos x) := by
   have h1 := h.ne'
-  unfold CFT.Junction.e2HamC
+  unfold CFT.E2.e2HamC
   have s : Real.sin x ^ 2 = 1 - Real.cos x ^ 2 := by linarith [Real.sin_sq_add_cos_sq x]
   rw [neg_sq, neg_sq, s]
   field_simp
@@ -92,7 +92,7 @@ def IsProfile (C e : ℝ) (R W : ℝ → ℝ) (c l0 : ℝ) : Prop :=
     (∀ l ∈ Icc 0 l0, |R l - 1| ≤ C * e ^ 2 ∧ |W l| ≤ C * e ∧ |deriv R l| ≤ C * e ∧ |deriv W l| ≤ C ∧
       |deriv (deriv R) l| ≤ C) ∧
     ∀ l < c + Real.pi / 2, 0 < R l ∧
-      CFT.Junction.e2HamC 2 (R l) (deriv R l) (deriv (deriv R) l) (W l) (deriv W l)
+      CFT.E2.e2HamC 2 (R l) (deriv R l) (deriv (deriv R) l) (W l) (deriv W l)
 
 /-- 首から極までの、滑らかで拘束をみたす断面の族 -/
 theorem exists_profile : ∃ C e1 : ℝ, 0 ≤ C ∧ 0 < e1 ∧ ∀ e, 0 < e → e < e1 → ∃ (R W : ℝ → ℝ) (c l0 : ℝ),
@@ -126,7 +126,7 @@ theorem exists_profile : ∃ C e1 : ℝ, 0 ≤ C ∧ 0 < e1 ∧ ∀ e, 0 < e →
     intervalIntegral.integral_hasDerivAt_right (lamc.intervalIntegrable _ _) (lamc.stronglyMeasurableAtFilter _ _) lamc.continuousAt
   have f0 : f 0 = 0 := intervalIntegral.integral_same
   have φf : ∀ s, φ (f s) = s := φ1
-  have φ0 : φ 0 = 0 := by rw [← f0]; exact φf 0
+  have φ0 : φ 0 = 0 := by have h := φf 0; rwa [f0] at h
   let l0 := f (1 + m)
   let l1 := f b
   have φl0 : φ l0 = 1 + m := φf _
@@ -181,7 +181,8 @@ theorem exists_profile : ∃ C e1 : ℝ, 0 ≤ C ∧ 0 < e1 ∧ ∀ e, 0 < e →
     | zero => exact contDiffOn_zero.mpr fun l _ => (φd l).continuousAt.continuousWithinAt
     | succ n ih =>
       refine cdo_succ isOpen_Iio (f' := fun l => (L (φ l))⁻¹) (fun l hl => ?_) ?_
-      · rw [← lame _ (φb l hl).le]; exact φd l
+      · show HasDerivAt φ (L (φ l))⁻¹ l
+        rw [← lame _ (φb l hl).le]; exact φd l
       · exact ((contDiffOn_infty.mp Ls n).comp ih maps).inv fun l hl => (Hc _ (maps hl)).1.ne'
   have cov : ∀ l ∈ (univ : Set ℝ), l ∈ Iio l1 ∨ l ∈ Ioi l0 := fun l _ => by
     rcases lt_or_le l l1 with h | h
@@ -200,7 +201,8 @@ theorem exists_profile : ∃ C e1 : ℝ, 0 ≤ C ∧ 0 < e1 ∧ ∀ e, 0 < e →
     have ev : v =ᶠ[𝓝 l] fun l => u (φ l) := (gt_mem_nhds hl).mono hv
     have du : HasDerivAt u (deriv u (φ l)) (φ l) :=
       ((hu.differentiableOn (by simp)).differentiableAt (isOpen_Iio.mem_nhds (maps hl))).hasDerivAt
-    rw [ev.deriv_eq, (du.comp l (φd l)).deriv, lame _ (φb l hl).le]
+    have dc : HasDerivAt (fun l => u (φ l)) (deriv u (φ l) * (lam (φ l))⁻¹) l := du.comp l (φd l)
+    rw [ev.deriv_eq, dc.deriv, lame _ (φb l hl).le]
     rfl
   have dls : ContDiffOn ℝ (⊤ : ℕ∞) (dl L r) (Iio (m + 3 / 2)) :=
     ((contDiffOn_infty_iff_deriv_of_isOpen isOpen_Iio).mp rs).2.div Ls fun s hs => (Hc s hs).1.ne'
