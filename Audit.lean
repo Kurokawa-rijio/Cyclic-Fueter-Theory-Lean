@@ -933,6 +933,7 @@ import CFT.Quantum.SemiclassicalLimit
 import CFT.Quantum.SemiclassicalMeasure
 import CFT.Quantum.SemiclassicalWigner
 import CFT.Quantum.SemigroupGenerator
+import CFT.Quantum.ShiftRep
 import CFT.Quantum.Sl2Multiplicity
 import CFT.Quantum.SphericalJetRealization
 import CFT.Quantum.SphericalReductionAngleDensity
@@ -15531,6 +15532,37 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PhysInner.ug_skew
 #print axioms CFT.PhysInner.ug_deriv
 #print axioms CFT.PhysInner.ug_deriv_neg
+#print axioms CFT.ShiftRep.ctn
+#print axioms CFT.ShiftRep.sh_X
+#print axioms CFT.ShiftRep.ind_eq
+#print axioms CFT.ShiftRep.ind_int
+#print axioms CFT.ShiftRep.ind_val
+#print axioms CFT.ShiftRep.lin1
+#print axioms CFT.ShiftRep.lin2
+#print axioms CFT.ShiftRep.shE
+#print axioms CFT.ShiftRep.hh_deriv
+#print axioms CFT.ShiftRep.par
+#print axioms CFT.ShiftRep.parts
+#print axioms CFT.ShiftRep.lin_line
+#print axioms CFT.ShiftRep.aff_deriv
+#print axioms CFT.ShiftRep.E_line
+#print axioms CFT.ShiftRep.k_cont
+#print axioms CFT.ShiftRep.k_prim
+#print axioms CFT.ShiftRep.tE
+#print axioms CFT.ShiftRep.hh_cont
+#print axioms CFT.ShiftRep.uE
+#print axioms CFT.ShiftRep.comm_plus
+#print axioms CFT.ShiftRep.U_swap
+#print axioms CFT.ShiftRep.E_swap
+#print axioms CFT.ShiftRep.hh_swap
+#print axioms CFT.ShiftRep.tEm
+#print axioms CFT.ShiftRep.comm_minus
+#print axioms CFT.ShiftRep.pp
+#print axioms CFT.ShiftRep.mm
+#print axioms CFT.ShiftRep.pm
+#print axioms CFT.ShiftRep.tt
+#print axioms CFT.ShiftRep.uu
+#print axioms CFT.ShiftRep.tpm
 #print axioms CFT.Sl2Mult.nilpotent_of_comm
 #print axioms CFT.Sl2Mult.Triple.ladder
 #print axioms CFT.Sl2Mult.Triple.weight_of_ker
