@@ -442,6 +442,7 @@ import CFT.Quantum.ConstraintAssembly
 import CFT.Quantum.ConstraintJets
 import CFT.Quantum.ConstraintUniqueness
 import CFT.Quantum.ContourComponent
+import CFT.Quantum.CornerNinth
 import CFT.Quantum.CoupledTensorModes
 import CFT.Quantum.CylinderDiracReduction
 import CFT.Quantum.CylinderNoStatic

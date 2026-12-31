@@ -445,6 +445,7 @@ import CFT.Quantum.ConstraintAssembly
 import CFT.Quantum.ConstraintJets
 import CFT.Quantum.ConstraintUniqueness
 import CFT.Quantum.ContourComponent
+import CFT.Quantum.CornerNinth
 import CFT.Quantum.CoupledTensorModes
 import CFT.Quantum.CylinderDiracReduction
 import CFT.Quantum.CylinderNoStatic
@@ -8366,6 +8367,20 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ContC.wt_value_c
 #print axioms CFT.ContC.component_wt
 #print axioms CFT.ContC.component_closes
+#print axioms CFT.CornerNinth.wedge_free
+#print axioms CFT.CornerNinth.wedge_two
+#print axioms CFT.CornerNinth.det_M0
+#print axioms CFT.CornerNinth.det_sum
+#print axioms CFT.CornerNinth.overlap_sinh
+#print axioms CFT.CornerNinth.three_sinh
+#print axioms CFT.CornerNinth.overlap_factor
+#print axioms CFT.CornerNinth.sinh_cube_roots
+#print axioms CFT.CornerNinth.three_factor
+#print axioms CFT.CornerNinth.int_base
+#print axioms CFT.CornerNinth.int_scaled
+#print axioms CFT.CornerNinth.integrable_scaled
+#print axioms CFT.CornerNinth.corner_integral
+#print axioms CFT.CornerNinth.one_ninth
 #print axioms CFT.Coupled.J1_fl
 #print axioms CFT.Coupled.J1_fsq
 #print axioms CFT.Coupled.J1_tm
