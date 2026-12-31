@@ -9,7 +9,8 @@
   2. `prolong_full`：1 段目の式（Γ の式、e_m v = X_m v、B = 0）の 1 階微分すべてと e_k(e_m B) が φ で 0（`AllDeriv`）
         ⇔ φ(e_k Γ_ijl) = `DGm`（Γ の 1 階微分の値）、`SecondStage`、φ(e_k B) = `Lw` k = 0。
      `DGm` は (x, f) だけの式なので、Γ の式の微分は e_k Γ の値を決めるだけで、E = e_k f と s は現れない。`Lw` も (x, f) だけの式。
-  断り：e_k Γ の値どうしの関係（曲率の対称性）が (x, f) に条件を課すかどうかは、ここでは扱わない。
+  3. `RicP_off`・`Ric_pt`：e_k Γ の値どうしは枠のヤコビ律で結ばれ、3 次元では Ricci テンソルの対称性と同じことになる（この言いかえは説明）。
+     その値から作った Ricci テンソル `RicP` の非対角成分は (x, f) の恒等式として 0 なので、ここからも新しい条件は出ない。
 -/
 import CFT.Cartan.SecondStageExhaust
 import CFT.Cartan.SecondStageChainRule
@@ -157,6 +158,105 @@ theorem prolong_full (h : FirstAt F lam φ) : AllDeriv F lam φ ↔
   refine and_congr ?_ (and_congr (prolong_iff u01 u02 u12 h) (forall_congr' fun k => by rw [prolong_B h]))
   refine forall_congr' fun k => forall_congr' fun i => forall_congr' fun j => forall_congr' fun l => ?_
   rw [map_sub, map_sub, Gm_deriv_pt h, sub_eq_zero]
+
+end
+
+/-! ### Γ の式の微分からは、新しい条件が出ない -/
+
+/-- `Gm` と `DGm`（Γ とその 1 階微分の値）から作った Ricci テンソル（定義）。(x, f) だけの式 -/
+def RicP (P : Pt R) (j m : Fin 3) : R :=
+  ∑ n, (DGm P (X P n) n j m - DGm P (X P m) n j n
+    + ∑ x, (Gm P x j m * Gm P n x n - Gm P x j n * Gm P n x m)
+    - ∑ x, (Gm P x m n - Gm P x n m) * Gm P n j x)
+
+/-- 補題（中）：`Gm` は環準同型と可換 -/
+theorem Gm_map (φ : R →+* K) (P : Pt R) (i j l : Fin 3) : φ (Gm P i j l) = Gm (mapPt φ P) i j l := by
+  fin_cases i <;> fin_cases j <;> fin_cases l <;> simp only [Gm, mapPt, map_neg, map_mul, map_pow, map_zero]
+
+/-- 種類：定理（中）。点 φ で Γ とその 1 階微分の値が `Gm`・`DGm` なら、枠の Ricci テンソルの値は `RicP` -/
+theorem Ric_pt (h : FirstAt F lam φ)
+    (g : ∀ k i j l, φ (F.e k (F.Γ i j l)) = DGm (mapPt φ (ptF F lam)) (X (mapPt φ (ptF F lam)) k) i j l) (j m : Fin 3) :
+    φ (F.Ric j m) = RicP (mapPt φ (ptF F lam)) j m := by
+  simp only [Frame.Ric, Frame.Riem, Frame.br, RicP, map_sum, map_add, map_sub, map_mul, h.1, Gm_map, g]
+
+section
+
+variable (P : Pt K) (hp : P.p = P.q - P.r) (h1 : P.p * P.ip = 1) (h2 : P.q * P.iq = 1) (h3 : P.r * P.ir = 1)
+
+theorem uP {P : Pt K} (h1 : P.p * P.ip = 1) (h2 : P.q * P.iq = 1) (h3 : P.r * P.ir = 1) : 2*P.p^2*P.q*P.r^2 ≠ 0 :=
+  mul_ne_zero (mul_ne_zero (mul_ne_zero two_ne_zero (pow_ne_zero 2 (left_ne_zero_of_mul_eq_one h1))) (left_ne_zero_of_mul_eq_one h2)) (pow_ne_zero 2 (left_ne_zero_of_mul_eq_one h3))
+
+/-- λ の微分と e₂ の式（定義の展開） -/
+theorem Xl (P : Pt K) : (X P 0 0 = -(P.al*P.p*P.q*P.r) ∧ X P 0 1 = P.al*P.p*P.q^2 ∧ X P 0 2 = -(P.al*P.p^2*P.q)) ∧
+    (X P 1 0 = -(P.be*P.p*P.r^2) ∧ X P 1 1 = P.be*P.p*P.q*P.r ∧ X P 1 2 = -(P.be*P.p^2*P.r)) ∧
+    (X P 2 0 = P.ga*P.q*P.r^2 ∧ X P 2 1 = -(P.ga*P.q^2*P.r) ∧ X P 2 2 = P.ga*P.p*P.q*P.r) ∧
+    (X P 2 3 = P.f0 ∧ X P 2 4 = P.f1 ∧ X P 2 5 = P.f2 ∧ X P 2 6 = P.f3) :=
+  ⟨⟨rfl, rfl, rfl⟩, ⟨rfl, rfl, rfl⟩, ⟨rfl, rfl, rfl⟩, rfl, rfl, rfl, rfl⟩
+
+include hp h1 h2 h3
+
+theorem RicP_01 : RicP P 0 1 = 0 := by
+  obtain ⟨⟨a0, b0, c0⟩, ⟨a1, b1, c1⟩, ⟨a2, b2, c2⟩, s0, s1, s2, s3⟩ := Xl P
+  have y13 := nX13 P h1
+  refine (mul_eq_zero.1 (?_ : 2*P.p^2*P.q*P.r^2 * RicP P 0 1 = 0)).resolve_left (uP h1 h2 h3)
+  simp only [RicP, Fin.sum_univ_three, Gm, DGm, a0, b0, c0, a1, b1, c1, a2, b2, c2, s0, s1, s2, s3]
+  simp only [hp] at y13 ⊢
+  linear_combination (2*P.q*P.r^2*(P.q - P.r)^2) * y13
+
+theorem RicP_02 : RicP P 0 2 = 0 := by
+  obtain ⟨⟨a0, b0, c0⟩, ⟨a1, b1, c1⟩, ⟨a2, b2, c2⟩, s0, s1, s2, s3⟩ := Xl P
+  have y16 := nX16 P h2 h3
+  refine (mul_eq_zero.1 (?_ : 2*P.p^2*P.q*P.r^2 * RicP P 0 2 = 0)).resolve_left (uP h1 h2 h3)
+  simp only [RicP, Fin.sum_univ_three, Gm, DGm, a0, b0, c0, a1, b1, c1, a2, b2, c2, s0, s1, s2, s3]
+  simp only [hp] at y16 ⊢
+  linear_combination (-2*P.q*P.r^2*(P.q - P.r)^2) * y16
+
+theorem RicP_10 : RicP P 1 0 = 0 := by
+  obtain ⟨⟨a0, b0, c0⟩, ⟨a1, b1, c1⟩, ⟨a2, b2, c2⟩, s0, s1, s2, s3⟩ := Xl P
+  have y04 := nX04 P h1
+  refine (mul_eq_zero.1 (?_ : 2*P.p^2*P.q*P.r^2 * RicP P 1 0 = 0)).resolve_left (uP h1 h2 h3)
+  simp only [RicP, Fin.sum_univ_three, Gm, DGm, a0, b0, c0, a1, b1, c1, a2, b2, c2, s0, s1, s2, s3]
+  simp only [hp] at y04 ⊢
+  linear_combination (2*P.q*P.r^2*(P.q - P.r)^2) * y04
+
+theorem RicP_12 : RicP P 1 2 = 0 := by
+  obtain ⟨⟨a0, b0, c0⟩, ⟨a1, b1, c1⟩, ⟨a2, b2, c2⟩, s0, s1, s2, s3⟩ := Xl P
+  have y06 := nX06 P h2 h3
+  refine (mul_eq_zero.1 (?_ : 2*P.p^2*P.q*P.r^2 * RicP P 1 2 = 0)).resolve_left (uP h1 h2 h3)
+  simp only [RicP, Fin.sum_univ_three, Gm, DGm, a0, b0, c0, a1, b1, c1, a2, b2, c2, s0, s1, s2, s3]
+  simp only [hp] at y06 ⊢
+  linear_combination (2*P.q*P.r^2*(P.q - P.r)^2) * y06
+
+theorem RicP_20 : RicP P 2 0 = 0 := by
+  obtain ⟨⟨a0, b0, c0⟩, ⟨a1, b1, c1⟩, ⟨a2, b2, c2⟩, s0, s1, s2, s3⟩ := Xl P
+  have y05 := nX05 P h3
+  have y16 := nX16 P h2 h3
+  refine (mul_eq_zero.1 (?_ : 2*P.p^2*P.q*P.r^2 * RicP P 2 0 = 0)).resolve_left (uP h1 h2 h3)
+  simp only [RicP, Fin.sum_univ_three, Gm, DGm, a0, b0, c0, a1, b1, c1, a2, b2, c2, s0, s1, s2, s3]
+  simp only [hp] at y05 y16 ⊢
+  linear_combination (-2*P.q^3*P.r*(P.q - P.r)^2) * y05 + (2*P.q*P.r*(P.q - P.r)^3) * y16
+
+theorem RicP_21 : RicP P 2 1 = 0 := by
+  obtain ⟨⟨a0, b0, c0⟩, ⟨a1, b1, c1⟩, ⟨a2, b2, c2⟩, s0, s1, s2, s3⟩ := Xl P
+  have y06 := nX06 P h2 h3
+  have y15 := nX15 P h2
+  refine (mul_eq_zero.1 (?_ : 2*P.p^2*P.q*P.r^2 * RicP P 2 1 = 0)).resolve_left (uP h1 h2 h3)
+  simp only [RicP, Fin.sum_univ_three, Gm, DGm, a0, b0, c0, a1, b1, c1, a2, b2, c2, s0, s1, s2, s3]
+  simp only [hp] at y06 y15 ⊢
+  linear_combination (2*P.r^2*(P.q - P.r)^3) * y06 + (2*P.r^4*(P.q - P.r)^2) * y15
+
+/-- 種類：定理（重）。`RicP` の非対角成分は恒等的に 0（B = 0 は使わない）。だから Ricci テンソルの対称性は (x, f) に条件を課さない -/
+theorem RicP_off (j m : Fin 3) (h : j ≠ m) : RicP P j m = 0 := by
+  fin_cases j <;> fin_cases m
+  · exact absurd rfl h
+  · exact RicP_01 P hp h1 h2 h3
+  · exact RicP_02 P hp h1 h2 h3
+  · exact RicP_10 P hp h1 h2 h3
+  · exact absurd rfl h
+  · exact RicP_12 P hp h1 h2 h3
+  · exact RicP_20 P hp h1 h2 h3
+  · exact RicP_21 P hp h1 h2 h3
+  · exact absurd rfl h
 
 end
 

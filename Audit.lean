@@ -2101,6 +2101,17 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Cartan.Jet.BB_deriv2
 #print axioms CFT.Cartan.Jet.prolong_iff
 #print axioms CFT.Cartan.Jet.prolong_full
+#print axioms CFT.Cartan.Jet.Gm_map
+#print axioms CFT.Cartan.Jet.Ric_pt
+#print axioms CFT.Cartan.Jet.uP
+#print axioms CFT.Cartan.Jet.Xl
+#print axioms CFT.Cartan.Jet.RicP_01
+#print axioms CFT.Cartan.Jet.RicP_02
+#print axioms CFT.Cartan.Jet.RicP_10
+#print axioms CFT.Cartan.Jet.RicP_12
+#print axioms CFT.Cartan.Jet.RicP_20
+#print axioms CFT.Cartan.Jet.RicP_21
+#print axioms CFT.Cartan.Jet.RicP_off
 #print axioms CFT.Cartan.Jet.firstAt_frame
 #print axioms CFT.Cartan.Jet.allDeriv_frame
 #print axioms CFT.Cartan.Bj_star
@@ -21879,6 +21890,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonemptyII5.x0_second
 #print axioms CFT.NonemptyII5.exProlong
 #print axioms CFT.NonemptyII5.exProlongFull
+#print axioms CFT.NonemptyII5.exRicP
+#print axioms CFT.NonemptyII5.exRicPt
 #print axioms CFT.NonemptyIX14.pos
 #print axioms CFT.NonemptyIX14.dθ
 #print axioms CFT.NonemptyIX14.wθ

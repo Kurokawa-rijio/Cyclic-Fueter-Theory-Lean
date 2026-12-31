@@ -11,8 +11,11 @@
     * s ≤ 0 では厳密な首:Λ = e、r = 1、W = 0
     * 1 + m ≤ s では厳密な帽子:r = cos θ、W = −sin θ、dθ = Λ ds(0 < θ < π/2)
 
-  断り:示したのは s < m + 3/2 まで。帽子を極まで延ばして閉じること、幅 e → 0 の収束は別に示す。
-  時間対称な切り口の拘束だけで、時間発展は扱わない。
+  断り:
+    * この定理の主張の中で、e は首の上の目盛り(Λ = e)としてしか現れない。つなぎ目の長さが e とともに
+      小さくなることは主張に入っていない(作った解はそうなっているはずだが、評価は次の段で示す)
+    * 帽子の部分は、赤道のすぐ外の細い帯 1 + m ≤ s < m + 3/2 だけ。極まで延ばして閉じることは示していない
+    * 時間対称で電場なしなので、運動量拘束と Gauss の法則は両辺 0(定理には入れていない)。時間発展は扱わない
 -/
 import CFT.Junction.SmoothJunctionShoot
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
@@ -430,7 +433,7 @@ theorem cap {s : ℝ} (hs : s ∈ Ico (1 + m) (m + 3 / 2)) :
 
 end Glue
 
-/-- 厳密な首と厳密な帽子を C^∞ につなぎ、拘束を厳密にみたす初期データの族 -/
+/-- 厳密な首と厳密な帽子を C^∞ につなぎ、拘束を厳密にみたす初期データがある(つなぎ目の幅の評価は含まない) -/
 theorem exists_smooth_junction : ∃ m e1 : ℝ, 1 ≤ m ∧ 0 < e1 ∧ ∀ e, 0 < e → e < e1 → ∃ L r W θ : ℝ → ℝ,
     ContDiffOn ℝ (⊤ : ℕ∞) L (Iio (m + 3 / 2)) ∧ ContDiffOn ℝ (⊤ : ℕ∞) r (Iio (m + 3 / 2)) ∧
     ContDiffOn ℝ (⊤ : ℕ∞) W (Iio (m + 3 / 2)) ∧
