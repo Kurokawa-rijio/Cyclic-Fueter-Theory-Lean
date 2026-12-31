@@ -23,6 +23,7 @@ import CFT.Cartan.SecondStageConditions
 import CFT.Cartan.SecondStageDensity
 import CFT.Cartan.SecondStageEliminant
 import CFT.Cartan.SecondStageExactlyTwo
+import CFT.Cartan.SecondStageExceptional
 import CFT.Cartan.SecondStageExhaust
 import CFT.Cartan.SecondStageGeneric
 import CFT.Cartan.SecondStageHeadline
@@ -31,6 +32,7 @@ import CFT.Cartan.SecondStageJetFrame
 import CFT.Cartan.SecondStageJetTorsionA
 import CFT.Cartan.SecondStageJetTorsionB
 import CFT.Cartan.SecondStageJetTorsionC
+import CFT.Cartan.SecondStageProlong
 import CFT.Cartan.SecondStageRank12
 import CFT.Cartan.SecondStageRank12Near
 import CFT.Cartan.SecondStageRank12NearBridge
@@ -335,6 +337,7 @@ import CFT.Junction.RootJunctionJump
 import CFT.Junction.SmallSecondOrder
 import CFT.Junction.SmoothJunctionLimit
 import CFT.Junction.SmoothJunctionLinear
+import CFT.Junction.SmoothJunctionShoot
 import CFT.Junction.SmoothJunctionStart
 import CFT.Junction.SphericalJunction
 import CFT.Quantum.AdiabaticMode
@@ -1838,6 +1841,15 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Cartan.Jet.xstar_D
 #print axioms CFT.Cartan.Jet.cond_rank_eq_nonempty
 #print axioms CFT.Cartan.Jet.C12_li_nonempty
+#print axioms CFT.Cartan.Jet.xu_diff
+#print axioms CFT.Cartan.Jet.pt_xu
+#print axioms CFT.Cartan.Jet.xu_dist
+#print axioms CFT.Cartan.Jet.xu_B
+#print axioms CFT.Cartan.Jet.xu_L
+#print axioms CFT.Cartan.Jet.xu_T
+#print axioms CFT.Cartan.Jet.xu_R
+#print axioms CFT.Cartan.Jet.exceptional_point
+#print axioms CFT.Cartan.Jet.generic_not_all
 #print axioms CFT.Cartan.Jet.nX03
 #print axioms CFT.Cartan.Jet.nX04
 #print axioms CFT.Cartan.Jet.nX05
@@ -2075,6 +2087,13 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Cartan.Jet.Tl_121
 #print axioms CFT.Cartan.Jet.Tl_122
 #print axioms CFT.Cartan.Jet.L0_jet
+#print axioms CFT.Cartan.Jet.br_pt
+#print axioms CFT.Cartan.Jet.comm_pt
+#print axioms CFT.Cartan.Jet.X_deriv_pt
+#print axioms CFT.Cartan.Jet.prolong_B
+#print axioms CFT.Cartan.Jet.BB_deriv2
+#print axioms CFT.Cartan.Jet.prolong_iff
+#print axioms CFT.Cartan.Jet.firstAt_frame
 #print axioms CFT.Cartan.Bj_star
 #print axioms CFT.Cartan.rank12_star
 #print axioms CFT.Cartan.SecondStageRank12Near.rank12_near
@@ -6795,6 +6814,39 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SmoothJunction.linY_of_b_zero
 #print axioms CFT.SmoothJunction.linY_pos_of_b_zero
 #print axioms CFT.SmoothJunction.shoot
+#print axioms CFT.SmoothJunction.exists_isStart
+#print axioms CFT.SmoothJunction.cl_continuous
+#print axioms CFT.SmoothJunction.cl_pos
+#print axioms CFT.SmoothJunction.cl_eq
+#print axioms CFT.SmoothJunction.rE_pos
+#print axioms CFT.SmoothJunction.IsStart.gpos
+#print axioms CFT.SmoothJunction.IsStart.v_pos
+#print axioms CFT.SmoothJunction.IsStart.x_pos
+#print axioms CFT.SmoothJunction.IsStart.q_pos
+#print axioms CFT.SmoothJunction.IsStart.r_continuous
+#print axioms CFT.SmoothJunction.IsStart.q_continuous
+#print axioms CFT.SmoothJunction.IsStart.v0
+#print axioms CFT.SmoothJunction.IsStart.x0
+#print axioms CFT.SmoothJunction.IsStart.r0
+#print axioms CFT.SmoothJunction.IsStart.q0
+#print axioms CFT.SmoothJunction.IsStart.w0
+#print axioms CFT.SmoothJunction.IsStart.a0
+#print axioms CFT.SmoothJunction.IsStart.b0
+#print axioms CFT.SmoothJunction.IsStart.Zt0
+#print axioms CFT.SmoothJunction.IsStart.Z10
+#print axioms CFT.SmoothJunction.IsStart.ZZ_limit
+#print axioms CFT.SmoothJunction.IsStart.ZZ_zero_pos
+#print axioms CFT.SmoothJunction.IsStart.comp_cl
+#print axioms CFT.SmoothJunction.IsStart.w_continuous
+#print axioms CFT.SmoothJunction.IsStart.w'_continuous
+#print axioms CFT.SmoothJunction.IsStart.a_continuous
+#print axioms CFT.SmoothJunction.IsStart.b_continuous
+#print axioms CFT.SmoothJunction.IsStart.Z1_continuous
+#print axioms CFT.SmoothJunction.IsStart.Zt_continuous
+#print axioms CFT.SmoothJunction.IsStart.ZZ_continuous
+#print axioms CFT.SmoothJunction.IsStart.ZZ_hasDeriv
+#print axioms CFT.SmoothJunction.IsStart.ZZ_one
+#print axioms CFT.SmoothJunction.exists_shoot
 #print axioms CFT.SmoothJunction.st_nonneg
 #print axioms CFT.SmoothJunction.st_le
 #print axioms CFT.SmoothJunction.st_zero
@@ -21741,6 +21793,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonemptyII5.exExhaust
 #print axioms CFT.NonemptyII5.exSecond
 #print axioms CFT.NonemptyII5.x0_second
+#print axioms CFT.NonemptyII5.exProlong
 #print axioms CFT.NonemptyIX14.pos
 #print axioms CFT.NonemptyIX14.dθ
 #print axioms CFT.NonemptyIX14.wθ

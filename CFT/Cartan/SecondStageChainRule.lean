@@ -348,7 +348,7 @@ theorem cE_hk (v : Fin 7) : (Polynomial.derivative' : Derivation ℚ (Polynomial
   · exact Polynomial.derivative_zero
   · exact Polynomial.derivative_zero
 
-/-- 仮定をみたす例（B = 64t² + 3、D(B) = 128t で、両辺が 0 でない） -/
+/-- 仮定をみたす例（この B と D(B) が 0 でないことは `chain_example`） -/
 theorem chain_first_stage_nonempty : hyp% chain_first_stage := by
   have h1 : (cE 0 - cE 1) * 1 = 1 := by
     show ((2 : Polynomial ℚ) - 1) * 1 = 1
