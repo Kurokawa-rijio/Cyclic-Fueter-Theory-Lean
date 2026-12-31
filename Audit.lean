@@ -340,6 +340,7 @@ import CFT.Junction.SmoothJunctionLimit
 import CFT.Junction.SmoothJunctionLinear
 import CFT.Junction.SmoothJunctionShoot
 import CFT.Junction.SmoothJunctionStart
+import CFT.Junction.SmoothJunctionWidth
 import CFT.Junction.SphericalJunction
 import CFT.Quantum.AdiabaticMode
 import CFT.Quantum.AffineDilation
@@ -939,6 +940,7 @@ import CFT.Quantum.SemiclassicalMeasure
 import CFT.Quantum.SemiclassicalWigner
 import CFT.Quantum.SemigroupGenerator
 import CFT.Quantum.ShiftMatter
+import CFT.Quantum.ShiftMatterModel
 import CFT.Quantum.ShiftPotential
 import CFT.Quantum.ShiftRep
 import CFT.Quantum.Sl2Multiplicity
@@ -6943,6 +6945,14 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SmoothJunction.exists_start
 #print axioms CFT.SmoothJunction.start_smooth
 #print axioms CFT.SmoothJunction.start_constr
+#print axioms CFT.SmoothJunction.bound_alg
+#print axioms CFT.SmoothJunction.rll_bound
+#print axioms CFT.SmoothJunction.cap_rll
+#print axioms CFT.SmoothJunction.neck_rll
+#print axioms CFT.SmoothJunction.uniform
+#print axioms CFT.SmoothJunction.Glue.LG_bounds
+#print axioms CFT.SmoothJunction.Glue.W_hasDeriv
+#print axioms CFT.SmoothJunction.exists_thin_junction
 #print axioms CFT.Junction.classify_null
 #print axioms CFT.Junction.weak_second_derivative
 #print axioms CFT.Junction.shell_density
@@ -15666,6 +15676,19 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ShiftMatter.UE_swap
 #print axioms CFT.ShiftMatter.UE_sub
 #print axioms CFT.ShiftMatter.gp
+#print axioms CFT.ShiftMatter.gm
+#print axioms CFT.ShiftMatter.dens_int
+#print axioms CFT.ShiftMatter.gpp
+#print axioms CFT.ShiftMatter.S_deriv
+#print axioms CFT.ShiftMatter.gpm
+#print axioms CFT.ShiftMatter.central_cancels
+#print axioms CFT.ShiftMatter.om_open
+#print axioms CFT.ShiftMatter.two_slit
+#print axioms CFT.ShiftMatter.cu_diff
+#print axioms CFT.ShiftMatter.dir
+#print axioms CFT.ShiftMatter.cu_weight
+#print axioms CFT.ShiftMatter.cu_real
+#print axioms CFT.ShiftMatter.z_value
 #print axioms CFT.ShiftPot.alpha_iff
 #print axioms CFT.ShiftPot.us_weight
 #print axioms CFT.ShiftPot.us_limit

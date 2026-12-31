@@ -337,6 +337,7 @@ import CFT.Junction.SmoothJunctionLimit
 import CFT.Junction.SmoothJunctionLinear
 import CFT.Junction.SmoothJunctionShoot
 import CFT.Junction.SmoothJunctionStart
+import CFT.Junction.SmoothJunctionWidth
 import CFT.Junction.SphericalJunction
 import CFT.Quantum.AdiabaticMode
 import CFT.Quantum.AffineDilation
@@ -936,6 +937,7 @@ import CFT.Quantum.SemiclassicalMeasure
 import CFT.Quantum.SemiclassicalWigner
 import CFT.Quantum.SemigroupGenerator
 import CFT.Quantum.ShiftMatter
+import CFT.Quantum.ShiftMatterModel
 import CFT.Quantum.ShiftPotential
 import CFT.Quantum.ShiftRep
 import CFT.Quantum.Sl2Multiplicity
