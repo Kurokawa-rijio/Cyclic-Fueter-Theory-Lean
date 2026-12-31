@@ -678,6 +678,7 @@ import CFT.Quantum.NeckQuantumStress
 import CFT.Quantum.NeckReductionHeadline
 import CFT.Quantum.NeckSeries
 import CFT.Quantum.NeckSpinConnection
+import CFT.Quantum.NeckState
 import CFT.Quantum.NeckStress
 import CFT.Quantum.NeckStressFields
 import CFT.Quantum.NeckTemperatureSigns
@@ -937,6 +938,7 @@ import CFT.Quantum.SemiclassicalLimit
 import CFT.Quantum.SemiclassicalMeasure
 import CFT.Quantum.SemiclassicalWigner
 import CFT.Quantum.SemigroupGenerator
+import CFT.Quantum.ShiftMatter
 import CFT.Quantum.ShiftPotential
 import CFT.Quantum.ShiftRep
 import CFT.Quantum.Sl2Multiplicity
@@ -11968,6 +11970,11 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NeckSpin.neckRho_eq
 #print axioms CFT.NeckSpin.constraint_iff
 #print axioms CFT.NeckSpin.xii4_headline
+#print axioms CFT.ShiftRep.tp_cst
+#print axioms CFT.ShiftRep.u_cst
+#print axioms CFT.ShiftRep.neck_solves
+#print axioms CFT.ShiftRep.only_neck
+#print axioms CFT.ShiftRep.potential_zero
 #print axioms CFT.NeckStress.E_dσ
 #print axioms CFT.NeckStress.E_ds
 #print axioms CFT.NeckStress.heat_orders
@@ -15634,6 +15641,20 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PhysInner.ug_skew
 #print axioms CFT.PhysInner.ug_deriv
 #print axioms CFT.PhysInner.ug_deriv_neg
+#print axioms CFT.ShiftMatter.par2
+#print axioms CFT.ShiftMatter.par3
+#print axioms CFT.ShiftMatter.E_fam
+#print axioms CFT.ShiftMatter.TEq_family
+#print axioms CFT.ShiftMatter.fd_split
+#print axioms CFT.ShiftMatter.log_part
+#print axioms CFT.ShiftMatter.tEq
+#print axioms CFT.ShiftMatter.hhc
+#print axioms CFT.ShiftMatter.gcomm
+#print axioms CFT.ShiftMatter.ttq
+#print axioms CFT.ShiftMatter.Wick.cw
+#print axioms CFT.ShiftMatter.UE_swap
+#print axioms CFT.ShiftMatter.UE_sub
+#print axioms CFT.ShiftMatter.gp
 #print axioms CFT.ShiftPot.alpha_iff
 #print axioms CFT.ShiftPot.us_weight
 #print axioms CFT.ShiftPot.us_limit
