@@ -205,6 +205,7 @@ import CFT.Foundations.SphereRelative
 import CFT.Foundations.SphericalConnection
 import CFT.Foundations.SphericalConnectionLedger
 import CFT.Foundations.SphericalFieldEquations
+import CFT.Foundations.SphericalMatter
 import CFT.Foundations.SquareFubini
 import CFT.Foundations.TrigFunctionField
 import CFT.Foundations.UniformExpansion
@@ -4545,6 +4546,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.QSphere.eymFull_quaternion
 #print axioms CFT.QSphere.einSync_quaternion
 #print axioms CFT.QSphere.D1_neg
+#print axioms CFT.QSphere.J_num
+#print axioms CFT.QSphere.K_num
 #print axioms CFT.QSphere.hE_D1
 #print axioms CFT.QSphere.hB_D1
 #print axioms CFT.QSphere.nEx_val
@@ -4554,6 +4557,11 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.QSphere.DF_zero
 #print axioms CFT.QSphere.einQ_iff
 #print axioms CFT.QSphere.fourDimEYM_quaternion
+#print axioms CFT.QSphere.scalar_stress
+#print axioms CFT.QSphere.einstein_matter_iff
+#print axioms CFT.QSphere.scalar_dirac
+#print axioms CFT.QSphere.fr4_eq
+#print axioms CFT.QSphere.spherical_torsion_free
 #print axioms CFT.Superpose.norm_sq_le
 #print axioms CFT.Superpose.cs_fubini
 #print axioms CFT.TrigField.phi_fst

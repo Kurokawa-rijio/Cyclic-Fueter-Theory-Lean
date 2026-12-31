@@ -65,6 +65,44 @@ noncomputable def dBl (A R W Wc z w α ρ : ℝ) : Fin 3 → Fin 3 → ℝ :=
   ![![0, 0, (z * (A * R) - Wc * (α * R + A * ρ)) / (A * R) ^ 2], ![0, (-z * (A * R) - -Wc * (α * R + A * ρ)) / (A * R) ^ 2, 0],
     ![(2 * W * w * R ^ 2 - -(1 - W ^ 2) * (2 * R * ρ)) / (R ^ 2) ^ 2, 0, 0]]
 
+/-- 接続の成分の値の表 -/
+noncomputable def cpT (U s c : ℝ) : Fin 4 → Fin 3 → ℝ := ![![0, 0, 0], ![0, 0, 0], ![0, 0, 1 / 2 * U], ![1 / 2 * c, -1 / 2 * U * s, 0]]
+noncomputable def cqT (V a0 a1 s : ℝ) : Fin 4 → Fin 3 → ℝ := ![![a0, 0, 0], ![a1, 0, 0], ![0, 1 / 2 * V, 0], ![0, 0, 1 / 2 * V * s]]
+
+/-- 縮約した Yang–Mills の方程式の左辺 -/
+noncomputable def Yv (N A R W Nt Nr At Ar We Wc Wtt Wrr : ℝ) : ℝ :=
+  -Wtt / (N ^ 2 * R) + We * (Nt / (N ^ 3 * R) - At / (N ^ 2 * A * R)) + Wrr / (A ^ 2 * R)
+    + Wc * (Nr / (N * A ^ 2 * R) - Ar / (A ^ 3 * R)) + W * (1 - W ^ 2) / R ^ 3
+
+/-- ∇_m E_a の値（数だけの式） -/
+noncomputable def nEn (n α ρ w Nt Nr At Rt Rr We Wc Wtt Wtr s c : ℝ) (m : Fin 4) (a k : Fin 3) : ℝ :=
+  (![dEl n ρ We Wtt Nt Rt a k, dEl n ρ We Wtr Nr Rr a k, 0, 0] : Fin 4 → ℝ) m
+    + cE (cpT (Rr / α) s c m) (cqT (Rt / n) (1 / 2 * (Nr / α)) (1 / 2 * (At / n)) s m) (El n ρ We a) (Bl α ρ w Wc a) k
+    + ∑ b, ∑ d, eps a d b * ymA w s c d m * El n ρ We b k
+/-- ∇_m B_a の値（数だけの式） -/
+noncomputable def nBn (n α ρ w Nr At Ar Rt Rr We Wc Wtr Wrr s c : ℝ) (m : Fin 4) (a k : Fin 3) : ℝ :=
+  (![dBl α ρ w Wc Wtr We At Rt a k, dBl α ρ w Wc Wrr Wc Ar Rr a k, 0, 0] : Fin 4 → ℝ) m
+    + cB (cpT (Rr / α) s c m) (cqT (Rt / n) (1 / 2 * (Nr / α)) (1 / 2 * (At / n)) s m) (El n ρ We a) (Bl α ρ w Wc a) k
+    + ∑ b, ∑ d, eps a d b * ymA w s c d m * Bl α ρ w Wc b k
+
+theorem J_num {n α ρ s : ℝ} (N0 : n ≠ 0) (A0 : α ≠ 0) (R0 : ρ ≠ 0) (s0 : s ≠ 0) (w Nt Nr At Ar Rt Rr We Wc Wtt Wtr Wrr c : ℝ) (a : Fin 3) (y : Fin 4) :
+    Jf (fun m k => nEn n α ρ w Nt Nr At Rt Rr We Wc Wtt Wtr s c m a k / ev n α ρ s m)
+        (fun m k => nBn n α ρ w Nr At Ar Rt Rr We Wc Wtr Wrr s c m a k / ev n α ρ s m) y
+      = (![![0, 0, Yv n α ρ w Nt Nr At Ar We Wc Wtt Wrr, 0], ![0, 0, 0, Yv n α ρ w Nt Nr At Ar We Wc Wtt Wrr], ![0, 0, 0, 0]]
+          : Fin 3 → Fin 4 → ℝ) a y := by
+  fin_cases a <;> fin_cases y <;>
+    simp [Jf, nEn, nBn, Fin.sum_univ_four, Fin.sum_univ_three, FS, eta, ev, dEl, dBl, cE, cB, cross, cpT, cqT, El, Bl, eps, ymA, Yv,
+      -mul_eq_zero, -div_eq_zero_iff, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff] <;>
+    (try field_simp) <;> (try ring)
+
+theorem K_num {n α ρ s : ℝ} (N0 : n ≠ 0) (A0 : α ≠ 0) (R0 : ρ ≠ 0) (s0 : s ≠ 0) (w Nt Nr At Ar Rt Rr We Wc Wtt Wtr Wrr c : ℝ) (a : Fin 3) (y : Fin 4) :
+    Kf (fun m k => nEn n α ρ w Nt Nr At Rt Rr We Wc Wtt Wtr s c m a k / ev n α ρ s m)
+        (fun m k => nBn n α ρ w Nr At Ar Rt Rr We Wc Wtr Wrr s c m a k / ev n α ρ s m) y = 0 := by
+  fin_cases a <;> fin_cases y <;>
+    simp [Kf, nEn, nBn, Fin.sum_univ_four, Fin.sum_univ_three, FS, eta, ev, dEl, dBl, cE, cB, cross, cpT, cqT, El, Bl, eps, ymA,
+      -mul_eq_zero, -div_eq_zero_iff, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff] <;>
+    (try field_simp) <;> (try ring)
+
 section Table
 
 variable {N A R W : ℝ × ℝ → ℝ} {p : ℝ × ℝ} {Nt Nr At Ar Rt Rr We Wc Wtt Wtr Wrr : ℝ}
@@ -87,11 +125,6 @@ theorem hB_D1 (hA : D1 A p At Ar) (hR : D1 R p Rt Rr) (hW : D1 W p We Wc) (hW1 :
   fin_cases a <;> fin_cases k
   exacts [D1.const 0 _, D1.const 0 _, m1, D1.const 0 _, m2, D1.const 0 _, m3, D1.const 0 _, D1.const 0 _]
 
-/-- 縮約した Yang–Mills の方程式の左辺 -/
-noncomputable def Yv (N A R W Nt Nr At Ar We Wc Wtt Wrr : ℝ) : ℝ :=
-  -Wtt / (N ^ 2 * R) + We * (Nt / (N ^ 3 * R) - At / (N ^ 2 * A * R)) + Wrr / (A ^ 2 * R)
-    + Wc * (Nr / (N * A ^ 2 * R) - Ar / (A ^ 3 * R)) + W * (1 - W ^ 2) / R ^ 3
-
 variable {x : X4} (hN : D1 N (uv x) Nt Nr) (hA : D1 A (uv x) At Ar) (hR : D1 R (uv x) Rt Rr) (hW : D1 W (uv x) We Wc)
   (hW0 : D1 (du W) (uv x) Wtt Wtr) (hW1 : D1 (dv W) (uv x) Wtr Wrr)
   (N0 : N (uv x) ≠ 0) (A0 : A (uv x) ≠ 0) (R0 : R (uv x) ≠ 0) (s0 : sin (x 2) ≠ 0)
@@ -101,7 +134,7 @@ include hN hA hR hW hW0 hW1 N0 A0 R0
 /-- 共変微分の値 -/
 theorem nEx_val (m : Fin 4) (a k : Fin 3) : nEx N A R W x m a k
     = (![dEl (N (uv x)) (R (uv x)) We Wtt Nt Rt a k, dEl (N (uv x)) (R (uv x)) We Wtr Nr Rr a k, 0, 0] : Fin 4 → ℝ) m
-      + cE (cp (fun _ => Rr / A (uv x)) x m) (cq (fun _ => Rt / N (uv x)) (fun _ => 1 / 2 * (Nr / A (uv x))) (fun _ => 1 / 2 * (At / N (uv x))) x m)
+      + cE (cpT (Rr / A (uv x)) (sin (x 2)) (cos (x 2)) m) (cqT (Rt / N (uv x)) (1 / 2 * (Nr / A (uv x))) (1 / 2 * (At / N (uv x))) (sin (x 2)) m)
           (El (N (uv x)) (R (uv x)) We a) (Bl (A (uv x)) (R (uv x)) (W (uv x)) Wc a) k
       + ∑ b, ∑ c, eps a c b * ymA (W (uv x)) (sin (x 2)) (cos (x 2)) c m * El (N (uv x)) (R (uv x)) We b k := by
   have h := (pd_uv (hE_D1 hN hR hW0 N0 R0 a k)).2 m
@@ -113,17 +146,17 @@ theorem nEx_val (m : Fin 4) (a k : Fin 3) : nEx N A R W x m a k
   have e4 : du R (uv x) = Rt := hR.2.1
   have e5 : dv N (uv x) = Nr := hN.2.2
   have e6 : du A (uv x) = At := hA.2.1
-  have c1 : cp (gU A R) x m = cp (fun _ => Rr / A (uv x)) x m := by
-    funext k; fin_cases m <;> fin_cases k <;> simp [cp, sep, hP, gU, e3]
+  have c1 : cp (gU A R) x m = cpT (Rr / A (uv x)) (sin (x 2)) (cos (x 2)) m := by
+    funext k; fin_cases m <;> fin_cases k <;> simp [cp, sep, hP, kP, k1, cpT, gU, e3]
   have c2 : cq (gV N R) (ga0 N A) (ga1 N A) x m
-      = cq (fun _ => Rt / N (uv x)) (fun _ => 1 / 2 * (Nr / A (uv x))) (fun _ => 1 / 2 * (At / N (uv x))) x m := by
-    funext k; fin_cases m <;> fin_cases k <;> simp [cq, sep, hQ, gV, ga0, ga1, e4, e5, e6]
+      = cqT (Rt / N (uv x)) (1 / 2 * (Nr / A (uv x))) (1 / 2 * (At / N (uv x))) (sin (x 2)) m := by
+    funext k; fin_cases m <;> fin_cases k <;> simp [cq, sep, hQ, kQ, k1, cqT, gV, ga0, ga1, e4, e5, e6]
   rw [c1, c2]
   simp only [hE, hB, e1, e2]
 
 theorem nBx_val (m : Fin 4) (a k : Fin 3) : nBx N A R W x m a k
     = (![dBl (A (uv x)) (R (uv x)) (W (uv x)) Wc Wtr We At Rt a k, dBl (A (uv x)) (R (uv x)) (W (uv x)) Wc Wrr Wc Ar Rr a k, 0, 0] : Fin 4 → ℝ) m
-      + cB (cp (fun _ => Rr / A (uv x)) x m) (cq (fun _ => Rt / N (uv x)) (fun _ => 1 / 2 * (Nr / A (uv x))) (fun _ => 1 / 2 * (At / N (uv x))) x m)
+      + cB (cpT (Rr / A (uv x)) (sin (x 2)) (cos (x 2)) m) (cqT (Rt / N (uv x)) (1 / 2 * (Nr / A (uv x))) (1 / 2 * (At / N (uv x))) (sin (x 2)) m)
           (El (N (uv x)) (R (uv x)) We a) (Bl (A (uv x)) (R (uv x)) (W (uv x)) Wc a) k
       + ∑ b, ∑ c, eps a c b * ymA (W (uv x)) (sin (x 2)) (cos (x 2)) c m * Bl (A (uv x)) (R (uv x)) (W (uv x)) Wc b k := by
   have h := (pd_uv (hB_D1 hA hR hW hW1 A0 R0 a k)).2 m
@@ -135,11 +168,11 @@ theorem nBx_val (m : Fin 4) (a k : Fin 3) : nBx N A R W x m a k
   have e4 : du R (uv x) = Rt := hR.2.1
   have e5 : dv N (uv x) = Nr := hN.2.2
   have e6 : du A (uv x) = At := hA.2.1
-  have c1 : cp (gU A R) x m = cp (fun _ => Rr / A (uv x)) x m := by
-    funext k; fin_cases m <;> fin_cases k <;> simp [cp, sep, hP, gU, e3]
+  have c1 : cp (gU A R) x m = cpT (Rr / A (uv x)) (sin (x 2)) (cos (x 2)) m := by
+    funext k; fin_cases m <;> fin_cases k <;> simp [cp, sep, hP, kP, k1, cpT, gU, e3]
   have c2 : cq (gV N R) (ga0 N A) (ga1 N A) x m
-      = cq (fun _ => Rt / N (uv x)) (fun _ => 1 / 2 * (Nr / A (uv x))) (fun _ => 1 / 2 * (At / N (uv x))) x m := by
-    funext k; fin_cases m <;> fin_cases k <;> simp [cq, sep, hQ, gV, ga0, ga1, e4, e5, e6]
+      = cqT (Rt / N (uv x)) (1 / 2 * (Nr / A (uv x))) (1 / 2 * (At / N (uv x))) (sin (x 2)) m := by
+    funext k; fin_cases m <;> fin_cases k <;> simp [cq, sep, hQ, kQ, k1, cqT, gV, ga0, ga1, e4, e5, e6]
   rw [c1, c2]
   simp only [hE, hB, e1, e2]
 
@@ -150,32 +183,14 @@ theorem J_table (a : Fin 3) (y : Fin 4) :
     Jf (fun m k => nEx N A R W x m a k / ex N A R x m) (fun m k => nBx N A R W x m a k / ex N A R x m) y
       = (![![0, 0, Yv (N (uv x)) (A (uv x)) (R (uv x)) (W (uv x)) Nt Nr At Ar We Wc Wtt Wrr, 0],
            ![0, 0, 0, Yv (N (uv x)) (A (uv x)) (R (uv x)) (W (uv x)) Nt Nr At Ar We Wc Wtt Wrr], ![0, 0, 0, 0]] : Fin 3 → Fin 4 → ℝ) a y := by
-  unfold Jf
   simp only [nEx_val hN hA hR hW hW0 hW1 N0 A0 R0, nBx_val hN hA hR hW hW0 hW1 N0 A0 R0]
-  generalize N (uv x) = n at *
-  generalize A (uv x) = α at *
-  generalize R (uv x) = ρ at *
-  generalize W (uv x) = w at *
-  generalize hs : sin (x 2) = s at *
-  generalize hc : cos (x 2) = c at *
-  fin_cases a <;> fin_cases y <;>
-    simp [Fin.sum_univ_four, Fin.sum_univ_three, FS, eta, ex, ev, dEl, dBl, cE, cB, cross, cp, cq, sep, hP, kP, hQ, kQ, k1, El, Bl, eps, ymA, Yv, hs, hc] <;>
-    field_simp <;> ring
+  exact J_num N0 A0 R0 s0 (W (uv x)) Nt Nr At Ar Rt Rr We Wc Wtt Wtr Wrr (cos (x 2)) a y
 
 /-- 双対の発散 K は 0（Bianchi の式） -/
 theorem K_table (a : Fin 3) (y : Fin 4) :
     Kf (fun m k => nEx N A R W x m a k / ex N A R x m) (fun m k => nBx N A R W x m a k / ex N A R x m) y = 0 := by
-  unfold Kf
   simp only [nEx_val hN hA hR hW hW0 hW1 N0 A0 R0, nBx_val hN hA hR hW hW0 hW1 N0 A0 R0]
-  generalize N (uv x) = n at *
-  generalize A (uv x) = α at *
-  generalize R (uv x) = ρ at *
-  generalize W (uv x) = w at *
-  generalize hs : sin (x 2) = s at *
-  generalize hc : cos (x 2) = c at *
-  fin_cases a <;> fin_cases y <;>
-    simp [Fin.sum_univ_four, Fin.sum_univ_three, FS, eta, ex, ev, dEl, dBl, cE, cB, cross, cp, cq, sep, hP, kP, hQ, kQ, k1, El, Bl, eps, ymA, hs, hc] <;>
-    field_simp <;> ring
+  exact K_num N0 A0 R0 s0 (W (uv x)) Nt Nr At Ar Rt Rr We Wc Wtt Wtr Wrr (cos (x 2)) a y
 
 /-- 球対称の Yang–Mills の方程式：DF_a = 0（すべての色）⇔ Y = 0 -/
 theorem DF_zero : (∀ a, DF N A R W x a = 0) ↔ Yv (N (uv x)) (A (uv x)) (R (uv x)) (W (uv x)) Nt Nr At Ar We Wc Wtt Wrr = 0 := by

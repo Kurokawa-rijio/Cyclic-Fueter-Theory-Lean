@@ -9,10 +9,12 @@
     2. `Fh_bracket`：[A, 𝔉] は、行列では −Ωᵀ F̂ − F̂ Ω
     3. `nabla_frame`：座標の共変微分 ∂_m F − Γ_mᵀ F − F Γ_m + w_m F は、枠の共変微分を e で移したもの
     4. `ym_quaternion`：∇^m F^a_mn = 0 かつ ∇^m (⋆F)^a_mn = 0 ⇔ すべての色で Σ_x η_x B̄_x ∇_x 𝔉_a = 0
-       （⋆F は F̂(B, −E) を枠で移したもの）
+       （⋆F は F̂(B, −E) を枠で移したもの。ε_{0123} = −1 の約束で、+1 なら全体の符号が変わるが、= 0 の式は同じ）
 
   断り：
-    * 点 φ ごとの同値。∇^m(⋆F)_mn = 0 は Bianchi の式で、F がゲージ場の曲率なら成り立つが、ここでは導いていない
+    * p, q の捩れ 0 は仮定しない。∇ が Levi-Civita の共変微分で、∇^m F_mn = 0 が標準の Yang–Mills の方程式になるのは、
+      `TF D e p q` のとき（`gamma_symm`・`gamma_chr`）
+    * 点 φ ごとの同値。∇^m(⋆F)_mn = 0 は、捩れ 0 で、F が w と同じゲージ場の曲率なら Bianchi の式として成り立つが、ここでは導いていない
     * F が w の曲率であることは仮定にも結論にも入っていない。Yang–Mills の方程式そのもの（作用）は入力
 -/
 import CFT.Foundations.QuaternionCurvature

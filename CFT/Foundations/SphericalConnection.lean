@@ -16,8 +16,10 @@
   台帳の式への適用は `SphericalConnectionLedger.lean`。
 
   断り：
-    * 球対称の形と、U・V̂・α の値（枠から捩れ 0 で決まる値）は入力。捩れ 0 であることは、ここでは示していない
-      （一般の枠では `exists_connection`・`torsion_unique`）
+    * 球対称の形と、U・V̂・α の値は入力。この値で捩れ 0 になることは `SphericalMatter.lean` の `spherical_torsion_free`
+    * `QEin` と `einstein_master` は、微分の値についての代数の式。値が実際の偏微分のとき、F が接続の曲率であることは
+      `gravity_table`、𝔉 の元の F^a については `gauge_curvature`、合わせた形は `SphericalFieldEquations.lean` の `einQ_iff` による。
+      q からの引き戻しを定理にしたのは U の部分（`conA_section`）だけで、V̂・α の部分は `cq` の定義
     * Einstein の式そのものと κ は入力。Yang–Mills の方程式は次の段。極 θ = 0, π と R = 0 は含まない
 -/
 import CFT.Foundations.QuaternionSphericalBridge
@@ -208,7 +210,8 @@ theorem D1_div {f g : ℝ × ℝ → ℝ} {p : ℝ × ℝ} {a b c d : ℝ} (hf :
   have h := hf.mul (hg.inv h0)
   refine (h.congr ?_ ?_) <;> field_simp <;> ring
 
-/-- N, A, R が点の近くで微分でき、R_t, R_r, N_r, A_t も点で微分できるとき、重力の接続の曲率は表のとおり -/
+/-- N, A, R_t, R_r, N_r, A_t が点で微分でき、∂_r R_t = ∂_t R_r（= Rtr）で、N, A ≠ 0 のとき、重力の接続の曲率は表のとおり
+（R が C² 級なら混合微分は一致する） -/
 theorem gravity_table {N A R : ℝ × ℝ → ℝ} {x : X4} {Nt Nr At Ar Rtt Rtr Rrr Nrt Nrr Att Atr : ℝ} (hN : D1 N (uv x) Nt Nr) (hA : D1 A (uv x) At Ar)
     (hRt : D1 (du R) (uv x) Rtt Rtr) (hRr : D1 (dv R) (uv x) Rtr Rrr) (hNr : D1 (dv N) (uv x) Nrt Nrr) (hAt : D1 (du A) (uv x) Att Atr)
     (N0 : N (uv x) ≠ 0) (A0 : A (uv x) ≠ 0) (m n : Fin 4) (k : Fin 3) :

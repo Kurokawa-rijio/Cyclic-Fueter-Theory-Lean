@@ -5,7 +5,8 @@
     * `einSync_quaternion`（IX.0）：`ReducedAction.FourDimEYM` の Einstein の 16 成分 ⇔ `QSphere.QEin`
   `QEin` は ⋆(F∧E)_d = −(Iκ/4) η_d Σ_色 𝔉 B_d 𝔉†（d = 0,…,3）で、F と 𝔉 は `SphericalConnection` の接続の曲率。
 
-  断り：Yang–Mills の 12 成分は含まない。微分の値（`pE`・`pEE` など）は、C² 級のとき実際の偏微分の値になる。
+  断り：この二つは値だけの同値で、C² 級は仮定しない。Yang–Mills の 12 成分は含まない。
+  C² 級の関数で、F と 𝔉 を本当の曲率とした形は `SphericalFieldEquations.lean`（`einQ_iff`・`fourDimEYM_quaternion`）。
 -/
 import CFT.Foundations.SphericalConnection
 import CFT.Quantum.ConformalFrameTheorem
