@@ -284,9 +284,8 @@ theorem constr {s : ℝ} (hs : s < m + 3 / 2) : Constr 1 (LJ m g e k) (rJ g e) (
         have n : e ^ 2 * I1 g e s * (wE m g e k s ^ 2 - I2 g e s) * (rJ g e s + 1 - e ^ 2 * wE m g e k s ^ 2)
             = I1 g e s * (rJ g e s ^ 2 - (1 - e ^ 2 * wE m g e k s ^ 2) ^ 2) := by
           linear_combination (-(I1 g e s) * (rJ g e s + 1 - e ^ 2 * wE m g e k s ^ 2)) * hx
-        rw [n]
-        have := r0.ne'
-        field_simp; ring
+        rw [n, one_pow, one_mul, mul_div_assoc, sub_div, div_self (pow_ne_zero 2 r0.ne')]
+        ring
       rw [← A, B]; ring
     have c := constr_of_linear (l := 1) (r := rJ g e) (r1 := fun y => -(e ^ 2 * I1 g e y)) (W := WJ m g e k)
       (Y := fun y => e ^ 2 * ZZ m g (e, k) y) (W1 := -(e * wE' m g e k s)) (x := s)
@@ -337,7 +336,7 @@ theorem w'_smooth : ContDiffOn ℝ (⊤ : ℕ∞) (wE' m g e k) (Ioo 0 (m + 2)) 
   have c' := G.ch'_smooth.contDiffOn (s := Ioo 0 (m + 2))
   have q' : ContDiffOn ℝ (⊤ : ℕ∞) (qE' g e) (Ioo 0 (m + 2)) :=
     (((G.v_smooth.mono sub).mul (G.r_smooth.mono sub)).div G.q_smooth fun s hs => (G.H.q_pos e hs.1).ne').congr
-      fun s hs => by unfold qE'; rw [G.rE_eq hs.2.le]
+      fun s hs => by unfold qE'; rw [G.rE_eq hs.2.le]; rfl
   exact ((((contDiffOn_const.sub c).mul st_contDiff.contDiffOn).add (c.mul q')).sub
     (c'.mul (om_contDiff.contDiffOn.sub G.q_smooth))).add
       (contDiffOn_const.mul (c'.mul (contDiffOn_const.sub (contDiffOn_const.mul c))))
@@ -354,12 +353,16 @@ theorem Z_smooth : ContDiffOn ℝ (⊤ : ℕ∞) (ZZ m g (e, k)) (Ioo (1 / 2) (m
   have v0 : ∀ s ∈ Ioo (1 / 2) (m + 3 / 2), I1 g e s ≠ 0 := fun s hs => (G.H.v_pos e (s1 hs).1).ne'
   refine cdo_linear isOpen_Ioo (a := aE m g e k) (b := bE m g e k)
     (fun s hs => G.Z_hasDeriv ⟨hs.1.le, hs.2.le⟩) ?_ ?_
-  · refine ((contDiffOn_const.mul (w'.pow 2)).div (r.mul v) fun s hs => mul_ne_zero (r0 s hs) (v0 s hs)).congr
-      fun s hs => ?_
+  · have a : ContDiffOn ℝ (⊤ : ℕ∞) (fun s => 2 * wE' m g e k s ^ 2 / (rJ g e s * I1 g e s)) (Ioo (1 / 2) (m + 3 / 2)) :=
+      (contDiffOn_const.mul (w'.pow 2)).div (r.mul v) fun s hs => mul_ne_zero (r0 s hs) (v0 s hs)
+    refine a.congr fun s hs => ?_
     unfold aE; rw [G.rE_eq (s2 hs).le]
-  · refine ((((contDiffOn_const.mul v).mul ((w.pow 2).sub x)).mul
-      ((r.add contDiffOn_const).sub (contDiffOn_const.mul (w.pow 2)))).div (r.pow 2)
-        fun s hs => pow_ne_zero 2 (r0 s hs)).neg.congr fun s hs => ?_
+  · have b : ContDiffOn ℝ (⊤ : ℕ∞) (fun s => -(e ^ 2 * I1 g e s * (wE m g e k s ^ 2 - I2 g e s) *
+        (rJ g e s + 1 - e ^ 2 * wE m g e k s ^ 2) / rJ g e s ^ 2)) (Ioo (1 / 2) (m + 3 / 2)) :=
+      ((((contDiffOn_const.mul v).mul ((w.pow 2).sub x)).mul
+        ((r.add contDiffOn_const).sub (contDiffOn_const.mul (w.pow 2)))).div (r.pow 2)
+          fun s hs => pow_ne_zero 2 (r0 s hs)).neg
+    refine b.congr fun s hs => ?_
     unfold bE; rw [G.rE_eq (s2 hs).le]
 
 theorem cover : ∀ s ∈ Iio (m + 3 / 2), s ∈ Iio (1 : ℝ) ∨ s ∈ Ioo (1 / 2) (m + 3 / 2) := by
@@ -418,7 +421,7 @@ theorem cap {s : ℝ} (hs : s ∈ Ico (1 + m) (m + 3 / 2)) :
     unfold qE'
     rw [G.rE_eq T]
     have := r0.ne'; have := q0.ne'
-    field_simp
+    field_simp; ring
   · show _ = Real.cos (Real.arcsin (e * qE g e s))
     rw [Real.cos_arcsin, one, Real.sqrt_sq r0.le]
   · rw [sn]
