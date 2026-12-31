@@ -258,7 +258,8 @@
   - `CFT/Unification/GaugeStandardEmbedding.lean`：`scal_pos_of_convex`、`ellipsoid_II_pos`、`no_massless_internal`
   - `CFT/Unification/ClaimAssemblyVIIVIII.lean`：`convex_no_massless_internal`
   - `CFT/Quantum/EllipsoidMasslessModes.lean`：`vii8c_headline`、`vii8c_S9`、`lichnerowicz_bochner`
-  - `CFT/Quantum/EllipsoidGaussEquation.lean`：`gauss_equation`、`scal_eq`
+  - `CFT/Quantum/EllipsoidGaussEquation.lean`：`gauss_equation`
+  - 同じ名前が複数：`scal_eq`
 - **VII.9**（完（連言）ひねりの電荷 q = 1/2 でゼロモード 1 個
   - `CFT/Foundations/ClaimAssembly.lean`：`twist_charge_unique_zero_mode`
   - 同じ名前が複数：`spin_curvature`
@@ -293,7 +294,8 @@
   - 同じ名前が複数：`first_variation`
   - `CFT/Unification/MaxwellFirstVariationSmooth.lean`：`first_variation_smooth`
 - **IX.2**（完（連言）∇·E = ρ、∇×B = J + ∂_tE
-  - `CFT/Unification/MaxwellFromAction.lean`：`gauss`、`ampere`
+  - 同じ名前が複数：`gauss`
+  - `CFT/Unification/MaxwellFromAction.lean`：`ampere`
   - `CFT/Unification/MaxwellVectorEquations.lean`：`maxwell_gauss_ampere`
   - `CFT/Unification/MaxwellGaussAmpereSmooth.lean`：`maxwell_gauss_ampere_smooth`
 - **IX.3**（完（連言））Bianchi、Faraday、電荷の保存
@@ -502,6 +504,8 @@
 - **X.14**（完（連言）接合での跳びの診断
   - `CFT/Junction/RootJunctionJump.lean`：`curvature_jump`、`stress_jump`、`hamC_quadratic`、`junction_two_values`、`no_C2_junction`
   - `CFT/Geometry/StrongClaimRangeAssembly.lean`：`x14_headline_assembly`
+  - `CFT/Junction/SmoothDumbbell.lean`：`exists_smooth_dumbbell`
+  - `CFT/Junction/SliceFromQuaternions.lean`：`exists_smooth_dumbbell_quaternion`
 
 ## XI　安定性と弱い重力予想（10 件）
 

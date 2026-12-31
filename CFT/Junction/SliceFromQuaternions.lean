@@ -167,7 +167,7 @@ theorem frame_is_radial {r : ℝ → ℝ} {s : ℝ} {q : ℍ[ℝ]} (hq : star q 
   rw [dhopf_eq q hx]
   unfold frE hopf
   rw [left_cancel hq]
-  simp only [mul_sub, sub_mul, mul_smul_comm, smul_mul_assoc, mul_neg, neg_mul, smul_neg, sub_eq_add_neg]
+  simp only [sub_eq_add_neg, mul_add, add_mul, mul_smul_comm, smul_mul_assoc, mul_neg, neg_mul, smul_neg, mul_assoc]
 
 /-- |E|² = ds² + r² |dn|² -/
 theorem metric_eq {r : ℝ → ℝ} {s : ℝ} {q : ℍ[ℝ]} (hq : star q * q = 1) (a : ℝ) {x : ℍ[ℝ]} (hx : x.re = 0) :
