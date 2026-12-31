@@ -10,7 +10,9 @@
   4. `corner_integral`：∫₀^∞ ln(1 + 3/(4 sinh²u)) du = 2π²/9（ζ(2) = π²/6 から）
   5. `one_ninth`：(1/2π) ∫₀^∞ −ln(16 det D det M₀ / det(M₀ + D)²) ds = 1/9
 
-  断り：波数ごとの積の対数の和が ln N × (1/2π)∫ds に置き換わること（格子の極限）は、ここでは証明していない。
+  断り：M₀ と D は、くさびの法線微分から共通の因子 s を除いて手で置いた定義で、くさびとの対応（左の角が 3π/2 になること）は定理にしていない。
+  `sinh_cube_roots` は複素数での別の書き方で、1/9 の計算には使わない。
+  波数ごとの積の対数の和が ln N × (1/2π)∫ds に置き換わること（格子の極限）は、ここでは証明していない。
   重力の問題の演算子 e^{−∫(2/s)A ds} が短い距離でこの射影と同じ指数をもつことは、数値と見通しの議論で、定理ではない。
 -/
 import Mathlib.NumberTheory.ZetaValues
@@ -112,7 +114,7 @@ theorem det_sum {u : ℝ} (hu : 0 < u) : (M0 u + D0 u).det = 2 * sinh (3 * u / 2
   field_simp
   ring
 
-/-- 重なりの 2 乗は、波数ごとに 4 sinh³u / sinh 3u -/
+/-- 行列式の比は 4 sinh³u / sinh 3u（s > 0 の実の波の組ひとつでは、正規化した重なりの 4 乗に当たる。s と −s を別々に数えれば 2 乗） -/
 theorem overlap_sinh {u : ℝ} (hu : 0 < u) :
     16 * (D0 u).det * (M0 u).det / (M0 u + D0 u).det ^ 2 = 4 * sinh u ^ 3 / sinh (3 * u) := by
   have hs : sinh u ≠ 0 := (sinh_pos_iff.mpr hu).ne'
