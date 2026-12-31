@@ -3,6 +3,7 @@ import CFT.Cartan.SecondStageHeadline
 import CFT.Cartan.SecondStageEliminant
 import CFT.Cartan.SecondStageExhaust
 import CFT.Cartan.SecondStageProlong
+import CFT.Cartan.SecondStageNondegenerate
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
@@ -325,6 +326,17 @@ theorem exRicP : hyp% CFT.Cartan.Jet.RicP_off :=
 theorem exRicPt : hyp% CFT.Cartan.Jet.Ric_pt :=
   ⟨ℂ, inferInstance, inferInstance, ℂ, inferInstance, inferInstance, fw w0, lw w0, RingHom.id ℂ, (firstAt_frame H0 (RingHom.id ℂ)).1,
     ((prolong_full H0.u01 H0.u02 H0.u12 (firstAt_frame H0 (RingHom.id ℂ)).1).1 (allDeriv_frame H0 (RingHom.id ℂ))).1, 0, 1, trivial⟩
+
+/-- 例の枠（e_k = 0）では α = β = γ = 0 -/
+theorem abc0 (k : Fin 3) : abc (fw w0) (lw w0) k = 0 := (coef_iff' H0 k).2 fun _ => rfl
+
+theorem exAllZero : hyp% CFT.Cartan.Jet.all_zero := ⟨ℂ, inferInstance, inferInstance, fw w0, lw w0, H0, abc0 0, abc0 1, abc0 2, trivial⟩
+
+theorem exSingleQ : hyp% CFT.Cartan.Jet.single_Q := ⟨ℂ, inferInstance, inferInstance, fw w0, lw w0, H0, abc0 0, abc0 1, trivial⟩
+
+theorem exGaZ : hyp% CFT.Cartan.Jet.ga_Z := ⟨ℂ, inferInstance, inferInstance, fw w0, lw w0, H0, abc0 2, trivial⟩
+
+theorem exC2Perm : hyp% CFT.Cartan.Jet.C2_perm := ⟨ℂ, inferInstance, inferInstance, fw w0, lw w0, H0, Equiv.swap 0 2, trivial⟩
 
 end CFT.NonemptyII5
 

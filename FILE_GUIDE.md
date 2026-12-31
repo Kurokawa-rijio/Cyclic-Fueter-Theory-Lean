@@ -2,9 +2,9 @@
 
 この一覧は `scripts/GenerateFileGuide.py` が現在のモジュール構成から生成する。各行の説明はそのモジュール冒頭のコメントの第1行であり、モジュール自身の主張の要約である。冒頭説明のないモジュールはその旨を明記する。定理数は `theorem` / `lemma` 宣言の字面の数であり、種類分類（定義・計算・部品・主張）ではない。
 
-モジュール総数: 1496（冒頭説明なし: 0）
+モジュール総数: 1501（冒頭説明なし: 0）
 
-## Cartan（52 モジュール）
+## Cartan（55 モジュール）
 
 | パス | 冒頭説明（第1行） | 定理・補題数 |
 |---|---|---:|
@@ -39,6 +39,7 @@
 | `CFT/Cartan/SecondStageJetTorsionA.lean` | II.5 の段 2c：体の上で、交換子 [e_k, e_m]v − Σ_x br_x e_x v を 1 段目の解で書いたもの（`Tw`）と、捩れの式の分子 n_i の関係。 | 7 |
 | `CFT/Cartan/SecondStageJetTorsionB.lean` | II.5 の段 2c（続き）：γ、η、λ の行と e₀B の短い式。 | 16 |
 | `CFT/Cartan/SecondStageJetTorsionC.lean` | II.5 の段 2c（まとめ）：n_i = (p, q, r の単項式)·Tw と、L0j = e₀B。 | 35 |
+| `CFT/Cartan/SecondStageNondegenerate.lean` | II.5（10 の続き）：添字の付けかえと、実の C2 枠が退化しないこと（まとめ）。 | 12 |
 | `CFT/Cartan/SecondStageProlong.lean` | II.5（10 の続き）：1 段目の式を微分した式と、2 階の条件 `SecondStage` の (a)〜(c) の関係。 | 23 |
 | `CFT/Cartan/SecondStageRank12.lean` | α-II.5(Z4-3):2 段目の係数行列の階数 12 を Lean で(以前は 検証スクリプト の sympy の計算) | 2 |
 | `CFT/Cartan/SecondStageRank12Near.lean` | 第二段階の係数行列の階数 12 の、零点 x* の近傍への持ち上げ。 | 1 |
@@ -51,6 +52,8 @@
 | `CFT/Cartan/SecondStageRank12NearSelRow.lean` | x* の近傍で選んだ 12 本の行がすべて零なら E = 0 であること。 | 1 |
 | `CFT/Cartan/SecondStageRank12NearStarForms.lean` | 零点 x* における一次式の系。x* で選んだ 12 本の行がすべて零なら | 4 |
 | `CFT/Cartan/SecondStageRankLocus.lean` | II.5 の段 4：係数行列の階数が 12 になる点の、正確な条件。 | 6 |
+| `CFT/Cartan/SecondStageSpecial.lean` | II.5（10 の続き）：実の点をもつ C2 枠では、固有値はどの方向にも動き、η も 0 でない（退化した場合の非存在）。 | 47 |
+| `CFT/Cartan/SecondStageSpecialAlgebra.lean` | II.5（10 の続き）：λ のどれかの方向の微分が消える C2 枠を調べるための、点の値の間の恒等式。 | 8 |
 | `CFT/Cartan/SecondStageSystem.lean` | II.5 の段 3（続き）：21 本の式は E について一次で、係数は x だけで決まる（`Sys_affine`）。 | 22 |
 | `CFT/Cartan/SecondStageSystemDefs.lean` | II.5 の段 3：2 段目の 21 本の一次方程式 A(x)E + b(x, f) = 0。 | 6 |
 | `CFT/Cartan/TorsionLeftKernel.lean` | α-II.5:捩れの行だけの左核 4 本(K0〜K3)の恒等式 | 4 |
@@ -281,7 +284,7 @@
 | `CFT/Geometry/WarpedSphereCurvature.lean` | 鍵 K1（共通の土台）：2 次元の一般の計量 h_ab と半径 R の球面から作る 4 次元の計量の曲率。 | 14 |
 | `CFT/Geometry/WarpedSurfaceGaussBonnet.lean` | 歪み積曲面（回転面）の Gauss–Bonnet 公式 | 24 |
 
-## Junction（87 モジュール）
+## Junction（88 モジュール）
 
 | パス | 冒頭説明（第1行） | 定理・補題数 |
 |---|---|---:|
@@ -371,9 +374,10 @@
 | `CFT/Junction/SmoothJunctionLinear.lean` | 首と帽子の滑らかなつなぎ目、1 段目:拘束を F = (dr/dl)² の一次の式として解く | 11 |
 | `CFT/Junction/SmoothJunctionShoot.lean` | 首と帽子の滑らかなつなぎ目、4 段目:小さい e > 0 でも、ちょうど帽子の値に着くこぶの大きさ λ がある | 37 |
 | `CFT/Junction/SmoothJunctionStart.lean` | 首と帽子の滑らかなつなぎ目、2 段目:厳密な首からの出発 | 35 |
+| `CFT/Junction/SmoothJunctionWidth.lean` | 首と帽子の滑らかなつなぎ目、6 段目:つなぎ目の幅は e の程度で、r'' は有界 | 8 |
 | `CFT/Junction/SphericalJunction.lean` | α-III.9(Z23):Gauss–Codazzi 分解と接合の統一(球対称での定式化) | 5 |
 
-## Quantum（700 モジュール）
+## Quantum（701 モジュール）
 
 | パス | 冒頭説明（第1行） | 定理・補題数 |
 |---|---|---:|
@@ -974,7 +978,8 @@
 | `CFT/Quantum/SemiclassicalMeasure.lean` | 半古典極限は正の測度の Fourier 変換（VI.8）。 | 11 |
 | `CFT/Quantum/SemiclassicalWigner.lean` | VI.8-A（時間の出現）の前半：半古典極限の方程式。 | 18 |
 | `CFT/Quantum/SemigroupGenerator.lean` | 縮小半群 W(t) と生成子（`Gen`）の一般の道具（VI.6 の Stone の定理の向き・無限小の交換関係で使う）。 | 23 |
-| `CFT/Quantum/ShiftMatter.lean` | XV.13 の部品（B）：W も動かしたときの拘束の代数（`ShiftRep` の表現 ⊗ W の自由場）。 | 14 |
+| `CFT/Quantum/ShiftMatter.lean` | XV.13 の部品（B）：W も動かしたときの拘束の代数（`ShiftRep` の表現 ⊗ W の自由場）。 | 20 |
+| `CFT/Quantum/ShiftMatterModel.lean` | XV.13 の部品（B）：`ShiftMatter` の仮定（重みの式・微分可能性）を、実際の U でみたす。 | 7 |
 | `CFT/Quantum/ShiftPotential.lean` | XV.13 の部品（B）：重力の部分を正規順序で書かない表現（`ShiftRep`）での、W を含む U の候補。 | 3 |
 | `CFT/Quantum/ShiftRep.lean` | XV.13 の部品（B）：重力の部分を正規順序で書かない表現での、拘束の代数。U を 2 次まで全部入れる。 | 38 |
 | `CFT/Quantum/Sl2Multiplicity.lean` | 鍵 K3（XV.9 の土台）：sl(2) の表現の次元の数え上げ（線形代数だけ）。 | 12 |
@@ -1449,7 +1454,7 @@
 | `CFT/Unification/NonemptyHandF.lean` | 台帳の「完」の定理の仮定をみたす例（最後の分：首の厳密解と、面積一定の切り口） | 50 |
 | `CFT/Unification/NonemptyHandG.lean` | 台帳の「完」の定理の仮定をみたす例（XIII.4-B・XV.9・XV.10-T・IX.29、手で作るもの） | 58 |
 | `CFT/Unification/NonemptyHeadlines.lean` | X.6：台帳の「完」の定理の仮定をみたす例（入口） | 0 |
-| `CFT/Unification/NonemptyII5.lean` | II.5 の定理の仮定をみたす例 | 33 |
+| `CFT/Unification/NonemptyII5.lean` | II.5 の定理の仮定をみたす例 | 38 |
 | `CFT/Unification/NonemptyIX14.lean` | IX.14 の定理の仮定をみたす例 | 13 |
 | `CFT/Unification/NonemptyIX34.lean` | IX.34 の代表定理の仮定をみたす例 | 3 |
 | `CFT/Unification/NonemptyIndex.lean` | 索引（`CFT/Index.lean`）にだけ名前が出る定理などの、仮定をみたす例 | 43 |
