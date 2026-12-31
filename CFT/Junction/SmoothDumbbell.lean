@@ -2,21 +2,22 @@
   滑らかなダンベル:角のあるダンベルは、拘束を厳密にみたす C^∞ のダンベルの極限
 
   首の半径 1、時間対称、電場なし、G = 1。ρ は切り口に沿った長さで、0 < ρ < π + L(両端が極)。
-  角のあるダンベル rD、WD(TwistDumbbellExample の定義):
+  角のあるダンベル rD、WD(TwistDumbbellExample の定義。r は C¹、W は連続で、r'' と W' がつなぎ目で跳ぶ):
     左の帽子 ρ ≤ π/2:r = sin ρ、W = cos ρ。首 π/2 ≤ ρ ≤ π/2 + L:r = 1、W = 0。
     右の帽子 π/2 + L ≤ ρ:r = sin(ρ − L)、W = cos(ρ − L)
 
-  定理 exists_smooth_dumbbell:どの L > 0 にも、δ によらない C と δ₀ > 0 があり、0 < δ < δ₀ のどの δ にも、
+  定理 exists_smooth_dumbbell:どの L > 0 にも、δ によらない C と 0 < δ₀ ≤ 1 があり、0 < δ < δ₀ のどの δ にも、
   全直線で C^∞ の r、W があって
     * 0 < ρ < π + L で r > 0、切り口の拘束 e2HamC(K = 2ℓ² = 2)を厳密にみたす
-    * 二つのつなぎ目 π/2、π/2 + L から δ 以上離れた所では、角のあるダンベルと厳密に一致する(極の近くも)
+    * 二つのつなぎ目 π/2、π/2 + L から δ 以上離れた所では、角のあるダンベルと厳密に一致する
+      (δ < 1 < π/2 なので、極の近くでは厳密に帽子)
     * 全体で |r − rD| ≤ Cδ²、|r' − WD| ≤ Cδ、|W − WD| ≤ Cδ、|r''| ≤ C、|W'| ≤ C
     * 折り返し ρ ↦ π + L − ρ で、r は変わらず、W は符号を変える
 
   断り:
-    * r'' は rD'' に一様収束しない(rD は C² でない。no_C2_junction)。r'' は有界なだけ
-    * つなぎ目の中では W = r' は成り立たない(成り立つなら no_C2_junction などの制限を受ける)
-    * 切り口の拘束だけ。時間発展と、3 次元の多様体・SU(2) の接続としての書き直しは述べていない
+    * r'' は rD'' に一様収束しない(rD は C² でない。CFT.DumbbellClock.not_c2)。r'' は有界なだけ
+    * つなぎ目の全体で W = r' とはなっていない。W = r' のまま滑らかにつなげないことは、ここでは示していない
+    * 首の半径 1、L > 0 の場合だけ。切り口の拘束だけ。時間発展と、3 次元の多様体・SU(2) の接続としての書き直しは述べていない
 -/
 import CFT.Junction.SmoothJunctionProfile
 import CFT.Quantum.TwistDumbbellExample
@@ -164,7 +165,7 @@ def Good (L C δ : ℝ) (r W : ℝ → ℝ) (ρ : ℝ) : Prop :=
   |deriv (deriv r) ρ| ≤ C ∧ |deriv W ρ| ≤ C
 
 /-- 【J2・J3】角のあるダンベルは、拘束を厳密にみたす C^∞ のダンベルの極限 -/
-theorem exists_smooth_dumbbell (hL : 0 < L) : ∃ C δ0 : ℝ, 0 < C ∧ 0 < δ0 ∧ ∀ δ, 0 < δ → δ < δ0 → ∃ r W : ℝ → ℝ,
+theorem exists_smooth_dumbbell (hL : 0 < L) : ∃ C δ0 : ℝ, 0 < C ∧ 0 < δ0 ∧ δ0 ≤ 1 ∧ ∀ δ, 0 < δ → δ < δ0 → ∃ r W : ℝ → ℝ,
     ContDiff ℝ (⊤ : ℕ∞) r ∧ ContDiff ℝ (⊤ : ℕ∞) W ∧
     (∀ ρ ∈ Ioo 0 (Real.pi + L), 0 < r ρ ∧
       CFT.E2.e2HamC 2 (r ρ) (deriv r ρ) (deriv (deriv r) ρ) (W ρ) (deriv W ρ)) ∧
@@ -174,8 +175,10 @@ theorem exists_smooth_dumbbell (hL : 0 < L) : ∃ C δ0 : ℝ, 0 < C ∧ 0 < δ0
     ∀ ρ, r (Real.pi + L - ρ) = r ρ ∧ W (Real.pi + L - ρ) = -W ρ := by
   obtain ⟨C, e1, C0, e1p, H⟩ := exists_profile
   have q0 : 0 < 2 * C + 1 := by linarith
-  refine ⟨1 + 3 * C + 2 * C ^ 2, min ((2 * C + 1) * e1) (L / 2), by positivity, lt_min (mul_pos q0 e1p) (by linarith),
+  refine ⟨1 + 3 * C + 2 * C ^ 2, min (min ((2 * C + 1) * e1) (L / 2)) 1, by positivity,
+    lt_min (lt_min (mul_pos q0 e1p) (by linarith)) one_pos, min_le_right _ _,
     fun δ δ0 hδ => ?_⟩
+  replace hδ := hδ.trans_le (min_le_left _ _)
   let e := δ / (2 * C + 1)
   have ep : 0 < e := div_pos δ0 q0
   have eδ : (2 * C + 1) * e = δ := mul_div_cancel₀ δ q0.ne'

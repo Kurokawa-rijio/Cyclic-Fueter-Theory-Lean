@@ -9,6 +9,8 @@
     * l₀ ≤ l では厳密な帽子 R = cos(l − c)、W = −sin(l − c)。0 ≤ l₀ ≤ Ce、|c| ≤ Ce、0 < l₀ − c < π/2
     * 0 ≤ l ≤ l₀ で |R − 1| ≤ Ce²、|W|, |R'| ≤ Ce、|W'|, |R''| ≤ C
     * l < c + π/2 で R > 0、切り口の拘束 e2HamC(ℓ = 1、K = 2ℓ² = 2)をみたす(' は長さ l による本当の微分)
+
+  断り:極 l = c + π/2 では拘束を述べていない(r = 0 で割るため)。極の近くは厳密な帽子。
 -/
 import CFT.Junction.SmoothJunctionWidth
 import CFT.Junction.E2GeneralConstraint
