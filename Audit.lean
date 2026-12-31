@@ -6777,6 +6777,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SmoothJunction.ww_hasDeriv
 #print axioms CFT.SmoothJunction.ww_start
 #print axioms CFT.SmoothJunction.ww_end
+#print axioms CFT.SmoothJunction.wL_hasDeriv
 #print axioms CFT.SmoothJunction.wL_sq_le
 #print axioms CFT.SmoothJunction.wL_continuousOn
 #print axioms CFT.SmoothJunction.E_quadratic
