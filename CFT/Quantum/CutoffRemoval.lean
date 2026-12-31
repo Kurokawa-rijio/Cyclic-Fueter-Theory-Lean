@@ -44,7 +44,7 @@ theorem strong_limit {w : ℝ → E} {g : ℝ → ℝ} (h : ∀ a b, 0 < a → 0
   -- g の極限
   let G : Set ℝ := g '' Ioi 0
   have hG : BddAbove G := ⟨C, by rintro _ ⟨a, ha, rfl⟩; exact bd a ha⟩
-  have hne : G.Nonempty := ⟨g 1, 1, one_pos, rfl⟩
+  have hne : G.Nonempty := ⟨g 1, mem_image_of_mem g (show (1 : ℝ) ∈ Ioi (0 : ℝ) from one_pos)⟩
   have near : ∀ ε > 0, ∃ d > 0, ∀ a, 0 < a → a ≤ d → sSup G - ε < g a ∧ g a ≤ sSup G := fun ε he => by
     obtain ⟨_, ⟨d, hd, rfl⟩, h1⟩ := exists_lt_of_lt_csSup hne (show sSup G - ε < sSup G by linarith)
     exact ⟨d, hd, fun a ha hle => ⟨h1.trans_le (mono a d ha hle), le_csSup hG ⟨a, ha, rfl⟩⟩⟩
@@ -110,7 +110,7 @@ theorem kernel_integrable {a : ℝ} (ha : a < 1) (k : ℕ) :
     rwa [intervalIntegrable_iff_integrableOn_Ioc_of_le zero_le_one] at this
   refine Integrable.mono' hi ?_ ?_
   · refine Measurable.aestronglyMeasurable ?_
-    exact (measurable_id.pow_const _).mul (((Real.measurable_log.abs).const_add 1).pow_const k)
+    exact (measurable_id.pow_const _).mul (((continuous_abs.measurable.comp Real.measurable_log).const_add 1).pow_const k)
   · refine (ae_restrict_iff' measurableSet_Ioc).mpr (Eventually.of_forall fun x hx => ?_)
     have hx0 : 0 < x := hx.1
     have xt : 0 < x ^ t := Real.rpow_pos_of_pos hx0 t
