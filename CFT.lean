@@ -607,6 +607,7 @@ import CFT.Quantum.MagneticChargeThermo
 import CFT.Quantum.MagneticPhaseSelection
 import CFT.Quantum.MassAction
 import CFT.Quantum.MassActionSolve
+import CFT.Quantum.MassCommutator
 import CFT.Quantum.MeasureCut
 import CFT.Quantum.MeasureLimit
 import CFT.Quantum.MeasureMain

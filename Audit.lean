@@ -610,6 +610,7 @@ import CFT.Quantum.MagneticChargeThermo
 import CFT.Quantum.MagneticPhaseSelection
 import CFT.Quantum.MassAction
 import CFT.Quantum.MassActionSolve
+import CFT.Quantum.MassCommutator
 import CFT.Quantum.MeasureCut
 import CFT.Quantum.MeasureLimit
 import CFT.Quantum.MeasureMain
@@ -10937,6 +10938,13 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.MassAct.quantum_solution
 #print axioms CFT.MassAct.line_ratio
 #print axioms CFT.MassAct.quantum_rigid
+#print axioms CFT.MassCommutator.junction_ccr
+#print axioms CFT.MassCommutator.exp_cont
+#print axioms CFT.MassCommutator.exp_rev
+#print axioms CFT.MassCommutator.exp_mul_sub
+#print axioms CFT.MassCommutator.exp_split
+#print axioms CFT.MassCommutator.commutator_core
+#print axioms CFT.MassCommutator.commute_zero
 #print axioms CFT.Semiclassical.cut
 #print axioms CFT.Semiclassical.cutF_cc
 #print axioms CFT.Semiclassical.cutF_NF
