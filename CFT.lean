@@ -21,6 +21,7 @@ import CFT.Cartan.SecondStageConditions
 import CFT.Cartan.SecondStageDensity
 import CFT.Cartan.SecondStageEliminant
 import CFT.Cartan.SecondStageExactlyTwo
+import CFT.Cartan.SecondStageExceptional
 import CFT.Cartan.SecondStageExhaust
 import CFT.Cartan.SecondStageGeneric
 import CFT.Cartan.SecondStageHeadline
@@ -29,6 +30,7 @@ import CFT.Cartan.SecondStageJetFrame
 import CFT.Cartan.SecondStageJetTorsionA
 import CFT.Cartan.SecondStageJetTorsionB
 import CFT.Cartan.SecondStageJetTorsionC
+import CFT.Cartan.SecondStageProlong
 import CFT.Cartan.SecondStageRank12
 import CFT.Cartan.SecondStageRank12Near
 import CFT.Cartan.SecondStageRank12NearBridge

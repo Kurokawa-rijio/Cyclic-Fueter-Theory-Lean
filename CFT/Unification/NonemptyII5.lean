@@ -2,6 +2,7 @@ import CFT.Foundations.HypothesisType
 import CFT.Cartan.SecondStageHeadline
 import CFT.Cartan.SecondStageEliminant
 import CFT.Cartan.SecondStageExhaust
+import CFT.Cartan.SecondStageProlong
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
@@ -304,9 +305,12 @@ theorem exExhaust : hyp% CFT.Cartan.Jet.exhaust_iff := ⟨ℂ, inferInstance, in
 theorem exSecond : hyp% CFT.Cartan.Jet.second_frame :=
   ⟨ℂ, inferInstance, inferInstance, inferInstance, ℂ, inferInstance, inferInstance, fw w0, lw w0, H0, RingHom.id ℂ, trivial⟩
 
-/-- 例の点は、1 段目の式と 2 階の条件をみたす -/
+/-- 例の点は、1 段目の式と 2 階の条件をみたす（e_k = 0 なので s = 0 の自明な例） -/
 theorem x0_second : FirstStage (fw w0) (lw w0) ∧ ∃ s, SecondStage (pt x0 f0) E0 s :=
   ⟨(c2_iff H0.u01 H0.u02 H0.u12).1 H0, (exhaust_iff x0_dist f0 E0).2 x0_Sys⟩
+
+theorem exProlong : hyp% CFT.Cartan.Jet.prolong_iff :=
+  ⟨ℂ, inferInstance, inferInstance, ℂ, inferInstance, inferInstance, fw w0, lw w0, RingHom.id ℂ, H0.u01, H0.u02, H0.u12, (firstAt_frame H0 (RingHom.id ℂ)).1, trivial⟩
 
 end CFT.NonemptyII5
 
