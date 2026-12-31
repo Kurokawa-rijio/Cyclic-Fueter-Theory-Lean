@@ -34,7 +34,7 @@ theorem junction_ccr {R : Type*} [Ring R] [Algebra ℂ R] (φ₀ φ₁ p : R) (h
     rw [hd, sub_mul, mul_sub, h0, ← h1]; abel
   have e1 : d * d * (p * p) - p * p * (d * d) = (2 * (Complex.I * hb)) • (d * p + p * d) := by
     have a1 : d * (p * p) = p * p * d + (2 * (Complex.I * hb)) • p := by
-      rw [← mul_assoc, h, add_mul, mul_assoc, h, mul_add, smul_mul_assoc, one_mul, mul_smul_comm, mul_one, ← mul_assoc, mul_smul, two_smul]
+      rw [← mul_assoc, h, add_mul, mul_assoc, h, mul_add, smul_mul_assoc, one_mul, mul_smul_comm, mul_one, ← mul_assoc, two_mul, add_smul]
       abel
     rw [mul_assoc, a1, mul_add, ← mul_assoc, ← mul_assoc, mul_assoc (d * p) p d]
     have a2 : d * p * (p * d) = d * (p * p) * d := by noncomm_ring
