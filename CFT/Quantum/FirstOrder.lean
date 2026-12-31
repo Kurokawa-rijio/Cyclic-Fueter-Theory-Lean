@@ -45,7 +45,7 @@ theorem first_order {A : ℝ × ℝ → ℂ} (hA : ContDiff ℝ 1 A) {F F1 G G1 
           = ∫ y in (0 : ℝ)..1, fderiv ℝ A (F y + 0 * (ξ y * F1 y), G y) (ξ y * F1 y, 0) * (G1 y : ℂ) := by
         refine intervalIntegral.integral_congr fun y _ => ?_
         beta_reduce
-        rw [zero_mul, add_zero, show ((ξ y * F1 y, 0) : ℝ × ℝ) = (ξ y * F1 y) • ((1 : ℝ), (0 : ℝ)) by simp, map_smul, Complex.real_smul]
+        rw [zero_mul, add_zero, show ((ξ y * F1 y, 0) : ℝ × ℝ) = (ξ y * F1 y) • ((1 : ℝ), (0 : ℝ)) by simp, _root_.map_smul, Complex.real_smul]
         show _ * fderiv ℝ A (F y, G y) (1, 0) = _
         push_cast
         ring
@@ -82,10 +82,10 @@ theorem first_order {A : ℝ × ℝ → ℂ} (hA : ContDiff ℝ 1 A) {F F1 G G1 
           beta_reduce
           rw [zero_mul, add_zero, zero_mul, add_zero]
           have a1 : fderiv ℝ A (F y, G y) (F1 y, G1 y) = F1 y * fderiv ℝ A (F y, G y) (1, 0) + G1 y * fderiv ℝ A (F y, G y) (0, 1) := by
-            rw [show ((F1 y, G1 y) : ℝ × ℝ) = F1 y • ((1 : ℝ), (0 : ℝ)) + G1 y • ((0 : ℝ), (1 : ℝ)) by simp, map_add, map_smul, map_smul,
+            rw [show ((F1 y, G1 y) : ℝ × ℝ) = F1 y • ((1 : ℝ), (0 : ℝ)) + G1 y • ((0 : ℝ), (1 : ℝ)) by simp, map_add, _root_.map_smul, _root_.map_smul,
               Complex.real_smul, Complex.real_smul]
           have a2 : fderiv ℝ A (F y, G y) (0, ξ y * G1 y) = ((ξ y * G1 y : ℝ) : ℂ) * fderiv ℝ A (F y, G y) (0, 1) := by
-            rw [show ((0, ξ y * G1 y) : ℝ × ℝ) = (ξ y * G1 y) • ((0 : ℝ), (1 : ℝ)) by simp, map_smul, Complex.real_smul]
+            rw [show ((0, ξ y * G1 y) : ℝ × ℝ) = (ξ y * G1 y) • ((0 : ℝ), (1 : ℝ)) by simp, _root_.map_smul, Complex.real_smul]
           rw [a1, a2]
           show _ = _ - _ * fderiv ℝ A (F y, G y) (1, 0)
           push_cast
