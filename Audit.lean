@@ -1036,6 +1036,7 @@ import CFT.Quantum.WDWWavePacketZeroSpacingGeneral
 import CFT.Quantum.WDWWavePacketZeroUnique
 import CFT.Quantum.WDWWavePacketZeros
 import CFT.Quantum.WDWWavePacketZerosGeneral
+import CFT.Quantum.WickFock
 import CFT.Quantum.WickModes
 import CFT.Quantum.WignerRotationHolonomy
 import CFT.Quantum.XI3MarginalTrappedAssembly
@@ -17051,6 +17052,53 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.WDWWavePacketZerosGen.packetPhase_bump_zero_set_measure_zero_general
 #print axioms CFT.WDWWavePacketZerosGen.packetPhase_bump_ae_ne_zero_general
 #print axioms CFT.WDWWavePacketZerosGen.packetPhase_bump_zero_iff_general_example
+#print axioms CFT.WickF.DV.const
+#print axioms CFT.WickF.DV.sum
+#print axioms CFT.WickF.DV.scal
+#print axioms CFT.WickF.DO.const
+#print axioms CFT.WickF.DO.add
+#print axioms CFT.WickF.DO.smul
+#print axioms CFT.WickF.DO.S
+#print axioms CFT.WickF.DV.pair
+#print axioms CFT.WickF.Af_DO
+#print axioms CFT.WickF.Hf_DO
+#print axioms CFT.WickF.DO.neg
+#print axioms CFT.WickF.Two.P_DO
+#print axioms CFT.WickF.Two.Q_DO
+#print axioms CFT.WickF.Two.Jb_P
+#print axioms CFT.WickF.Two.Jb_Q
+#print axioms CFT.WickF.Two.ww_deriv
+#print axioms CFT.WickF.Two.jw_cont
+#print axioms CFT.WickF.Two.jv_cont
+#print axioms CFT.WickF.Two.comm_p
+#print axioms CFT.WickF.Two.comm_m
+#print axioms CFT.WickF.cf_eq
+#print axioms CFT.WickF.tp_ev
+#print axioms CFT.WickF.cf_br
+#print axioms CFT.WickF.int_K0
+#print axioms CFT.WickF.Two.tr_TF
+#print axioms CFT.WickF.Two.tr_TF'
+#print axioms CFT.WickF.op_c
+#print axioms CFT.WickF.op_s
+#print axioms CFT.WickF.am_osc
+#print axioms CFT.WickF.am_ab
+#print axioms CFT.WickF.am_X
+#print axioms CFT.WickF.lam_op
+#print axioms CFT.WickF.lam_am
+#print axioms CFT.WickF.tr_ap
+#print axioms CFT.WickF.end_ext
+#print axioms CFT.WickF.am'_osc
+#print axioms CFT.WickF.am'_X
+#print axioms CFT.WickF.beta_ne
+#print axioms CFT.WickF.z_ne
+#print axioms CFT.WickF.phys_ne
+#print axioms CFT.WickF.phys_jp
+#print axioms CFT.WickF.phys_jm
+#print axioms CFT.WickF.phys_gpp
+#print axioms CFT.WickF.phys_gmm
+#print axioms CFT.WickF.phys_gpm
+#print axioms CFT.WickF.phys_central
+#print axioms CFT.WickF.phys_central_minus
 #print axioms CFT.WickF.tpi_ne
 #print axioms CFT.WickF.ex_zero
 #print axioms CFT.WickF.ex_add

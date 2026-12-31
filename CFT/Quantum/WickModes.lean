@@ -131,6 +131,7 @@ theorem S_smul {A : ℕ → Module.End ℂ V} (hA : LF A) (r : ℂ) (c : ℕ →
   exact Finset.sum_congr rfl fun k _ => mul_smul _ _ _
 
 theorem lf_single (j : ℕ) : LF fun k : ℕ => (if k = j then 1 else 0 : Module.End ℂ V) := fun v => ⟨j + 1, fun k hk => by
+  show (if k = j then 1 else 0 : Module.End ℂ V) v = 0
   rw [if_neg (by omega)]
   rfl⟩
 
@@ -268,9 +269,9 @@ theorem L_X (h : Osc a) {X : Module.End ℂ V} (hX : ∀ k, a k * X = X * a k + 
       simp only [this, if_false, zero_smul]]
     simp
   show L h n (X v) = X (L h n v) + a n v
-  rw [L_apply, L_apply, map_smul, lin_finsum X (No_supp h n v), finsum_congr fun k => LinearMap.congr_fun (hN (n - k) k) v]
-  show (1 / 2 : ℂ) • ∑ᶠ k, (X (No a (n - k) k v) + ((if k = 0 then (1 : ℂ) else 0) • a (n - k) v + (if n - k = 0 then (1 : ℂ) else 0) • a k v)) = _
-  rw [finsum_add_distrib s1 ((s2.union s3).subset (support_add _ _)), finsum_add_distrib s2 s3, e2, e3]
+  have e0 : ∑ᶠ k, No a (n - k) k (X v) = ∑ᶠ k, (X (No a (n - k) k v) + ((if k = 0 then (1 : ℂ) else 0) • a (n - k) v + (if n - k = 0 then (1 : ℂ) else 0) • a k v)) :=
+    finsum_congr fun k => LinearMap.congr_fun (hN (n - k) k) v
+  rw [L_apply, L_apply, map_smul, lin_finsum X (No_supp h n v), e0, finsum_add_distrib s1 ((s2.union s3).subset (support_add _ _)), finsum_add_distrib s2 s3, e2, e3]
   module
 
 /-! ### 左右の状態の組 -/
@@ -568,7 +569,6 @@ theorem rel_L (γ : ℂ) (y : ℝ) (m : ℤ) :
     have e6 : ex (-m) y • (ex m y • D.a' (-m) + Hf D.ha' (-m + 1) (-y)) = D.a' (-m) + ex (-m) y • Hf D.ha' (-m + 1) (-y) := by
       rw [smul_add, smul_smul, mul_comm, e5, one_smul]
     rw [← e4] at e6
-    rw [neg_neg] at *
     unfold Q
     rw [mul_smul_comm, sub_mul, sub_mul, smul_mul_assoc, mul_sub, mul_sub, e1, e2, e3]
     have e7 : D.a' (-m) = ex (-m) y • (Hf D.ha' 1 (-y) - F') - ex (-m) y • Hf D.ha' (-m + 1) (-y) := by rw [e6]; abel
@@ -676,7 +676,8 @@ theorem br_ev (c d : ℤ →₀ ℂ) (x : ℝ) : evk 0 x (br c d) = evk 0 x d * 
     ring
   · simp only [map_add, h, h']
     ring
-  · rw [br_single, map_smul, map_smul, evk_single, evk_single, evk_single, evk_single, evk_single, ex_add, smul_eq_mul, smul_eq_mul]
+  · beta_reduce
+    rw [br_single, map_smul, map_smul, evk_single, evk_single, evk_single, evk_single, evk_single, ex_add, smul_eq_mul, smul_eq_mul]
     ring
 
 theorem K0_int (c d : ℤ →₀ ℂ) : ∫ x in (0 : ℝ)..1, evk 0 x d * evk 3 x c = K0 c d := by
@@ -751,6 +752,7 @@ theorem TF_comm (h : Osc a) {e : ℤ} (he : e * e = 1) (c d : ℤ →₀ ℂ) :
         linear_combination (-(e : ℂ) * n ^ 3 / 12) * hc
       · rfl
     have hz := z0_tpi
+    beta_reduce
     rw [br_single, map_smul, map_smul, hs, K0_single, TF_single, TF_single]
     simp only [smul_mul_assoc, mul_smul_comm]
     rw [hv, hk]
@@ -782,6 +784,7 @@ theorem TF_commute (ha : Osc a) (hb : Osc b) (h : ∀ m n, a m * b n = b n * a m
   · simp only [map_add, add_mul, mul_add, h, h']
   · simp only [map_add, add_mul, mul_add, h, h']
   · have k := GravC.L_commute hb (L ha (-(e * n))) (fun j => (GravC.L_commute ha (b j) (fun i => (h i j).symm) _).symm) (-(e' * m))
+    beta_reduce
     rw [TF_single, TF_single]
     simp only [smul_mul_assoc, mul_smul_comm]
     unfold Ls
@@ -817,6 +820,6 @@ theorem Two.rel_TF (D : Two V Λ) (γ : ℂ) {e : ℤ} (he : e * e = 1) {x y : �
     convert h1 using 1
     · ring
     · push_cast
-      linear_combination (-(γ ^ 2 * t * tpi * n * ex n y)) * hc
+      linear_combination (γ ^ 2 * t * tpi * n * ex n y) * hc
 
 end CFT.WickF
