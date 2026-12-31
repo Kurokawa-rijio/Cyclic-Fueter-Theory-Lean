@@ -32,6 +32,7 @@ import CFT.Cartan.SecondStageJetFrame
 import CFT.Cartan.SecondStageJetTorsionA
 import CFT.Cartan.SecondStageJetTorsionB
 import CFT.Cartan.SecondStageJetTorsionC
+import CFT.Cartan.SecondStageNondegenerate
 import CFT.Cartan.SecondStageProlong
 import CFT.Cartan.SecondStageRank12
 import CFT.Cartan.SecondStageRank12Near
@@ -44,6 +45,8 @@ import CFT.Cartan.SecondStageRank12NearMinorC
 import CFT.Cartan.SecondStageRank12NearSelRow
 import CFT.Cartan.SecondStageRank12NearStarForms
 import CFT.Cartan.SecondStageRankLocus
+import CFT.Cartan.SecondStageSpecial
+import CFT.Cartan.SecondStageSpecialAlgebra
 import CFT.Cartan.SecondStageSystem
 import CFT.Cartan.SecondStageSystemDefs
 import CFT.Cartan.TorsionLeftKernel
@@ -2102,6 +2105,18 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Cartan.Jet.Tl_121
 #print axioms CFT.Cartan.Jet.Tl_122
 #print axioms CFT.Cartan.Jet.L0_jet
+#print axioms CFT.Cartan.Jet.perm_Riem
+#print axioms CFT.Cartan.Jet.perm_Ric
+#print axioms CFT.Cartan.Jet.perm_ricD
+#print axioms CFT.Cartan.Jet.perm_nabla
+#print axioms CFT.Cartan.Jet.perm_unit
+#print axioms CFT.Cartan.Jet.C2_perm
+#print axioms CFT.Cartan.Jet.coef_iff
+#print axioms CFT.Cartan.Jet.coef_iff'
+#print axioms CFT.Cartan.Jet.one_zero
+#print axioms CFT.Cartan.Jet.two_zero
+#print axioms CFT.Cartan.Jet.eta_zero_real
+#print axioms CFT.Cartan.Jet.c2_nondegenerate
 #print axioms CFT.Cartan.Jet.chain_Gm
 #print axioms CFT.Cartan.Jet.DGm_map
 #print axioms CFT.Cartan.Jet.Gm_deriv_pt
@@ -2245,6 +2260,61 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Cartan.Jet.ker_hess
 #print axioms CFT.Cartan.Jet.inj_iff
 #print axioms CFT.Cartan.Jet.rank_iff
+#print axioms CFT.Cartan.Jet.ekv
+#print axioms CFT.Cartan.Jet.hpqr
+#print axioms CFT.Cartan.Jet.uq
+#print axioms CFT.Cartan.Jet.ur
+#print axioms CFT.Cartan.Jet.up
+#print axioms CFT.Cartan.Jet.up'
+#print axioms CFT.Cartan.Jet.ekq
+#print axioms CFT.Cartan.Jet.ekr
+#print axioms CFT.Cartan.Jet.dq0
+#print axioms CFT.Cartan.Jet.dr0
+#print axioms CFT.Cartan.Jet.dq1
+#print axioms CFT.Cartan.Jet.dr1
+#print axioms CFT.Cartan.Jet.dq2
+#print axioms CFT.Cartan.Jet.dr2
+#print axioms CFT.Cartan.Jet.eta_X
+#print axioms CFT.Cartan.Jet.eta_f3
+#print axioms CFT.Cartan.Jet.eta_f1
+#print axioms CFT.Cartan.Jet.eta_f0
+#print axioms CFT.Cartan.Jet.eta_e0c
+#print axioms CFT.Cartan.Jet.eta_e1c
+#print axioms CFT.Cartan.Jet.eta_e0b
+#print axioms CFT.Cartan.Jet.eta_e1a
+#print axioms CFT.Cartan.Jet.eta_e2a
+#print axioms CFT.Cartan.Jet.eta_e2b
+#print axioms CFT.Cartan.Jet.eta_T12
+#print axioms CFT.Cartan.Jet.eta_T02
+#print axioms CFT.Cartan.Jet.eta_zero
+#print axioms CFT.Cartan.Jet.ga_X
+#print axioms CFT.Cartan.Jet.ga_f2
+#print axioms CFT.Cartan.Jet.ga_f0
+#print axioms CFT.Cartan.Jet.ga_f1
+#print axioms CFT.Cartan.Jet.ga_e0h
+#print axioms CFT.Cartan.Jet.ga_e1h
+#print axioms CFT.Cartan.Jet.ga_e1a
+#print axioms CFT.Cartan.Jet.ga_e0b
+#print axioms CFT.Cartan.Jet.ga_W
+#print axioms CFT.Cartan.Jet.ga_V
+#print axioms CFT.Cartan.Jet.ga_Z
+#print axioms CFT.Cartan.Jet.BB_mapR
+#print axioms CFT.Cartan.Jet.pq0
+#print axioms CFT.Cartan.Jet.pr0
+#print axioms CFT.Cartan.Jet.pp0
+#print axioms CFT.Cartan.Jet.gamma_zero
+#print axioms CFT.Cartan.Jet.single_Q
+#print axioms CFT.Cartan.Jet.alpha_beta_zero
+#print axioms CFT.Cartan.Jet.all_zero
+#print axioms CFT.Cartan.Jet.all_zero_real
+#print axioms CFT.Cartan.Jet.const_alg
+#print axioms CFT.Cartan.Jet.single_alg
+#print axioms CFT.Cartan.Jet.N_pos
+#print axioms CFT.Cartan.Jet.M_pos
+#print axioms CFT.Cartan.Jet.A_pos
+#print axioms CFT.Cartan.Jet.double_a
+#print axioms CFT.Cartan.Jet.double_b
+#print axioms CFT.Cartan.Jet.double_alg
 #print axioms CFT.Cartan.Jet.aff_0
 #print axioms CFT.Cartan.Jet.aff_1
 #print axioms CFT.Cartan.Jet.aff_2
@@ -22175,6 +22245,11 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NonemptyII5.exProlongFull
 #print axioms CFT.NonemptyII5.exRicP
 #print axioms CFT.NonemptyII5.exRicPt
+#print axioms CFT.NonemptyII5.abc0
+#print axioms CFT.NonemptyII5.exAllZero
+#print axioms CFT.NonemptyII5.exSingleQ
+#print axioms CFT.NonemptyII5.exGaZ
+#print axioms CFT.NonemptyII5.exC2Perm
 #print axioms CFT.NonemptyIX14.pos
 #print axioms CFT.NonemptyIX14.dθ
 #print axioms CFT.NonemptyIX14.wθ

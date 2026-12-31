@@ -30,6 +30,7 @@ import CFT.Cartan.SecondStageJetFrame
 import CFT.Cartan.SecondStageJetTorsionA
 import CFT.Cartan.SecondStageJetTorsionB
 import CFT.Cartan.SecondStageJetTorsionC
+import CFT.Cartan.SecondStageNondegenerate
 import CFT.Cartan.SecondStageProlong
 import CFT.Cartan.SecondStageRank12
 import CFT.Cartan.SecondStageRank12Near
@@ -42,6 +43,8 @@ import CFT.Cartan.SecondStageRank12NearMinorC
 import CFT.Cartan.SecondStageRank12NearSelRow
 import CFT.Cartan.SecondStageRank12NearStarForms
 import CFT.Cartan.SecondStageRankLocus
+import CFT.Cartan.SecondStageSpecial
+import CFT.Cartan.SecondStageSpecialAlgebra
 import CFT.Cartan.SecondStageSystem
 import CFT.Cartan.SecondStageSystemDefs
 import CFT.Cartan.TorsionLeftKernel

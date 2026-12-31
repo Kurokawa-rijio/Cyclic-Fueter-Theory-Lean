@@ -67,7 +67,7 @@ theorem Pi_line (x y : ℍ[ℝ]) (t : ℝ) : Pi (x + t • y) = Pi x + t • Pi 
 theorem Pp_line (x y : ℍ[ℝ]) (t : ℝ) : Pp (x + t • y) = Pp x + t • Pp y := by ext <;> simp [Pp]
 
 theorem line_mul (q p b : ℍ[ℝ]) (t : ℝ) : star (q + t • p) * b = star q * b + t • (star p * b) := by
-  rw [star_add, star_smul, star_trivial, add_mul, smul_mul_assoc]
+  rw [star_add, Quaternion.star_smul, add_mul, smul_mul_assoc]
 
 theorem along {f : ℝ → ℝ} {f1 s : ℝ} (hf : HasDerivAt f f1 s) (a : ℝ) : HasDerivAt (fun t : ℝ => f (s + t * a)) (f1 * a) 0 := by
   have h : HasDerivAt (fun t : ℝ => s + t * a) a 0 := by
