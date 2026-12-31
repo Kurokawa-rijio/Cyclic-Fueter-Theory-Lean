@@ -201,6 +201,7 @@ import CFT.Foundations.SphereHyperboloidDuality
 import CFT.Foundations.SphereIntegral
 import CFT.Foundations.SphereOperators
 import CFT.Foundations.SphereRelative
+import CFT.Foundations.SphericalConnection
 import CFT.Foundations.SquareFubini
 import CFT.Foundations.TrigFunctionField
 import CFT.Foundations.UniformExpansion
@@ -4496,6 +4497,33 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SphereCalc.SV.KW_symm
 #print axioms CFT.SphereCalc.SV.KW_sub
 #print axioms CFT.SphereCalc.SV.gap_near
+#print axioms CFT.QSphere.half_cos
+#print axioms CFT.QSphere.half_sin
+#print axioms CFT.QSphere.qs_deriv
+#print axioms CFT.QSphere.trig2
+#print axioms CFT.QSphere.qs_unit
+#print axioms CFT.QSphere.theta_th
+#print axioms CFT.QSphere.theta_ph
+#print axioms CFT.QSphere.conA_section
+#print axioms CFT.QSphere.D1_smul
+#print axioms CFT.QSphere.k1_has
+#print axioms CFT.QSphere.cp_pd
+#print axioms CFT.QSphere.cq_pd
+#print axioms CFT.QSphere.curv_table
+#print axioms CFT.QSphere.D1_div
+#print axioms CFT.QSphere.gravity_table
+#print axioms CFT.QSphere.pT_anti
+#print axioms CFT.QSphere.qT_anti
+#print axioms CFT.QSphere.fT_anti
+#print axioms CFT.QSphere.G_table
+#print axioms CFT.QSphere.einSph_master
+#print axioms CFT.QSphere.master_bianchi
+#print axioms CFT.QSphere.ymF_color
+#print axioms CFT.QSphere.gauge_curvature
+#print axioms CFT.QSphere.ymT_master
+#print axioms CFT.QSphere.einstein_master
+#print axioms CFT.QSphere.eymFull_quaternion
+#print axioms CFT.QSphere.einSync_quaternion
 #print axioms CFT.Superpose.norm_sq_le
 #print axioms CFT.Superpose.cs_fubini
 #print axioms CFT.TrigField.phi_fst
