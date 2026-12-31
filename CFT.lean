@@ -175,6 +175,7 @@ import CFT.Foundations.QuaternionCommutantSO4
 import CFT.Foundations.QuaternionConventionsNorm
 import CFT.Foundations.QuaternionCurvature
 import CFT.Foundations.QuaternionEinstein
+import CFT.Foundations.QuaternionEinsteinHeadline
 import CFT.Foundations.QuaternionMechanics
 import CFT.Foundations.RayleighSchrodingerPerturbation
 import CFT.Foundations.RealFormsQuantumMetric
