@@ -6,13 +6,15 @@
     1. `bracket_im`・`Om_bracket`：四元数の交換子 [A, A'] は、行列 Ω の交換子に対応する
     2. `Om_curv`：F = dA + A∧A（成分は `cP`・`cQ`）の行列は、Ω の曲率 dΩ + Ω∧Ω
     3. `gauge_curv`：Γ = e⁻¹(de + Ωe) の曲率は e⁻¹(dΩ + Ω∧Ω)e
-    4. `gamma_symm`・`gamma_metric`・`gamma_lower`：A が捩れ 0 なら、Γ は対称で、計量を保ち、Christoffel 記号に一致する
+    4. `gamma_symm`・`gamma_metric`・`gamma_lower`：Γ は計量を保つ（捩れ 0 は不要）。A が捩れ 0 なら、Γ は対称で、Christoffel 記号に一致する
     5. `chr2_eq`・`dchr2_eq`：計量の jet（`MetricJet`）から作った Christoffel 記号とその微分は、Γ とその微分の値
     6. `ricci_eq`・`einstein_eq`：座標の Ricci・Einstein テンソル（`DiagonalMetricCurvature.ricciOf`・`einsteinOf`）は、
-       四元数の曲率 F から作った `QEinstein.Ric`・`QEinstein.G` を枠で移したもの。計量に対称性は仮定しない
+       四元数の曲率 F から作った `QEinstein.Ric`・`QEinstein.G` を枠で移したもの。計量に等長対称性（Killing ベクトル）は仮定しない
 
-  断り：枠 e が与えられ、可逆であることを仮定する。捩れ 0 の接続 p, q が S の中にあることも仮定である
-  （点ごとの存在と一意性は `torsion_unique`）。
+  断り：枠 e が与えられ、可逆であることを仮定する。捩れ 0 の接続 p, q が S の中にあることも、このファイルでは仮定。
+  2 が S で可逆なら、存在は `QuaternionEinsteinHeadline.lean` の `exists_connection` が示す。
+  S に値をとる F は、四元数としてではなく成分 `cP`・`cQ` で定義した。交換子の形は、実数値の `bracket_im` と同じ式である。
+  等式は点 φ ごと。S は導分で閉じるので、例は C^∞ 級の関数。D と φ を偏微分と点での評価に取ったときに普通の jet になる
 -/
 import CFT.Foundations.QuaternionEinstein
 import CFT.Geometry.DiagonalMetricCurvature

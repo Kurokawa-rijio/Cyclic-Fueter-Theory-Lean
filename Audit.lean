@@ -180,6 +180,7 @@ import CFT.Foundations.QuaternionCurvature
 import CFT.Foundations.QuaternionEinstein
 import CFT.Foundations.QuaternionEinsteinHeadline
 import CFT.Foundations.QuaternionMechanics
+import CFT.Foundations.QuaternionSphericalBridge
 import CFT.Foundations.RayleighSchrodingerPerturbation
 import CFT.Foundations.RealFormsQuantumMetric
 import CFT.Foundations.RiccatiFocusing
@@ -4202,6 +4203,14 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.QuatMech.dq_add
 #print axioms CFT.QuatMech.frame_geodesic_speed
 #print axioms CFT.QuatMech.attitude_unit
+#print axioms CFT.QEinstein.met_diag
+#print axioms CFT.QEinstein.imet_diag
+#print axioms CFT.QEinstein.d_inv
+#print axioms CFT.QEinstein.sE_inv
+#print axioms CFT.QEinstein.jet_sph
+#print axioms CFT.QEinstein.einSph_quaternion
+#print axioms CFT.QEinstein.stress_frame
+#print axioms CFT.QEinstein.ymT_frame
 #print axioms CFT.Perturb.rs_coefficients
 #print axioms CFT.Perturb.rs_single_level
 #print axioms CFT.Perturb.z28d_from_rs
