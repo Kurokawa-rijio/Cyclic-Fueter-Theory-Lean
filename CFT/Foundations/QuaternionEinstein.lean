@@ -61,7 +61,7 @@ theorem vec_inj {x y : Fin 4 → ℝ} (h : vec x = vec y) : x = y := by
   · exact h3
 
 /-- so(1,3) の行列 Ω^d_c：p は回転、q はブースト -/
-def Om (p q : Fin 3 → ℝ) : Fin 4 → Fin 4 → ℝ :=
+def Om {S : Type*} [Ring S] (p q : Fin 3 → S) : Fin 4 → Fin 4 → S :=
   ![![0, 2 * q 0, 2 * q 1, 2 * q 2], ![2 * q 0, 0, -2 * p 2, 2 * p 1],
     ![2 * q 1, 2 * p 2, 0, -2 * p 0], ![2 * q 2, -2 * p 1, 2 * p 0, 0]]
 
@@ -132,27 +132,22 @@ theorem Om_sol {τ : Fin 4 → Fin 4 → Fin 4 → ℝ} (hτ : ∀ d a b, τ d a
     ring
   have z : ∀ d, K τ d d a = 0 := fun d => by linarith [s d d]
   fin_cases d <;> fin_cases b <;> simp [Om, solP, solQ, eta, z] <;>
-    first
-      | ring
-      | (rw [s 1 0]; ring)
-      | (rw [s 2 0]; ring)
-      | (rw [s 3 0]; ring)
-      | (rw [s 1 2]; ring)
-      | (rw [s 3 1]; ring)
-      | (rw [s 2 3]; ring)
+    linarith [s 1 0, s 2 0, s 3 0, s 1 2, s 3 1, s 2 3]
 
 /-- dE の値を決めると、捩れ 0 の接続 A がただ一つある -/
 theorem torsion_unique {τ : Fin 4 → Fin 4 → Fin 4 → ℝ} (hτ : ∀ d a b, τ d a b = -τ d b a) :
     ∃! A : (Fin 4 → Fin 3 → ℝ) × (Fin 4 → Fin 3 → ℝ), TorsionFree τ A.1 A.2 := by
   have e2 : ∀ d, eta d * eta d = 1 := by intro d; fin_cases d <;> simp [eta]
   refine ⟨(solP τ, solQ τ), ?_, ?_⟩
-  · rw [torsion_real]
+  · show TorsionFree τ (solP τ) (solQ τ)
+    rw [torsion_real]
     intro d a b
     rw [Om_sol hτ, Om_sol hτ]
     unfold K
     linear_combination (-(τ d a b)) * e2 d + (eta d * eta d / 2) * hτ d b a - (eta d * eta a / 2) * hτ a d b
       + (eta d * eta b / 2) * hτ b a d
   · rintro ⟨p, q⟩ h
+    replace h : TorsionFree τ p q := h
     rw [torsion_real] at h
     have k := K_of_torsion h
     refine Prod.ext (funext fun a => funext fun n => ?_) (funext fun a => funext fun n => ?_)
