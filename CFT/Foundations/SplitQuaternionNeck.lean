@@ -15,7 +15,7 @@
 -/
 import CFT.Foundations.QuaternionEinstein
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 namespace CFT.QSplit
 
