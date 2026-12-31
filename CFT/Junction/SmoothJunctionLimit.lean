@@ -108,7 +108,7 @@ theorem V_le {s : ℝ} (h : 0 ≤ s) : V s ≤ st s * om s := by
 theorem X_le {s : ℝ} (h : 0 ≤ s) : 2 * X s ≤ om s ^ 2 := by
   have k := mono_of (f := fun s => om s ^ 2 - 2 * X s) (f' := fun s => 2 * om s * st s - 2 * V s) (a := 0)
     (fun s => (((om_hasDeriv s).pow 2).sub ((X_hasDeriv s).const_mul 2)).congr_deriv (by simp))
-    (fun s hs => by nlinarith [V_le hs]) le_rfl h
+    (fun s hs => by show 0 ≤ 2 * om s * st s - 2 * V s; nlinarith [V_le hs]) le_rfl h
   simp only [om_zero le_rfl, X_zero] at k
   linarith
 
@@ -258,7 +258,7 @@ theorem E_quadratic {m : ℝ} (hm : 0 < m) : ∃ B K : ℝ, 0 < K ∧ ∀ k, E m
       (fun s _ => (dβ s).continuousAt.continuousWithinAt) (fun s _ => dβ s)
     have e1 : β 1 = 0 := by simp [β, ch_start hm le_rfl]
     have e2 : 0 < β (1 + m / 2) := by
-      have : (1 + m / 2 - 1) / m = 1 / 2 := by field_simp
+      have : (1 + m / 2 - 1) / m = 1 / 2 := by field_simp; ring
       simp only [β, ch, this]
       exact mul_pos (st_pos (by norm_num)) (sub_pos.mpr (st_lt (by norm_num)))
     have hb : 0 < b c := by rw [hbc, e1, sub_zero]; exact div_pos e2 (by linarith)
@@ -303,6 +303,7 @@ theorem end_le {m : ℝ} (hm : 1 ≤ m) (hM : ∀ s, deriv st s ≤ m) : V 1 ^ 2
     _ = V (1 + m) ^ 2 := by
         rw [Real.exp_sub, two_mul, two_mul, Real.exp_add, Real.exp_add, Real.exp_log v1, Real.exp_log v2]
         field_simp
+        ring
 
 /-- 極限 e = 0 で、終点の値は λ とともに帽子の値をまたぎ、ちょうど帽子に乗る λ がある -/
 theorem limit_shoot : ∃ m : ℝ, 1 ≤ m ∧ V 1 ^ 2 * Real.exp (E m 0) < 2 * X (1 + m) ∧
@@ -338,7 +339,8 @@ theorem limit_shoot : ∃ m : ℝ, 1 ≤ m ∧ V 1 ^ 2 * Real.exp (E m 0) < 2 * 
     linarith
   refine ⟨m, hm, lo, L, L0, hi, ?_⟩
   have c : Continuous fun k => V 1 ^ 2 * Real.exp (E m k) := by
-    simp only [hE]
+    rw [show (fun k => V 1 ^ 2 * Real.exp (E m k)) = fun k => V 1 ^ 2 * Real.exp (E m 0 + k * B + k ^ 2 * K) from
+      funext fun k => by rw [hE k]]
     exact continuous_const.mul (Real.continuous_exp.comp ((continuous_const.add (continuous_id.mul continuous_const)).add
       ((continuous_id.pow 2).mul continuous_const)))
   obtain ⟨k, hk, e⟩ := intermediate_value_Ioo L0.le c.continuousOn ⟨lo, hi⟩
