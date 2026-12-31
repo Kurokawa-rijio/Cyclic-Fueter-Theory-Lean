@@ -176,6 +176,7 @@ import CFT.Foundations.QuasiModeBound
 import CFT.Foundations.QuaternionBasics
 import CFT.Foundations.QuaternionCommutantSO4
 import CFT.Foundations.QuaternionConventionsNorm
+import CFT.Foundations.QuaternionEinstein
 import CFT.Foundations.QuaternionMechanics
 import CFT.Foundations.RayleighSchrodingerPerturbation
 import CFT.Foundations.RealFormsQuantumMetric
@@ -4133,6 +4134,24 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.QuaternionConventions.qnorm_mul
 #print axioms CFT.QuaternionConventions.unit_mul_unit
 #print axioms CFT.QuaternionConventions.quaternion_conventions_and_norm_mul
+#print axioms CFT.QEinstein.im_surj
+#print axioms CFT.QEinstein.vec_eq
+#print axioms CFT.QEinstein.vec_inj
+#print axioms CFT.QEinstein.act
+#print axioms CFT.QEinstein.Om_eta
+#print axioms CFT.QEinstein.vec_add
+#print axioms CFT.QEinstein.vec_sub
+#print axioms CFT.QEinstein.vec_zero
+#print axioms CFT.QEinstein.torsion_real
+#print axioms CFT.QEinstein.K_of_torsion
+#print axioms CFT.QEinstein.Om_sol
+#print axioms CFT.QEinstein.torsion_unique
+#print axioms CFT.QEinstein.einstein_dual
+#print axioms CFT.QEinstein.einstein_of_bianchi
+#print axioms CFT.QEinstein.stress_product
+#print axioms CFT.QEinstein.vec_sum
+#print axioms CFT.QEinstein.vec_smul
+#print axioms CFT.QEinstein.einstein_iff
 #print axioms CFT.QuatMech.ks_pure
 #print axioms CFT.QuatMech.ks_norm
 #print axioms CFT.QuatMech.ks_velocity

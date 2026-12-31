@@ -173,6 +173,7 @@ import CFT.Foundations.QuasiModeBound
 import CFT.Foundations.QuaternionBasics
 import CFT.Foundations.QuaternionCommutantSO4
 import CFT.Foundations.QuaternionConventionsNorm
+import CFT.Foundations.QuaternionEinstein
 import CFT.Foundations.QuaternionMechanics
 import CFT.Foundations.RayleighSchrodingerPerturbation
 import CFT.Foundations.RealFormsQuantumMetric
