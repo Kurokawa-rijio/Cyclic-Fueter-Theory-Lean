@@ -32,10 +32,10 @@ noncomputable def conB (c : ℝ) (α u v : ℝ → ℝ) (s : ℝ) (q : ℍ[ℝ])
   (c • Pi (star q * w.2) + (α s * w.1) • qi) + (u s • Pp (star q * w.2) + v s • (qi * Pp (star q * w.2)))
 
 /-- P ∧ Q（1 形式どうし） -/
-def wedge (P Q : ℝ × ℍ[ℝ] → ℍ[ℝ]) (x y : ℝ × ℍ[ℝ]) : ℍ[ℝ] := P x * Q y - P y * Q x
+noncomputable def wedge (P Q : ℝ × ℍ[ℝ] → ℍ[ℝ]) (x y : ℝ × ℍ[ℝ]) : ℍ[ℝ] := P x * Q y - P y * Q x
 
 /-- 1 形式と 2 形式の外積 -/
-def wedge3 (P : ℝ × ℍ[ℝ] → ℍ[ℝ]) (F : ℝ × ℍ[ℝ] → ℝ × ℍ[ℝ] → ℍ[ℝ]) (x y z : ℝ × ℍ[ℝ]) : ℍ[ℝ] :=
+noncomputable def wedge3 (P : ℝ × ℍ[ℝ] → ℍ[ℝ]) (F : ℝ × ℍ[ℝ] → ℝ × ℍ[ℝ] → ℍ[ℝ]) (x y z : ℝ × ℍ[ℝ]) : ℍ[ℝ] :=
   P x * F y z - P y * F x z + P z * F x y
 
 /-- 曲率 dA + A∧A -/
