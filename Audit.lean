@@ -335,7 +335,9 @@ import CFT.Junction.RealFunctionClosings
 import CFT.Junction.RealFunctionJunction
 import CFT.Junction.RootJunctionJump
 import CFT.Junction.SmallSecondOrder
+import CFT.Junction.SmoothJunctionLimit
 import CFT.Junction.SmoothJunctionLinear
+import CFT.Junction.SmoothJunctionShoot
 import CFT.Junction.SmoothJunctionStart
 import CFT.Junction.SphericalJunction
 import CFT.Quantum.AdiabaticMode
@@ -934,6 +936,8 @@ import CFT.Quantum.SemiclassicalLimit
 import CFT.Quantum.SemiclassicalMeasure
 import CFT.Quantum.SemiclassicalWigner
 import CFT.Quantum.SemigroupGenerator
+import CFT.Quantum.ShiftPotential
+import CFT.Quantum.ShiftRep
 import CFT.Quantum.Sl2Multiplicity
 import CFT.Quantum.SphericalJetRealization
 import CFT.Quantum.SphericalReductionAngleDensity
@@ -6757,6 +6761,48 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SmoothJunction.I2_sub
 #print axioms CFT.SmoothJunction.cur_continuous
 #print axioms CFT.SmoothJunction.exists_small
+#print axioms CFT.SmoothJunction.st_hasDeriv
+#print axioms CFT.SmoothJunction.st'_continuous
+#print axioms CFT.SmoothJunction.st'_nonneg
+#print axioms CFT.SmoothJunction.st'_bound
+#print axioms CFT.SmoothJunction.st_pos
+#print axioms CFT.SmoothJunction.st_lt
+#print axioms CFT.SmoothJunction.I1_pos
+#print axioms CFT.SmoothJunction.I2_pos
+#print axioms CFT.SmoothJunction.G0_continuous
+#print axioms CFT.SmoothJunction.V_hasDeriv
+#print axioms CFT.SmoothJunction.X_hasDeriv
+#print axioms CFT.SmoothJunction.V_continuous
+#print axioms CFT.SmoothJunction.X_continuous
+#print axioms CFT.SmoothJunction.V_pos
+#print axioms CFT.SmoothJunction.X_pos
+#print axioms CFT.SmoothJunction.V_zero
+#print axioms CFT.SmoothJunction.X_zero
+#print axioms CFT.SmoothJunction.mono_of
+#print axioms CFT.SmoothJunction.V_le
+#print axioms CFT.SmoothJunction.X_le
+#print axioms CFT.SmoothJunction.V_lt
+#print axioms CFT.SmoothJunction.om_sub_V
+#print axioms CFT.SmoothJunction.Q_pos
+#print axioms CFT.SmoothJunction.Q_sq
+#print axioms CFT.SmoothJunction.Q_continuous
+#print axioms CFT.SmoothJunction.Q_hasDeriv
+#print axioms CFT.SmoothJunction.V_le_Q
+#print axioms CFT.SmoothJunction.Q_le_om
+#print axioms CFT.SmoothJunction.ch_hasDeriv
+#print axioms CFT.SmoothJunction.ch_continuous
+#print axioms CFT.SmoothJunction.ch'_continuous
+#print axioms CFT.SmoothJunction.ch_start
+#print axioms CFT.SmoothJunction.ch_end
+#print axioms CFT.SmoothJunction.ww_hasDeriv
+#print axioms CFT.SmoothJunction.ww_start
+#print axioms CFT.SmoothJunction.ww_end
+#print axioms CFT.SmoothJunction.wL_hasDeriv
+#print axioms CFT.SmoothJunction.wL_sq_le
+#print axioms CFT.SmoothJunction.wL_continuousOn
+#print axioms CFT.SmoothJunction.E_quadratic
+#print axioms CFT.SmoothJunction.end_le
+#print axioms CFT.SmoothJunction.limit_shoot
 #print axioms CFT.SmoothJunction.constr_of_linear
 #print axioms CFT.SmoothJunction.linA_continuous
 #print axioms CFT.SmoothJunction.linY_continuous
@@ -6768,6 +6814,39 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SmoothJunction.linY_of_b_zero
 #print axioms CFT.SmoothJunction.linY_pos_of_b_zero
 #print axioms CFT.SmoothJunction.shoot
+#print axioms CFT.SmoothJunction.exists_isStart
+#print axioms CFT.SmoothJunction.cl_continuous
+#print axioms CFT.SmoothJunction.cl_pos
+#print axioms CFT.SmoothJunction.cl_eq
+#print axioms CFT.SmoothJunction.rE_pos
+#print axioms CFT.SmoothJunction.IsStart.gpos
+#print axioms CFT.SmoothJunction.IsStart.v_pos
+#print axioms CFT.SmoothJunction.IsStart.x_pos
+#print axioms CFT.SmoothJunction.IsStart.q_pos
+#print axioms CFT.SmoothJunction.IsStart.r_continuous
+#print axioms CFT.SmoothJunction.IsStart.q_continuous
+#print axioms CFT.SmoothJunction.IsStart.v0
+#print axioms CFT.SmoothJunction.IsStart.x0
+#print axioms CFT.SmoothJunction.IsStart.r0
+#print axioms CFT.SmoothJunction.IsStart.q0
+#print axioms CFT.SmoothJunction.IsStart.w0
+#print axioms CFT.SmoothJunction.IsStart.a0
+#print axioms CFT.SmoothJunction.IsStart.b0
+#print axioms CFT.SmoothJunction.IsStart.Zt0
+#print axioms CFT.SmoothJunction.IsStart.Z10
+#print axioms CFT.SmoothJunction.IsStart.ZZ_limit
+#print axioms CFT.SmoothJunction.IsStart.ZZ_zero_pos
+#print axioms CFT.SmoothJunction.IsStart.comp_cl
+#print axioms CFT.SmoothJunction.IsStart.w_continuous
+#print axioms CFT.SmoothJunction.IsStart.w'_continuous
+#print axioms CFT.SmoothJunction.IsStart.a_continuous
+#print axioms CFT.SmoothJunction.IsStart.b_continuous
+#print axioms CFT.SmoothJunction.IsStart.Z1_continuous
+#print axioms CFT.SmoothJunction.IsStart.Zt_continuous
+#print axioms CFT.SmoothJunction.IsStart.ZZ_continuous
+#print axioms CFT.SmoothJunction.IsStart.ZZ_hasDeriv
+#print axioms CFT.SmoothJunction.IsStart.ZZ_one
+#print axioms CFT.SmoothJunction.exists_shoot
 #print axioms CFT.SmoothJunction.st_nonneg
 #print axioms CFT.SmoothJunction.st_le
 #print axioms CFT.SmoothJunction.st_zero
@@ -15507,6 +15586,46 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PhysInner.ug_skew
 #print axioms CFT.PhysInner.ug_deriv
 #print axioms CFT.PhysInner.ug_deriv_neg
+#print axioms CFT.ShiftPot.alpha_iff
+#print axioms CFT.ShiftPot.us_weight
+#print axioms CFT.ShiftPot.us_limit
+#print axioms CFT.ShiftRep.ctn
+#print axioms CFT.ShiftRep.sh_X
+#print axioms CFT.ShiftRep.ind_eq
+#print axioms CFT.ShiftRep.ind_int
+#print axioms CFT.ShiftRep.ind_val
+#print axioms CFT.ShiftRep.lin1
+#print axioms CFT.ShiftRep.lin2
+#print axioms CFT.ShiftRep.shE
+#print axioms CFT.ShiftRep.sh_int1
+#print axioms CFT.ShiftRep.sh_int2
+#print axioms CFT.ShiftRep.shE'
+#print axioms CFT.ShiftRep.lin1'
+#print axioms CFT.ShiftRep.sh_X'
+#print axioms CFT.ShiftRep.hh_deriv
+#print axioms CFT.ShiftRep.par
+#print axioms CFT.ShiftRep.parts
+#print axioms CFT.ShiftRep.lin_line
+#print axioms CFT.ShiftRep.aff_deriv
+#print axioms CFT.ShiftRep.E_line
+#print axioms CFT.ShiftRep.E_swap
+#print axioms CFT.ShiftRep.hh_swap
+#print axioms CFT.ShiftRep.hh_cont
+#print axioms CFT.ShiftRep.Sh_swap
+#print axioms CFT.ShiftRep.k_cont
+#print axioms CFT.ShiftRep.k_prim
+#print axioms CFT.ShiftRep.tE
+#print axioms CFT.ShiftRep.uE
+#print axioms CFT.ShiftRep.comm_plus
+#print axioms CFT.ShiftRep.U_swap
+#print axioms CFT.ShiftRep.tEm
+#print axioms CFT.ShiftRep.comm_minus
+#print axioms CFT.ShiftRep.pp
+#print axioms CFT.ShiftRep.mm
+#print axioms CFT.ShiftRep.pm
+#print axioms CFT.ShiftRep.tt
+#print axioms CFT.ShiftRep.uu
+#print axioms CFT.ShiftRep.tpm
 #print axioms CFT.Sl2Mult.nilpotent_of_comm
 #print axioms CFT.Sl2Mult.Triple.ladder
 #print axioms CFT.Sl2Mult.Triple.weight_of_ker
