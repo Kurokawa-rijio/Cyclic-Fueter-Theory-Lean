@@ -518,6 +518,7 @@ import CFT.Quantum.FermionTorsionAnomaly
 import CFT.Quantum.FieldRealization
 import CFT.Quantum.FiniteCouplingLevel
 import CFT.Quantum.FiniteWave
+import CFT.Quantum.FirstOrder
 import CFT.Quantum.FischerHarmonicDimension
 import CFT.Quantum.FlowInvOpen
 import CFT.Quantum.FockCompletion
@@ -9380,6 +9381,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ModEnergy.cB_le
 #print axioms CFT.ModEnergy.cb_le
 #print axioms CFT.ModEnergy.finite_small
+#print axioms CFT.FirstOrder.lin
+#print axioms CFT.FirstOrder.first_order
 #print axioms CFT.Fischer.pderiv_rSq
 #print axioms CFT.Fischer.lap_rSq_mul
 #print axioms CFT.Fischer.lap_rSq_mul_homogeneous

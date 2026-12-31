@@ -515,6 +515,7 @@ import CFT.Quantum.FermionTorsionAnomaly
 import CFT.Quantum.FieldRealization
 import CFT.Quantum.FiniteCouplingLevel
 import CFT.Quantum.FiniteWave
+import CFT.Quantum.FirstOrder
 import CFT.Quantum.FischerHarmonicDimension
 import CFT.Quantum.FlowInvOpen
 import CFT.Quantum.FockCompletion
