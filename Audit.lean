@@ -335,6 +335,7 @@ import CFT.Junction.RealFunctionClosings
 import CFT.Junction.RealFunctionJunction
 import CFT.Junction.RootJunctionJump
 import CFT.Junction.SmallSecondOrder
+import CFT.Junction.SmoothJunctionGlue
 import CFT.Junction.SmoothJunctionLimit
 import CFT.Junction.SmoothJunctionLinear
 import CFT.Junction.SmoothJunctionShoot
@@ -677,6 +678,7 @@ import CFT.Quantum.NeckQuantumStress
 import CFT.Quantum.NeckReductionHeadline
 import CFT.Quantum.NeckSeries
 import CFT.Quantum.NeckSpinConnection
+import CFT.Quantum.NeckState
 import CFT.Quantum.NeckStress
 import CFT.Quantum.NeckStressFields
 import CFT.Quantum.NeckTemperatureSigns
@@ -936,6 +938,7 @@ import CFT.Quantum.SemiclassicalLimit
 import CFT.Quantum.SemiclassicalMeasure
 import CFT.Quantum.SemiclassicalWigner
 import CFT.Quantum.SemigroupGenerator
+import CFT.Quantum.ShiftMatter
 import CFT.Quantum.ShiftPotential
 import CFT.Quantum.ShiftRep
 import CFT.Quantum.Sl2Multiplicity
@@ -6777,6 +6780,44 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SmoothJunction.I2_sub
 #print axioms CFT.SmoothJunction.cur_continuous
 #print axioms CFT.SmoothJunction.exists_small
+#print axioms CFT.SmoothJunction.st'_zero
+#print axioms CFT.SmoothJunction.ch'_start
+#print axioms CFT.SmoothJunction.ch'_end
+#print axioms CFT.SmoothJunction.cdo_succ
+#print axioms CFT.SmoothJunction.cdo_linear
+#print axioms CFT.SmoothJunction.cdo_cover
+#print axioms CFT.SmoothJunction.constr_congr
+#print axioms CFT.SmoothJunction.Glue.r_ge
+#print axioms CFT.SmoothJunction.Glue.rE_eq
+#print axioms CFT.SmoothJunction.Glue.r_hasDeriv
+#print axioms CFT.SmoothJunction.Glue.q_sq
+#print axioms CFT.SmoothJunction.Glue.near
+#print axioms CFT.SmoothJunction.Glue.q_hasDeriv
+#print axioms CFT.SmoothJunction.Glue.w_hasDeriv
+#print axioms CFT.SmoothJunction.Glue.Z_hasDeriv
+#print axioms CFT.SmoothJunction.Glue.uniq
+#print axioms CFT.SmoothJunction.Glue.Z_start
+#print axioms CFT.SmoothJunction.Glue.Z_end
+#print axioms CFT.SmoothJunction.Glue.LG_pos
+#print axioms CFT.SmoothJunction.Glue.LG_start
+#print axioms CFT.SmoothJunction.Glue.LG_end
+#print axioms CFT.SmoothJunction.Glue.LJ_eq
+#print axioms CFT.SmoothJunction.Glue.LJ_pos
+#print axioms CFT.SmoothJunction.Glue.constr
+#print axioms CFT.SmoothJunction.Glue.r_smooth
+#print axioms CFT.SmoothJunction.Glue.v_smooth
+#print axioms CFT.SmoothJunction.Glue.q_smooth
+#print axioms CFT.SmoothJunction.Glue.ch_smooth
+#print axioms CFT.SmoothJunction.Glue.ch'_smooth
+#print axioms CFT.SmoothJunction.Glue.w_smooth
+#print axioms CFT.SmoothJunction.Glue.w'_smooth
+#print axioms CFT.SmoothJunction.Glue.Z_smooth
+#print axioms CFT.SmoothJunction.Glue.cover
+#print axioms CFT.SmoothJunction.Glue.W_smooth
+#print axioms CFT.SmoothJunction.Glue.L_smooth
+#print axioms CFT.SmoothJunction.Glue.neck
+#print axioms CFT.SmoothJunction.Glue.cap
+#print axioms CFT.SmoothJunction.exists_smooth_junction
 #print axioms CFT.SmoothJunction.st_hasDeriv
 #print axioms CFT.SmoothJunction.st'_continuous
 #print axioms CFT.SmoothJunction.st'_nonneg
@@ -11940,6 +11981,11 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.NeckSpin.neckRho_eq
 #print axioms CFT.NeckSpin.constraint_iff
 #print axioms CFT.NeckSpin.xii4_headline
+#print axioms CFT.ShiftRep.tp_cst
+#print axioms CFT.ShiftRep.u_cst
+#print axioms CFT.ShiftRep.neck_solves
+#print axioms CFT.ShiftRep.only_neck
+#print axioms CFT.ShiftRep.potential_zero
 #print axioms CFT.NeckStress.E_dσ
 #print axioms CFT.NeckStress.E_ds
 #print axioms CFT.NeckStress.heat_orders
@@ -15606,6 +15652,20 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.PhysInner.ug_skew
 #print axioms CFT.PhysInner.ug_deriv
 #print axioms CFT.PhysInner.ug_deriv_neg
+#print axioms CFT.ShiftMatter.par2
+#print axioms CFT.ShiftMatter.par3
+#print axioms CFT.ShiftMatter.E_fam
+#print axioms CFT.ShiftMatter.TEq_family
+#print axioms CFT.ShiftMatter.fd_split
+#print axioms CFT.ShiftMatter.log_part
+#print axioms CFT.ShiftMatter.tEq
+#print axioms CFT.ShiftMatter.hhc
+#print axioms CFT.ShiftMatter.gcomm
+#print axioms CFT.ShiftMatter.ttq
+#print axioms CFT.ShiftMatter.Wick.cw
+#print axioms CFT.ShiftMatter.UE_swap
+#print axioms CFT.ShiftMatter.UE_sub
+#print axioms CFT.ShiftMatter.gp
 #print axioms CFT.ShiftPot.alpha_iff
 #print axioms CFT.ShiftPot.us_weight
 #print axioms CFT.ShiftPot.us_limit

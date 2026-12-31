@@ -332,6 +332,7 @@ import CFT.Junction.RealFunctionClosings
 import CFT.Junction.RealFunctionJunction
 import CFT.Junction.RootJunctionJump
 import CFT.Junction.SmallSecondOrder
+import CFT.Junction.SmoothJunctionGlue
 import CFT.Junction.SmoothJunctionLimit
 import CFT.Junction.SmoothJunctionLinear
 import CFT.Junction.SmoothJunctionShoot
@@ -674,6 +675,7 @@ import CFT.Quantum.NeckQuantumStress
 import CFT.Quantum.NeckReductionHeadline
 import CFT.Quantum.NeckSeries
 import CFT.Quantum.NeckSpinConnection
+import CFT.Quantum.NeckState
 import CFT.Quantum.NeckStress
 import CFT.Quantum.NeckStressFields
 import CFT.Quantum.NeckTemperatureSigns
@@ -933,6 +935,7 @@ import CFT.Quantum.SemiclassicalLimit
 import CFT.Quantum.SemiclassicalMeasure
 import CFT.Quantum.SemiclassicalWigner
 import CFT.Quantum.SemigroupGenerator
+import CFT.Quantum.ShiftMatter
 import CFT.Quantum.ShiftPotential
 import CFT.Quantum.ShiftRep
 import CFT.Quantum.Sl2Multiplicity

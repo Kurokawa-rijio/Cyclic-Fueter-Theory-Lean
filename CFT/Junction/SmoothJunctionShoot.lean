@@ -12,9 +12,10 @@
     * ZZ_continuous:Z は (e, λ, s) について連続
     * ZZ_limit:e = 0 では、終点の値は V(1)² exp E(λ)(SmoothJunctionLimit の値)
     * exists_shoot:ある e₁ > 0 があり、|e| < e₁ のどの e にも、終点の値がちょうど rq² になる λ ∈ (0, L) がある。
-      そのとき [1/2, m + 3/2] の上で Z > 0
+      そのとき [1/2, m + 3/2] の上で Z ≥ c > 0(m、L、c は e によらない)
 
-  断り:両端で厳密な首・帽子と一致することと、つないだ全体が拘束をみたし C^∞ であることは次の段。
+  断り:上の Z の式が拘束と同じであること、q'、w' と書いた式が q、w の微分であることは、このファイルでは
+  定理にしていない。両端で厳密な首・帽子と一致することと、つないだ全体が拘束をみたし C^∞ であることとともに、次の段。
 -/
 import CFT.Junction.SmoothJunctionLimit
 import Mathlib.Topology.Compactness.Compact
@@ -37,7 +38,7 @@ section
 
 variable (m : ℝ) (g : ℝ → ℝ → ℝ)
 
-/-- r(1/2 で止めたもの。|e| ≤ e₀ では 1 − e²ξ に等しい) -/
+/-- r(1/2 で止めたもの。|e| ≤ e₀、s ≤ T では 1 − e²ξ に等しい) -/
 noncomputable def rE (e s : ℝ) : ℝ := rr e (I2 g e s)
 
 /-- 帽子の値 q = √(ξ(1 + r)) -/
@@ -248,9 +249,9 @@ theorem ZZ_one (p : ℝ × ℝ) : ZZ m g p 1 = Z1 g p.1 := linY_start _ _ _
 end IsStart
 
 /-- 小さい e で、終点の値がちょうど帽子の値になる λ がある -/
-theorem exists_shoot : ∃ m L e1 : ℝ, 1 ≤ m ∧ 0 < L ∧ 0 < e1 ∧ ∃ g, IsStart (m + 2) e1 g ∧
+theorem exists_shoot : ∃ m L c e1 : ℝ, 1 ≤ m ∧ 0 < L ∧ 0 < c ∧ 0 < e1 ∧ ∃ g, IsStart (m + 2) e1 g ∧
     ∀ e, |e| < e1 → ∃ k, 0 < k ∧ k < L ∧ ZZ m g (e, k) (1 + m) = Zt g e (1 + m) ∧
-      ∀ s ∈ Icc (1 / 2) (m + 3 / 2), 0 < ZZ m g (e, k) s := by
+      ∀ s ∈ Icc (1 / 2) (m + 3 / 2), c ≤ ZZ m g (e, k) s := by
   obtain ⟨m, hm, lo, L, L0, hi, -⟩ := limit_shoot
   have m0 : 0 < m := by linarith
   obtain ⟨e0, e0p, -, g, H⟩ := exists_isStart (T := m + 2) (by linarith)
@@ -267,20 +268,29 @@ theorem exists_shoot : ∃ m L e1 : ℝ, 1 ≤ m ∧ 0 < L ∧ 0 < e1 ∧ ∃ g,
     ct.continuousAt.eventually_lt (ce L _).continuousAt (by
       show Zt g 0 (1 + m) < ZZ m g (0, L) (1 + m)
       rw [H.ZZ_limit m0, H.Zt0]; exact hi)
-  -- 途中の正値
-  have p3 : ∀ᶠ e in 𝓝 (0 : ℝ), ∀ y ∈ Icc (0 : ℝ) L ×ˢ Icc (1 / 2 : ℝ) (m + 3 / 2), 0 < ZZ m g (e, y.1) y.2 := by
-    refine (isCompact_Icc.prod isCompact_Icc).eventually_forall_of_forall_eventually fun y _ => ?_
-    have c : Continuous fun z : ℝ × (ℝ × ℝ) => ZZ m g (z.1, z.2.1) z.2.2 :=
+  -- 途中の正値:e = 0 での最小値の半分を下界にとる
+  obtain ⟨c, c0, hc⟩ : ∃ c, 0 < c ∧ ∀ y ∈ Icc (0 : ℝ) L ×ˢ Icc (1 / 2 : ℝ) (m + 3 / 2), c < ZZ m g (0, y.1) y.2 := by
+    have c1 : Continuous fun y : ℝ × ℝ => ZZ m g (0, y.1) y.2 :=
+      sub3 (F := ZZ m g) cZ (u := fun _ : ℝ × ℝ => 0) (v := fun y => y.1) (w := fun y => y.2)
+        continuous_const continuous_fst continuous_snd
+    have ne : (Icc (0 : ℝ) L ×ˢ Icc (1 / 2 : ℝ) (m + 3 / 2)).Nonempty :=
+      ⟨(0, 1), ⟨le_rfl, L0.le⟩, by norm_num, by show (1 : ℝ) ≤ m + 3 / 2; linarith⟩
+    obtain ⟨y0, -, hy0⟩ := (isCompact_Icc.prod isCompact_Icc).exists_isMinOn ne c1.continuousOn
+    have p := H.ZZ_zero_pos (m := m) y0.1 y0.2
+    exact ⟨ZZ m g (0, y0.1) y0.2 / 2, half_pos p, fun y hy => (half_lt_self p).trans_le (hy0 hy)⟩
+  have p3 : ∀ᶠ e in 𝓝 (0 : ℝ), ∀ y ∈ Icc (0 : ℝ) L ×ˢ Icc (1 / 2 : ℝ) (m + 3 / 2), c < ZZ m g (e, y.1) y.2 := by
+    refine (isCompact_Icc.prod isCompact_Icc).eventually_forall_of_forall_eventually fun y hy => ?_
+    have cc : Continuous fun z : ℝ × (ℝ × ℝ) => ZZ m g (z.1, z.2.1) z.2.2 :=
       sub3 (F := ZZ m g) cZ (u := fun z : ℝ × (ℝ × ℝ) => z.1) (v := fun z => z.2.1) (w := fun z => z.2.2)
         continuous_fst (continuous_fst.comp continuous_snd) (continuous_snd.comp continuous_snd)
-    exact c.continuousAt.eventually (lt_mem_nhds (H.ZZ_zero_pos y.1 y.2))
+    exact cc.continuousAt.eventually (lt_mem_nhds (hc y hy))
   obtain ⟨d, d0, hd⟩ := Metric.eventually_nhds_iff.mp (p1.and (p2.and p3))
-  refine ⟨m, L, min e0 d, hm, L0, lt_min e0p d0, g,
+  refine ⟨m, L, c, min e0 d, hm, L0, c0, lt_min e0p d0, g,
     ⟨H.1, H.2.1, H.2.2.1, H.2.2.2.1, fun e he => H.2.2.2.2 e (he.trans (min_le_left _ _))⟩, fun e he => ?_⟩
   obtain ⟨q1, q2, q3⟩ := hd (y := e) (by rw [Real.dist_eq, sub_zero]; exact he.trans_le (min_le_right _ _))
   have ck : Continuous fun k => ZZ m g (e, k) (1 + m) :=
     sub3 (F := ZZ m g) cZ (u := fun _ : ℝ => e) (v := fun k => k) (w := fun _ => 1 + m) continuous_const continuous_id continuous_const
   obtain ⟨k, hk, ek⟩ := intermediate_value_Ioo L0.le ck.continuousOn ⟨q1, q2⟩
-  exact ⟨k, hk.1, hk.2, ek, fun s hs => q3 (k, s) ⟨⟨hk.1.le, hk.2.le⟩, hs⟩⟩
+  exact ⟨k, hk.1, hk.2, ek, fun s hs => (q3 (k, s) ⟨⟨hk.1.le, hk.2.le⟩, hs⟩).le⟩
 
 end CFT.SmoothJunction
