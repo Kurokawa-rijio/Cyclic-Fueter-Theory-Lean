@@ -1,26 +1,30 @@
 /-
-  ダンベルの切り口を、単位四元数 q ∈ Sp(1) と θ = q̄ dq だけから描く
+  ダンベルの切り口の曲率・捩れ・エネルギーを、単位四元数 q と θ = q̄ dq の積から計算する
 
-  切り口の点を (s, q)(q は単位四元数、ホップ写像 q ↦ q i q̄ で S² に落ちる)で表す。θ = q̄ dq を i の成分 θ_i と
-  残り θ_⊥(j, k の成分)に分け、四元数の積だけで次をおく。
-    接続  A = θ_i + W(s) θ_⊥
-    枠    E = i ds − 2 r(s) i θ_⊥
-  外微分は、ℝ × ℍ の直線に沿った本当の微分で定義する(d f(u, v) = ∂_u f(v) − ∂_v f(u))。
+  点を (s, q)(q は単位四元数)で表す。ホップ写像 n = q i q̄ で S² に落ちる(q は S² の上のホップ束の点で、
+  帽子の S³ の点ではない)。θ = q̄ dq を i の成分 θ_i と残り θ_⊥(j, k の成分)に分ける。
+  入力は、球対称の形と二つの関数 r(s)、W(s):
+    接続  A = θ_i + W(s) θ_⊥、 枠  E = i ds − 2 r(s) i θ_⊥
+  その先は四元数の積 ij = k だけで出る。外微分は、ℝ × ℍ の直線に沿った本当の微分で定義する。
 
   定理:
+    * frame_is_radial、metric_eq:q E q̄ = n ds + r dn。だから |E|² = ds² + r²|dn|² で、S² の半径は r
     * maurer_cartan:W = 1 では A = θ で、曲率 dθ + θ∧θ = 0
+    * monopole_part:q(A − θ)q̄ = −((1 − W)/2) n dn(W = 0 が首の単極子)
     * curv_*:F = dA + A∧A の成分は、W' と 1 − W² だけ。i の向き(ホップ写像のファイバー)の成分は 0
-    * torsion_formula:捩れ dE + A∧E + E∧A は −2(r' − W) に比例する。だから W = r' は「捩れ 0」、すなわち
-      A が枠 E のスピン接続であること(ロック)と同じ
-    * scal_eq、energy_eq:ロック W = r' の曲率から作ったスカラー曲率と、|F|² から作ったエネルギーは
+    * torsion_formula、lock_iff:捩れ dE + A∧E + E∧A は −2(r' − W) に比例し、捩れ 0 ⟺ W = r'(ロック)。
+      すなわち W = r' は、A が枠 E のスピン接続であること
+    * scal_eq、energy_eq:ロック W = r' の曲率から作ったスカラー曲率 ³R と、基底 i/2、j/2、k/2 での F の成分の二乗和は
         2(1 − r'² − 2rr'')/r²、 (1 − W²)²/r⁴ + 2W'²/r²
-      になる。CFT.E2.e2HamC で定義として置いていた二つの式が、ここで四元数から出る
-    * slice_iff:四元数で書いた拘束 ³R = K·|F|² は e2HamC と同値
-    * exists_smooth_dumbbell_quaternion:角のあるダンベルに近づく滑らかなダンベルの族を、四元数の拘束で述べたもの。
-      ロックの破れ |r' − W| は 2Cδ 以下
+      (e2HamC で定義として置いていた二つの式)
+    * slice_iff:四元数で書いた拘束 ³R = K Σ|2F|² は e2HamC と同値
+    * exists_smooth_dumbbell_quaternion:角のあるダンベルに近づく滑らかなダンベルの族を、四元数の拘束で述べたもの
+      (K = 2 は首の半径 1)。ロックの破れ |r' − W| は 2Cδ 以下。折り返しの対称性は exists_smooth_dumbbell にある
 
-  断り:時間対称な切り口の拘束だけ。拘束の形「³R = K·|F|²」(K = 2ℓ²)そのものは入力(EYM の作用から来る)。
-  スカラー曲率と |F|² は、正規直交枠の成分から作ったものを定義としている。
+  断り:
+    * 時間対称で電場なしの切り口だけ。拘束の形「³R = K Σ|2F|²」(K = 2ℓ²)そのものは入力(EYM の作用から来る)
+    * r = 0 では SliceH は 0 = 0 となり、中身がない(極は含めない)
+    * 座標成分での「スピン接続 = W = r'」は CFT/Unification/ActionSpinConnection.lean にもある
 -/
 import CFT.Junction.SmoothDumbbell
 import Mathlib.Analysis.Quaternion
@@ -144,6 +148,69 @@ theorem maurer_cartan {s : ℝ} {q : ℍ[ℝ]} (hq : star q * q = 1) (a b : ℝ)
 
 /-! ### 正規直交枠の成分 -/
 
+/-- ホップ写像 n = q i q̄ -/
+def hopf (q : ℍ[ℝ]) : ℍ[ℝ] := q * qi * star q
+
+/-- その微分 dn = p i q̄ + q i p̄ -/
+def dhopf (q p : ℍ[ℝ]) : ℍ[ℝ] := p * qi * star q + q * qi * star p
+
+theorem dhopf_eq (q : ℍ[ℝ]) {x : ℍ[ℝ]} (hx : x.re = 0) : dhopf q (q * x) = q * (-((2 : ℝ) • (qi * Pp x))) * star q := by
+  have k : x * qi + qi * star x = -((2 : ℝ) • (qi * Pp x)) := by ext <;> simp [Pp, qi, hx] <;> ring
+  rw [← k]
+  unfold dhopf
+  rw [star_mul]
+  simp only [mul_add, add_mul, mul_assoc]
+
+/-- 枠は q E q̄ = n ds + r dn:切り口の計量が ds² + r² dΩ² であること -/
+theorem frame_is_radial {r : ℝ → ℝ} {s : ℝ} {q : ℍ[ℝ]} (hq : star q * q = 1) (a : ℝ) {x : ℍ[ℝ]} (hx : x.re = 0) :
+    q * frE r s q (a, q * x) * star q = a • hopf q + r s • dhopf q (q * x) := by
+  rw [dhopf_eq q hx]
+  unfold frE hopf
+  rw [left_cancel hq]
+  simp only [mul_sub, sub_mul, mul_smul_comm, smul_mul_assoc, mul_neg, neg_mul, smul_neg, sub_eq_add_neg]
+
+/-- |E|² = ds² + r² |dn|² -/
+theorem metric_eq {r : ℝ → ℝ} {s : ℝ} {q : ℍ[ℝ]} (hq : star q * q = 1) (a : ℝ) {x : ℍ[ℝ]} (hx : x.re = 0) :
+    normSq (frE r s q (a, q * x)) = a ^ 2 + r s ^ 2 * normSq (dhopf q (q * x)) := by
+  have n1 : normSq q = 1 := by
+    have h := congrArg normSq hq
+    rw [map_mul, normSq_star, map_one] at h
+    nlinarith [normSq_nonneg (a := q)]
+  rw [dhopf_eq q hx, map_mul, map_mul, normSq_star, n1, one_mul, mul_one]
+  unfold frE
+  rw [left_cancel hq]
+  simp only [normSq_def']
+  simp [Pp, qi]
+  ring
+
+/-- q(A − θ)q̄ = −((1 − W)/2) n dn -/
+theorem monopole_part {W : ℝ → ℝ} {s : ℝ} {q : ℍ[ℝ]} (hq : star q * q = 1) (a : ℝ) {x : ℍ[ℝ]} (hx : x.re = 0) :
+    q * (conA W s q (a, q * x) - x) * star q = (-((1 - W s) / 2)) • (hopf q * dhopf q (q * x)) := by
+  rw [dhopf_eq q hx]
+  have e : hopf q * (q * (-((2 : ℝ) • (qi * Pp x))) * star q) = q * (qi * (-((2 : ℝ) • (qi * Pp x)))) * star q := by
+    unfold hopf
+    calc q * qi * star q * (q * (-((2 : ℝ) • (qi * Pp x))) * star q)
+        = q * qi * (star q * q) * (-((2 : ℝ) • (qi * Pp x))) * star q := by simp only [mul_assoc]
+      _ = _ := by rw [hq, mul_one]; simp only [mul_assoc]
+  rw [e, ← smul_mul_assoc, ← mul_smul_comm]
+  congr 2
+  unfold conA
+  rw [left_cancel hq]
+  ext <;> simp [Pi, Pp, qi, hx] <;> ring
+
+/-- 捩れ 0 ⟺ W = r' -/
+theorem lock_iff {W r : ℝ → ℝ} {r1 s : ℝ} (hr : HasDerivAt r r1 s) {q : ℍ[ℝ]} (hq : star q * q = 1) :
+    (∀ (a b : ℝ) (x y : ℍ[ℝ]), x.re = 0 → y.re = 0 → tors W r s q (a, q * x) (b, q * y) = 0) ↔ W s = r1 := by
+  constructor
+  · intro h
+    have k := h 1 0 0 qj rfl rfl
+    rw [torsion_formula hr hq 1 0 rfl rfl] at k
+    have k3 := congrArg QuaternionAlgebra.imK k
+    simp [Pp, qi, qj] at k3
+    linarith
+  · intro h a b x y hx hy
+    rw [torsion_formula hr hq a b hx hy, h, sub_self, mul_zero, zero_smul]
+
 /-- 切り口に沿った単位ベクトル -/
 def e1 : ℝ × ℍ[ℝ] := (1, 0)
 /-- S² の向きの単位ベクトル q j/(2r)、q k/(2r) -/
@@ -188,13 +255,18 @@ theorem curv_23 {W r : ℝ → ℝ} {W1 s : ℝ} (hW : HasDerivAt W W1 s) {q : �
   ext <;> simp [Pi, Pp, qi, qj, qk]
   ring
 
+/-- 断面曲率の係数の由来:曲率 F は枠の値に [F, ·] で作用し、⟨[F, E_b], E_a⟩ = 2 Re(F E_a E_b)(⟨x, y⟩ = −Re(xy)) -/
+theorem sectional {F Ea Eb : ℍ[ℝ]} (hF : F.re = 0) (ha : Ea.re = 0) (hb : Eb.re = 0) :
+    -((F * Eb - Eb * F) * Ea).re = 2 * (F * (Ea * Eb)).re := by
+  simp [hF, ha, hb]; ring
+
 /-- ロックの曲率から作ったスカラー曲率 ³R = 2Σ K_ab、K_ab = 2 Re(F(e_a, e_b)·E(e_a)E(e_b)) -/
 noncomputable def scal (r r1 : ℝ → ℝ) (s : ℝ) (q : ℍ[ℝ]) : ℝ :=
   4 * ((curv r1 s q e1 (e2 r s q) * (frE r s q e1 * frE r s q (e2 r s q))).re
     + (curv r1 s q e1 (e3 r s q) * (frE r s q e1 * frE r s q (e3 r s q))).re
     + (curv r1 s q (e2 r s q) (e3 r s q) * (frE r s q (e2 r s q) * frE r s q (e3 r s q))).re)
 
-/-- ゲージ場のエネルギー Σ|2F(e_a, e_b)|² -/
+/-- ゲージ場の大きさ Σ|2F(e_a, e_b)|²(2F の係数は、基底 i/2、j/2、k/2 での F の成分) -/
 noncomputable def energy (W r : ℝ → ℝ) (s : ℝ) (q : ℍ[ℝ]) : ℝ :=
   4 * (normSq (curv W s q e1 (e2 r s q)) + normSq (curv W s q e1 (e3 r s q)) + normSq (curv W s q (e2 r s q) (e3 r s q)))
 
