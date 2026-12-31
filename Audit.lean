@@ -935,6 +935,7 @@ import CFT.Quantum.SechFourthIntegral
 import CFT.Quantum.SecondLawPhaseTransitions
 import CFT.Quantum.SelfDualCurvature
 import CFT.Quantum.SelfDualMassShell
+import CFT.Quantum.SelfDualState
 import CFT.Quantum.SelfDualUniform
 import CFT.Quantum.SemiclassicalClock
 import CFT.Quantum.SemiclassicalExamples
@@ -15542,6 +15543,20 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SelfDualShell.cosh_zeta
 #print axioms CFT.SelfDualShell.xii7_headline
 #print axioms CFT.SelfDualShell.xii7_full
+#print axioms CFT.SelfDual.stress_factor
+#print axioms CFT.SelfDual.Fd.c0
+#print axioms CFT.SelfDual.Fd.c1
+#print axioms CFT.SelfDual.S_expand
+#print axioms CFT.SelfDual.psi_ne
+#print axioms CFT.SelfDual.poly_deriv
+#print axioms CFT.SelfDual.psi_deriv
+#print axioms CFT.SelfDual.self_dual
+#print axioms CFT.SelfDual.second
+#print axioms CFT.SelfDual.energy_a
+#print axioms CFT.SelfDual.energy_w
+#print axioms CFT.SelfDual.gauss
+#print axioms CFT.SelfDual.diffeo
+#print axioms CFT.SelfDual.total_state
 #print axioms CFT.SelfDual4.eX_chi
 #print axioms CFT.SelfDual4.eX_theta
 #print axioms CFT.SelfDual4.eX_phi

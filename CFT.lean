@@ -932,6 +932,7 @@ import CFT.Quantum.SechFourthIntegral
 import CFT.Quantum.SecondLawPhaseTransitions
 import CFT.Quantum.SelfDualCurvature
 import CFT.Quantum.SelfDualMassShell
+import CFT.Quantum.SelfDualState
 import CFT.Quantum.SelfDualUniform
 import CFT.Quantum.SemiclassicalClock
 import CFT.Quantum.SemiclassicalExamples
