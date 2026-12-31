@@ -35,31 +35,36 @@ theorem two_form {f : Fin 4 → Fin 4 → ℝ} (h : ∀ m n, f m n = -f n m) (m 
 
 /-- (I/2)(𝔉U − U𝔉†) = Σ_m η_m (Σ_n f_mn uⁿ) B_m -/
 theorem contraction {f : Fin 4 → Fin 4 → ℝ} (h : ∀ m n, f m n = -f n m) (u : Fin 4 → ℝ) :
-    (Complex.I / 2) • (im (eo f) (bo f) * vec u - vec u * dag (im (eo f) (bo f))) = vec fun m => eta m * ∑ n, f m n * u n := by
+    (Complex.I / 2) • (CFT.QEinstein.im (eo f) (bo f) * vec u - vec u * dag (CFT.QEinstein.im (eo f) (bo f))) = vec fun m => eta m * ∑ n, f m n * u n := by
   simp only [← two_form h, Fin.sum_univ_four]
   have e1 : eo (fun m n => FS (eo f) (bo f) m n) = eo f := by
     funext k; fin_cases k <;> simp [eo, FS]
-  ext <;> apply Complex.ext <;> simp [im, vec, dag, cc, eta, FS, eo, bo] <;> ring
+  ext <;> apply Complex.ext <;> simp [CFT.QEinstein.im, vec, dag, cc, eta, FS, eo, bo] <;> ring
 
 theorem contraction_zero {f : Fin 4 → Fin 4 → ℝ} (h : ∀ m n, f m n = -f n m) (u : Fin 4 → ℝ) :
-    im (eo f) (bo f) * vec u = vec u * dag (im (eo f) (bo f)) ↔ ∀ m, ∑ n, f m n * u n = 0 := by
+    CFT.QEinstein.im (eo f) (bo f) * vec u = vec u * dag (CFT.QEinstein.im (eo f) (bo f)) ↔ ∀ m, ∑ n, f m n * u n = 0 := by
   have e0 : ∀ m, eta m ≠ 0 := by intro m; fin_cases m <;> simp [eta]
   have I0 : (Complex.I / 2) ≠ 0 := div_ne_zero Complex.I_ne_zero two_ne_zero
   have c := contraction h u
   constructor
   · intro H m
-    rw [H, sub_self, smul_zero, ← vec_zero] at c
+    rw [H, sub_self] at c
+    have c0 : (Complex.I / 2) • (0 : ℍ[ℂ]) = 0 := by ext <;> simp
+    rw [c0, ← vec_zero] at c
     have k : (0 : ℝ) = eta m * ∑ n, f m n * u n := congrFun (vec_inj c) m
     exact (mul_eq_zero.mp k.symm).resolve_left (e0 m)
   · intro H
     have z : (fun m => eta m * ∑ n, f m n * u n) = fun _ => 0 := funext fun m => by rw [H m, mul_zero]
     rw [z, vec_zero] at c
-    exact sub_eq_zero.mp ((smul_eq_zero.mp c).resolve_left I0)
+    have k := congrArg (fun y : ℍ[ℂ] => (Complex.I / 2)⁻¹ • y) c
+    have c0 : (Complex.I / 2)⁻¹ • (0 : ℍ[ℂ]) = 0 := by ext <;> simp
+    simp only [smul_smul, inv_mul_cancel₀ I0, one_smul, c0] at k
+    exact sub_eq_zero.mp k
 
 /-- 荷電粒子・荷電した塵の力の式。a は加速度（添字は上）、M は質量（密度）、Q は電荷（密度） -/
 theorem lorentz_force {f : Fin 4 → Fin 4 → ℝ} (h : ∀ m n, f m n = -f n m) (u a : Fin 4 → ℝ) (M Q : ℝ) :
     (∀ m, M * (eta m * a m) = Q * ∑ n, f m n * u n) ↔
-      (M : ℂ) • vec a = (Q * (Complex.I / 2) : ℂ) • (im (eo f) (bo f) * vec u - vec u * dag (im (eo f) (bo f))) := by
+      (M : ℂ) • vec a = (Q * (Complex.I / 2) : ℂ) • (CFT.QEinstein.im (eo f) (bo f) * vec u - vec u * dag (CFT.QEinstein.im (eo f) (bo f))) := by
   have e2 : ∀ m, eta m * eta m = 1 := by intro m; fin_cases m <;> simp [eta]
   rw [← smul_smul, contraction h u, vec_smul, vec_smul]
   constructor
@@ -74,7 +79,7 @@ theorem lorentz_force {f : Fin 4 → Fin 4 → ℝ} (h : ∀ m n, f m n = -f n m
 /-! ### C^∞ の場 -/
 
 /-- 点 x での F = dA の値 -/
-def fv (A : Fin 4 → Sm 4) (x : Fin 4 → ℝ) (m n : Fin 4) : ℝ :=
+noncomputable def fv (A : Fin 4 → Sm 4) (x : Fin 4 → ℝ) (m n : Fin 4) : ℝ :=
   ((pd 4 m (A n) - pd 4 n (A m) : Sm 4) : (Fin 4 → ℝ) → ℝ) x
 
 theorem fv_anti (A : Fin 4 → Sm 4) (x : Fin 4 → ℝ) (m n : Fin 4) : fv A x m n = -fv A x n m := by
@@ -84,8 +89,8 @@ theorem fv_anti (A : Fin 4 → Sm 4) (x : Fin 4 → ℝ) (m n : Fin 4) : fv A x 
 
 /-- IX.18：至る所で 𝔚U = U𝔚†（𝔚 は渦度 dw の四元数）なら、L_u dw = 0 -/
 theorem kelvin_quaternion (w u : Fin 4 → Sm 4)
-    (h : ∀ x, im (eo (fv w x)) (bo (fv w x)) * vec (fun n => (u n : (Fin 4 → ℝ) → ℝ) x)
-      = vec (fun n => (u n : (Fin 4 → ℝ) → ℝ) x) * dag (im (eo (fv w x)) (bo (fv w x)))) (μ ν : Fin 4) :
+    (h : ∀ x, CFT.QEinstein.im (eo (fv w x)) (bo (fv w x)) * vec (fun n => (u n : (Fin 4 → ℝ) → ℝ) x)
+      = vec (fun n => (u n : (Fin 4 → ℝ) → ℝ) x) * dag (CFT.QEinstein.im (eo (fv w x)) (bo (fv w x)))) (μ ν : Fin 4) :
     CFT.Fluid.lieOm (pd 4) w u μ ν = 0 := by
   refine kelvin_smooth 4 w u (fun ν => ?_) μ ν
   apply Subtype.ext
@@ -101,18 +106,19 @@ theorem kelvin_quaternion (w u : Fin 4 → Sm 4)
 
 /-- IX.19：理想 MHD の条件 𝔉U = U𝔉† なら、磁束は流れに凍りつく（L_u F = 0） -/
 theorem frozen_flux_quaternion (A u : Fin 4 → Sm 4)
-    (h : ∀ x, im (eo (fv A x)) (bo (fv A x)) * vec (fun n => (u n : (Fin 4 → ℝ) → ℝ) x)
-      = vec (fun n => (u n : (Fin 4 → ℝ) → ℝ) x) * dag (im (eo (fv A x)) (bo (fv A x)))) (μ ν : Fin 4) :
+    (h : ∀ x, CFT.QEinstein.im (eo (fv A x)) (bo (fv A x)) * vec (fun n => (u n : (Fin 4 → ℝ) → ℝ) x)
+      = vec (fun n => (u n : (Fin 4 → ℝ) → ℝ) x) * dag (CFT.QEinstein.im (eo (fv A x)) (bo (fv A x)))) (μ ν : Fin 4) :
     CFT.Fluid.lieOm (pd 4) A u μ ν = 0 := kelvin_quaternion A u h μ ν
 
 /-- 点 x での ∂_l F_mn の値 -/
-def dfv (A : Fin 4 → Sm 4) (x : Fin 4 → ℝ) (l m n : Fin 4) : ℝ :=
+noncomputable def dfv (A : Fin 4 → Sm 4) (x : Fin 4 → ℝ) (l m n : Fin 4) : ℝ :=
   ((pd 4 l (pd 4 m (A n) - pd 4 n (A m)) : Sm 4) : (Fin 4 → ℝ) → ℝ) x
 
 theorem dfv_anti (A : Fin 4 → Sm 4) (x : Fin 4 → ℝ) (l m n : Fin 4) : dfv A x l m n = -dfv A x l n m := by
   unfold dfv
-  rw [← neg_sub (pd 4 m (A n)) (pd 4 n (A m)), map_neg]
-  rfl
+  have k : pd 4 l (pd 4 n (A m) - pd 4 m (A n)) = -pd 4 l (pd 4 m (A n) - pd 4 n (A m)) := by rw [← map_neg, neg_sub]
+  rw [k]
+  exact (neg_neg _).symm
 
 /-- Bianchi の式 ∂_l F_mn + ∂_m F_nl + ∂_n F_lm = 0 -/
 theorem dfv_cyc (A : Fin 4 → Sm 4) (x : Fin 4 → ℝ) (l m n : Fin 4) : dfv A x l m n + dfv A x m n l + dfv A x n l m = 0 := by
@@ -125,7 +131,7 @@ theorem dfv_cyc (A : Fin 4 → Sm 4) (x : Fin 4 → ℝ) (l m n : Fin 4) : dfv A
 /-- 真空の Maxwell の方程式 Σ_m η_m ∂_m F_mn = 0 ⇔ Σ_m η_m B̄_m ∂_m 𝔉 = 0（F = dA。Bianchi の式は自動） -/
 theorem maxwell_quaternion (A : Fin 4 → Sm 4) (x : Fin 4 → ℝ) :
     (∀ n, ∑ m, eta m * dfv A x m m n = 0) ↔
-      ∑ m, ((eta m : ℝ) : ℂ) • (star (B m) * im (eo (dfv A x m)) (bo (dfv A x m))) = 0 := by
+      ∑ m, ((eta m : ℝ) : ℂ) • (star (B m) * CFT.QEinstein.im (eo (dfv A x m)) (bo (dfv A x m))) = 0 := by
   rw [dirac_iff]
   have K : ∀ y, Kf (fun m => eo (dfv A x m)) (fun m => bo (dfv A x m)) y = 0 := by
     intro y
@@ -145,9 +151,9 @@ theorem maxwell_quaternion (A : Fin 4 → Sm 4) (x : Fin 4 → ℝ) :
 /-- Σ_m η_m B̄_m ∂_m 𝔸 = −∂·A + I 𝔉*。a m n は ∂_m A_n の値 -/
 theorem potential (a : Fin 4 → Fin 4 → ℝ) :
     ∑ m, ((eta m : ℝ) : ℂ) • (star (B m) * vec fun n => eta n * a m n)
-      = ⟨((-∑ m, eta m * a m m : ℝ) : ℂ), 0, 0, 0⟩ + Complex.I • cc (im (eo fun m n => a m n - a n m) (bo fun m n => a m n - a n m)) := by
+      = ⟨((-∑ m, eta m * a m m : ℝ) : ℂ), 0, 0, 0⟩ + Complex.I • cc (CFT.QEinstein.im (eo fun m n => a m n - a n m) (bo fun m n => a m n - a n m)) := by
   rw [Fin.sum_univ_four, Fin.sum_univ_four]
-  ext <;> apply Complex.ext <;> simp [B, vec, eta, im, cc, eo, bo] <;> ring
+  ext <;> apply Complex.ext <;> simp [B, vec, eta, CFT.QEinstein.im, cc, eo, bo] <;> ring
 
 /-- 質量殻 P P̄ = (p⁰)² − |p|² -/
 theorem mass_shell (p : Fin 4 → ℝ) : vec p * star (vec p) = ⟨((p 0 ^ 2 - (p 1 ^ 2 + p 2 ^ 2 + p 3 ^ 2) : ℝ) : ℂ), 0, 0, 0⟩ := by

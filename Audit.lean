@@ -207,6 +207,7 @@ import CFT.Foundations.SphericalConnection
 import CFT.Foundations.SphericalConnectionLedger
 import CFT.Foundations.SphericalFieldEquations
 import CFT.Foundations.SphericalMatter
+import CFT.Foundations.SplitQuaternionNeck
 import CFT.Foundations.SquareFubini
 import CFT.Foundations.TrigFunctionField
 import CFT.Foundations.UniformExpansion
@@ -4576,6 +4577,32 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.QSphere.ymA_color
 #print axioms CFT.QSphere.fr4_eq
 #print axioms CFT.QSphere.spherical_torsion_free
+#print axioms CFT.QSplit.split_rel
+#print axioms CFT.QSplit.split_bracket
+#print axioms CFT.QSplit.toH_mul
+#print axioms CFT.QSplit.toH_one
+#print axioms CFT.QSplit.toH_add
+#print axioms CFT.QSplit.toH_inj
+#print axioms CFT.QSplit.hc
+#print axioms CFT.QSplit.hs
+#print axioms CFT.QSplit.hch
+#print axioms CFT.QSplit.hsh
+#print axioms CFT.QSplit.gs_deriv
+#print axioms CFT.QSplit.dbl
+#print axioms CFT.QSplit.gs_unit
+#print axioms CFT.QSplit.Theta_t
+#print axioms CFT.QSplit.Theta_x
+#print axioms CFT.QSplit.Theta_t_deriv
+#print axioms CFT.QSplit.maurer_cartan_split
+#print axioms CFT.QSplit.dorb_eq
+#print axioms CFT.QSplit.gs_unit'
+#print axioms CFT.QSplit.re_conj
+#print axioms CFT.QSplit.ads_metric
+#print axioms CFT.QSplit.hyp_metric
+#print axioms CFT.QSplit.orbit_unit
+#print axioms CFT.QSplit.dilaton_split
+#print axioms CFT.QSplit.dilaton_square
+#print axioms CFT.QSplit.split_class
 #print axioms CFT.Superpose.norm_sq_le
 #print axioms CFT.Superpose.cs_fubini
 #print axioms CFT.TrigField.phi_fst
