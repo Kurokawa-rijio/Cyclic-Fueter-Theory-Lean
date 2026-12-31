@@ -2,7 +2,7 @@
 
 この一覧は `scripts/GenerateFileGuide.py` が現在のモジュール構成から生成する。各行の説明はそのモジュール冒頭のコメントの第1行であり、モジュール自身の主張の要約である。冒頭説明のないモジュールはその旨を明記する。定理数は `theorem` / `lemma` 宣言の字面の数であり、種類分類（定義・計算・部品・主張）ではない。
 
-モジュール総数: 1511（冒頭説明なし: 0）
+モジュール総数: 1512（冒頭説明なし: 0）
 
 ## Cartan（55 モジュール）
 
@@ -39,7 +39,7 @@
 | `CFT/Cartan/SecondStageJetTorsionA.lean` | II.5 の段 2c：体の上で、交換子 [e_k, e_m]v − Σ_x br_x e_x v を 1 段目の解で書いたもの（`Tw`）と、捩れの式の分子 n_i の関係。 | 7 |
 | `CFT/Cartan/SecondStageJetTorsionB.lean` | II.5 の段 2c（続き）：γ、η、λ の行と e₀B の短い式。 | 16 |
 | `CFT/Cartan/SecondStageJetTorsionC.lean` | II.5 の段 2c（まとめ）：n_i = (p, q, r の単項式)·Tw と、L0j = e₀B。 | 35 |
-| `CFT/Cartan/SecondStageNondegenerate.lean` | II.5（10 の続き）：添字の付けかえと、実の C2 枠が退化しないこと（まとめ）。 | 12 |
+| `CFT/Cartan/SecondStageNondegenerate.lean` | II.5（10 の続き）：添字の付けかえと、実の C2 枠が退化しないこと（R が整域で、実の点が R の元を分けるとき。まとめ）。 | 12 |
 | `CFT/Cartan/SecondStageProlong.lean` | II.5（10 の続き）：1 段目の式を微分した式と、2 階の条件 `SecondStage` の (a)〜(c) の関係。 | 23 |
 | `CFT/Cartan/SecondStageRank12.lean` | α-II.5(Z4-3):2 段目の係数行列の階数 12 を Lean で(以前は 検証スクリプト の sympy の計算) | 2 |
 | `CFT/Cartan/SecondStageRank12Near.lean` | 第二段階の係数行列の階数 12 の、零点 x* の近傍への持ち上げ。 | 1 |
@@ -52,7 +52,7 @@
 | `CFT/Cartan/SecondStageRank12NearSelRow.lean` | x* の近傍で選んだ 12 本の行がすべて零なら E = 0 であること。 | 1 |
 | `CFT/Cartan/SecondStageRank12NearStarForms.lean` | 零点 x* における一次式の系。x* で選んだ 12 本の行がすべて零なら | 4 |
 | `CFT/Cartan/SecondStageRankLocus.lean` | II.5 の段 4：係数行列の階数が 12 になる点の、正確な条件。 | 6 |
-| `CFT/Cartan/SecondStageSpecial.lean` | II.5（10 の続き）：実の点をもつ C2 枠では、固有値はどの方向にも動き、η も 0 でない（退化した場合の非存在）。 | 47 |
+| `CFT/Cartan/SecondStageSpecial.lean` | II.5（10 の続き）：C2 枠で、固有値がある方向に動かない場合と η = 0 の場合に、実の点で成り立つ式。 | 47 |
 | `CFT/Cartan/SecondStageSpecialAlgebra.lean` | II.5（10 の続き）：λ のどれかの方向の微分が消える C2 枠を調べるための、点の値の間の恒等式。 | 8 |
 | `CFT/Cartan/SecondStageSystem.lean` | II.5 の段 3（続き）：21 本の式は E について一次で、係数は x だけで決まる（`Sys_affine`）。 | 22 |
 | `CFT/Cartan/SecondStageSystemDefs.lean` | II.5 の段 3：2 段目の 21 本の一次方程式 A(x)E + b(x, f) = 0。 | 6 |
@@ -380,7 +380,7 @@
 | `CFT/Junction/SmoothJunctionWidth.lean` | 首と帽子の滑らかなつなぎ目、6 段目:つなぎ目の幅は e の程度で、r'' は有界 | 8 |
 | `CFT/Junction/SphericalJunction.lean` | α-III.9(Z23):Gauss–Codazzi 分解と接合の統一(球対称での定式化) | 5 |
 
-## Quantum（708 モジュール）
+## Quantum（709 モジュール）
 
 | パス | 冒頭説明（第1行） | 定理・補題数 |
 |---|---|---:|
@@ -974,6 +974,7 @@
 | `CFT/Quantum/SechFourthIntegral.lean` | α-VI.8 の一部:インスタントンの作用に現れる積分 ∫_ℝ 2 sech⁴ x dx = 8/3 | 16 |
 | `CFT/Quantum/SecondLawPhaseTransitions.lean` | α-IX.31〜IX.34、XI.3:第二法則・エルゴード性・相転移・位相欠陥・捕捉面 | 8 |
 | `CFT/Quantum/SelfDualCurvature.lean` | 鍵 K3（XII.3 の土台）：4 次元の so(3,1) の接続の自己双対の部分と、その曲率・拘束。 | 10 |
+| `CFT/Quantum/SelfDualFromQuaternions.lean` | XV.13 の部品：球対称な SU(2) の接続の空間成分 (w = u + iv, a) と、重力の側の二つの拘束の式を、 | 17 |
 | `CFT/Quantum/SelfDualMassShell.lean` | XII.7：帽子の自己双対接続 A^a = c e^a（c = 1 + iΩ′/Ω、XII.3）の大きさと位相は、質量殻と量子半球の式になる。 | 5 |
 | `CFT/Quantum/SelfDualState.lean` | XV.13 の部品（C）：ゲージ場を全部動かしたときの、0 でない厳密な状態（自己双対の状態）。 | 14 |
 | `CFT/Quantum/SelfDualUniform.lean` | 鍵 K3（XII.3）：自己双対接続 A = Γ + iK で、一様等方な宇宙と帽子を書く。 | 48 |
@@ -1080,7 +1081,7 @@
 | `CFT/Quantum/WDWWavePacketZeros.lean` | 命題集 `LEAN_GAP_TREES.md` 5-8（波動関数の境界条件）の残り：波束版 Ψ_f の非消滅、 | 20 |
 | `CFT/Quantum/WDWWavePacketZerosGeneral.lean` | 命題集 `LEAN_GAP_TREES.md` 5-8（波動関数の境界条件）の残り：波束版 Ψ_f の非消滅、 | 11 |
 | `CFT/Quantum/WickFock.lean` | XV.13 の部品（B）：`ShiftMatter` の性質 `Wick` の、0 でない具体的な実例（質量 0 の自由場の Fock 空間）。 | 75 |
-| `CFT/Quantum/WickModes.lean` | XV.13 の部品（B）：周期 1 の円の上の、質量 0 の自由場のモードの計算（`WickFock` の準備）。 | 59 |
+| `CFT/Quantum/WickModes.lean` | XV.13 の部品（B）：周期 1 の円の上の、質量 0 の自由場のモードの計算（`WickFock`・`WickProduct` の準備）。 | 59 |
 | `CFT/Quantum/WickProduct.lean` | XV.13 の部品（B）：W の正規順序の積どうしの積 :Wᵐ:(y) :Wⁿ:(y′)（二点の縮約と、減衰 ζ → 1 の極限）。 | 63 |
 | `CFT/Quantum/WignerRotationHolonomy.lean` | α-V.1 (Z14, Z15):量子半球と質量殻の共形対応、Wigner 回転をスピン接続のホロノミーとして構成する | 50 |
 | `CFT/Quantum/XI3MarginalTrappedAssembly.lean` | 帽子の捕捉面：波面の上の周辺的な捕捉と首の球の組立て。 | 1 |
