@@ -7,7 +7,10 @@
   をみたす（`neck_solves`）。0 ではない（E ↦ E(φ) ≠ 0）。U は近似していない。
   W = 0 の古典のポテンシャルが 0 になるのは X = ℓ²/2、つまり首 r = ℓ のときだけ（`potential_zero`、G = 1）。
   逆に、V(X₀) ≠ 0 の一定の配位は解を与えない（`only_neck`）。
-  範囲：W の揺れは入っていない。この状態は規格化できる関数ではなく、δ 関数の型の状態。内積は定めていない。
+  実際のポテンシャル（W = 0）を入れた形は `neck_headline`。
+  範囲：W = 0 に止め、T± に μ の項を入れない理論での解。W を動かした理論（`ShiftMatter`）の解ではない。
+  解は一つではない（p は決まらない）。`only_neck` は一定の配位の中だけの主張で、ほかの型の解を排除しない。
+  この状態は規格化できる関数ではなく、δ 関数の型の状態。内積は定めていない。
 -/
 import CFT.Quantum.ShiftRep
 import CFT.Quantum.FreeFieldForm
@@ -127,5 +130,35 @@ theorem potential_zero {l X : ℝ} (hX : 0 < X) (ρ : ℝ) : FreeField.Upot l ρ
     rw [h]
     field_simp
     ring
+
+/-- W = 0 での V（X の関数、定義。q は定数の因子） -/
+noncomputable def V0 (l : ℝ) (q X : ℂ) : ℂ := q * Complex.exp (-(1 / 2) * Complex.log (2 * X)) * (-(1 / 2) + l ^ 2 / (4 * X))
+
+/-- `V0` は、実の X > 0 で古典のポテンシャル（の q 倍）を e^{2ρ} で割ったもの -/
+theorem V0_real (l : ℝ) (q : ℂ) {X : ℝ} (hX : 0 < X) (ρ : ℝ) : Complex.exp (2 * ρ) * V0 l q X = q * (FreeField.Upot l ρ X 0 : ℝ) := by
+  have h2 : (0 : ℝ) < 2 * X := by positivity
+  have r : Complex.exp (-(1 / 2) * Complex.log (2 * (X : ℂ))) = ((√(2 * X))⁻¹ : ℝ) := by
+    rw [show (2 * (X : ℂ)) = ((2 * X : ℝ) : ℂ) by push_cast; ring, ← Complex.ofReal_log h2.le,
+      show (-(1 / 2) * ((Real.log (2 * X) : ℝ) : ℂ)) = ((-(1 / 2) * Real.log (2 * X) : ℝ) : ℂ) by push_cast; ring, ← Complex.ofReal_exp]
+    congr 1
+    rw [Real.sqrt_eq_rpow, ← Real.rpow_neg h2.le, Real.rpow_def_of_pos h2]
+    congr 1
+    ring
+  unfold V0 FreeField.Upot
+  rw [r]
+  push_cast
+  simp only [div_eq_mul_inv]
+  ring
+
+/-- XV.13 の部品：首 r = ℓ（X = ℓ²/2）は、W = 0 の拘束を U の近似なしで全部みたす 0 でない状態を与える -/
+theorem neck_headline {l : ℝ} (hl : l ≠ 0) (κ s q p : ℂ) :
+    (∀ (G : Cf → ℂ) (ξ ξ1 ξ2 ξ3 : ℝ → ℂ), Tst ξ ξ1 ξ2 ξ3 →
+      Tp s ξ ξ2 G (cst p (l ^ 2 / 2)) + U κ (V0 l q) ξ G (cst p (l ^ 2 / 2)) = 0 ∧
+        Tm (-s) ξ ξ2 G (cst p (l ^ 2 / 2)) - U κ (V0 l q) ξ G (cst p (l ^ 2 / 2)) = 0) ∧
+    ∀ f g : ℝ → ℂ, E f g (cst p (l ^ 2 / 2)) ≠ 0 := by
+  refine neck_solves κ s ?_ p
+  have : (l : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hl
+  unfold V0
+  rw [show (-(1 / 2) + (l : ℂ) ^ 2 / (4 * (l ^ 2 / 2))) = 0 by field_simp; ring, mul_zero]
 
 end CFT.ShiftRep

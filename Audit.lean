@@ -337,10 +337,13 @@ import CFT.Junction.NullShellJunction
 import CFT.Junction.RealFunctionClosings
 import CFT.Junction.RealFunctionJunction
 import CFT.Junction.RootJunctionJump
+import CFT.Junction.SliceFromQuaternions
 import CFT.Junction.SmallSecondOrder
+import CFT.Junction.SmoothDumbbell
 import CFT.Junction.SmoothJunctionGlue
 import CFT.Junction.SmoothJunctionLimit
 import CFT.Junction.SmoothJunctionLinear
+import CFT.Junction.SmoothJunctionProfile
 import CFT.Junction.SmoothJunctionShoot
 import CFT.Junction.SmoothJunctionStart
 import CFT.Junction.SmoothJunctionWidth
@@ -407,6 +410,7 @@ import CFT.Quantum.CoherentRay
 import CFT.Quantum.CoherentRayBound
 import CFT.Quantum.CoherentRayEq
 import CFT.Quantum.CoherentSolution
+import CFT.Quantum.ComplexNeck
 import CFT.Quantum.ConformalConstraintsOnStrip
 import CFT.Quantum.ConformalDiracBall
 import CFT.Quantum.ConformalDiracFrame
@@ -519,6 +523,7 @@ import CFT.Quantum.FermionTorsionAnomaly
 import CFT.Quantum.FieldRealization
 import CFT.Quantum.FiniteCouplingLevel
 import CFT.Quantum.FiniteWave
+import CFT.Quantum.FirstOrder
 import CFT.Quantum.FischerHarmonicDimension
 import CFT.Quantum.FlowInvOpen
 import CFT.Quantum.FockCompletion
@@ -526,6 +531,7 @@ import CFT.Quantum.FoldyWouthuysenExact
 import CFT.Quantum.FoldyWouthuysenExpansion
 import CFT.Quantum.FoldyWouthuysenSecond
 import CFT.Quantum.FoldyWouthuysenStaticField
+import CFT.Quantum.FormalSolution
 import CFT.Quantum.FrameEinsteinAttr
 import CFT.Quantum.FrameEinsteinLinear
 import CFT.Quantum.FrameStressLinear
@@ -933,6 +939,7 @@ import CFT.Quantum.SechFourthIntegral
 import CFT.Quantum.SecondLawPhaseTransitions
 import CFT.Quantum.SelfDualCurvature
 import CFT.Quantum.SelfDualMassShell
+import CFT.Quantum.SelfDualState
 import CFT.Quantum.SelfDualUniform
 import CFT.Quantum.SemiclassicalClock
 import CFT.Quantum.SemiclassicalExamples
@@ -1036,6 +1043,9 @@ import CFT.Quantum.WDWWavePacketZeroSpacingGeneral
 import CFT.Quantum.WDWWavePacketZeroUnique
 import CFT.Quantum.WDWWavePacketZeros
 import CFT.Quantum.WDWWavePacketZerosGeneral
+import CFT.Quantum.WickFock
+import CFT.Quantum.WickModes
+import CFT.Quantum.WickProduct
 import CFT.Quantum.WignerRotationHolonomy
 import CFT.Quantum.XI3MarginalTrappedAssembly
 import CFT.Quantum.XI6HawkingPageLambda
@@ -6840,6 +6850,28 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.RootJunction.hamC_quadratic
 #print axioms CFT.RootJunction.junction_two_values
 #print axioms CFT.RootJunction.no_C2_junction
+#print axioms CFT.QSlice.Pi_line
+#print axioms CFT.QSlice.Pp_line
+#print axioms CFT.QSlice.line_mul
+#print axioms CFT.QSlice.along
+#print axioms CFT.QSlice.line_smul
+#print axioms CFT.QSlice.conA_line
+#print axioms CFT.QSlice.frE_line
+#print axioms CFT.QSlice.left_cancel
+#print axioms CFT.QSlice.pair_cancel
+#print axioms CFT.QSlice.curv_eq
+#print axioms CFT.QSlice.torsion_formula
+#print axioms CFT.QSlice.lock_torsion_free
+#print axioms CFT.QSlice.maurer_cartan
+#print axioms CFT.QSlice.frame_values
+#print axioms CFT.QSlice.curv_fibre
+#print axioms CFT.QSlice.curv_12
+#print axioms CFT.QSlice.curv_13
+#print axioms CFT.QSlice.curv_23
+#print axioms CFT.QSlice.scal_eq
+#print axioms CFT.QSlice.energy_eq
+#print axioms CFT.QSlice.slice_iff
+#print axioms CFT.QSlice.exists_smooth_dumbbell_quaternion
 #print axioms CFT.SmoothJunction.I1_continuous
 #print axioms CFT.SmoothJunction.I2_continuous
 #print axioms CFT.SmoothJunction.slice
@@ -6852,6 +6884,16 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SmoothJunction.I2_sub
 #print axioms CFT.SmoothJunction.cur_continuous
 #print axioms CFT.SmoothJunction.exists_small
+#print axioms CFT.SmoothJunction.r0c_near
+#print axioms CFT.SmoothJunction.w0c_near
+#print axioms CFT.SmoothJunction.profile_close
+#print axioms CFT.SmoothJunction.rD_right
+#print axioms CFT.SmoothJunction.WD_right
+#print axioms CFT.SmoothJunction.D1
+#print axioms CFT.SmoothJunction.D2
+#print axioms CFT.SmoothJunction.D3
+#print axioms CFT.SmoothJunction.D_symm
+#print axioms CFT.SmoothJunction.exists_smooth_dumbbell
 #print axioms CFT.SmoothJunction.st'_zero
 #print axioms CFT.SmoothJunction.ch'_start
 #print axioms CFT.SmoothJunction.ch'_end
@@ -6943,6 +6985,12 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SmoothJunction.linY_of_b_zero
 #print axioms CFT.SmoothJunction.linY_pos_of_b_zero
 #print axioms CFT.SmoothJunction.shoot
+#print axioms CFT.SmoothJunction.chart
+#print axioms CFT.SmoothJunction.ham_of_constr
+#print axioms CFT.SmoothJunction.ham_cap
+#print axioms CFT.SmoothJunction.cos_shift
+#print axioms CFT.SmoothJunction.sin_shift
+#print axioms CFT.SmoothJunction.exists_profile
 #print axioms CFT.SmoothJunction.exists_isStart
 #print axioms CFT.SmoothJunction.slice1
 #print axioms CFT.SmoothJunction.sub3
@@ -7867,6 +7915,11 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Coherent.ph0_deriv
 #print axioms CFT.Coherent.ph1_deriv
 #print axioms CFT.Coherent.phi_eq
+#print axioms CFT.ComplexNeck.keep
+#print axioms CFT.ComplexNeck.sec_zero
+#print axioms CFT.ComplexNeck.complex_neck
+#print axioms CFT.ComplexNeck.vk_sum
+#print axioms CFT.ComplexNeck.complex_neck_headline
 #print axioms CFT.ConformalEinstein.areaR_first_mixed
 #print axioms CFT.ConformalEinstein.einStrip_eq_einConf
 #print axioms CFT.ConformalEinstein.eym_strip_iff
@@ -9429,6 +9482,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ModEnergy.cB_le
 #print axioms CFT.ModEnergy.cb_le
 #print axioms CFT.ModEnergy.finite_small
+#print axioms CFT.FirstOrder.lin
+#print axioms CFT.FirstOrder.first_order
 #print axioms CFT.Fischer.pderiv_rSq
 #print axioms CFT.Fischer.lap_rSq_mul
 #print axioms CFT.Fischer.lap_rSq_mul_homogeneous
@@ -9549,6 +9604,11 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.FWStatic.uniform_field_example
 #print axioms CFT.FWStatic.piE_smooth_apply
 #print axioms CFT.FWStatic.v1_fw_headline_smooth
+#print axioms CFT.FormalSol.closed_iff
+#print axioms CFT.FormalSol.next_closed
+#print axioms CFT.FormalSol.first_closed
+#print axioms CFT.FormalSol.all_orders
+#print axioms CFT.FormalSol.first_iff
 #print axioms CFT.FrameEin.fin4
 #print axioms CFT.FrameEin.koszul_ok
 #print axioms CFT.FrameEin.st_v0
@@ -12066,6 +12126,8 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ShiftRep.neck_solves
 #print axioms CFT.ShiftRep.only_neck
 #print axioms CFT.ShiftRep.potential_zero
+#print axioms CFT.ShiftRep.V0_real
+#print axioms CFT.ShiftRep.neck_headline
 #print axioms CFT.NeckStress.E_dσ
 #print axioms CFT.NeckStress.E_ds
 #print axioms CFT.NeckStress.heat_orders
@@ -15574,6 +15636,20 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SelfDualShell.cosh_zeta
 #print axioms CFT.SelfDualShell.xii7_headline
 #print axioms CFT.SelfDualShell.xii7_full
+#print axioms CFT.SelfDual.stress_factor
+#print axioms CFT.SelfDual.Fd.c0
+#print axioms CFT.SelfDual.Fd.c1
+#print axioms CFT.SelfDual.S_expand
+#print axioms CFT.SelfDual.psi_ne
+#print axioms CFT.SelfDual.poly_deriv
+#print axioms CFT.SelfDual.psi_deriv
+#print axioms CFT.SelfDual.self_dual
+#print axioms CFT.SelfDual.second
+#print axioms CFT.SelfDual.energy_a
+#print axioms CFT.SelfDual.energy_w
+#print axioms CFT.SelfDual.gauss
+#print axioms CFT.SelfDual.diffeo
+#print axioms CFT.SelfDual.total_state
 #print axioms CFT.SelfDual4.eX_chi
 #print axioms CFT.SelfDual4.eX_theta
 #print axioms CFT.SelfDual4.eX_phi
@@ -15752,6 +15828,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.ShiftMatter.S_deriv
 #print axioms CFT.ShiftMatter.gpm
 #print axioms CFT.ShiftMatter.central_cancels
+#print axioms CFT.ShiftMatter.gmm
+#print axioms CFT.ShiftMatter.central_minus
+#print axioms CFT.ShiftMatter.tpmq
+#print axioms CFT.ShiftMatter.ute_eq
 #print axioms CFT.ShiftMatter.om_open
 #print axioms CFT.ShiftMatter.two_slit
 #print axioms CFT.ShiftMatter.cu_diff
@@ -17090,6 +17170,200 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.WDWWavePacketZerosGen.packetPhase_bump_zero_set_measure_zero_general
 #print axioms CFT.WDWWavePacketZerosGen.packetPhase_bump_ae_ne_zero_general
 #print axioms CFT.WDWWavePacketZerosGen.packetPhase_bump_zero_iff_general_example
+#print axioms CFT.WickF.DV.const
+#print axioms CFT.WickF.DV.sum
+#print axioms CFT.WickF.DV.scal
+#print axioms CFT.WickF.DO.const
+#print axioms CFT.WickF.DO.add
+#print axioms CFT.WickF.DO.smul
+#print axioms CFT.WickF.DO.S
+#print axioms CFT.WickF.DV.pair
+#print axioms CFT.WickF.Af_DO
+#print axioms CFT.WickF.Hf_DO
+#print axioms CFT.WickF.DO.neg
+#print axioms CFT.WickF.Two.P_DO
+#print axioms CFT.WickF.Two.Q_DO
+#print axioms CFT.WickF.Two.Jb_P
+#print axioms CFT.WickF.Two.Jb_Q
+#print axioms CFT.WickF.Two.ww_deriv
+#print axioms CFT.WickF.Two.jw_cont
+#print axioms CFT.WickF.Two.jv_cont
+#print axioms CFT.WickF.Two.comm_p
+#print axioms CFT.WickF.Two.comm_m
+#print axioms CFT.WickF.cf_eq
+#print axioms CFT.WickF.tp_ev
+#print axioms CFT.WickF.cf_br
+#print axioms CFT.WickF.int_K0
+#print axioms CFT.WickF.Two.tr_TF
+#print axioms CFT.WickF.Two.tr_TF'
+#print axioms CFT.WickF.tt_aux
+#print axioms CFT.WickF.Two.ww0
+#print axioms CFT.WickF.Two.ww1
+#print axioms CFT.WickF.Two.ww2
+#print axioms CFT.WickF.Two.jw0
+#print axioms CFT.WickF.Two.f_p1
+#print axioms CFT.WickF.Two.f_p2
+#print axioms CFT.WickF.Two.f_m1
+#print axioms CFT.WickF.Two.f_m2
+#print axioms CFT.WickF.Two.f_tt
+#print axioms CFT.WickF.Two.f_ttm
+#print axioms CFT.WickF.Two.f_tc
+#print axioms CFT.WickF.Two.f_ap
+#print axioms CFT.WickF.Two.f_am
+#print axioms CFT.WickF.Two.f_w0
+#print axioms CFT.WickF.op_c
+#print axioms CFT.WickF.op_s
+#print axioms CFT.WickF.am_osc
+#print axioms CFT.WickF.am_ab
+#print axioms CFT.WickF.am_X
+#print axioms CFT.WickF.lam_op
+#print axioms CFT.WickF.lam_am
+#print axioms CFT.WickF.tr_ap
+#print axioms CFT.WickF.end_ext
+#print axioms CFT.WickF.am'_osc
+#print axioms CFT.WickF.am'_X
+#print axioms CFT.WickF.vac_op
+#print axioms CFT.WickF.vac_one
+#print axioms CFT.WickF.Q_vac
+#print axioms CFT.WickF.P_one
+#print axioms CFT.WickF.ww_two
+#print axioms CFT.WickF.beta_ne
+#print axioms CFT.WickF.z_ne
+#print axioms CFT.WickF.phys_ne
+#print axioms CFT.WickF.phys_two
+#print axioms CFT.WickF.phys_jp
+#print axioms CFT.WickF.phys_jm
+#print axioms CFT.WickF.phys_gpp
+#print axioms CFT.WickF.phys_gmm
+#print axioms CFT.WickF.phys_gpm
+#print axioms CFT.WickF.phys_central
+#print axioms CFT.WickF.phys_central_minus
+#print axioms CFT.WickF.phys_gpm0
+#print axioms CFT.WickF.evk_one
+#print axioms CFT.WickF.tp_evk
+#print axioms CFT.WickF.tp_cos
+#print axioms CFT.WickF.tpi_ne
+#print axioms CFT.WickF.ex_zero
+#print axioms CFT.WickF.ex_add
+#print axioms CFT.WickF.ex_neg
+#print axioms CFT.WickF.ex_inv
+#print axioms CFT.WickF.ex_deriv
+#print axioms CFT.WickF.ex_int
+#print axioms CFT.WickF.LF.supp
+#print axioms CFT.WickF.S_sum
+#print axioms CFT.WickF.S_congr
+#print axioms CFT.WickF.S_comm
+#print axioms CFT.WickF.S_smul
+#print axioms CFT.WickF.lf_single
+#print axioms CFT.WickF.S_comm1
+#print axioms CFT.WickF.S_comm0
+#print axioms CFT.WickF.S_commS
+#print axioms CFT.WickF.LFo
+#print axioms CFT.WickF.k_ne
+#print axioms CFT.WickF.Hf_step
+#print axioms CFT.WickF.L_Af
+#print axioms CFT.WickF.a_Af
+#print axioms CFT.WickF.Hf_Af
+#print axioms CFT.WickF.Af_X
+#print axioms CFT.WickF.Hf_X
+#print axioms CFT.WickF.L_X
+#print axioms CFT.WickF.Two.P_swap
+#print axioms CFT.WickF.Two.Q_swap
+#print axioms CFT.WickF.Two.a_P
+#print axioms CFT.WickF.Two.a_Q
+#print axioms CFT.WickF.Two.phi
+#print axioms CFT.WickF.Rel.zero
+#print axioms CFT.WickF.Rel.one
+#print axioms CFT.WickF.Rel.add
+#print axioms CFT.WickF.Rel.smul
+#print axioms CFT.WickF.pw
+#print axioms CFT.WickF.core2
+#print axioms CFT.WickF.core4
+#print axioms CFT.WickF.Two.tr_No
+#print axioms CFT.WickF.Two.tr_L
+#print axioms CFT.WickF.Two.rel_L
+#print axioms CFT.WickF.Two.J_P
+#print axioms CFT.WickF.Two.J_Q
+#print axioms CFT.WickF.evk_single
+#print axioms CFT.WickF.evk_deriv
+#print axioms CFT.WickF.evk_cont
+#print axioms CFT.WickF.ex_cont
+#print axioms CFT.WickF.evk_coef
+#print axioms CFT.WickF.evk_inj
+#print axioms CFT.WickF.br_single
+#print axioms CFT.WickF.K0_single
+#print axioms CFT.WickF.bil
+#print axioms CFT.WickF.br_ev
+#print axioms CFT.WickF.K0_int
+#print axioms CFT.WickF.Ls_vir
+#print axioms CFT.WickF.TF_single
+#print axioms CFT.WickF.z0_tpi
+#print axioms CFT.WickF.TF_comm
+#print axioms CFT.WickF.TF_commute
+#print axioms CFT.WickF.Two.rel_TF
+#print axioms CFT.WickF.M_right
+#print axioms CFT.WickF.M_zero
+#print axioms CFT.WickF.M_symm
+#print axioms CFT.WickF.cc_symm
+#print axioms CFT.WickF.cc_big
+#print axioms CFT.WickF.cc_zero
+#print axioms CFT.WickF.cc_succ
+#print axioms CFT.WickF.R_big
+#print axioms CFT.WickF.R_symm
+#print axioms CFT.WickF.R_succ
+#print axioms CFT.WickF.p_wop
+#print axioms CFT.WickF.wick_op
+#print axioms CFT.WickF.M_ev
+#print axioms CFT.WickF.R_tendsto
+#print axioms CFT.WickF.CV.const
+#print axioms CFT.WickF.CV.sum
+#print axioms CFT.WickF.CV.csmul
+#print axioms CFT.WickF.CV.op
+#print axioms CFT.WickF.CV.S
+#print axioms CFT.WickF.CV.pair
+#print axioms CFT.WickF.M_cont
+#print axioms CFT.WickF.ck_cont
+#print axioms CFT.WickF.dk_cont
+#print axioms CFT.WickF.ex_norm
+#print axioms CFT.WickF.ex_conj
+#print axioms CFT.WickF.ex_pow
+#print axioms CFT.WickF.Gz_neg
+#print axioms CFT.WickF.G_sum
+#print axioms CFT.WickF.Two.P_one'
+#print axioms CFT.WickF.Two.Q_one'
+#print axioms CFT.WickF.Two.Pz_comm
+#print axioms CFT.WickF.Two.Qz_comm
+#print axioms CFT.WickF.Two.qN_tr
+#print axioms CFT.WickF.Two.pN_ev
+#print axioms CFT.WickF.Two.qN_ev
+#print axioms CFT.WickF.Two.sum_comm1
+#print axioms CFT.WickF.Two.pq_comm
+#print axioms CFT.WickF.Two.pp_comm
+#print axioms CFT.WickF.Two.cut_limit
+#print axioms CFT.WickF.Two.RD_symm
+#print axioms CFT.WickF.Two.M_joint
+#print axioms CFT.WickF.hk_nn
+#print axioms CFT.WickF.hk_int
+#print axioms CFT.WickF.Hb_nn
+#print axioms CFT.WickF.Hb_int
+#print axioms CFT.WickF.Hb_bd
+#print axioms CFT.WickF.low
+#print axioms CFT.WickF.log_pow
+#print axioms CFT.WickF.x_le
+#print axioms CFT.WickF.x_ne
+#print axioms CFT.WickF.Bd.sum
+#print axioms CFT.WickF.Bd.mul
+#print axioms CFT.WickF.G_bd
+#print axioms CFT.WickF.G_cont
+#print axioms CFT.WickF.G_lim
+#print axioms CFT.WickF.swap01
+#print axioms CFT.WickF.dl
+#print axioms CFT.WickF.Two.RD_bd
+#print axioms CFT.WickF.Two.RD_cont
+#print axioms CFT.WickF.Two.RD_lim
+#print axioms CFT.WickF.Two.II_cont
+#print axioms CFT.WickF.Two.II_symm
+#print axioms CFT.WickF.Two.II_lim
 #print axioms CFT.Wigner.metric_pullback
 #print axioms CFT.Wigner.conformal_factor
 #print axioms CFT.Wigner.gd_strictMono

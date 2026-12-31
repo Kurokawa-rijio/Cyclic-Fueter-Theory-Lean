@@ -7,7 +7,9 @@
   W の側には、自由場の次の性質だけを使う（`Wick`）：t± とのポアソンでない交換子（縮約の係数 β）、余分な項 z、微分 :W²ᵏ:′ = j₊ + j₋。
   * C が重みの式 ½∂ρC + μ∂_X C + β(縮約) = C をみたせば、g¹ の交換子は閉じる（`gp`・`gm`・`gpm`）。
   * 重力の側の余分な項は −2sμ∫ηξ‴（`ttq`）。z = 2sμ なら W の分と消し合う（`central_cancels`）。
-  範囲：`Wick` の性質は仮定であり、ここでは Fock 空間から作っていない。行列要素（λ, v）ごとの式。
+  * − の向きは `gmm`・`central_minus`、g⁰ の [T₊, T₋] = 0 は `tpmq`。`UTE` の定義は、W がないとき本物の積に一致する（`ute_eq`）。
+  範囲：`Wick` の性質は仮定として書く。実際の Fock 空間での実例は `WickFock` の `phys`。行列要素（λ, v）ごとの式。
+  試験関数の種類 𝒯 は選べる（`TS`・`TP`）。
   U どうしの積（g²）は扱わない（W どうしの縮約は対数で、可換であることは手計算）。
 -/
 import CFT.Quantum.ShiftRep
@@ -328,8 +330,18 @@ theorem ttq (hf : Sm f f1 f2) (hξ : Tst ξ ξ1 ξ2 ξ3) (hη : Tst η η1 η2 �
   rw [S]
   linear_combination μ * E f g (a, b) * R
 
-/-- W の自由場について使う性質。Λ と V は、左と右の状態の空間。w i は :W^{2i}: の行列要素、β は縮約の係数、z は余分な項の係数 -/
-structure Wick (V Λ : Type) (β z : ℂ) where
+/-- 試験関数の種類の例：C^∞ で、台が (0, 1) の中にあるもの -/
+structure TS (ξ ξ1 ξ2 ξ3 : ℝ → ℂ) extends Tst ξ ξ1 ξ2 ξ3 : Prop where
+  smooth : ∀ n : ℕ, ContDiff ℝ n ξ
+  supp : tsupport ξ ⊆ Ioo 0 1
+
+/-- 試験関数の種類の例：三角多項式 Σ cₙe^{2πinx} で、x = 0 で 1 階微分まで 0 のもの。W のモードの有限和だけで済む -/
+structure TP (ξ ξ1 ξ2 ξ3 : ℝ → ℂ) extends Tst ξ ξ1 ξ2 ξ3 : Prop where
+  trig : ∃ c : ℤ →₀ ℂ, ∀ x : ℝ, ξ x = c.sum fun n t => t * Complex.exp (2 * Real.pi * Complex.I * n * x)
+
+/-- W の自由場について使う性質。Λ と V は、左と右の状態の空間。𝒯 は試験関数の種類。w i は :W^{2i}: の行列要素、β は縮約の係数、z は余分な項の係数 -/
+structure Wick (𝒯 : (ℝ → ℂ) → (ℝ → ℂ) → (ℝ → ℂ) → (ℝ → ℂ) → Prop) (V Λ : Type) (β z : ℂ) where
+  tst : ∀ {ξ ξ1 ξ2 ξ3 : ℝ → ℂ}, 𝒯 ξ ξ1 ξ2 ξ3 → Tst ξ ξ1 ξ2 ξ3
   w : Fin 3 → ℝ → Λ → V → ℂ
   jp : Fin 3 → ℝ → Λ → V → ℂ
   jm : Fin 3 → ℝ → Λ → V → ℂ
@@ -342,14 +354,14 @@ structure Wick (V Λ : Type) (β z : ℂ) where
   adj_p : ∀ ξ l v, w 0 0 (tp' ξ l) v = w 0 0 l (tp ξ v)
   adj_m : ∀ ξ l v, w 0 0 (tm' ξ l) v = w 0 0 l (tm ξ v)
   j0 : ∀ y l v, jp 0 y l v = 0 ∧ jm 0 y l v = 0
-  cp1 : ∀ {ξ ξ1 ξ2 ξ3 : ℝ → ℂ}, Tst ξ ξ1 ξ2 ξ3 → ∀ y l v, w 1 y (tp' ξ l) v - w 1 y l (tp ξ v) = ξ y * jp 1 y l v + ξ1 y * (2 * β * w 0 y l v)
-  cp2 : ∀ {ξ ξ1 ξ2 ξ3 : ℝ → ℂ}, Tst ξ ξ1 ξ2 ξ3 → ∀ y l v, w 2 y (tp' ξ l) v - w 2 y l (tp ξ v) = ξ y * jp 2 y l v + ξ1 y * (12 * β * w 1 y l v)
-  cm1 : ∀ {ξ ξ1 ξ2 ξ3 : ℝ → ℂ}, Tst ξ ξ1 ξ2 ξ3 → ∀ y l v, w 1 y (tm' ξ l) v - w 1 y l (tm ξ v) = ξ y * jm 1 y l v + ξ1 y * (2 * β * w 0 y l v)
-  cm2 : ∀ {ξ ξ1 ξ2 ξ3 : ℝ → ℂ}, Tst ξ ξ1 ξ2 ξ3 → ∀ y l v, w 2 y (tm' ξ l) v - w 2 y l (tm ξ v) = ξ y * jm 2 y l v + ξ1 y * (12 * β * w 1 y l v)
-  tt : ∀ {ξ ξ1 ξ2 ξ3 η η1 η2 η3 : ℝ → ℂ}, Tst ξ ξ1 ξ2 ξ3 → Tst η η1 η2 η3 → ∀ l v,
+  cp1 : ∀ {ξ ξ1 ξ2 ξ3 : ℝ → ℂ}, 𝒯 ξ ξ1 ξ2 ξ3 → ∀ y ∈ Icc (0 : ℝ) 1, ∀ l v, w 1 y (tp' ξ l) v - w 1 y l (tp ξ v) = ξ y * jp 1 y l v + ξ1 y * (2 * β * w 0 y l v)
+  cp2 : ∀ {ξ ξ1 ξ2 ξ3 : ℝ → ℂ}, 𝒯 ξ ξ1 ξ2 ξ3 → ∀ y ∈ Icc (0 : ℝ) 1, ∀ l v, w 2 y (tp' ξ l) v - w 2 y l (tp ξ v) = ξ y * jp 2 y l v + ξ1 y * (12 * β * w 1 y l v)
+  cm1 : ∀ {ξ ξ1 ξ2 ξ3 : ℝ → ℂ}, 𝒯 ξ ξ1 ξ2 ξ3 → ∀ y ∈ Icc (0 : ℝ) 1, ∀ l v, w 1 y (tm' ξ l) v - w 1 y l (tm ξ v) = ξ y * jm 1 y l v + ξ1 y * (2 * β * w 0 y l v)
+  cm2 : ∀ {ξ ξ1 ξ2 ξ3 : ℝ → ℂ}, 𝒯 ξ ξ1 ξ2 ξ3 → ∀ y ∈ Icc (0 : ℝ) 1, ∀ l v, w 2 y (tm' ξ l) v - w 2 y l (tm ξ v) = ξ y * jm 2 y l v + ξ1 y * (12 * β * w 1 y l v)
+  tt : ∀ {ξ ξ1 ξ2 ξ3 η η1 η2 η3 : ℝ → ℂ}, 𝒯 ξ ξ1 ξ2 ξ3 → 𝒯 η η1 η2 η3 → ∀ l v,
     w 0 0 l (tp ξ (tp η v)) - w 0 0 l (tp η (tp ξ v))
       = w 0 0 l (tp (fun x => η x * ξ1 x - ξ x * η1 x) v) + z * (∫ x in (0 : ℝ)..1, η x * ξ3 x) * w 0 0 l v
-  ttm : ∀ {ξ ξ1 ξ2 ξ3 η η1 η2 η3 : ℝ → ℂ}, Tst ξ ξ1 ξ2 ξ3 → Tst η η1 η2 η3 → ∀ l v,
+  ttm : ∀ {ξ ξ1 ξ2 ξ3 η η1 η2 η3 : ℝ → ℂ}, 𝒯 ξ ξ1 ξ2 ξ3 → 𝒯 η η1 η2 η3 → ∀ l v,
     w 0 0 l (tm ξ (tm η v)) - w 0 0 l (tm η (tm ξ v))
       = w 0 0 l (tm (fun x => η x * ξ1 x - ξ x * η1 x) v) - z * (∫ x in (0 : ℝ)..1, η x * ξ3 x) * w 0 0 l v
   tc : ∀ ξ η l v, w 0 0 l (tp ξ (tm η v)) = w 0 0 l (tm η (tp ξ v))
@@ -360,17 +372,17 @@ def Weight (μ β : ℂ) (C : Fin 3 → ℂ × ℂ → ℂ) (Ω : Set (ℂ × �
     1 / 2 * fderiv ℂ (C 1) p (1, 0) + μ * fderiv ℂ (C 1) p (0, 1) + 12 * β * C 2 p = C 1 p ∧
     1 / 2 * fderiv ℂ (C 2) p (1, 0) + μ * fderiv ℂ (C 2) p (0, 1) = C 2 p
 
-variable {V Λ : Type} {β z : ℂ}
+variable {𝒯 : (ℝ → ℂ) → (ℝ → ℂ) → (ℝ → ℂ) → (ℝ → ℂ) → Prop} {V Λ : Type} {β z : ℂ}
 
-theorem Wick.cw (M : Wick V Λ β z) (l : Λ) (v : V) (i : Fin 3) : Continuous fun y => M.w i y l v := ctn fun y => M.deriv_w i y l v
+theorem Wick.cw (M : Wick 𝒯 V Λ β z) (l : Λ) (v : V) (i : Fin 3) : Continuous fun y => M.w i y l v := ctn fun y => M.deriv_w i y l v
 
 /-- [T₊[ξ] + t₊[ξ], U[η]] の行列要素（定義） -/
-noncomputable def Cp (M : Wick V Λ β z) (κ s μ : ℂ) (C : Fin 3 → ℂ × ℂ → ℂ) (f f1 g ξ ξ1 ξ2 η : ℝ → ℂ) (l : Λ) (v : V) (φ : Cf) : ℂ :=
+noncomputable def Cp (M : Wick 𝒯 V Λ β z) (κ s μ : ℂ) (C : Fin 3 → ℂ × ℂ → ℂ) (f f1 g ξ ξ1 ξ2 η : ℝ → ℂ) (l : Λ) (v : V) (φ : Cf) : ℂ :=
   Tq s μ ξ ξ1 ξ2 (UE κ C (fun i y => M.w i y l v) η f g) φ - UTE κ s μ C (fun i y => M.w i y l v) η f f1 g ξ ξ1 ξ2 φ
     + (UE κ C (fun i y => M.w i y (M.tp' ξ l) v) η f g φ - UE κ C (fun i y => M.w i y l (M.tp ξ v)) η f g φ)
 
 /-- [T₋[ξ] + t₋[ξ], U[η]] の行列要素。φ₊ と φ₋、f と g を入れかえ、κ と s の符号を変えたもの（定義） -/
-noncomputable def Cm (M : Wick V Λ β z) (κ s μ : ℂ) (C : Fin 3 → ℂ × ℂ → ℂ) (f g g1 ξ ξ1 ξ2 η : ℝ → ℂ) (l : Λ) (v : V) (φ : Cf) : ℂ :=
+noncomputable def Cm (M : Wick 𝒯 V Λ β z) (κ s μ : ℂ) (C : Fin 3 → ℂ × ℂ → ℂ) (f g g1 ξ ξ1 ξ2 η : ℝ → ℂ) (l : Λ) (v : V) (φ : Cf) : ℂ :=
   Tq (-s) μ ξ ξ1 ξ2 (UE (-κ) C (fun i y => M.w i y l v) η g f) φ.swap - UTE (-κ) (-s) μ C (fun i y => M.w i y l v) η g g1 f ξ ξ1 ξ2 φ.swap
     + (UE κ C (fun i y => M.w i y (M.tm' ξ l) v) η f g φ - UE κ C (fun i y => M.w i y l (M.tm ξ v)) η f g φ)
 
@@ -408,7 +420,7 @@ noncomputable def dens (κ : ℂ) (C : Fin 3 → ℂ × ℂ → ℂ) (p : ℂ ×
   ∑ i, ((κ * q / 2 * fderiv ℂ (C i) p (1, 0) + x1 * fderiv ℂ (C i) p (0, 1)) * w i + C i p * j i)
 
 /-- [T₊[ξ] + t₊[ξ], U[η]] = ∫η(ξ′U + ξ × 密度) -/
-theorem gp (M : Wick V Λ β z) (hf : Sm f f1 f2) (hg : Continuous g) (hξ : Tst ξ ξ1 ξ2 ξ3) (hη : Continuous η) (ha : Sm a a1 a2) (hb : Continuous b)
+theorem gp (M : Wick 𝒯 V Λ β z) (hf : Sm f f1 f2) (hg : Continuous g) (hξ : 𝒯 ξ ξ1 ξ2 ξ3) (hη : Continuous η) (ha : Sm a a1 a2) (hb : Continuous b)
     {C : Fin 3 → ℂ × ℂ → ℂ} {Ω : Set (ℂ × ℂ)} (hΩ : IsOpen Ω) (hC : ∀ i, ContDiffOn ℂ 1 (C i) Ω) {κ s μ : ℂ} (hs : s * κ = -1)
     (hW : Weight μ β C Ω) (hm : ∀ y ∈ Icc (0 : ℝ) 1, (hh κ f g y / 2, a y + b y) ∈ Ω) (l : Λ) (v : V) :
     Cp M κ s μ C f f1 g ξ ξ1 ξ2 η l v (a, b) = (∫ y in (0 : ℝ)..1, η y * (ξ1 y * (∑ i, C i (hh κ f g y / 2, a y + b y) * M.w i y l v)
@@ -421,7 +433,7 @@ theorem gp (M : Wick V Λ β z) (hf : Sm f f1 f2) (hg : Continuous g) (hξ : Tst
     show M.w 0 y (M.tp' ξ l) v - M.w 0 y l (M.tp ξ v) = 0
     rw [M.w0 y 0, M.w0 y 0 l, M.adj_p, sub_self]
   have cu : ∀ i, Continuous (u i) := fun i => (M.cw _ _ i).sub (M.cw _ _ i)
-  have g1 := gcomm hf hg hξ hη ha hb hΩ hC (fun i => M.cw l v i) κ s μ hm
+  have g1 := gcomm hf hg (M.tst hξ) hη ha hb hΩ hC (fun i => M.cw l v i) κ s μ hm
   have g2 := UE_sub (κ := κ) (f := f) (g := g) (a := a) (b := b) (u := u) c1 hη (fun i => M.cw (M.tp' ξ l) v i) (fun i => M.cw l (M.tp ξ v) i) (fun i y => rfl)
   unfold Cp
   rw [g1, g2, ← add_mul]
@@ -429,16 +441,16 @@ theorem gp (M : Wick V Λ β z) (hf : Sm f f1 f2) (hg : Continuous g) (hξ : Tst
   have q : ∀ i, ContinuousOn (fun y : ℝ => fderiv ℂ (C i) (hh κ f g y / 2, a y + b y)) (Icc 0 1) := fun i =>
     ((hC i).continuousOn_fderiv_of_isOpen hΩ le_rfl).comp (cR.prod_mk cX).continuousOn hm
   have cf := ctn hf.d0
-  have x0 := ctn hξ.d0
-  have x1 := ctn hξ.d1
+  have x0 := ctn (M.tst hξ).d0
+  have x1 := ctn (M.tst hξ).d1
   have ca1 := ctn ha.d1
   rw [← intervalIntegral.integral_add]
   · refine intervalIntegral.integral_congr fun y hy => ?_
     rw [uIcc_of_le zero_le_one] at hy
     beta_reduce
     obtain ⟨W0, W1, W2⟩ := hW _ (hm y hy)
-    have e1 : u 1 y = ξ y * M.jp 1 y l v + ξ1 y * (2 * β * M.w 0 y l v) := M.cp1 hξ y l v
-    have e2 : u 2 y = ξ y * M.jp 2 y l v + ξ1 y * (12 * β * M.w 1 y l v) := M.cp2 hξ y l v
+    have e1 : u 1 y = ξ y * M.jp 1 y l v + ξ1 y * (2 * β * M.w 0 y l v) := M.cp1 hξ y hy l v
+    have e2 : u 2 y = ξ y * M.jp 2 y l v + ξ1 y * (12 * β * M.w 1 y l v) := M.cp2 hξ y hy l v
     unfold dens
     rw [Fin.sum_univ_three, Fin.sum_univ_three, Fin.sum_univ_three, Fin.sum_univ_three, u0, e1, e2]
     have e0 := (M.j0 y l v).1
@@ -455,7 +467,8 @@ theorem gp (M : Wick V Λ β z) (hf : Sm f f1 f2) (hg : Continuous g) (hξ : Tst
     exact hη.continuousOn.mul (continuousOn_finset_sum _ fun i _ => (c1 i).mul (cu i).continuousOn)
 
 /-- W の左右を入れかえたもの（余分な項の符号が変わる） -/
-def Wick.flip (M : Wick V Λ β z) : Wick V Λ β (-z) where
+def Wick.flip (M : Wick 𝒯 V Λ β z) : Wick 𝒯 V Λ β (-z) where
+  tst := M.tst
   w := M.w
   jp := M.jm
   jm := M.jp
@@ -483,7 +496,7 @@ def Wick.flip (M : Wick V Λ β z) : Wick V Λ β (-z) where
   tc := fun ξ η l v => (M.tc η ξ l v).symm
 
 /-- [T₋[ξ] + t₋[ξ], U[η]] = ∫η(ξ′U + ξ × 密度) -/
-theorem gm (M : Wick V Λ β z) (hf : Continuous f) (hg : Sm g g1 g2) (hξ : Tst ξ ξ1 ξ2 ξ3) (hη : Continuous η) (ha : Continuous a) (hb : Sm b b1 b2)
+theorem gm (M : Wick 𝒯 V Λ β z) (hf : Continuous f) (hg : Sm g g1 g2) (hξ : 𝒯 ξ ξ1 ξ2 ξ3) (hη : Continuous η) (ha : Continuous a) (hb : Sm b b1 b2)
     {C : Fin 3 → ℂ × ℂ → ℂ} {Ω : Set (ℂ × ℂ)} (hΩ : IsOpen Ω) (hC : ∀ i, ContDiffOn ℂ 1 (C i) Ω) {κ s μ : ℂ} (hs : s * κ = -1)
     (hW : Weight μ β C Ω) (hm : ∀ y ∈ Icc (0 : ℝ) 1, (hh κ f g y / 2, a y + b y) ∈ Ω) (l : Λ) (v : V) :
     Cm M κ s μ C f g g1 ξ ξ1 ξ2 η l v (a, b) = (∫ y in (0 : ℝ)..1, η y * (ξ1 y * (∑ i, C i (hh κ f g y / 2, a y + b y) * M.w i y l v)
@@ -527,15 +540,15 @@ theorem dens_int (hf : Continuous f) (hg : Continuous g) (ha : Continuous a) (hb
   · exact ContinuousOn.mul (by fun_prop) ((c2 i).clm_apply continuousOn_const)
 
 /-- g¹、同じ向き：[H₊[ξ], U[η]] + [U[ξ], H₊[η]] = U[ηξ′ − ξη′] -/
-theorem gpp (M : Wick V Λ β z) (hj : ∀ i l v, Continuous fun y => M.jp i y l v) (hf : Sm f f1 f2) (hg : Continuous g) (hξ : Tst ξ ξ1 ξ2 ξ3) (hη : Tst η η1 η2 η3)
+theorem gpp (M : Wick 𝒯 V Λ β z) (hj : ∀ i l v, Continuous fun y => M.jp i y l v) (hf : Sm f f1 f2) (hg : Continuous g) (hξ : 𝒯 ξ ξ1 ξ2 ξ3) (hη : 𝒯 η η1 η2 η3)
     (ha : Sm a a1 a2) (hb : Continuous b) {C : Fin 3 → ℂ × ℂ → ℂ} {Ω : Set (ℂ × ℂ)} (hΩ : IsOpen Ω) (hC : ∀ i, ContDiffOn ℂ 1 (C i) Ω) {κ s μ : ℂ}
     (hs : s * κ = -1) (hW : Weight μ β C Ω) (hm : ∀ y ∈ Icc (0 : ℝ) 1, (hh κ f g y / 2, a y + b y) ∈ Ω) (l : Λ) (v : V) :
     Cp M κ s μ C f f1 g ξ ξ1 ξ2 η l v (a, b) - Cp M κ s μ C f f1 g η η1 η2 ξ l v (a, b)
       = UE κ C (fun i y => M.w i y l v) (fun x => η x * ξ1 x - ξ x * η1 x) f g (a, b) := by
-  have c0 := ctn hξ.d0
-  have c1 := ctn hξ.d1
-  have n0 := ctn hη.d0
-  have n1 := ctn hη.d1
+  have c0 := ctn (M.tst hξ).d0
+  have c1 := ctn (M.tst hξ).d1
+  have n0 := ctn (M.tst hη).d0
+  have n1 := ctn (M.tst hη).d1
   have cf := ctn hf.d0
   rw [gp M hf hg hξ n0 ha hb hΩ hC hs hW hm l v, gp M hf hg hη c0 ha hb hΩ hC hs hW hm l v, ← sub_mul]
   rw [← intervalIntegral.integral_sub (dens_int cf hg (ctn ha.d0) hb hΩ hC hm cf.neg (ctn ha.d1) n0 c0 c1 (fun i => M.cw l v i) (fun i => hj i l v))
@@ -545,7 +558,7 @@ theorem gpp (M : Wick V Λ β z) (hj : ∀ i l v, Continuous fun y => M.jp i y l
   exact intervalIntegral.integral_congr fun y _ => by ring
 
 /-- U の密度の微分は、二つの向きの密度の和 -/
-theorem S_deriv (M : Wick V Λ β z) (hf : Continuous f) (hg : Continuous g) (ha : Sm a a1 a2) (hb : Sm b b1 b2) {C : Fin 3 → ℂ × ℂ → ℂ} {Ω : Set (ℂ × ℂ)}
+theorem S_deriv (M : Wick 𝒯 V Λ β z) (hf : Continuous f) (hg : Continuous g) (ha : Sm a a1 a2) (hb : Sm b b1 b2) {C : Fin 3 → ℂ × ℂ → ℂ} {Ω : Set (ℂ × ℂ)}
     (hΩ : IsOpen Ω) (hC : ∀ i, ContDiffOn ℂ 1 (C i) Ω) (κ : ℂ) (l : Λ) (v : V) {y : ℝ} (hm : (hh κ f g y / 2, a y + b y) ∈ Ω) :
     HasDerivAt (fun y => ∑ i, C i (hh κ f g y / 2, a y + b y) * M.w i y l v)
       (dens κ C (hh κ f g y / 2, a y + b y) (-f y) (a1 y) (fun i => M.w i y l v) (fun i => M.jp i y l v)
@@ -565,15 +578,15 @@ theorem S_deriv (M : Wick V Λ β z) (hf : Continuous f) (hg : Continuous g) (ha
   exact Finset.sum_congr rfl fun i _ => by ring
 
 /-- g¹、反対の向き：[H₊[ξ], U[η]] + [H₋[η], U[ξ]] = 0。全微分になる -/
-theorem gpm (M : Wick V Λ β z) (hjp : ∀ i l v, Continuous fun y => M.jp i y l v) (hjm : ∀ i l v, Continuous fun y => M.jm i y l v)
-    (hf : Sm f f1 f2) (hg : Sm g g1 g2) (hξ : Tst ξ ξ1 ξ2 ξ3) (hη : Tst η η1 η2 η3)
+theorem gpm (M : Wick 𝒯 V Λ β z) (hjp : ∀ i l v, Continuous fun y => M.jp i y l v) (hjm : ∀ i l v, Continuous fun y => M.jm i y l v)
+    (hf : Sm f f1 f2) (hg : Sm g g1 g2) (hξ : 𝒯 ξ ξ1 ξ2 ξ3) (hη : 𝒯 η η1 η2 η3)
     (ha : Sm a a1 a2) (hb : Sm b b1 b2) {C : Fin 3 → ℂ × ℂ → ℂ} {Ω : Set (ℂ × ℂ)} (hΩ : IsOpen Ω) (hC : ∀ i, ContDiffOn ℂ 1 (C i) Ω) {κ s μ : ℂ}
     (hs : s * κ = -1) (hW : Weight μ β C Ω) (hm : ∀ y ∈ Icc (0 : ℝ) 1, (hh κ f g y / 2, a y + b y) ∈ Ω) (l : Λ) (v : V) :
     Cp M κ s μ C f f1 g ξ ξ1 ξ2 η l v (a, b) + Cm M κ s μ C f g g1 η η1 η2 ξ l v (a, b) = 0 := by
-  have c0 := ctn hξ.d0
-  have c1 := ctn hξ.d1
-  have n0 := ctn hη.d0
-  have n1 := ctn hη.d1
+  have c0 := ctn (M.tst hξ).d0
+  have c1 := ctn (M.tst hξ).d1
+  have n0 := ctn (M.tst hη).d0
+  have n1 := ctn (M.tst hη).d1
   have cf := ctn hf.d0
   have cg := ctn hg.d0
   have ca := ctn ha.d0
@@ -588,26 +601,145 @@ theorem gpm (M : Wick V Λ β z) (hjp : ∀ i l v, Continuous fun y => M.jp i y 
         + ξ y * (η1 y * (∑ i, C i (hh κ f g y / 2, a y + b y) * M.w i y l v)
           + η y * dens κ C (hh κ f g y / 2, a y + b y) (g y) (b1 y) (fun i => M.w i y l v) (fun i => M.jm i y l v))) y := fun y hy => by
     rw [uIcc_of_le zero_le_one] at hy
-    refine (((hξ.d0 y).mul (hη.d0 y)).mul (S_deriv M cf cg ha hb hΩ hC κ l v (hm y hy))).congr_deriv ?_
+    refine ((((M.tst hξ).d0 y).mul ((M.tst hη).d0 y)).mul (S_deriv M cf cg ha hb hΩ hC κ l v (hm y hy))).congr_deriv ?_
     ring
-  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt F (I1.add I2), hξ.a0, hξ.b0]
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt F (I1.add I2), (M.tst hξ).a0, (M.tst hξ).b0]
   ring
 
 /-- (T₊[ξ] + t₊[ξ])(T₊[η] + t₊[η]) の行列要素（定義） -/
-noncomputable def G0 (M : Wick V Λ β z) (s μ : ℂ) (f f1 g ξ ξ1 ξ2 η η1 η2 : ℝ → ℂ) (l : Λ) (v : V) (φ : Cf) : ℂ :=
+noncomputable def G0 (M : Wick 𝒯 V Λ β z) (s μ : ℂ) (f f1 g ξ ξ1 ξ2 η η1 η2 : ℝ → ℂ) (l : Λ) (v : V) (φ : Cf) : ℂ :=
   Tq s μ ξ ξ1 ξ2 (TEq s μ f f1 g η η1 η2) φ * M.w 0 0 l v + TEq s μ f f1 g ξ ξ1 ξ2 φ * M.w 0 0 l (M.tp η v)
     + TEq s μ f f1 g η η1 η2 φ * M.w 0 0 l (M.tp ξ v) + E f g φ * M.w 0 0 l (M.tp ξ (M.tp η v))
 
 /-- g⁰：重力の余分な項と W の余分な項は、z = 2sμ のとき消し合う -/
-theorem central_cancels (M : Wick V Λ β z) (hf : Sm f f1 f2) (hξ : Tst ξ ξ1 ξ2 ξ3) (hη : Tst η η1 η2 η3) (ha : Sm a a1 a2) {s μ : ℂ} (hz : z = 2 * s * μ)
+theorem central_cancels (M : Wick 𝒯 V Λ β z) (hf : Sm f f1 f2) (hξ : 𝒯 ξ ξ1 ξ2 ξ3) (hη : 𝒯 η η1 η2 η3) (ha : Sm a a1 a2) {s μ : ℂ} (hz : z = 2 * s * μ)
     (l : Λ) (v : V) :
     G0 M s μ f f1 g ξ ξ1 ξ2 η η1 η2 l v (a, b) - G0 M s μ f f1 g η η1 η2 ξ ξ1 ξ2 l v (a, b)
       = TEq s μ f f1 g (fun x => η x * ξ1 x - ξ x * η1 x) (fun x => η x * ξ2 x - ξ x * η2 x)
           (fun x => η1 x * ξ2 x + η x * ξ3 x - (ξ1 x * η2 x + ξ x * η3 x)) (a, b) * M.w 0 0 l v
         + E f g (a, b) * M.w 0 0 l (M.tp (fun x => η x * ξ1 x - ξ x * η1 x) v) := by
   unfold G0
-  linear_combination M.w 0 0 l v * ttq (g := g) (b := b) hf hξ hη ha s μ + E f g (a, b) * M.tt hξ hη l v
+  linear_combination M.w 0 0 l v * ttq (g := g) (b := b) hf (M.tst hξ) (M.tst hη) ha s μ + E f g (a, b) * M.tt hξ hη l v
     + (∫ x in (0 : ℝ)..1, η x * ξ3 x) * E f g (a, b) * M.w 0 0 l v * hz
+
+/-- g¹、− の向き：[H₋[ξ], U[η]] + [U[ξ], H₋[η]] = U[ηξ′ − ξη′] -/
+theorem gmm (M : Wick 𝒯 V Λ β z) (hj : ∀ i l v, Continuous fun y => M.jm i y l v) (hf : Continuous f) (hg : Sm g g1 g2) (hξ : 𝒯 ξ ξ1 ξ2 ξ3) (hη : 𝒯 η η1 η2 η3)
+    (ha : Continuous a) (hb : Sm b b1 b2) {C : Fin 3 → ℂ × ℂ → ℂ} {Ω : Set (ℂ × ℂ)} (hΩ : IsOpen Ω) (hC : ∀ i, ContDiffOn ℂ 1 (C i) Ω) {κ s μ : ℂ}
+    (hs : s * κ = -1) (hW : Weight μ β C Ω) (hm : ∀ y ∈ Icc (0 : ℝ) 1, (hh κ f g y / 2, a y + b y) ∈ Ω) (l : Λ) (v : V) :
+    Cm M κ s μ C f g g1 ξ ξ1 ξ2 η l v (a, b) - Cm M κ s μ C f g g1 η η1 η2 ξ l v (a, b)
+      = UE κ C (fun i y => M.w i y l v) (fun x => η x * ξ1 x - ξ x * η1 x) f g (a, b) := by
+  have c0 := ctn (M.tst hξ).d0
+  have c1 := ctn (M.tst hξ).d1
+  have n0 := ctn (M.tst hη).d0
+  have n1 := ctn (M.tst hη).d1
+  have cg := ctn hg.d0
+  rw [gm M hf hg hξ n0 ha hb hΩ hC hs hW hm l v, gm M hf hg hη c0 ha hb hΩ hC hs hW hm l v, ← sub_mul]
+  rw [← intervalIntegral.integral_sub (dens_int hf cg ha (ctn hb.d0) hΩ hC hm cg (ctn hb.d1) n0 c0 c1 (fun i => M.cw l v i) (fun i => hj i l v))
+    (dens_int hf cg ha (ctn hb.d0) hΩ hC hm cg (ctn hb.d1) c0 n0 n1 (fun i => M.cw l v i) (fun i => hj i l v))]
+  unfold UE
+  congr 1
+  exact intervalIntegral.integral_congr fun y _ => by ring
+
+/-- g⁰、− の向き。余分な項は同じ条件 z = 2sμ で消える -/
+theorem central_minus (M : Wick 𝒯 V Λ β z) (hg : Sm g g1 g2) (hξ : 𝒯 ξ ξ1 ξ2 ξ3) (hη : 𝒯 η η1 η2 η3) (hb : Sm b b1 b2) {s μ : ℂ} (hz : z = 2 * s * μ)
+    (l : Λ) (v : V) :
+    G0 M.flip (-s) μ g g1 f ξ ξ1 ξ2 η η1 η2 l v (b, a) - G0 M.flip (-s) μ g g1 f η η1 η2 ξ ξ1 ξ2 l v (b, a)
+      = TEq (-s) μ g g1 f (fun x => η x * ξ1 x - ξ x * η1 x) (fun x => η x * ξ2 x - ξ x * η2 x)
+          (fun x => η1 x * ξ2 x + η x * ξ3 x - (ξ1 x * η2 x + ξ x * η3 x)) (b, a) * M.w 0 0 l v
+        + E g f (b, a) * M.w 0 0 l (M.tm (fun x => η x * ξ1 x - ξ x * η1 x) v) :=
+  central_cancels M.flip hg hξ hη hb (by rw [hz]; ring) l v
+
+/-- g⁰、反対の向き：重力の側の [T₊[ξ], T₋[η]] = 0（W の側は `Wick.tc`） -/
+theorem tpmq (hf : Sm f f1 f2) (hg : Sm g g1 g2) (hξ : Tst ξ ξ1 ξ2 ξ3) (hη : Tst η η1 η2 η3) (ha : Sm a a1 a2) (hb : Sm b b1 b2) (s t μ : ℂ) :
+    Tq s μ ξ ξ1 ξ2 (fun φ => TEq t μ g g1 f η η1 η2 φ.swap) (a, b) = Tq t μ η η1 η2 (fun φ => TEq s μ f f1 g ξ ξ1 ξ2 φ.swap) (b, a) := by
+  have key : ∀ {f f1 f2 p p1 p2 p3 a a1 a2 : ℝ → ℂ} (g b k : ℝ → ℂ) (m s : ℂ), Sm f f1 f2 → Tst p p1 p2 p3 → Sm a a1 a2 →
+      Tq s μ p p1 p2 (fun φ => (-(∫ x in (0 : ℝ)..1, k x * φ.2 x) + m) * E f g φ) (a, b)
+        = (-(∫ x in (0 : ℝ)..1, k x * b x) + m) * TEq s μ f f1 g p p1 p2 (a, b) := by
+    intro f f1 f2 p p1 p2 p3 a a1 a2 g b k m s hf hp ha
+    have hd : deriv a = a1 := funext fun x => (ha.d0 x).deriv
+    have cd : Continuous fun x => p x * a1 x + μ * p1 x := ((ctn hp.d0).mul (ctn ha.d1)).add (continuous_const.mul (ctn hp.d1))
+    have t := tEq (g := g) (b := b) hf hp ha s μ
+    have L := E_line (g := g) (b := b) (ctn hf.d0) (ctn ha.d0) cd
+    unfold Tq at t ⊢
+    simp only [hd] at t ⊢
+    rw [L.deriv] at t
+    rw [(L.const_mul (-(∫ x in (0 : ℝ)..1, k x * b x) + m)).deriv]
+    linear_combination (-(∫ x in (0 : ℝ)..1, k x * b x) + m) * t
+  have sw : ∀ (f g : ℝ → ℂ) (ψ : Cf), E g f ψ.swap = E f g ψ := fun f g ψ => congrFun (E_swap g f) ψ
+  have l : (fun φ : Cf => TEq t μ g g1 f η η1 η2 φ.swap) = fun φ : Cf => (-(∫ x in (0 : ℝ)..1, (g1 x * η x + g x * η1 x + t * η2 x) * φ.2 x)
+      + μ * ∫ x in (0 : ℝ)..1, g x * η1 x) * E f g φ := funext fun φ => by
+    unfold TEq
+    rw [sw f g]
+    rfl
+  have r : (fun φ : Cf => TEq s μ f f1 g ξ ξ1 ξ2 φ.swap) = fun φ : Cf => (-(∫ x in (0 : ℝ)..1, (f1 x * ξ x + f x * ξ1 x + s * ξ2 x) * φ.2 x)
+      + μ * ∫ x in (0 : ℝ)..1, f x * ξ1 x) * E g f φ := funext fun φ => by
+    unfold TEq
+    rw [sw g f]
+    rfl
+  rw [l, r, key g b _ _ s hf hξ ha, key f a _ _ t hg hη hb]
+  unfold TEq
+  rw [show E g f (b, a) = E f g (a, b) from sw f g (a, b)]
+  ring
+
+/-- 整合：C = e^{2ρ}V(X)、W なし、μ = 0 のとき、U[η]T₊[ξ]E の定義 `UTE` は `ShiftRep` の本物の積に等しい -/
+theorem ute_eq (hf : Sm f f1 f2) (hg : Continuous g) (hξ : Tst ξ ξ1 ξ2 ξ3) (hη : Continuous η) (ha : Sm a a1 a2) (hb : Continuous b)
+    {Ω : Set ℂ} (hΩ : IsOpen Ω) {V : ℂ → ℂ} (hV : ContDiffOn ℂ 1 V Ω) (hm : ∀ y ∈ Icc (0 : ℝ) 1, a y + b y ∈ Ω) (κ s : ℂ) :
+    UTE κ s 0 ![fun p => Complex.exp (2 * p.1) * V p.2, fun _ => 0, fun _ => 0] (fun _ _ => 1) η f f1 g ξ ξ1 ξ2 (a, b)
+      = U κ V η (TE s f f1 g ξ ξ1 ξ2) (a, b) := by
+  let C : Fin 3 → ℂ × ℂ → ℂ := ![fun p => Complex.exp (2 * p.1) * V p.2, fun _ => 0, fun _ => 0]
+  have hC : ∀ i, ContDiffOn ℂ 1 (C i) (univ ×ˢ Ω) := fun i => by
+    fin_cases i
+    · exact (contDiff_const.mul contDiff_fst).cexp.contDiffOn.mul (hV.comp contDiff_snd.contDiffOn fun p hp => hp.2)
+    · exact contDiffOn_const
+    · exact contDiffOn_const
+  have dV : ∀ z ∈ Ω, HasDerivAt V (deriv V z) z := fun z hz => ((hV.differentiableOn le_rfl).differentiableAt (hΩ.mem_nhds hz)).hasDerivAt
+  have A := gcomm hf hg hξ hη ha hb (isOpen_univ.prod hΩ) hC (w := fun _ _ => 1) (fun _ => continuous_const) κ s 0 (fun y hy => ⟨mem_univ _, hm y hy⟩)
+  have B := comm_plus (g := g) hf hg hξ hη ha hb hΩ dV (hV.continuousOn_deriv_of_isOpen hΩ le_rfl) hm κ s
+  have eU : ∀ φ : Cf, Continuous φ.1 → Continuous φ.2 → UE κ C (fun _ _ => 1) η f g φ = U κ V η (E f g) φ := fun φ h1 h2 => by
+    obtain ⟨p, q⟩ := φ
+    rw [uE (ctn hf.d0) hg h1 h2]
+    unfold UE
+    congr 1
+    refine intervalIntegral.integral_congr fun y _ => ?_
+    beta_reduce
+    rw [Fin.sum_univ_three]
+    show η y * (Complex.exp (2 * (hh κ f g y / 2)) * V (p y + q y) * 1 + 0 * 1 + 0 * 1) = _
+    rw [show 2 * (hh κ f g y / 2) = hh κ f g y by ring]
+    ring
+  have ca := ctn ha.d0
+  have cd : Continuous fun x => ξ x * a1 x := (ctn hξ.d0).mul (ctn ha.d1)
+  have hd : deriv a = a1 := funext fun x => (ha.d0 x).deriv
+  have T : Tq s 0 ξ ξ1 ξ2 (UE κ C (fun _ _ => 1) η f g) (a, b) = Tp s ξ ξ2 (U κ V η (E f g)) (a, b) := by
+    unfold Tq Tp
+    simp only [hd, zero_mul, add_zero]
+    rw [eU (a, b) ca hb]
+    congr 2
+    funext e
+    exact eU _ (show Continuous fun x => a x + (e : ℂ) * (ξ x * a1 x) from ca.add (continuous_const.mul cd)) hb
+  have F : ∀ p : ℂ × ℂ, p.2 ∈ Ω → fderiv ℂ (C 0) p (1, 0) = 2 * (Complex.exp (2 * p.1) * V p.2) ∧ fderiv ℂ (C 0) p (0, 1) = Complex.exp (2 * p.1) * deriv V p.2 := fun p hp => by
+    have h1 : HasFDerivAt (fun p : ℂ × ℂ => Complex.exp (2 * p.1)) (Complex.exp (2 * p.1) • ((2 : ℂ) • ContinuousLinearMap.fst ℂ ℂ ℂ)) p :=
+      (hasFDerivAt_fst.const_mul (2 : ℂ)).cexp
+    have h2 : HasFDerivAt (fun p : ℂ × ℂ => V p.2) (deriv V p.2 • ContinuousLinearMap.snd ℂ ℂ ℂ) p := (dV p.2 hp).comp_hasFDerivAt p hasFDerivAt_snd
+    have h := (h1.mul h2).fderiv
+    have h' : fderiv ℂ (C 0) p = _ := h
+    rw [h']
+    constructor <;> simp <;> ring
+  have R : (∫ y in (0 : ℝ)..1, η y * ∑ i, (-(κ / 2) * (f y * ξ y + s * ξ1 y) * fderiv ℂ (C i) (hh κ f g y / 2, a y + b y) (1, 0)
+          + (ξ y * a1 y + 0 * ξ1 y) * fderiv ℂ (C i) (hh κ f g y / 2, a y + b y) (0, 1)) * 1)
+      = ∫ y in (0 : ℝ)..1, η y * Complex.exp (hh κ f g y) * (deriv V (a y + b y) * (ξ y * a1 y) - κ * (f y * ξ y + s * ξ1 y) * V (a y + b y)) := by
+    refine intervalIntegral.integral_congr fun y hy => ?_
+    rw [uIcc_of_le zero_le_one] at hy
+    beta_reduce
+    obtain ⟨F1, F2⟩ := F (hh κ f g y / 2, a y + b y) (hm y hy)
+    have z1 : fderiv ℂ (C 1) (hh κ f g y / 2, a y + b y) = 0 := (hasFDerivAt_const (0 : ℂ) _).fderiv
+    have z2 : fderiv ℂ (C 2) (hh κ f g y / 2, a y + b y) = 0 := (hasFDerivAt_const (0 : ℂ) _).fderiv
+    rw [Fin.sum_univ_three, F1, F2, z1, z2]
+    simp only [ContinuousLinearMap.zero_apply, mul_zero, add_zero, zero_mul]
+    rw [show 2 * (hh κ f g y / 2) = hh κ f g y by ring]
+    ring
+  rw [T, R] at A
+  show UTE κ s 0 C (fun _ _ => 1) η f f1 g ξ ξ1 ξ2 (a, b) = _
+  linear_combination B - A
 
 end main
 
