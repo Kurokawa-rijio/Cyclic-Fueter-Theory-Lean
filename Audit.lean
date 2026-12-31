@@ -17092,9 +17092,15 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.WickF.end_ext
 #print axioms CFT.WickF.am'_osc
 #print axioms CFT.WickF.am'_X
+#print axioms CFT.WickF.vac_op
+#print axioms CFT.WickF.vac_one
+#print axioms CFT.WickF.Q_vac
+#print axioms CFT.WickF.P_one
+#print axioms CFT.WickF.ww_two
 #print axioms CFT.WickF.beta_ne
 #print axioms CFT.WickF.z_ne
 #print axioms CFT.WickF.phys_ne
+#print axioms CFT.WickF.phys_two
 #print axioms CFT.WickF.phys_jp
 #print axioms CFT.WickF.phys_jm
 #print axioms CFT.WickF.phys_gpp

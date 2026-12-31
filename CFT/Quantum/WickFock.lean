@@ -4,7 +4,7 @@
   周期 1 の円の上の質量 0 の自由場 W(y) = γ(X₀ + Σ_{n≠0} (a_n e^{2πiny} + b_n e^{−2πiny})/n) を、無限変数の多項式の空間 `Fk` の上に作る。
   左の状態は、番号の十分小さい a_n, b_n を右からかけると 0 になる線形汎関数 `Lam`。行列要素はすべて有限和（近似なし）。
   * `wick`：γ² = 2β なら、三角多項式の試験関数 `TP` について `Wick TP Lam Fk` の性質がすべて成り立ち、z = i/(24π)。
-  * `phys`：β = −ħ/(16πℓ²)（γ = i√(ħ/8πℓ²)）の場合。`phys_ne`：:W⁰: の行列要素に 1 のものがある（真空の期待値）。
+  * `phys`：β = −ħ/(16πℓ²)（γ = i√(ħ/8πℓ²)）の場合。`phys_ne`：:W⁰: の行列要素に 1 のものがある（真空の期待値）。`phys_two`：:W²: にも 0 でない行列要素がある。
   * `phys_gpp`・`phys_gmm`・`phys_gpm`・`phys_central`・`phys_central_minus`：実際の U の係数 `CU` について、g¹ と g⁰ の交換子が閉じる。
   約束：零モードは運動量を右に置く順序。微分の行列要素 j± は、零モードの順序から出る数 ∓πiγ²k(k−1):Wᵏ⁻²: を含む（j₊ + j₋ では消える）。
   範囲：試験関数は、x = 0 で 1 階微分まで 0 の三角多項式だけ（台が (0,1) の中の `TS` は扱わない）。行列要素ごとの式で、内積、完備化、
@@ -575,12 +575,61 @@ noncomputable def fock : Two Fk Lam where
   tra _ _ _ := rfl
   trb _ _ _ := rfl
 
+theorem vac_op (A : Fin 3) {k : ℤ} (hk : 1 ≤ k) (v : Fk) : MvPolynomial.lcoeff ℂ 0 (op A A (-k) v) = 0 := by
+  unfold op
+  rw [if_neg (by omega), if_pos (by omega), LinearMap.mulLeft_apply, MvPolynomial.lcoeff_apply, ← MvPolynomial.constantCoeff_eq, map_mul,
+    MvPolynomial.constantCoeff_X, zero_mul]
+
 /-- 真空（左）：定数項をとる汎関数（定義） -/
-noncomputable def vac : Lam := ⟨MvPolynomial.lcoeff ℂ 0, 1, fun k hk v => by
-  have h : ∀ A : Fin 3, MvPolynomial.lcoeff ℂ 0 (op A A (-k) v) = 0 := fun A => by
-    unfold op
-    rw [if_neg (by omega), if_pos (by omega), LinearMap.mulLeft_apply, MvPolynomial.lcoeff_apply, ← MvPolynomial.constantCoeff_eq, map_mul, MvPolynomial.constantCoeff_X, zero_mul]
-  exact ⟨h 0, h 1⟩⟩
+noncomputable def vac : Lam := ⟨MvPolynomial.lcoeff ℂ 0, 1, fun k hk v => ⟨vac_op 0 hk v, vac_op 1 hk v⟩⟩
+
+theorem vac_one : vac.1 (1 : Fk) = 1 := by
+  show MvPolynomial.lcoeff ℂ 0 (1 : Fk) = 1
+  rw [MvPolynomial.lcoeff_apply, MvPolynomial.coeff_zero_one]
+
+/-- 左の真空には、W の零モードと生成部分は 0 -/
+theorem Q_vac (γ : ℂ) (y : ℝ) : fock.Q γ y vac = 0 := by
+  have hA : ∀ (A : Fin 3) (k : ℕ), 0 ≤ k → am' A (1 + k) vac = 0 := fun A k _ => Subtype.ext (LinearMap.ext fun v => by
+    show MvPolynomial.lcoeff ℂ 0 (am A (-(1 + k)) v) = 0
+    unfold am
+    rw [if_neg (by omega)]
+    exact vac_op A (by omega) v)
+  have h1 : Af fock.ha' (-y) vac = 0 := (S_sum _ _ (N := 0) (hA 0)).trans (Finset.sum_range_zero _)
+  have h2 : Af fock.hb' y vac = 0 := (S_sum _ _ (N := 0) (hA 1)).trans (Finset.sum_range_zero _)
+  have h3 : fock.X' vac = 0 := Subtype.ext (LinearMap.ext fun v => vac_op 2 le_rfl v)
+  show γ • (fock.X' vac - Af fock.ha' (-y) vac - Af fock.hb' y vac) = 0
+  rw [h1, h2, h3, sub_zero, sub_zero, smul_zero]
+
+/-- 右の真空には、消滅部分は 0 -/
+theorem P_one (γ : ℂ) (y : ℝ) : fock.P γ y (1 : Fk) = 0 := by
+  have hA : ∀ (A : Fin 3) (k : ℕ), 0 ≤ k → am A (1 + k) (1 : Fk) = 0 := fun A k _ => by
+    unfold am op
+    rw [if_neg (by omega), if_pos (by omega), LinearMap.smul_apply, Derivation.coeFn_coe, Derivation.map_one_eq_zero, smul_zero]
+  have h1 : Af fock.ha y (1 : Fk) = 0 := (S_sum _ _ (N := 0) (hA 0)).trans (Finset.sum_range_zero _)
+  have h2 : Af fock.hb (-y) (1 : Fk) = 0 := (S_sum _ _ (N := 0) (hA 1)).trans (Finset.sum_range_zero _)
+  show γ • (Af fock.ha y (1 : Fk) + Af fock.hb (-y) (1 : Fk)) = 0
+  rw [h1, h2, add_zero, smul_zero]
+
+/-- :W²: も 0 でない：真空と a₋₁b₋₁|0⟩ の間の行列要素は 2γ² -/
+theorem ww_two (γ : ℂ) (y : ℝ) : fock.ww γ y 1 vac (fock.a (-1) (fock.b (-1) (1 : Fk))) = 2 * γ ^ 2 := by
+  have ea : ∀ u, fock.P γ y (fock.a (-1) u) = fock.a (-1) (fock.P γ y u) + (γ * ex 1 y) • u := fun u => by
+    have h : fock.a (-1) (fock.P γ y u) = fock.P γ y (fock.a (-1) u) + (γ * -ex 1 y) • u := LinearMap.congr_fun (fock.a_P γ y (-1)) u
+    rw [h]
+    module
+  have eb : ∀ u, fock.P γ y (fock.b (-1) u) = fock.b (-1) (fock.P γ y u) + (γ * ex (-1) y) • u := fun u => by
+    have h0 := fock.swap.a_P γ (-y) (-1)
+    rw [Two.P_swap, ex_neg] at h0
+    have h : fock.b (-1) (fock.P γ y u) = fock.P γ y (fock.b (-1) u) + (γ * -ex (-1) y) • u := LinearMap.congr_fun h0 u
+    rw [h]
+    module
+  have e1 := ex_inv 1 y
+  show W2 fock.B (fock.P γ y) (fock.Q γ y) vac _ = _
+  unfold W2
+  rw [Q_vac, map_zero, map_zero, LinearMap.zero_apply, LinearMap.zero_apply]
+  simp only [ea, eb, P_one, map_zero, zero_add, map_add, map_smul, smul_add, smul_smul, smul_eq_mul]
+  have hv : fock.B vac (1 : Fk) = 1 := vac_one
+  rw [hv]
+  linear_combination 2 * γ ^ 2 * e1
 
 /-- 物理の値の自由場：β = −ħ/(16πℓ²)、z = i/(24π)（定義） -/
 noncomputable def phys {hb : ℝ} (hh : 0 < hb) (l : ℝ) : Wick TP Fk Lam (-(hb / (16 * Real.pi * l ^ 2))) (Complex.I / (24 * Real.pi)) :=
@@ -601,8 +650,16 @@ theorem z_ne : (Complex.I / (24 * Real.pi) : ℂ) ≠ 0 :=
 
 /-- 真空の期待値は 1（0 でない） -/
 theorem phys_ne {hb : ℝ} (hh : 0 < hb) (l y : ℝ) : (phys hh l).w 0 y vac 1 = 1 := by
-  show MvPolynomial.lcoeff ℂ 0 (1 : Fk) = 1
-  rw [MvPolynomial.lcoeff_apply, MvPolynomial.coeff_zero_one]
+  exact vac_one
+
+/-- :W²: の行列要素の例：−ħ/(4πℓ²)（0 でない） -/
+theorem phys_two {hb : ℝ} (hh : 0 < hb) (l y : ℝ) :
+    (phys hh l).w 1 y vac (fock.a (-1) (fock.b (-1) (1 : Fk))) = -(hb / (4 * Real.pi * l ^ 2)) := by
+  have h : (0 : ℝ) ≤ hb / (8 * Real.pi * l ^ 2) := by positivity
+  refine (ww_two _ y).trans ?_
+  rw [mul_pow, Complex.I_sq, ← Complex.ofReal_pow, Real.sq_sqrt h]
+  push_cast
+  ring
 
 /-! ### 拘束の代数（仮定なし） -/
 
