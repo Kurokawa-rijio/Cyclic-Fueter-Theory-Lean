@@ -24,31 +24,38 @@ open Set Filter Topology MeasureTheory
 /-- r の、長さによる 1 階微分 -/
 noncomputable def dl (L f : ℝ → ℝ) (s : ℝ) : ℝ := deriv f s / L s
 
-/-- 拘束を r_ll について解いた形の評価 -/
+/-- 拘束を y = r_ll について解いた形の評価(数の不等式) -/
+theorem bound_alg {r y a b w A B D : ℝ}
+    (h : r * y + (a ^ 2 - 1) / 2 + 1 ^ 2 * b ^ 2 + 1 ^ 2 * (1 - w ^ 2) ^ 2 / (2 * r ^ 2) = 0) (hr : 1 / 2 ≤ r)
+    (hA : |a| ≤ A) (hB : |b| ≤ B) (hD : |w| ≤ D) : |y| ≤ 1 + A ^ 2 + 2 * B ^ 2 + 4 * (1 + D ^ 2) ^ 2 := by
+  have ha := sq_le_sq' (abs_le.mp hA).1 (abs_le.mp hA).2
+  have hb := sq_le_sq' (abs_le.mp hB).1 (abs_le.mp hB).2
+  have hd := sq_le_sq' (abs_le.mp hD).1 (abs_le.mp hD).2
+  have a0 := sq_nonneg a
+  have b0 := sq_nonneg b
+  have w0 := sq_nonneg w
+  have u : (1 - w ^ 2) ^ 2 ≤ (1 + D ^ 2) ^ 2 := sq_le_sq' (by linarith) (by linarith)
+  have r2 : 1 / 2 ≤ 2 * r ^ 2 := by
+    have := pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 1 / 2) hr 2
+    linarith
+  have q0 : 0 ≤ 1 ^ 2 * (1 - w ^ 2) ^ 2 / (2 * r ^ 2) := by positivity
+  have q : 1 ^ 2 * (1 - w ^ 2) ^ 2 / (2 * r ^ 2) ≤ 2 * (1 + D ^ 2) ^ 2 := by
+    rw [one_pow, one_mul]
+    calc (1 - w ^ 2) ^ 2 / (2 * r ^ 2) ≤ (1 + D ^ 2) ^ 2 / (1 / 2) :=
+          div_le_div₀ (sq_nonneg _) u (by norm_num) r2
+      _ = 2 * (1 + D ^ 2) ^ 2 := by ring
+  have A0 := sq_nonneg A
+  have B0 := sq_nonneg B
+  have ab : |r * y| ≤ (1 + A ^ 2 + 2 * B ^ 2 + 4 * (1 + D ^ 2) ^ 2) / 2 := by
+    rw [abs_le]; constructor <;> linarith
+  rw [abs_mul, abs_of_nonneg (by linarith : 0 ≤ r)] at ab
+  have := mul_le_mul_of_nonneg_right hr (abs_nonneg y)
+  linarith
+
+/-- 拘束から r_ll の評価が出る -/
 theorem rll_bound {L r W : ℝ → ℝ} {s A B D : ℝ} (hc : Constr 1 L r W s) (hr : 1 / 2 ≤ r s)
     (hA : |dl L r s| ≤ A) (hB : |dl L W s| ≤ B) (hD : |W s| ≤ D) :
-    |dl L (dl L r) s| ≤ 1 + A ^ 2 + 2 * B ^ 2 + 4 * (1 + D ^ 2) ^ 2 := by
-  have h : r s * dl L (dl L r) s + ((dl L r s) ^ 2 - 1) / 2 + 1 ^ 2 * (dl L W s) ^ 2
-      + 1 ^ 2 * (1 - W s ^ 2) ^ 2 / (2 * r s ^ 2) = 0 := hc
-  have a := sq_le_sq' (abs_le.mp hA).1 (abs_le.mp hA).2
-  have b := sq_le_sq' (abs_le.mp hB).1 (abs_le.mp hB).2
-  have d := sq_le_sq' (abs_le.mp hD).1 (abs_le.mp hD).2
-  have a0 := sq_nonneg (dl L r s)
-  have b0 := sq_nonneg (dl L W s)
-  have d0 := sq_nonneg (W s)
-  have r2 : 1 / 2 ≤ 2 * r s ^ 2 := by nlinarith
-  have q1 : (1 - W s ^ 2) ^ 2 ≤ (1 + D ^ 2) ^ 2 := by
-    apply sq_le_sq' <;> nlinarith
-  have q : 1 ^ 2 * (1 - W s ^ 2) ^ 2 / (2 * r s ^ 2) ≤ 2 * (1 + D ^ 2) ^ 2 := by
-    rw [div_le_iff₀ (by linarith)]
-    nlinarith [sq_nonneg (1 + D ^ 2)]
-  have q0 : 0 ≤ 1 ^ 2 * (1 - W s ^ 2) ^ 2 / (2 * r s ^ 2) := by positivity
-  generalize 1 ^ 2 * (1 - W s ^ 2) ^ 2 / (2 * r s ^ 2) = z at *
-  generalize dl L (dl L r) s = y at *
-  have ab : |r s * y| ≤ (1 + A ^ 2 + 2 * B ^ 2 + 4 * (1 + D ^ 2) ^ 2) / 2 := by
-    rw [abs_le]; constructor <;> nlinarith [sq_nonneg A, sq_nonneg B, sq_nonneg (1 + D ^ 2)]
-  rw [abs_mul, abs_of_nonneg (by linarith : 0 ≤ r s)] at ab
-  nlinarith [abs_nonneg y]
+    |dl L (dl L r) s| ≤ 1 + A ^ 2 + 2 * B ^ 2 + 4 * (1 + D ^ 2) ^ 2 := bound_alg hc hr hA hB hD
 
 /-- 帽子の上では r_l = −sin θ、r_ll = −r -/
 theorem cap_rll {L r θ : ℝ → ℝ} {a b : ℝ} (hL : ∀ s ∈ Ioo a b, 0 < L s) (hθ : ∀ s ∈ Ioo a b, HasDerivAt θ (L s) s)

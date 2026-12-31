@@ -6945,6 +6945,7 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.SmoothJunction.exists_start
 #print axioms CFT.SmoothJunction.start_smooth
 #print axioms CFT.SmoothJunction.start_constr
+#print axioms CFT.SmoothJunction.bound_alg
 #print axioms CFT.SmoothJunction.rll_bound
 #print axioms CFT.SmoothJunction.cap_rll
 #print axioms CFT.SmoothJunction.neck_rll
