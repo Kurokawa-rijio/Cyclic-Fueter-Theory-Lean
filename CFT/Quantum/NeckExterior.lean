@@ -37,7 +37,8 @@ theorem mass_identity {M A V δ : ℝ → ℝ} {r₀ R : ℝ} (h0 : 0 < r₀) (h
     ring
   have hc : ContinuousOn (fun r => δ r * (1 / 2 - V r)) (uIcc r₀ R) := by
     rw [hu]
-    exact (fun r hr => (hδ r hr).continuousAt.continuousWithinAt : ContinuousOn δ (Icc r₀ R)).mul (continuousOn_const.sub hV)
+    have hcδ : ContinuousOn δ (Icc r₀ R) := fun r hr => (hδ r hr).continuousAt.continuousWithinAt
+    exact hcδ.mul (continuousOn_const.sub hV)
   have h := integral_eq_sub_of_hasDerivAt hd hc.intervalIntegrable
   rw [h, hR]
   ring
@@ -113,7 +114,7 @@ theorem pole_diverges {c : ℝ} (hc : 0 < c) :
     rw [integral_eq_sub_of_hasDerivAt hd hc'.intervalIntegrable]
     simp only [inv_one, one_div]
     ring
-  · have h := (tendsto_inv_zero_atTop (𝕜 := ℝ)).atTop_add (tendsto_const_nhds (x := (-1 : ℝ)))
+  · have h := (tendsto_inv_nhdsGT_zero (𝕜 := ℝ)).atTop_add (tendsto_const_nhds (x := (-1 : ℝ)))
     refine (h.const_mul_atTop hc).congr fun ε => ?_
     rw [one_div]
     ring
