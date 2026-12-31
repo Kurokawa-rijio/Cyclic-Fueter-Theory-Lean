@@ -65,7 +65,7 @@ theorem only_neck (κ s : ℂ) {V : ℂ → ℂ} {X₀ : ℂ} (p : ℂ)
       · show (y : ℂ) ^ 3 = y ^ 2 * y
         ring
       · ring
-    have o : ∀ x : ℝ, HasDerivAt (fun x : ℝ => (1 - (x : ℂ)) ^ 2) (-2 * (1 - x)) x := fun x => by
+    have o : ∀ x : ℝ, HasDerivAt (fun x : ℝ => (1 - (x : ℂ)) ^ 2) (-2 * (1 - (x : ℂ))) x := fun x => by
       have k := (i x).const_sub 1
       have := k.mul k
       refine (this.congr_of_eventuallyEq (Eventually.of_forall fun y => ?_)).congr_deriv ?_
