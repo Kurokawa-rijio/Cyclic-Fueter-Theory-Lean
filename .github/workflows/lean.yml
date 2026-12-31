@@ -72,15 +72,20 @@ jobs:
           # /tmp/audit_header.lean and /tmp/audit_body.txt are prepared by scripts/ci_select.py.
           if [ ! -s /tmp/audit_body.txt ]; then echo "AUDIT_COUNTS total=0 (no theorems selected)"; exit 0; fi
           split -l 500 -d -a 3 /tmp/audit_body.txt /tmp/audit_part_
+          # Three chunks at a time (the job limit is 6 hours); each chunk writes its own output, joined in order.
+          audit_one() {
+            n=$(basename "$1")
+            cat /tmp/audit_header.lean "$1" > "AuditChunk_$n.lean"
+            if ! lake env lean "AuditChunk_$n.lean" > "/tmp/out_$n.txt" 2>&1; then echo "$n" >> /tmp/audit_failed.txt; fi
+            rm -f "AuditChunk_$n.lean"
+          }
+          export -f audit_one
+          rm -f /tmp/audit_failed.txt
+          printf '%s\n' /tmp/audit_part_* | xargs -P 3 -I{} bash -c 'audit_one {}'
           : > audit.txt
+          for part in /tmp/audit_part_*; do cat "/tmp/out_$(basename "$part").txt" >> audit.txt; done
           failed=0
-          for part in /tmp/audit_part_*; do
-            cat /tmp/audit_header.lean "$part" > AuditChunk.lean
-            if ! lake env lean AuditChunk.lean >> audit.txt 2>&1; then
-              echo "AUDIT_CHUNK_FAILED $part"; failed=1
-            fi
-          done
-          rm -f AuditChunk.lean
+          if [ -s /tmp/audit_failed.txt ]; then sed 's/^/AUDIT_CHUNK_FAILED /' /tmp/audit_failed.txt; failed=1; fi
           echo "AUDIT_CHUNKS $(ls /tmp/audit_part_* | wc -l) failed=$failed"
           total=$(grep -c "depends on axioms\|does not depend on any axioms" audit.txt || true)
           sorry=$(grep -c "sorryAx" audit.txt || true)
