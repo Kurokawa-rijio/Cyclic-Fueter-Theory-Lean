@@ -178,6 +178,7 @@ import CFT.Foundations.QuaternionEinstein
 import CFT.Foundations.QuaternionEinsteinHeadline
 import CFT.Foundations.QuaternionMechanics
 import CFT.Foundations.QuaternionSphericalBridge
+import CFT.Foundations.QuaternionYangMills
 import CFT.Foundations.RayleighSchrodingerPerturbation
 import CFT.Foundations.RealFormsQuantumMetric
 import CFT.Foundations.RiccatiFocusing

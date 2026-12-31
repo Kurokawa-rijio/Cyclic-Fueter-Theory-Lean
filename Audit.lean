@@ -181,6 +181,7 @@ import CFT.Foundations.QuaternionEinstein
 import CFT.Foundations.QuaternionEinsteinHeadline
 import CFT.Foundations.QuaternionMechanics
 import CFT.Foundations.QuaternionSphericalBridge
+import CFT.Foundations.QuaternionYangMills
 import CFT.Foundations.RayleighSchrodingerPerturbation
 import CFT.Foundations.RealFormsQuantumMetric
 import CFT.Foundations.RiccatiFocusing
@@ -4216,6 +4217,20 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.QEinstein.stress_frame
 #print axioms CFT.QEinstein.tr2_apply
 #print axioms CFT.QEinstein.ymT_frame
+#print axioms CFT.QEinstein.vb_eq
+#print axioms CFT.QEinstein.vb_zero
+#print axioms CFT.QEinstein.dirac_algebra
+#print axioms CFT.QEinstein.dirac_iff
+#print axioms CFT.QEinstein.bracket_field
+#print axioms CFT.QEinstein.Fh_bracket
+#print axioms CFT.QEinstein.FS_add
+#print axioms CFT.QEinstein.FS_sum
+#print axioms CFT.QEinstein.dM_FS
+#print axioms CFT.QEinstein.nabla_frame
+#print axioms CFT.QEinstein.div_frame
+#print axioms CFT.QEinstein.div_value
+#print axioms CFT.QEinstein.frame_zero
+#print axioms CFT.QEinstein.ym_quaternion
 #print axioms CFT.Perturb.rs_coefficients
 #print axioms CFT.Perturb.rs_single_level
 #print axioms CFT.Perturb.z28d_from_rs
