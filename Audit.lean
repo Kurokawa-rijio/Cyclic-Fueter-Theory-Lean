@@ -334,6 +334,7 @@ import CFT.Junction.NullShellJunction
 import CFT.Junction.RealFunctionClosings
 import CFT.Junction.RealFunctionJunction
 import CFT.Junction.RootJunctionJump
+import CFT.Junction.SliceFromQuaternions
 import CFT.Junction.SmallSecondOrder
 import CFT.Junction.SmoothDumbbell
 import CFT.Junction.SmoothJunctionGlue
@@ -6779,6 +6780,28 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.RootJunction.hamC_quadratic
 #print axioms CFT.RootJunction.junction_two_values
 #print axioms CFT.RootJunction.no_C2_junction
+#print axioms CFT.QSlice.Pi_line
+#print axioms CFT.QSlice.Pp_line
+#print axioms CFT.QSlice.line_mul
+#print axioms CFT.QSlice.along
+#print axioms CFT.QSlice.line_smul
+#print axioms CFT.QSlice.conA_line
+#print axioms CFT.QSlice.frE_line
+#print axioms CFT.QSlice.left_cancel
+#print axioms CFT.QSlice.pair_cancel
+#print axioms CFT.QSlice.curv_eq
+#print axioms CFT.QSlice.torsion_formula
+#print axioms CFT.QSlice.lock_torsion_free
+#print axioms CFT.QSlice.maurer_cartan
+#print axioms CFT.QSlice.frame_values
+#print axioms CFT.QSlice.curv_fibre
+#print axioms CFT.QSlice.curv_12
+#print axioms CFT.QSlice.curv_13
+#print axioms CFT.QSlice.curv_23
+#print axioms CFT.QSlice.scal_eq
+#print axioms CFT.QSlice.energy_eq
+#print axioms CFT.QSlice.slice_iff
+#print axioms CFT.QSlice.exists_smooth_dumbbell_quaternion
 #print axioms CFT.SmoothJunction.I1_continuous
 #print axioms CFT.SmoothJunction.I2_continuous
 #print axioms CFT.SmoothJunction.slice
