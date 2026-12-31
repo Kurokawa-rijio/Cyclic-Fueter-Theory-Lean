@@ -347,14 +347,14 @@ theorem einstein_eq (hD : ∀ m n x, D m (D n x) = D n (D m x)) (φ : S →+* �
   set RR := Ric (fr φ h (cP D p q)) (fr φ h (cQ D p q)) with hR
   have gi : ∀ a c, (jetAt D φ e h).ginv a c = ∑ i, eta i * (φ (h a i) * φ (h c i)) := by
     intro a c
-    show φ ((h * ET * hᵀ) a c) = _
+    show φ ((h * (ET : Matrix (Fin 4) (Fin 4) S) * hᵀ : Matrix (Fin 4) (Fin 4) S) a c) = _
     rw [Matrix.mul_apply, _root_.map_sum]
     simp only [ET, Matrix.mul_diagonal, Matrix.transpose_apply, _root_.map_mul]
     refine Finset.sum_congr rfl fun i _ => ?_
     fin_cases i <;> simp [eta]
   have gg : ∀ a c, φ (met e a c) = ∑ i, eta i * (φ (e i a) * φ (e i c)) := by
     intro a c
-    show φ ((eᵀ * ET * e) a c) = _
+    show φ ((eᵀ * (ET : Matrix (Fin 4) (Fin 4) S) * e : Matrix (Fin 4) (Fin 4) S) a c) = _
     rw [Matrix.mul_apply, _root_.map_sum]
     simp only [ET, Matrix.mul_diagonal, Matrix.transpose_apply, _root_.map_mul]
     refine Finset.sum_congr rfl fun i _ => ?_
