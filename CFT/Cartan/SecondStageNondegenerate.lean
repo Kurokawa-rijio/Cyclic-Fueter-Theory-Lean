@@ -231,3 +231,4 @@ theorem c2_nondegenerate [IsDomain R] (sep : ∀ a : R, (∀ φ : R →+* ℝ, �
 end Jet
 
 end CFT.Cartan
+

@@ -339,4 +339,3 @@ theorem exGaZ : hyp% CFT.Cartan.Jet.ga_Z := ⟨ℂ, inferInstance, inferInstance
 theorem exC2Perm : hyp% CFT.Cartan.Jet.C2_perm := ⟨ℂ, inferInstance, inferInstance, fw w0, lw w0, H0, Equiv.swap 0 2, trivial⟩
 
 end CFT.NonemptyII5
-
