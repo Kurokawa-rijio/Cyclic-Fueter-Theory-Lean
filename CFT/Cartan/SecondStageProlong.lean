@@ -1,12 +1,15 @@
 /-
-  II.5（10 の続き）：1 段目の式を微分して出る 2 階の条件は、`SecondStage` の (a)〜(c) と同じ。
+  II.5（10 の続き）：1 段目の式を微分した式と、2 階の条件 `SecondStage` の (a)〜(c) の関係。
 
   F は任意の枠（C2 は仮定しない）で、固有値の差は単元、φ : R → K は点（環準同型）。v は (λ₀, λ₁, λ₂, α, β, γ, η)。
-  点 φ で 1 段目の式（Γ の式と e_m v = X_m v）が成り立つとき、
-      1 段目の式の残り e_m v − X_m v の微分と、B の 2 階微分 e_k(e_m B) が φ で 0
-        ⇔ 本当の 2 階微分の値 s_{kmv} = φ(e_k(e_m v)) が `SecondStage`（微分の式・交換子・Rw = 0）をみたす（`prolong_iff`）。
-  B の 1 階微分は φ(e_k B) = `Lw` k で、f だけの条件（`prolong_B`）。
-  Γ の式の微分は φ(e_k Γ) の値を決めるだけで、(E, s) には条件を課さない。
+  点 φ で Γ の式と e_m v = X_m v が成り立つとき（`FirstAt`。B = 0 は仮定しない）：
+  1. `prolong_iff`：e_m v − X_m v の 1 階微分と B の 2 階微分 e_k(e_m B) が φ で 0（`FirstDeriv`）
+        ⇔ 本当の 2 階微分の値 s_{kmv} = φ(e_k(e_m v)) が `SecondStage`（微分の式・交換子・Rw = 0）をみたす。
+     交換子の式 (b) は、枠の捩れが 0 なので自動的に成り立つ（`comm_pt`）。
+  2. `prolong_full`：1 段目の式（Γ の式、e_m v = X_m v、B = 0）の 1 階微分すべてと e_k(e_m B) が φ で 0（`AllDeriv`）
+        ⇔ φ(e_k Γ_ijl) = `DGm`（Γ の 1 階微分の値）、`SecondStage`、φ(e_k B) = `Lw` k = 0。
+     `DGm` は (x, f) だけの式なので、Γ の式の微分は e_k Γ の値を決めるだけで、E = e_k f と s は現れない。`Lw` も (x, f) だけの式。
+  断り：e_k Γ の値どうしの関係（曲率の対称性）が (x, f) に条件を課すかどうかは、ここでは扱わない。
 -/
 import CFT.Cartan.SecondStageExhaust
 import CFT.Cartan.SecondStageChainRule
@@ -18,13 +21,59 @@ set_option maxRecDepth 100000
 
 variable {R : Type*} [CommRing R] [Algebra ℚ R] {K : Type*} [Field K] [CharZero K] {F : Frame R} {lam : Fin 3 → R} {φ : R →+* K}
 
-/-- 点 φ での 1 段目の式（定義）：Γ の式と e_m v = X_m v -/
+/-- 点 φ での 1 段目の式のうち、Γ の式と e_m v = X_m v（定義）。B = 0 は含めない -/
 def FirstAt (F : Frame R) (lam : Fin 3 → R) (φ : R →+* K) : Prop :=
   (∀ i j k, φ (F.Γ i j k) = φ (Gm (ptF F lam) i j k)) ∧ ∀ m v, φ (F.e m (co F lam v)) = X (mapPt φ (ptF F lam)) m v
 
-/-- 1 段目の式の微分（定義）：残り e_m v − X_m v の微分と、B の 2 階微分が φ で 0 -/
+/-- 残り e_m v − X_m v の 1 階微分と、B の 2 階微分が φ で 0（定義）。Γ の式の微分と e_k B = 0 は `AllDeriv` で加える -/
 def FirstDeriv (F : Frame R) (lam : Fin 3 → R) (φ : R →+* K) : Prop :=
   (∀ k m v, φ (F.e k (F.e m (co F lam v) - X (ptF F lam) m v)) = 0) ∧ ∀ k m, φ (F.e k (F.e m (BB (ptF F lam)))) = 0
+
+/-- Γ の式 `Gm` の微分の式（定義）。d v は v の微分。f の微分は現れない -/
+def DGm (P : Pt R) (d : Fin 7 → R) : Fin 3 → Fin 3 → Fin 3 → R
+  | 0, 1, 0 => P.r^2*d 4 + 2*P.be*P.r*(d 1 - d 2)
+  | 0, 1, 1 => -(P.q^2*d 3 + 2*P.al*P.q*(d 0 - d 2))
+  | 0, 1, 2 => P.q*P.r*d 6 + P.et*((d 0 - d 2)*P.r + P.q*(d 1 - d 2))
+  | 0, 2, 0 => -(P.r^2*d 5 + 2*P.ga*P.r*(d 1 - d 2))
+  | 0, 2, 1 => P.p*P.r*d 6 + P.et*((d 0 - d 1)*P.r + P.p*(d 1 - d 2))
+  | 0, 2, 2 => P.p^2*d 3 + 2*P.al*P.p*(d 0 - d 1)
+  | 1, 2, 0 => P.p*P.q*d 6 + P.et*((d 0 - d 1)*P.q + P.p*(d 0 - d 2))
+  | 1, 2, 1 => P.q^2*d 5 + 2*P.ga*P.q*(d 0 - d 2)
+  | 1, 2, 2 => P.p^2*d 4 + 2*P.be*P.p*(d 0 - d 1)
+  | 1, 0, 0 => -(P.r^2*d 4 + 2*P.be*P.r*(d 1 - d 2))
+  | 1, 0, 1 => P.q^2*d 3 + 2*P.al*P.q*(d 0 - d 2)
+  | 1, 0, 2 => -(P.q*P.r*d 6 + P.et*((d 0 - d 2)*P.r + P.q*(d 1 - d 2)))
+  | 2, 0, 0 => P.r^2*d 5 + 2*P.ga*P.r*(d 1 - d 2)
+  | 2, 0, 1 => -(P.p*P.r*d 6 + P.et*((d 0 - d 1)*P.r + P.p*(d 1 - d 2)))
+  | 2, 0, 2 => -(P.p^2*d 3 + 2*P.al*P.p*(d 0 - d 1))
+  | 2, 1, 0 => -(P.p*P.q*d 6 + P.et*((d 0 - d 1)*P.q + P.p*(d 0 - d 2)))
+  | 2, 1, 1 => -(P.q^2*d 5 + 2*P.ga*P.q*(d 0 - d 2))
+  | 2, 1, 2 => -(P.p^2*d 4 + 2*P.be*P.p*(d 0 - d 1))
+  | _, _, _ => 0
+
+/-- 1 段目の式の微分のすべて（定義）：Γ の式・e_m v = X_m v・B = 0 の 1 階微分と、B の 2 階微分が φ で 0 -/
+def AllDeriv (F : Frame R) (lam : Fin 3 → R) (φ : R →+* K) : Prop :=
+  (∀ k i j l, φ (F.e k (F.Γ i j l - Gm (ptF F lam) i j l)) = 0) ∧ FirstDeriv F lam φ ∧ ∀ k, φ (F.e k (BB (ptF F lam))) = 0
+
+/-- 種類：定理（中）。Γ の式の連鎖律：D(Gm) = `DGm` -/
+theorem chain_Gm (D : Derivation ℚ R R) (c : Fin 7 → R) {i01 i02 i12 : R} (f : Fin 4 → R) (i j l : Fin 3) :
+    D (Gm (pg c i01 i02 i12 f) i j l) = DGm (pg c i01 i02 i12 f) (fun v => D (c v)) i j l := by
+  fin_cases i <;> fin_cases j <;> fin_cases l <;>
+    simp only [Gm, DGm, pg, map_sub D, map_neg D, map_zero D, d_mul D, d_p2 D] <;> ring
+
+/-- 補題（中）：`DGm` は環準同型と可換 -/
+theorem DGm_map (φ : R →+* K) (P : Pt R) (d : Fin 7 → R) (i j l : Fin 3) :
+    φ (DGm P d i j l) = DGm (mapPt φ P) (fun v => φ (d v)) i j l := by
+  fin_cases i <;> fin_cases j <;> fin_cases l <;>
+    simp only [DGm, mapPt, map_add, map_sub, map_neg, map_mul, map_pow, map_ofNat, map_zero]
+
+/-- 補題（中）：点 φ での `Gm` の微分の値は (x, f) だけの式 -/
+theorem Gm_deriv_pt (h : FirstAt F lam φ) (k i j l : Fin 3) :
+    φ (F.e k (Gm (ptF F lam) i j l)) = DGm (mapPt φ (ptF F lam)) (X (mapPt φ (ptF F lam)) k) i j l := by
+  have c : F.e k (Gm (ptF F lam) i j l) = DGm (ptF F lam) (fun v => F.e k (co F lam v)) i j l :=
+    chain_Gm (F.e k) (co F lam) (i01 := inv01 lam) (i02 := inv02 lam) (i12 := inv12 lam) (fF F lam) i j l
+  have e : (fun v => φ (F.e k (co F lam v))) = X (mapPt φ (ptF F lam)) k := funext fun v => h.2 k v
+  rw [c, DGm_map, e]
 
 /-- 補題（中）：交換子の係数は `brw` -/
 theorem br_pt (h : FirstAt F lam φ) {k m : Fin 3} (hkm : k < m) (y : Fin 3) :
@@ -77,7 +126,7 @@ theorem BB_deriv2 (h : FirstAt F lam φ) (k m : Fin 3) : φ (F.e k (F.e m (BB (p
   rw [d_mul, g, map_add, map_mul, map_mul, GB_map, dGB_map, e, h.2]
   ring
 
-/-- 種類：定理（重・主、II.5）。点 φ で 1 段目の式が成り立つとき、その微分が φ で 0 ⇔ 本当の 2 階微分の値が 2 階の条件 `SecondStage` をみたす -/
+/-- 種類：定理（重・主、II.5）。点 φ で `FirstAt` が成り立つとき、`FirstDeriv` ⇔ 本当の 2 階微分の値が 2 階の条件 `SecondStage` をみたす。(b) は自動的に成り立つ（`comm_pt`） -/
 theorem prolong_iff (h : FirstAt F lam φ) : FirstDeriv F lam φ ↔
     SecondStage (mapPt φ (ptF F lam)) (fun k j => φ (F.e k (fF F lam j))) (fun k m v => φ (F.e k (F.e m (co F lam v)))) := by
   constructor
@@ -99,12 +148,27 @@ theorem prolong_iff (h : FirstAt F lam φ) : FirstDeriv F lam φ ↔
       refine Eq.trans ?_ (c k m)
       exact Finset.sum_congr rfl fun v _ => by rw [← a k m v]
 
+/-- 種類：定理（重・主、II.5）。点 φ で `FirstAt` が成り立つとき、1 段目の式の微分のすべてが φ で 0
+    ⇔ e_k Γ の値が `DGm`（(x, f) だけの式）、2 階の条件 `SecondStage`、`Lw` = 0（(x, f) だけの式） -/
+theorem prolong_full (h : FirstAt F lam φ) : AllDeriv F lam φ ↔
+    (∀ k i j l, φ (F.e k (F.Γ i j l)) = DGm (mapPt φ (ptF F lam)) (X (mapPt φ (ptF F lam)) k) i j l) ∧
+    SecondStage (mapPt φ (ptF F lam)) (fun k j => φ (F.e k (fF F lam j))) (fun k m v => φ (F.e k (F.e m (co F lam v)))) ∧
+    ∀ k, Lw (mapPt φ (ptF F lam)) k = 0 := by
+  refine and_congr ?_ (and_congr (prolong_iff u01 u02 u12 h) (forall_congr' fun k => by rw [prolong_B h]))
+  refine forall_congr' fun k => forall_congr' fun i => forall_congr' fun j => forall_congr' fun l => ?_
+  rw [map_sub, map_sub, Gm_deriv_pt h, sub_eq_zero]
+
 end
 
-/-- C2 枠では、どの点でも 1 段目の式とその微分が成り立つ -/
+/-- C2 枠では、どの点でも `FirstAt` と `FirstDeriv` が成り立つ -/
 theorem firstAt_frame (H : C2 F lam) (φ : R →+* K) : FirstAt F lam φ ∧ FirstDeriv F lam φ :=
   ⟨⟨fun i j k => by rw [Gm_frame H], fun m v => by rw [← X_map]; exact congrArg φ (congrFun (X_frame H m) v)⟩,
     fun k m v => by rw [show F.e m (co F lam v) = X (ptF F lam) m v from congrFun (X_frame H m) v, sub_self, map_zero, map_zero],
     fun k m => by rw [BB_frame H, map_zero, map_zero, map_zero]⟩
+
+/-- C2 枠では、どの点でも 1 段目の式の微分のすべてが 0 -/
+theorem allDeriv_frame (H : C2 F lam) (φ : R →+* K) : AllDeriv F lam φ :=
+  ⟨fun k i j l => by rw [Gm_frame H, sub_self, map_zero, map_zero], (firstAt_frame H φ).2,
+    fun k => by rw [BB_frame H, map_zero, map_zero]⟩
 
 end CFT.Cartan.Jet

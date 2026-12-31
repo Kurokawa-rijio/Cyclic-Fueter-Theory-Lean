@@ -14,7 +14,8 @@
   1 段目の式のうち、Γ の対角の 9 本（0 = 0）、α, β, γ, η を定める 4 本、f = e₂(α, β, γ, η) の 4 本は、定義どおりで中身がない。
   f を縛る e_k B = 0 の 3 本（`Lw`）は、`SecondStage` に含めていない。(b) は k < m だけ、(c) は s によらない式 `Rw` = 0 で書いてある。
   断り：(a)〜(c) は 2 階までの条件。3 階以上（E をさらに微分したもの）が E や (x, f) に課す条件は含まない。
-  1 段目の式を微分したものが (a)〜(c) と同じであることは、`SecondStageProlong` の `prolong_iff`。
+  e_m v = X_m v の微分と e_k(e_m B) = 0 が (a)〜(c) と同じであることは `SecondStageProlong` の `prolong_iff`。
+  Γ の式の微分と e_k B = 0 も含めた形は `prolong_full`。
   s があっても、枠があるとは言えない。
 -/
 import CFT.Cartan.SecondStageHeadline
