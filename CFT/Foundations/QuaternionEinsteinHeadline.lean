@@ -1,13 +1,15 @@
 /-
-  土台①の 3 段目（重力のまとめ）：座標の Einstein の式 ⇔ 複素四元数の一つの式。計量に対称性は仮定しない。
+  土台①の 3 段目（重力のまとめ）：座標の Einstein の式 ⇔ 複素四元数の一つの形の式（d = 0,…,3）。計量に等長対称性（Killing ベクトル）は仮定しない。
 
   設定は `QuaternionCurvature` と同じ。S は可換環、D₀,…,D₃ は互いに可換な導分、e は枠、h はその逆、φ : S → ℝ は点。
     1. `exists_connection`：2 が S で可逆なら、捩れ 0 の四元数の接続 (p, q) が S の中にある（明示の公式）
     2. `bianchi`：捩れ 0 なら、曲率 F = dA + A∧A は第 1 Bianchi の式 F∧E = E∧F* をみたす
-    3. `einstein_coordinate`：座標の Einstein の式 G_bd = κ Σ_色 T_bd ⇔ ⋆(F∧E)_d = −(Iκ/4) η_d Σ_色 𝔉 B_d 𝔉†
-    4. `einstein_quaternion`：1 と 3 を合わせたもの。計量 g = eᵀηe だけから始まる
+    3. `einstein_coordinate`：捩れ 0 の (p, q) について、座標の Einstein の式 G_bd = κ Σ_色 T_bd ⇔ ⋆(F∧E)_d = −(Iκ/4) η_d Σ_色 𝔉 B_d 𝔉†
+       ここで T_bd = Σ_cy e^c_b e^y_d T_cy。T_cy は枠の成分 E_i, B_i から作った `QEinstein.T`
+    4. `einstein_quaternion`：1 と 3 を合わせたもの。可逆な枠 e から始まる（g = eᵀηe）。捩れ 0 の (p, q) は仮定せず、e から作る
 
   断り：
+    * 1 の型が述べるのは存在だけ。一意性は S の中では定理にしていない（点ごとには `torsion_unique`）
     * 点 φ ごとの同値。電場 E_i と磁場 B_i は枠の成分として与えた数で、Yang–Mills の式と、ゲージ場の曲率からの導出は含まない
     * Einstein の式そのもの（作用、κ の値、宇宙項なし）は入力。枠が全体で取れることは仮定する
 -/

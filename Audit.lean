@@ -4209,7 +4209,10 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.QEinstein.sE_inv
 #print axioms CFT.QEinstein.jet_sph
 #print axioms CFT.QEinstein.einSph_quaternion
+#print axioms CFT.QEinstein.QQ_apply
+#print axioms CFT.QEinstein.tr_ET
 #print axioms CFT.QEinstein.stress_frame
+#print axioms CFT.QEinstein.tr2_apply
 #print axioms CFT.QEinstein.ymT_frame
 #print axioms CFT.Perturb.rs_coefficients
 #print axioms CFT.Perturb.rs_single_level

@@ -50,16 +50,12 @@ def sE (N A R s : S) : Matrix (Fin 4) (Fin 4) S := Matrix.diagonal ![N, A, R, R 
 theorem met_diag (v : Fin 4 → S) : met (Matrix.diagonal v) = Matrix.diagonal fun i => ![-1, 1, 1, 1] i * (v i * v i) := by
   unfold met ET
   rw [Matrix.diagonal_transpose, Matrix.diagonal_mul_diagonal, Matrix.diagonal_mul_diagonal]
-  congr 1
-  funext i
-  ring
+  exact congrArg Matrix.diagonal (funext fun i => by ring)
 
 theorem imet_diag (v : Fin 4 → S) : imet (Matrix.diagonal v) = Matrix.diagonal fun i => ![-1, 1, 1, 1] i * (v i * v i) := by
   unfold imet ET
   rw [Matrix.diagonal_transpose, Matrix.diagonal_mul_diagonal, Matrix.diagonal_mul_diagonal]
-  congr 1
-  funext i
-  ring
+  exact congrArg Matrix.diagonal (funext fun i => by ring)
 
 theorem d_inv {x y : S} (h : x * y = 1) (m : Fin 4) : D m y = -(y * y * D m x) := by
   have k := congrArg (D m) h
@@ -118,7 +114,7 @@ theorem jet_sph (H : Sph D N A R s c n a r u) (hD : ∀ m n x, D m (D n x) = D n
       rw [Matrix.diagonal_apply_eq]
       unfold diagInv
       rw [if_pos rfl]
-      fin_cases i <;> simp [sphH, en, ea, er, eu] <;> field_simp
+      fin_cases i <;> simp [sphH, en, ea, er, eu] <;> field_simp <;> ring
     · rw [Matrix.diagonal_apply_ne _ hij]
       unfold diagInv
       rw [if_neg hij, _root_.map_zero]
@@ -182,7 +178,7 @@ theorem einSph_quaternion (H : Sph D N A R s c n a r u) (hD : ∀ m n x, D m (D 
   have gi : ∀ (x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 : ℝ),
       (sphJet x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20).ginv = diagInv (sphH x1 x2 x3 x4) := by
     intros; rfl
-  rw [gi, einsteinOf_sphJet (ne H.hN) (ne H.hA) (ne H.hR) (ne H.hs)] at k
+  rw [gi, einsteinOf_sphJet (hN := ne H.hN) (hA := ne H.hA) (hR := ne H.hR) (hs := ne H.hs)] at k
   rw [k]
   unfold sE
   rw [Finset.sum_eq_single b, Finset.sum_eq_single d]
@@ -203,76 +199,86 @@ theorem einSph_quaternion (H : Sph D N A R s c n a r u) (hD : ∀ m n x, D m (D 
 def Fh (E B' : Fin 3 → ℝ) : Matrix (Fin 4) (Fin 4) ℝ :=
   Matrix.of ![![0, -E 0, -E 1, -E 2], ![E 0, 0, B' 2, -B' 1], ![E 1, -B' 2, 0, B' 0], ![E 2, B' 1, -B' 0, 0]]
 
+/-- F_ac F_b^c の枠の成分 -/
+def QQ (E B' : Fin 3 → ℝ) : Matrix (Fin 4) (Fin 4) ℝ := Fh E B' * ET * (Fh E B')ᵀ
+
+theorem QQ_apply (E B' : Fin 3 → ℝ) (i j : Fin 4) : QQ E B' i j = ∑ k, Fh E B' i k * ![-1, 1, 1, 1] k * Fh E B' j k := by
+  unfold QQ
+  rw [Matrix.mul_apply]
+  simp only [ET, Matrix.mul_diagonal, Matrix.transpose_apply]
+
+theorem tr_ET (Z : Matrix (Fin 4) (Fin 4) ℝ) : (ET * Z).trace = ∑ i, ![-1, 1, 1, 1] i * Z i i := by
+  unfold Matrix.trace
+  exact Finset.sum_congr rfl fun i _ => by rw [Matrix.diag_apply, ET, Matrix.diagonal_mul]
+
 /-- `T` は F_ac F_b^c − (1/4) η_ab F² -/
 theorem stress_frame (E B' : Fin 3 → ℝ) (x y : Fin 4) :
-    T E B' x y = (Fh E B' * ET * (Fh E B')ᵀ) x y - 1 / 4 * (ET : Matrix (Fin 4) (Fin 4) ℝ) x y * (ET * (Fh E B' * ET * (Fh E B')ᵀ)).trace := by
-  have m : ∀ i j, (Fh E B' * ET * (Fh E B')ᵀ) i j = ∑ k, Fh E B' i k * ![-1, 1, 1, 1] k * Fh E B' j k := by
-    intro i j
-    rw [Matrix.mul_apply]
-    simp only [ET, Matrix.mul_diagonal, Matrix.transpose_apply]
-  have t : (ET * (Fh E B' * ET * (Fh E B')ᵀ)).trace = ∑ i, ![-1, 1, 1, 1] i * (Fh E B' * ET * (Fh E B')ᵀ) i i := by
-    unfold Matrix.trace
-    exact Finset.sum_congr rfl fun i _ => by rw [Matrix.diag_apply, ET, Matrix.diagonal_mul]
-  rw [t]
-  simp only [m, Fin.sum_univ_four]
+    T E B' x y = QQ E B' x y - 1 / 4 * (ET : Matrix (Fin 4) (Fin 4) ℝ) x y * (ET * QQ E B').trace := by
+  rw [tr_ET]
+  simp only [QQ_apply, Fin.sum_univ_four]
   fin_cases x <;> fin_cases y <;> simp [T, Fh, ET, Matrix.diagonal] <;> ring
 
-/-- 一般の計量と場の強さの応力 `ymT` は、枠の応力の色についての和を枠で移したもの -/
+/-- 枠の場の強さを座標に移したもの -/
+def Fc (M : Matrix (Fin 4) (Fin 4) ℝ) (E B' : Fin 3 → ℝ) : Matrix (Fin 4) (Fin 4) ℝ := Mᵀ * Fh E B' * M
+
+/-- 枠の対称テンソルを座標に移したもの -/
+def tr2 (M Z : Matrix (Fin 4) (Fin 4) ℝ) : Matrix (Fin 4) (Fin 4) ℝ := Mᵀ * Z * M
+
+theorem tr2_apply (M Z : Matrix (Fin 4) (Fin 4) ℝ) (i j : Fin 4) : tr2 M Z i j = ∑ x, ∑ y, M x i * M y j * Z x y := by
+  unfold tr2
+  simp only [Matrix.mul_apply, Matrix.transpose_apply, Finset.sum_mul]
+  rw [Finset.sum_comm]
+  exact Finset.sum_congr rfl fun c _ => Finset.sum_congr rfl fun y _ => by ring
+
+/-- 一般の計量と場の強さの応力 `ymT` は、枠の応力の色についての和を枠で移したもの。
+計量は g = Mᵀ η M（`met M`）、逆は K η Kᵀ（`imet K`）、場の強さは F^a = Mᵀ F̂(E_a, B_a) M -/
 theorem ymT_frame {M K : Matrix (Fin 4) (Fin 4) ℝ} (hM : M * K = 1) (E B' : Fin 3 → Fin 3 → ℝ) (i j : Fin 4) :
-    CFT.YMAnsatz.ymT (Mᵀ * ET * M) (K * ET * Kᵀ) (fun a => Mᵀ * Fh (E a) (B' a) * M) i j
+    CFT.YMAnsatz.ymT (met M) (imet K) (fun a => Fc M (E a) (B' a)) i j
       = ∑ x, ∑ y, M x i * M y j * ∑ a, T (E a) (B' a) x y := by
   have hM' : Kᵀ * Mᵀ = 1 := by rw [← Matrix.transpose_mul, hM, Matrix.transpose_one]
-  let Q : Fin 3 → Matrix (Fin 4) (Fin 4) ℝ := fun a => Fh (E a) (B' a) * ET * (Fh (E a) (B' a))ᵀ
-  have k1 : ∀ i j, CFT.YMAnsatz.ymK (K * ET * Kᵀ) (fun a => Mᵀ * Fh (E a) (B' a) * M) i j = ∑ a, (Mᵀ * Q a * M) i j := by
+  have k1 : ∀ i j, CFT.YMAnsatz.ymK (imet K) (fun a => Fc M (E a) (B' a)) i j = ∑ a, tr2 M (QQ (E a) (B' a)) i j := by
     intro i j
     unfold CFT.YMAnsatz.ymK
     refine Finset.sum_congr rfl fun a _ => ?_
-    have e : Mᵀ * Q a * M = (Mᵀ * Fh (E a) (B' a) * M) * (K * ET * Kᵀ) * (Mᵀ * Fh (E a) (B' a) * M)ᵀ := by
+    have e : tr2 M (QQ (E a) (B' a)) = Fc M (E a) (B' a) * imet K * (Fc M (E a) (B' a))ᵀ := by
+      unfold tr2 QQ Fc imet
       rw [Matrix.transpose_mul, Matrix.transpose_mul, Matrix.transpose_transpose]
-      calc _ = Mᵀ * Fh (E a) (B' a) * 1 * ET * 1 * (Fh (E a) (B' a))ᵀ * M := by simp only [Q]; noncomm_ring
-        _ = _ := by rw [← hM]; nth_rewrite 2 [hM]; rw [← hM']; noncomm_ring
+      calc _ = Mᵀ * Fh (E a) (B' a) * 1 * ET * 1 * (Fh (E a) (B' a))ᵀ * M := by noncomm_ring
+        _ = Mᵀ * Fh (E a) (B' a) * (M * K) * ET * (Kᵀ * Mᵀ) * (Fh (E a) (B' a))ᵀ * M := by rw [hM, hM']
+        _ = _ := by noncomm_ring
     rw [e, Matrix.mul_apply]
-    simp only [Matrix.mul_apply (M := Mᵀ * Fh (E a) (B' a) * M) (N := K * ET * Kᵀ), Finset.sum_mul, Matrix.transpose_apply (M := Mᵀ * Fh (E a) (B' a) * M)]
+    simp only [Matrix.mul_apply (M := Fc M (E a) (B' a)) (N := imet K), Finset.sum_mul, Matrix.transpose_apply]
     rw [Finset.sum_comm]
     exact Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => by ring
-  have sy : ∀ a, (Q a)ᵀ = Q a := by
+  have sy : ∀ a, (QQ (E a) (B' a))ᵀ = QQ (E a) (B' a) := by
     intro a
-    simp only [Q]
+    unfold QQ
     rw [Matrix.transpose_mul, Matrix.transpose_mul, Matrix.transpose_transpose, ET, Matrix.diagonal_transpose, Matrix.mul_assoc]
-  have k2 : CFT.YMAnsatz.ymFsq (K * ET * Kᵀ) (fun a => Mᵀ * Fh (E a) (B' a) * M) = ∑ a, (ET * Q a).trace := by
+  have k2 : CFT.YMAnsatz.ymFsq (imet K) (fun a => Fc M (E a) (B' a)) = ∑ a, (ET * QQ (E a) (B' a)).trace := by
     unfold CFT.YMAnsatz.ymFsq
     simp only [k1, Finset.mul_sum]
-    have o : ∀ a, ∑ i, ∑ j, (K * ET * Kᵀ) i j * (Mᵀ * Q a * M) i j = (ET * Q a).trace := by
+    have o : ∀ a, ∑ i, ∑ j, imet K i j * tr2 M (QQ (E a) (B' a)) i j = (ET * QQ (E a) (B' a)).trace := by
       intro a
-      have t1 : ∑ i, ∑ j, (K * ET * Kᵀ) i j * (Mᵀ * Q a * M) i j = ((K * ET * Kᵀ) * (Mᵀ * Q a * M)ᵀ).trace := by
+      have t1 : ∑ i, ∑ j, imet K i j * tr2 M (QQ (E a) (B' a)) i j = (imet K * (tr2 M (QQ (E a) (B' a)))ᵀ).trace := by
         unfold Matrix.trace
         refine Finset.sum_congr rfl fun i _ => ?_
         rw [Matrix.diag_apply, Matrix.mul_apply]
         rfl
-      rw [t1, Matrix.transpose_mul, Matrix.transpose_mul, Matrix.transpose_transpose, sy]
-      calc _ = (K * (ET * (Kᵀ * Mᵀ) * Q a * M)).trace := by congr 1; noncomm_ring
-        _ = (ET * (Kᵀ * Mᵀ) * Q a * M * K).trace := Matrix.trace_mul_comm _ _
-        _ = (ET * (Kᵀ * Mᵀ) * Q a * (M * K)).trace := by rw [Matrix.mul_assoc _ M K]
+      rw [t1]
+      unfold tr2 imet
+      rw [Matrix.transpose_mul, Matrix.transpose_mul, Matrix.transpose_transpose, sy]
+      calc _ = (K * (ET * (Kᵀ * Mᵀ) * QQ (E a) (B' a) * M)).trace := by congr 1; noncomm_ring
+        _ = (ET * (Kᵀ * Mᵀ) * QQ (E a) (B' a) * M * K).trace := Matrix.trace_mul_comm _ _
+        _ = (ET * (Kᵀ * Mᵀ) * QQ (E a) (B' a) * (M * K)).trace := by rw [Matrix.mul_assoc _ M K]
         _ = _ := by rw [hM, hM', Matrix.mul_one, Matrix.mul_one]
-    calc _ = ∑ i, ∑ a, ∑ j, (K * ET * Kᵀ) i j * (Mᵀ * Q a * M) i j := Finset.sum_congr rfl fun i _ => Finset.sum_comm
-      _ = ∑ a, ∑ i, ∑ j, (K * ET * Kᵀ) i j * (Mᵀ * Q a * M) i j := Finset.sum_comm
+    calc _ = ∑ i, ∑ a, ∑ j, imet K i j * tr2 M (QQ (E a) (B' a)) i j := Finset.sum_congr rfl fun i _ => Finset.sum_comm
+      _ = ∑ a, ∑ i, ∑ j, imet K i j * tr2 M (QQ (E a) (B' a)) i j := Finset.sum_comm
       _ = _ := Finset.sum_congr rfl fun a _ => o a
-  have sx : ∀ (Z : Matrix (Fin 4) (Fin 4) ℝ), (Mᵀ * Z * M) i j = ∑ x, ∑ y, M x i * M y j * Z x y := by
-    intro Z
-    simp only [Matrix.mul_apply, Matrix.transpose_apply, Finset.sum_mul]
-    rw [Finset.sum_comm]
-    exact Finset.sum_congr rfl fun c _ => Finset.sum_congr rfl fun y _ => by ring
+  have g0 : met M i j = tr2 M ET i j := rfl
   unfold CFT.YMAnsatz.ymT
-  rw [k1, k2, sx ET]
-  simp only [sx, stress_frame, Finset.sum_sub_distrib, mul_sub, ← Finset.mul_sum]
-  congr 1
-  · rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl fun x _ => ?_
-    rw [Finset.sum_comm]
-    exact Finset.sum_congr rfl fun y _ => by rw [Finset.mul_sum]
-  · rw [Finset.mul_sum, Finset.sum_mul]
-    refine Finset.sum_congr rfl fun x _ => ?_
-    rw [Finset.mul_sum, Finset.sum_mul]
-    exact Finset.sum_congr rfl fun y _ => by simp only [Q]; ring
+  rw [k1, k2, g0]
+  simp only [tr2_apply, stress_frame]
+  simp only [Fin.sum_univ_four, Fin.sum_univ_three]
+  ring
 
 end CFT.QEinstein
