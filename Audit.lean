@@ -1071,6 +1071,7 @@ import CFT.Quantum.XI3MarginalTrappedAssembly
 import CFT.Quantum.XI6HawkingPageLambda
 import CFT.Quantum.XINeckWGCAssembly
 import CFT.Quantum.XISignEqualityClassification
+import CFT.Quantum.XV13GeometryNormalization
 import CFT.Quantum.XV9KIXV23XV29Assembly
 import CFT.Quantum.YangMillsAnsatzStress
 import CFT.Quantum.ZeroModeL2Condition
@@ -17701,6 +17702,50 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.XISignEquality.xi3_marginal_time_unique_before_collapse
 #print axioms CFT.XISignEquality.xi4_potential_minimum_classification
 #print axioms CFT.XISignEquality.xi4_bf_bound_equality_minimizer
+#print axioms CFT.XV13GeometryNormalization.metric_det
+#print axioms CFT.XV13GeometryNormalization.vertical_contraction
+#print axioms CFT.XV13GeometryNormalization.horizontal_flux
+#print axioms CFT.XV13GeometryNormalization.real_part_square
+#print axioms CFT.XV13GeometryNormalization.real_part_positive
+#print axioms CFT.XV13GeometryNormalization.stress_conservation_at
+#print axioms CFT.XV13GeometryNormalization.central_height_variation
+#print axioms CFT.XV13GeometryNormalization.primitive_zero
+#print axioms CFT.XV13GeometryNormalization.primitive_deriv
+#print axioms CFT.XV13GeometryNormalization.primitive_limit
+#print axioms CFT.XV13GeometryNormalization.rational_integral
+#print axioms CFT.XV13GeometryNormalization.pole_primitive
+#print axioms CFT.XV13GeometryNormalization.radial_substitution
+#print axioms CFT.XV13GeometryNormalization.substitution_deriv
+#print axioms CFT.XV13GeometryNormalization.radial_continuous
+#print axioms CFT.XV13GeometryNormalization.substitution_mem
+#print axioms CFT.XV13GeometryNormalization.substitution_limit
+#print axioms CFT.XV13GeometryNormalization.radial_integral
+#print axioms CFT.XV13GeometryNormalization.complex_pole_re
+#print axioms CFT.XV13GeometryNormalization.pole_primitive_limit
+#print axioms CFT.XV13GeometryNormalization.pole_integral
+#print axioms CFT.XV13GeometryNormalization.radial_double_integral
+#print axioms CFT.XV13GeometryNormalization.complex_radial_integral
+#print axioms CFT.XV13GeometryNormalization.hole_map_d1
+#print axioms CFT.XV13GeometryNormalization.hole_map_d2
+#print axioms CFT.XV13GeometryNormalization.hole_map_d3
+#print axioms CFT.XV13GeometryNormalization.hole_schwarzian
+#print axioms CFT.XV13GeometryNormalization.hole_stress_density
+#print axioms CFT.XV13GeometryNormalization.hole_midline_integral
+#print axioms CFT.XV13GeometryNormalization.single_hole_energy
+#print axioms CFT.XV13GeometryNormalization.wedge_coefficient
+#print axioms CFT.XV13GeometryNormalization.horizontal_part_from_midline
+#print axioms CFT.XV13GeometryNormalization.radial_part_from_complex
+#print axioms CFT.XV13GeometryNormalization.radial_part
+#print axioms CFT.XV13GeometryNormalization.counterterm_zero
+#print axioms CFT.XV13GeometryNormalization.counterterm_even
+#print axioms CFT.XV13GeometryNormalization.counterterm_deriv
+#print axioms CFT.XV13GeometryNormalization.endpoint_deriv
+#print axioms CFT.XV13GeometryNormalization.reference_endpoint_a
+#print axioms CFT.XV13GeometryNormalization.reference_endpoint_y
+#print axioms CFT.XV13GeometryNormalization.geometry_log_limit
+#print axioms CFT.XV13GeometryNormalization.geometry_exp_limit
+#print axioms CFT.XV13GeometryNormalization.normalization_transport
+#print axioms CFT.XV13GeometryNormalization.normalization_factor
 #print axioms CFT.XV9KIXV23XV29Assembly.ks_hj_iff
 #print axioms CFT.XV9KIXV23XV29Assembly.ks_kg_plane_wave
 #print axioms CFT.XV9KIXV23XV29Assembly.inversion_even_odd

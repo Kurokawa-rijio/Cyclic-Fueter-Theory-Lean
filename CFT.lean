@@ -1068,6 +1068,7 @@ import CFT.Quantum.XI3MarginalTrappedAssembly
 import CFT.Quantum.XI6HawkingPageLambda
 import CFT.Quantum.XINeckWGCAssembly
 import CFT.Quantum.XISignEqualityClassification
+import CFT.Quantum.XV13GeometryNormalization
 import CFT.Quantum.XV9KIXV23XV29Assembly
 import CFT.Quantum.YangMillsAnsatzStress
 import CFT.Quantum.ZeroModeL2Condition
