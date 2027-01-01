@@ -385,6 +385,7 @@ import CFT.Quantum.BerryWignerHeadlineAssembly
 import CFT.Quantum.BerryWignerLorentzAction
 import CFT.Quantum.BetaNeckEllipsoidClassification
 import CFT.Quantum.BlackHoleThermodynamics
+import CFT.Quantum.BoostSlices
 import CFT.Quantum.BothSidesClosed
 import CFT.Quantum.CDClosureSummary
 import CFT.Quantum.CDSectorPotential
@@ -7687,6 +7688,11 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.Thermo.mass_function
 #print axioms CFT.Thermo.horizon_iff
 #print axioms CFT.Thermo.lighter_extremal
+#print axioms CFT.BoostSlices.slice_F
+#print axioms CFT.BoostSlices.boost_form
+#print axioms CFT.BoostSlices.slice_linear
+#print axioms CFT.BoostSlices.boost_nonneg
+#print axioms CFT.BoostSlices.boost_key
 #print axioms CFT.BothC.TT_comm
 #print axioms CFT.BothC.lf_neg_add
 #print axioms CFT.BothC.lf_neg

@@ -382,6 +382,7 @@ import CFT.Quantum.BerryWignerHeadlineAssembly
 import CFT.Quantum.BerryWignerLorentzAction
 import CFT.Quantum.BetaNeckEllipsoidClassification
 import CFT.Quantum.BlackHoleThermodynamics
+import CFT.Quantum.BoostSlices
 import CFT.Quantum.BothSidesClosed
 import CFT.Quantum.CDClosureSummary
 import CFT.Quantum.CDSectorPotential
