@@ -1072,6 +1072,7 @@ import CFT.Quantum.XI6HawkingPageLambda
 import CFT.Quantum.XINeckWGCAssembly
 import CFT.Quantum.XISignEqualityClassification
 import CFT.Quantum.XV13GeometryNormalization
+import CFT.Quantum.XV13RelativeSewing
 import CFT.Quantum.XV9KIXV23XV29Assembly
 import CFT.Quantum.YangMillsAnsatzStress
 import CFT.Quantum.ZeroModeL2Condition
@@ -17746,6 +17747,24 @@ import CFT.XV5InvariantAssembly
 #print axioms CFT.XV13GeometryNormalization.geometry_exp_limit
 #print axioms CFT.XV13GeometryNormalization.normalization_transport
 #print axioms CFT.XV13GeometryNormalization.normalization_factor
+#print axioms CFT.XV13RelativeSewing.block_lift
+#print axioms CFT.XV13RelativeSewing.sewn_right_inverse
+#print axioms CFT.XV13RelativeSewing.sewn_left_inverse
+#print axioms CFT.XV13RelativeSewing.dirichlet_resolvent
+#print axioms CFT.XV13RelativeSewing.lift_difference
+#print axioms CFT.XV13RelativeSewing.schur_difference
+#print axioms CFT.XV13RelativeSewing.imaginary_tilt_shear
+#print axioms CFT.XV13RelativeSewing.imaginary_tilt_bilinear
+#print axioms CFT.XV13RelativeSewing.transport_curvature_on_solution
+#print axioms CFT.XV13RelativeSewing.transport_square
+#print axioms CFT.XV13RelativeSewing.transport_square_iff
+#print axioms CFT.XV13RelativeSewing.local_transport_curvature
+#print axioms CFT.XV13RelativeSewing.height_power_integrable
+#print axioms CFT.XV13RelativeSewing.height_power_bound
+#print axioms CFT.XV13RelativeSewing.relative_height_integral
+#print axioms CFT.XV13RelativeSewing.mixed_transport_of_relative_potential
+#print axioms CFT.XV13RelativeSewing.mixed_transport_subtract_reference
+#print axioms CFT.XV13RelativeSewing.thin_height_exponents
 #print axioms CFT.XV9KIXV23XV29Assembly.ks_hj_iff
 #print axioms CFT.XV9KIXV23XV29Assembly.ks_kg_plane_wave
 #print axioms CFT.XV9KIXV23XV29Assembly.inversion_even_odd
