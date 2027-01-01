@@ -26,12 +26,9 @@ noncomputable def Ab (b u v : ℝ) : ℝ := cosh b * (exp b * (u + v) ^ 2 + exp 
 
 theorem slice_F {F b : ℝ} (hF : 0 < F) :
     1 / (1 / (√F * cosh b)) ^ 2 - (√F * sinh b) ^ 2 = F := by
+  obtain ⟨g, hg, rfl⟩ : ∃ g : ℝ, 0 < g ∧ g ^ 2 = F := ⟨√F, sqrt_pos.mpr hF, sq_sqrt hF.le⟩
   have h := cosh_sq b
-  have hs := sq_sqrt hF.le
-  have hc := (cosh_pos b).ne'
-  have hr := (sqrt_pos.mpr hF).ne'
-  have e : 1 / (1 / (√F * cosh b)) ^ 2 = √F ^ 2 * cosh b ^ 2 := by field_simp; ring
-  rw [e, mul_pow, hs, h]
+  rw [sqrt_sq hg.le, one_div_pow, one_div_one_div, mul_pow, mul_pow, h]
   ring
 
 /-- A_β = cosh²β·(A + tanh β·PW′)。A = u² + v²、PW′ = 2uv -/
@@ -39,8 +36,11 @@ theorem boost_form (b u v : ℝ) : Ab b u v = cosh b ^ 2 * (u ^ 2 + v ^ 2 + tanh
   have hc := (cosh_pos b).ne'
   constructor
   · unfold Ab
-    rw [tanh_eq_sinh_div_cosh, ← cosh_add_sinh, ← cosh_sub_sinh]
-    field_simp
+    have e : cosh b ^ 2 * (u ^ 2 + v ^ 2 + tanh b * (2 * u * v)) = cosh b * (cosh b * (u ^ 2 + v ^ 2) + sinh b * (2 * u * v)) := by
+      rw [tanh_eq_sinh_div_cosh]
+      field_simp
+      ring
+    rw [e, ← cosh_add_sinh b, ← cosh_sub_sinh b]
     ring
   · unfold Ab
     simp
@@ -49,15 +49,10 @@ theorem boost_form (b u v : ℝ) : Ab b u v = cosh b ^ 2 * (u ^ 2 + v ^ 2 + tanh
 /-- 拘束の右辺は F について線形 -/
 theorem slice_linear {F : ℝ} (hF : 0 < F) (b u v V : ℝ) :
     (u ^ 2 + v ^ 2) / (1 / (√F * cosh b)) ^ 2 + V + √F * sinh b / (1 / (√F * cosh b)) * (2 * u * v) = F * Ab b u v + V := by
-  have hs := sq_sqrt hF.le
+  obtain ⟨g, hg, rfl⟩ : ∃ g : ℝ, 0 < g ∧ g ^ 2 = F := ⟨√F, sqrt_pos.mpr hF, sq_sqrt hF.le⟩
   have hc := (cosh_pos b).ne'
-  have hr := (sqrt_pos.mpr hF).ne'
-  rw [(boost_form b u v).1, tanh_eq_sinh_div_cosh]
-  have e : (u ^ 2 + v ^ 2) / (1 / (√F * cosh b)) ^ 2 + V + √F * sinh b / (1 / (√F * cosh b)) * (2 * u * v)
-      = √F ^ 2 * (cosh b ^ 2 * (u ^ 2 + v ^ 2) + sinh b * cosh b * (2 * u * v)) + V := by
-    field_simp
-    ring
-  rw [e, hs]
+  have hg0 := hg.ne'
+  rw [(boost_form b u v).1, tanh_eq_sinh_div_cosh, sqrt_sq hg.le]
   field_simp
   ring
 
@@ -76,15 +71,9 @@ theorem boost_key (b u v : ℝ) : ∃ du dv db : ℝ,
   have hv := ((((j.const_add u).pow 2).const_mul (exp b)).add (((j.const_sub u).pow 2).const_mul (exp (-b)))).const_mul (cosh b)
   have hb := (hasDerivAt_cosh b).mul (((hasDerivAt_exp b).mul_const ((u + v) ^ 2)).add (((hasDerivAt_neg b).exp).mul_const ((u - v) ^ 2)))
   refine ⟨_, _, _, hu.div_const 2, hv.div_const 2, hb.div_const 2, ?_⟩
-  have h := cosh_sq b
   simp only [id, Pi.add_apply]
-  rw [← cosh_add_sinh, ← cosh_sub_sinh]
-  have h3 : cosh b ^ 2 = sinh b ^ 2 + 1 := h
+  rw [← cosh_add_sinh b, ← cosh_sub_sinh b]
   push_cast
-  ring_nf
-  have h4 : cosh b ^ 4 = (sinh b ^ 2 + 1) ^ 2 := by rw [← h3]; ring
-  have h5 : cosh b ^ 3 = cosh b * (sinh b ^ 2 + 1) := by rw [← h3]; ring
-  simp only [h4, h5, h3]
   ring
 
 end CFT.BoostSlices
